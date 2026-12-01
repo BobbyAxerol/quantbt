@@ -71288,6 +71288,18 @@ lane rechecks 111 pins with zero scratch and preserves failed logs.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.json)
 
+<a id="ri-full-closure-p12-installed-modeled-action-fx-conversion-134"></a>
+**Phase 12 /134 installed reader and modeled spot FX ingress.**
+Steps 56–57 qualify `5f0384eb8e11` on Q121 `a081c8a`.
+All 281 reader cases and 50 fixture digests hold across three roles.
+Thirty-six pairs reproduce the /133 ingress. Mixed-asset requests
+add 48 accepted, 48 missing-capability and eight scope refusals
+before account dispatch. Q121 still owns the 108 bare
+expiry-component findings. OMA retains independent evidence scopes.
+Cleanup rechecks 180 file pins and has zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
