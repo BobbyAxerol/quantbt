@@ -61861,7 +61861,7 @@ every pilot arm. Revert to the qualified named protection policy for future runs
 <a id="oma-09-12-completion-goal"></a>
 #### OMA-09 through OMA-12 and operational resource recovery — Five-phase goal
 
-**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
+**Status and goal.** `APPROVED / ACTIVE` for
 `oma-09-12-completion-and-resource-recovery`. The
 [five-phase approval package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 consolidates the earlier OMA-09–11 proposal with OMA-12 and the existing
@@ -61879,7 +61879,9 @@ requirements. [Guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATIO
 
 **Entry and ownership.** The [OMA-06–08 receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 pins source `3af20ea`, producer `/112`, exact core/native artifacts and
-1,550 matching cases per role. OMA-09–11 keep that producer on the main
+1,550 matching cases per role. The approved entry completed fresh offline checks
+on each exact installed role plus the predecessor and verified cleanup.
+[Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json). OMA-09–11 keep that producer on the main
 worktree. For OMA-12 only, the proposal pins Q121 `/122`
 `fd80034017df2cdc9c6a6cc721689429118810aa` and RI source
 `4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5` for local isolated composition.
@@ -61954,8 +61956,9 @@ phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
 <a id="oma-09"></a>
 #### OMA-09 — Shared portfolio and multi-leg feasibility
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and its
-closeout dependency.
+**Status.** `APPROVED / IN_PROGRESS`. Exact `/112` entry and dependency binding
+completed. [Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json) ·
+[Source binding and phase journal](../docs/upgrades/oma/oma-09-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-09).
