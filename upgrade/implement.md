@@ -71418,6 +71418,19 @@ RI rechecks 119 pins with zero scratch and no new executions.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json)
 
+<a id="ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135"></a>
+**Phase 12 /135 installed reader and modeled terminal owner ingress.**
+Steps 56–57 qualify `60efc360fb41` on Q121 `01851b6`.
+All 281 reader cases and 50 fixture digests hold on source and both
+wheel roles. Thirty-eight pairs carry prior ingress. Terminal owner
+requests add 48 accepted, 48 missing-capability and 16 scope
+refusals before dispatch. The 114 bare expiry-component
+findings stay with Q121. OMA same-owner restore and RI-06 capture
+scope keep their exact separate claims. Cleanup verifies 187
+file pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
