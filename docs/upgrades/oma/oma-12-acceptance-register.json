@@ -1879,11 +1879,12 @@
     },
     {
       "area": "Representative whole-WFO cost",
-      "closing_test": "Representative matched workload and full opt-in cost. The bounded two-sample lane measured higher candidate time.",
+      "closing_test": "Representative matched workload and admitted opt-in cost with the same schedule, retention and outputs. Measure startup separately from first and repeated study costs, fresh versus prepared, and RSS and work counters.",
       "evidence": "oma-12-reader-and-bounded-cost.json",
       "group": 8,
       "owner": "Endpoint/WFO with RI and OMA",
-      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN",
+      "supplement": "oma-12-mode4-cold-cost.json"
     },
     {
       "area": "Exact Nautilus differential",

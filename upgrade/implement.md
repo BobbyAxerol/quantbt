@@ -62364,6 +62364,20 @@ groups to evidence, owners and closing tests.
 [Reader and measured-cost receipt](../docs/upgrades/oma/oma-12-reader-and-bounded-cost.json) ·
 [Guide and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
 
+**Controlled cold-start cost and owner readback.** With CPU affinity and
+interleaved cold processes, first Mode 4 uses 3.12× the predecessor's process
+CPU. The within-process repeat is approximately equal. The existing RI
+geometry import deferral moves `scipy.stats` from setup to the first Mode 4
+scikit-learn call in this harness. In a separate import-phase run including
+setup and all studies, candidate and predecessor median CPU are 10.75 s and
+10.06 s. Outputs, prepared-work counts and zero lower-bar work match. Group
+8 retains the representative whole-WFO cost and retention test with
+Endpoint/WFO, RI and OMA. Cleanup receipts cover the three diagnostic lanes.
+RI verified the scoped rollback and reader evidence from sealed records.
+[Mode 4 receipt](../docs/upgrades/oma/oma-12-mode4-cold-cost.json) ·
+[RI rollback readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[RI reader readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

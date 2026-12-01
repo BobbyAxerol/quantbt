@@ -166,3 +166,44 @@ their owner and next closing test. Dated profiles, Original source rights,
 Nautilus differential and the independent reviewer keep mandatory full-phase
 acceptance open.
 [88-case and ten-gap register](oma-12-acceptance-register.json)
+
+## Controlled Mode 4 cold cost
+
+The same 366-bar public WFO fixture ran on CPU 0 in predecessor, candidate,
+candidate, predecessor order, with a fresh cache per process. The median
+first Mode 4 study used 3.006 s of process CPU on the candidate and 0.964 s
+on the predecessor (3.12×). The within-process repeat used 0.131 s on each.
+Mode 1/4/5 retained the same accounting, trial and candidate output hashes
+and prepared-work counts, with zero lower-bar reads and preparation calls.
+
+In the predecessor harness, `scipy.stats` first appears during setup. RI
+commit `c3e9691` moved the geometry imports into the functions that need them.
+On the candidate, the first Mode 4 DBSCAN call loads `scipy.stats` through
+scikit-learn. Its cumulative profiled import time is 2.237 s. The separate
+import-phase run measured a median 4.38 s setup CPU on the candidate and
+6.54 s on the predecessor. Including setup and all studies, the medians
+were 10.75 s and 10.06 s. The instrumented results describe this harness.
+Keep group 8 open for an admitted representative workload with explicit
+startup, fresh/prepared and retention measurements. Endpoint/WFO and RI own
+any shared import policy decision. The sealed candidate artifacts are used
+throughout these measurements.
+
+All three lanes passed cleanup after host ownership checks. Their receipts
+record observed free-space changes of 108,998,656, 108,670,976 and 108,756,992
+bytes respectively, with original samples, profiles and artifact pins retained.
+[Controlled Mode 4 timing, profiles and cleanup receipt](oma-12-mode4-cold-cost.json)
+
+RI rehashed the rollback and reader evidence on the exact approved tuple.
+Its owner readbacks verify the named checkpoints and signed linear-close
+scope. The cash-native profile and independent reviewer receipt remain open.
+[RI rollback readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[RI reader readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
+
+Read-only coordination against Q121 `cb51755` finds a new overlap in the
+`financial_transport.py` capability allowlist. Q121 owns the delayed
+maintenance acknowledgement contract. OMA owns its opt-in capability checks
+for package execution, campaign slots, STP and market lifecycle. Any successor
+composition needs both owners to rerun capability discovery, typed refusal,
+restore and the partial-close, cash and fee cases. The current tests use the
+approved Q121 `/122` and RI source pins.
+[Q121 maintenance acknowledgement report](../../../../../../docs/upgrades/q121-16/MAINTENANCE_BUSINESS_ACK_REPORT.md)
