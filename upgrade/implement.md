@@ -63003,9 +63003,21 @@ All 328 cited test references and 460 named node references (270 unique)
 resolve to passing evidence on source and both installed roles. The 15
 hashed XML files also cover 145 frozen issue cases per role. The
 read-only audit leaves no scratch and preserves its earlier harness
-nonpasses. OMA-12 stays open for mandatory owner inputs and independent
-review.
+nonpasses. This packet records the evidence before external owner intake
+and the independent review recorded below.
 [Candidate review and evidence index](../docs/upgrades/oma/oma-12-candidate-review.json)
+
+**W7 independent review of retained local evidence.** Three independent
+subagents completed the review on the exact candidate `4b5be4d` and its
+ELF. They verified the artifact and SDK/rollback receipts, recomputed
+the ledger and venue-model oracles against the raw evidence, and
+reconstructed the runtime roster, bounded WFO parity and cleanup chain.
+The local evidence review passes in the verified scopes. The full
+OMA-12 exit remains open for 23 authority-dependent requirements across
+ten owner groups. Preserve the signed owner inputs, closing tests and
+separate release decision.
+[Reviewer findings and limits](../docs/upgrades/oma/oma-12-report.md#independent-local-review-of-the-pinned-oma-12-candidate) ·
+[Candidate-bound review receipt](../docs/upgrades/oma/oma-12-independent-review-receipt.json)
 
 RI handoff `c9739f8` confirms the pin and preserves the overlap across
 action authority, transport, receipt identity and restore. Q121

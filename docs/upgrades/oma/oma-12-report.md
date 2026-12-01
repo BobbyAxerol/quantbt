@@ -1428,3 +1428,28 @@ evidence remains on the approved `/122` tuple. Exact successor pins and
 independent review of the OMA candidate each require a recorded decision.
 [Guide checks](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
 [Owner intake](oma-12-current-review-inputs.json)
+
+## Independent local review of the pinned OMA-12 candidate
+
+At the maintainer's request, three agents reviewed the retained evidence
+in parallel, separately from implementation. Each review binds `4b5be4d`,
+tree `43d27717`, native ELF SHA-256 `32a79110…5564`, Q121 `/122` and RI
+`4f4d388`. The reviewers opened the actual artifacts, verified hashes,
+read raw outputs and recomputed selected expected values. This review
+used existing runtime evidence and created zero test or build scratch.
+[Independent review receipt](oma-12-independent-review-receipt.json)
+
+| Reviewer scope | Verified evidence and disposition |
+| --- | --- |
+| W1, W2 and W6 | Scoped pass. Recomputed the quota overrun and maintenance tiers from the pinned policy, confirmed both wallet faults reach their monetary assertions, and matched the finite minute and fixed-fact traces across roles. |
+| W3 and cleanup | Scoped pass. Reconstructed the same 1,356 passing JUnit IDs per role, checked seeded restore bytes and state, and matched bounded WFO outputs and work counters. Rehashed 188 protected paths and reconciled 89 cleanup receipts. |
+| W4, W5 and W7 | Scoped pass. Rehashed the wheel bytes and installed file evidence, checked SDK compatibility and the APF archive, and verified raw restore, refusal and rollback evidence on named predecessor and current artifacts. |
+
+The independent review of retained local evidence is complete. This
+receipt records the review that was pending in the original input packet.
+The full OMA-12 exit stays open for 23 authority-dependent requirements
+in ten owner groups. Each group retains its specific input and closing
+test. The observed venue, Original, full BAR1M, representative WFO,
+Nautilus and signed Q121/RI/APF conclusions require their own evidence.
+[Owner groups and closing tests](oma-12-current-review-inputs.json) ·
+[Five-phase evidence audit](oma-12-current-pilot-portfolio-risk.json)
