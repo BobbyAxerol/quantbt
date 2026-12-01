@@ -90,7 +90,10 @@ impl ModeledWorkingOrderHandoffV1 {
         let responses: BTreeMap<_, _> = plan.responses.iter().map(|row| (row.event_id, row)).collect();
         let resolved: BTreeSet<_> = plan.responses.iter()
             .filter(|row| row.available_at <= self.book.feedback.observed_at).map(|row| row.command_id).collect();
-        let owners: BTreeSet<_> = self.working_ids().collect();
+        let pending_orders: BTreeMap<_, _> = self.book.orders.iter()
+            .filter_map(|order| order.lifecycle.pending_command()
+                .map(|command| (command.id.0, order.place.order_id)))
+            .collect();
         let mut pending = BTreeSet::new();
         for event in &self.business_events {
             let row = responses.get(&event.event_id).ok_or_else(invalid)?;
@@ -100,7 +103,8 @@ impl ModeledWorkingOrderHandoffV1 {
                 || (event.source_id, event.source_sequence, event.economic_at, event.available_at,
                     event.received_at, event.microstep) != (row.source_id, row.source_sequence,
                     row.economic_at, row.available_at, row.received_at, row.microstep)
-                || event.causes != [IMPORTED_RECEIPT_SETUP_ID] || !event.fees.is_empty() || !owners.contains(&row.order_id)
+                || event.causes != [IMPORTED_RECEIPT_SETUP_ID] || !event.fees.is_empty()
+                || pending_orders.get(&row.command_id) != Some(&row.order_id)
                 || !pending.insert(row.command_id)
             {
                 return Err(invalid());

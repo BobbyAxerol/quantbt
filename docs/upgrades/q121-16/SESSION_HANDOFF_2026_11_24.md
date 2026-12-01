@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled placement handoff /137
+
+The /137 pair qualifies a dispatched placement before its declared response takes effect, with cold restore before effect and again before client receipt. General execution and outcome remain open.
+[Report](MODELED_PLACEMENT_HANDOFF_REPORT.md) and [result](modeled_placement_handoff_result.json).
+
 ## Modeled working order handoff /136
 
 The /136 paired wheels qualify live working order handoff, pending modeled amend and cancel, and cold restore. General execution and outcome remain open.

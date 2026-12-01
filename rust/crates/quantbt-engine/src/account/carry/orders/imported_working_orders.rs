@@ -2,7 +2,7 @@
 use crate::{
     account::{carry::*, native_currency::*},
     checkpoint_codec,
-    orders::{IndexOrderState, execution_v1::*, lifecycle_v1::{LifecycleV1, ReportModeV1}},
+    orders::{IndexOrderState, execution_v1::*, lifecycle_v1::{LifecycleV1, PendingActionV1, ReportModeV1}},
     session::causal_clock::EventTimesV1,
 };
 use quantbt_domain::ids::{ExternalOrderId, SymbolId, TimestampNs};
@@ -82,19 +82,33 @@ impl WorkingOrderHandoffV1 {
         }
         self.feedback.validate_context(&working)?;
         let mut order_ids = BTreeSet::new();
-        let mut command_ids = BTreeSet::new();
+        let mut commands = BTreeMap::new();
+        for row in &self.commands {
+            if row.requested_at > self.feedback.observed_at || commands.insert(row.command.command_id, row).is_some() {
+                return Err(invalid());
+            }
+        }
         let reservations: BTreeMap<_, _> = self.reservations.iter().map(|row| (row.id, row)).collect();
         let mut reserve_ids = BTreeSet::new();
         let mut actions = BTreeMap::new();
         for row in &self.orders {
             row.lifecycle.validate_checkpoint().map_err(|_| invalid())?;
             row.lifecycle.validate_cumulative_restatements().map_err(|_| invalid())?;
+            let lifecycle = row.lifecycle.lifecycle();
+            let pending_place = lifecycle == LifecycleV1::Submitted && row.actual_fill_lots == 0
+                && row.reservation_id.is_none()
+                && matches!(row.lifecycle.pending_action(), Some(PendingActionV1::Submit(id))
+                    if modeled_pending.is_some_and(|pending| pending.contains(&id.0))
+                        && row.last_command_id == id.0
+                        && commands.get(&id.0).is_some_and(|submission|
+                            submission.early_rejection.is_none()
+                            && matches!(&submission.command.kind, OrderCommandKindV1::Place(place) if place == &row.place)));
             if !order_ids.insert(row.place.order_id) || row.place.order_id > i64::MAX as u64
                 || Some(row.lifecycle.report_mode()) != self.report_mode()
                 || (!modeled && !row.place.reduce_only) || !matches!(row.place.demand, OrderDemandV1::Lots(_))
                 || row.quote_budget.is_some() || row.sequence >= self.next_priority
                 || row.lifecycle.order_id().0 != row.place.order_id || row.lifecycle.task_id().0 != row.place.task_id
-                || !(row.lifecycle.lifecycle().is_working() || matches!(row.lifecycle.lifecycle(), LifecycleV1::Terminal(_))) {
+                || !(lifecycle.is_working() || matches!(lifecycle, LifecycleV1::Terminal(_)) || pending_place) {
                 return Err(invalid());
             }
             if let Some(reserve) = row.reservation_id {
@@ -111,11 +125,6 @@ impl WorkingOrderHandoffV1 {
         if reserve_ids.len() != self.reservations.len() || reservations.len() != self.reservations.len() {
             return Err(invalid());
         }
-        for row in &self.commands {
-            if row.requested_at > self.feedback.observed_at || !command_ids.insert(row.command.command_id) {
-                return Err(invalid());
-            }
-        }
         let mut events = BTreeSet::new();
         for row in &self.scheduled {
             if !events.insert(row.event_id) || row.available_at <= self.feedback.observed_at
@@ -124,7 +133,8 @@ impl WorkingOrderHandoffV1 {
             }
             if let CarryActionV1::Order(OrderActionV1::CommandArrival(command)) = &row.action {
                 if actions.remove(&command.command_id) != Some(command_order(command))
-                    || !self.commands.iter().any(|row| row.command == *command && row.early_rejection.is_none()) {
+                    || !commands.get(&command.command_id).is_some_and(|row|
+                        row.command == *command && row.early_rejection.is_none()) {
                     return Err(invalid());
                 }
             }

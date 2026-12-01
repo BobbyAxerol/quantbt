@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled placement handoff /137
+
+Use the /137 native wheel with the existing /136 core wheel and `financial_imported_modeled_working_orders_v1` for a modeled placement that has reached its native submit state and awaits a declared response. The sealed prefix carries the original command and response.
+[Report](MODELED_PLACEMENT_HANDOFF_REPORT.md) and [result](modeled_placement_handoff_result.json).
+
 ## Modeled working order handoff /136
 
 Add `financial_imported_modeled_working_orders_v1` to the original modeled V6 terminal-handoff capabilities. Bind the original FX request chain and export `action_prefix_for_import` at a completed cut. Supply exact opening cash, positions, mark/FX clocks, order policy and reservations to the successor. Append later opportunities with new event IDs, source-sequence pairs and liquidity IDs. The native prefix carries the pending amend or cancel.

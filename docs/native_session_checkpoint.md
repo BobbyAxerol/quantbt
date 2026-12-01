@@ -16,6 +16,11 @@ original request chain with `with_action_fx_basis`. Export
 timestamp with the sealed balances, positions, reservations, price
 clocks, risk and order policy. Pass the prefix as
 `imported_action_prefix` to `NativeFinancialStreamSessionV2`.
+A dispatched placement that awaits its declared exchange response uses the
+same checkpoint path. Its order stays Submitted with no booked fill or hold
+until the original response takes effect. The client receives the original
+outcome at its receipt time.
+
 Append later opportunities with new event IDs, source-sequence pairs and liquidity IDs. A checkpoint of
 the successor can be restored with its original successor request and
 the same prefix.

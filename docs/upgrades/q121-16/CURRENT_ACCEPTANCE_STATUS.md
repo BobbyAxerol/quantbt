@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled placement handoff /137
+
+Rust V6 modeled order handoff preserves a dispatched placement and its declared exchange response before effect. Both margin laws retain the original fill price, receipt clock and accounting.
+[Report](MODELED_PLACEMENT_HANDOFF_REPORT.md) and [result](modeled_placement_handoff_result.json).
+
 ## Modeled working order handoff /136
 
 Rust V6 supports sealed handoff of ordinary native modeled working spot and linear orders. The tested profiles preserve accepted terms, original liquidity residual and age, cash and client receipt clocks.

@@ -890,3 +890,9 @@ R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for detached live modeled or
 The successor accounts only actual suffix fills and carries original receipt times and outcome costs.
 General qualification remains open.
 [Report](MODELED_WORKING_HANDOFF_REPORT.md) and [result](modeled_working_handoff_result.json).
+
+
+### Modeled placement handoff /137
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed native placements awaiting a declared response. Both margin laws reconcile IOC/FOK, withdrawn-quote and rejection branches against the uninterrupted owner. General qualification remains open.
+[Report](MODELED_PLACEMENT_HANDOFF_REPORT.md) and [result](modeled_placement_handoff_result.json).
