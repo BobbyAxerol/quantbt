@@ -60563,6 +60563,11 @@ scratch removals observed 113,373,184 additional free bytes and 1,880
 free inodes. The first source nonpasses and all checkpoint bytes remain
 in custody. [Policy, hedge and cleanup](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
 
+The pilot and distressed-account lane adds receipt 87. Its host
+check covered 185 processes and 178 protected paths. The three
+admitted scratch removals observed 113,410,048 additional free bytes
+and 1,886 free inodes. [Exact pilot and cleanup](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62926,6 +62931,19 @@ producer patch has Q121 adoption pending. The exact venue scopes,
 signed population and formal reviewer still govern OMA acceptance.
 [Route, guide and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-joined-hedge-funding-and-definition-transition-readback) ·
 [Exact artifact and peer evidence](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
+
+**Exact W2 pilot and five-phase exit audit.** Source and both wheels
+on `4b5be4d` reproduce the OMA-09/10 terminal traces and pass 52
+additional cases, including the registered Grid, actual-fill bracket,
+partial package and risk recovery cases. Equal source/installed
+rosters now cover 1,349 case IDs per role. The updated sample map
+binds 147 guide rows across the exact rosters. Keep the 23 authority
+dispositions and independent reviewer gate open. The five linked
+phase records and W1–W7 scope map preserve all ten owner dependencies.
+The operational exit covers 87 executed lanes. `/143` expiry
+adoption remains a separate Q121 producer decision.
+[Public route, guide and five-phase audit](../docs/upgrades/oma/oma-12-report.md#final-candidate-pilot-shared-portfolio-and-distressed-account-witnesses) ·
+[Exit matrix, exact witnesses and remaining owner decisions](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence

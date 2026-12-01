@@ -1,0 +1,712 @@
+{
+  "budget": {
+    "limits": {
+      "free_inodes": 10000,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 2147483648,
+      "scratch_bytes": 536870912,
+      "subprocess_seconds": 120,
+      "wall_seconds": 480,
+      "workers": 1
+    },
+    "observed": {
+      "minimum_free_bytes": 9932873728,
+      "minimum_free_inodes": 5542763,
+      "peak_rss_bytes": 215199744,
+      "peak_sampled_scratch_bytes": 113405952,
+      "wall_seconds": 81.51
+    }
+  },
+  "candidate": {
+    "approved_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "artifacts": {
+      "core_sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+      },
+      "cores": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        }
+      },
+      "native": {
+        "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+        "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+        "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      }
+    },
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "count": 87,
+    "free_bytes_delta": 113410048,
+    "free_inodes_delta": 1886,
+    "host_processes": 185,
+    "prior_rehashed": 86,
+    "protected_hashes": 178,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/cleanup.json",
+      "sha256": "b9ded8bdb859126e903d0ae8decbea4ac672e62772920c3585c2a7353ab5067c"
+    }
+  },
+  "custody": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/admission.json",
+      "sha256": "b2872709253e485b293a451f71a8ef1802bb2c27913a88d27943bfcd98684406"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/journal.jsonl",
+      "sha256": "09abb15b17c03479e64164139e531d7c6216e1dabd509f5b394c2d8394e747d8"
+    },
+    "original_review": {
+      "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+      "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+    },
+    "pilot_registry": {
+      "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+      "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef"
+    },
+    "runner": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/run.py",
+      "sha256": "f751a061855549d49bb6682d0cc52d5795a89666de0adf4b1d498eeb53ed9831"
+    },
+    "verified": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/verified.json",
+      "sha256": "31ebb4ea15f8a50d79dd12bffa7145e92b79a75f900bfde1cf0d83f5d15efe3e"
+    },
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/verify.py",
+      "sha256": "6ca909c95990403114b55d862bc0ad63da539c7eac2ab7a0ebd73fef2df67e9e"
+    }
+  },
+  "exit_audit": {
+    "active_requirements": {
+      "AUTHORITY_OPEN": 23,
+      "SCOPED_RUNTIME_WITNESS": 161,
+      "STATIC_COMPATIBILITY_WITNESS": 4
+    },
+    "earlier_sample_map": {
+      "path": "docs/upgrades/oma/oma-12-current-installed-compatibility.json",
+      "sha256": "015805e7d51713510bd989d924fd38b7e0d88662e4d36406e6915589e78927c0"
+    },
+    "exact_sample_match_rows": 147,
+    "five_phases": {
+      "OMA-09": {
+        "closeout": {
+          "path": "docs/upgrades/oma/oma-09-closeout.json",
+          "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+        },
+        "exact_phase_exit_open": true,
+        "local_disposition": "LOCAL_HANDOFF_READY_EXACT_AND_CROSS_TRACK_GATES_OPEN",
+        "source_producer": "320cc4a80213502a13287531f893ad76754d2fe2"
+      },
+      "OMA-10": {
+        "closeout": {
+          "path": "docs/upgrades/oma/oma-10-closeout.json",
+          "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+        },
+        "exact_phase_exit_open": true,
+        "local_disposition": "LOCAL_HANDOFF_READY_EXACT_CHANNEL_GATES_OPEN",
+        "source_producer": "320cc4a80213502a13287531f893ad76754d2fe2"
+      },
+      "OMA-11": {
+        "closeout": {
+          "path": "docs/upgrades/oma/oma-11-closeout.json",
+          "sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7"
+        },
+        "exact_phase_exit_open": true,
+        "local_disposition": "LOCAL_HANDOFF_READY_FULL_PRODUCER_AND_CROSS_OWNER_GATES_OPEN",
+        "source_producer": "320cc4a80213502a13287531f893ad76754d2fe2"
+      },
+      "OMA-12": {
+        "current_scope_counts": {
+          "AUTHORITY_OPEN": 23,
+          "SCOPED_RUNTIME_WITNESS": 161,
+          "STATIC_COMPATIBILITY_WITNESS": 4
+        },
+        "exact_phase_exit_open": true,
+        "local_disposition": "INSTALLED_SCOPED_EVIDENCE_WITH_OWNER_AND_REVIEW_GATES_OPEN",
+        "signed_reviewer": {
+          "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+          "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+          "gate": "REQUIRES_AUTHORIZED_INDEPENDENT_REVIEWER",
+          "receipt": null,
+          "reviewer": null
+        },
+        "source_producer": "fd80034017df2cdc9c6a6cc721689429118810aa"
+      },
+      "Resource recovery": {
+        "concluded_lanes": 87,
+        "exact_phase_exit_open": false,
+        "local_disposition": "COMPLETE_FOR_EXECUTED_OMA_LANES",
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/cleanup.json",
+          "sha256": "b9ded8bdb859126e903d0ae8decbea4ac672e62772920c3585c2a7353ab5067c"
+        }
+      }
+    },
+    "independent_reviewer": {
+      "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+      "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+      "gate": "REQUIRES_AUTHORIZED_INDEPENDENT_REVIEWER",
+      "receipt": null,
+      "reviewer": null
+    },
+    "new_sample_match_rows": [
+      "OMA:ALG-02",
+      "OMA:ALG-03",
+      "OMA:COR-07",
+      "OMA:ECOA-05",
+      "OMA:ECOA-07",
+      "OMA:END-04",
+      "OMA:EX1-03",
+      "OMA:INT-04",
+      "OMA:INT-08",
+      "OMA:LIQ-01",
+      "OMA:LIQ-02",
+      "OMA:LIQ-03",
+      "OMA:LIQ-04",
+      "OMA:LIQ-05",
+      "OMA:LIQ-06",
+      "OMA:MET-05",
+      "OMA:PAK-01",
+      "OMA:R1M-07",
+      "OMA:R1M-08",
+      "OMA:VAL-04"
+    ],
+    "open_authority_requirement_ids": [
+      "OMA:ALG-05",
+      "OMA:ECOA-07",
+      "OMA:INT-03",
+      "OMA:INT-05",
+      "OMA:INT-09",
+      "OMA:LIQ-06",
+      "OMA:LIQ-07",
+      "OMA:MAR-03",
+      "OMA:PAK-06",
+      "OMA:PAK-08",
+      "OMA:PMR-02",
+      "OMA:PMR-04",
+      "OMA:PMR-05",
+      "OMA:POL-02",
+      "OMA:POL-03",
+      "OMA:POL-05",
+      "OMA:POL-08",
+      "OMA:RES-06",
+      "OMA:SRC-03",
+      "OMA:SRC-07",
+      "OMA:TRG-02",
+      "OMA:TRG-03",
+      "OMA:VAL-02"
+    ],
+    "sample_map": {
+      "OMA:ALG-02": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_alternate_stop_closes_only_30_lots_after_the_first_actual_profit_fill",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]"
+      ],
+      "OMA:ALG-03": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_rejected_stop_preserves_the_live_profit_order_and_unprotected_lots"
+      ],
+      "OMA:COR-07": [
+        "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]"
+      ],
+      "OMA:ECOA-05": [
+        "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]"
+      ],
+      "OMA:ECOA-07": [
+        "tests/packages_q12111/test_oma_package_contention.py::test_three_same_clock_packages_share_only_twenty_thousand_quote_counts"
+      ],
+      "OMA:END-04": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]"
+      ],
+      "OMA:EX1-03": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis"
+      ],
+      "OMA:INT-04": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_rejected_stop_preserves_the_live_profit_order_and_unprotected_lots"
+      ],
+      "OMA:INT-08": [
+        "tests/q12116/test_oma_risk_recovery.py::test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt",
+        "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]"
+      ],
+      "OMA:LIQ-01": [
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[13-expected3]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_recovery_restore_preserves_economic_and_receipt_clocks"
+      ],
+      "OMA:LIQ-02": [
+        "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+        "tests/q12116/test_oma_risk_actions.py::test_funding_reduces_equity_below_the_unchanged_native_requirement"
+      ],
+      "OMA:LIQ-03": [
+        "tests/q12116/test_oma_risk_recovery.py::test_haircut_changes_eligible_collateral_without_nav_or_debt_restatement",
+        "tests/q12116/test_oma_risk_recovery.py::test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt"
+      ],
+      "OMA:LIQ-04": [
+        "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[80-0-8.0-8.0]"
+      ],
+      "OMA:LIQ-05": [
+        "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+        "tests/q12116/test_oma_risk_actions.py::test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[after-partial-before-receipt]"
+      ],
+      "OMA:LIQ-06": [
+        "tests/q12116/test_oma_risk_actions.py::test_unfunded_actual_close_preserves_cash_position_and_fees",
+        "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]"
+      ],
+      "OMA:MET-05": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+      ],
+      "OMA:PAK-01": [
+        "tests/packages_q12111/test_oma_package_contention.py::test_three_same_clock_packages_share_only_twenty_thousand_quote_counts"
+      ],
+      "OMA:R1M-07": [
+        "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+        "tests/q12116/test_oma_risk_actions.py::test_missing_depth_cannot_erase_the_deficit_or_open_position"
+      ],
+      "OMA:R1M-08": [
+        "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]"
+      ],
+      "OMA:VAL-04": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+      ]
+    },
+    "ten_owner_groups": [
+      {
+        "closing_test": "Bind baseline to its original clock and report first divergent intent, admission, reserve, order, fill, slot, fee and equity.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+            "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-08-closeout.json",
+            "sha256": "0cd89e6a31eb38491592117609f3a47b409fdaf734338c40450fc11b3d76895b"
+          }
+        ],
+        "group": 1,
+        "inherited_status": "BLOCKED_ORIGINAL_PACKET",
+        "owner": "Alpha/data owner and OMA",
+        "required_input": "Exact strategy and config hash, calendar and data snapshot/range/grant, account opening money/positions/holds, costs and original trace or approved bounded read/run."
+      },
+      {
+        "available": "Dated public tables, exact modeled MAR-07 and RES-03 on corrected artifacts. Authenticated effective account facts remain due.",
+        "closing_test": "Run POL-01 through POL-08 and VAL-03 with native count and literal account checks on OKX and the separately authorized Binance tuple.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-venue-policy-runtime.json",
+            "sha256": "e51757eb471192413235f9c96d63102d26e2e6f5c4e9fa7a09343565c51a1123"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-quota-projected-debt-correction.json",
+            "sha256": "17fff4be18914268f64f1cd72fb3c624b7fa07d90ca8536a845b0ceefb1d2bde"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-int06-pol04.json",
+            "sha256": "fa80d1e64f3b193317492c61510cb8f6ddf4e52912773fa0ae269bc3e8c850ba"
+          }
+        ],
+        "group": 2,
+        "inherited_status": "BLOCKED_DATED_PROFILE_AND_RAW_AUTHORITY",
+        "owner": "Venue/data with OMA policy and Q121 financial owner",
+        "required_input": "Credential-free dated product/account/position profile, effective and observed/known clocks, unit/tick/lot/fee and applicable margin schedule, registration/resize/eligibility and calibrated trade receipts."
+      },
+      {
+        "closing_test": "Observe group resize or refusal under simultaneous activation, cancel-pending, late fill and restore with exact group budget.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-08-closeout.json",
+            "sha256": "0cd89e6a31eb38491592117609f3a47b409fdaf734338c40450fc11b3d76895b"
+          }
+        ],
+        "group": 3,
+        "inherited_status": "BLOCKED_EXCLUSIVE_NATIVE_SLOT_AUTHORITY",
+        "owner": "Venue producer with Q121 and OMA",
+        "required_input": "Authorized concurrent trigger, group admission, rule vintage, effective cancel, late-fill and terminal group receipt chain."
+      },
+      {
+        "closing_test": "PAK-06/08 with 6:3 fill of 10:5 target, quote denial, residual, per-leg fees and cash finality on exact route.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-09-closeout.json",
+            "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+          }
+        ],
+        "group": 4,
+        "inherited_status": "BLOCKED_FIRM_QUOTE_SETTLEMENT_AUTHORITY",
+        "owner": "Q121, venue and OMA",
+        "required_input": "Firm quote and validity, leg mapping, authorized account/size with actual fills, signed bills/fees, recognition and settlement receipts."
+      },
+      {
+        "closing_test": "Match continuous actual shared replay with separately funded mixture, verify no midboarding, membership, coverage and signed RI readback.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-09-closeout.json",
+            "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+            "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+          }
+        ],
+        "group": 5,
+        "inherited_status": "BLOCKED_SAME_CAPITAL_ORIGINAL_REPLAY",
+        "owner": "RI, alpha/data, Q121 and APF",
+        "required_input": "Group 1 packet plus a matched cohort, cutoff/horizon/fees, opening capital and source-role policy, same-capital replay permission, displaced/denied/expired membership."
+      },
+      {
+        "closing_test": "Check due, arrival, actual proceed, fee/cash posting, duplicate/revision, partial/stall, residual debt and restore on the admitted channel.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-10-closeout.json",
+            "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+          }
+        ],
+        "group": 6,
+        "inherited_status": "BLOCKED_SPECIAL_SETTLEMENT_PRODUCER_AND_AUTHORITY",
+        "owner": "Q121, venue/data and OMA",
+        "required_input": "Registered product/profile, exact eligible channel, takes/liquidation/repayment/FX or bills and revisions, timing/known facts, residual liability chain."
+      },
+      {
+        "closing_test": "Bind END and EX1 applicable rows; measure joint minute batches, missing marks, future suffix, default-off, prepared cache and sealed resume.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-minute-boundaries.json",
+            "sha256": "c64aa9de3b308feba22d24fa88a2ef95756507ed27f6b11a8063cc795748d1fe"
+          }
+        ],
+        "group": 7,
+        "inherited_status": "BLOCKED_FULL_LOWER_BAR_PRODUCER",
+        "owner": "Endpoint/Q121 and data with OMA and RI",
+        "required_input": "Named exact producer and public route, calendar, trade/mark/index/FX/liability and known/availability roles, source/licensing, feedback and state lifetime, explicit workload and candidate receipt."
+      },
+      {
+        "closing_test": "Same admitted workload, population and output at phase-appropriate cold/prepared and end-to-end budgets, with RSS and counters.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json",
+            "sha256": "bf6b677eba7eedbcf668abbc5255bfd7d32626e63edc8cf1c86d902049940a96"
+          }
+        ],
+        "group": 8,
+        "inherited_status": "BLOCKED_REPRESENTATIVE_WORKLOAD_ENVELOPE",
+        "owner": "Endpoint/WFO with RI and OMA",
+        "required_input": "Owner-bound representative workload, methods/modes and prepared/fresh schedule, data and retention, gates for representative opt-in, seeds, metric/telemetry and runtime caps; separate authority as needed for any enlarged replay or optimizer."
+      },
+      {
+        "available": "Frozen tape and exact current QuantBT-side results. Comparator wheel/RECORD/ELF, license disposition and reviewer authorization remain due.",
+        "closing_test": "Feed the same in-budget validated synthetic tape to both named matching owners and retain statuses, physical fill, receipt clock, fee/position/wallet and first difference. Establish rules actually common prospectively.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+            "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+          }
+        ],
+        "group": 9,
+        "inherited_status": "BLOCKED_EXACT_COMPARATOR_AND_REVIEW",
+        "owner": "Comparator/license custodian, Q121 and independent reviewer",
+        "required_input": "Exact upstream source or released source identity, original third-party wheel bytes and SHA, ELF/RECORD and toolchain/dependencies, license review and explicit OMA differential permission, independent reviewer."
+      },
+      {
+        "available": "Exact /122 restore and native evidence, separate RI /141 receipt for early policy delta. Exact-candidate and signed cash approvals remain due.",
+        "closing_test": "Verify local patch adoption/compatibility, admitted signed native currency membership and dated cutoff and exact reader failure modes, preserve ABI, checkpoint and rollback. Seal independent disposition.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-reader-cutoffs.json",
+            "sha256": "b6660945092e177826922f38fac525e702f79199edc1f1ba8452f4c94f83dd7f"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-exact-rollback.json",
+            "sha256": "ad1c9bc499ddac571b54b5c7aacbe5339d6323330ecf6e7ac35682539c8b3ca7"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-int06-pol04.json",
+            "sha256": "fa80d1e64f3b193317492c61510cb8f6ddf4e52912773fa0ae269bc3e8c850ba"
+          }
+        ],
+        "group": 10,
+        "inherited_status": "BLOCKED_OWNER_ADOPTION_NATIVE_CASH_AND_REVIEW",
+        "owner": "Q121, RI/APF, OMA and independent reviewer",
+        "required_input": "Q121 adoption decision for exact local ingress guard, RI/APF authority and typed native cash reader scope with signed registered membership/cutoff, independent reviewer scoped to the composed candidate. Any successor needs exact approval."
+      }
+    ],
+    "work_packages": {
+      "W1": {
+        "disposition": "Independent literal and fault-detection witnesses in their executed scopes. Exact third-party Nautilus differential waits for its admitted artifact and reviewer.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+            "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+            "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+            "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+          }
+        ]
+      },
+      "W2": {
+        "disposition": "Dated modeled policy, bounded pilots and ledger traces. Original, venue-exact account, native slot, settlement and same-capital scope gates remain.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-venue-policy-runtime.json",
+            "sha256": "e51757eb471192413235f9c96d63102d26e2e6f5c4e9fa7a09343565c51a1123"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-int06-pol04.json",
+            "sha256": "fa80d1e64f3b193317492c61510cb8f6ddf4e52912773fa0ae269bc3e8c850ba"
+          },
+          {
+            "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+            "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef"
+          }
+        ]
+      },
+      "W3": {
+        "disposition": "Named cold/continuation and measured fixed workload routes. Representative workload envelope remains open.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json",
+            "sha256": "bf6b677eba7eedbcf668abbc5255bfd7d32626e63edc8cf1c86d902049940a96"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+            "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+          }
+        ]
+      },
+      "W4": {
+        "disposition": "Exact package, origin, API compatibility and named predecessor archive run. Independent review of these artifacts remains.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-installed-compatibility.json",
+            "sha256": "015805e7d51713510bd989d924fd38b7e0d88662e4d36406e6915589e78927c0"
+          }
+        ]
+      },
+      "W5": {
+        "disposition": "Actual compatible rollback and native reader rejection witnesses. Q121 adoption and signed RI/APF native cash scope remain.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-exact-rollback.json",
+            "sha256": "ad1c9bc499ddac571b54b5c7aacbe5339d6323330ecf6e7ac35682539c8b3ca7"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-reader-cutoffs.json",
+            "sha256": "b6660945092e177826922f38fac525e702f79199edc1f1ba8452f4c94f83dd7f"
+          }
+        ]
+      },
+      "W6": {
+        "disposition": "Finite execution and fixed-fact branches qualified locally. Full lower-bar producer, feedback and finalized observation reader remain.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-minute-boundaries.json",
+            "sha256": "c64aa9de3b308feba22d24fa88a2ef95756507ed27f6b11a8063cc795748d1fe"
+          }
+        ]
+      },
+      "W7": {
+        "disposition": "27 checklist dispositions, exact sample map, owner gates and candidate custody. Reviewer evidence remains open.",
+        "evidence": [
+          {
+            "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+            "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+          },
+          {
+            "path": "docs/upgrades/oma/oma-12-current-installed-compatibility.json",
+            "sha256": "015805e7d51713510bd989d924fd38b7e0d88662e4d36406e6915589e78927c0"
+          }
+        ]
+      }
+    }
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "local_tests": {
+    "cases_by_path": {
+      "tests/packages_q12111/test_oma_package_contention.py": 9,
+      "tests/q12116/test_oma_actual_fill_bracket.py": 9,
+      "tests/q12116/test_oma_dynamic_grid_ladder.py": 12,
+      "tests/q12116/test_oma_risk_actions.py": 9,
+      "tests/q12116/test_oma_risk_recovery.py": 13
+    },
+    "cases_per_role": 52,
+    "nonoverlapping_vs_prior": 52,
+    "requirements": {
+      "OMA:INT-04": {
+        "combined_exact_cases": 4,
+        "current_selected_cases": [
+          "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+          "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[parent_terminal_with_fill-10]",
+          "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis",
+          "tests/q12116/test_oma_actual_fill_bracket.py::test_rejected_stop_preserves_the_live_profit_order_and_unprotected_lots"
+        ],
+        "disposition": "SCOPED_RUNTIME_WITNESS",
+        "historically_tagged_cases": 4,
+        "owner": "OMA-06/08/09/10 and Q121 order lifecycle"
+      },
+      "OMA:INT-08": {
+        "combined_exact_cases": 3,
+        "current_selected_cases": [
+          "tests/q12116/test_oma_risk_recovery.py::test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt",
+          "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]",
+          "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]"
+        ],
+        "disposition": "SCOPED_RUNTIME_WITNESS",
+        "historically_tagged_cases": 3,
+        "owner": "OMA-03/05/09/10 and Q121 risk recovery"
+      },
+      "OMA:LIQ-06": {
+        "combined_exact_cases": 3,
+        "current_selected_cases": [
+          "tests/q12116/test_oma_risk_actions.py::test_unfunded_actual_close_preserves_cash_position_and_fees",
+          "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]",
+          "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]"
+        ],
+        "disposition": "AUTHORITY_OPEN",
+        "historically_tagged_cases": 3,
+        "owner": "OMA-10 and Q121 risk/settlement owner"
+      },
+      "OMA:PAK-06": {
+        "combined_exact_cases": 3,
+        "current_selected_cases": [
+          "tests/packages_q12111/test_oma_package_contention.py::test_modeled_spread_matches_six_to_three_and_retains_parent_remainder"
+        ],
+        "disposition": "AUTHORITY_OPEN",
+        "historically_tagged_cases": 3,
+        "owner": "OMA-09 and Q121 package/settlement owner"
+      },
+      "OMA:PAK-08": {
+        "combined_exact_cases": 11,
+        "current_selected_cases": [],
+        "disposition": "AUTHORITY_OPEN",
+        "historically_tagged_cases": 11,
+        "owner": "OMA-09 and Q121 package/settlement owner"
+      },
+      "OMA:VAL-04": {
+        "combined_exact_cases": 2,
+        "current_selected_cases": [
+          "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+          "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+        ],
+        "disposition": "SCOPED_RUNTIME_WITNESS",
+        "historically_tagged_cases": 2,
+        "owner": "OMA and exact independent reviewer"
+      }
+    },
+    "roster_sha256": "e850670df990b77dc5b941d198404fa7ea10b6c13b71a25c34b20164cfb5b5fe",
+    "union_distinct_each": 1349
+  },
+  "local_xml": {
+    "direct": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/direct-pilot.xml",
+      "sha256": "972fe861724745c4807b85000203b0b2f53aae54d1d641640b68560abf9ec97c"
+    },
+    "rebuilt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/rebuilt-pilot.xml",
+      "sha256": "7b00e59e4e0d6c8c5a6bad40908adcddbe1462705bff5dedbf4347c94d9d75f6"
+    },
+    "source": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/source-pilot.xml",
+      "sha256": "fb5d7157f8166c61c1ef927e652c0e1d06f1220882e1747674162376c9a7d2cb"
+    }
+  },
+  "peer_checkpoint": {
+    "adoption": {
+      "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/q121-adoption.json",
+      "sha256": "7c48905f1cf854a030ca133b79a343dd3e683210b26e5416415de577f9fa5d5c"
+    },
+    "adoption_status": "Q121_OWNER_ADOPTION_PENDING",
+    "joint_143": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+    "peer_scope": "Current exact candidate remains on approved /122. Joint /143 installed ingress witness and Q121 production adoption have separate provenance.",
+    "q121": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+    "ri": "0b15083877378717804ed5bff5f1e1676533172d"
+  },
+  "schema": "quantbt.oma.current-pilot-portfolio-risk.v1",
+  "status": "EXACT_MODELED_WITNESSES_PASS_MANDATORY_OWNER_GATES_OPEN",
+  "trace_evidence": {
+    "package": {
+      "predecessor": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/direct-trace.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/rebuilt-trace.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/source-trace.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        }
+      },
+      "roles": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/package-direct.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/package-rebuilt.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/package-source.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        }
+      }
+    },
+    "risk": {
+      "predecessor": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/direct-terminal-trace.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/rebuilt-terminal-trace.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/source-terminal-trace.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        }
+      },
+      "roles": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/risk-direct.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/risk-rebuilt.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-61/risk-source.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        }
+      }
+    }
+  },
+  "utc": "2026-12-01T16:37:40.661796+00:00"
+}

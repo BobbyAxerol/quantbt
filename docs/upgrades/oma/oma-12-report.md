@@ -1281,3 +1281,42 @@ protected paths and retained the first source attempt. Removing three
 exact scratch paths observed 113,373,184 additional free bytes and
 1,880 free inodes. The operational inventory now covers 86 receipts.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-60/cleanup.json)
+
+## Final-candidate pilot, shared portfolio and distressed-account witnesses
+
+**Goal and scope.** Bind the previously registered OMA-09/10 terminal
+traces and the bounded Grid, actual-fill bracket and recovery tests to
+the final candidate `4b5be4d`. The approved producer is
+`/122 fd80034` and the RI pin is `4f4d388`. The named predecessor
+fixtures and their `/112` phase receipts stay in custody.
+[W2 and registered validation requirements](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Exact role and exit audit](oma-12-current-pilot-portfolio-risk.json)
+
+| Guide | Exact route and owner | Clock, capability and local exit | Required owner evidence |
+| --- | --- | --- | --- |
+| OMA:VAL-04, INT-04 | Public modeled Grid and actual-fill bracket routes. OMA owns the pilot and Q121 owns the matched order lifecycle. | The registered Grid counts funds held through effective cancellation. The bracket uses the 40 actually filled entry lots, closes only the due target, handles late fill during cancellation and preserves protection when the replacement is refused. | Original strategy and data authority and any exact venue-native lifecycle claim. |
+| OMA:PAK-06/08 | Public shared cash and package execution. Q121 owns reservations, execution and settlement. | All roles reproduce the predecessor trace byte for byte. Two packages fill 5,000 lots each from 20,000 quote counts. The third fails for insufficient currency. The cancel-effective cash-cap trace and the exclusive campaign ownership refusal are retained. The modeled partial six-to-three ratio also passes. | Exact firm quote, execution and settlement finality plus the separately authorized shared Original replay. |
+| OMA:INT-08, LIQ-06 | Q121 native maintenance, liquidation and complete account ledger, observed through the public OMA route. | The two cancellations become effective at 9 and 14, with receipts at 12 and 17. Free margin follows 10, −100, −20, −20, 10. Limited depth closes four of ten lots. An unfunded or zero-depth close leaves positions and fees unchanged. The haircut control retains the distinct recalled debt and residual deficit. | Exact takeover, forced conversion or repayment, and other special settlement channels. |
+
+Source and both installed roles pass all 52 selected cases. Every
+case adds a distinct ID to the earlier exact roster, for 1,349 passing
+case IDs per role. The combined rosters match registered examples for
+147 of the 188 guide rows, up from 127. The audit preserves each row's
+disposition, including the 23 awaiting authority. The 12 serial
+subprocesses record 81.51 seconds of wall time and 215,199,744 bytes
+maximum observed RSS.
+
+**Five-phase audit.** OMA-09, OMA-10 and OMA-11 have scoped local
+handoff receipts on `/112`. Their full claims remain open where
+owner inputs are missing. OMA-12 has installed evidence on the exact
+`/122` candidate and formal review pending. The resource phase is
+complete for the 87 executed lanes. The audit binds W1–W7 and all
+ten owner groups to their current evidence and remaining closing
+tests. The checked Q121/RI checkpoint still records the `/143`
+expiry adoption decision as pending on the producer side.
+[Owner decisions, W1–W7 and phase receipts](oma-12-current-pilot-portfolio-risk.json)
+
+**Cleanup.** Host verification checked 185 processes and 178
+protected paths. The three exact scratch removals observed
+113,410,048 additional free bytes and 1,886 free inodes.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-61/cleanup.json)
