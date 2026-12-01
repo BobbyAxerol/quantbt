@@ -73087,6 +73087,32 @@ integrated successor and RI-F retain their owner gates. Zero RI-F looks.
 [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p12-q121-145-native-lifecycle"></a>
+**Phase 12 Q121 /145 native lifecycle.** The five local steps are
+complete on `e76a513` with Q121 `2a6508f`. Composed the
+recorded expiry authority, historical funding and scoped OMA quota and
+maintenance policies. The three common files merge cleanly. Source
+passes 30 selected tests and each independent installed role passes
+the same 300 tests and restores ten sealed packets. Expiry ingress
+refuses before native, and RI/APF readback preserves cutoffs and client
+delivery clocks. Custody reaches 544,803 paths through /145. The Q121
+adoption, original evidence and custody, broader reactive/scientific
+qualification, RI-F and all 29 final delivery signoffs retain their
+owner gates. This local phase needs no additional acceptance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-q121-145-native-lifecycle.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-q121-145-native-lifecycle.json) ·
+[RI guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-review-register-145-native-lifecycle"></a>
+**Phase 12 /145 delivery register.** Step 58 verifies 216 requirements,
+317 evidence entries and 3,064 exact assertions. Three scoped entries
+cover installed native lifecycle, RI/APF receipt cutoffs and inherited
+custody through Q121 /145. The qualified local candidate is
+`e76a513`. All 29 final signoffs remain open, with zero
+RI-F looks. Full owner gates stay recorded below.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -73116,7 +73142,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json)
 
 ##### Approval and evidence checkpoint
 

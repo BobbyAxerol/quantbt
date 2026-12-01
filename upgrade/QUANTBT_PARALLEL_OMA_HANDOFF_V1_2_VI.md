@@ -1,5 +1,15 @@
 # Bàn giao song song QuantBT Q121, RI và OMA V1.2
 
+**Checkpoint tích hợp /145.** Candidate `e76a513` trên
+`feat/ri-oma-q121-145-expiry` kế thừa Q121 `2a6508f`. Các bản cài
+trực tiếp và dựng từ sdist đều qua 300 ca, khôi phục 10 checkpoint và
+xác minh cutoff expiry. Q121 sở hữu ingress, state lifecycle và receipt
+clocks. OMA giữ quota và maintenance đã tích hợp trong candidate. RI
+sở hữu kiểm chứng cutoff và đọc kết quả. Gate tiếp nhận bản vá trên nhánh
+Q121, dữ liệu gốc, custody, RI-F và phát hành đang mở.
+[Kế hoạch /145](implement.md#ri-full-closure-p12-q121-145-native-lifecycle) ·
+[Báo cáo /145](../docs/upgrades/ri/ri-full-closure-p12-q121-145-native-lifecycle.md)
+
 **Checkpoint tích hợp /143.** Nhánh `feat/ri-oma-q121-143-expiry`
 ở `upgrade/local/ri-oma-q121-143-expiry` đã kiểm `17e890f` trên Q121
 `68451fe`. Cả hai bản cài từ chối đủ các đầu vào thiếu authority trước
