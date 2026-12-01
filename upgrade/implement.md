@@ -62320,8 +62320,12 @@ result provenance.
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Status.** `APPROVED / WAITING_DEPENDENCIES`. Apply the listed source, profile
-and independent-review gates to each qualifying lane.
+**Status.** `APPROVED / LOCAL_COMPOSITION_IN_PROGRESS`. The sealed OMA-11
+local comparator, exact Q121 `/122` and authorized RI reader source have been
+composed in the detached candidate `37eb072`. Checkpoint codec, runtime,
+profile and independent-review gates remain open.
+[OMA-12 journal](../docs/upgrades/oma/oma-12-report.md) ·
+[Source composition receipt](../docs/upgrades/oma/oma-12-source-composition.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)

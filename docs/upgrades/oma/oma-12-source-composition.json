@@ -1,0 +1,232 @@
+{
+  "checkpoint": {
+    "compatibility": "UNVERIFIED",
+    "oma_serialized_index_transition": {
+      "ConfigureCampaignEntrySlots": [
+        51,
+        56
+      ],
+      "ConfigurePackagesBudgeted": [
+        52,
+        57
+      ],
+      "ConfigureSyntheticDepthStp": [
+        50,
+        55
+      ]
+    },
+    "q121_serialized_indices": {
+      "ImportCashReceiptsV1": 52,
+      "ImportProductReceiptsV1": 51,
+      "ImportTerminalOrderReceiptsV1": 53,
+      "ImportWorkingOrdersV1": 54,
+      "ObservedCorrectionBatch": 50
+    },
+    "required_test": [
+      "Q121 /122 detached working-order and pending receipt restore",
+      "OMA /112 cross-generation refusal before checkpoint publication and exact predecessor rollback",
+      "Composed same-generation retention, restore and action provenance"
+    ]
+  },
+  "cleanup_status": "DETACHED_SOURCE_RETAINED_AS_ACTIVE_CANDIDATE",
+  "expected_hardening": {
+    "issue": "Bare financial component with retirement but missing order/risk authority can bypass Python preflight.",
+    "known_owner_receipt": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json",
+    "next_test": "Actual candidate bare and typed/mapping refusal matrix across isolated and pooled-cross, with valid retirement and legacy expiry controls.",
+    "owner": "Q121 producer",
+    "source_symbol": "src/quantbt/core/financial_replay.py:native_financial_module"
+  },
+  "git_source_diff_check": "PASS_FOR_BOTH_LOCAL_COMMITS",
+  "guide_hashes": {
+    "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "isolated_head": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+  "isolated_tree": "9287eaacaad0df2b7b9ae738d313daafc6fea5e4",
+  "native_build": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/admission.json",
+      "sha256": "901b1750634691b192b77fbee17771943c1f3ada80307983ca0b65773bb23242"
+    },
+    "build_log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/native.log",
+      "sha256": "adac5bda2c8a27fa62e9f46966697a1823e9739718557a61d496b011775dd4ff"
+    },
+    "candidate_artifact": {
+      "baseline": {
+        "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+      },
+      "candidate_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+      "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/cleanup.json",
+      "sha256": "c6d5a333ed99bcb0b543c98b2bd467d350c66429ba97ed12fbaaa366dc51d019"
+    },
+    "observed_free_bytes_delta": 301088768,
+    "protected_files": 591,
+    "resource_receipt": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/maturin",
+        "build",
+        "--manifest-path",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/native_event/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--profile",
+        "dev",
+        "--interpreter",
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "--compatibility",
+        "linux",
+        "--strip",
+        "--out",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/scratch/wheel"
+      ],
+      "elapsed_seconds": 115.062,
+      "exit_code": 0,
+      "peak_disk_bytes": 337104896,
+      "peak_rss_bytes": 1431597056,
+      "termination": null
+    }
+  },
+  "ordered_parents": [
+    {
+      "commit": "633a892e29faab741575dab0e6e7040fc956b82b",
+      "parents": [
+        "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "5bb9f963905fd9944cb465584154ee9b66d4a699"
+      ],
+      "tree": "db9fdc50220d2f097a5ba42bcd41c53847d00554"
+    },
+    {
+      "commit": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+      "parents": [
+        "633a892e29faab741575dab0e6e7040fc956b82b",
+        "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+      ],
+      "tree": "9287eaacaad0df2b7b9ae738d313daafc6fea5e4"
+    }
+  ],
+  "phase": "OMA-12",
+  "pins": {
+    "oma": {
+      "commit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "tree": "454810bbe4190cc4321e325277a90e2f41648322"
+    },
+    "q121": {
+      "commit": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "tree": "5b09ca5044e3bc7bc52f48ad64cefa745a4d9c72"
+    },
+    "ri": {
+      "commit": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+      "tree": "10ac730541d8a7d9f856419d6b368d0abc39b85a"
+    }
+  },
+  "producer_and_reader_branch_heads_observed_only": {
+    "Q121": "102d9ca83092a3ccbfe94d9af09297339c5656de",
+    "RI": "9888348b306759a7049a4149734f43f890c40dc4"
+  },
+  "proof": [
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/admission.json",
+      "sha256": "ad27c4bca015bf5eb431cdd8ff1a2b9afdf79c2e25e04b9fce176815f9795745"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/detached-checkout.log",
+      "sha256": "36c7ab66c76f8ac246cafdc7c15e8f3b4fd1c599f521e89510b769f47ef54945"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/compose-q121-oma.log",
+      "sha256": "20f30f877e2795b6c27bab8fd05a549a23ed7a07eb3a857c52db2bc94dbcd116"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/producer-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/producer-commit.txt",
+      "sha256": "fdb74a7bea3966bace7e516b91806103f88e93160bf16d71520ce167e7240023"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/producer-resolution.json",
+      "sha256": "b3dce882bca3d3949954d87f0768b1282d90e02901d95ced77d467ce2c4403cd"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/compose-ri.log",
+      "sha256": "93cf21f0ec56cf91e01b2287a46a670b3a9ffe9a2248ca25ab20c78929074b40"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/reader-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/reader-resolution.json",
+      "sha256": "37a1b87329538f29d8416693cbc073d810eb993b446137da34dfa357e01cee2c"
+    },
+    {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/composed-commit.txt",
+      "sha256": "5ac61d79b4b569b8de3f7ac34d2d0505127aed545acc835fc283bfd095c569b9"
+    }
+  ],
+  "q121_runtime_conflicts": {
+    "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": {
+      "index_stages": {
+        "1": "58efe57d72ab3654914d12a75d537a8341bfdf3b1855bc1006fa49113d83c0dd",
+        "2": "e78f4c3e72d83e86f99a538a4846ba242baf60f1f8b95f6a0d26994e426d9db2",
+        "3": "a39fd7b46a632ee2d8dbfd139826d91468c8c5474af66bcc152552ecbc413f31"
+      },
+      "preimage_sha256": "9b796d18c7f46de94999a76a36ccac10ffeb635f94ab82d75686fb10646fd9e9",
+      "resolved_sha256": "8e6a11327cc45ed8151677804a642af0c44942ee09499584d2dfa8beb507addb"
+    },
+    "src/quantbt/core/financial_transport.py": {
+      "index_stages": {
+        "1": "6f50f700d4cd7ed252c4320672968ae96c376c6c03a7d06508c880619a789ac4",
+        "2": "ad93afd747e7689f0e63b29f7ac2640f6f430f880d0d2a04ff8333fb43218072",
+        "3": "59808d68dcdfe259bd2b5be104047c01df7a8f48a0c2154c0e9651fb4d59d69e"
+      },
+      "preimage_sha256": "099ddb1d69539eee0e29dddb8866a349c2005c158a4a5e134ff8e45fcfe3b00b",
+      "resolved_sha256": "638fbc4a40b9b973737ee5ff921260a65c95a8eda389fd423a4085f2f0c03a47"
+    },
+    "src/quantbt/core/order_execution.py": {
+      "index_stages": {
+        "1": "28082fbdbb952595cece646b3469148ea2cc2a171583ed41f478eff184db61c5",
+        "2": "ff124f3f1c3ba44e60490070aecd6ca3ce41b6de9793b3a3fd9db0560f74ad49",
+        "3": "47e9909ab1f7abe79195475c271a28aea8d8394afe781bf63c113e449162c812"
+      },
+      "preimage_sha256": "2bdcae9bdd9ab22c60f23ba8e1f3a3f1be6f97db570f5b7345537da7e3e580af",
+      "resolved_sha256": "92d91db9d72d22f7f29c28794944bdba191cf74183f1cbfd40ed01ca5f07c733"
+    }
+  },
+  "reader_python_compile_count": 90,
+  "ri_document_conflicts": {
+    ".gitattributes": {
+      "index_stages": {
+        "1": "62d88d03aeac39d6226e13de417b8f6c1f16c1a6ddfce96bb6f56af9000339c6",
+        "2": "24bb38ba2198450f075ef40bf9c9972400d4e62f9f525f25fbdf34f1408d8d69",
+        "3": "f1d19fed1d169c6932d85769e4a07804a09095980514923570e6d6e61bb05bf8"
+      },
+      "preimage_sha256": "0b90848fcfc4c009ad0cdccefd9456bf02eae90b9428dc59d321509d26299610",
+      "resolved_sha256": "448f2a2e6954b176777ac102d68156b4a274b320f2b4e94402dbd7c881122c14"
+    },
+    "upgrade/implement.md": {
+      "index_stages": {
+        "1": "38dbaeffb75ef46a7c8a4aa425e84be14965b677e8b3197ecf6ab781588b947f",
+        "2": "5e5c57ed5ff68944b2f32878e2bb0c90a01c3388d4f494126d11b4e8bbc32745",
+        "3": "c175320abe9de9aa4c9c70b4eff1a8084f9cccec98582ea06576e2e685830877"
+      },
+      "preimage_sha256": "91259de9ec9c7a2a629179f1135a8c05e26cd4087948ef5f5b59f4bd35973321",
+      "resolved_sha256": "e6eb61500fe1babb34ec227857201ec23316cf972d84af34c383ee3ab182fb8b"
+    }
+  },
+  "schema": "quantbt.oma.phase12.source-composition.v1",
+  "status": "PINNED_SOURCE_AND_NATIVE_BUILT_RUNTIME_AND_INDEPENDENT_VALIDATION_OPEN",
+  "unified_plan_explicit_anchors": 342,
+  "worktree": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate"
+}

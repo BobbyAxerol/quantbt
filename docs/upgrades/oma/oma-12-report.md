@@ -1,0 +1,46 @@
+# OMA-12 — Independent review and integrated qualification
+
+Local source composition uses OMA-11 `5bb9f963905fd9944cb465584154ee9b66d4a699`,
+Q121 `/122` `fd80034017df2cdc9c6a6cc721689429118810aa`, and RI
+`4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5`. The detached candidate is
+`37eb0729817cfe785ff4d8010108238a4436fb0f`, tree
+`9287eaacaad0df2b7b9ae738d313daafc6fea5e4`. The original OMA `/112` worktree and
+the Q121 and RI worktrees retain their own branch state.
+[Source composition receipt](oma-12-source-composition.json) ·
+[OMA-11 local baseline](oma-11-closeout.json) ·
+[Approved scope and budgets](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
+
+Three conflicts in order action serialization, financial transport and order
+bundle validation required a combined resolution. The candidate keeps Q121
+`/122` action indices 50–54. OMA's local synthetic depth/STP, campaign and
+package cash-budget variants occupy 55–57 on this candidate. Integrated
+checkpoint compatibility remains open. The next runtime witness must exercise
+Q121 `/122` working-order/receipt custody, OMA `/112` cross-generation refusal
+and exact predecessor rollback, and same-generation restore on the new pair.
+
+The second composition preserves both guide attributes and both plan sections.
+Three exact guide hashes, 342 explicit anchors and syntax of 90 changed RI
+Python files were checked. The unified plan stays in the detached source
+alongside the primary branch's ongoing journal. The candidate awaits source
+and two installed role evidence, signed RI/APF readback, mandatory profile
+authority and independent review.
+
+| Guide scope | Owner and remaining proof |
+| --- | --- |
+| W4/W5 · VAL-08, INT-12, SDK-16 | Q121, OMA and RI bind wheels to the exact composed source, run the dependency test graph and record descriptor, origin and receipt lineage. |
+| W3/W5 · VAL-05, group 10 | Q121 owns durable working-order transport. Reproduce the bare expiry authority behavior and verify valid, legacy and missing-input controls. Confirm hold, deadline, signed receipt clocks and rollback on exact matching artifacts. |
+| W1/W2/W6/W7 | OMA qualifies compatible synthetic scopes. Venue/data, Nautilus and independent reviewer authority remain in the goal register. |
+
+The detached checkout is active staging in the approved evidence root.
+It remains protected until admitted runtime and artifact lanes finish and
+the cleanup inventory can re-create the exact source from retained Git objects.
+
+## Offline native build
+
+The composed tree built native wheel `babc50d1…908582`, ELF
+`32fc9e08…1a582d`, in 115.062 seconds with one build job. Peak RSS was
+1,431,597,056 bytes and peak scratch was 337,104,896 bytes. Host-reviewed
+cleanup removed the four named build scratch directories, verified 591
+protected files and observed 301,088,768 additional free bytes. Runtime origin
+and installed core/native qualification are separate lanes.
+[Native build, wheel and cleanup receipt](oma-12-source-composition.json)
