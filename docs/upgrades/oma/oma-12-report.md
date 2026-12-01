@@ -566,3 +566,38 @@ Cleanup verified 35 protected paths and observed 141,619,200 bytes and
 3,577 inodes returned. The proof covers the modeled `CancelAll` policy.
 Dated venue policy and independent review remain with their owners.
 [POL-04 raw traces, literal oracle and cleanup](oma-12-pol04-definition-transition.json)
+
+## SRC-05 frozen issue export and installed regressions
+
+Seven embedded issue records in the pinned Q121 guide match the owner
+register by export hash, canonical record hash, body hash, state and
+comment count. The standalone export digest remains a reported value.
+The embedded record for issue 72 has a title and no body. The first
+verifier treated an integer comment count as a collection. The corrected
+verifier uses the recorded integer and retains the first failure.
+
+All 145 cases pass on each exact source, direct and sdist-built role with
+zero skips. The issue roster includes 19 lifecycle cases for 30, 66
+portfolio cases for 41, 12 funding cases for 68, 16 debt cases for 69,
+10 triangle cases for 70, 15 receipt and four joint risk cases for 71,
+and three APF cases for 72. Each has exact passing node IDs and XML.
+The existing mocked Nautilus payload case and modeled OHLCV assumptions
+retain their original scope. The preserved warnings also record the
+legacy slippage conversion and static DCA protection limit. This run
+detected no failing fixture assertion. The owner register retains the
+historical observations, unavailable original inputs and status in the
+supplied export.
+
+Cleanup verified 55 paths, including the exported verifier and fixture
+receipts, and observed 156,688,384 bytes and 3,800 inodes returned.
+[Frozen issue readback and exact regressions](oma-12-src05-frozen-issue-regressions.json)
+
+The two remaining closing-test rows have distinct owner inputs. RES-03
+requires qualified potential-credit eligibility, an explicit native
+quota reservation and release policy, and the alternate actual draw
+trace. MAR-07 requires a dated margin schedule and native tier/deduction
+admission. The current gross reducer applies one rate, floor and add-on.
+Its collateral haircut tiers have a separate scope. The ten owner gap
+groups and independent acceptance remain open wherever their inputs are
+still due.
+[Complete acceptance register](oma-12-acceptance-register.json)

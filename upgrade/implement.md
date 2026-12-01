@@ -62629,6 +62629,25 @@ at eight cutoffs. Cleanup verified 35 protected paths and observed
 141,619,200 bytes freed. Dated venue authority remains in group 2.
 [Exact POL-04 model evidence](../docs/upgrades/oma/oma-12-pol04-definition-transition.json)
 
+**SRC-05 frozen issue regression.** Seven embedded issue records match
+the Q121 owner hashes and supplied status. The exact OMA-12 source,
+direct and rebuilt roles each pass 145 public/legacy cases over eight
+issue scopes, with zero skips. Preserve the body-null APF record, the
+first comment-count verifier error, the mocked external adapter scope
+and the named OHLCV/DCA and slippage warnings. Cleanup verified 55
+protected paths and observed 156,688,384 bytes freed. Original inputs,
+dated venue calibration and independent acceptance keep their own gates.
+[Frozen issue and installed test roster](../docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json)
+
+RES-03 needs owner-approved potential-credit reservation/release and its
+actual draw alternative. The resource view flags potential credit
+unavailable without the qualified policy. MAR-07 needs the dated margin
+schedule and native tier/deduction producer; the existing gross profile
+has one maintenance rate, floor and add-on. OMA policy, Q121 resource and
+margin owners and the dated venue/data owner retain the corresponding
+closing tests.
+[Requirement and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.
