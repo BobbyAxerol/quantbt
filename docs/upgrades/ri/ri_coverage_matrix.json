@@ -7519,6 +7519,125 @@
         "new_financial_executions": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "q121-129-ri-direct-claim-correction-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.json",
+      "receipt_sha256": "d0643615c82aa497b8e326978bafc73c2b9d5bfca67a7a4f2a9ac2afd7a0740c",
+      "receipt_commit": "efa7b0727f42d44119abfec636c6fc7ceec086d4",
+      "source_artifact_pins": {
+        "q121": "a85dfe040a0f2481ff52554eab58925e77985329",
+        "native_elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+        "owner_result_sha256": "7133b41a94046c06c06fe6dae09318aba43ea8c52b3dddc41f5cecaf7820a585"
+      },
+      "path": "Original Q121 direct expiry-claim corrections across audited native owners",
+      "contract_profile": "Isolated and pooled cross, claim payment, signed FX funding and prior refusal",
+      "data_role": "Retained original producer checks, signed outcomes and cold checkpoints",
+      "oracle": "Verify corrected claim postings and client clocks across the exact native restore.",
+      "observed": "The 230-case roster retains the /128 regression with its two installed FX controls.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 132,
+        "tests.focused-final.passed": 13,
+        "tests.direct-wheel.passed": 230,
+        "stored_packets": 8,
+        "restored.pooled-new-payable.net": -2,
+        "restored.isolated-pending-receivable.net": -2,
+        "restored.pooled-pending-foreign-payable.net": 200,
+        "restored.pooled-pending-foreign-payable.final_receives": [
+          32,
+          32
+        ],
+        "raw_opening_scope_closed": true,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-129-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json",
+      "receipt_sha256": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+      "receipt_commit": "2eceddb75aae7be9f3622c85ee1f251969343852",
+      "source_artifact_pins": {
+        "q121": "a85dfe040a0f2481ff52554eab58925e77985329",
+        "projected_sha256": "aab019690ed155e26f129a2f78158fcfe7b0f53b87955561cd0bd8286af68b5e",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI metadata projection through the exact /129 owner delta",
+      "contract_profile": "Sealed /124 index with local overlays and owner-retained /129 inventory",
+      "data_role": "Read-only path and digest metadata",
+      "oracle": "Compare Git preimages, verified retained bytes and original gap digests.",
+      "observed": "The 543,004-path projection contains no events on original gaps.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 543004,
+        "preceding_index_paths": 542892,
+        "overlay_layer.added": 112,
+        "overlay_layer.changed": 21,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 132,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-129-ri-installed-direct-claim-correction": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.json",
+      "receipt_sha256": "9e6e846d6e5e8a4d4504104e0bcca5fcfe0a37029bb85f8f6fd21479fa6bbc18",
+      "receipt_commit": "c495349d33adde9cd32d2e489c14bbd0ec2313c9",
+      "source_artifact_pins": {
+        "q121": "a85dfe040a0f2481ff52554eab58925e77985329",
+        "candidate": "d00f13429292958e525889408d1dc105d6e04f7b",
+        "native_elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+        "core_wheel_sha256": "2f80723cc033a5a66563b8829d4716521bcc1351ab380682fa610aed9cedcd15"
+      },
+      "path": "Exact installed reader and direct-correction receipt admission",
+      "contract_profile": "Q121 /129 package, two offline wheels and inherited native generations",
+      "data_role": "Retained read-only diagnostics and explicit pre-dispatch probes",
+      "oracle": "Preserve every reader case and require native correction authority before dispatch.",
+      "observed": "The /129 combinations admit the new claim authority. /128 admits plain direct corrections and refuses the new shape.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_DIRECT_CLAIM_CORRECTIONS_129_INSTALLED_OPEN_GATES",
+        "reader_cases_per_role": 281,
+        "inherited_cases": 281,
+        "fixture_files": 50,
+        "raw_opening_scope_closed": true,
+        "owner_wide_custody_open": true,
+        "authority_preflight_open": true,
+        "historical_source_profile_open": true,
+        "direct_claim_boundary_decisions": {
+          "ACCEPTED": 30,
+          "MISSING_NATIVE_CAPABILITY": 26
+        },
+        "direct_claim_adapter_decisions": {
+          "ADMITTED_BEFORE_FACTORY": 16,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 84,
+          "component.REFUSED": 28,
+          "mapping.REFUSED": 112,
+          "product.REFUSED": 112,
+          "typed.REFUSED": 112
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "cross_track_oma_binding_readback.combined_runtime_pending": true,
+        "cross_track_oma_binding_readback.oma11_local_roles": {
+          "source": 473,
+          "direct": 472,
+          "rebuilt": 472
+        },
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -10534,7 +10653,9 @@
         "q121-127-ri-position-receipt-handoff",
         "q121-127-ri-retained-custody-overlay",
         "q121-128-ri-direct-correction-handoff",
-        "q121-128-ri-retained-custody-overlay"
+        "q121-128-ri-retained-custody-overlay",
+        "q121-129-ri-direct-claim-correction-handoff",
+        "q121-129-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -11876,7 +11997,9 @@
         "q121-127-ri-position-receipt-handoff",
         "q121-127-ri-installed-position-receipts-and-response",
         "q121-128-ri-direct-correction-handoff",
-        "q121-128-ri-installed-direct-correction-and-checkpoint"
+        "q121-128-ri-installed-direct-correction-and-checkpoint",
+        "q121-129-ri-direct-claim-correction-handoff",
+        "q121-129-ri-installed-direct-claim-correction"
       ],
       "open_items": {
         "owners": [
@@ -13730,7 +13853,9 @@
         "q121-127-ri-position-receipt-handoff",
         "q121-127-ri-installed-position-receipts-and-response",
         "q121-128-ri-direct-correction-handoff",
-        "q121-128-ri-installed-direct-correction-and-checkpoint"
+        "q121-128-ri-installed-direct-correction-and-checkpoint",
+        "q121-129-ri-direct-claim-correction-handoff",
+        "q121-129-ri-installed-direct-claim-correction"
       ],
       "open_items": {
         "owners": [
@@ -14362,7 +14487,8 @@
         "ri-126-response-gather-bound-installed",
         "q121-127-ri-installed-position-receipts-and-response",
         "ri-127-confirmation-checkpoint-bound-installed",
-        "q121-128-ri-installed-direct-correction-and-checkpoint"
+        "q121-128-ri-installed-direct-correction-and-checkpoint",
+        "q121-129-ri-installed-direct-claim-correction"
       ],
       "open_items": {
         "owners": [
