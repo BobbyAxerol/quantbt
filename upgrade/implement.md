@@ -71379,6 +71379,16 @@ terminal authority, OMA the feedback profile and RI the cutoff readback.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-135"></a>
+**Phase 2 /135 retained custody projection.** Steps 9–10 reverify
+543,520 paths. The owner seal adds 137 paths and changes
+25 without removals, for 543,657 total. RI rechecks 156
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
