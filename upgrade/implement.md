@@ -62688,6 +62688,18 @@ POL-04 modeled rule-transition readback on all three candidate roles.
 Keep dated schedule, producer authority and independent review open.
 [Closing-test inputs and RI readback](../docs/upgrades/oma/oma-12-report.md#owner-inputs-for-res-03-and-mar-07)
 
+**Public policy source intake.** The maintainer approved official
+OKX and Binance public sources for modeled simulation. The dated
+manifest seals OKX's BTC and USDT loan ceilings and 99 BTC-USDT-SWAP
+cross tiers, plus 12 Binance BTCUSDT brackets from a dated exchange
+announcement. It records different borrow clocks, margin bases and
+deduction provenance for each venue. Exact arithmetic checks cover
+the held and released quota and the margin tier boundaries. Caller
+overrides use a new scoped policy revision with parent/source digests
+and effective and known times. Q121 native quota and tier binding,
+public-route closing tests and independent review are still due.
+[Source, simulation scope and override contract](../docs/upgrades/oma/oma-12-report.md#public-okx-and-binance-policy-snapshot)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.

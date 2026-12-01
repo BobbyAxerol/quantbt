@@ -683,6 +683,59 @@ oracle and the RI receipt. The audit created no scratch. Both producer
 closing tests and independent OMA-12 review remain open.
 [Closing-test journal](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-47/closing-tests.json)
 
+## Public OKX and Binance policy snapshot
+
+The maintainer authorized using public venue policies as the simulation
+reference on 2026-12-01 UTC. The manifest extends the recorded rule-provenance
+schema with source URLs, recording times, scope, units and hashes. It uses
+`current_policy_counterfactual` for observed published inputs when a historical
+run explicitly opts in. An historical-as-of run still requires coverage
+and known applicability at its decision cutoff.
+[Public policy snapshot](venue_profile_specs/okx-binance-public-2026-12-01.json) ·
+[SHA-256](venue_profile_specs/okx-binance-public-2026-12-01.json.sha256) ·
+[Source and arithmetic receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-49/policy-verification.json)
+
+For **RES-03**, OKX describes a pending order consuming the currency's
+potential borrowing quota and cancellation releasing that quota. In the
+published example, 1 BTC of equity backs a sell of 1.2 BTC and the remainder
+consumes 0.2 BTC of quota before draw. The public Lv1 general configuration
+recorded here gives reference ceilings of 175 BTC and 1,000,000 USDT.
+The USDT value comes from its explicit level/strategy row. Actual account
+capacity also depends on applicable tier, account and lending limits.
+Binance Margin documents actual borrowing on successful placement in its
+auto-borrow mode. Its API lets the caller choose repayment on cancellation
+for the applicable borrowed orders. Use each venue's own lifecycle and
+retain effective clocks and client receipts in the native closing test.
+[OKX borrowing rules](https://www.okx.com/en-gb/help/borrowing-and-repaying-in-multi-currency-and-portfolio-margin-account-modes) ·
+[OKX loan quota API](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-interest-rate-and-loan-quota) ·
+[Binance auto-borrow rules](https://www.binance.com/en/support/faq/detail/360032609851) ·
+[Binance margin order contract](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade)
+
+For **MAR-07**, the API returned 99 cross tiers for OKX BTC-USDT-SWAP.
+The first two tiers meet at 1,000 and 1,000.01 contracts, with rates of
+0.40% and 0.50% respectively. The instrument response pins 0.01 BTC
+per contract and a lot grid of 0.01 contracts. OKX's documented position
+requirement uses position value at the selected tier rate. Binance uses
+USDT notional and a maintenance deduction. The 12 Binance BTCUSDT brackets
+come from the dated 2025-08-19 announcement. Their simulated deductions
+are derived by continuity from the announced rates and bounds. The
+signed account API is the source for authenticated per-account brackets.
+[OKX tier rules](https://www.okx.com/help/v-tiered-maintenance-margin-ratio-rules) ·
+[Binance tier announcement](https://www.binance.com/en/support/announcement/detail/8e428625ebeb4cc7ae8678026846095c) ·
+[Binance formula](https://www.binance.com/en/support/faq/detail/b3c689c1f50a44cabb3a84e663b81d93) ·
+[Binance account bracket contract](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account)
+
+For a caller-supplied override, bind a new revision to its parent snapshot
+and exact scope, record effective and known times, and emit the resolved
+policy hash in run evidence. An override that changes a tier schedule
+supplies a coherent replacement with its own units and formula. This
+uses the existing venue-policy resolver as the intended entry point.
+The remaining runtime work is to bind pending credit quota and dynamic
+tier selection to the Q121 producer, then verify the documented override
+on the same public execution route. The arithmetic checks in the snapshot
+cover the source tables and boundary examples. Native closing tests and
+independent acceptance remain open.
+
 ## Read-only merge readiness after goal resume
 
 On 2026-12-01 UTC, the read-only audit rehashed the candidate artifacts,
