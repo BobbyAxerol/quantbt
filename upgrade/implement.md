@@ -71725,6 +71725,21 @@ reclaims 298,184,704 tmpfs bytes and leaves zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.json)
 
+<a id="ri-full-closure-p12-review-register-138-physical-depth-policy"></a>
+**Phase 12 /138 physical drawdown delivery register.** Step 58 binds
+the corrected APF adapter and current wheels to 216 guide rows, 291
+evidence entries and 2,782 exact assertions. The producer reducer
+and consumer policy have distinct source bindings. The strict-mode
+physical drawdown debt is corrected in its reader scope, with 94
+source cases and 287 per composed role. The 210 scoped and six
+unestablished rows retain their dispositions. Four fresh native
+pairs reproduce 12 authority omissions from the earlier full matrix.
+Q121 owns expiry adoption. All 29 signoffs and ten RI-F bindings
+remain open with zero looks. Cleanup rehashes 94 paths and leaves
+zero scratch. Q121 `fac95c0` and OMA `e91b131` retain their own pins.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
@@ -71765,7 +71780,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json)
 
 ##### Approval and evidence checkpoint
 

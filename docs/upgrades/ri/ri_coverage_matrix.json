@@ -9559,6 +9559,72 @@
         "new_financial_executions": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "ri-138-physical-drawdown-numeric-policy": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.json",
+      "receipt_sha256": "f197653cc6b09a2033826283bc021dda7fc2e7b8384f184b80e275492dfbd267",
+      "receipt_commit": "2151a6790fd5e2b38a4f9f70de9aefc6bad67c40",
+      "source_artifact_pins": {
+        "previous_ri": "990fdfe9b9d32f88c08b8bb811597be275afc0b4",
+        "producer": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+        "ordinary_panel": "5a9b1ee69fa8440b691989b18dd48e287cb77b494710fce3b88aeee6c12102bd"
+      },
+      "path": "Public physical drawdown availability is independent of caller overflow and underflow policy",
+      "contract_profile": "Exact extreme funding controls and ordinary signed APF loss",
+      "data_role": "Scope-contained synthetic public and canonical readback",
+      "oracle": "Raw Q121 reducer, scoped NumPy context, Quick and panel digest parity and restored caller state",
+      "observed": "Three reproduced failures, four exact report digests, 94 affected source cases",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_PUBLIC_PHYSICAL_DRAWDOWN_NUMERIC_POLICY_PASS",
+        "reproduced_cases": 3,
+        "source_tests": 94,
+        "matched_cases.deficit-overflow.physical_drawdown.reason": "NUMERIC_OVERFLOW",
+        "matched_cases.deficit-overflow.physical_drawdown.value": null,
+        "matched_cases.ordinary-loss.physical_drawdown.value": 1.2,
+        "matched_cases.positive-underflow.physical_drawdown.value": 1.0,
+        "source_fixture_check.preexisting_reproduced": true,
+        "source_fixture_check.isolated_prior_reconciled": true,
+        "cleanup.scratch_left": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-138-ri-installed-physical-drawdown-policy": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.json",
+      "receipt_sha256": "324358c24aa61e25f945ed95684bda3a8f5b04f8cc65393a0fe377deeebf70b2",
+      "receipt_commit": "7c9bed4439e618c55cf10f23669880c95fa5eac1",
+      "source_artifact_pins": {
+        "candidate": "954536f02c93184882791380072ada76f9b9f8bd",
+        "producer": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+        "ri": "2151a6790fd5e2b38a4f9f70de9aefc6bad67c40",
+        "native_elf": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+        "core_wheel": "ca680c87d7acc31db53ceb44b99f4aa388b21d5e52f122124d6b1ead6337734b"
+      },
+      "path": "Affected offline reader and near-generation native checks with the fixed APF adapter",
+      "contract_profile": "Exact /138 and /137 producer ELFs with source and two rebuilt core roles",
+      "data_role": "Admitted synthetic public reader, literal serializer and pre-dispatch cases",
+      "oracle": "Byte-equal wheels and historical disposition parity on exact changed scope",
+      "observed": "287 reader cases in each role and four fresh native pairs",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "954536f02c93184882791380072ada76f9b9f8bd",
+        "reader_cases_per_role": 287,
+        "inherited_cases_per_role": 285,
+        "fixture_files": 55,
+        "working_ingress_decisions.ADMITTED_BEFORE_OWNER": 96,
+        "working_ingress_decisions.REFUSED_WORKING_SCOPE": 20,
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 12,
+          "component.REFUSED": 4,
+          "mapping.REFUSED": 16,
+          "product.REFUSED": 16,
+          "typed.REFUSED": 16
+        },
+        "authority_preflight_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -10141,7 +10207,9 @@
       "evidence": [
         "ri-04-quick-report:0",
         "transition",
-        "ri-137-strict-physical-depth-debt"
+        "ri-137-strict-physical-depth-debt",
+        "ri-138-physical-drawdown-numeric-policy",
+        "q121-138-ri-installed-physical-drawdown-policy"
       ],
       "open_items": {
         "owners": [
@@ -10354,7 +10422,8 @@
         "ri-122-terminal-return-numeric-installed",
         "ri-122-redemption-scope-source",
         "ri-122-redemption-scope-installed",
-        "ri-137-strict-physical-depth-debt"
+        "ri-137-strict-physical-depth-debt",
+        "ri-138-physical-drawdown-numeric-policy"
       ],
       "open_items": {
         "owners": [
@@ -12746,7 +12815,8 @@
         "apf-package",
         "current-controls",
         "follow-on-frozen-mode5-runtime",
-        "ri-137-dossier-markdown-stream"
+        "ri-137-dossier-markdown-stream",
+        "ri-138-physical-drawdown-numeric-policy"
       ],
       "open_items": {
         "owners": [
@@ -13988,7 +14058,8 @@
         "q121-135-ri-current-source-and-regression-bindings",
         "q121-136-ri-installed-working-order-ingress",
         "q121-137-ri-installed-placement-ingress",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-138-ri-installed-physical-drawdown-policy"
       ],
       "open_items": {
         "owners": [
@@ -14067,7 +14138,8 @@
         "quick-canonical-flow-fx",
         "ri-122-redemption-scope-source",
         "ri-122-redemption-scope-installed",
-        "ri-137-strict-physical-depth-debt"
+        "ri-137-strict-physical-depth-debt",
+        "ri-138-physical-drawdown-numeric-policy"
       ],
       "open_items": {
         "owners": [
@@ -14412,7 +14484,8 @@
         "quick-canonical-flow-fx",
         "ri-122-terminal-return-numeric-source",
         "ri-122-terminal-return-numeric-installed",
-        "ri-137-strict-physical-depth-debt"
+        "ri-137-strict-physical-depth-debt",
+        "ri-138-physical-drawdown-numeric-policy"
       ],
       "open_items": {
         "owners": [
@@ -15997,7 +16070,8 @@
         "q121-136-ri-installed-working-order-ingress",
         "ri-137-dossier-markdown-stream",
         "q121-137-ri-installed-placement-ingress",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-138-ri-installed-physical-drawdown-policy"
       ],
       "open_items": {
         "owners": [
@@ -16223,7 +16297,8 @@
         "oma-ri-fixed-reactive-wfo-134",
         "ri-137-dossier-markdown-stream",
         "q121-137-ri-installed-placement-ingress",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-138-ri-installed-physical-drawdown-policy"
       ],
       "open_items": {
         "owners": [
@@ -16536,7 +16611,8 @@
         "q121-137-ri-modeled-placement",
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-native-pending-arrival",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-138-ri-installed-physical-drawdown-policy"
       ],
       "open_items": {
         "owners": [

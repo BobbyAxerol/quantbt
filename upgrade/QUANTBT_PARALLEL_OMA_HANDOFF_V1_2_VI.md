@@ -7,13 +7,13 @@ lập dùng chung producer, nền đề xuất là Q121 **/138** `fac95c0`.
 Kiểm lại HEAD, working tree, quyền ghi và pin trước khi bắt đầu.
 
 RI đã nghiệm thu tuple **Q121 /138** `fac95c0`, bản ghép
-`c71a138e5adf` tại `abd0f74`. Bản ghép chạy mới hai cặp với native
-/138 và xác thực 42 cặp cùng 285 ca reader mỗi vai trò từ /137 qua
-đầu vào không đổi. Custody /138 chiếu 543.994 đường dẫn. Producer
-/138 có 663 ca cài đặt. OMA `e91b131` bổ sung policy references
-công khai cho OKX và Binance, còn lane OMA-12 giữ pin đã duyệt.
+`954536f02c93` tại `7c9bed4`. Bản ghép kiểm bản sửa physical drawdown
+với 287 ca mỗi vai trò và bốn cặp core/native trên /138 và /137.
+Custody /138 chiếu 543.994 đường dẫn. Producer /138 có 663 ca cài đặt.
+OMA `e91b131` bổ sung policy references công khai cho OKX và Binance,
+còn lane OMA-12 giữ pin đã duyệt.
 [Owner /138](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.md) ·
-[Installed /138](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.md) ·
+[Installed /138](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.md) ·
 [Custody /138](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.md) ·
 [Q121 /138](../../../../docs/upgrades/q121-16/NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md)
 
@@ -88,9 +88,9 @@ phát hành vẫn mở.
 | [9](implement.md#ri-full-closure-p09) | RI-03/06/08/12. Bounded input, catalog, reducer và forecast. `f33f276` giữ kiểm SHA-256 của Markdown dossier theo luồng và qua 60 source tests. Fixture 20 MiB giảm median peak RSS 34.612 KiB. [§10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) | Bản cài đặt mang thay đổi reader, portable live continuation và matched public Mode 1/4/5, reactive/native ở phạm vi rộng hơn. |
 | [10](implement.md#ri-full-closure-p10) | RI-11. Quick đã nghiệm thu cho profile một tài khoản. Research dossier, Python/CLI và sáu handoff pilot theo scope. `533f47c` giới hạn publication trong thư mục có quyền. [§9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) | Actual outcomes, bảy interaction dispositions và nghiệm thu scientific usability độc lập. |
 | [11](implement.md#ri-full-closure-p11) | RI-F. Protocol đóng băng, tập dượt local, `cd65e5c` bảo toàn ledger qua authorization và booking. **0 lần xem, 0 lần đọc outcome độc lập.** [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | 10 binding, custodian, grant, operator, reviewer độc lập và duyệt một lần xem. |
-| [12](implement.md#ri-full-closure-p12) | RI-12. `abd0f74` nghiệm thu /138 với hai cặp native mới, 42 cặp và 285 ca reader mỗi vai trò được bảo toàn từ /137. `70ceeac` và `6dd6816` xác thực các lát cắt BAR1M, QuantBT comparator, cash cutoff và expiry OMA /122. [§12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) · [§13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) | Ứng viên cuối. Ma trận /138 ghi 132 lần bare request được nhận khi thiếu expiry authority. Q121 xét adoption guard. Còn 29 signoff và phê duyệt CI, merge, phát hành. |
+| [12](implement.md#ri-full-closure-p12) | RI-12. `7c9bed4` nghiệm thu bản sửa /138 với 287 ca mỗi vai trò và bốn cặp native mới. `70ceeac` và `6dd6816` xác thực các lát cắt BAR1M, QuantBT comparator, cash cutoff và expiry OMA /122. [§12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) · [§13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) | Ứng viên cuối. Bốn cặp mới lặp lại 12 lượt admission thiếu expiry authority của ma trận /138 trước đó. Q121 xét adoption guard. Còn 29 signoff và phê duyệt CI, merge, phát hành. |
 
-Register Step 58 /138 có 216 yêu cầu, 289 receipts và 2.760 đối chiếu.
+Register Step 58 /138 có 216 yêu cầu, 291 receipts và 2.782 đối chiếu.
 Có 29 signoff phát hành còn mở. Trong 216 hàng, 210 có bằng chứng theo phạm vi, sáu hàng
 `NOT_ESTABLISHED` là `TAG-08`, `ALC-05`, `INT-02`, `INT-09`,
 `V11-01`, `V11-16`. `ACC-03`, `FWD-04` và `V11-27/28/30`
@@ -98,7 +98,7 @@ có lát cắt local và còn gate đầy đủ. Thứ tự đóng là originals
 từng workload thật cần chạy, usability và RI-F, rồi candidate và artifact
 cuối. Plan có [đề xuất 5 phase, 22 bước theo owner](implement.md#ri-owner-closure-22).
 Phần độc lập đủ điều kiện tiếp tục trong goal đã duyệt.
-[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json) ·
+[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json) ·
 [Projection custody](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.json) ·
 [RI-06 capture lineage](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
 [Gate theo owner](implement.md#ri-full-closure-owner-decisions)
