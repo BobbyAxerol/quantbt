@@ -75,7 +75,9 @@ impl FinancialAuditPlanV1 {
         );
         let remaining = captured.carry.as_ref().and_then(|value| value.as_ref().ok())
             .map_or(0, |value| self.maximum_auxiliary_rows.saturating_sub(value.rows()));
-        let clock = if self.modeled_action_receipts {
+        let clock = if self.modeled_terminal_handoff {
+            session.capture_execution_clock_with_modeled_handoff_v1(self.as_of, remaining)
+        } else if self.modeled_action_receipts {
             session.capture_execution_clock_with_modeled_receipts_v1(self.as_of, remaining)
         } else {
             session.capture_execution_clock_v2(self.as_of, remaining)

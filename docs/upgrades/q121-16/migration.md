@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled terminal receipt handoff /135
+
+Include `financial_imported_modeled_terminal_receipts_v1` and the modeled receipt capabilities when creating the original audited V6 stream. Finalize the cut, attach its original FX request chain with `with_action_fx_basis` and export `action_prefix_for_import`. Carry the exact cash, positions, FX/mark clocks and order profile into the receipt-only successor and pass the sealed prefix as `imported_action_prefix`.
+[Report](MODELED_TERMINAL_HANDOFF_REPORT.md) and [result](modeled_terminal_handoff_result.json).
+
 ## Modeled action FX conversion /134
 
 Use the qualified /134 core and /133 native wheel pair with the existing V6 modeled receipt capabilities. For this FX profile, include the original typed request sequence and attach its FX observations with `with_action_fx_basis`. Use native spot fills to settle the foreign balance, then finalize at the cutoff when the client receipts are available.

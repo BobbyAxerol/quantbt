@@ -104,6 +104,7 @@ class FinancialActionPlanV6:
         from .financial_action_receipts import CAPABILITY, MODELED_CAPABILITY
         from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
         from .financial_audit import FinancialAuditedReplayRequestV2
+        from .financial_imported_order_receipts import MODELED_TERMINAL_CAPABILITY
         from .financial_transport import FinancialExecutionRequestV1
         from .order_risk_observations import RecordedOrderRiskObservationPlanV1, recorded_linear_product_risk_capabilities
 
@@ -118,8 +119,10 @@ class FinancialActionPlanV6:
                  'V6 requires an audited typed native request with actual clock and receipt capabilities')
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
+        terminal_handoff = MODELED_TERMINAL_CAPABILITY in request.handshake.required_capabilities
+        _require(not terminal_handoff or modeled, 'modeled terminal handoff requires modeled action receipts')
         if modeled:
-            self._validate_modeled_request(component, execution_source, imported)
+            self._validate_modeled_request(component, execution_source, imported, terminal_handoff)
             return
         from .financial_action_debt import qualified_opening_balance, qualified_raw_operation
         from .financial_action_transfers import opening_claim_receivables, qualified_transfer_operation
@@ -198,18 +201,18 @@ class FinancialActionPlanV6:
             _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
                      'V6 recorded corrections require the native linear reduction correction capability')
 
-    def _validate_modeled_request(self, component, execution_source, imported):
+    def _validate_modeled_request(self, component, execution_source, imported, terminal_handoff):
         from .order_execution import OrderExecutionBundle
         from .order_maintenance import KIND as MAINTENANCE_CHECK
         from .order_risk_observations import OrderRiskObservationPlanV2
 
-        _require(execution_source in (None, 'native') and not imported,
+        _require(execution_source in (None, 'native') and (not imported or terminal_handoff),
                  'modeled receipt actions require their original modeled owner')
         _require(component.admission == 'model_proposal'
                  and component.carry_bundle is not None
                  and all(instrument.product == 'linear' for instrument in component.instruments)
-                 and not (component.opening_positions or component.opening_reservations
-                          or component.opening_transfer_claims or component.operations
+                 and (imported or not component.opening_positions)
+                 and not (component.opening_reservations or component.opening_transfer_claims or component.operations
                           or component.product_bundle or component.observation_plan)
                  and all(counts[0] >= 0 and not any(counts[1:]) for _, _, counts in component.opening_balances)
                  and all(row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate', 'funding_entitlement',
@@ -226,6 +229,11 @@ class FinancialActionPlanV6:
                  and all(row.command.action == 'cancel' or row.command.demand_unit == 'lots'
                          for row in bundle.scheduled_commands),
                  'modeled receipt actions require static incremental orders with a linear book and live V2 risk')
+        if imported:
+            _require(not (bundle.scheduled_commands or bundle.opportunities or bundle.liquidity_bundle
+                          or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events
+                          or component.carry_bundle.events),
+                     'imported modeled terminal owner accepts only already-booked client receipts')
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

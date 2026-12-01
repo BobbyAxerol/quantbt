@@ -8,6 +8,7 @@ from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
 from .financial_actual_clock import generated_spot_dispatch
 from .financial_action_plan import FinancialActionPlanV3
+from .financial_imported_order_receipts import modeled_terminal_authority
 from .financial_replay import FinancialPrice
 from .order_recorded import recorded_fill_rows
 from .order_risk_observations import validate_recorded_order_risk_continuity
@@ -159,7 +160,8 @@ class FinancialFxKnowledgeV1:
                     and (float(opening.value).hex(), opening.economic_at, opening.available_at,
                          opening.revision, opening.maximum_age_ns) == expected,
                     'imported V6 opening FX differs from sealed predecessor')
-        validate_recorded_order_risk_continuity(predecessor, component, frontier)
+        validate_recorded_order_risk_continuity(predecessor, component, frontier,
+            modeled=modeled_terminal_authority(self.source.segment.binding.executed.request))
 
     def _validate_successor_marks(self, opening_marks):
         terminal = list(self.source.component.marks)

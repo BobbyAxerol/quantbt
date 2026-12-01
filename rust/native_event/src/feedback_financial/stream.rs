@@ -33,6 +33,7 @@ pub(super) fn policy_identity(
 )->PyResult<[u8;32]> {
     let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
     let modeled_receipts=audit.is_some_and(|plan|plan.modeled_action_receipts);
+    let modeled_handoff=audit.is_some_and(|plan|plan.modeled_terminal_handoff);
     let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
         p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
         p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
@@ -40,11 +41,28 @@ pub(super) fn policy_identity(
     if modeled_receipts {
         base=configuration_hash(&(base,"financial_modeled_action_receipts_v1"))?;
     }
+    if modeled_handoff {
+        base=configuration_hash(&(base, crate::financial_transport::MODELED_TERMINAL_HANDOFF))?;
+    }
     if committed_risk {
         configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))
     } else {
         Ok(base)
     }
+}
+pub(super) fn validate_receipt_only(
+    audit: Option<&crate::financial_audit_request::FinancialAuditPlanV1>,
+    carry: Option<&CarryBundleV1>,
+    operations: &[quantbt_engine::account::native_currency::FinancialOperationV1],
+) -> PyResult<()> {
+    if audit.is_some_and(|plan| plan.modeled_terminal_handoff)
+        && (!operations.is_empty() || carry.is_none_or(|bundle| bundle.events.iter().any(|event|
+            !matches!(&event.action, CarryActionV1::Order(
+                OrderActionV1::Configure { .. } | OrderActionV1::ConfigureRiskObservationsV2(_))))))
+    {
+        return Err(error("imported modeled terminal owner accepts only already-booked client receipts"));
+    }
+    Ok(())
 }
 fn before_data(
     request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,clocks:&Bound<'_,PyAny>,
@@ -294,6 +312,7 @@ impl FinancialFeedbackOwner {
         }
         let mut carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
         if let Some(boundary) = &stream.imported {
+            validate_receipt_only(audit.as_ref(), Some(&carry), &financial.operations)?;
             boundary.attach_receipts(&mut carry).map_err(error)?;
             boundary.validate_inputs(&financial.operations, &carry.events).map_err(error)?;
         }

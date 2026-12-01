@@ -7,6 +7,7 @@ from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
+MODELED_TERMINAL_CAPABILITY = 'financial_imported_modeled_terminal_receipts_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
 WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
 CUMULATIVE_CAPABILITY = 'financial_imported_cumulative_order_history_v1'
@@ -22,6 +23,13 @@ def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
     if correction is not None:
         payload.append(sha256(correction).hexdigest())
     return sha256(_encode(payload)).hexdigest()
+
+
+def modeled_terminal_authority(request):
+    from .financial_stream_binding import FinancialStreamRequestBindingV2
+
+    return (type(request) is FinancialStreamRequestBindingV2
+            and MODELED_TERMINAL_CAPABILITY in request._root().context()[0].get('financial_transport_capabilities', ()))
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,8 +91,10 @@ def read_order_feedback(result, request, roster=None):
                 'invalid native working order roster')
         working, scheduled = tuple(sorted(working)), tuple(scheduled)
         correction = correction_reader() if callable(correction_reader) else None
+    retain_delivered = MODELED_TERMINAL_CAPABILITY in result.metadata.get('financial_transport_capabilities', ())
     require(type(body) is bytes and 0 < len(body) <= 2 * 1024**2 and type(ids) is list
-            and (working or ids or correction is not None) and len(ids) <= 4096 and all(type(event) is int for event in ids)
+            and (working or ids or correction is not None or retain_delivered)
+            and len(ids) <= 4096 and all(type(event) is int for event in ids)
             and len(set(ids)) == len(ids), 'invalid native terminal order feedback envelope')
     if roster is None:
         roster = native.financial_action_receipt_frontier_v1()['rows']
@@ -118,9 +128,11 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     if packet is None:
         require(expected is None, 'sealed terminal order feedback was removed')
         return ()
+    modeled = modeled_terminal_authority(segment.binding.executed.request)
     require(type(packet) is TerminalOrderFeedback and type(packet.body) is bytes
             and 0 < len(packet.body) <= 2 * 1024**2 and type(packet.pending) is tuple
-            and (packet.pending or packet.retains_order_history()) and len(packet.pending) <= 4096
+            and (packet.pending or packet.retains_order_history() or modeled) and len(packet.pending) <= 4096
+            and (not modeled or not packet.retains_order_history())
             and type(packet.working) is tuple and packet.working == segment.working_order_ids
             and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
             and (packet.correction is None or type(packet.correction) is bytes
@@ -146,6 +158,11 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     exits = {(row['event_id'], order_ids[row['operation_id']]) for row in clock.roots()
              if row['binding'] == 'RECORDED_REPORT' and row['kind'] == 'PositionFill'
              and row['operation_id'] in order_ids}
+    modeled_exits = {}
+    if modeled:
+        from .financial_action_receipts import _modeled_roots
+
+        modeled_exits = _modeled_roots(segment.pages, clock)
     earlier = {row[2]: row for row in predecessor.pending} if predecessor is not None else {}
     earlier_exits = set(predecessor.monetary_exit_reports) if predecessor is not None else set()
     expected_exits = []
@@ -164,5 +181,10 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
                 expected_exits.append(report)
         elif (cause, order) in exits:
             expected_exits.append(report)
+        elif (cause, order, report) in modeled_exits:
+            owner, closes = modeled_exits[cause, order, report]
+            require(owner == account, 'modeled pending fill differs from its original physical owner')
+            if closes:
+                expected_exits.append(report)
     require(packet.monetary_exit_reports == tuple(expected_exits), 'terminal order receipt monetary exit lineage changed')
     return tuple((account, event) for event, _, _, _, account, _ in packet.pending)

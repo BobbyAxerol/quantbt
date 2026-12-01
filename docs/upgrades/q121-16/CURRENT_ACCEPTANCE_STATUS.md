@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled terminal receipt handoff /135
+
+Rust V6 can detach a terminal modeled order owner while actual client receipts are pending. The receipt-only successor keeps the booked balances, physical owner and original client clock.
+[Report](MODELED_TERMINAL_HANDOFF_REPORT.md) and [result](modeled_terminal_handoff_result.json).
+
 ## Modeled action FX conversion /134
 
 Rust V6 modeled linear physical actions can now close after native spot conversion. The tested isolated and pooled-cross cases require reconciled cash and actual client receipts.

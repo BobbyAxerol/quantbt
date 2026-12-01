@@ -1,4 +1,4 @@
-//! The delayed actor view of terminal recorded orders across a detached owner.
+//! The delayed actor view of terminal orders across a detached owner.
 use super::reports::{bound_identity, received_order_report, validate_effect_account};
 use crate::{
     account::{carry::*, native_currency::*},
@@ -42,9 +42,6 @@ impl TerminalOrderFeedbackV1 {
     }
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
-        if self.pending_rows().next().is_none() {
-            return Err(invalid());
-        }
         self.validate_context(&BTreeSet::new())
     }
 
@@ -112,10 +109,10 @@ impl CarrySessionV1 {
     }
 
     pub(in crate::account::carry) fn capture_terminal_order_feedback(
-        &self, observed_at: i64, budget: usize,
+        &self, observed_at: i64, budget: usize, retain_delivered: bool,
     ) -> Option<TerminalOrderFeedbackV1> {
         let owner = self.order_execution.as_ref()?;
-        if !owner.reports.values().any(|row| !row.delivered)
+        if (!retain_delivered && !owner.reports.values().any(|row| !row.delivered))
             || owner.orders.iter().any(|(_, order)| {
                 !matches!(order.lifecycle.lifecycle(), LifecycleV1::Terminal(_))
                     || order.lifecycle.pending_action().is_some() || order.reservation_id.is_some()

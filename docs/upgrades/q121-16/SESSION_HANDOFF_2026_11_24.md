@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled terminal receipt handoff /135
+
+The /135 pair qualifies sealed, repeatable modeled terminal receipt handoff and cold restore. Use the current core and native wheel together for this capability.
+[Report](MODELED_TERMINAL_HANDOFF_REPORT.md) and [result](modeled_terminal_handoff_result.json).
+
 ## Modeled action FX conversion /134
 
 The /134 pair qualifies native spot conversion and delayed fill receipts for modeled physical actions. It reuses the /133 native wheel with the updated core wheel. General outcome and restore remain open.

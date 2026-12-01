@@ -44,6 +44,7 @@ impl FinancialFeedbackOwner {
         } = crate::financial_replay::lower_request(request,
             imported.and_then(|boundary| boundary.working_orders.as_ref()), stream_source.is_some())?;
         if let Some(boundary) = imported {
+            stream::validate_receipt_only(audit.as_ref(), carry.as_ref(), &native.operations)?;
             let bundle = carry.as_mut().ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
             boundary.attach_receipts(bundle).map_err(|error| PyValueError::new_err(error.to_string()))?;
             boundary.validate_inputs(&native.operations, carry.as_ref().map_or(&[], |bundle| bundle.events.as_slice()))
@@ -175,6 +176,9 @@ impl FinancialFeedbackOwner {
             return Err(PyValueError::new_err("recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved"));
         }
         if let Some(boundary) = self.stream.as_ref().and_then(|stream| stream.imported.as_ref()) {
+            if !commands.is_empty() && self.audit.is_some_and(|plan| plan.modeled_terminal_handoff) {
+                return Err(PyValueError::new_err("imported modeled terminal owner accepts only already-booked client receipts"));
+            }
             boundary.products.validate_callback(&self.session, &commands)
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }

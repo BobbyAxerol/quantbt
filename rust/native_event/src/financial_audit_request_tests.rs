@@ -470,6 +470,7 @@ fn page_plan() -> FinancialAuditPlanV1 {
         page_rows: 7,
         maximum_page_cells: 137,
         modeled_action_receipts: false,
+        modeled_terminal_handoff: false,
     }
 }
 

@@ -125,15 +125,20 @@ impl CarrySessionV1 {
 
     pub fn capture_execution_clock_v2(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, false)
+        self.capture_execution_clock(observed_at, max_rows, false, false)
     }
 
     pub fn capture_execution_clock_with_modeled_receipts_v1(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, true)
+        self.capture_execution_clock(observed_at, max_rows, true, false)
     }
 
-    fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, modeled_receipts: bool)
+    pub fn capture_execution_clock_with_modeled_handoff_v1(&self, observed_at: i64, max_rows: usize)
+        -> FinancialResult<Option<FinancialExecutionClockV2>> {
+        self.capture_execution_clock(observed_at, max_rows, true, true)
+    }
+
+    fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, modeled_receipts: bool, modeled_handoff: bool)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
         if self.retention != FinancialRetentionV1::Audit { return Ok(None); }
         if max_rows == 0 || self.frontier.is_some_and(|at| at > observed_at) {
@@ -256,8 +261,8 @@ impl CarrySessionV1 {
         let remaining = max_rows - registered - root_count - package_rows;
         let action_receipts = self.capture_action_receipts_v1(remaining, modeled_receipts);
         let detached_receipts = action_receipts.as_ref().filter(|_| !modeled_receipts);
-        let terminal_order_feedback = detached_receipts.and_then(|rows|
-            self.capture_terminal_order_feedback(observed_at, remaining - rows.len()));
+        let terminal_order_feedback = action_receipts.as_ref().filter(|_| !modeled_receipts || modeled_handoff)
+            .and_then(|rows| self.capture_terminal_order_feedback(observed_at, remaining - rows.len(), modeled_handoff));
         let working_order_handoff = detached_receipts.filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
             self.capture_order_handoff(observed_at, remaining - rows.len(), false));
         let terminal_correction_orders = detached_receipts

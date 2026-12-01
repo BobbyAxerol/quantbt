@@ -874,3 +874,11 @@ R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for modeled linear physical 
 Native spot settlement reconciles actual cash, fees and receipts before action outcome completion.
 General qualification remains open.
 [Report](MODELED_ACTION_FX_CONVERSION_REPORT.md) and [result](modeled_action_fx_conversion_result.json).
+
+
+### Modeled terminal receipt handoff /135
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for detached modeled terminal receipts and their original financial facts.
+Detached owners retain fill and receipt lineage without repeating matching or booking cash.
+General qualification remains open.
+[Report](MODELED_TERMINAL_HANDOFF_REPORT.md) and [result](modeled_terminal_handoff_result.json).

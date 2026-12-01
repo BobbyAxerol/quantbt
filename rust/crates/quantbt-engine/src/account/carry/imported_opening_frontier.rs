@@ -24,6 +24,9 @@ pub fn validate_imported_opening_frontier<'a>(
                 | OrderActionV1::ImportCashReceiptsV1(_) | OrderActionV1::ImportTerminalOrderReceiptsV1 { .. }
                 | OrderActionV1::ImportWorkingOrdersV1 { .. } | OrderActionV1::ImportAccountReceiptsV2 { .. }
                 | OrderActionV1::ImportCorrectionHistoryV1(_)) => {},
+            CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(valuation))
+                if event.economic_at == opening_at && event.available_at == opening_at
+                    && event.received_at == opening_at && valuation.as_of == opening_at => {},
             CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
                 validate_owned_timestamp(opening_at, event.available_at)?;
                 validate_owned_timestamp(opening_at, operation.available_at)?;

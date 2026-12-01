@@ -11,6 +11,7 @@ from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_imported_product_claims import imported_product_claims
 from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
+from .financial_imported_order_receipts import MODELED_TERMINAL_CAPABILITY, modeled_terminal_authority
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .financial_reporting_context import prepare_financial_reporting_context
@@ -107,6 +108,9 @@ class FinancialActionImportV1:
                 require(identity in working or earlier is not None and earlier < (row.received_at, row.microstep),
                         'V6 cancel or amend requires an imported working order or an earlier declared reduce-only placement')
 
+    def modeled_terminal_handoff(self):
+        return modeled_terminal_authority(self.history.segments[-1].binding.executed.request)
+
     def product_claims(self):
         rows = imported_product_claims(self.history.segments[-1].pages,
                                        include_settled=self.correction_history() is not None)
@@ -147,11 +151,19 @@ class FinancialActionImportV1:
         require(type(plan) is FinancialActionPlanV6 and prior.binding.plan == plan and component is not None,
                 'imported action history changed before-execution membership/strategy/package plan')
         feedback = self.terminal_order_receipts()
+        modeled = self.modeled_terminal_handoff()
+        capabilities = getattr(getattr(request, 'handshake', None), 'required_capabilities', ())
+        require(modeled == (MODELED_TERMINAL_CAPABILITY in capabilities),
+                'imported V6 terminal order execution authority differs from sealed predecessor')
+        if modeled:
+            require(feedback is not None and not feedback.retains_order_history(),
+                    'imported modeled receipts require the original terminal order history')
+            plan.validate_request(request, execution_source='native', imported=True)
         if feedback is not None:
             original = self.fx_sources[-1].component.order_bundle
             require(component.order_bundle is not None and original.instruments == component.order_bundle.instruments,
                     'imported terminal order definitions changed across the handoff')
-            if feedback.retains_order_history():
+            if modeled or feedback.retains_order_history():
                 require(original.profile == component.order_bundle.profile, 'imported native order profile changed across the handoff')
         self.validate_order_commands(component)
         require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,

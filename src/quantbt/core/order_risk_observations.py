@@ -105,19 +105,23 @@ def risk_observation_capability(plan):
     }.get(type(plan))
 
 
-def validate_recorded_order_risk_continuity(predecessor, successor, opening_at):
+def validate_recorded_order_risk_continuity(predecessor, successor, opening_at, *, modeled=False):
     """Compare the immutable policy as it applies at the successor's frontier."""
     from .financial_action_cash import require
 
     first, current = predecessor.order_bundle, successor.order_bundle
+    policy = OrderRiskObservationPlanV2 if modeled else RecordedOrderRiskObservationPlanV1
+    label = 'modeled' if modeled else 'recorded'
     require(first is not None and current is not None
-            and type(first.risk_observation_plan) is type(current.risk_observation_plan)
-                is RecordedOrderRiskObservationPlanV1
+            and type(first.risk_observation_plan) is type(current.risk_observation_plan) is policy
             and first.initial_risk is not None and current.initial_risk is not None,
-            'imported V6 requires the original recorded order risk policy')
+            f'imported V6 requires the original {label} order risk policy')
+    if modeled:
+        require(first.risk_observation_plan == current.risk_observation_plan,
+                'imported V6 modeled risk observation plan differs from sealed predecessor')
     require(_recorded_order_risk_policy(first.initial_risk, opening_at)
             == _recorded_order_risk_policy(current.initial_risk, opening_at),
-            'imported V6 recorded risk policy differs from sealed predecessor')
+            f'imported V6 {label} risk policy differs from sealed predecessor')
     require(_valuation_collateral(predecessor) == _valuation_collateral(successor),
             'imported V6 valuation collateral policy differs from sealed predecessor')
 
