@@ -72055,6 +72055,22 @@ final owner approvals remain open.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.json) ·
 [Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-joint-oma-policy-q121-142"></a>
+**Phase 12 joint Q121 /142, RI and corrected OMA policy qualification.**
+Steps 56–57 qualify `fdec274` on sealed Q121 `b0c5b41`, RI
+`327e41c` and OMA `4b5be4d`. Q121 retains receipts and
+native ownership. OMA supplies the six corrective policy paths and RI
+owns cutoff/readback. The exact pair passes 38 source, 390 per
+installed role and 1,095 Rust tests with 12 ignored. Both
+installed roles restore four sealed /141 and /142 packets. The old ELFs
+reproduce the equal-cap margin and capitalized quota defects, while the
+corrected pair passes both. Cutoff and compatibility controls qualify.
+Cleanup recovers 1144.86 MiB across the two removals. Original
+custody, expiry authority, independent RI-F and final delivery stay open.
+[Qualification report](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json) ·
+[Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
