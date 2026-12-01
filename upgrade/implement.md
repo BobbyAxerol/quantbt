@@ -71179,6 +71179,20 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json)
 
+<a id="ri-full-closure-p12-installed-modeled-physical-action-receipts-133"></a>
+**Phase 12 /133 installed reader and modeled physical receipt ingress.**
+Steps 56–57 qualify `bbbbaafbd287` on Q121 `17e224f`.
+All 281 cases and 50 fixture digests hold across source and both wheel
+roles. Thirty-six core/native pairs retain prior ingress. /133 accepts
+the modeled receipt opt-in and /132 refuses the new capability.
+Ordinary requests retain parity and unauthorized owner and scope
+choices refuse before dispatch. The adopted matrix keeps 108
+bare expiry-component findings. The OMA cash and pre-native guard
+readback retains its own approved tuple and open owner gates.
+Cleanup rechecks 176 pins with zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
