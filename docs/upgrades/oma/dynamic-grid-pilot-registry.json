@@ -1,0 +1,388 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "execution_arms": {
+    "DG-E0": {
+      "owner": "Alpha/data owner and OMA",
+      "reference": {
+        "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-01-108-action-e.json",
+        "sha256": "08eda82a6b7425622752e9bfed2cfbc91f604abd22658260cd63054e8223b588"
+      },
+      "requires": [
+        "approved source/config and exact data snapshot/grant",
+        "declared starting state and costs",
+        "matched Original run and first-divergence authority"
+      ],
+      "scope": "Original strategy and matched Original controls",
+      "status": "BLOCKED_SOURCE/DATA",
+      "success_test": "D0/DG-E0 and DG-R0 reproduce the exact native/public run before making Original or variant parity claims."
+    },
+    "DG-E1": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]"
+      ],
+      "meaning": "Same 15 literal GTCs, 20k normal derivative margin, four working; no fills.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E2": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]"
+      ],
+      "meaning": "Tiny literal 10k/20k/30k conformance with 2/4/6 accepted; charge of 1 with 20k yields 3.",
+      "research_status": "NOT_AUTHORIZED",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E3": {
+      "actual_lots": 10,
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]"
+      ],
+      "fills": [
+        [
+          1,
+          14,
+          99
+        ]
+      ],
+      "first_difference": "Known touch arrives after the quote at 9; limit refuses the 105 opportunity at 12.",
+      "first_rest_possible_at": 12,
+      "meaning": "Coordinated conditional: same synthetic bounce tape and two-slot scope.",
+      "requested_at": 10,
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E4": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt"
+      ],
+      "meaning": "Rolling funded subset: cancel effect9, receipt12, resubmit12, admission14, actual fill15.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E5": {
+      "actual_lots": 20,
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]"
+      ],
+      "fills": [
+        [
+          1,
+          9,
+          100
+        ],
+        [
+          2,
+          14,
+          99
+        ]
+      ],
+      "first_difference": "One campaign is already resting when the first executable opportunity arrives.",
+      "meaning": "Hybrid: one resting, others conditional under the same cap.",
+      "resting_clock": 2,
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E6": {
+      "actual_lots": 20,
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]"
+      ],
+      "fills": [
+        [
+          1,
+          9,
+          100
+        ],
+        [
+          2,
+          9,
+          100
+        ]
+      ],
+      "first_difference": "The separately registered proximity trigger makes both entries eligible earlier.",
+      "meaning": "Registered 99 proximity trigger on unchanged fixed quote tape.",
+      "requested_at": 3,
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-E7": {
+      "negative_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy"
+      ],
+      "ordinary_overshoot_control": [
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission"
+      ],
+      "owner": "Q121 venue producer and OMA",
+      "reason": "External native standalone conditions have no proven shared exclusivity source.",
+      "requires": "Exact authorized venue activation, instrument rules and native group admission/receipt provenance.",
+      "status": "BLOCKED_SOURCE",
+      "success_test": "Run the source tuple with independent concurrent triggers, resize/refuse and cancelled versus actual matched arms."
+    }
+  },
+  "fixture_sources": {
+    "test_oma_actual_fill_bracket.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_actual_fill_bracket.py",
+      "sha256": "6d33a72544cdfca5287a44d46e544d4c6f1a3ae085441532742b4ed0bd30565b"
+    },
+    "test_oma_campaign_entry_slots.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_campaign_entry_slots.py",
+      "sha256": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12"
+    },
+    "test_oma_client_conditional.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_client_conditional.py",
+      "sha256": "3fd7d5d83f5b36e083e8947c73d346e9c8d4ef863102876c9c61d82136e21a0e"
+    },
+    "test_oma_dynamic_grid_ladder.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_dynamic_grid_ladder.py",
+      "sha256": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1"
+    },
+    "test_oma_matching_constraints.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_matching_constraints.py",
+      "sha256": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec"
+    },
+    "test_oma_parent_lot_budget.py": {
+      "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_parent_lot_budget.py",
+      "sha256": "100f756a04aa38846d5daa782276d803c2c6ce8c22e4df6d3a5ef894b0f1b7ce"
+    }
+  },
+  "guide": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "holding_and_carry_controls": {
+    "carry": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working"
+      ],
+      "meaning": "Eight-hour synthetic funding -10 and mark 90 leave NAV19890, IM180, MM45 and ten working lots.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "held_quote_time": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]"
+      ],
+      "meaning": "Actual reserve25000 remains 7 or 10 ns until cancel effect, 175000 or 250000 quote-count\u00b7ns.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "late_and_protection": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis"
+      ],
+      "meaning": "The first TP and later entry keep actual exit and exposure separate.",
+      "status": "PASS_SCOPED_SOURCE"
+    }
+  },
+  "ladder": {
+    "D0": [
+      "DG-E0",
+      "DG-R0"
+    ],
+    "D1": [
+      "DG-R1"
+    ],
+    "D2": [
+      "DG-E1"
+    ],
+    "D3": [
+      "DG-R2",
+      "DG-R3"
+    ],
+    "D4": [
+      "DG-E3",
+      "DG-E4",
+      "DG-E5",
+      "DG-E6",
+      "DG-E7"
+    ],
+    "D5": [
+      "DG-E2"
+    ]
+  },
+  "matched_policy_inputs": {
+    "campaign_limit": 2,
+    "entry_limit_ticks": 100,
+    "entry_lots": 10,
+    "fees": 0,
+    "horizon_ns": 25,
+    "model": "explicit synthetic prices, known mark revisions and modeled derivative resources",
+    "opening_quote_count": 20000,
+    "order_quantity_unit": "contracts",
+    "quote_opportunities": [
+      [
+        9,
+        100,
+        20
+      ],
+      [
+        12,
+        105,
+        20
+      ],
+      [
+        14,
+        99,
+        10
+      ]
+    ],
+    "quote_unit": "ticks",
+    "registered_decision_times_ns": [
+      2,
+      3,
+      10,
+      13
+    ]
+  },
+  "native": {
+    "elf_sha256": "0ec44ec8c790c3f274564f09e4801ea394a5191b4a3ede00550d5606f4da7781",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c999810963af4e0a5d15aebf5edb75b762cf8730bb23ea5e29b60f5839bee72f"
+  },
+  "parallel": {
+    "Q121": {
+      "head": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "status": [
+        "M upgrade/implement.md",
+        "?? tests/q12116/test_imported_completed_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "709cfe30e34db0a02600644391191a6b844fe98c",
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "status": [
+        "M upgrade/implement.md",
+        "?? docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json",
+        "?? docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.md"
+      ]
+    }
+  },
+  "parent_registry": {
+    "path": "upgrade/local/oma-v1.2/docs/upgrades/q121-16/real_strategy_pilot_registry.json",
+    "sha256": "96a96925be19fe6289d8cc8cedf513cc6b2bf624507683995804074363a59ad8"
+  },
+  "previous_failure": {
+    "cause": "The overnight fixture supplied terminal risk mark100 while committed valuation saw mark90.",
+    "cleanup": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/cleanup.json",
+      "sha256": "2d45b8966b3f1b584c2294befde763965d6704d7ebe7c9025f42e2104750911f"
+    },
+    "execution": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/admission.json",
+      "sha256": "cae6b19c7e1dfa78935809f5849c0235018d974426c273890106be18f5f02894"
+    },
+    "log": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/source.log",
+      "sha256": "84af343e8768b2e3789118260dbedf0d2ba73d28ba75f68093ca9bd7584a44d5"
+    },
+    "roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/nodes.json",
+      "sha256": "753263fc968abddcff87dc0325b6dd74edb4aa7709c1c6bf4f1093e309c3068a"
+    },
+    "test": {
+      "counts": {
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "tests": 687
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/source.xml",
+        "sha256": "9d99e05ed65980fa51388b02d88f69369c6681422075be9c181e81ebc0d5bbd4"
+      }
+    }
+  },
+  "remaining": "Installed role parity and cross-phase qualification follow on the exact same source delta.",
+  "resolution_arms": {
+    "DG-R0": {
+      "owner": "Alpha/data owner and OMA",
+      "reference": {
+        "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-01-108-action-e.json",
+        "sha256": "08eda82a6b7425622752e9bfed2cfbc91f604abd22658260cd63054e8223b588"
+      },
+      "requires": [
+        "approved source/config and exact data snapshot/grant",
+        "declared starting state and costs",
+        "matched Original run and first-divergence authority"
+      ],
+      "scope": "Original strategy and matched Original controls",
+      "status": "BLOCKED_SOURCE/DATA",
+      "success_test": "D0/DG-E0 and DG-R0 reproduce the exact native/public run before making Original or variant parity claims."
+    },
+    "DG-R1": {
+      "evidence_nodes": [
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner"
+      ],
+      "meaning": "Synthetic fixed execution facts, minute marks vary the sampled MDD without changing execution identity.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-R2": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]"
+      ],
+      "feedback_control": [
+        "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity"
+      ],
+      "full_producer_status": "BLOCKED_SOURCE/DATA",
+      "meaning": "Explicit ordered modeled minute capacity and no use of a past or privately closed opportunity.",
+      "status": "PASS_SCOPED_SOURCE"
+    },
+    "DG-R3": {
+      "evidence_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]"
+      ],
+      "meaning": "High-first and low-first share the modeled OHLC and produce distinct actual trailing exits.",
+      "shared_signal_cutoff_control": [
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]"
+      ],
+      "status": "PASS_SCOPED_SOURCE"
+    }
+  },
+  "schema": "quantbt.oma.dynamic_grid_pilot_delta.v1",
+  "source": {
+    "cleanup": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/cleanup.json",
+      "sha256": "8d57c176ad6ff8370d1cb76ceed5bb0a0c1999a7d8ef5afbd0d47004aa3c9b4f"
+    },
+    "execution": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/admission.json",
+      "sha256": "4149aeb60b9848b61fbe621c56f8bab51b3ae0f12c86231467c5d9fbcd787023"
+    },
+    "log": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/source.log",
+      "sha256": "50084d9e344d672ead4013998d9eea6cb98874cdf836d981e2f7fd54b2ff6cc1"
+    },
+    "predecessor": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/predecessor.xml",
+        "sha256": "e606ed595a27f45aa2ec76a303197b9e3473492a69c61f3ab2937af8f0e99685"
+      }
+    },
+    "roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/nodes.json",
+      "sha256": "753263fc968abddcff87dc0325b6dd74edb4aa7709c1c6bf4f1093e309c3068a"
+    },
+    "test": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 687
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/source.xml",
+        "sha256": "77d39789d0923a5b184075eaf6069b1e24cf541316bf1376632507853893e97f"
+      }
+    }
+  },
+  "status": "SOURCE_QUALIFIED_REGISTERED_SYNTHETIC_AND_ORIGINAL_BLOCKED"
+}

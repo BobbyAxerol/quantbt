@@ -134,3 +134,32 @@ at 328,622,080 allocated scratch bytes. Build and source/predecessor
 cleanup verified 1,348 and 1,385 protected files respectively. Exact
 exchange-native parent exclusivity, imported order combinations and
 external order-authority reconciliation remain scope gates. [Machine receipt](oma-08-campaign-slots-source.json)
+
+## Registered Dynamic Grid ladder
+
+The OMA registry extends the Q121 pilot index with DG-E0 through E7,
+DG-R0 through R3, and D0 through D5. Mapped tests preserve the cohort
+inputs, risk owner, decision clocks, negative outcomes and first divergence.
+[Dynamic Grid registry](dynamic-grid-pilot-registry.json)
+
+| Synthetic treatment | Actual native result |
+| --- | --- |
+| E1/D2 and E2/D5 | On the same 15 intents at 25,000 notional, 10k/20k/30k at 20% IM accept 2/4/6. A one-count fee bound admits three at 20k. The untouched book has zero actual fills and posts zero fees. |
+| E3 and E5 | On the frozen bounce tape, conditional dispatch at 10 arrives at 12 and misses the earlier opportunity. The hybrid preserves one resting fill at 9 and takes a second at 14. |
+| E4/E6 | The rolling subset sends after cancel receipt at 12 and fills at 15. The registered approach threshold sends at 3 and fills both campaigns at 9. |
+| E7 guard | The synthetic cap refuses an independent native order-policy scope. The ordinary-route overshoot stays visible. |
+| R1/D1 | Fixed execution facts retain identity while fine marking raises sampled MDD from 2% to 11/52 on the declared test tape. |
+| R2/R3 and D3 | The explicit minute model spends eligible shared capacity once. A late strategy command uses the eligible suffix. The two same-OHLC paths give different trailing exits. |
+| Resource time and carry | One quote hold of 25,000 persists for 7 or 10 ns, yielding 175,000 or 250,000 quote-count·ns. On a separate eight-hour synthetic carry tape, funding −10 and mark 90 produce NAV 19,890, IM 180, MM 45 and ten working lots. |
+
+The final source lane passed 687 cases and two exact predecessor
+cases. One retained failure exposed a mismatched terminal reporting
+risk mark in the overnight fixture. Its rerun binds reporting risk to
+the same available mark as committed valuation and keeps opening
+admission at its original mark. Cleanup verified 1,404 protected paths
+and removed the source lane's reproducible work.
+
+D0/DG-E0/DG-R0 continue as the approved Original evidence gap. Exact
+venue triggers, full external 1m producer coverage and research-size
+capital/sizing sweeps retain their documented authority decisions.
+The registry tracks each gap by scope and independent success test.

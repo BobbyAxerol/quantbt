@@ -183,3 +183,24 @@ def test_slot_route_refuses_unattributed_opening_inventory():
     occupied = replace(root.financial, opening_positions=((0, 0, 10, 100., 0),))
     with pytest.raises(ValueError, match="initially flat modeled account"):
         _simulate(FinancialExecutionRequestV1(financial=occupied))
+
+
+def test_short_campaign_preserves_its_side_and_refuses_close_quantity_amendment():
+    opening = place(10, 1, 101)
+    closing = place(11, 6, 101, price=90, reduce_only=True)
+    amend = OrderExecutionScheduledCommand(
+        command=OrderExecutionCommand(action="amend", command_id=99, order_id=11, revision_id=2,
+                                      demand_unit="lots", demand_count=11, price_ticks=90),
+        event_id=10099, source_id=20099, source_sequence=0,
+        economic_at=7, available_at=7, received_at=7,
+    )
+    rows = (replace(opening, command=replace(opening.command, side=-1)),
+            replace(closing, command=replace(closing.command, side=1)), amend)
+    market = (_quote(100, 3, -1, 10, 100), _quote(101, 9, 1, 10, 90))
+    raw = tape(rows, market, maximum=1, submit_latency_ns=0, feedback_latency_ns=0).financial
+    result = _simulate(FinancialExecutionRequestV1(financial=replace(
+        raw, order_bundle=replace(raw.order_bundle, entry_side=-1))))
+    assert denials(result, "CAMPAIGN_CLOSE_QUANTITY_AMEND") == [11]
+    assert [(row[0], row[3], row[4]) for row in _fills(result)] == [(10, -10, "100"), (11, 10, "90")]
+    position, = result.financial_audit_page("account.terminal_positions", 0)["rows"]
+    assert (position["lots"], position["realized_native_count"]) == (0, 100)
