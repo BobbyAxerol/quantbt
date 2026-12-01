@@ -1320,3 +1320,40 @@ expiry adoption decision as pending on the producer side.
 protected paths. The three exact scratch removals observed
 113,410,048 additional free bytes and 1,886 free inodes.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-61/cleanup.json)
+
+## Current-source financial oracle and committed RI expiry evidence
+
+**Goal and scope.** Repeat W1's independent native-unit golden case
+and both fault controls on the final `4b5be4d` source with the approved
+Q121 `/122` and RI pins. Build test binaries offline from a temporary
+Git source export. Preserve the original test inputs, exact installed
+wheels and source checkout.
+[Detailed validation requirements](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Exact source, command and fault evidence](oma-12-current-wallet-fault-oracle.json)
+
+| Guide | Native route and owner | Literal result and scope |
+| --- | --- | --- |
+| OMA:VAL-01, VAL-05 | Q121's three-leg Carry golden checks book and quote variants. OMA owns the independent monetary assertion at clock 10. | The clean build passes before and after the two changes, with 968 available and 14 reserved in quote counts. Suppressing the resting hold gives 982 available and zero reserved. A duplicate positive-fee debit gives 953 available and 16 reserved, reducing total quote by 13. Both test-only faults reach and fail the book wallet assertion. |
+| OMA:VAL-06 | Q121 native risk cache checked against an uncached oracle. | The three tests pass for structural state and request changes, causal changes at the same balances, and recall or interest. Those controls exercise the inherited risk cache on the clean exact source. |
+
+Five serial commands record 257.82 seconds of wall time and
+1,791,815,680 bytes maximum observed RSS. The two intended assertion
+failures remain pinned as fault-detection evidence. Source digests
+match the approved candidate after both mutations are reversed.
+
+**Committed parallel readback.** RI `c62320d` and `920739c` bind
+`17e890f` to two matched 237-case wheel rosters, zero bare expiry
+omissions and six cold restores per role. A separate replay of the guard
+patch on the sealed Q121 `/143` artifact passes 17 expiry cases.
+Q121 adoption remains pending on the producer branch. The OMA-12
+runtime stays on the approved `/122` and its exact formal review is open.
+The Nautilus differential still requires the admitted comparator.
+[RI runtime receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.md) ·
+[RI owner register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json) ·
+[OMA reviewer and comparator gates](oma-12-current-review-inputs.json)
+
+**Cleanup.** Host checks covered 171 processes and 131 protected
+hashes. Four exact scratch paths were removed, observing 85,512,192
+additional free bytes and 822 free inodes. The operational inventory
+now holds 88 receipts.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-62/cleanup.json)

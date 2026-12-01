@@ -60568,6 +60568,13 @@ check covered 185 processes and 178 protected paths. The three
 admitted scratch removals observed 113,410,048 additional free bytes
 and 1,886 free inodes. [Exact pilot and cleanup](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
 
+The current-source W1 fault lane adds receipt 88. The host check
+verified 171 processes and 131 protected hashes. Removing the
+four exact Rust scratch paths observed 85,512,192 additional free
+bytes and 822 free inodes. The clean and intentionally failing
+test logs, exact wheels and source checkouts remain in custody.
+[W1 oracle and cleanup](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62944,6 +62951,19 @@ The operational exit covers 87 executed lanes. `/143` expiry
 adoption remains a separate Q121 producer decision.
 [Public route, guide and five-phase audit](../docs/upgrades/oma/oma-12-report.md#final-candidate-pilot-shared-portfolio-and-distressed-account-witnesses) ·
 [Exit matrix, exact witnesses and remaining owner decisions](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
+
+**Exact-source W1 fault and cache witnesses.** The current `4b5be4d`
+source passes the native three-leg book and quote oracle before and
+after both source-copy fault controls. Omission of the resting hold
+and duplication of the positive-fee debit each fails the literal
+book wallet assertion at the expected native counts. All three
+uncached-risk comparison tests pass. RI's committed `/143` receipt
+records 237 installed cases and six restores per role, with zero bare
+expiry omissions. The producer-only guard replay passes 17 cases.
+Q121 adoption, the admitted comparator and independent OMA signoff
+retain their gates. The approved OMA source tuple remains `/122`.
+[Guide, expected faults and peer evidence](../docs/upgrades/oma/oma-12-report.md#current-source-financial-oracle-and-committed-ri-expiry-evidence) ·
+[Exact logs and rechecked paths](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence

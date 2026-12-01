@@ -1,0 +1,252 @@
+{
+  "budget": {
+    "limits": {
+      "free_inodes": 10000,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 4294967296,
+      "scratch_bytes": 2147483648,
+      "subprocess_seconds": 175,
+      "test_rss_bytes": 2147483648,
+      "wall_seconds": 660,
+      "workers": 1
+    },
+    "observed": {
+      "min_free_bytes": 10596859904,
+      "min_free_inodes": 5551386,
+      "peak_rss_bytes": 1791815680,
+      "peak_sampled_scratch_bytes": 87871488,
+      "wall_seconds": 257.82
+    }
+  },
+  "candidate": {
+    "approved_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "artifacts": {
+      "core_sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+      },
+      "cores": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        }
+      },
+      "native": {
+        "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+        "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+        "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      }
+    },
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "count": 88,
+    "host_processes": 171,
+    "observed_free_bytes_delta": 85512192,
+    "observed_free_inodes_delta": 822,
+    "prior_rehashed": 87,
+    "protected_hashes": 131,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/cleanup.json",
+      "sha256": "f1a493cd903c2676684651efbc79928e4b806c78547be7cfb1ef342f544c037e"
+    }
+  },
+  "custody": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/admission.json",
+      "sha256": "8d06c136892e7b50868b748c69cafb6afe5c7f997503589d68c57490617ef962"
+    },
+    "earlier": {
+      "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+      "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+    },
+    "five_phase_audit": {
+      "path": "docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json",
+      "sha256": "6f64a06aa5eff239eda774106b84a4ff270e47ac30467a42f9f9cf2e69ed0191"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/journal.jsonl",
+      "sha256": "4b99a3c89da5e902426dbb0a28d78f59decb7dda3db7d8a366539640b2ceeb59"
+    },
+    "original_reviewer": {
+      "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+      "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+    },
+    "runner": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/run.py",
+      "sha256": "e60d8fdb5082ea8339ec9089de81eb6fbe12b72791789adb2ebc92a6ca123d41"
+    },
+    "verified": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/verified.json",
+      "sha256": "93514d173557e59771423468bf4188ec3a71357723b09f589f516ca7f8e8faea"
+    },
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/verify.py",
+      "sha256": "5e5d9a5967cd3d7dc104b8f6a9248da18210397455839599e0e9b5cf1a7535fa"
+    }
+  },
+  "full_rust_source_preimages": {
+    "rust/Cargo.lock": "cbaf03a34a884f19d0b4fc7fd75e1f5b405567dd674633776983ec31ef2d4dd4",
+    "rust/Cargo.toml": "f229e80fca44c127bbf2bf5c0a27d1916a991fe58afe9d56f6a18036e0c44e06",
+    "rust/crates/quantbt-engine/Cargo.toml": "ae6b9e827027f6689c307c8051ba46df36c6e93b6a029e764efb3616863ff67a",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs": "b1635f800da8d7c2cb9a2c19f1d15d3b6163cb66c425bec94322d2ed62160d58",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs": "a71b601e3a610fac8ba5aeb4548143ada4b980af757c9be9c346f24fce2043e9",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "ad92800162f2de131bd0e8fe3c6a4758833d5f2692c488783102a895588398bb",
+    "rust/crates/quantbt-engine/src/account/native_currency/actual_work_tests.rs": "4b9588a7c166b608289c48e6c584bd2370097d47d43d3516e82cf6dd7e893ddd",
+    "rust/crates/quantbt-engine/src/account/native_currency/fees.rs": "276e74914d22022f0359658790b6c3ff5e19dd24a4b507582dcef056e51e3adb",
+    "rust/crates/quantbt-engine/src/account/native_currency/transaction.rs": "ef2d3c08ccab6f5398e173c1fba6f51af4a03b3abdc848bb90cb02a40a4a49f7",
+    "rust/crates/quantbt-engine/src/account/risk/cache.rs": "dd071c7df1d9f0737dd7c2f7d15ec81905700674bd6d089d839dd9999291123f",
+    "rust/crates/quantbt-engine/src/account/risk/test_cache.rs": "ae7b817a61c92c9ebc5721db87199742513b9af9c60c83ee5a9daef18c52a643",
+    "rust/crates/quantbt-engine/src/account/risk/test_support.rs": "065d53b42f239f7fcb297bc0f0b7774fdb9e2ae509ad632a912828b689fbbde0"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "oracle": {
+    "cache": {
+      "cases": [
+        "account::risk::test_cache::carry_recall_and_interest_identity_are_part_of_the_cache_key",
+        "account::risk::test_cache::full_structural_cache_matches_oracle_across_relevant_state_and_request_changes",
+        "account::risk::test_cache::unchanged_balances_do_not_hide_operation_identity_or_external_cause_completion"
+      ],
+      "raw": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/cache-oracle.log",
+        "sha256": "0b440b79e06440bc6d6504c2bef88362ac2194d1acb238c86705abfe0b104c3e"
+      }
+    },
+    "execution_note": "Both mutations run on removable copies from git archive. Exact source files are restored and rehashed; the current installed wheels and sdist remain preserved.",
+    "expected_mutant_rejections": {
+      "duplicate-fee-posting": {
+        "delta_total_quote": -13,
+        "expected_available_and_reserve": [
+          968,
+          14
+        ],
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/duplicate-fee-posting.log",
+          "sha256": "d1196bb406d95440fcd5440f87f7aab8de299cbebeb1ce1c45d72ca2039cfb15"
+        },
+        "mutated_source": {
+          "crates/quantbt-engine/src/account/native_currency/fees.rs": "081bb46185f79d3c8521044300988db6059ac5cca3d6ad1cb2c51eb05dc17b02"
+        },
+        "observed_available_and_reserve": [
+          953,
+          16
+        ],
+        "test_assertion": "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state"
+      },
+      "lost-resting-hold": {
+        "delta_total_quote": 0,
+        "expected_available_and_reserve": [
+          968,
+          14
+        ],
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/lost-resting-hold.log",
+          "sha256": "c6c0aaa7534ea3cee1b037fc7a27069307cac782ffb908174c6e90a7f009a2ea"
+        },
+        "mutated_source": {
+          "crates/quantbt-engine/src/account/carry/orders/resources.rs": "41993e819f3593728f7215be5db2040417531671984b7028a4ac0e8e850c6ab8"
+        },
+        "observed_available_and_reserve": [
+          982,
+          0
+        ],
+        "test_assertion": "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state"
+      }
+    },
+    "positive": [
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/baseline.log",
+        "sha256": "2ca7d15e4ed55a566e43e1fff9e071d2dddd176cebec61f5ce0b68500e3b3e4d"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-62/baseline-after.log",
+        "sha256": "45ecca3f636973ec64ace17d9ca05dce8814244a1a7d580bf2daacbfd7ba0630"
+      }
+    ],
+    "selector": "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state"
+  },
+  "owner_bindings": [
+    {
+      "clock": "The three-leg package is advanced through 10. The matched oracle validates native monetary counts, fill units and the resting resource hold.",
+      "guide": [
+        "OMA:VAL-01",
+        "OMA:VAL-05"
+      ],
+      "owner": "Q121 native execution/account. OMA owns the independent arithmetic witness.",
+      "result": "Clean book and quote pass before and after the exact two source-copy changes. Both intentional faults diverge at the book wallet assertion.",
+      "route": "Native Carry dispatch on the registered three-leg book and quote cases",
+      "sources": [
+        "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs",
+        "rust/crates/quantbt-engine/src/account/native_currency/fees.rs"
+      ]
+    },
+    {
+      "clock": "Reassess state, request, causal horizon and retained carry effects on the declared cache keys.",
+      "guide": [
+        "OMA:VAL-06"
+      ],
+      "owner": "Q121 native risk with OMA validation.",
+      "result": "All three registered cache cases pass on the exact clean Rust source.",
+      "route": "Native risk assessment cache vs full independent recomputation",
+      "sources": [
+        "rust/crates/quantbt-engine/src/account/risk/test_cache.rs",
+        "rust/crates/quantbt-engine/src/account/risk/cache.rs"
+      ]
+    }
+  ],
+  "peer_143": {
+    "adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION",
+    "combined_report": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json",
+      "sha256": "8455831943f6ee04fadad24d935fe33b7246284afe7cfa1328aab220efb515f8"
+    },
+    "installed": {
+      "direct": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/suite-direct.xml",
+        "sha256": "2d4670ed4c3da720de70940ff1b6e8cb9cee210c5fc9264f668ebb4f77aa6014"
+      },
+      "rebuilt": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/suite-rebuilt.xml",
+        "sha256": "2b109fff0164bb217f8fa44f9008c6c4a92086100e5e86b6366f7ffa47eb3fd6"
+      }
+    },
+    "installed_cases_per_role": 237,
+    "joint": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+    "local_bare_omissions_per_role": 0,
+    "owner_patch_replay": {
+      "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/owner-guard.xml",
+      "sha256": "862d0431742c9f48fe19c13bd20514d594cbedc00a679b1568560b7c21cc326b"
+    },
+    "owner_register": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json",
+      "sha256": "9de9f98b330efa1881d30b2ad74589272ac8e6c49c2d4f1fea7a6c999615c34c"
+    },
+    "producer_restores_per_role": 6,
+    "q121": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+    "report": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.md",
+      "sha256": "e072bb2483371125fa6f2763addc7f0384b59406a52604ad679b8d4c809de51c"
+    },
+    "report_commit": "c62320dc2d2383d39342661b45cf63fa73de0791",
+    "ri_tip": "920739c4eeff0f4dd25685509476fe644b1cf81f",
+    "scope": "RI scoped runtime evidence and sealed-producer patch replay. Q121 adoption, signed RI native cash and exact OMA review remain open."
+  },
+  "schema": "quantbt.oma.current-wallet-fault-oracle.v1",
+  "status": "CURRENT_INDEPENDENT_LITERAL_AND_MUTATION_CONTROLS_PASS_FORMAL_REVIEW_OPEN",
+  "utc": "2026-12-01T16:46:34.917698+00:00"
+}
