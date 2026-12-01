@@ -1108,3 +1108,43 @@ cleanup receipts, and checked 182 host processes. The three removed
 scratch paths yielded 114,978,816 additional free bytes and 2,039
 free inodes. The inventory now accounts for 82 cleanup receipts.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-56/cleanup.json)
+
+## BAR1M finite and fixed-fact readback on the exact candidate
+
+**Goal and scope.** Qualify the admitted W6 fixture on `4b5be4d` with
+Q121 `/122 fd80034` and RI `4f4d388`. Source and both installed core
+roles use the corrected native ELF. All 16 qualified inputs and the
+four historical witness objects reproduce exactly. [W6 and BAR1M validation guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Exact artifact, test and trace receipt](oma-12-current-minute-boundaries.json)
+
+| Guide | Route, source and owner | Clock, capability and local exit | Remaining closure |
+| --- | --- | --- | --- |
+| OMA:DAT-04/05/06, END-08 | `resolve_minute_data` prepares the tape. Q121 owns modeled `event_driven` fills and OMA owns the fixture. | The supplied parent signal stays at 110. Orders use two trade rows at 100. With zero first-minute volume, five lots fill in minute two and their receipt arrives 20 ns later. Separate mark, index, FX and unavailable debt roles retain their own provenance. | Bind a full lower-bar producer and public route with approved price roles, expiry and feedback. |
+| OMA:MET-04/07/08, SDK-05 | Static `fixed_fact_valuation`, `FinancialExecutedBindingV2`, and the public coarse and RI reader routes. Endpoint and metrics own the observation contract and RI/APF owns reader admission. | A late mark leaves minute-one NAV and drawdown unavailable. Minute-two NAV is 990, or 980 after revision. The on-time control produces 1% drawdown. The V2 stream refuses grid changes without moving the frontier. A same-grid append validates two generations and matches the static native observations. The fixed-fact reader refuses these stream result types. | Bind the finalized observation lineage, signed cutoff and authorized continuation. Run the applicable END/EX1, joint-clock, missing-mark, suffix and resume tests on that exact route. Representative WFO cost retains its own gate. |
+
+Each role passes eight frozen minute controls and 341 affected
+observation, valuation, SDK and RI regressions. These 349 case IDs are
+distinct from the earlier 948. The first verifier assigned the preserved
+five-lot fill to the child instead of the parent. Its log stays in
+custody. The corrected check uses the registered expected fill and
+its exact receipt clock. Nine serial commands account for 83.97 seconds
+of subprocess wall time, with a maximum RSS of 363,831,296 bytes.
+
+**Parallel handoff.** RI `0b15083` registers the exact OMA `/122`
+group-10 receipt at `e061ec8` with Q121 adoption and signed RI/APF cash
+admission open. RI's separate joint `/142 fdec274` runtime receipt
+verifies 390 installed cases per role, four cold restores and six
+atomic cutoff checks per role. It observes three bare expiry authority
+omissions per installed role. The joint source retains the immutable
+observation policy guard. OMA's minute preparation and fixed-fact
+valuation modules are absent from that tree. Any approved successor
+requiring the W6 routes must carry those contracts and repeat their
+affected tests. OMA's independent review binds its exact candidate.
+[RI joint runtime receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.md) ·
+[RI scoped register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json)
+
+**Cleanup.** The host check inspected 177 processes and verified 191
+protected hashes. Removal of three exact scratch paths observed
+115,138,560 additional free bytes and 2,069 free inodes. The OMA
+inventory now covers 83 cleanup receipts.
+[Cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-57/cleanup.json)

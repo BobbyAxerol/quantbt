@@ -60538,6 +60538,12 @@ receipts and added its own terminal cleanup. The host check verified
 observed 114,978,816 additional free bytes and 2,039 free inodes.
 [Reader-lane qualification and cleanup](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
 
+The W6 minute lane rehashed the preceding 82 receipts and added its own
+terminal cleanup. The host check verified 191 hashes and 177 processes.
+Removing three exact scratch paths observed 115,138,560 additional
+free bytes and 2,069 free inodes. The four source checkouts remain in
+custody. [W6 qualification and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62842,6 +62848,22 @@ gates remain open. Cleanup leaves no new scratch and preserves 82
 receipts across the goal.
 [Guide, owners and exit witnesses](../docs/upgrades/oma/oma-12-report.md#exact-candidate-expiry-and-native-cash-readback) ·
 [Machine-readable evidence](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
+
+**Exact BAR1M finite and fixed-fact routes.** W6 uses `4b5be4d`, both
+installed core roles and the same corrected native ELF. Four minute
+witnesses reproduce the registered trade, mark and receipt clocks and
+distinct valuation status. The V2 stream refuses a changed grid with a
+preserved frontier. The same-grid append preserves finalized observations
+and the reader returns its documented type refusal. Eight minute
+controls and 341 affected regressions pass per role, bringing the union
+of passing case IDs to 1,297. Exact producer, full market roles and the
+finalized observation reader still govern group 7. The RI `0b15083`
+register binds OMA's prior `/122` group-10 receipt. Its separate
+`/142` runtime reports three bare authority omissions per installed
+role and the `/142` tree lacks the two OMA W6 modules. Scope and
+approval remain tied to each source and artifact tuple.
+[Guide, evidence and closure tests](../docs/upgrades/oma/oma-12-report.md#bar1m-finite-and-fixed-fact-readback-on-the-exact-candidate) ·
+[Exact logs, peer evidence and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
