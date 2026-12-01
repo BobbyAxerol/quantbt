@@ -72158,6 +72158,16 @@ owner gates. This local phase needs no additional acceptance approval.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-q121-145-native-lifecycle.json) ·
 [RI guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
+<a id="ri-full-closure-p12-review-register-145-native-lifecycle"></a>
+**Phase 12 /145 delivery register.** Step 58 verifies 216 requirements,
+317 evidence entries and 3,064 exact assertions. Three scoped entries
+cover installed native lifecycle, RI/APF receipt cutoffs and inherited
+custody through Q121 /145. The qualified local candidate is
+`e76a513`. All 29 final signoffs remain open, with zero
+RI-F looks. Full owner gates stay recorded below.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72187,7 +72197,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json)
 
 ##### Approval and evidence checkpoint
 
