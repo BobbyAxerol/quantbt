@@ -70322,6 +70322,22 @@ ten RI-F bindings and 29 final signoffs remain open. There were zero
 independent looks. CI, merge and publication need separate approval.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-crossfit-egress.json)
 
+**Phase 1 /123 detached modeled correction handoff.**
+RI authenticates 401a5ab590e1 against the sealed /122 custody
+parent through tooling-only c79d52d. Q121's /124
+result at 0019d3d authoritatively confirms
+the corrected Git parent. The original receipts and prior failing
+audit remain exact. The exact
+155-case installed regression, byte-identical sdist wheel,
+six packet hashes and both original capability refusals verify.
+Cold readback preserves signed settlement and original FX across
+two laws. The scope 33–35 retains -96 with distinct baselines 2373
+and 2364. Five Rust inventory additions match the parent bytes.
+The /123 producer owns accounting and capability. Phase 2 owns
+custody and Phase 12 owns RI's affected reader proof.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
