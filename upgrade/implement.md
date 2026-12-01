@@ -70669,6 +70669,18 @@ reader cases into the next composition.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-127"></a>
+**Phase 2 /127 retained custody projection.** Steps 9–10 verify
+the /126 predecessor fingerprint, the exact /127 owner seals and
+the owned Git delta. RI projects 542,758 metadata paths, with 110
+additions, 22 changes and zero removals. All 15,991 original gap
+paths retain their expected digests. The audit verifies 122 pins
+with zero scratch and opens the offline reader qualification on
+this scoped producer. The owner-wide index remains sealed through
+/124.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
