@@ -1070,3 +1070,41 @@ custody. The 13 historical source preimages remain tracked. An earlier
 audit launch failed the RSS assertion. The measured child rerun stayed
 within its 256 MiB cap and performed no deletes.
 [Operational refresh](../../../upgrade/local/oma-09-12-goal/operational/attempt-5/refresh.json)
+
+## Exact-candidate expiry and native cash readback
+
+**Goal and scope.** Reproduce group 10's existing expiry and native cash
+fixtures and the inherited RI/APF reader tests on corrected candidate
+`4b5be4d`. The approved tuple uses Q121 `/122 fd80034` and RI `4f4d388`.
+Source, direct wheel and sdist-built wheel use the same corrected native
+ELF. The historical fixtures and archived results remain hash-pinned.
+[Detailed guide for integration and public contracts](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Exact artifacts, route bindings and raw witnesses](oma-12-current-reader-cutoffs.json)
+
+| Guide | Public route, implementation and owner | Clock and local exit | Required owner evidence |
+| --- | --- | --- | --- |
+| OMA:INT-12, SDK-11 | `event_driven`, `fill_replay`, `native_financial_module` and `NativeFinancialStreamSessionV2`. Q121 owns producer admission. | Each role reproduces 48 invalid expiry cases. Sixteen stop at typed construction and 32 stop at dispatch. The import fence records zero attempts to load native and zero owner results before rejection. | Q121 records adoption and reruns valid expiry, authority refusals, capability and restore on the agreed composition. |
+| OMA:INT-12, SDK-16 | Official `closed_outcomes` and RI's `native_close_account_bundle` and `freeze_quick_report_populations`. Q121 owns outcomes and RI/APF owns reader admission. | All roles reproduce the five historical cash cutoffs. The sale is economic at 21 and received at 24. Both packages remain registered. The second net stays unknown at 21 and 23 and becomes −22 at 24. The foreign cutoff binding is refused. The future-price and cash-cap controls preserve earlier fills and membership respectively. Both existing reader routes refuse the native cash type. | RI/APF must admit the typed signed population with exact source identity, membership, fees and cutoff, retain pending and rejected members, and verify that reading triggers zero producer work. |
+
+All three roles pass the same 228 reader, authority, durable receipt,
+and expiry tests. Seventy-seven case IDs extend the two previous exact
+rosters. Their union covers 948 distinct passing case IDs per role.
+The separate expiry and cash witness objects match the historical
+ones across all roles. Nine serial commands use 289.12 seconds of
+recorded subprocess wall time, at most 236,261,376 bytes RSS and
+114,974,720 sampled scratch bytes. [Full rosters and journal](oma-12-current-reader-cutoffs.json)
+
+**Parallel handoff and review.** Q121 `/142 b0c5b41` retains the
+original `/122` dispatcher blob. Joint `/142 fdec274` includes
+the margin and quota corrections. Its dispatcher still binds expiry
+capabilities only in the risk-plan branch. The cross-branch evidence
+is a source comparison. The local runtime receipts remain scoped to
+`4b5be4d`. The existing owner register carries the producer and
+RI/APF decisions and the formal independent signoff on this exact
+candidate. [Reviewer index and owner input register](oma-12-current-review-inputs.json)
+
+**Cleanup.** Verified 145 protected hashes, including the prior 81
+cleanup receipts, and checked 182 host processes. The three removed
+scratch paths yielded 114,978,816 additional free bytes and 2,039
+free inodes. The inventory now accounts for 82 cleanup receipts.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-56/cleanup.json)

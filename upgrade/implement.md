@@ -60532,6 +60532,12 @@ historical source gaps, exact wheels, evidence and the first audit
 nonpass. It records 10,428,551,168 free bytes and 5,553,940 free inodes.
 [Operational refresh and exact runtime receipt](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
 
+The exact-candidate reader and cash-cutoff lane rechecked those 81
+receipts and added its own terminal cleanup. The host check verified
+145 hashes and 182 processes. Removing three registered scratch paths
+observed 114,978,816 additional free bytes and 2,039 free inodes.
+[Reader-lane qualification and cleanup](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62821,6 +62827,21 @@ artifacts. The formal reviewer gate remains open. Cleanup reverified
 81 receipts and retained the four registered source checkouts.
 [Guide and closing scope](../docs/upgrades/oma/oma-12-report.md#affected-routes-and-matched-fixed-cost-on-the-exact-candidate) ·
 [Scope, artifacts, costs and cleanup](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
+
+**Exact expiry and native cash readback.** Requalify group 10's
+producer ingress and RI/APF reader witnesses on `4b5be4d` using the
+approved `/122` wheels. Source and both installed roles each pass all
+228 frozen reader tests, including 77 cases outside the earlier 871.
+All roles reproduce the 48 invalid expiry controls before native
+load, five native cash cutoffs, selected wrong-source and future-price
+controls, and both typed reader refusals. The source audit finds
+Q121 `/142` still holds the original dispatcher blob and the joint
+`/142` branch still binds expiry only in the risk-plan branch.
+The producer-adoption, typed RI/APF population and exact reviewer
+gates remain open. Cleanup leaves no new scratch and preserves 82
+receipts across the goal.
+[Guide, owners and exit witnesses](../docs/upgrades/oma/oma-12-report.md#exact-candidate-expiry-and-native-cash-readback) ·
+[Machine-readable evidence](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
