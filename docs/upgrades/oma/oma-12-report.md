@@ -1490,6 +1490,15 @@ tests. Its native build was active at this checkpoint. The peer branch
 gives a source-level handoff for the guard while the Q121 owner adoption
 and exact installed results remain pending.
 
+At the next observation, the peer native build and both core installs
+exited successfully. The first direct expiry probe stopped before its
+checks with `ModuleNotFoundError` for `restatement_ingress`. The helper
+was present at the subsequent inventory check. The retained exit and log
+identify the original failure. The expiry disposition awaits a successful
+retry on both exact installed roles.
+[First expiry exit](../../../../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-145-expiry/attempt-001/expiry-direct.exit.json) ·
+[First expiry log](../../../../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-145-expiry/attempt-001/expiry-direct.log)
+
 The successor tests rerun the omission refusals across bare, typed and
 mapping ingress, then successful expiry, funding and restore and RI/APF
 readback on the same approved artifacts. This evidence check was read-only.

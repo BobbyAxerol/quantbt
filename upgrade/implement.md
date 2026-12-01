@@ -63030,7 +63030,9 @@ ingress check still uses the `/144` source blob. The required pre-dispatch
 guard and signed RI/APF cash scope retain group 10 owner decisions. Review
 of the new producer was static and OMA remains on the approved `/122`.
 RI preview `e76a513` ports the pre-import check and has an active
-build in the owner lane at the source checkpoint.
+build in the owner lane at the source checkpoint. Its later build and
+both installs succeeded. The first direct expiry probe stopped on a
+missing harness helper. The peer expiry scope remains pending a rerun.
 [Owner scope, literal clocks and successor tests](../docs/upgrades/oma/oma-12-report.md#ri-slot-handoff-on-oma-122-and-q121-145-expiry-adoption) ·
 [Exact readback and hashes](../docs/upgrades/oma/oma-12-ri-slot-and-q121-145-readback.json)
 
