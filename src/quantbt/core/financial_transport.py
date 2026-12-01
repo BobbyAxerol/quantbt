@@ -70,6 +70,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY,
     liquidity_execution.PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY,
+    liquidity_execution.PACKAGE_STP_POSITION_CLOSE_CAPABILITY,
     liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",

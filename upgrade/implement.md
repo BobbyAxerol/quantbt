@@ -62018,8 +62018,12 @@ source roster to 1,057. Internal cash allocation passed its literal
 50,000/100,000, shared hold/effective cancel, and owned-package
 readback controls on the next 1,074-case source candidate.
 [Cash budget receipt](../docs/upgrades/oma/oma-09-cash-budget-source.json).
-Joined position-close sequencing, remaining eligible consumer checks
-and installed parity remain open.
+The 1,080-case source follow-up verifies joined position-close/STP ordering,
+preserves the working own maker on an infeasible reduce-only FOK and restores
+the internal cash cap across an effective cancel. Both predecessor controls
+passed. The initial arrival-clock oracle failures are retained. Remaining
+eligible consumer checks and installed parity are open.
+[Position-close and cash continuation receipt](../docs/upgrades/oma/oma-09-position-close-source.json)
 [Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json) ·
 [Amend and restore](../docs/upgrades/oma/oma-09-package-stp-continuation-source.json)
 

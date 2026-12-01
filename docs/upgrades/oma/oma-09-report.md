@@ -182,3 +182,28 @@ The exact source roster passed 1,074 cases. The predecessor refused
 V3 at both typed negotiation and raw ingress and executed the uncapped
 control. Build, runtime and both cleanup receipts remain pinned.
 [Internal allocation and readback receipt](oma-09-cash-budget-source.json)
+
+## Package position closes and grouped STP
+
+The explicit `order_package_stp_position_close_v1` capability binds fixed-lot
+reduce-only position orders from the package route to the grouped synthetic
+depth matcher. Admission retains the guard for unsupported shapes. The matcher
+uses the position left by committed fills before deciding how much depth and
+which own makers it can reach. An infeasible reduce-only FOK leaves the resting
+maker and its reserve in place.
+
+Two package orders requested 5 then 8 lots or 8 then 5 from an opening long of
+10. They posted at effective clocks 5 and 11 and crossed at 110 and 120. The
+ordinary arms ended short three. The reduce-only arms closed exactly 10,
+with realized quote counts 150 and 120 respectively. An FOK request for five
+when only two remained left the position long two and the second own maker
+working for two. Cold continuation of the internal cash-budget fixture kept
+the cap refusal across checkpoint 8 and reconciled 78,000 free and zero held.
+
+The initial oracle expected fill clocks 3 and 9, which are submit clocks on
+this two-nanosecond latency profile. The original five failures and cleanup
+are retained. With corrected clock expectations and the second resting maker,
+the same ELF passed 1,080 source cases. Its predecessor refused the new request
+before allocating a financial owner and passed the ordinary package/STP control.
+Fresh direct and sdist-built qualification and affected consumer evidence remain
+open. [Position and cash continuation receipt](oma-09-position-close-source.json)

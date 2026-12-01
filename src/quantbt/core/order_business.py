@@ -192,10 +192,11 @@ class OrderBusinessResponsePlan:
 def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]:
     """Additive Packet A requirements shared by direct and envelope ingress."""
     from .liquidity_execution import (
-        MARKET_LIFECYCLE_CAPABILITY, PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1,
+        MARKET_LIFECYCLE_CAPABILITY, PACKAGE_STP_POSITION_CLOSE_CAPABILITY,
+        PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1,
     )
     from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
-    from .package_execution import PACKAGE_CASH_BUDGET_CAPABILITY, PackageExecutionBundleV3
+    from .package_execution import PACKAGE_CASH_BUDGET_CAPABILITY, PackageExecutionBundleV3, PackageTrade
 
     required = set()
     if type(bundle.package_bundle) is PackageExecutionBundleV3:
@@ -204,6 +205,10 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
     liquidity = bundle.liquidity_bundle
     if type(liquidity) is SyntheticDepthStpBundleV1 and bundle.package_bundle is not None:
         required.add(PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY)
+        position_symbols = {row.symbol for row in bundle.instruments if row.kind == "position"}
+        if any(type(node) is PackageTrade and node.command.reduce_only and node.command.symbol in position_symbols
+               for plan in bundle.package_bundle.plans for node in plan.nodes):
+            required.add(PACKAGE_STP_POSITION_CLOSE_CAPABILITY)
     if (
         (liquidity is not None and any(event.kind == "market_halt" for event in liquidity.events))
         or (plan is not None and any(row.outcome == "place_rate_limited" for row in plan.responses))

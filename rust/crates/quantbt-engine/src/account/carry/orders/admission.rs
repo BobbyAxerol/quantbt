@@ -265,13 +265,13 @@ impl CarrySessionV1 {
         if !self.account.plan.accounts.contains(&order.place.account) {
             return Ok(Some("UNKNOWN_ACCOUNT"));
         }
-        if let Some(reason) = self.synthetic_stp_admission_rejection(order) {
-            return Ok(Some(reason));
-        }
         let binding = match self.order_binding(order) {
             Ok(value) => value,
             Err(_) => return Ok(Some("UNKNOWN_SYMBOL")),
         };
+        if let Some(reason) = self.synthetic_stp_admission_rejection(order, binding.kind) {
+            return Ok(Some(reason));
+        }
         if self.order_execution
             .as_ref()
             .and_then(|state| state.liquidity.as_ref())

@@ -1,9 +1,12 @@
 """Internal cash allocation and physical venue admission are separate limits."""
 
 from dataclasses import replace
+from hashlib import sha256
 
 import pytest
 
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionScheduledCommand
 from quantbt.core.package_execution import (
@@ -13,7 +16,9 @@ from quantbt.core.package_execution import (
     PackagePlan,
     PackageTrade,
 )
+from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import reports
+from tests.q12116.test_physical_action_durable_receipts import _advance
 from test_events_boundary import assert_raw_guard
 from test_public_packages import balances, command, instrument, opportunity, rows, request, run
 
@@ -77,7 +82,7 @@ def test_fifty_thousand_internal_limit_with_one_hundred_thousand_physical_cash()
     assert actual.metadata["package_cash_budget_v1"]["scopes"] == ((7, 0, 0, 50_000, (1, 2, 3)),)
 
 
-def test_partial_execution_and_pending_cancel_share_the_allocation_until_effective():
+def pending_cancel_budget():
     raw = market_request(
         (20_000, 6_000, 6_000), (opportunity(0, 0, 1, 5, 2, 5_000), opportunity(1, 0, 1, 12, 2, 6_000)),
         starts=(2, 8, 8),
@@ -93,7 +98,11 @@ def test_partial_execution_and_pending_cancel_share_the_allocation_until_effecti
         raw.order_bundle, scheduled_commands=(cancel,),
         package_bundle=replace(original, plans=(early, competing, after_cancel)),
     ))
-    value = apply_budgets(raw, budget(7, 50_000, (1, 2, 3)))
+    return apply_budgets(raw, budget(7, 50_000, (1, 2, 3)))
+
+
+def test_partial_execution_and_pending_cancel_share_the_allocation_until_effective():
+    value = pending_cancel_budget()
     pending = run(replace(value, as_of=8))
     assert balances(pending)[(0, 0)][:2] == (60_000, 30_000)
     assert filled_package_lots(pending)[1] == 5_000
@@ -129,3 +138,28 @@ def test_budget_binding_rejects_bad_account_legacy_schema_and_duplicate_scope():
     forged = apply_budgets(raw, policy)
     object.__setattr__(forged.order_bundle.package_bundle, "schema_version", 1)
     assert_raw_guard(forged, match="package cash_budgets requires schema 3")
+
+
+def test_budget_preserves_spent_cash_and_pending_release_after_cold_restore():
+    value = replace(pending_cancel_budget(), carry_bundle=CarryBundle(()))
+    orders = value.order_bundle
+    prefix = replace(value, as_of=8, order_bundle=replace(
+        orders, opportunities=tuple(row for row in orders.opportunities if row.available_at <= 8),
+    ))
+    root = FinancialExecutionRequestV1(financial=audited(prefix))
+    full = FinancialExecutionRequestV1(financial=audited(value))
+    with NativeFinancialStreamSessionV2(root) as stream:
+        _advance(stream)
+        checkpoint = stream.checkpoint(caller_schema="oma.cash-budget.v1", caller_state=b"cash")
+    restored, state = NativeFinancialStreamSessionV2.restore(
+        root, checkpoint, expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="oma.cash-budget.v1",
+    )
+    with restored:
+        assert state == b"cash"
+        restored.append(full, expected_generation=0)
+        _advance(restored)
+        resumed = restored.result(finalize=True)
+    fresh = run(value)
+    assert balances(resumed) == balances(fresh)
+    assert filled_package_lots(resumed) == {1: 5_000, 2: 0, 3: 6_000}
+    assert rejections(resumed) == {200_000: "PACKAGE_INTERNAL_CASH_LIMIT"}

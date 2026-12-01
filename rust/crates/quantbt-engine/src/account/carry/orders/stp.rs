@@ -55,9 +55,22 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    pub(super) fn synthetic_stp_admission_rejection(&self, order: &NativeOrderV1) -> Option<&'static str> {
+    pub(super) fn synthetic_stp_admission_rejection(
+        &self,
+        order: &NativeOrderV1,
+        kind: OrderInstrumentKindV1,
+    ) -> Option<&'static str> {
         let scoped = account_mode(self.synthetic_stp_accounts()?, order.place.account)?;
-        if order.place.reduce_only || !matches!(order.place.demand, OrderDemandV1::Lots(_)) {
+        let package_position_close = order.place.reduce_only
+            && matches!(kind, OrderInstrumentKindV1::Position { .. })
+            && self.order_execution.as_ref().is_some_and(|owner| {
+                owner.packages.values().any(|package| {
+                    package.nodes.values().any(|node| node.orders.contains(&order.place.order_id))
+                })
+            });
+        if (order.place.reduce_only && !package_position_close)
+            || !matches!(order.place.demand, OrderDemandV1::Lots(_))
+        {
             return Some("STP_POLICY_REQUIRES_ORDINARY_LOTS");
         }
         if scoped.mode == SyntheticStpModeV1::CancelBoth && order.place.tif == OrderTimeInForceV1::Fok {
@@ -121,6 +134,16 @@ impl CarrySessionV1 {
         )?;
         let mut remaining = i64::try_from(order.lifecycle.quantities().leaves)
             .map_err(|_| FinancialErrorV1::Overflow)?;
+        let fok = order.place.tif == OrderTimeInForceV1::Fok;
+        if order.place.reduce_only {
+            let capacity = self.reducible_order_lots(order)?.min(binding.maximum_lots);
+            if capacity == 0 || (fok && capacity < remaining) {
+                // The normal depth path handles the terminal remainder. An
+                // impossible close must leave the own maker untouched.
+                return Ok(false);
+            }
+            remaining = remaining.min(capacity);
+        }
         let mut prefix = 0;
         let mut reached = Vec::new();
         for (price, _, id) in makers {
@@ -143,7 +166,6 @@ impl CarrySessionV1 {
         if reached.is_empty() {
             return Ok(false);
         }
-        let fok = order.place.tif == OrderTimeInForceV1::Fok;
         let role = OrderLiquidityRoleV1::Taker;
         let taker = order.place.order_id;
         match scope.mode {
