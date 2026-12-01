@@ -1198,3 +1198,46 @@ protected hashes, including the previous cleanup receipts. Four
 exact scratch paths were removed, observing 124,129,280 additional free
 bytes and 2,745 free inodes. The OMA inventory now covers 84 receipts.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-58/cleanup.json)
+
+## Exact rollback and restore on the final wheel pair
+
+**Goal and scope.** Exercise W5 on OMA `4b5be4d`, Q121 `/122 fd80034`
+and RI `4f4d388`. The two offline candidate consumers use the sealed
+direct and sdist-built wheels. The rollback consumer uses the exact
+OMA-11 `/112` pair. Reuse the admitted STP/FOK, campaign and
+package cash-budget fixtures and the four original Q121 working-order
+checkpoints. [W5 and compatibility guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19) ·
+[Exact rollback receipt](oma-12-current-exact-rollback.json)
+
+| Guide | Route, source and owner | Clock and exit evidence |
+| --- | --- | --- |
+| OMA:VAL-05/06 and VAL-08 | `NativeFinancialStreamSessionV2.checkpoint/restore` and Q121's `restore_stream_v2` and `stream_checkpoint.rs`. Q121 owns transport, caller codec and native restoration. | Six fresh checkpoint exports reproduce the historical bytes on their matching artifact roots. Each role cold-restores all three families, reproducing the caller state, prefix journal, suffix receipts and native fills, fees, cash, positions and reservations. The unused native target rejects packets from the other root with its frontier intact. |
+| OMA:INT-12, SDK-16 | The same native guard on an active target and the original Q121 recorded working-order handoff. OMA owns the scoped fixture and RI owns downstream readback. | All nine active targets reject both matching and foreign packets. In each case the bytes, prefix and frontier are unchanged and the original owner completes its expected suffix. Nine separately retained live snapshots also cold-restore on matching wheels. Both candidate wheel roles reopen all four original working-order packets and keep operations 220 and 255 and terminal clocks 34 and 31. |
+
+**First divergences and disposition.** The first three live probes
+expected the foreign-root diagnostic on an active owner. The native
+pristine-target guard rejects before it reaches the root check. The
+corrected probes exercise that guard with both packet roots and keep
+the original failure logs. A secondary comparison also expected the
+campaign and package-budget snapshots to share raw bytes across the
+two capture paths. They have distinct hashes. Each actual live snapshot
+has its own retained raw packet and verified cold restore. Both capture
+paths preserve the same economic prefix and suffix at their stated
+clocks. Within each live attempt, checkpoint bytes match before and
+after both rejected restores.
+
+**Parallel handoff and remaining authority.** Q121 `/143 68451fe` and
+the RI joint `/142` retain their own installed evidence. The current
+OMA rollback proves the named `/112` and `/122` roots. Changes in
+funding, persisted clocks and recorded receipts on a separately
+approved successor require its own rollback and RI cutoff witnesses.
+Q121 expiry-guard adoption, signed native cash admission and formal
+independent signoff remain governed by the owner register.
+[Exact candidate and owner register](oma-12-current-review-inputs.json)
+
+**Cleanup.** The host checked 176 processes and 232 protected hashes.
+It removed the three exact scratch paths and observed 122,642,432
+additional free bytes and 2,734 free inodes. OMA's inventory has 85
+receipts. The prior artifacts, failed probes and both sets of checkpoint
+packets remain in custody.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-59/cleanup.json)

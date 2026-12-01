@@ -60550,6 +60550,13 @@ hashes. Removal of four registered scratch paths observed 124,129,280
 additional free bytes and 2,745 free inodes.
 [Installed compatibility and cleanup](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
 
+The exact W5 rollback lane rehashed the preceding 84 receipts and
+adds its own. The terminal host check inspected 176 processes and 232
+protected hashes. Removing three exact scratch paths returned
+122,642,432 observed bytes and 2,734 free inodes. Both checkpoint sets
+and the original negative and harness results remain in custody.
+[W5 rollback and cleanup receipt](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62885,6 +62892,20 @@ must bind funding, restore, expiry and RI cutoff on its own approved
 artifact tuple. The OMA inventory covers 84 cleanup receipts.
 [Guide, SDK and owner journal](../docs/upgrades/oma/oma-12-report.md#exact-installed-sdk-predecessor-archive-and-reviewer-sample-map) ·
 [Exact receipts and current sample map](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
+
+**Exact W5 rollback on both wheels.** Use OMA `4b5be4d` on approved
+`/122` and the exact `/112` predecessor. All three installed roles
+restore their STP/FOK, campaign and package cash-budget checkpoints.
+Unused targets reject the other root. On active targets the native
+pristine guard rejects both matching and foreign packets before state
+changes. Nine independent live snapshots cold-restore from their own
+bytes and preserve the same economic suffix and receipt clocks.
+Both current wheels also reopen the four original Q121 working-order
+packets. Keep the old expectation failures and the distinct capture
+hashes for campaign and package-budget. The exact owner and reviewer
+gates remain in the register.
+[Route, guide and scoped rollback](../docs/upgrades/oma/oma-12-report.md#exact-rollback-and-restore-on-the-final-wheel-pair) ·
+[Raw packet and role evidence](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
