@@ -71082,6 +71082,18 @@ Final acceptance and producer adoption remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.json)
 
+<a id="ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132"></a>
+**Phases 9 and 12 OMA native, lifecycle and cost readback.** Steps
+42, 44 and 57 verify OMA `e1842fa` and 195 retained pins.
+Eighteen Rust cases, two exact wallet mutations, three callback
+recovery roles and the seeded native checkpoint retain their
+scoped outcomes. Bounded Mode 1/4/5 output and work match, while
+separate measured cold-start, repeat and setup costs retain the
+representative performance gate. Portable WFO and independent
+review stay open. The audit leaves zero scratch and new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
