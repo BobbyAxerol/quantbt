@@ -72034,6 +72034,27 @@ The readback rehashes 205 paths with zero scratch or RI-F looks.
 [Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p12-joint-oma-policy-q121-141"></a>
+**Phase 12 joint Q121 /141, RI and OMA modeled qualification.**
+Steps 56–57 finish the approved isolated candidate `6faeda1` on
+`074d060`, RI `0d1d193` and the 37-path OMA policy delta
+`e1842fa`–`b614801`. Q121 owns native order
+admission, journals, receipts and restore. OMA owns the RES-03 and MAR-07
+policies. RI owns installed readback and the evidence cutoff. Two
+shared binding points resolve quota amendments and capability negotiation.
+The bounded roster passes 40 source cases, 323 in each exact
+installed role and 1095 Rust cases with 12 ignored. The
+predecessor refuses four capability-specific controls and keeps its
+legacy route. Booked debt, amendment quota, after-fee margin, cold
+receipts and evidence cutoff qualify on the combined artifacts.
+Cleanup observes 750.28 MiB filesystem recovery with no scratch
+left. Q121 `b0c5b41` introduces a separate successor check for
+atomic correction and receipt authority. Original custody, RI-F and
+final owner approvals remain open.
+[Qualification report](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.json) ·
+[Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -1,9 +1,22 @@
 # Bàn giao song song QuantBT Q121, RI và OMA V1.2
 
+**Checkpoint tích hợp cục bộ.** `feat/ri-oma-q121-141-integration`
+tại `upgrade/local/ri-oma-q121-141` đã nghiệm thu phạm vi mô hình
+RES-03/MAR-07 và cutoff RI ở commit `6faeda1`, trên đúng producer
+Q121 /141 `074d060`. Có 323 ca đạt trên mỗi bản cài và 1.095 ca Rust đạt.
+Q121 đã commit /142 `b0c5b41` cho atomic correction qua native owner.
+Bước đối chiếu successor cần chạy lại hợp đồng receipt, restore và cutoff
+trên nền đó sau khi chốt phạm vi với owner.
+[Plan tích hợp](implement.md#ri-full-closure-p12-joint-oma-policy-q121-141) ·
+[Báo cáo kiểm chứng](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md) ·
+[Owner Q121 /142](../../../../docs/upgrades/q121-16/NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md)
+
 Checkpoint Git ngày 01/12/2026 UTC. **Session làm tiếp Guide
 `QBT-OMA-UPGRADE-V1.2` dùng worktree OMA hiện có sau khi nhận quyền ghi.**
 Nếu maintainer giao một phạm vi độc lập dùng chung producer, nền đề xuất là
-Q121 **/141** `074d060`. [Prompt để mở session](#oma-session-prompt)
+Q121 **/142** `b0c5b41` cho phạm vi chỉ cần producer. Phạm vi cần cả RI
+và OMA dùng checkpoint /141 đã kiểm để đối chiếu trước khi xin đồng bộ.
+[Prompt để mở session](#oma-session-prompt)
 
 RI đã nghiệm thu tuple **Q121 /141** `074d060`, bản ghép `f1621a3`.
 Bản ghép qua 287 ca và probe catalog sâu mỗi vai trò, cùng bốn cặp
@@ -22,21 +35,21 @@ nhận bàn giao.
 
 | Chương trình | Nhánh và worktree | Checkpoint đã commit |
 | --- | --- | --- |
-| QuantBT 1.2.1 (Q121) | `feat/v1.2.1-economics-apf` · `/root/bobby/pool_alpha/quantbt` | **/141** `074d060e540f80a7f8f59e2e1aae4513611fdf5a` seal pending recorded correction, cumulative report và restatement khi chuyển native owner. [Plan Q121](../../../implement.md#q121-phase-map) · [Report /141](../../../../docs/upgrades/q121-16/NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) |
+| QuantBT 1.2.1 (Q121) | `feat/v1.2.1-economics-apf` · `/root/bobby/pool_alpha/quantbt` | **/142** `b0c5b4183799d1c71a5d42b225ac4e113075f920` giữ atomic correction và claim authority qua native owner. Bản ghép đã kiểm dùng **/141** `074d060`. [Plan Q121](../../../implement.md#q121-phase-map) · [Report /142](../../../../docs/upgrades/q121-16/NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) |
 | Regime Intelligence V1.2 (RI) | `feat/regime-intelligence-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2` | `855cebb` kiểm owner, `b9127b6` kiểm custody và ứng viên `f1621a3` qua kiểm installed trên /141. [Plan RI](implement.md#ri-full-closure-12x5) · [Register /141](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json) |
-| OMA Institutional Exchange Simulation V1.2 | `feat/oma-institutional-simulation-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` | `8c862607e30f12b717ece8f3e84cac4a6c85360f` ghi RES-03 và MAR-07 trên ứng viên detached `b614801`, dựa trên `e1842fa` và pin /122 đã duyệt. [Plan OMA](../../oma-v1.2/upgrade/implement.md#oma-12) · [Kiểm chứng RI](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) |
+| OMA Institutional Exchange Simulation V1.2 | `feat/oma-institutional-simulation-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` | `80987edf182033d99133657442ffd5498005bc16` xác nhận successor và restore. `8c86260` ghi RES-03 và MAR-07 trên ứng viên detached `b614801`, dựa trên `e1842fa` và pin /122 đã duyệt. [Plan OMA](../../oma-v1.2/upgrade/implement.md#oma-12) · [Kiểm chứng RI](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) |
+| Tích hợp cục bộ /141 | `feat/ri-oma-q121-141-integration` · `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-oma-q121-141` | `6faeda1293a18c3b68cd81f36578c738e633bc14` kiểm quota, ký quỹ và receipt cùng artifact. [Kết quả](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md) |
 
-Working tree Q121 đang có thay đổi tiếp theo về atomic correction
-và bản guide RI chưa track có cùng SHA-256. Nền /141 lấy từ
-commit đã seal trong bảng. RI đã nghiệm thu bản sửa catalog Phase 9.
-OMA reporting và ứng viên detached đang ghim sạch tại lượt rà. Giữ
-`e1842fa` trong custody của OMA-12.
+Checkout Q121 đang có chỉnh sửa cục bộ cho lượt kế tiếp. Bản ghép lấy
+source từ commit /141 đã seal. RI đã nghiệm thu bản sửa catalog Phase 9.
+OMA reporting và candidate policy có pin riêng. Giữ `e1842fa` trong
+custody của OMA-12.
 
 - **Cùng Document ID và phạm vi OMA V1.2.** Mở session mới trên worktree
   OMA hiện có sau khi owner bàn giao quyền ghi. Nếu cần hai owner ghi
   song song và phạm vi mới phụ thuộc mã OMA, đề xuất nhánh
   `feat/oma-institutional-simulation-v1.2-followup` tại
-  `upgrade/local/oma-v1.2-followup`, base `8c862607e30f12b717ece8f3e84cac4a6c85360f`,
+  `upgrade/local/oma-v1.2-followup`, base `80987edf182033d99133657442ffd5498005bc16`,
   cùng phạm vi mỗi owner giữ. Nếu cần expiry guard, kê riêng commit
   candidate và xin Q121 xét adoption trước khi đổi pin.
 - **Nền nghiệm thu đã duyệt của OMA.** OMA-09–11 ghim Q121 **/112**
@@ -44,10 +57,10 @@ OMA reporting và ứng viên detached đang ghim sạch tại lượt rà. Gi�
   **/122** `fd80034017df2cdc9c6a6cc721689429118810aa` và RI
   `4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5`. Mọi đổi pin cần xét diff,
   owner, test chịu ảnh hưởng và rollback trước khi xin duyệt.
-- **Nền producer cho upgrade độc lập mới.** Đề xuất Q121 **/141**
-  `074d060e540f80a7f8f59e2e1aae4513611fdf5a`, sau khi maintainer
-  xác nhận SHA, nhánh, worktree và phạm vi. /141 đã seal source/native
-  và chứa lịch sử Q121 /112, /122 và /140. Kê khai từng phụ thuộc RI
+- **Nền producer cho upgrade độc lập mới.** Đề xuất Q121 **/142**
+  `b0c5b4183799d1c71a5d42b225ac4e113075f920` cho phạm vi chỉ phụ thuộc
+  Q121, sau khi maintainer xác nhận SHA, nhánh, worktree và phạm vi.
+  Lượt ghép kế tiếp cần kiểm lại receipt, restore và cutoff. Kê khai từng phụ thuộc RI
   hoặc OMA và bộ test tương ứng nếu phạm vi mới cần chúng. Sau khi duyệt, dùng
   `git worktree add -b <nhánh-mới> <worktree-mới> <SHA-đã-duyệt>`.
 
@@ -166,7 +179,7 @@ khi áp dụng vào phase đang chạy.
 | OMA-11 | `5bb9f96` seal SDK local trên /112, giữ stable defaults, runnable `VALUATION_ONLY`, scope retained-result, RI cutoff và atomic valuation. Full phase còn producer/profile và phạm vi public rộng hơn. |
 | OMA-12 | `5fb8504` seal lane tích hợp `e1842fa`, 548 ca source và 547 ca mỗi installed role. `b79f0bb` kiểm rollback /112 và restore bốn checkpoint Q121 /122. `0e9b142` có 185 ca bổ sung mỗi vai trò và register 88 case theo scope với 10 nhóm gate. `e4a0cba` tách Mode 4 cold import. `eaa4753` ghi 18 ca Rust, hai mutation witnesses cho hold/fee và đối chiếu risk cache với phép tính lại toàn bộ. `fb846ac` kiểm callback recovery và seeded resume. `2ac36e0` audit 10 nhóm gate và ghim phía QuantBT của comparator. `a31c8fd` kiểm BAR1M hữu hạn và `059212b` kiểm cash cutoff cùng 48 expiry refusals mỗi vai trò. RI đã đối chiếu `0e68ee5` cho reactive WFO, `daf34b1` cho archive APF và `6f8c0e3` cho SDK. Whole-WFO đại diện, producer mixed-cadence và independent review còn mở. |
 | OMA-12 bổ sung | `62c44d8` kiểm hedge/funding/cancel qua cold restore. `15fe0cc` kiểm partial GTC qua đổi tick/minimum lots và clock nhận cancel. `faaab48` kiểm 145 ca mỗi vai trò trên frozen issue export. `0431672` đối chiếu readiness với /137, rehash 15 XML và giữ pin /122. Evidence giữ scope modeled và exact artifact tương ứng. |
-| OMA policy và runtime | `e91b131` ghim chính sách theo ngày. `8c86260` nghiệm thu RES-03 và MAR-07 trong phạm vi mô hình trên `b614801`, 502 ca mỗi vai trò. Current producer integration, broader risk và independent review còn mở. [Runtime receipt](../../oma-v1.2/docs/upgrades/oma/oma-12-venue-policy-runtime.json) |
+| OMA policy và runtime | `e91b131` ghim chính sách theo ngày. `8c86260` nghiệm thu RES-03 và MAR-07 trong phạm vi mô hình trên `b614801`, 502 ca mỗi vai trò. Bản ghép /141 `6faeda1` đã qua kiểm tra chính sách theo phạm vi mô hình. Đồng bộ /142, broader risk và independent review còn mở. [Runtime receipt](../../oma-v1.2/docs/upgrades/oma/oma-12-venue-policy-runtime.json) |
 | Resource recovery | `8404d47` audit cleanup của goal `oma-09-12-completion-and-resource-recovery`. `87d2c52` thu hồi constants cache, kiểm 4.292 file cần giữ và ghi 13 preimage lịch sử chưa xác thực. `a9d099b` seal operational cleanup. Worktree detached giữ exact candidate `e1842fa` vẫn thuộc custody của OMA. |
 
 Trong worktree OMA, đọc `upgrade/implement.md#oma-09-12-completion-goal`,
@@ -336,7 +349,7 @@ Làm mới checkpoint khi HEAD hoặc hunk liên quan đổi.
 > Nếu tiếp quản cùng scope, dùng `feat/oma-institutional-simulation-v1.2`
 > tại `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` sau khi
 > owner bàn giao quyền ghi. Checkpoint là
-> `8c862607e30f12b717ece8f3e84cac4a6c85360f`. Đọc HEAD hiện tại và
+> `80987edf182033d99133657442ffd5498005bc16`. Đọc HEAD hiện tại và
 > inventory thay đổi mới. Giữ pin OMA-09–11 Q121 /112
 > `320cc4a80213502a13287531f893ad76754d2fe2`. Lane OMA-12 ghim
 > Q121 /122 `fd80034017df2cdc9c6a6cc721689429118810aa`, RI
@@ -348,11 +361,12 @@ Làm mới checkpoint khi HEAD hoặc hunk liên quan đổi.
 > vẫn đang ghi, bắt đầu bằng inventory chỉ đọc cho tới lúc có bàn giao.
 >
 > Nếu tôi xác nhận một upgrade độc lập dùng chung producer, đề xuất
-> Q121 /141 `074d060e540f80a7f8f59e2e1aae4513611fdf5a` làm base,
-> cùng tên nhánh, worktree riêng, scope và owners. Nếu tôi cần hai
+> Q121 /142 `b0c5b4183799d1c71a5d42b225ac4e113075f920` làm base cho
+> phạm vi chỉ cần producer, cùng tên nhánh, worktree riêng và phân công.
+> Nếu tôi cần hai
 > owner OMA cùng viết và phần mới cần mã OMA, trình
 > `feat/oma-institutional-simulation-v1.2-followup` tại
-> `upgrade/local/oma-v1.2-followup` từ `8c862607e30f12b717ece8f3e84cac4a6c85360f`,
+> `upgrade/local/oma-v1.2-followup` từ `80987edf182033d99133657442ffd5498005bc16`,
 > cùng diff và phân công scope. Sau phê duyệt,
 > tạo worktree riêng bằng `git worktree add -b <nhánh> <worktree> <SHA-đã-duyệt>`.
 > Mọi đổi pin của lane OMA-12 cần review riêng và rollback.
@@ -360,7 +374,8 @@ Làm mới checkpoint khi HEAD hoặc hunk liên quan đổi.
 > Đọc `#oma-09-12-completion-goal`, `#oma-12` và
 > `docs/upgrades/oma/oma-12-acceptance-register.json`. Bắt đầu bằng
 > rà exact tuple và 10 nhóm gate. Đối chiếu receipt RES-03/MAR-07
-> tại `8c86260` và chốt nghiệm thu trên bản ghép với owner Q121. Dùng
+> tại `8c86260` và bằng chứng ghép /141 `6faeda1`, rồi chốt
+> phạm vi /142 với owner Q121. Dùng
 > merge-readiness report để trình expiry adoption cho Q121. Xác nhận
 > profile, quyền, reviewer và từng closing test với owner, rồi ghi
 > mục đầu tiên đủ điều kiện làm.
