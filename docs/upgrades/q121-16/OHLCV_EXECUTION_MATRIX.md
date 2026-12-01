@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported settlement dispatch order /125
+
+The recorded V6 event route qualifies same-time correction then payment under isolated and pooled cross. The native clock governs the tie and the restored outcome keeps actual receipt timing. OHLC/OLHC remain declared simulation paths.
+[Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).
+
 ## Detached completed expiry correction /124
 
 The recorded event route carries terminal order history and a settled linear expiry through an authorized historical correction. Both margin profiles compare signed claim balances and actual receipt timing. OHLC/OLHC path assumptions remain declared.

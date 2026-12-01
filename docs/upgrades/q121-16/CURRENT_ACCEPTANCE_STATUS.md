@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported settlement dispatch order /125
+
+A detached V6 claim can be paid at the same timestamp as its correction when native dispatch places the correction first. Payment ahead of the correction is rejected before admission. Both margin profiles match continuous accounting. General acceptance remains open.
+[Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).
+
 ## Detached completed expiry correction /124
 
 V6 carries terminal recorded order history and settled linear expiry claims. A late correction can reopen the signed claim and settle it through a detached owner. Isolated and pooled cross match continuous controls. General acceptance remains open.

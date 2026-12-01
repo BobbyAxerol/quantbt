@@ -2,7 +2,8 @@
 use super::{CarryActionV1, CarryEventV1, CarrySessionV1, IMPORTED_CORRECTION_SETUP_ID, ImportedCorrectionHandoffV1};
 use crate::account::{native_currency::*, products::*};
 use crate::orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderCommandV1, OrderInstrumentKindV1};
-use quantbt_domain::ids::{AccountId, InstrumentId};
+use crate::session::causal_clock::CausalClock;
+use quantbt_domain::ids::{AccountId, InstrumentId, TimestampNs};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct ImportedProductBoundaryV1 {
@@ -51,6 +52,7 @@ impl ImportedProductBoundaryV1 {
     }
 
     pub fn activate_claims(&self, session: &mut CarrySessionV1) -> FinancialResult<()> {
+        self.validate_clocked_inputs(session.financial.values(), session.economic.values(), &session.clock)?;
         if self.claims.is_empty() { return Ok(()); }
         if !session.pristine_checkpoint_target() || !session.state.products.claims.is_empty() {
             return Err(FinancialErrorV1::InvalidInput("imported product claims require a pristine owner"));
@@ -119,7 +121,9 @@ impl ImportedProductBoundaryV1 {
                 revisions.entry(source).or_default().push(operation);
             }
         }
-        for (_, observed) in session.clock.dispatched_events_v2() {
+        let mut dispatched: Vec<_> = session.clock.dispatched_events_v2().collect();
+        dispatched.sort_unstable_by_key(|(ordinal, _)| *ordinal);
+        for (_, observed) in dispatched {
             for source in session.economic.get(&observed.id.0).into_iter().flat_map(recorded_operations)
                 .chain(session.financial.get(&observed.id.0))
             {
@@ -272,6 +276,16 @@ impl ImportedProductBoundaryV1 {
 
     pub fn validate_inputs<'a>(&self, financial: impl Iterator<Item = &'a FinancialOperationV1>,
         events: impl Iterator<Item = &'a CarryEventV1> + Clone) -> FinancialResult<()> {
+        self.validate_inputs_by_dispatch(financial, events, None)
+    }
+
+    pub(super) fn validate_clocked_inputs<'a>(&self, financial: impl Iterator<Item = &'a FinancialOperationV1>,
+        events: impl Iterator<Item = &'a CarryEventV1> + Clone, clock: &CausalClock) -> FinancialResult<()> {
+        self.validate_inputs_by_dispatch(financial, events, Some(clock))
+    }
+
+    fn validate_inputs_by_dispatch<'a>(&self, financial: impl Iterator<Item = &'a FinancialOperationV1>,
+        events: impl Iterator<Item = &'a CarryEventV1> + Clone, clock: Option<&CausalClock>) -> FinancialResult<()> {
         if self.profiles.is_empty() { return Ok(()); }
         let (symbols, definitions) = self.roster(events.clone())?;
         let handoff = events.clone().find_map(|event| match &event.action {
@@ -289,41 +303,32 @@ impl ImportedProductBoundaryV1 {
                 }
             }
         }
-        let mut revised_at = BTreeMap::<PositionKeyV1, i64>::new();
-        for operation in financial.chain(events.clone().flat_map(recorded_operations)) {
+        let mut revisions = BTreeMap::<PositionKeyV1, (i64, BTreeSet<u64>)>::new();
+        let direct = financial.map(|operation| (operation.operation_id, operation));
+        let recorded = events.clone().flat_map(|event| recorded_operations(event).into_iter()
+            .map(move |operation| (event.event_id, operation)));
+        for (event_id, operation) in direct.chain(recorded) {
             if self.claims.contains_key(&operation.operation_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
             if let Some(key) = handoff.and_then(|handoff| self.qualified_correction(operation, handoff, &authorities)) {
-                revised_at.entry(key).and_modify(|at| *at = (*at).min(operation.available_at))
-                    .or_insert(operation.available_at);
+                let at = operation.available_at;
+                let first = revisions.entry(key).or_insert_with(|| (at, BTreeSet::new()));
+                if at < first.0 { *first = (at, BTreeSet::new()); }
+                if at == first.0 { first.1.insert(event_id); }
             } else {
                 self.check_operation(operation, &definitions)?;
             }
         }
         let mut payments = BTreeMap::new();
-        let mut sums = BTreeMap::<u64, i128>::new();
         for event in events {
             if self.claims.contains_key(&event.event_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
             if let Some((settlement, count)) = self.payment(event)? {
-                match payments.insert(event.event_id, event) {
-                    Some(prior) if prior != event => return Err(FinancialErrorV1::DuplicateConflict),
-                    Some(_) => (),
-                    None => {
-                        let claim = &self.claims[&settlement];
-                        if revised_at.get(&(claim.account, claim.instrument)).is_some_and(|at| *at < event.available_at) {
-                            // The actual signed claim at payment time is checked
-                            // by the existing product payment transaction.
-                            continue;
-                        }
-                        let total = sums.entry(settlement).or_default();
-                        *total += i128::from(count);
-                        if *total > i128::from(claim.remaining).abs() {
-                            return Err(FinancialErrorV1::InvalidInput("imported product settlement overpayment"));
-                        }
-                    }
+                if let Some((prior, _, _)) = payments.insert(event.event_id, (event, settlement, count))
+                    && prior != event {
+                    return Err(FinancialErrorV1::DuplicateConflict);
                 }
             }
             match &event.action {
@@ -338,6 +343,38 @@ impl ImportedProductBoundaryV1 {
                 _ => (),
             }
         }
+        self.validate_payments(payments, &revisions, clock)
+    }
+
+    fn validate_payments(&self, payments: BTreeMap<u64, (&CarryEventV1, u64, i64)>,
+        revisions: &BTreeMap<PositionKeyV1, (i64, BTreeSet<u64>)>, clock: Option<&CausalClock>)
+        -> FinancialResult<()> {
+        let same_time = payments.values().filter_map(|(event, settlement, _)| {
+            let claim = &self.claims[settlement];
+            let (at, _) = revisions.get(&(claim.account, claim.instrument))?;
+            (*at == event.available_at).then_some(*at)
+        }).max();
+        let ordinals = match clock.zip(same_time) {
+            Some((clock, at)) => project_dispatch_ordinals(clock, TimestampNs(at))?,
+            None => BTreeMap::new(),
+        };
+        let mut sums = BTreeMap::<u64, i128>::new();
+        for (event, settlement, count) in payments.into_values() {
+            let claim = &self.claims[&settlement];
+            if revisions.get(&(claim.account, claim.instrument)).is_some_and(|(at, sources)| {
+                *at < event.available_at || *at == event.available_at
+                    && ordinals.get(&event.event_id).is_some_and(|payment|
+                        sources.iter().any(|source| ordinals.get(source).is_some_and(|revision| revision < payment)))
+            }) {
+                // The signed revised amount is enforced by the native payment transaction.
+                continue;
+            }
+            let total = sums.entry(settlement).or_default();
+            *total += i128::from(count);
+            if *total > i128::from(claim.remaining).abs() {
+                return Err(FinancialErrorV1::InvalidInput("imported product settlement overpayment"));
+            }
+        }
         Ok(())
     }
 
@@ -350,6 +387,18 @@ impl ImportedProductBoundaryV1 {
         }
         Ok(())
     }
+}
+
+fn project_dispatch_ordinals(clock: &CausalClock, through: TimestampNs) -> FinancialResult<BTreeMap<u64, usize>> {
+    let invalid = |_| FinancialErrorV1::InvalidInput("imported product settlement causal ordering");
+    // Dispatch metadata on a copy. The live clock and native ledger have not run the inputs.
+    let mut projected = clock.clone();
+    projected.seal_through(projected.input_watermark_v2().map_or(through, |at| at.max(through))).map_err(invalid)?;
+    while let Some(event) = projected.pop_next().map_err(invalid)? {
+        if event.at.ts > through { break; }
+    }
+    Ok(projected.dispatched_events_v2().filter(|(_, event)| event.at.ts <= through)
+        .map(|(ordinal, event)| (event.id.0, ordinal)).collect())
 }
 
 fn recorded_operations(event: &CarryEventV1) -> Vec<&FinancialOperationV1> {

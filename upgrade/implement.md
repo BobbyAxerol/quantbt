@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported settlement dispatch order /125.**
+Use committed native dispatch order for correction and payment sharing a
+timestamp on a detached V6 expiry claim. Verify order, available and received
+times, signed claims, both margin laws, cold restore and exact package reuse.
+General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_settlement_dispatch_order_result.json).
+
 **Detached completed expiry correction /124.**
 Carry the original terminal order history and completed linear expiry into
 a sealed V6 owner. Verify new signed payables and receivables, repeated

@@ -245,7 +245,9 @@ impl FinancialFeedbackOwner {
             boundary.validate_inputs(&financial.operations, &carry.events).map_err(error)?;
         }
         let stream=self.stream.as_mut().unwrap();
-        let receipt=self.session.append_financial_inputs_v2(&mut stream.input,financial,carry,&clocks,expected).map_err(error)?;
+        let products=stream.imported.as_ref().map(|boundary| &boundary.products);
+        let receipt=self.session.append_financial_inputs_with_product_boundary_v2(
+            &mut stream.input,financial,carry,&clocks,expected,products).map_err(error)?;
         if !retry {
             staged.admissions.last_mut().unwrap().complete(&receipt);
             stream.metadata=staged;self.horizon=horizon;self.final_risk=risk;self.audit=audit;

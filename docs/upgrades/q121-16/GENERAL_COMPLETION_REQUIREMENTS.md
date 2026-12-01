@@ -786,3 +786,12 @@ cash through initial admission, durable restore and another detachment.
 Broader execution, ownership and complete endpoint qualification remain
 open.
 [Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
+
+### Imported settlement dispatch order /125
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for an authorized same-time
+recorded correction and payment after a sealed linear expiry. Root, append
+and cold restore follow dispatch order, with literal signed claims and
+reporting outcomes in both margin profiles. General execution, ownership
+and outcome qualification remain open.
+[Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).

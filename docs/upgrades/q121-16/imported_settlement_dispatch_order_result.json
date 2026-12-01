@@ -1,0 +1,118 @@
+{
+  "affected_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "base_commit": "0e4ec67e82a8a2d12827307c0e657c146c5ed15f",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "9f1f7c4d7a43fc96585f4a2f67f3d646d9fb7c66900ded01937419a8ff856dd5",
+  "full_inherited_custody_passed": false,
+  "historical_rust_boundary": "MISSING_EVIDENCE",
+  "installed_join_sha256": "ce4bad05da535a18f1f0c8b928dfbb48a64db60558dfcb957064c69d63e9e320",
+  "installed_sdist": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION",
+  "local_build_counts": {
+    "core": 0,
+    "native": 1,
+    "sdist": 0
+  },
+  "native": {
+    "build_receipt_sha256": "59f1659743f345c33b84e0f581450bcf37c351a88e2c71c4ed42fee296d7facc",
+    "elf_sha256": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3",
+    "wheel_sha256": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98"
+  },
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_baseline_sha256": "20538379971c73a181a2a4b2f699d5a41b797ccb067501c9550ede72a5f527aa",
+  "rebuilt_wheel_install_seconds": 6.173737479839474,
+  "restored": {
+    "isolated-receivable-midpoint.bin.gz": {
+      "claim": [
+        8,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -27.0,
+      "scoped_baseline": 2373.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "pooled-payable-midpoint.bin.gz": {
+      "claim": [
+        -8,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -75.0,
+      "scoped_baseline": 2325.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "predecessor": {
+      "checkpoint": {
+        "archive": "18045deb3d859fd50abdecf57db9493dc7764bfda784abae6ccc601e00d81b1d",
+        "content": "81ad3a7e8cf3a7b3a543f9f743588b0332c824a48345b33bd711b5cb00e480d6"
+      },
+      "inputs": {
+        "archive": "66d56e57db82767e53dc8b0ed9aca895999486c867479ae52c96b1ea76cf31d2",
+        "content": "9bbc688f5461dd4feb7d94a30060b0cc3156ea96876d981dee593738dd776569"
+      }
+    }
+  },
+  "reused_core_manifest_sha256": "95154a2aed6fdf2eedc8be933a26015d40d62c1d7c31b975fbea636d492ac198",
+  "reused_core_wheel_sha256": "6d761d13eb96e7c07ea2e9db8f50fa90718b8b246fab4832502d693916ccfb78",
+  "runtime_overpayment": {
+    "isolated-receivable": {
+      "claim": [
+        8,
+        -8,
+        1
+      ],
+      "committed_operations": [
+        "Correction",
+        "ModeledSettlementRevisionV3"
+      ],
+      "raw_postings_match_correction_only": true,
+      "status": "REJECTED"
+    },
+    "pooled-payable": {
+      "claim": [
+        -8,
+        8,
+        1
+      ],
+      "committed_operations": [
+        "Correction",
+        "ModeledSettlementRevisionV3"
+      ],
+      "raw_postings_match_correction_only": true,
+      "status": "REJECTED"
+    }
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "source_freeze_sha256": "fbc9acbe3b6075d83d973fc0a32b479555cb78e9fd0ccaaf202b3e8f358aaedb",
+  "status": "SCOPED_IMPORTED_SETTLEMENT_DISPATCH_ORDER_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "00c95bcf054706db00c379f517b37842d5bd2b59bbd420be145abb47e9278818",
+      "passed": 169
+    },
+    "focused": {
+      "junit_sha256": "889e229a7a7e55c8072b825f1845cc9e5eaf96cca1007ca7a72dc03242222ac4",
+      "passed": 8
+    }
+  },
+  "whole_requested_program_complete": false
+}

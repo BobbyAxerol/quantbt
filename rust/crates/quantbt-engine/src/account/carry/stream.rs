@@ -186,6 +186,16 @@ impl CarrySessionV1 {
         financial_clocks: &[FinancialInputClockV2],
         expected_generation: u64,
     ) -> FinancialResult<FinancialInputReceiptV2> {
+        self.append_financial_inputs_with_product_boundary_v2(stream, request, bundle, financial_clocks,
+            expected_generation, None)
+    }
+
+    pub fn append_financial_inputs_with_product_boundary_v2(
+        &mut self, stream: &mut FinancialInputStreamV2,
+        request: FinancialReplayRequestV1, bundle: CarryBundleV1,
+        financial_clocks: &[FinancialInputClockV2], expected_generation: u64,
+        product_boundary: Option<&super::ImportedProductBoundaryV1>,
+    ) -> FinancialResult<FinancialInputReceiptV2> {
         self.validate_financial_input_stream_v2(stream)?;
         if expected_generation != stream.generation
             && expected_generation.checked_add(1) != Some(stream.generation) {
@@ -274,6 +284,9 @@ impl CarrySessionV1 {
         let mut clock = self.clock.clone();
         if !novel.is_empty() {
             clock.admit_batch(&novel).map_err(|_| invalid("financial stream seal/source/causal admission"))?;
+        }
+        if let Some(boundary) = product_boundary {
+            boundary.validate_clocked_inputs(prepared.financial.values(), prepared.economic.values(), &clock)?;
         }
         let mut financial = self.financial.clone(); financial.extend(prepared.financial);
         let mut economic = self.economic.clone(); economic.extend(prepared.economic);

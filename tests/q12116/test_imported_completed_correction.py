@@ -133,3 +133,83 @@ def test_fully_paid_claim_rejects_an_additional_payment_without_the_revision():
             owner.append(invalid, expected_generation=0)
         assert owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES) == before
         assert _claim(owner.result()) == (16, 0, 0)
+
+
+def same_time_payment(request, ordering):
+    data = request.financial
+    correction, = (row for row in data.order_bundle.recorded_reports if row.operation.kind == 'correction')
+    *events, payment = data.product_bundle.events
+    payment = replace(payment, event_id=300, economic_at=correction.available_at,
+                      available_at=correction.available_at)
+    assert payment.event_id < correction.event_id
+    if ordering == 'microstep':
+        payment = replace(payment, microstep=correction.microstep + 1)
+    elif ordering == 'cause':
+        payment = replace(payment, causes=(correction.event_id,))
+    elif ordering == 'source':
+        payment = replace(payment, source_id=correction.source_id, source_sequence=correction.source_sequence + 1)
+    return replace(request, financial=replace(data, product_bundle=replace(data.product_bundle,
+        events=(*events, payment))))
+
+
+@pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'pooled-cross'))
+@pytest.mark.parametrize('ordering', ('microstep', 'cause', 'source'))
+def test_same_timestamp_payment_uses_dispatch_order_across_restore(cross, ordering):
+    prior_request, plan = completed_request(21, cross=cross, originally_payable=cross)
+    whole, _ = completed_request(35, cross=cross, originally_payable=cross)
+    whole = same_time_payment(whole, ordering)
+    prior = _first_owner(prior_request, plan).with_action_fx_basis((prior_request,))
+    direct = _run(whole, plan).with_action_fx_basis(whole)
+    root, paid, final = (completed_tail(prior, whole, horizon) for horizon in (21, 22, 35))
+    options = config(prior, plan)
+    expected_claim = (-8 if cross else 8, 0, 1)
+    expected_payment = 'SettleReceivable' if cross else 'SettlePayable'
+    assert _claim(direct) == expected_claim
+
+    if ordering == 'cause':
+        with NativeFinancialStreamSessionV2(paid, **options) as owner:
+            _advance(owner)
+            assert _claim(owner.result()) == expected_claim
+
+    with NativeFinancialStreamSessionV2(root, **options) as owner:
+        _advance(owner)
+        owner.append(paid, expected_generation=0)
+        _advance(owner)
+        result = owner.result()
+        assert _claim(result) == expected_claim
+        operations = _rows(result, 'account.operations')
+        shape = [(row['kind'], row['available_at']) for row in operations if row['parent_row'] is None]
+        assert shape == [('Correction', 22), ('ModeledSettlementRevisionV3', 22), (expected_payment, 22)]
+        packet = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+
+    with _restore(root, packet, options) as owner:
+        assert _claim(owner.result()) == expected_claim
+        clocks = tuple(FinancialInputClockV2(operation_id=n, source_id=n, source_sequence=0) for n in (50, 51))
+        owner.append(final, expected_generation=1, financial_clocks=clocks)
+        assert {24, 28, 32, 33}.issubset(_advance(owner))
+        result = owner.result(finalize=True).with_action_fx_basis((root, paid, final))
+    assert _claim(result) == expected_claim
+    assert _balances(result) == _balances(direct)
+    assert _metrics(result) == _metrics(direct)
+    assert _metrics(result)['net_pnl'] == (-75 if cross else -27)
+
+
+@pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'pooled-cross'))
+def test_same_timestamp_payment_before_correction_is_rejected_without_mutation(cross):
+    prior_request, plan = completed_request(21, cross=cross, originally_payable=cross)
+    whole, _ = completed_request(35, cross=cross, originally_payable=cross)
+    whole = same_time_payment(whole, 'none')
+    prior = _first_owner(prior_request, plan).with_action_fx_basis((prior_request,))
+    root, invalid = (completed_tail(prior, whole, horizon) for horizon in (21, 22))
+    options = config(prior, plan)
+    with pytest.raises(ValueError, match='settlement payment amount/availability'):
+        _run(whole, plan)
+    with pytest.raises(ValueError, match='imported product settlement overpayment'):
+        NativeFinancialStreamSessionV2(invalid, **options)
+    with NativeFinancialStreamSessionV2(root, **options) as owner:
+        _advance(owner)
+        before = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+        with pytest.raises(ValueError, match='imported product settlement overpayment'):
+            owner.append(invalid, expected_generation=0)
+        assert owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES) == before
+        assert _claim(owner.result()) == (-16 if cross else 16, 0, 0)

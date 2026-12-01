@@ -12485,8 +12485,31 @@
     "general_complete": false,
     "report": "docs/upgrades/q121-16/IMPORTED_COMPLETED_CORRECTION_REPORT.md",
     "result": "docs/upgrades/q121-16/imported_completed_correction_result.json",
-    "result_sha256": "127c9c26407fde02ffea0b295ab9618d7059a3a1972b2b354856eb2bd2398df1",
+    "result_sha256": "71e99e85193e5adcc367baeda425a2f15d19a8a314fc8ea6f93cdf22eab9c1e4",
     "scope": "SCOPED_IMPORTED_COMPLETED_CORRECTION_PASS",
+    "scratch_cleanup_complete": true,
+    "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
+  },
+  "imported_settlement_dispatch_order": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 3,
+    "ci_release": false,
+    "direct_wheel_cases": 169,
+    "general_complete": false,
+    "installed_core_reused": true,
+    "report": "docs/upgrades/q121-16/IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md",
+    "result": "docs/upgrades/q121-16/imported_settlement_dispatch_order_result.json",
+    "result_sha256": "79093e03cd77450314d3f8682320792c6051c9a2ad06aaf9028f99e86494fef3",
+    "scope": "SCOPED_IMPORTED_SETTLEMENT_DISPATCH_ORDER_PASS",
     "scratch_cleanup_complete": true,
     "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
   },

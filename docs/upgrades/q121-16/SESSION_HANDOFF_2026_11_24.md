@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported settlement dispatch order /125
+
+For a detached V6 claim, native clock dispatch establishes whether an equal-time recorded fill correction precedes its payment. Restore uses the committed dispatch ordinals. The current proof reuses the sealed core and sdist from /124 and has a newly compiled native artifact.
+[Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).
+
 ## Detached completed expiry correction /124
 
 The recorded V6 owner can restore a settled expiry claim with every order terminal, including an earlier report still awaiting receipt. A revised fill carries its order lineage and opens only its new monetary delta. The fully paid claim retains its original identity through restore.

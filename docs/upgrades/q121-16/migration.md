@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported settlement dispatch order /125
+
+For recorded V6 imported linear expiry, keep a causal dependency, a later microstep, or the appropriate source sequence when explicit correction and payment share an availability timestamp. The boundary validates the native dispatch order before accepting the inputs. Keep the original receive times for reporting and use the current paired native wheel.
+[Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).
+
 ## Detached completed expiry correction /124
 
 Use a paired core and native wheel advertising `financial_imported_completed_correction_v1`. Bind the actual predecessor with `with_action_fx_basis()` and carry its `action_prefix_for_import()`. Keep the original order profile, instruments and opening book. Supply the normal recorded revision and authorization event. The settled claim keeps a zero opening balance and the subsequent payment uses its revised sign.

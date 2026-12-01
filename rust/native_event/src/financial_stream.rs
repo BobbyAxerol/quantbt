@@ -150,7 +150,6 @@ impl ImportedFinancialBoundaryV1 {
     pub fn validate_inputs(&self, financial: &[FinancialOperationV1], events: &[CarryEventV1])
         -> FinancialResult<()> {
         validate_imported_opening_frontier(self.opening_at, financial.iter(), events.iter())?;
-        self.products.validate_inputs(financial.iter(), events.iter())?;
         if let Some(fx) = &self.fx {
             fx.validate_inputs(events.iter())?;
         }
