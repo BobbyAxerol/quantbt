@@ -1,0 +1,1825 @@
+{
+  "archive": {
+    "archive_identity": "b8c75a5faefae84e8384b033be2559f8563018e671d33b0628295fa972a9a6df",
+    "controls": {
+      "engine": 0,
+      "lower": 0,
+      "pre_cutoff_table_reads": 0
+    },
+    "examples": {
+      "folder_and_frames_examples.py": "6e96e9e845b4f084e0b3f211806d03f282216ec06e997d988c9611cfd263218e",
+      "oma_fixed_fact_valuation.py": "e77251fd1daa88c7bfeb1507fbfa413d208270764b83bea4b65cb7fcea46e9dc",
+      "regime_intelligence_quick.py": "718b1a44f10b0b6b6d5db665da9ebc8fe76031949988b39119da8c47a1080362"
+    },
+    "manifest_identity": "234159a0962a88d0939f3e751669bc818271c46389c0a233398c9935366ba293",
+    "physical_funds_growth": 0.6499999999999999,
+    "report_identity": "bdfadf7dd360753080f5074b149477988f78e557a16aef59d7eddbd7457448f0",
+    "source_key": {
+      "producer_id": "q12113",
+      "revision": "1",
+      "run_id": "deposit",
+      "source_namespace": "public_synthetic"
+    },
+    "twr": 0.10000000000000009,
+    "unsupported_schema_refusal": [
+      "EvidenceError",
+      "exact apf_directory.v1 envelope required"
+    ],
+    "valuation": {
+      "coarse_drawdown": 0.0,
+      "fine_drawdown": 0.25,
+      "fine_nav": [
+        100.0,
+        120.0,
+        108.0,
+        90.0,
+        110.0
+      ],
+      "resolution": "VALUATION_ONLY",
+      "same_execution": true,
+      "status": "VALID"
+    }
+  },
+  "budget": {
+    "limits": {
+      "free_inodes": 10000,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 2147483648,
+      "scratch_bytes": 536870912,
+      "subprocess_seconds": 100,
+      "wall_seconds": 420,
+      "workers": 1
+    },
+    "observed": {
+      "maximum_rss_bytes": 302964736,
+      "maximum_sampled_scratch_bytes": 124125184,
+      "minimum_free_bytes": 11002683392,
+      "minimum_free_inodes": 5561244,
+      "wall_seconds": 60.22
+    }
+  },
+  "candidate": {
+    "approved_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "artifacts": {
+      "core_sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+      },
+      "cores": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        }
+      },
+      "native": {
+        "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+        "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+        "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      }
+    },
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "free_bytes_delta": 124129280,
+    "free_inodes_delta": 2745,
+    "host_processes": 173,
+    "prior_receipts_rehashed": 83,
+    "protected_hashes": 223,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/cleanup.json",
+      "sha256": "cbf49032fc94e254ed8ae96b42c875c8baa6b538beb954df17fad86afc373d67"
+    },
+    "receipt_count": 84
+  },
+  "consumers": {
+    "installed_evidence": {
+      "archive": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/archive-direct.json",
+          "sha256": "37788949273d4f8527393add7fb2fbaab63935613ef8175d88eabcbfb610a285"
+        },
+        "predecessor": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/archive-predecessor.json",
+          "sha256": "13695528308c528825a759512e6c86a1290a93108a4e0045c87985c57c82c3ab"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/archive-rebuilt.json",
+          "sha256": "3168c51e3eeb627ca7fa65b6f349f88bd0cdafa9ddf1c5da66ddd02d8814ee0f"
+        }
+      },
+      "sdk": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/sdk-direct.json",
+          "sha256": "46a85211dd00319ff30349b7f6af8c0603072726a7bcbf4cdb7058384dac260f"
+        },
+        "predecessor": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/sdk-predecessor.json",
+          "sha256": "b3413d324187f24eaf02e7e54523df28ba36f2e1396757444dd3a7527f57f2f0"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/sdk-rebuilt.json",
+          "sha256": "685ce4521ed1db5b81c435a8ce1bbaf55c40dbaf3b797c3cabfb667a1eb19ba5"
+        }
+      }
+    },
+    "original_archive_files": {
+      "archive/COMMITTED": "0f9e56dfd91d224ea0297989edde9973a885ed60bec05b93f96a6a39b11be9f1",
+      "archive/cashflows.json": "83f53bf0a3973dd956caf049ccc857dbc7d3fc706a809b00740c290d3b5ec40d",
+      "archive/economic_path.json": "c950ca308bbf61286f54663f89d6af54e00c405ba2a8f24b75d9d1be2f5ab354",
+      "archive/manifest.json": "1a9e64db70f4c74785055c683decb956dfba0e2b67164d70f3d97b18e6989d41",
+      "plan.json": "aa277c6224f4d352974357d189a2032fe6b8d627c8cb65e3ea459af652cdb29a",
+      "report/COMMITTED": "714b04788d2889f3a391429ab51c73b18058ba5647dc2056aca630cd5628f263",
+      "report/report.json": "bdfadf7dd360753080f5074b149477988f78e557a16aef59d7eddbd7457448f0",
+      "report/report.md": "d957324ac3e0166de84c070af28d3bec75f7ae99c7a4f69d8726302a2673e51b"
+    },
+    "predecessor_core_sha256": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+    "predecessor_elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "predecessor_native_wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb",
+    "predecessor_oma_commit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "roles_order": [
+      "predecessor",
+      "direct",
+      "rebuilt"
+    ]
+  },
+  "custody": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/admission.json",
+      "sha256": "57bed11b6e3cdd1fde3e943c2ba1a959119de23b4e1d8a09821db518b8bb8420"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/journal.jsonl",
+      "sha256": "6462aec1d880c31a52565a667810b5afe28c723a31a94cdb2ed7754b642bb6d7"
+    },
+    "prior_archive": {
+      "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+      "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+    },
+    "prior_sdk": {
+      "path": "docs/upgrades/oma/oma-12-installed-sdk-compatibility.json",
+      "sha256": "db3597cd56b764babb1404a2028ab2c5275459e18a4f984cb6550433a00a2884"
+    },
+    "raw_index": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/verified.json",
+      "sha256": "1e508bcfca863435b5ff4225a4909e0a6e89d96c3bb196e98cd4e2a65ba83732"
+    },
+    "runner": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/run.py",
+      "sha256": "242376748d214700885ba81935fafc485248a1c917549ebafaa1480e2ca916f8"
+    },
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/verify.py",
+      "sha256": "c0d6d3d4c6ace16b4fc65e170483b140c6c10b8b41456a9ebe734ff68f99b314"
+    }
+  },
+  "exact_reviewer": {
+    "formal_signature": "OPEN",
+    "prior_rosters": {
+      "case_ids_each": 1297,
+      "role_receipts": {
+        "direct": {
+          "fixed_cost": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-direct.xml",
+            "sha256": "d5a12ca076381b44b50579f9e7fa4596d4939094588cf1a9c13bda45057e5ea4"
+          },
+          "minute": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/direct.xml",
+            "sha256": "5a784af76d5ec54d36e2572f0b4490c77a515471b8c3e98e69e90cb8e77a00eb"
+          },
+          "observation": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/direct-selected.xml",
+            "sha256": "3ee550f9ec10a04e6dd102c447949c2ab1b87aa54c0406fed163c6218456d9cf"
+          },
+          "quota": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/direct-joined.xml",
+            "sha256": "f68846d2607667e8e73486dcf74752742e5c5f66812101453c97326e44f2bed6"
+          },
+          "reader": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-56/direct-readers.xml",
+            "sha256": "e9639253b7d632e9889adfaaf4bb3a52c4af58da20c330fe56537f75aad1d945"
+          }
+        },
+        "sdist": {
+          "fixed_cost": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-sdist.xml",
+            "sha256": "9dbb0258781b6fa1b91396916a51b9b54179643250be076aa964fc579a77e9a7"
+          },
+          "minute": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/sdist.xml",
+            "sha256": "10891d5070b479ff0e54bc6678700e1f0fcfb978b7174cb217205c7ff28fa7b6"
+          },
+          "observation": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/sdist-selected.xml",
+            "sha256": "66fdb2cc43ba4381e9ca795bb786fad5c8b2bfc196c61cbfaf68af40bb299f1c"
+          },
+          "quota": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/sdist-joined.xml",
+            "sha256": "83a8465f6881950f73a19d7d91fbb5231ea39dc42154f0c6a3f5dd5850fa0a15"
+          },
+          "reader": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-56/sdist-readers.xml",
+            "sha256": "42175dc9a0cbdda94bd3e18849f7b8b3ea2e638c3da730df104921d5d6ec8bee"
+          }
+        },
+        "source": {
+          "fixed_cost": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-source.xml",
+            "sha256": "38be8fb65eb4d0d2a7deeb6bc238f341d562186fe39490257809486b6f592eab"
+          },
+          "minute": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/source.xml",
+            "sha256": "b589aafd9512a38956d2232bd48fcb543f5a4e9f7cb8182d38f23c3acbaa4cbf"
+          },
+          "observation": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/source-selected.xml",
+            "sha256": "7066b120144aa337d29bba07fffd702dc6b5b8f3ed1220b39c3aed2838abc29a"
+          },
+          "quota": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-joined.xml",
+            "sha256": "68f2d224b77665aedc6b6a2012112681b6c48a7d8bc08bf1bca2504d54906c78"
+          },
+          "reader": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-56/source-readers.xml",
+            "sha256": "09b1b5f6144948188f7055be576a44a7b1516199e78d85b98c80afe11931691d"
+          }
+        }
+      },
+      "tracked_source_receipts": {
+        "fixed_cost": {
+          "path": "docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json",
+          "sha256": "bf6b677eba7eedbcf668abbc5255bfd7d32626e63edc8cf1c86d902049940a96"
+        },
+        "minute": {
+          "path": "docs/upgrades/oma/oma-12-current-minute-boundaries.json",
+          "sha256": "c64aa9de3b308feba22d24fa88a2ef95756507ed27f6b11a8063cc795748d1fe"
+        },
+        "quota": {
+          "path": "docs/upgrades/oma/oma-12-quota-projected-debt-correction.json",
+          "sha256": "17fff4be18914268f64f1cd72fb3c624b7fa07d90ca8536a845b0ceefb1d2bde"
+        },
+        "reader": {
+          "path": "docs/upgrades/oma/oma-12-current-reader-cutoffs.json",
+          "sha256": "b6660945092e177826922f38fac525e702f79199edc1f1ba8452f4c94f83dd7f"
+        }
+      },
+      "union_sha256": "ad52d6e16c2306971c81b797665e8bfa8ec075f82d32823df576098df75bb540"
+    },
+    "register": {
+      "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+      "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+    },
+    "sample_map": {
+      "acceptance_register": {
+        "path": "docs/upgrades/oma/oma-12-acceptance-register.json",
+        "sha256": "9cb37169692499a84de3aa5fe03315f4604c75ddf0cae0468134e7f597433804"
+      },
+      "current_match_rows": 127,
+      "dispositions": {
+        "AUTHORITY_OPEN": 23,
+        "SCOPED_RUNTIME_WITNESS": 161,
+        "STATIC_COMPATIBILITY_WITNESS": 4
+      },
+      "exact_sample_nodes_by_requirement": {
+        "OMA:ALG-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1629,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_full_or_cancel_protection_waits_for_partial_parent_cancel_ack": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:ALG-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1632,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_physical_reduce_only_can_displace_another_campaign_and_parent_budget_refuses_it": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:ALG-05": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1633,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_one_callback_batch_reserves_two_slots_before_scheduling_the_third": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:ALG-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1634,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_filled_and_working_children_are_one_campaign_during_competing_signals": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_partial_entry_keeps_slot_after_cancel_until_close_receipt": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:ALG-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1635,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice": [
+              "fixed_cost"
+            ],
+            "tests/algorithms_q12110/test_q12110_public.py::test_chase_deadline_cancels_honest_remainder_without_implicit_market_order": [
+              "fixed_cost"
+            ],
+            "tests/algorithms_q12110/test_q12110_public.py::test_two_lot_children_complete_five_actual_lots_on_sparse_opportunities[twap]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:ALG-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1636,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_physical_reduce_only_can_displace_another_campaign_and_parent_budget_refuses_it": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-08 and Q121 parent/lifecycle owner"
+        },
+        "OMA:CLK-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1707,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold": [
+              "minute"
+            ]
+          },
+          "owner": "Endpoint/Q121 event owner and OMA"
+        },
+        "OMA:CLK-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1708,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity": [
+              "minute"
+            ]
+          },
+          "owner": "Endpoint/Q121 event owner and OMA"
+        },
+        "OMA:CLK-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1709,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity": [
+              "minute"
+            ]
+          },
+          "owner": "Endpoint/Q121 event owner and OMA"
+        },
+        "OMA:CLK-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1712,
+          "matching_example_nodes": {
+            "tests/q12116/test_product_order_expiry.py::test_product_expiry_retires_open_leaves_and_releases_native_cash[on-time-isolated]": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint/Q121 event owner and OMA"
+        },
+        "OMA:CLK-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1714,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_population.py::test_minute_mark_history_retains_its_earlier_peak_after_cold_restore": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint/Q121 event owner and OMA"
+        },
+        "OMA:COR-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1809,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1810,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_signed_headroom_and_typed_venue_scope_guard": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1811,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1812,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1813,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_distinct_group_and_full_prefix_each_avoid_maker_cancellation": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-ioc-expected0-2-STP_CANCEL_TAKER]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1814,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1816,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-09": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1817,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-10": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1818,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-11": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1819,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-ioc-expected0-2-STP_CANCEL_TAKER]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-13": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1821,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-14": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1822,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]": [
+              "reader"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-15": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1823,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:COR-16": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1824,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay": [
+              "observation"
+            ]
+          },
+          "owner": "Native ledger/clock and portfolio owner for the affected profile"
+        },
+        "OMA:DAT-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1720,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[duplicate-ROW_ORDER]": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1721,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1722,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope": [
+              "minute"
+            ],
+            "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1723,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1724,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value": [
+              "observation"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier": [
+              "quota"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1725,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1726,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable": [
+              "minute"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:DAT-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1727,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct[1-600.0]": [
+              "observation"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier": [
+              "quota"
+            ]
+          },
+          "owner": "Qualified market-data and preparation owners"
+        },
+        "OMA:ECOA-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1658,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_packages.py::test_retention_preserves_single_account_and_native_readonly_buffers[audit]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[audit]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA-11, Endpoint and RI/APF reader owners"
+        },
+        "OMA:ECOA-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1659,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-11, Endpoint and RI/APF reader owners"
+        },
+        "OMA:ECOA-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1660,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_retention_changes_detail_not_actual_fills_balances_or_nav[audit]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[audit]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA-11, Endpoint and RI/APF reader owners"
+        },
+        "OMA:ECOA-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1661,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-11, Endpoint and RI/APF reader owners"
+        },
+        "OMA:ECOA-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1663,
+          "matching_example_nodes": {
+            "tests/diagnostics/test_regime_opportunity.py::test_cutoff_denominators_quantity_and_all_origin_economics": [
+              "observation"
+            ]
+          },
+          "owner": "OMA-11, Endpoint and RI/APF reader owners"
+        },
+        "OMA:END-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1766,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, native execution and admitted downstream reader"
+        },
+        "OMA:EX1-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1734,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Q121 execution owner and OMA"
+        },
+        "OMA:EX1-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1737,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Q121 execution owner and OMA"
+        },
+        "OMA:EX1-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1738,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[fok-False-FOK_INSUFFICIENT_ELIGIBLE_QUANTITY]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Q121 execution owner and OMA"
+        },
+        "OMA:EX1-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1740,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Q121 execution owner and OMA"
+        },
+        "OMA:INT-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1679,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_boundaries.py::test_external_cancel_identity_accepts_a_real_fill_before_cancel_effective[client]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-03/04/07 and Q121 native account"
+        },
+        "OMA:INT-03": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1681,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-06/08/09 and native group channel owner"
+        },
+        "OMA:INT-05": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1683,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-03/05/09 and Q121 PM/venue authority"
+        },
+        "OMA:INT-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1684,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_hedge.py::test_partial_fill_cancel_pending_and_replacement_never_overhedge": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_imported_action_transfer_fx_fees.py::test_transfer_fees_survive_two_import_boundaries_and_account_restore[isolated]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-05/07/09 and Q121 package/account"
+        },
+        "OMA:INT-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1685,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_two_sell_orders_allocate_against_pre_fill_position[5-8-150]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04/07/09 and Q121 native book"
+        },
+        "OMA:INT-09": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1687,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02/03/04 and dated account authority"
+        },
+        "OMA:INT-10": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1688,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[index]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity": [
+              "minute"
+            ]
+          },
+          "owner": "OMA-06/07/11 and full BAR1M producer"
+        },
+        "OMA:INT-11": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1689,
+          "matching_example_nodes": {
+            "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable": [
+              "minute"
+            ],
+            "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[audit]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA-02/11/12 and Endpoint/WFO/RI"
+        },
+        "OMA:INT-12": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1690,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls": [
+              "observation"
+            ]
+          },
+          "owner": "OMA-01/11/12, Q121, RI/APF and independent reviewer"
+        },
+        "OMA:LIQ-07": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1656,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_joint_scenario_retains_basis_loss_when_its_coherent_price_shock_is_neutral": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-10 and Q121 risk/settlement owner"
+        },
+        "OMA:LIQ-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1657,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-10 and Q121 risk/settlement owner"
+        },
+        "OMA:MAR-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1592,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_four_funded_25000_orders_consume_the_20000_margin_capacity_once": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1593,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_opposing_orders_at_one_way_limit_do_not_hold_two_sides_as_actual_positions": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-03": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1594,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1595,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1596,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1597,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_inverse_gross_initial_margin_and_unrealized_loss_use_coin_units": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MAR-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1599,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_native_rejects_concurrent_reduce_only_when_full_completion_would_reverse[5-8]": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_ordinary_margin.py::test_reduce_only_after_first_fill_cannot_sell_more_than_remaining_physical_lots[5-8]": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_ordinary_margin.py::test_two_sell_orders_allocate_against_pre_fill_position[5-8-150]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-04 and Q121 ordinary margin owner"
+        },
+        "OMA:MET-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1772,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]": [
+              "reader"
+            ],
+            "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[score]": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MET-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1773,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_population.py::test_minute_mark_history_retains_its_earlier_peak_after_cold_restore": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MET-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1775,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MET-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1777,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MET-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1778,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[False]": [
+              "observation"
+            ],
+            "tests/diagnostics/test_regime_opportunity.py::test_duplicate_and_future_report_leave_past_view_unchanged": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MET-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1779,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint/WFO, metric owner and RI"
+        },
+        "OMA:MTX-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1621,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_limit_six_walks_only_five_eligible_lots_and_accounts_for_working_remainder[gtc-1-PartiallyFilled]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1622,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[fok-False-FOK_INSUFFICIENT_ELIGIBLE_QUANTITY]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1623,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_chase_post_only_rejected_amendment_retains_previous_accepted_revision": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_post_only_rejects_a_same_group_maker_even_without_crossing_external_quotes": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1624,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_atomic.py::test_one_quote_capacity_is_shared_across_duplicate_facts_and_later_wakes[client]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1625,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_unavailable_bbo_reference_cannot_create_an_accepted_child_or_fill[missing-level]": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_matching_constraints.py::test_l1_shape_does_not_supply_a_fifth_observed_price_level[1]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1626,
+          "matching_example_nodes": {
+            "tests/q12116/test_imported_working_order_handoff.py::test_working_order_pending_amend_and_its_revised_fill_survive_handoff[isolated]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1627,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_both-fok-expected4-2-STP_CANCEL_BOTH_FOK_UNSUPPORTED]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:MTX-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1628,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_boundaries.py::test_fill_exactly_at_cancel_effective_boundary_is_not_a_pre_cancel_fill": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-07 and Q121 matching owner"
+        },
+        "OMA:PAK-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1643,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_package_cash_budget.py::test_fifty_thousand_internal_limit_with_one_hundred_thousand_physical_cash": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_package_cash_budget.py::test_overlapping_book_and_portfolio_limits_and_a_physical_wallet_refusal": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1644,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_native_transfers_exposure.py::test_unsettled_claim_cannot_be_spent_by_destination_or_collected_as_generic_income[fee-payload0]": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_public_financial_packages.py::test_redemption_cash_is_physical_before_client_receipt_but_dependent_order_waits": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_public_packages.py::test_delayed_resource_receipt_cannot_fund_next_leg_early": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1645,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_packages.py::test_triangle_three_leg_actual_net_received[False-1000000]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1646,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_atomic.py::test_sim_atomic_failure_does_not_undo_an_independently_committed_fill": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_public_packages.py::test_concurrent_independent_fok_failure_preserves_committed_leg": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-06": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1647,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_atomic.py::test_matched_portion_keeps_two_three_ratios_and_parent_remainder[modeled_native_spread]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1648,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_atomic.py::test_sim_account_atomic_rolls_back_first_leg_when_second_leg_is_insufficient[inventory]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PAK-08": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1649,
+          "matching_example_nodes": {
+            "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes0]": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_public_atomic.py::test_private_firm_quote_neither_consumes_public_depth_nor_uses_its_prices": [
+              "fixed_cost"
+            ],
+            "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes0]": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-09 and Q121 package/settlement owner"
+        },
+        "OMA:PMR-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1605,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-02": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1606,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1607,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_joint_scenario_retains_basis_loss_when_its_coherent_price_shock_is_neutral": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-05": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1609,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_adverse_envelope_includes_loss_on_partial_completion_not_just_all_done": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1610,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1611,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:PMR-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1612,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_adverse_component_envelope_preserves_an_unfundable_joint_branch_and_the_actual_wallet": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_eight_packets_enumerate_all_256_independent_subsets": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-05 and Q121 portfolio risk owner"
+        },
+        "OMA:POL-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1576,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-02": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1577,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-03": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1578,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_counterfactual_consent_and_actual_authority_are_separate": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1579,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_order_lowering_requires_rebinding_after_account_policy_expires": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-05": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1580,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1581,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_zero_and_missing_minimum_are_distinct_in_the_declared_currency": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1582,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_signed_headroom_and_typed_venue_scope_guard": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:POL-08": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1583,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_binance_conditional_service_has_distinct_policy_scope": [
+              "quota"
+            ],
+            "tests/q12116/test_oma_venue_policy.py::test_public_native_attached_order_preserves_account_effective_policy": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-02, Q121 policy and venue/data owners"
+        },
+        "OMA:R1M-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1746,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner": [
+              "observation"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:R1M-02": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1747,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]": [
+              "reader"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:R1M-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1748,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_withdrawal_and_atomic_fee_use_native_flow_reconciliation_once": [
+              "observation"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:R1M-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1749,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[False]": [
+              "observation"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_coherent_minute_spot_and_perpetual_use_one_fixed_fact_owner[False]": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:R1M-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1750,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct[1-600.0]": [
+              "observation"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:R1M-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1751,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]": [
+              "quota"
+            ]
+          },
+          "owner": "Native ledger, risk and valuation owners"
+        },
+        "OMA:RES-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1586,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-03 and Q121 account/resource owner"
+        },
+        "OMA:RES-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1588,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_native_transfers_exposure.py::test_source_claim_and_destination_cash_are_never_counted_twice": [
+              "fixed_cost"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-03 and Q121 account/resource owner"
+        },
+        "OMA:RES-06": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1589,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_native_transfers_exposure.py::test_three_currency_output_fees_follow_real_received_quantities": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-03 and Q121 account/resource owner"
+        },
+        "OMA:SDK-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1836,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1837,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1838,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]": [
+              "observation"
+            ],
+            "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-09": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1840,
+          "matching_example_nodes": {
+            "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-11": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1842,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[score]": [
+              "reader"
+            ],
+            "tests/q12116/test_product_order_expiry.py::test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-12": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1843,
+          "matching_example_nodes": {
+            "tests/diagnostics/test_regime_opportunity.py::test_duplicate_and_future_report_leave_past_view_unchanged": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-13": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1844,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-15": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1846,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls": [
+              "observation"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SDK-16": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1847,
+          "matching_example_nodes": {
+            "tests/q12116/test_imported_working_order_handoff.py::test_working_order_pending_amend_and_its_revised_fill_survive_handoff[isolated]": [
+              "reader"
+            ]
+          },
+          "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+        },
+        "OMA:SRC-03": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1570,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_four_funded_25000_orders_consume_the_20000_margin_capacity_once": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-01, source and packaging owners"
+        },
+        "OMA:SRC-04": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1571,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-01, source and packaging owners"
+        },
+        "OMA:TRG-02": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1614,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_public_native_attached_order_preserves_account_effective_policy": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-06 and Q121 trigger/receipt owner"
+        },
+        "OMA:TRG-03": {
+          "disposition": "AUTHORITY_OPEN",
+          "guide_line": 1615,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_binance_conditional_service_has_distinct_policy_scope": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-06 and Q121 trigger/receipt owner"
+        },
+        "OMA:TRG-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1617,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[index]": [
+              "fixed_cost"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier": [
+              "quota"
+            ]
+          },
+          "owner": "OMA-06 and Q121 trigger/receipt owner"
+        },
+        "OMA:TRG-07": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1619,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-06 and Q121 trigger/receipt owner"
+        },
+        "OMA:TRG-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1620,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_later_high_cannot_raise_the_stop_before_an_earlier_low_observation": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA-06 and Q121 trigger/receipt owner"
+        },
+        "OMA:VAL-01": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1666,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills": [
+              "fixed_cost"
+            ],
+            "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA and exact independent reviewer"
+        },
+        "OMA:VAL-03": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1668,
+          "matching_example_nodes": {
+            "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+              "quota"
+            ],
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]": [
+              "quota"
+            ]
+          },
+          "owner": "OMA and exact independent reviewer"
+        },
+        "OMA:VAL-05": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1670,
+          "matching_example_nodes": {
+            "tests/algorithms_q12110/test_q12110_public.py::test_callback_failure_discards_new_intent_without_erasing_committed_algorithm_fill": [
+              "fixed_cost"
+            ]
+          },
+          "owner": "OMA and exact independent reviewer"
+        },
+        "OMA:VAL-06": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1671,
+          "matching_example_nodes": {
+            "tests/risk_q12107/test_oma_portfolio_risk.py::test_physical_risk_identity_changes_with_owned_currency_mark_fx_and_policy": [
+              "quota"
+            ]
+          },
+          "owner": "OMA and exact independent reviewer"
+        },
+        "OMA:VAL-08": {
+          "disposition": "SCOPED_RUNTIME_WITNESS",
+          "guide_line": 1673,
+          "matching_example_nodes": {
+            "tests/q12116/test_product_order_expiry.py::test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]": [
+              "reader"
+            ]
+          },
+          "owner": "OMA and exact independent reviewer"
+        }
+      },
+      "prior_match_rows": 48,
+      "registered": 188,
+      "scope": "Exact registered sample node identity match. Preserve each guide row's disposition."
+    },
+    "scope": "Exact matched sample cases supplement each requirement. The pinned guide dispositions remain authoritative."
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "original_nonpass": {
+    "log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-58/verify-first-failed.log",
+      "sha256": "805d8455631070e6365029f31381ef848d3232f6c2a04e382e2bf0296caf212c"
+    },
+    "reason": "Initial secondary verifier used exact decimal-literal comparisons for two unrounded float metrics. Corrected verifier uses the registered tolerance after exact cross-role and historical comparisons."
+  },
+  "peer_q121_143": {
+    "common_base": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "installed_cases": 746,
+    "joint_142": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+    "owner": "Q121 funding lifecycle, restore and transport, RI reader cutoff, OMA modeled outcomes",
+    "producer_report": {
+      "path": "../../../docs/upgrades/q121-16/NATIVE_FUNDING_HANDOFF_REPORT.md",
+      "sha256": "0ea55457907187bcde81e6b02ff6524cc054cddb640b795c46eca125ab40e337"
+    },
+    "producer_result": {
+      "path": "../../../docs/upgrades/q121-16/native_funding_handoff_result.json",
+      "sha256": "7708e51e068feb2d474d777cfbfec4f858cde635174c9f33ee83c9c8e58e0dec"
+    },
+    "registered_new_cases": 14,
+    "ri_tip": "0b15083877378717804ed5bff5f1e1676533172d",
+    "scope": "Separate owner evidence. OMA uses exact /122. A separately approved successor requires funding, V2 restore, expiry and reader cutoff reruns.",
+    "shared_runtime_paths": [
+      "rust/crates/quantbt-engine/src/account/carry/types.rs",
+      "rust/native_event/src/feedback_financial/stream.rs",
+      "rust/native_event/src/financial_transport.rs",
+      "src/quantbt/backends/financial_stream_adapter.py"
+    ],
+    "tip": "68451fe464bba1842fc6cabd41b56edf6cf54873"
+  },
+  "role_import_counts": {
+    "archive": {
+      "direct": 435,
+      "predecessor": 404,
+      "rebuilt": 435
+    },
+    "sdk": {
+      "direct": 244,
+      "predecessor": 244,
+      "rebuilt": 244
+    }
+  },
+  "route_bindings": [
+    {
+      "clock": "Cold installed packages, default coarse calls and documented fixed-fact observation path",
+      "guide": [
+        "OMA:SDK-05",
+        "OMA:SDK-14",
+        "OMA:SDK-15",
+        "OMA:VAL-08"
+      ],
+      "local_exit": "50 method signatures, 571 exports, nine imports and four declared call forms match /112; zero native and minute activity during default calls.",
+      "owner": "Endpoint/WFO and OMA installed contract owners",
+      "remaining": "Exact profile and formal reviewer signoff.",
+      "route": "Public QuantBTEndpoint, pct_equity and signal_notional",
+      "symbols": [
+        "src/quantbt/endpoint.py::QuantBTEndpoint",
+        "examples/oma_fixed_fact_valuation.py"
+      ]
+    },
+    {
+      "clock": "Archive availability cutoff blocks data tables one ns early; reader makes zero execution or minute calls.",
+      "guide": [
+        "OMA:SDK-06",
+        "OMA:SDK-15",
+        "OMA:INT-12"
+      ],
+      "local_exit": "Exact archive, scope metrics and CLI bytes match /112. Unknown generation rejected.",
+      "owner": "RI/APF reader authority and OMA installed compatibility",
+      "remaining": "Typed signed native cash population retains the RI/APF gate.",
+      "route": "APF V1 directory, diagnostics API and CLI on the saved plan",
+      "symbols": [
+        "src/quantbt/diagnostics/apf/__main__.py::main",
+        "docs/upgrades/q121-13/folder_and_frames_examples.py",
+        "examples/regime_intelligence_quick.py"
+      ]
+    }
+  ],
+  "schema": "quantbt.oma.current-installed-compatibility.v1",
+  "sdk": {
+    "controls": {
+      "lower_bar_preparations": 0,
+      "lower_bar_reads": 0,
+      "native_imports": [],
+      "network": 0
+    },
+    "equivalent_call_forms": [
+      "positional",
+      "keyword",
+      "alias",
+      "explicit_none"
+    ],
+    "named_fixture_calendars": 4,
+    "root_exports": 571,
+    "selected_imports": 9,
+    "signatures": 50
+  },
+  "status": "LOCAL_COMPATIBILITY_PASS_MANDATORY_ACCEPTANCE_OPEN",
+  "utc": "2026-12-01T16:14:23.379354+00:00"
+}

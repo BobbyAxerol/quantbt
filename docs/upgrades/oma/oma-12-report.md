@@ -1148,3 +1148,53 @@ protected hashes. Removal of three exact scratch paths observed
 115,138,560 additional free bytes and 2,069 free inodes. The OMA
 inventory now covers 83 cleanup receipts.
 [Cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-57/cleanup.json)
+
+## Exact installed SDK, predecessor archive and reviewer sample map
+
+**Goal and scope.** Complete the installed W4/W7 compatibility run
+for `4b5be4d` with Q121 `/122 fd80034` and RI `4f4d388`. Install the
+direct and sdist-built wheels offline in separate targets. Reuse the
+sealed OMA-11 `/112` artifact pair, three registered example scripts,
+and eight immutable files from the original APF V1 archive and plan.
+[Guide §19.4–19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19) ·
+[Exact artifact, role and review receipt](oma-12-current-installed-compatibility.json)
+
+| Guide | Public route and owner | Clock, capability and local exit | Remaining gate |
+| --- | --- | --- | --- |
+| OMA:SDK-05/14/15, VAL-08 | `QuantBTEndpoint`, including `pct_equity`, `signal_notional` and their legacy forms. Endpoint/WFO owns the public contract. OMA owns the installation evidence. | Each wheel matches the predecessor's 50 method signatures, 571 declared package exports and nine selected imports. Positional, keyword, `simulate` and explicit `feedback_policy=None` calls preserve results on the registered default and funded fixtures. The default-call fence records zero native import attempts, minute reads and minute preparations. | Formal independent review of the exact artifact and the remaining profile gates. |
+| OMA:SDK-06/15, INT-12 | APF V1 directory reader, diagnostics API, public CLI and the fixed-fact, APF and RI Quick examples. RI/APF owns reader admission and cutoff. | The archived result, manifest and APF report keep their identities. The saved plan yields byte-identical CLI files. Reading one nanosecond early touches zero data tables. Readers make zero replay and minute preparation calls. Unknown archive generation returns the existing typed error. Both wheels reproduce the example outputs. | The typed signed native cash population retains its own RI/APF decision. |
+
+The exact archive metrics reconcile 10% TWR and 65% physical funds
+growth. The first secondary verifier expected the unrounded float
+metrics to equal those decimal literals exactly. Its log is retained.
+The corrected verifier checks the registered tolerance alongside exact
+historical and cross-role equality. The archive and SDK probes on each
+candidate role hash 435 and 244 core imports respectively, plus the
+exact native ELF. Nine serial subprocesses record 60.22 seconds of
+wall time and a maximum observed RSS of 302,964,736 bytes.
+
+**Reviewer sample map.** The verifier rehashes 15 XML receipts on the
+same candidate, joins all 1,297 distinct case IDs per role, and maps
+registered example nodes to 127 of the 188 guide rows. The previous
+exact index mapped 48 rows. The supplement keeps the owner and
+disposition on each linked row. The register still carries 161 scoped
+runtime dispositions, four static dispositions and 23 authority-open
+rows. Candidate signoff remains with the independent reviewer.
+[Existing reviewer register](oma-12-current-review-inputs.json) ·
+[Current exact sample map](oma-12-current-installed-compatibility.json)
+
+**Parallel handoff.** Q121 `/143 68451fe` qualifies detached recorded
+funding on its own artifact pair with 746 installed cases. Four
+runtime paths intersect the OMA source delta, covering carry types,
+native stream, transport and the Python stream adapter. The Q121
+expiry dispatcher blob still matches producer `/122`. A successor
+composition must bind funding lifecycle, persisted and received
+clocks, expiry, V2 restore and RI cutoff to the approved artifacts.
+This OMA evidence remains on `/122`.
+[Q121 funding handoff](../../../../../../docs/upgrades/q121-16/NATIVE_FUNDING_HANDOFF_REPORT.md)
+
+**Cleanup.** The host check inspected 173 processes and verified 223
+protected hashes, including the previous cleanup receipts. Four
+exact scratch paths were removed, observing 124,129,280 additional free
+bytes and 2,745 free inodes. The OMA inventory now covers 84 receipts.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-58/cleanup.json)

@@ -60544,6 +60544,12 @@ Removing three exact scratch paths observed 115,138,560 additional
 free bytes and 2,069 free inodes. The four source checkouts remain in
 custody. [W6 qualification and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
 
+The installed W4/W7 compatibility lane rehashed the preceding 83
+cleanup receipts. The host checked 173 processes and 223 protected
+hashes. Removal of four registered scratch paths observed 124,129,280
+additional free bytes and 2,745 free inodes.
+[Installed compatibility and cleanup](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62864,6 +62870,21 @@ role and the `/142` tree lacks the two OMA W6 modules. Scope and
 approval remain tied to each source and artifact tuple.
 [Guide, evidence and closure tests](../docs/upgrades/oma/oma-12-report.md#bar1m-finite-and-fixed-fact-readback-on-the-exact-candidate) ·
 [Exact logs, peer evidence and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
+
+**Exact installed SDK and predecessor APF archive.** W4/W7 repeats both
+installed roles on `4b5be4d` with the exact predecessor `/112` pair
+as comparator. Fifty public signatures, 571 exports, nine imports,
+and the named default and funded calls match. Both candidate roles
+reproduce identical APF report and CLI bytes from the unchanged archive
+and saved plan. Arrival minus one ns reads no tables. The affected
+tests map registered examples to 127 guide rows across 1,297 distinct
+case IDs per role. Keep all 23 authority-open dispositions and the
+formal reviewer gate. Q121's separately qualified `/143` funding
+producer intersects carry, stream and transport. Any successor gate
+must bind funding, restore, expiry and RI cutoff on its own approved
+artifact tuple. The OMA inventory covers 84 cleanup receipts.
+[Guide, SDK and owner journal](../docs/upgrades/oma/oma-12-report.md#exact-installed-sdk-predecessor-archive-and-reviewer-sample-map) ·
+[Exact receipts and current sample map](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
