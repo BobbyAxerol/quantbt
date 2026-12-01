@@ -127,7 +127,10 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
         if bytes_used>16*1024**2 or len(records)>=200_000:
             raise OutcomeUnavailable('FX attribution exceeds16MiB/200000fixing records')
         records.append(encoded)
+    from .financial_correction_history import detached_fill_corrections
     knowledge = None
+    previous_pages = []
+    history_knowledge = {}
     for index,source in enumerate(sources):
         source.validate()
         require(source.segment.binding.plan.identity==plan.identity and source.policy.to_metadata()==policy,
@@ -135,16 +138,27 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
         require(source.pages.rows('account.plan_currencies')==definitions,'FX history currency definitions differ')
         knowledge = _fx_knowledge(source, knowledge)
         original=source.pages.rows('account.operations')
-        aliases={r['operation_id']:r['operation_id'] for r in original if r['parent_row'] is None and r['kind']!='Correction'}
+        detached = detached_fill_corrections(source.pages, previous_pages)
+        if detached:
+            require(source.revised is not None and previous_pages, 'detached FX revision lacks its complete native book')
+            for name in ('opening_balances', 'opening_positions'):
+                require(source.revised.rows('account.'+name) == previous_pages[0].rows('account.'+name),
+                        'detached FX revised opening differs from its original lifetime')
+        aliases={r['operation_id']:(knowledge, r['operation_id']) for r in original
+                 if r['parent_row'] is None and r['kind']!='Correction'}
         for r in original:
             if r['parent_row'] is None and r['kind']=='Correction':
+                link = detached.get(r['operation_id'])
+                if link is not None:
+                    aliases[r['target']] = history_knowledge[link.original_pages.identity], r['target']
                 require(r['target'] in aliases,'FX correction lacks its original monetary root')
                 aliases[r['operation_id']]=aliases[r['target']]
         cache={}
         def fixing(identity,c):
             require(identity in aliases and c in quantum,'FX root/currency lacks native original authority')
-            key=aliases[identity],c
-            if key not in cache:cache[key]=knowledge.quote_at_root(*key)
+            original_knowledge, root = aliases[identity]
+            key = original_knowledge, root, c
+            if key not in cache:cache[key]=original_knowledge.quote_at_root(root,c)
             return cache[key]
         def value(identity,c,count,kind,owner=None):
             if c==currency:return count
@@ -172,8 +186,8 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                 and op['currency']!=currency and op['count']):
                 _,witness=fixing(op['operation_id'],op['currency'])
                 retain(dict(source=source.identity,kind='ORIGINAL_FUNDING_AUTHORITY_ONLY',**witness))
-        current=source.current_pages
-        operations,effective=_effective_operations(current)
+        current=source.pages if detached else source.current_pages
+        operations,effective=_effective_operations(current, detached)
         by_row={r['row']:r for r in effective.values()}
         known={r['operation_id']:r for r in operations if r['parent_row'] is None}
         claims={r['claim_id']:r['from'] for r in operations if r['kind']=='TransferPending'}
@@ -195,6 +209,18 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
             require((owner,c) in native_fees,'FX fee lacks its current native payer/currency')
             native_fees[owner,c]+=row['count']
             fees[owner]+=value(op['operation_id'],c,row['count'],'CURRENT_FEE',owner)
+        revised_targets = set()
+        for link in detached.values():
+            identity = link.original['operation_id']
+            if identity in revised_targets:
+                continue
+            revised_targets.add(identity)
+            owner = link.prior['account']
+            for row in link.prior_pages.rows('account.fees'):
+                if row['operation_row'] == link.prior['row']:
+                    denomination = row['currency']
+                    native_fees[owner,denomination] -= row['count']
+                    fees[owner] -= value(identity,denomination,row['count'],'SUPERSEDED_DETACHED_FEE',owner)
         for op in effective.values():
             if native_debt and op['kind'] in ('AccrueInterest', 'PayInterest'):
                 owner, denomination = op['account'], op['currency']
@@ -218,6 +244,8 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                 opening_foreign[owner]+=converted
                 retain(dict(source=source.identity,kind='OPENING_FOREIGN_AVAILABLE',account=owner,
                     native_count=state['Available'],reporting_count=converted,**witness))
+        previous_pages.append(source.pages)
+        history_knowledge[source.pages.identity] = knowledge
     require(native_capital==expected_capital and native_fees==expected_fees and native_funding==expected_funding,
         'FX current capital/fee/funding population differs from actual native reconciliation')
     if native_debt:

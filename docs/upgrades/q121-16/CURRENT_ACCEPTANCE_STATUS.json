@@ -12468,6 +12468,28 @@
     "scratch_cleanup_complete": true,
     "selected_source_and_each_installed_artifact_passes": 138
   },
+  "imported_modeled_correction": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 3,
+    "ci_release": false,
+    "direct_wheel_cases": 155,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/IMPORTED_MODELED_CORRECTION_REPORT.md",
+    "result": "docs/upgrades/q121-16/imported_modeled_correction_result.json",
+    "result_sha256": "82bb67e3476a7987adf3993cac5695d7610b8f9358b9fade3df48df1ae29f89a",
+    "scope": "SCOPED_IMPORTED_MODELED_CORRECTION_PASS",
+    "scratch_cleanup_complete": true,
+    "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
+  },
   "imported_working_order_handoff": {
     "affected_rows": [
       "R1",

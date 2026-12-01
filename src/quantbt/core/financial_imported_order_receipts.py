@@ -9,13 +9,16 @@ from .outcome_source import OutcomeUnavailable
 CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
 WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
+CORRECTION_CAPABILITY = 'financial_imported_correction_history_v1'
 WORKING_SEED_ROLE = 'imported_working_orders'
 
 
-def feedback_digest(body, pending, working=(), scheduled=()):
+def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
     payload = [sha256(body).hexdigest(), pending]
     if working:
         payload.extend((working, scheduled))
+    if correction is not None:
+        payload.append(sha256(correction).hexdigest())
     return sha256(_encode(payload)).hexdigest()
 
 
@@ -26,15 +29,18 @@ class TerminalOrderFeedback:
     monetary_exit_reports: tuple
     working: tuple = ()
     scheduled: tuple = ()
+    correction: bytes | None = None
 
     def __setstate__(self, state):
         if len(state) == 3:
             state = (*state, (), ())
+        if len(state) == 5:
+            state = (*state, None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
     def digest(self):
-        return feedback_digest(self.body, self.pending, self.working, self.scheduled)
+        return feedback_digest(self.body, self.pending, self.working, self.scheduled, self.correction)
 
     def history_payload(self):
         return self.digest(), self.monetary_exit_reports
@@ -68,7 +74,11 @@ def read_order_feedback(native, roster=None):
     pending = tuple(row[:6] for row in roster if row[0] in expected and row[3] is not None and row[-1] is None)
     require(tuple(row[0] for row in pending) == tuple(ids) and reader() == packet,
             'terminal feedback differs from the native pending order roster')
-    return body, pending, working, scheduled
+    correction_reader = getattr(native, 'financial_imported_correction_handoff_v1', None)
+    correction = correction_reader() if working and callable(correction_reader) else None
+    require(correction is None or type(correction) is bytes and 0 < len(correction) <= 2 * 1024**2
+            and correction_reader() == correction, 'invalid native correction handoff')
+    return body, pending, working, scheduled, correction
 
 
 def match_imported_order_receipts(roster, events, previous):
@@ -97,6 +107,8 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
             and (packet.pending or packet.working) and len(packet.pending) <= 4096
             and type(packet.working) is tuple and packet.working == segment.working_order_ids
             and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
+            and (packet.correction is None or packet.working and type(packet.correction) is bytes
+                 and 0 < len(packet.correction) <= 2 * 1024**2)
             and all(type(row) is tuple and len(row) == width and all(type(cell) is int for cell in row)
                     for rows, width in ((packet.pending, 6), (packet.scheduled, 3)) for row in rows)
             and packet.digest() == expected, 'terminal order feedback differs from the original native segment')

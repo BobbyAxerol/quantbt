@@ -767,3 +767,12 @@ expiry retain their original authority, deadlines and received effects.
 Other live queues, owner types and cross-owner monetary restatement remain
 open.
 [Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).
+
+### Detached modeled fill correction /123
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for an authorized recorded fill
+revision after a detached working-order cut. The native account preserves
+paid cash, original funding, claim sign, restore and observed FX fee basis.
+Broader terminal/settled histories, ownership and native endpoint coverage
+remain open.
+[Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).

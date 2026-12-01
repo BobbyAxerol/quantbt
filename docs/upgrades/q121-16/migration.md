@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Detached modeled fill correction /123
+
+Use a paired core and native wheel advertising
+`financial_imported_correction_history_v1`. Bind the actual predecessor
+input chain using `with_action_fx_basis()` and its sealed
+`action_prefix_for_import()`. Keep the exact opening book, reservations,
+order profile and instrument definitions. Provide the ordinary recorded
+revision and its native `authorize_fill_restatement_v3` event. Advance
+the original receipt clock and settle the signed remaining claim. The
+adapter requires the native capability when the sealed prefix supplies it.
+[Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).
+
 ## Imported working order handoff /122
 
 Use a core and native pair advertising `financial_imported_working_orders_v1`

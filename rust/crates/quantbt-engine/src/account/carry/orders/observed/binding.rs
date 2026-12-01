@@ -51,12 +51,15 @@ impl CarrySessionV1 {
             ReportAdmissionV1::AuthorizedCorrection { previous }
             | ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, .. }
             | ReportAdmissionV1::AuthorizedCumulativeGroup { previous, .. } => {
-                let Some(Some((_, root))) = self
+                let key = (order.place.order_id, previous.0);
+                let inherited = self.imported_correction();
+                let Some((_, root)) = self
                     .order_execution
                     .as_ref()
                     .expect("order owner")
                     .execution_operations
-                    .get(&(order.place.order_id, previous.0))
+                    .get(&key).and_then(Option::as_ref)
+                    .or_else(|| inherited.and_then(|handoff| handoff.links.get(&key)))
                 else {
                     return invalid("correction lacks financial execution identity");
                 };
@@ -74,6 +77,7 @@ impl CarrySessionV1 {
                     .account
                     .applied
                     .get(root)
+                    .or_else(|| inherited.and_then(|handoff| handoff.journal.operation(*root)))
                     .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
                 let old = self
                     .account
@@ -87,6 +91,7 @@ impl CarrySessionV1 {
                         } if target == root => Some(replacement.as_ref()),
                         _ => None,
                     })
+                    .or_else(|| inherited.and_then(|handoff| handoff.journal.replacement(*root)))
                     .unwrap_or(original);
                 let old_lots = self.recorded_lots(binding, order, old)?.0;
                 let expected = old_lots

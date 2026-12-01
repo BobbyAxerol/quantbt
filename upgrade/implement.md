@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Detached modeled fill correction /123.**
+Join an explicitly authorized recorded revision to its actual predecessor
+fill and linear expiry. Verify pending receivable and flipped payable,
+unchanged paid cash, original FX fee fixing, funding, installed restore and
+exact cleanup under both margin laws. General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_MODELED_CORRECTION_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_modeled_correction_result.json).
+
 **Imported working order handoff /122.**
 Move bounded working recorded orders and native reservations across sealed
 V6 owners. Verify partial fills, cancel, amend, expiry and quantity feedback

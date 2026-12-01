@@ -2,7 +2,7 @@
 use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
 use quantbt_engine::account::{
     carry::{CarryActionV1, CarryBundleV1, CarryEventV1, FinancialInputStreamV2, FinancialInputReceiptV2, ImportedFxBoundaryV1,
-        ImportedProductBoundaryV1, validate_imported_opening_frontier},
+        ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, IMPORTED_CORRECTION_SETUP_ID, validate_imported_opening_frontier},
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialResult},
 };
 use quantbt_engine::orders::execution_v1::{ImportedCashReceiptV1, ImportedProductReceiptV1,
@@ -95,10 +95,14 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub cash_receipts: Vec<ImportedCashReceiptV1>,
     pub terminal_orders: Option<TerminalOrderFeedbackV1>,
     pub working_orders: Option<WorkingOrderHandoffV1>,
+    pub correction: Option<ImportedCorrectionHandoffV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1) -> FinancialResult<()> {
+        if self.correction.is_some() && self.working_orders.is_none() {
+            return Err(FinancialErrorV1::InvalidInput("imported correction requires native working order state"));
+        }
         if self.receipts.is_empty() && self.cash_receipts.is_empty() && self.terminal_orders.is_none() && self.working_orders.is_none() { return Ok(()); }
         let mut configuration = carry.events.iter().filter(|event|
             matches!(event.action, CarryActionV1::Order(OrderActionV1::Configure { .. })));
@@ -129,6 +133,17 @@ impl ImportedFinancialBoundaryV1 {
             microstep: 0, revision: 0, causes: vec![setup.event_id], fees: Vec::new(),
             action: CarryActionV1::Order(action),
         });
+        if let Some(handoff) = &self.correction {
+            if carry.events.iter().any(|event| event.event_id == IMPORTED_CORRECTION_SETUP_ID) {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            carry.events.push(CarryEventV1 {
+                event_id: IMPORTED_CORRECTION_SETUP_ID, source_id: (1 << 63) | IMPORTED_CORRECTION_SETUP_ID, source_sequence: 0,
+                economic_at: self.opening_at, available_at: self.opening_at, received_at: self.opening_at,
+                microstep: 0, revision: 0, causes: vec![IMPORTED_RECEIPT_SETUP_ID], fees: Vec::new(),
+                action: CarryActionV1::Order(OrderActionV1::ImportCorrectionHistoryV1(Box::new(handoff.clone()))),
+            });
+        }
         Ok(())
     }
 

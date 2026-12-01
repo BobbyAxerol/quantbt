@@ -295,6 +295,7 @@ pub enum OrderActionV1 {
         handoff: Box<WorkingOrderHandoffV1>,
         cash: Vec<ImportedCashReceiptV1>,
     },
+    ImportCorrectionHistoryV1(Box<crate::account::carry::ImportedCorrectionHandoffV1>),
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -391,6 +392,7 @@ impl OrderActionV1 {
             | Self::ImportCashReceiptsV1(_)
             | Self::ImportTerminalOrderReceiptsV1 { .. }
             | Self::ImportWorkingOrdersV1 { .. }
+            | Self::ImportCorrectionHistoryV1(_)
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

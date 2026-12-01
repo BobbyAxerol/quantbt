@@ -102,15 +102,16 @@ def _restore(sources,accounts,currencies,operations,counts,activity,identity):
     require(value.identity==identity,'transported native action funding identity mismatch');return value
 
 
-def _funding_postings(page,effective):
+def _funding_postings(page,effective,detached):
     """Reconcile funding roots through actual correction deltas, not total NAV."""
     operations=page.rows('account.operations')
     aliases={op['operation_id']:op['operation_id'] for op in operations
         if op['parent_row'] is None and op['kind']!='Correction'}
     for op in operations:
         if op['parent_row'] is None and op['kind']=='Correction':
-            require(op['target'] in aliases,'funding correction has no original posting root')
-            aliases[op['operation_id']]=aliases[op['target']]
+            require(op['target'] in aliases or op['operation_id'] in detached,
+                    'funding correction has no original posting root')
+            aliases[op['operation_id']]=aliases.get(op['target'], op['target'])
     eligible={key:op for key,op in effective.items() if op['kind']=='SettledCashflow' and op['channel']=='Funding'}
     by_root={key:{} for key in eligible};fees={}
     for fee in page.rows('account.fees'):
@@ -137,7 +138,8 @@ def native_action_funding(pages,*,accounts,currencies):
     references=[];sources=[];counts={(a,c):0 for a in accounts for c in currencies};definitions=None;activity=set()
     work=sum(len(p.rows('account.operations')) for p in pages)
     if work>200_000:raise OutcomeUnavailable('native action funding source exceeds200000 operation rows')
-    for page in pages:
+    from .financial_correction_history import detached_fill_corrections
+    for index, page in enumerate(pages):
         page.validate();sources.append(page.identity)
         unit_rows=tuple(sorted(_encode({k:v for k,v in r.items() if k!='row'}) for r in page.rows('account.plan_currencies')))
         if definitions is None:definitions=unit_rows
@@ -145,8 +147,9 @@ def native_action_funding(pages,*,accounts,currencies):
         require({r['account'] for r in page.rows('account.plan_accounts')}==set(accounts)
             and {r['currency'] for r in page.rows('account.plan_currencies')}==set(currencies),
             'native funding pages differ from physical account/currency roster')
-        _,effective=_effective_operations(page)
-        _funding_postings(page,effective)
+        detached = detached_fill_corrections(page, pages[:index])
+        _,effective=_effective_operations(page, detached)
+        _funding_postings(page,effective,detached)
         for op in page.rows('account.operations'):
             if op['kind']=='SettledCashflow' and op['channel']=='Funding' and op['count']:
                 key=op['account'],op['currency'];require(key in counts,'foreign historical funding activity owner/currency')

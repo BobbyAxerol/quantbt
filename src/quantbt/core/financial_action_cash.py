@@ -18,14 +18,15 @@ def _unique(rows, key, label):
     return result
 
 
-def _effective_operations(pages):
+def _effective_operations(pages, detached=None):
     """Existing current native vintage, shared by descriptive cost projections."""
     operations = pages.rows('account.operations')
     roots = {row['operation_id']: row for row in operations if row['parent_row'] is None}
     effective = {key: row for key, row in roots.items() if row['kind'] != 'Correction'}
     for row in operations:
         if row['parent_row'] is None and row['kind'] == 'Correction':
-            require(row['target'] in effective and 0 <= row['replacement_row'] < len(operations),
+            require((row['target'] in effective or row['operation_id'] in (detached or {}))
+                    and 0 <= row['replacement_row'] < len(operations),
                     'action correction has no original operation owner')
             replacement = operations[row['replacement_row']]
             require(replacement['operation_id'] == row['target'], 'action replacement identity mismatch')
@@ -33,8 +34,8 @@ def _effective_operations(pages):
     return operations, effective
 
 
-def _fee_vectors(pages, accounts, currencies):
-    operations, effective = _effective_operations(pages)
+def _fee_vectors(pages, accounts, currencies, detached):
+    operations, effective = _effective_operations(pages, detached)
     by_row = {row['row']: row for row in effective.values()}
     claims = {row['claim_id']: row['from'] for row in operations if row['kind'] == 'TransferPending'}
     claims.update({row['claim_id']: row['from'] for row in pages.rows('account.opening_transfer_claims')})
@@ -47,6 +48,17 @@ def _fee_vectors(pages, accounts, currencies):
         owner = _fee_owner(op,claims)
         require((owner, fee['currency']) in fees, 'fee lacks a declared physical account/currency owner')
         fees[owner, fee['currency']] += fee['count']
+    previous_targets = set()
+    for link in detached.values():
+        target = link.original['operation_id']
+        if target in previous_targets:
+            continue
+        previous_targets.add(target)
+        for fee in link.prior_pages.rows('account.fees'):
+            if fee['operation_row'] == link.prior['row']:
+                owner = link.prior['account']
+                require((owner, fee['currency']) in fees, 'detached fee revision lacks a native payer')
+                fees[owner, fee['currency']] -= fee['count']
     return fees
 
 
@@ -60,7 +72,8 @@ def _fee_owner(op,claims):
     return owner
 
 
-def reconcile_action_cash(pages, plan, *, _allow_imported=False,_allow_foreign_opening=False):
+def reconcile_action_cash(pages, plan, *, _allow_imported=False, _allow_foreign_opening=False,
+                          _detached_corrections=None):
     """Exact per-account/currency delta and capital conservation before grouping."""
     require(type(_allow_foreign_opening) is bool,'exact qualified foreign opening flag required')
     accounts = tuple(row['account'] for row in pages.rows('account.plan_accounts'))
@@ -96,9 +109,12 @@ def reconcile_action_cash(pages, plan, *, _allow_imported=False,_allow_foreign_o
                 raise OutcomeUnavailable('imported opening resources require complete prior action history')
     operations = _unique(tuple(row for row in pages.rows('account.operations') if row['parent_row'] is None),
                          lambda r: r['operation_id'], 'root operation identity')
+    detached = _detached_corrections or {}
     header = pages.metadata()
-    require(all(header['declared_opening_at'] <= row['economic_at'] <= row['available_at']
-                <= header['requested_as_of'] for row in operations.values()),
+    require(all(row['economic_at'] <= row['available_at'] <= header['requested_as_of']
+                and header['declared_opening_at'] <= row['available_at']
+                and (header['declared_opening_at'] <= row['economic_at'] or identity in detached)
+                for identity, row in operations.items()),
             'native action operation is outside its declared lifetime/knowledge horizon')
     from .financial_action_positions import reconcile_action_positions
     reconcile_action_positions(pages, accounts, operations)
@@ -128,4 +144,4 @@ def reconcile_action_cash(pages, plan, *, _allow_imported=False,_allow_foreign_o
     for key in expected:
         delta = sum(sign * (terminal[key][b] - opening[key][b]) for b, sign in SIGNS.items())
         require(delta == changes[key], 'native action signed-bucket conservation mismatch')
-    return opening, terminal, changes, capital, _fee_vectors(pages, accounts, definitions), quantum
+    return opening, terminal, changes, capital, _fee_vectors(pages, accounts, definitions, detached), quantum

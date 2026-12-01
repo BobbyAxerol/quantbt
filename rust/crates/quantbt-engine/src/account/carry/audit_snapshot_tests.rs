@@ -631,13 +631,13 @@ fn exact_u64_execution_links_preserve_none_roots_and_detach_from_owner() {
 fn execution_link_capacity_is_aggregate_and_never_truncates() {
     let mut s = linked_session();
     let o = s.order_execution.as_ref().unwrap();
-    assert!(o.capture_audit_links(&s.account, 0).is_err());
+    assert!(o.capture_audit_links(&s.account, 0, None).is_err());
     assert_eq!(
-        o.capture_audit_links(&s.account, 2),
+        o.capture_audit_links(&s.account, 2, None),
         Err(FinancialErrorV1::Capacity)
     );
     assert_eq!(
-        o.capture_audit_links(&s.account, 3).unwrap().links().len(),
+        o.capture_audit_links(&s.account, 3, None).unwrap().links().len(),
         3
     );
     s.state.withdrawals.insert((A, C), false);

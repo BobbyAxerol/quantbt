@@ -58,3 +58,5 @@ FX and hedge remain open. The historical Rust run still lacks boundary
 evidence. Nautilus remains opt-in for owned stops. OHLC/OLHC remain declared
 simulation paths. Q121-16.7 and 16.8 remain open. CI and release await
 approval. [Structured result](imported_working_order_handoff_result.json).
+
+[Detached correction successor](IMPORTED_MODELED_CORRECTION_REPORT.md).

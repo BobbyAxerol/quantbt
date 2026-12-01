@@ -22,7 +22,7 @@ pub fn validate_imported_opening_frontier<'a>(
             | CarryActionV1::Order(OrderActionV1::Configure { .. }
                 | OrderActionV1::ConfigureRiskObservations(_) | OrderActionV1::ImportProductReceiptsV1(_)
                 | OrderActionV1::ImportCashReceiptsV1(_) | OrderActionV1::ImportTerminalOrderReceiptsV1 { .. }
-                | OrderActionV1::ImportWorkingOrdersV1 { .. }) => {},
+                | OrderActionV1::ImportWorkingOrdersV1 { .. } | OrderActionV1::ImportCorrectionHistoryV1(_)) => {},
             CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
                 validate_owned_timestamp(opening_at, event.available_at)?;
                 validate_owned_timestamp(opening_at, operation.available_at)?;

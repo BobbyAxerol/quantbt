@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Detached modeled fill correction /123
+
+The recorded event route can restate a sealed pre-expiry fill after a
+working-order detachment, using the same native account and claim rules.
+Both margin profiles compare the cash, FX, fees, funding and action outcomes
+against uninterrupted recorded execution. The evidence covers recorded
+order facts and leaves OHLC/OLHC simulation assumptions as declared.
+[Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).
+
 ## Imported working order handoff /122
 
 Rust `recorded_orders` with V6 physical-account outcomes carries bounded

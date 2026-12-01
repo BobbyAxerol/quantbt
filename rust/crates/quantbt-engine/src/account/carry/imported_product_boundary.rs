@@ -1,5 +1,5 @@
 //! Trading constraints from a detached, sealed predecessor owner.
-use super::{CarryActionV1, CarryEventV1, CarrySessionV1};
+use super::{CarryActionV1, CarryEventV1, CarrySessionV1, IMPORTED_CORRECTION_SETUP_ID, ImportedCorrectionHandoffV1};
 use crate::account::{native_currency::*, products::*};
 use crate::orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderCommandV1, OrderInstrumentKindV1};
 use quantbt_domain::ids::{AccountId, InstrumentId};
@@ -103,7 +103,24 @@ impl ImportedProductBoundaryV1 {
     pub(super) fn validate_restored_claims(&self, session: &CarrySessionV1) -> FinancialResult<()> {
         if self.claims.is_empty() { return Ok(()); }
         let mut expected = self.claims.clone();
+        let mut revisions = BTreeMap::<u64, Vec<&FinancialOperationV1>>::new();
+        for operation in &session.account.history {
+            if let FinancialOperationKindV1::ModeledSettlementRevisionV3 { settlement_id, .. } = operation.kind
+                && expected.contains_key(&settlement_id) {
+                let source = operation.causation_id.ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+                revisions.entry(source).or_default().push(operation);
+            }
+        }
         for (_, observed) in session.clock.dispatched_events_v2() {
+            for source in session.economic.get(&observed.id.0).into_iter().flat_map(recorded_operations)
+                .chain(session.financial.get(&observed.id.0))
+            {
+                if let Some(operations) = revisions.remove(&source.operation_id) {
+                    for operation in operations {
+                        Self::restore_claim_revision(session, source, operation, &mut expected)?;
+                    }
+                }
+            }
             let Some(event) = session.economic.get(&observed.id.0) else { continue; };
             let Some((settlement, count)) = self.payment(event)? else { continue; };
             let claim = expected.get_mut(&settlement).expect("validated imported settlement");
@@ -121,6 +138,9 @@ impl ImportedProductBoundaryV1 {
             }
             if claim.remaining > 0 { claim.remaining -= count; } else { claim.remaining += count; }
         }
+        if !revisions.is_empty() {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
         for (id, claim) in &expected {
             let products = &session.state.products;
             if products.claims.get(id) != Some(claim) || !products.closed.contains(&(claim.account, claim.instrument))
@@ -130,6 +150,37 @@ impl ImportedProductBoundaryV1 {
                 return Err(FinancialErrorV1::InvalidInput("imported product checkpoint claim differs from sealed predecessor"));
             }
         }
+        Ok(())
+    }
+
+    fn restore_claim_revision(
+        session: &CarrySessionV1, source: &FinancialOperationV1, operation: &FinancialOperationV1,
+        claims: &mut BTreeMap<u64, ProductClaimV1>,
+    ) -> FinancialResult<()> {
+        use FinancialOperationKindV1 as Kind;
+        let invalid = || FinancialErrorV1::InvalidInput("imported claim revision differs from the native journal");
+        let Kind::ModeledSettlementRevisionV3 { account, instrument, currency, settlement_id, settlement_operation_id,
+            previous_total, revised_total, previous_remaining, revised_remaining, .. } = operation.kind
+        else { return Err(invalid()); };
+        let claim = claims.get_mut(&settlement_id).ok_or_else(invalid)?;
+        let original = session.imported_correction().and_then(|handoff| handoff.journal.operation(settlement_operation_id))
+            .ok_or_else(invalid)?;
+        if (claim.account, claim.instrument, claim.currency) != (account, instrument, currency)
+            || (claim.amount, claim.remaining) != (previous_total, previous_remaining)
+            || operation.revision != claim.revision.checked_add(1).ok_or_else(invalid)?
+            || !matches!(source.kind, Kind::Correction { .. })
+            || session.account.applied.get(&source.operation_id).is_none()
+            || (operation.economic_at, operation.available_at) != (source.available_at, source.available_at)
+            || !matches!(original.kind, Kind::PositionSettlement { account:a, instrument:i, payout, .. }
+                if (a,i,payout.currency,original.correlation_id) == (account,instrument,currency,settlement_id))
+            || (i128::from(revised_total) - i128::from(revised_remaining))
+                != (i128::from(previous_total) - i128::from(previous_remaining))
+        {
+            return Err(invalid());
+        }
+        claim.amount = revised_total;
+        claim.remaining = revised_remaining;
+        claim.revision = operation.revision;
         Ok(())
     }
 
@@ -155,6 +206,26 @@ impl ImportedProductBoundaryV1 {
             self.execution(account, instrument, fact.economic_at, definitions)?;
         }
         Ok(())
+    }
+
+    fn qualified_correction(
+        &self, op: &FinancialOperationV1, handoff: &ImportedCorrectionHandoffV1,
+        authorities: &BTreeMap<u64, (u64, i64)>,
+    ) -> Option<PositionKeyV1> {
+        use FinancialOperationKindV1 as Kind;
+        let Kind::Correction { target, replacement } = &op.kind else { return None; };
+        let original = handoff.journal.operation(*target)?;
+        let Kind::PositionFill { account, instrument, .. } = original.kind else { return None; };
+        let profile = self.profiles.get(&instrument)?;
+        // Availability of a signed revision is independent of the trading
+        // deadline of the fill being revised. An ordinary late fill still
+        // uses the closed-position and last-trade guards.
+        (matches!(replacement.kind, Kind::PositionFill { account:a, instrument:i, .. }
+            if (a, i) == (account, instrument))
+            && replacement.economic_at == original.economic_at && original.economic_at < profile.last_trade
+            && authorities.get(&op.operation_id).is_some_and(|&(event, at)| {
+                op.causation_id == Some(event) && op.available_at == at
+            })).then_some((account, instrument))
     }
 
     fn check_command(&self, command: &OrderCommandV1, at: i64, symbols: &BTreeMap<u32, InstrumentId>,
@@ -195,11 +266,32 @@ impl ImportedProductBoundaryV1 {
         events: impl Iterator<Item = &'a CarryEventV1> + Clone) -> FinancialResult<()> {
         if self.profiles.is_empty() { return Ok(()); }
         let (symbols, definitions) = self.roster(events.clone())?;
-        for operation in financial {
+        let handoff = events.clone().find_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::ImportCorrectionHistoryV1(handoff))
+                if event.event_id == IMPORTED_CORRECTION_SETUP_ID => Some(handoff.as_ref()),
+            _ => None,
+        });
+        let mut authorities = BTreeMap::new();
+        if handoff.is_some() {
+            for event in events.clone() {
+                if let CarryActionV1::Product(ProductActionV1::AuthorizeFillRestatementV3 { correction_operation_id }) = event.action
+                    && authorities.insert(correction_operation_id, (event.event_id, event.available_at)).is_some()
+                {
+                    return Err(FinancialErrorV1::UnsupportedCorrection);
+                }
+            }
+        }
+        let mut revised_at = BTreeMap::<PositionKeyV1, i64>::new();
+        for operation in financial.chain(events.clone().flat_map(recorded_operations)) {
             if self.claims.contains_key(&operation.operation_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
-            self.check_operation(operation, &definitions)?;
+            if let Some(key) = handoff.and_then(|handoff| self.qualified_correction(operation, handoff, &authorities)) {
+                revised_at.entry(key).and_modify(|at| *at = (*at).min(operation.available_at))
+                    .or_insert(operation.available_at);
+            } else {
+                self.check_operation(operation, &definitions)?;
+            }
         }
         let mut payments = BTreeMap::new();
         let mut sums = BTreeMap::<u64, i128>::new();
@@ -212,18 +304,21 @@ impl ImportedProductBoundaryV1 {
                     Some(prior) if prior != event => return Err(FinancialErrorV1::DuplicateConflict),
                     Some(_) => (),
                     None => {
+                        let claim = &self.claims[&settlement];
+                        if revised_at.get(&(claim.account, claim.instrument)).is_some_and(|at| *at < event.available_at) {
+                            // The actual signed claim at payment time is checked
+                            // by the existing product payment transaction.
+                            continue;
+                        }
                         let total = sums.entry(settlement).or_default();
                         *total += i128::from(count);
-                        if *total > i128::from(self.claims[&settlement].remaining).abs() {
+                        if *total > i128::from(claim.remaining).abs() {
                             return Err(FinancialErrorV1::InvalidInput("imported product settlement overpayment"));
                         }
                     }
                 }
             }
             match &event.action {
-                CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
-                    self.check_operation(operation, &definitions)?;
-                }
                 CarryActionV1::Order(OrderActionV1::Submit(command) | OrderActionV1::CommandArrival(command)) => {
                     self.check_command(command, event.available_at, &symbols, &definitions)?;
                 }
@@ -246,5 +341,16 @@ impl ImportedProductBoundaryV1 {
             self.check_command(command, view.received_at, &symbols, &definitions)?;
         }
         Ok(())
+    }
+}
+
+fn recorded_operations(event: &CarryEventV1) -> Vec<&FinancialOperationV1> {
+    match &event.action {
+        CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => vec![operation],
+        CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) =>
+            group.members.iter().map(|member| &member.operation).collect(),
+        CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(legs)) =>
+            legs.iter().flat_map(|leg| &leg.members).map(|member| &member.operation).collect(),
+        _ => Vec::new(),
     }
 }

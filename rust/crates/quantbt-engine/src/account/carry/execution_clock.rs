@@ -57,6 +57,7 @@ pub struct FinancialExecutionClockV2 {
     pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
     pub terminal_order_feedback: Option<TerminalOrderFeedbackV1>,
     pub working_order_handoff: Option<WorkingOrderHandoffV1>,
+    pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
 }
 
 impl CarrySessionV1 {
@@ -245,10 +246,11 @@ impl CarrySessionV1 {
             self.capture_terminal_order_feedback(observed_at, remaining - rows.len()));
         let working_order_handoff = action_receipts.as_ref().filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
             self.capture_working_orders(observed_at, remaining - rows.len()));
+        let correction_handoff = working_order_handoff.as_ref().and_then(|_| self.capture_correction_handoff(remaining));
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
-            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff }))
+            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff,correction_handoff }))
     }
 }

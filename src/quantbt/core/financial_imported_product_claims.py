@@ -33,7 +33,7 @@ def pending_product_claims(pages):
     return tuple((row['claim_id'], *(row[k] for k in _FIELDS)) for row in rows)
 
 
-def validate_product_claim_transition(prior, segment):
+def validate_product_claim_transition(prior, segment, *, detached=None, predecessors=()):
     inherited = pending_product_claims(prior)
     if not inherited:
         return False
@@ -44,7 +44,28 @@ def validate_product_claim_transition(prior, segment):
     pages = segment.pages
     require(_CLAIMS in pages.metadata()['sections'], 'imported native product claim rows are missing')
     terminal = {row['claim_id']: row for row in pages.rows(_CLAIMS)}
+    revisions = defaultdict(list)
+    for row in pages.rows('account.operations'):
+        if row['parent_row'] is None and row['kind'] == 'ModeledSettlementRevisionV3':
+            revisions[row['settlement_id']].append(row)
     for identity, owner, instrument, currency, initial, total, due, revision in inherited:
+        for change in revisions.get(identity, ()):
+            link = (detached or {}).get(change['causation_id'])
+            require(link is not None and (link.original['account'], link.original['instrument']) == (owner, instrument),
+                    'imported expiry revision lacks its recorded predecessor fill')
+            origins = [row for prefix in predecessors for row in prefix.rows('account.operations')
+                       if row['parent_row'] is None and row['operation_id'] == change['settlement_operation_id']]
+            require(len(origins) == 1 and origins[0]['kind'] == 'PositionSettlement'
+                    and (origins[0]['account'], origins[0]['instrument'], origins[0]['payout_currency'],
+                         origins[0]['correlation_id']) == (owner, instrument, currency, identity),
+                    'imported expiry revision changed the original settlement')
+            remaining = change['previous_remaining']
+            require((change['account'], change['instrument'], change['currency'], change['previous_total'],
+                     change['revision']) == (owner, instrument, currency, total, revision + 1)
+                    and min(initial, 0) <= remaining <= max(initial, 0)
+                    and change['revised_total'] - change['revised_remaining'] == total - remaining,
+                    'imported expiry revision changes physical identity or previously paid cash')
+            total, initial, revision = change['revised_total'], change['revised_remaining'], change['revision']
         row = terminal.get(identity)
         require(row is not None and (row['account'], row['instrument'], row['currency'], row['amount'],
                 row['earliest_payment'], row['revision']) == (owner, instrument, currency, total, due, revision)

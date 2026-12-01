@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Detached modeled fill correction /123
+
+The recorded V6 boundary carries the original native facts needed for a
+late fill correction that revises an already partially paid expiry claim.
+Fresh restore preserves the signed claim and receive frontier. Current
+installed verification uses one full regression on the exact pair and a
+fresh install of the byte-identical sdist wheel. CI and release await approval.
+[Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).
+
 ## Imported working order handoff /122
 
 The V6 recorded owner restores exact working order and reserve state at a

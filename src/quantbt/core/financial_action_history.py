@@ -30,7 +30,7 @@ def _positions(pages, side):
     return {key: values.get(key, (0, float(0.).hex(), 0)) for key in keys}
 
 
-def _reconcile_product_authority(pages, profiles, closed):
+def _reconcile_product_authority(pages, profiles, closed, detached):
     sections = pages.metadata()['sections']
     current = ({row['instrument']: row for row in pages.rows('carry.products.profiles')}
                if 'carry.products.profiles' in sections else {})
@@ -38,8 +38,9 @@ def _reconcile_product_authority(pages, profiles, closed):
         require(profiles[instrument] == current[instrument],
                 'imported action history changed the native product lifecycle definition')
     if profiles:
+        replacements = {link.replacement['row'] for link in detached.values()}
         for row in pages.rows('account.operations'):
-            if row['kind'] != 'PositionFill' or not row['lots']:
+            if row['kind'] != 'PositionFill' or not row['lots'] or row['row'] in replacements:
                 continue
             instrument = row['instrument']
             if instrument not in profiles:
@@ -203,11 +204,19 @@ class FinancialActionHistoryV1:
         plan = self.segments[0].binding.plan
         first = previous = aggregate = None
         product_profiles, closed_products = {}, set()
+        prior_pages = []
         for index, segment in enumerate(self.segments):
             require(segment.binding.plan.identity == plan.identity,
                     'action history changed before-execution membership/strategy/package plan')
+            detached = {}
+            if type(plan) is FinancialActionPlanV6 and index > 0:
+                from .financial_correction_history import detached_fill_corrections
+                detached = detached_fill_corrections(segment.pages, prior_pages)
+                if detached:
+                    authority = segment.binding.executed.request.action_import_identity()
+                    require(authority is not None, 'detached correction requires a sealed native action import')
             values = reconcile_action_cash(segment.pages, plan, _allow_imported=index > 0,
-                _allow_foreign_opening=_allow_foreign_opening and index==0)
+                _allow_foreign_opening=_allow_foreign_opening and index==0, _detached_corrections=detached)
             opening, terminal, changes, capital, fees, units = values
             if previous is not None:
                 prior, prior_values = previous
@@ -230,7 +239,8 @@ class FinancialActionHistoryV1:
                 product_receipts = False
                 if type(plan) is FinancialActionPlanV6:
                     from .financial_imported_product_claims import validate_product_claim_transition
-                    product_claims = validate_product_claim_transition(prior.pages, segment)
+                    product_claims = validate_product_claim_transition(prior.pages, segment,
+                        detached=detached, predecessors=prior_pages)
                     import_identity = getattr(segment.binding.executed.request, 'action_import_identity', None)
                     product_receipts = callable(import_identity) and import_identity() is not None
                 if prior.boundary_obligations(product_claims=product_claims, product_receipts=product_receipts,
@@ -240,7 +250,7 @@ class FinancialActionHistoryV1:
                 require(all(r['available_at'] > boundary for r in roots),
                         'same-frontier imported operations require explicit phase authority')
             if type(plan) is FinancialActionPlanV6:
-                _reconcile_product_authority(segment.pages, product_profiles, closed_products)
+                _reconcile_product_authority(segment.pages, product_profiles, closed_products, detached)
             if first is None:
                 first = opening
                 aggregate = [dict(changes), dict(capital), dict(fees)]
@@ -250,6 +260,7 @@ class FinancialActionHistoryV1:
                     for key, value in current.items():
                         total[key] += value
             previous = segment, values
+            prior_pages.append(segment.pages)
         return first, terminal, *aggregate, units
 
 

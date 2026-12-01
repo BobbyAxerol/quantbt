@@ -20,6 +20,8 @@ mod checkpoint;
 mod stream;
 mod imported_product_boundary;
 pub use imported_product_boundary::ImportedProductBoundaryV1;
+mod imported_correction;
+pub use imported_correction::{IMPORTED_CORRECTION_SETUP_ID, ImportedCorrectionHandoffV1};
 mod imported_fx_boundary;
 pub use imported_fx_boundary::ImportedFxBoundaryV1;
 mod imported_opening_frontier;

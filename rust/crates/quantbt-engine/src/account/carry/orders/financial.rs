@@ -20,7 +20,9 @@ impl CarrySessionV1 {
         if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
             && self.order_execution.as_ref().is_some_and(|owner|
                 owner.execution_operations.values().flatten()
-                    .any(|(operation, root)| *target == *operation || *target == *root)) {
+                    .any(|(operation, root)| *target == *operation || *target == *root)
+                || self.imported_correction().is_some_and(|handoff| handoff.links.values()
+                    .any(|(operation, root)| *target == *operation || *target == *root))) {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         Ok(())

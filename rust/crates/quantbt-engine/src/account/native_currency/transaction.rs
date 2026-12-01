@@ -8,6 +8,8 @@ use super::types::*;
 
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
 mod checkpoint;
+mod correction_lineage;
+pub use correction_lineage::FinancialCorrectionLineageV1;
 
 #[derive(Clone, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]

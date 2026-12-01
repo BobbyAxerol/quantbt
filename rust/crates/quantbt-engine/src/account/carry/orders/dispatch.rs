@@ -62,6 +62,9 @@ impl CarrySessionV1 {
             OrderActionV1::ImportWorkingOrdersV1 { handoff, cash } => {
                 self.import_working_orders(event, handoff, cash)?;
             }
+            OrderActionV1::ImportCorrectionHistoryV1(handoff) => {
+                handoff.validate(&self.account)?;
+            }
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;
             }

@@ -204,7 +204,7 @@ def combine_action_receipts(segments):
         terminal_order_feedback=last.terminal_order_feedback)
 
 
-def _recorded_roots(pages, clock):
+def _recorded_roots(pages, clock, detached=None):
     operations = pages.rows('account.operations')
     by_id = {row['operation_id']: row for row in operations if row['parent_row'] is None}
     linked = {}
@@ -227,11 +227,20 @@ def _recorded_roots(pages, clock):
         account = fact.get('account')
         if fact['kind'] == 'Correction':
             target = fact['target']
-            require(target in recorded and recorded[target]['kind'] == 'PositionFill'
-                    and recorded[target]['dispatch_ordinal'] < root['dispatch_ordinal']
-                    and linked[target] == order_id and fact['replacement_row'] < len(operations),
-                    'native recorded correction lacks its earlier original order fill')
-            original = by_id[target]
+            link = (detached or {}).get(identity)
+            if link is not None:
+                earlier = [row for row in link.original_pages.rows('carry.execution_links')
+                           if row['operation_id'] == target]
+                require(len(earlier) == 1 and earlier[0]['order_id'] == order_id
+                        and earlier[0]['source_id'] == link.original['source_event_id'],
+                        'native record correction changed its detached original order fill')
+                original = link.original
+            else:
+                require(target in recorded and recorded[target]['kind'] == 'PositionFill'
+                        and recorded[target]['dispatch_ordinal'] < root['dispatch_ordinal']
+                        and linked[target] == order_id and fact['replacement_row'] < len(operations),
+                        'native recorded correction lacks its earlier original order fill')
+                original = by_id[target]
             replacement = operations[fact['replacement_row']]
             account = original['account']
             require(replacement['parent_row'] == fact['row'] and replacement['kind'] == 'PositionFill'
@@ -429,7 +438,10 @@ def collect_action_receipts(result, executed, pages, accounts):
             and len(rows) == orders.report_count + orders.account_report_count + inherited_report_count,
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
-    order_roots = _recorded_roots(pages, clock.clock)
+    from .financial_correction_history import detached_fill_corrections
+    history = result.metadata.get('financial_action_history_v1')
+    detached = detached_fill_corrections(pages, () if history is None else (s.pages for s in history.segments))
+    order_roots = _recorded_roots(pages, clock.clock, detached)
     product_roots = _product_close_roots(pages, clock.clock, events, result.native)
     direct_exits = _direct_position_exits(pages, clock.clock)
     order_causes = {cause for cause, _ in order_roots}
@@ -541,10 +553,10 @@ def collect_action_receipts(result, executed, pages, accounts):
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding, result.metadata.get(FX_KEY))
     terminal_orders = None
     if packet is not None:
-        body, order_feedback, working, scheduled = packet
+        body, order_feedback, working, scheduled, correction = packet
         terminal_orders = TerminalOrderFeedback(body, order_feedback,
                                                tuple(row[2] for row in order_feedback if row[2] in pending_exit_reports),
-                                               working, scheduled)
+                                               working, scheduled, correction)
         authority.append(['pending_terminal_order_feedback_v1', terminal_orders.history_payload()])
     if product_payments:
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])

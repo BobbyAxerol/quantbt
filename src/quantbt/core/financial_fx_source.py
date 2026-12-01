@@ -82,8 +82,14 @@ class FinancialActionFxSourceV1:
             require(type(self.revised) is FinancialAuditPagesV1,'exact committed revised FX monetary facts required')
             self.revised.validate()
             original=self.segment.pages
-            for name in ('plan_accounts','plan_currencies','plan_instruments','opening_balances','opening_positions',
-                    'terminal_balances','terminal_positions'):
+            names = ['plan_accounts', 'plan_currencies', 'plan_instruments', 'terminal_balances', 'terminal_positions']
+            if self.has_detached_correction:
+                identity = getattr(executed.request, 'action_import_identity', None)
+                require(callable(identity) and identity() is not None,
+                        'expanded revised native book requires its sealed predecessor')
+            else:
+                names.extend(('opening_balances', 'opening_positions'))
+            for name in names:
                 require(original.rows('account.'+name)==self.revised.rows('account.'+name),
                     'FX current-vintage native '+name+' differs from its committed owner')
             require(all(original.metadata()[k]==self.revised.metadata()[k] for k in
@@ -108,6 +114,10 @@ class FinancialActionFxSourceV1:
         return _component(request)[0]
     @property
     def pages(self):return self.segment.pages
+    @property
+    def has_detached_correction(self):
+        roots = {row['operation_id']: row for row in self.pages.rows('account.operations') if row['parent_row'] is None}
+        return any(row['kind'] == 'Correction' and row['target'] not in roots for row in roots.values())
     @property
     def current_pages(self):return self.revised if self.revised is not None else self.pages
     def _payload(self):

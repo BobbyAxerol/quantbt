@@ -16,6 +16,8 @@ impl CarrySessionV1 {
             .filter_map(|((order, _), link)| {
                 link.filter(|_| reduce_only.contains(order)).map(|(_, root)| root)
             })
+            .chain(self.imported_correction().into_iter().flat_map(|handoff| handoff.links.iter())
+                .filter_map(|((order, _), (_, root))| reduce_only.contains(order).then_some(*root)))
             .collect()
     }
 

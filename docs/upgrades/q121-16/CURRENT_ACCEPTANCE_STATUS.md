@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Detached modeled fill correction /123
+
+A sealed V6 working-order successor can correct a predecessor fill after
+linear expiry and partial payment. The original financial and execution
+links drive the signed claim revision and its historical fee FX. Isolated
+and pooled cross outcomes match a continuous owner. General acceptance
+remains open.
+[Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).
+
 ## Imported working order handoff /122
 
 The native V6 `recorded_reports` owner carries bounded working reduce-only

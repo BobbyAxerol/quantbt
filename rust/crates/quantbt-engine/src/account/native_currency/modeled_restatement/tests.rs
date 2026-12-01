@@ -74,3 +74,36 @@ fn new_zero_inventory_settlement_and_uncomposed_model_revision_still_refuse() {
     assert!(a.apply(&[s],FinancialAdmissionV1::RecordedFact,FinancialFaultV1::None).is_err());
     assert!(a.apply(&[t],FinancialAdmissionV1::RecordedFact,FinancialFaultV1::None).is_err());assert_eq!(a.state(),&before);
 }
+
+#[test]
+fn detached_correction_uses_original_orders_of_facts_and_commits_only_suffix() {
+    let (mut original, correction, tail) = fixture(32);
+    let lineage = FinancialCorrectionLineageV1::capture(&original, None, 32).unwrap();
+    let mut successor = FinancialAccountV1::new(original.plan.clone(), original.state.clone(),
+        FinancialRetentionV1::Audit).unwrap();
+    let later = op(7, 15, FinancialOperationKindV1::Fee { account: KEY.0 });
+    for account in [&mut original, &mut successor] {
+        account.apply(std::slice::from_ref(&later), FinancialAdmissionV1::RecordedFact,
+            FinancialFaultV1::None).unwrap();
+    }
+    let prepare = |account: &FinancialAccountV1| {
+        let preview = account.preview_modeled_correction_v3(&correction, KEY,
+            FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None).unwrap();
+        account.extend_modeled_correction_v3(preview, std::slice::from_ref(&tail),
+            FinancialAdmissionV1::RecordedFact).unwrap()
+    };
+    let view = lineage.correction_account(&successor).unwrap();
+    let preview = lineage.local_preview(&successor, &view, prepare(&view)).unwrap();
+    assert_eq!(successor.operation_count(), 1);
+    original.commit(prepare(&original), FinancialFaultV1::None).unwrap();
+    successor.commit(preview, FinancialFaultV1::None).unwrap();
+    assert_eq!(successor.state(), original.state());
+    assert_eq!(successor.history.iter().map(|row| row.operation_id).collect::<Vec<_>>(),
+        [later.operation_id, correction.operation_id, tail.operation_id]);
+    assert_eq!(successor.original_nonzero_fill_count(), Some(0));
+    assert_eq!(successor.state().balances[&(KEY.0,C)].payable, 5);
+    assert!(lineage.local_preview(&successor, &view, prepare(&view)).is_err());
+    let chained = FinancialCorrectionLineageV1::capture(&successor, Some(&lineage), 32).unwrap();
+    assert_eq!(chained.operation(1), lineage.operation(1));
+    assert_eq!(chained.operation(correction.operation_id), Some(&correction));
+}

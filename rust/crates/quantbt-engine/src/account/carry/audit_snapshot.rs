@@ -144,7 +144,8 @@ impl CarrySessionV1 {
         let execution_links = self
             .order_execution
             .as_ref()
-            .map(|order| order.capture_audit_links(&self.account, max_rows))
+            .map(|order| order.capture_audit_links(&self.account, max_rows,
+                self.imported_correction().map(|handoff| &handoff.journal)))
             .transpose()?;
         Ok(CarryAuditCaptureV1::Complete(CarryAuditSnapshotV1 {
             state: self.state.clone(),
