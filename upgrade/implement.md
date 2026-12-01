@@ -71431,6 +71431,36 @@ file pins and leaves zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json)
 
+<a id="ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts"></a>
+**Phase 12 /135 delivery register.** Step 58 checks 216 guide
+requirements, 275 receipts and 2,583 literal assertions. Scoped
+installed ingress is `60efc360fb41` on /135. Seven
+bindings retain the Q121 owner transfer, custody, installed ingress,
+fixed Mode 4 capture-to-native results, OMA inherited regressions
+and joined hedge before and after restore. Keep all 210 scoped
+and six unestablished dispositions, including INT-09 and V11-16.
+
+The adopted wheels have 114 bare expiry-component findings. RI
+custody projects 543,657 paths. Producer-wide custody and the
+original account/observer gate remain with their owners. The
+fixed reactive archive verifies 72 participant joins through
+request fingerprint and native return. WFO still owns canonical trial,
+effective-parameter and objective identity and full policy evidence.
+OMA's separate same-owner restore keeps exact signed cutoffs and the
+one-shot ordinal differences. Distinct-owner OMA adoption, release,
+29 signoffs and ten RI-F bindings stay open. Independent looks are zero.
+
+**Parallel checkpoint /135.** Q121 `01851b6` owns the receipt-only
+handoff and the in-flight working-order successor. OMA owns package,
+definition and feedback semantics. RI owns cutoff and archive
+readback. The Git preview records ten committed Q121–OMA source
+conflict hunks across eight files, with transport, policy identity
+and order-state contracts crossing both branches. An approved combined
+tuple must verify terminal and working orders, fee currency,
+checkpoint and cutoff checks in producer-first order.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json) ·
+[Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71460,7 +71490,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-134-modeled-action-fx-conversion.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json)
 
 ##### Approval and evidence checkpoint
 

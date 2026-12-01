@@ -8766,6 +8766,285 @@
         "holdout_looks": 0,
         "cleanup.scratch": 0
       }
+    },
+    "q121-135-ri-modeled-terminal-owner-receipts": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.json",
+      "receipt_sha256": "c967830e4ba819a518291e877226440373edfdf45de5501c5191b21d3d0131bb",
+      "receipt_commit": "ebd551c660c96b7cd48a4ee2ac20abff4638acff",
+      "source_artifact_pins": {
+        "q121": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+        "native_elf": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+        "owner_result": "7f497d42781a926384cda579da01f0ff075a823afcc2f9299564af669ff4a59c"
+      },
+      "path": "Native modeled terminal receipt transfer for a detached owner",
+      "contract_profile": "Exact archived Q121 terminal, two fee currencies and both tested margin types",
+      "data_role": "Original isolated and pooled-cross checkpoints and client cash rows",
+      "oracle": "Match original receipt clocks, signed money and repeated order population.",
+      "observed": "Three detached restores and one predecessor full-state restore keep the original closure and repeat zero fills.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 161,
+        "tests.focused-final.passed": 18,
+        "tests.direct-wheel.passed": 638,
+        "roster.prior_carried": 626,
+        "roster.new_installed": 12,
+        "roster.extra_installed_spot_cases": 4,
+        "stored_packets": 8,
+        "native_capability": "financial_imported_modeled_terminal_receipts_v1",
+        "rust_engine.passed": 1095,
+        "rust_engine.ignored": 12,
+        "restored.isolated-after-import-before-receipts.client_receipts": [
+          26,
+          28
+        ],
+        "restored.pooled-after-first-receipt.client_receipts": [
+          28
+        ],
+        "restored.pooled-foreign-fee.metrics": [
+          2,
+          -192,
+          25,
+          0.5
+        ],
+        "restored.predecessor.suffix_fills": 0,
+        "client_cash.True/True.26": [
+          [
+            0,
+            80,
+            0,
+            1,
+            14
+          ],
+          [
+            0,
+            198,
+            0,
+            0,
+            0
+          ]
+        ],
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-135-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json",
+      "receipt_sha256": "1bfe0f8f0211cb06671b256476190595c180025d289c5bba7ab5e69e30b64a8b",
+      "receipt_commit": "8698931268cf11bd818f60ccd9215e4d3614cbb7",
+      "source_artifact_pins": {
+        "q121": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+        "projected_sha256": "e46cd15d22806960d4a870ea45596ed26c257d9f9876b659a65a4257396133c8",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI custody projection through the Q121 /135 seal",
+      "contract_profile": "Producer-wide /124 plus exact later RI owner overlays",
+      "data_role": "Read-only expected hashes and Git preimages",
+      "oracle": "Rebuild the full admitted predecessor and apply only the exact sealed layer.",
+      "observed": "The /135 layer adds 137 paths, changes 25 and removes none.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 543657,
+        "preceding_index_paths": 543520,
+        "overlay_layer.added": 137,
+        "overlay_layer.changed": 25,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 161,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-135-ri-installed-terminal-owner-ingress": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json",
+      "receipt_sha256": "7ed9cf399ad43b2b8052dd9ec28e204d3082fbb2cbd089ff7983c9f5d432fee5",
+      "receipt_commit": "ddae4d863780dfb1364c72940a62f40f6c3e39f4",
+      "source_artifact_pins": {
+        "q121": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+        "candidate": "60efc360fb4132a7f04af8f508e29276cf226df0",
+        "native_elf": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+        "core_wheel_sha256": "738b05f090fe25064fcd7c1dcb91899c61db61034c4da30c7847c801f0881a63"
+      },
+      "path": "Exact /135 reader and modeled terminal receipt admission",
+      "contract_profile": "Two core wheels and nineteen native roles plus synchronized source",
+      "data_role": "Prepared requests before dispatch, joined to original archived owner scope",
+      "oracle": "Validate terminal authority, old capability refusal, legacy ingress and exact unchanged fixtures.",
+      "observed": "New requests add 48 accepted, 48 capability and 16 receipt-scope refusals on the exact newest roles.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_MODELED_TERMINAL_OWNER_RECEIPTS_135_INSTALLED_OPEN_GATES",
+        "native_reused": false,
+        "reader_cases_per_role": 281,
+        "inherited_cases": 281,
+        "fixture_files": 50,
+        "inherited_fixture_payloads": 50,
+        "terminal_ingress_decisions": {
+          "ADMITTED_BEFORE_OWNER": 48,
+          "MISSING_NATIVE_CAPABILITY": 48,
+          "REFUSED_RECEIPT_SCOPE": 16
+        },
+        "terminal_handshakes": {
+          "ACCEPTED": 2,
+          "MISSING_NATIVE_CAPABILITY": 36
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 114,
+          "component.REFUSED": 38,
+          "mapping.REFUSED": 152,
+          "product.REFUSED": 152,
+          "typed.REFUSED": 152
+        },
+        "historical_source_profile_open": true,
+        "owner_wide_custody_open": true,
+        "authority_preflight_open": true,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
+    },
+    "q121-ri-fixed-mode4-source-native-capture-135": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.json",
+      "receipt_sha256": "713ea59d94f61a6598981e4826676834d339c9c15eef2cfeb653e24dc69b764b",
+      "receipt_commit": "90d72b00c8d1035d2f65492237ae4d051ccae029",
+      "source_artifact_pins": {
+        "q121": "ee857deaa79c11ac20449013e87fabb06f99de65",
+        "native_wheel": "12f857650c8f7ed8ec3e65e5c559fd140425992019c3300cfd15decb22b2b4f9"
+      },
+      "path": "Source span to native request and original result linkage across fixed Mode 4 routes",
+      "contract_profile": "Existing Q121 synthetic scalar, fixed batch and registered local failure",
+      "data_role": "Read-only retained work and native return receipts",
+      "oracle": "Join exact parent and child fingerprints, preserve failed participants and reuse.",
+      "observed": "The capture-on scope authenticates 48 spans and 72 participant results. Canonical trial mapping remains open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_Q121_REACTIVE_CAPTURE_REQUEST_NATIVE_RESULT_JOIN",
+        "registered_public_calls": 6,
+        "native_transport_completions": 96,
+        "captured_source_spans": 48,
+        "physical_participant_links": 72,
+        "physical_complete": 60,
+        "physical_failed": 12,
+        "cache_reuse_links": 48,
+        "scalar_trial_labels": 12,
+        "canonical_trial_result_join_open": true,
+        "original_policy_outcomes_open": true,
+        "scored_bars": null,
+        "archive_pickle_reads": 0,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "oma-ri-inherited-regression-dispositions-134": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.json",
+      "receipt_sha256": "7a81c206260e6d1b66a8088a549466de1bc7e447e0e3f82120afc7393f943e2f",
+      "receipt_commit": "430634af4be12afb41005364ce9e1e0fb58f3b8e",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "0e496de7224e0c7afd18899aeab1965d95aaf968"
+      },
+      "path": "Inherited scoped OMA regression and guide disposition proof",
+      "contract_profile": "Approved OMA /122 source and both exact installed roles",
+      "data_role": "Published guide, requirement pointers and archived passing nodes",
+      "oracle": "Verify every row and the actual node universe underlying the newly named tests.",
+      "observed": "All 188 OMA rows and 50 named nodes for 22 bindings verify. Ten owner groups remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_INHERITED_REGRESSION_AND_GUIDE_DISPOSITIONS_READBACK",
+        "guide_rows": 188,
+        "new_rows": 100,
+        "current_cases_per_role": 159,
+        "named_nodes": 50,
+        "linked_guide_rows": 22,
+        "open_owner_gates": 10,
+        "oma_int09_open": true,
+        "oma_int06_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "oma-ri-joined-native-hedge-134": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.json",
+      "receipt_sha256": "3d9592105cbcbe7a79b0dfae2f3ef965b19e1f5cf57bb4e81cda6471eb20f604",
+      "receipt_commit": "b544d5b6cb429df62291890f60ee43bdf1ca6a1a",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "e9a9db8f26a6c77762fd16fbfa961b153d0c22f6"
+      },
+      "path": "Joined same-account modeled spot, hedge, cash fee and funding clocks",
+      "contract_profile": "Separate OMA /122 candidate with original synthetic public fixtures",
+      "data_role": "Read-only raw signed positions, balances and client order reports",
+      "oracle": "Compare actual and actor-known lots, original funding entitlement and later cancel/replacement.",
+      "observed": "The scoped same-account critical pair retains all fee and receipt profiles; broader originals stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_JOINED_MODELED_HEDGE_READBACK",
+        "source_cases": 26,
+        "installed_cases_per_role": 26,
+        "profiles.base_fee.final_lots": 29700,
+        "profiles.quote_fee.final_lots": 30000,
+        "profiles.base_fee.cutoffs.23": {
+          "actual_lots": 25000,
+          "known_lots": 20000,
+          "booked_funding": 20000
+        },
+        "cancel_report": [
+          24,
+          24,
+          26
+        ],
+        "spot_cancel_report": [
+          94,
+          94,
+          96
+        ],
+        "funding_booked_at": 23,
+        "funding_input_declared_received_at": 26,
+        "future_before_funding_equal": true,
+        "original_venue_account_observer_open": true,
+        "native_grid_layer_open": true,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "oma-ri-joined-hedge-cold-receipts-135": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json",
+      "receipt_sha256": "d87259ad62675abd55cd86b9feff2267f84e772f8a002e580a18c33b63b03986",
+      "receipt_commit": "1c539239211f770b4d53405486f563c7f350b8fe",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "62c44d8b83fe8499450f9d1d6d4c5f354ac6eb49"
+      },
+      "path": "Scoped same-owner hedge restore and exact client receipt clocks",
+      "contract_profile": "Two fee currencies and two restored prefixes on three fixed roles",
+      "data_role": "Retained exact cold checkpoints and comparison against one-shot scope",
+      "oracle": "Reconcile dual receipt IDs, known quote, terminal relative order and original fee/funding.",
+      "observed": "Four cases per role pass same-owner restore. Exact absolute cross-route ordinals and independent review stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_JOINED_HEDGE_COLD_CONTINUATION_READBACK",
+        "case_count_per_role": 4,
+        "checkpoint_packets": 12,
+        "each_inherited_fills": 3,
+        "each_suffix_fills": 1,
+        "same_clock_distinct_receipts": true,
+        "known_quote_delta": 20000,
+        "cross_route_absolute_ordinals_open": true,
+        "matched_same_owner_restore_verified": true,
+        "detached_distinct_owner_adoption_open": true,
+        "external_venue_originals_open": true,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -9644,7 +9923,8 @@
         "prior-opportunity-transition-and-partial",
         "oma-130-ri-modeled-reader-capture-and-cost",
         "oma-ri-native-cash-cutoff-and-expiry-132",
-        "q121-134-ri-modeled-spot-fx-handoff"
+        "q121-134-ri-modeled-spot-fx-handoff",
+        "oma-ri-joined-native-hedge-134"
       ],
       "open_items": {
         "owners": [
@@ -11796,7 +12076,9 @@
         "q121-133-ri-modeled-physical-receipt-handoff",
         "q121-133-ri-retained-custody-overlay",
         "q121-134-ri-modeled-spot-fx-handoff",
-        "q121-134-ri-retained-custody-overlay"
+        "q121-134-ri-retained-custody-overlay",
+        "q121-135-ri-modeled-terminal-owner-receipts",
+        "q121-135-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -13157,7 +13439,10 @@
         "q121-134-ri-modeled-spot-fx-handoff",
         "q121-134-ri-installed-modeled-spot-fx",
         "oma-ri-installed-apf-archive-134",
-        "oma-ri-installed-legacy-sdk-134"
+        "oma-ri-installed-legacy-sdk-134",
+        "q121-135-ri-modeled-terminal-owner-receipts",
+        "q121-135-ri-installed-terminal-owner-ingress",
+        "q121-ri-fixed-mode4-source-native-capture-135"
       ],
       "open_items": {
         "owners": [
@@ -15027,7 +15312,11 @@
         "oma-ri-native-cash-cutoff-and-expiry-132",
         "q121-134-ri-modeled-spot-fx-handoff",
         "q121-134-ri-installed-modeled-spot-fx",
-        "oma-ri-installed-apf-archive-134"
+        "oma-ri-installed-apf-archive-134",
+        "q121-135-ri-modeled-terminal-owner-receipts",
+        "q121-135-ri-installed-terminal-owner-ingress",
+        "q121-ri-fixed-mode4-source-native-capture-135",
+        "oma-ri-joined-hedge-cold-receipts-135"
       ],
       "open_items": {
         "owners": [
@@ -15155,7 +15444,8 @@
         "apf-research-headless",
         "original-mode5-common-bank-geometry",
         "follow-on-geometry-robustness",
-        "follow-on-dossier-publication"
+        "follow-on-dossier-publication",
+        "q121-ri-fixed-mode4-source-native-capture-135"
       ],
       "open_items": {
         "owners": [
@@ -15562,7 +15852,10 @@
         "oma-ri-native-lifecycle-and-cost-132",
         "oma-ri-minute-consumer-and-comparator-132",
         "oma-ri-native-cash-cutoff-and-expiry-132",
-        "oma-ri-fixed-reactive-wfo-134"
+        "oma-ri-fixed-reactive-wfo-134",
+        "oma-ri-inherited-regression-dispositions-134",
+        "oma-ri-joined-native-hedge-134",
+        "oma-ri-joined-hedge-cold-receipts-135"
       ],
       "open_items": {
         "owners": [
@@ -15678,7 +15971,8 @@
         "q121-133-ri-installed-modeled-physical-receipts",
         "q121-134-ri-installed-modeled-spot-fx",
         "oma-ri-installed-apf-archive-134",
-        "oma-ri-installed-legacy-sdk-134"
+        "oma-ri-installed-legacy-sdk-134",
+        "q121-135-ri-installed-terminal-owner-ingress"
       ],
       "open_items": {
         "owners": [
