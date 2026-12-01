@@ -2,7 +2,7 @@
 use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
 use quantbt_engine::account::{
     carry::{CarryActionV1, CarryBundleV1, CarryEventV1, FinancialInputStreamV2, FinancialInputReceiptV2, ImportedFxBoundaryV1,
-        ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, ImportedFundingBoundaryV2,
+        ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, ImportedFundingBoundaryV2, ImportedProductLifecycleV1,
         IMPORTED_CORRECTION_SETUP_ID, validate_imported_opening_frontier},
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult},
 };
@@ -100,6 +100,7 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub modeled_working_orders: Option<ModeledWorkingOrderHandoffV1>,
     pub correction: Option<ImportedCorrectionHandoffV1>,
     pub funding: Option<ImportedFundingBoundaryV2>,
+    pub product_lifecycle: Option<ImportedProductLifecycleV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {
@@ -110,6 +111,9 @@ impl ImportedFinancialBoundaryV1 {
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1, operations: &[FinancialOperationV1]) -> FinancialResult<()> {
         if let Some(funding) = &self.funding {
             funding.attach(carry, self.opening_at)?;
+        }
+        if let Some(lifecycle) = &self.product_lifecycle {
+            lifecycle.attach(carry, self.opening_at)?;
         }
         if self.correction.is_some() && self.working_orders.is_none() {
             return Err(FinancialErrorV1::InvalidInput("imported correction requires native working order state"));

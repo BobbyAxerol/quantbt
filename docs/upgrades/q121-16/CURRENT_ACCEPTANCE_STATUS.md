@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native live futures lifecycle /145
+
+Native V6 recorded owners preserve live linear futures fixing, expiry, order retirement, payments and receipt clocks in the audited detached profile.
+[Report](NATIVE_LIVE_PRODUCT_REPORT.md) and [result](native_live_product_result.json).
+
 ## Native historical funding /144
 
 Native V6 recorded streams can recover historical funding lots from a sealed detached predecessor. The paired profile tests both margin laws and preserves the original outcome and receipt clocks.

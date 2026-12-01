@@ -938,3 +938,9 @@ R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for carried funding entitlements
 
 R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for funding eligibility across audited historical lot journals, both margin laws and retained revision/receipt clocks. General qualification remains open.
 [Report](NATIVE_HISTORICAL_FUNDING_REPORT.md) and [result](native_historical_funding_result.json).
+
+
+### Native live futures lifecycle /145
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for live recorded linear futures, official fixings, scheduled and newly learned expiry, order retirement, partial settlement and receipt clocks. General qualification remains open.
+[Report](NATIVE_LIVE_PRODUCT_REPORT.md) and [result](native_live_product_result.json).

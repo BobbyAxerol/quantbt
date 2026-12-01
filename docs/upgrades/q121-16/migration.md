@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native live futures lifecycle /145
+
+Use the paired /145 wheels for detached recorded linear futures. Supply only newly learned product events when a predecessor already registered the fixing, expiry or payment. For a newly learned expiry, preserve its original fixing identity.
+[Report](NATIVE_LIVE_PRODUCT_REPORT.md) and [result](native_live_product_result.json).
+
 ## Native historical funding /144
 
 Use the paired /144 native and core wheels for historical funding across a detached recorded owner. Keep the original economic, availability and receipt times. Continue old /143 funding packets with the /144 reader.

@@ -61,6 +61,7 @@ pub struct FinancialExecutionClockV2 {
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
     pub funding_handoff: Option<ImportedFundingBoundaryV2>,
+    pub product_lifecycle: Option<ImportedProductLifecycleV1>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -205,6 +206,7 @@ impl CarrySessionV1 {
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",
                     Some(CarryActionV1::ImportFundingV1(_) | CarryActionV1::ImportFundingWithHistoryV2(_)) => "imported_funding",
+                    Some(CarryActionV1::ImportProductLifecycleV1(_)) => "imported_product_lifecycle",
                     Some(CarryActionV1::Order(_)) => "order",
                     _ => "other",
                 }};
@@ -302,11 +304,13 @@ impl CarrySessionV1 {
                 self.capture_funding_handoff(opening_at, observed_at, remaining - rows.len())),
             _ => None,
         };
+        let product_lifecycle = action_receipts.as_ref().filter(|_| recorded_stream).and_then(|rows|
+            self.capture_product_lifecycle(observed_at, remaining - rows.len()));
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
             root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff,modeled_working_order_handoff,
-            terminal_correction_orders,correction_handoff,funding_handoff }))
+            terminal_correction_orders,correction_handoff,funding_handoff,product_lifecycle }))
     }
 }

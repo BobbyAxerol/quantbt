@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native live futures lifecycle /145
+
+The /145 exact pair qualifies live futures lifecycle transitions before and after fixing, including repeated detachment and resource retirement.
+[Report](NATIVE_LIVE_PRODUCT_REPORT.md) and [result](native_live_product_result.json).
+
 ## Native historical funding /144
 
 The /144 exact wheel pair qualifies delayed funding over a historical position book for predeclared and newly learned inputs, including repeated owner changes.

@@ -44,6 +44,11 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+The /145 recorded stream carries live linear futures profiles and
+official fixing state. Its sealed product schedule keeps original
+expiry and payment inputs and allows the native book to retire
+working orders at expiry once.
+
 The /144 recorded stream carries the native position-lot journal for
 late funding entitlement within the audited predecessor history. The
 original economic clock determines eligibility and availability

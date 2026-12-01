@@ -46,6 +46,10 @@ impl CarrySessionV1 {
         use CarryActionV1 as A;
         use FinancialOperationKindV1 as K;
         match &event.action {
+            A::ImportProductLifecycleV1(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
             A::ImportFundingV1(handoff) => {
                 handoff.install(self, state, event)?;
                 trace.disposition = CarryDispositionV1::Observation;

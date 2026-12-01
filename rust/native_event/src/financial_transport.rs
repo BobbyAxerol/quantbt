@@ -43,6 +43,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_imported_cumulative_order_history_v1",
     "financial_imported_correction_history_v1",
     "financial_imported_funding_handoff_v1",
+    "financial_imported_product_lifecycle_v1",
     "financial_imported_completed_correction_v1",
     "financial_imported_fx_source_boundary_v1",
     "financial_imported_fx_invalidation_boundary_v1",

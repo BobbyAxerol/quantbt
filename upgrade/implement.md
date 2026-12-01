@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |The prior information-path pair qualified 433 cases per installed target. The latest local financial pair qualifies 757 cases and 2 cold restores in [Native historical funding /144](../docs/upgrades/q121-16/NATIVE_HISTORICAL_FUNDING_REPORT.md). The original 310 IDs, 734 fields and 96 work packages remain registered. |Final original-clause applicability, five-manifest integration, docs, privacy, migration and local handoff remain open. Information-path limits and numerical R05 INCONCLUSIVE remain. Remote gates require approval |
+|16.8 /N05+successors |The prior information-path pair qualified 433 cases per installed target. The latest local financial pair qualifies 763 cases and 2 cold restores in [Native live futures lifecycle /145](../docs/upgrades/q121-16/NATIVE_LIVE_PRODUCT_REPORT.md). The original 310 IDs, 734 fields and 96 work packages remain registered. |Final original-clause applicability, five-manifest integration, docs, privacy, migration and local handoff remain open. Information-path limits and numerical R05 INCONCLUSIVE remain. Remote gates require approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,13 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Native live futures lifecycle /145.**
+Carry the audited linear futures product state and original fixing through
+a detached recorded owner. Verify expiry retirement, partial settlement,
+repeated detachment and original client receipt clocks in both margin laws.
+[Report](../docs/upgrades/q121-16/NATIVE_LIVE_PRODUCT_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_live_product_result.json).
 
 **Native historical funding /144.**
 Carry sealed native position history for funding observed after its economic

@@ -66,6 +66,7 @@ class FinancialActionSegmentV1:
     working_order_ids: tuple[int, ...] = ()
     predeclared_order_ids: tuple[int, ...] = ()
     funding_handoff_digest: str | None = None
+    product_lifecycle_digest: str | None = None
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
@@ -106,6 +107,10 @@ class FinancialActionSegmentV1:
             from .financial_execution_binding import _sha
             _sha(self.funding_handoff_digest, 'funding handoff')
             authority.append(('funding_handoff_v1', self.funding_handoff_digest))
+        if self.product_lifecycle_digest is not None:
+            from .financial_execution_binding import _sha
+            _sha(self.product_lifecycle_digest, 'product lifecycle handoff')
+            authority.append(('product_lifecycle_handoff_v1', self.product_lifecycle_digest))
         object.__setattr__(self, 'identity', hashlib.sha256(_encode(authority)).hexdigest())
 
     def __setstate__(self, state):
@@ -117,6 +122,8 @@ class FinancialActionSegmentV1:
             state = (*state, ())
         if len(state) == 7:
             state = (*state, None)
+        if len(state) == 8:
+            state = (*state, None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
@@ -125,10 +132,12 @@ class FinancialActionSegmentV1:
                                            terminal_feedback_digest=self.terminal_feedback_digest,
                                            working_order_ids=self.working_order_ids,
                                            predeclared_order_ids=self.predeclared_order_ids,
-                                           funding_handoff_digest=self.funding_handoff_digest)
+                                           funding_handoff_digest=self.funding_handoff_digest,
+                                           product_lifecycle_digest=self.product_lifecycle_digest)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
-    def boundary_obligations(self, *, product_claims=False, product_receipts=False, working_orders=False, funding=False):
+    def boundary_obligations(self, *, product_claims=False, product_receipts=False, working_orders=False,
+                             funding=False, product_lifecycle=False):
         # Position/balance/resource carry is explicitly compared at import.
         # Opaque order/clock/entitlement state cannot be reconstructed from it.
         adopted = {f'order:{order}' for order in self.working_order_ids} if working_orders else set()
@@ -139,7 +148,7 @@ class FinancialActionSegmentV1:
                     if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))
                     and not (product_claims and p.startswith('carry.products.claims:'))
                     and not (funding and p.startswith('funding:'))
-                    and not ((product_receipts or funding) and p == 'carry:pending-events')]
+                    and not ((product_receipts or funding or product_lifecycle) and p == 'carry:pending-events')]
         sections = self.pages.metadata()['sections']
         if 'carry.borrow' in sections:
             terminal = {(r['account'], r['currency']): r for r in self.pages.rows('account.terminal_balances')}
@@ -147,7 +156,7 @@ class FinancialActionSegmentV1:
                 balance = terminal.get((row['account'], row['currency']), {})
                 if balance.get('principal', 0) or balance.get('interest', 0):
                     blocked.append('carry:unrestored-borrow-terms')
-        if 'carry.products.profiles' in sections:
+        if not product_lifecycle and 'carry.products.profiles' in sections:
             managed = {r['instrument'] for r in self.pages.rows('carry.products.profiles')}
             if any(r['instrument'] in managed and r['lots'] for r in self.pages.rows('account.terminal_positions')):
                 blocked.append('carry:unrestored-live-product-lifecycle')
@@ -169,12 +178,17 @@ def capture_action_segment(result, *, context=None):
     working = ()
     predeclared = ()
     funding_digest = None
+    product_digest = None
     if type(plan) is FinancialActionPlanV6:
         from .financial_imported_funding import read_funding_handoff
         from .financial_imported_order_receipts import feedback_digest, read_order_feedback
+        from .financial_imported_product_lifecycle import read_product_lifecycle
         funding = read_funding_handoff(result.native)
         if funding is not None:
             funding_digest = funding.digest()
+        product = read_product_lifecycle(result.native)
+        if product is not None:
+            product_digest = product.digest()
         packet = read_order_feedback(result, binding.executed.request)
         if packet is not None:
             digest = feedback_digest(*packet)
@@ -184,7 +198,8 @@ def capture_action_segment(result, *, context=None):
                                         if order is not None and event < 1 << 56 and f'order:{order}' not in observed}))
     return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts),
                                    terminal_feedback_digest=digest, working_order_ids=working,
-                                   predeclared_order_ids=predeclared, funding_handoff_digest=funding_digest)
+                                   predeclared_order_ids=predeclared, funding_handoff_digest=funding_digest,
+                                   product_lifecycle_digest=product_digest)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -267,9 +282,11 @@ class FinancialActionHistoryV1:
                 product_claims = False
                 product_receipts = False
                 funding = False
+                product_lifecycle = False
                 if type(plan) is FinancialActionPlanV6:
                     from .financial_imported_funding import validate_funding_transition
                     from .financial_imported_product_claims import validate_product_claim_transition
+                    from .financial_imported_product_lifecycle import validate_product_lifecycle_transition
                     product_claims = validate_product_claim_transition(prior.pages, segment,
                         detached=detached, predecessors=prior_pages)
                     import_identity = getattr(segment.binding.executed.request, 'action_import_identity', None)
@@ -278,8 +295,12 @@ class FinancialActionHistoryV1:
                                and segment.funding_handoff_digest is not None)
                     if funding:
                         validate_funding_transition(prior.pages, segment.pages)
+                    product_lifecycle = product_receipts and prior.product_lifecycle_digest is not None
+                    if product_lifecycle:
+                        validate_product_lifecycle_transition(prior.pages, segment.pages)
                 if prior.boundary_obligations(product_claims=product_claims, product_receipts=product_receipts,
-                                              working_orders=product_receipts, funding=funding):
+                                              working_orders=product_receipts, funding=funding,
+                                              product_lifecycle=product_lifecycle):
                     raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
                 roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
                 require(all(r['available_at'] > boundary for r in roots),

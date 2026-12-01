@@ -32,6 +32,9 @@ pub fn validate_imported_opening_frontier<'a>(
             CarryActionV1::ImportFundingV1(_) | CarryActionV1::ImportFundingWithHistoryV2(_)
                 if event.event_id == super::IMPORTED_FUNDING_SETUP_ID
                     && event.available_at == opening_at => {},
+            CarryActionV1::ImportProductLifecycleV1(_)
+                if event.event_id == super::IMPORTED_PRODUCT_LIFECYCLE_ID
+                    && event.available_at == opening_at => {},
             CarryActionV1::FundingEntitlement { .. } if event.economic_at <= opening_at
                 && funding_history_start.is_none_or(|start| event.economic_at <= start) => {
                 return Err(FinancialErrorV1::InvalidInput("late funding entitlement requires original position history"));

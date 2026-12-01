@@ -348,6 +348,10 @@ impl FinancialReplayOutputCore {
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
         self.audit_facts.as_ref()?.funding_handoff_v1(py)
     }
+    fn financial_imported_product_lifecycle_v1<'py>(&self, py: Python<'py>)
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
+        self.audit_facts.as_ref()?.product_lifecycle_v1(py)
+    }
     fn financial_terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         self.audit_facts.as_ref()?.terminal_correction_orders_v1(py)

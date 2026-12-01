@@ -10,6 +10,9 @@ from .financial_action_funding_clock import (
 from .financial_action_transfers import transfer_receipt_owners
 from .financial_execution_binding import _sha
 from .financial_imported_product_receipts import capture_product_receipts, validate_pending_product_receipts
+from .financial_imported_product_lifecycle import (
+    ProductLifecycleHandoff, SEED_ROLE as PRODUCT_LIFECYCLE_SEED, read_product_lifecycle, verify_product_lifecycle,
+)
 from .financial_imported_cash_receipts import (
     PendingCashReceipt, capture_cash_receipts, closes_lots, match_imported_receipts, raw_position_fills,
     validate_pending_cash_receipts,
@@ -53,11 +56,14 @@ class ActionReceipts:
     cash_payments: tuple = ()
     terminal_order_feedback: TerminalOrderFeedback | None = None
     funding_handoff: FundingHandoff | None = None
+    product_lifecycle: ProductLifecycleHandoff | None = None
 
     def __setstate__(self, state):
         if len(state) in (5, 6, 7, 8):  # Older sealed prefixes omit optional sidecars.
             state = (*state, *((),) * (8 - len(state)), None)
         if len(state) == 9:
+            state = (*state, None)
+        if len(state) == 10:
             state = (*state, None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
@@ -74,6 +80,9 @@ class ActionReceipts:
         if self.funding_handoff is not None:
             pending.extend(f'funding:pending-event:{event}' for event, owner in self.funding_handoff.scheduled
                            if owner in accounts)
+        if self.product_lifecycle is not None:
+            pending.extend(f'product:pending-event:{event}' for event, owners in self.product_lifecycle.scheduled
+                           if any(owner in accounts for owner in owners))
         terminal = max(((at, sequence) for account, at, sequence in self.terminal if account in accounts), default=None)
         if self.exit_accounts.isdisjoint(accounts):
             pending.append('orders:no-received-monetary-exit')
@@ -91,6 +100,8 @@ class ActionReceipts:
             payload.append({'terminal_order_feedback': self.terminal_order_feedback.history_payload()})
         if self.funding_handoff is not None:
             payload.append({'funding_handoff_v1': self.funding_handoff.digest()})
+        if self.product_lifecycle is not None:
+            payload.append({'product_lifecycle_handoff_v1': self.product_lifecycle.digest()})
         return payload
 
 
@@ -120,7 +131,7 @@ def imported_receipts(metadata, segments):
     require(type(prefix) is ImportedActionReceiptsV1 and len(prefix.rows) == len(segments)
             and prefix.identity == prefix._digest(), 'invalid imported native receipt history')
     predecessor_products = predecessor_cash = ()
-    previous_orders = previous_funding = None
+    previous_orders = previous_funding = previous_lifecycle = None
     sources = metadata.get(FX_PREFIX_KEY)
     for index, (segment, (identity, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
         require(segment.identity == identity, 'receipt history differs from the original account segment')
@@ -145,6 +156,10 @@ def imported_receipts(metadata, segments):
         funding_scheduled = {row[0] for row in funding.scheduled} if funding is not None else set()
         require(scheduled.isdisjoint(funding_scheduled), 'order and funding schedules share an event identity')
         scheduled.update(funding_scheduled)
+        lifecycle = receipts.product_lifecycle
+        product_scheduled = {row[0] for row in lifecycle.scheduled} if lifecycle is not None else set()
+        require(scheduled.isdisjoint(product_scheduled), 'product and other schedules share an event identity')
+        scheduled.update(product_scheduled)
         pending = len({event for _, events in receipts.pending for event in events}) + receipts.unknown_pending
         pending += len(scheduled)
         require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
@@ -155,6 +170,7 @@ def imported_receipts(metadata, segments):
                                        (earlier.pages for earlier in segments[:index]),
                                        () if previous_funding is None else previous_funding.scheduled)
         verify_funding_handoff(segment, funding, previous_funding, source)
+        verify_product_lifecycle(segment, lifecycle, previous_lifecycle, source)
         order_ids = set(validate_pending_order_receipts(segment, terminal_orders, previous_orders, source))
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
         cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
@@ -170,6 +186,7 @@ def imported_receipts(metadata, segments):
         predecessor_products, predecessor_cash = receipts.product_payments, receipts.cash_payments
         previous_orders = terminal_orders
         previous_funding = funding
+        previous_lifecycle = lifecycle
     return prefix
 
 
@@ -227,7 +244,8 @@ def combine_action_receipts(segments):
     return ActionReceipts(sha256(_encode([r.history_payload() for r in segments])).hexdigest(),
         last.pending, tuple((a, *value) for a, value in sorted(terminal.items())),
         frozenset().union(*(r.exit_accounts for r in segments)), last.unknown_pending,
-        terminal_order_feedback=last.terminal_order_feedback, funding_handoff=last.funding_handoff)
+        terminal_order_feedback=last.terminal_order_feedback, funding_handoff=last.funding_handoff,
+        product_lifecycle=last.product_lifecycle)
 
 
 def _recorded_roots(pages, clock, detached=None):
@@ -473,6 +491,9 @@ def collect_action_receipts(result, executed, pages, accounts):
             and len(rows) == orders.report_count + orders.account_report_count + inherited_report_count,
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
+    if prior is not None and prior.product_lifecycle is not None:
+        require(any(row['role'] == PRODUCT_LIFECYCLE_SEED for row in events.values()),
+                'inherited product lifecycle lacks its native opening dispatch')
     from .financial_correction_history import detached_fill_corrections
     history = result.metadata.get('financial_action_history_v1')
     predecessors = () if history is None else tuple(s.pages for s in history.segments)
@@ -608,6 +629,13 @@ def collect_action_receipts(result, executed, pages, accounts):
         require(pending_events.isdisjoint(scheduled) and scheduled.keys().isdisjoint(events)
                 and set(scheduled.values()) <= set(accounts), 'invalid pending funding owners or dispatch state')
         pending_events.update(scheduled)
+    lifecycle = read_product_lifecycle(result.native)
+    if lifecycle is not None:
+        scheduled_products = dict(lifecycle.scheduled)
+        require(pending_events.isdisjoint(scheduled_products) and scheduled_products.keys().isdisjoint(events)
+                and all(set(owners) <= set(accounts) for owners in scheduled_products.values()),
+                'invalid pending product owners or dispatch state')
+        pending_events.update(scheduled_products)
     unknown_pending = header['pending_events'] - len(pending_events)
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
     authority = [clock.identity, roster]
@@ -638,8 +666,10 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['pending_cash_payments_v1', [row.wire() for row in cash_payments]])
     if funding_handoff is not None:
         authority.append(['funding_handoff_v1', funding_handoff.digest()])
+    if lifecycle is not None:
+        authority.append(['product_lifecycle_handoff_v1', lifecycle.digest()])
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           terminal_with_funding_discharges(terminal, discharges) if discharges else terminal,
                           frozenset(received_exits), unknown_pending, discharges, product_payments, cash_payments,
-                          terminal_orders, funding_handoff)
+                          terminal_orders, funding_handoff, lifecycle)

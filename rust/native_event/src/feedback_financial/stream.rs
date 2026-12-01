@@ -277,9 +277,15 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         body.map(|value| quantbt_engine::account::carry::ImportedFundingBoundaryV2::decode(value.as_bytes())
             .map_err(error)).transpose()?
     } else { None };
+    let product_lifecycle = if bridge.hasattr("_native_imported_product_lifecycle_boundary_v1")? {
+        let body = bridge.getattr("_native_imported_product_lifecycle_boundary_v1")?
+            .call1((before, prefix))?.extract::<Option<Bound<'_, PyBytes>>>()?;
+        body.map(|value| quantbt_engine::account::carry::ImportedProductLifecycleV1::decode(value.as_bytes())
+            .map_err(error)).transpose()?
+    } else { None };
     Ok(Some(ImportedFinancialBoundaryV1 {
         opening_at, products, fx, receipts, cash_receipts, position_receipts, terminal_orders, working_orders,
-        modeled_working_orders, correction, funding,
+        modeled_working_orders, correction, funding, product_lifecycle,
     }))
 }
 

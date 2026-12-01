@@ -255,6 +255,12 @@ impl ImportedProductBoundaryV1 {
         let mut definitions = BTreeSet::new();
         for event in events {
             match &event.action {
+                CarryActionV1::ImportProductLifecycleV1(handoff) => {
+                    if handoff.profiles() != &self.profiles {
+                        return Err(FinancialErrorV1::InvalidInput("imported native product profile roster differs from its audit"));
+                    }
+                    definitions.extend(handoff.profiles().keys().copied());
+                }
                 CarryActionV1::Product(ProductActionV1::Define(profile)) => {
                     if let Some(original) = self.profiles.get(&profile.instrument)
                         && original != profile {

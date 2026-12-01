@@ -11,7 +11,8 @@ _EVENT={'event_id':'u','dispatch_ordinal':'u','at_ns':'s','microstep':'u','econo
 _ROOT={'operation_id':'u','kind':'t','event_id':'u?','dispatch_ordinal':'u?','binding':'t'}
 _PHASES={'Observation','Scheduled','FundingBoundary','ExpiryBoundary','CancelEffective','CommandArrival','Execution','Feedback','Decision','Auction'}
 _RECEIPT_ROLES = {'imported_product_receipts', 'imported_cash_receipts', 'imported_terminal_order_receipts', 'imported_working_orders'}
-_ROLES = _RECEIPT_ROLES | {'raw_financial', 'funding_entitlement', 'imported_funding', 'recorded_report', 'order', 'other'}
+_ROLES = _RECEIPT_ROLES | {'raw_financial', 'funding_entitlement', 'imported_funding',
+                           'imported_product_lifecycle', 'recorded_report', 'order', 'other'}
 
 
 def generated_spot_dispatch(root, order_id, events):
@@ -77,6 +78,8 @@ class FinancialActualClockV2:
             if event['role']=='funding_entitlement':require(event['actor']=='Exchange' and event['phase']=='FundingBoundary','funding dispatch role mismatch')
             if event['role']=='imported_funding':
                 require(event['actor']=='Exchange' and event['phase']=='Observation','imported funding seed role mismatch')
+            if event['role']=='imported_product_lifecycle':
+                require(event['actor']=='Exchange' and event['phase']=='Observation','imported product lifecycle seed role mismatch')
             if event['role'] in _RECEIPT_ROLES:
                 require(event['actor']=='Exchange' and event['phase']=='Observation','imported receipt seed role mismatch')
             events[event['event_id']]=event
