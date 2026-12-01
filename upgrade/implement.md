@@ -71898,6 +71898,19 @@ RI next verifies the /140 custody projection and exact consumer.
 [Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-140"></a>
+**Phase 2 /140 retained custody projection.** Steps 9–10 verify the
+sealed 544,115-path predecessor and the /140 overlay. The 120 additions,
+21 updates and zero removals yield 544,235 paths. The expected digests
+of the 15,988 missing and three changed originals remain pinned, with
+zero exact aliases in the registered metadata. The 144-input readback
+creates zero scratch and reads zero original or alias payloads.
+The provider-wide /125 onward index and original dispositions remain
+with Q121 and the custodians. RI carries the projection into the next
+admitted offline consumer verification.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
