@@ -65215,6 +65215,19 @@ policy evidence and independent review stay open.
 [Calibration report](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-crossfit-calibration-114.json)
 
+<a id="ri-full-closure-p06-crossfit-finite-domain-124"></a>
+**Phase 6 cross-fit finite numeric domain.** Step 28 now retains the
+signed comparison when the intermediate training or paired total exceeds
+floating-point range. Exact fallback preserves frozen bank order and
+finite paired means. An unrepresentable single-origin gap raises a typed
+evidence error. Four preimage failures and 83 green source cases verify
+the change, including both deletion ranges, two exact prior report bytes
+and the unchanged calibration streams. RI owns installed requalification.
+The Q121 /124 producer, original traces and broader workload gates retain
+their separately qualified scopes. No financial replay or holdout.
+[Source report](../docs/upgrades/ri/ri-full-closure-p06-crossfit-finite-domain-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-crossfit-finite-domain-124.json)
+
 <a id="ri-full-closure-p07"></a>
 #### Phase 7 — RI-09/10 APF resources, slots and route qualification
 

@@ -65,6 +65,40 @@ def test_missing_operand_preserved_before_common_mask(tmp_path):
     assert out["evaluation_rows"][0]["candidates"]["specialist"]["status"] == "FAILED"
 
 
+def test_training_winner_is_ranked_when_finite_utilities_exceed_float_sum(tmp_path):
+    plan, evidence = control()
+    for row in evidence["outcomes"][:2]:
+        row["candidates"][0]["utility"] = 1e308
+        row["candidates"][1]["utility"] = 9e307
+    report = ResearchDecisionReport.compare_crossfit(**query(tmp_path, plan, evidence)).data
+    assert report["static_winner"] == "base"
+    assert report["state_winners"] == {"A": "base", "B": "base"}
+    assert report["full_origin_signed_gap"] == 0
+
+
+def test_single_split_retains_finite_mean_of_large_signed_gaps(tmp_path):
+    plan, evidence = control()
+    plan["origins"][-1]["state"] = "A"
+    evidence["plan_id"] = Record.of(plan).identity
+    for row in evidence["outcomes"][2:]:
+        row["candidates"][0]["utility"] = 0
+        row["candidates"][1].update(status="COMPLETE", utility=1e308)
+    report = ResearchDecisionReport.compare_crossfit(**query(tmp_path, plan, evidence)).data
+    assert [row["signed_gap"] for row in report["evaluation_rows"]] == [1e308, 1e308]
+    assert report["matched_origins"] == 2
+    assert report["full_origin_signed_gap"] == report["common_mask_signed_gap"] == 1e308
+
+
+def test_unrepresentable_origin_gap_returns_typed_evidence_error(tmp_path):
+    plan, evidence = control()
+    baseline, challenger = evidence["outcomes"][2]["candidates"]
+    baseline["utility"] = -1e308
+    challenger.update(status="COMPLETE", utility=1e308)
+    request = query(tmp_path, plan, evidence)
+    with pytest.raises(EvidenceError, match="signed gap.*finite numeric domain"):
+        ResearchDecisionReport.compare_crossfit(**request)
+
+
 def test_future_training_labels_and_reordered_roster_fail_closed(tmp_path):
     plan, evidence = control()
     evidence["outcomes"][0]["candidates"][1]["available_ns"] = 20
@@ -156,6 +190,24 @@ def test_multiblock_signed_terminal_and_paired_refit_sensitivity(tmp_path):
     assert report["refit"]["range"] == pytest.approx([-.25,7/32])
     assert report["refit"]["deletions"][2]["omitted_market_block"] == "market-2"
     assert report["refit"]["deletions"][2]["full_origin_signed_gap"] == pytest.approx(7/32)
+
+
+def test_multiblock_retains_large_finite_gaps_through_both_deletion_ranges(tmp_path):
+    plan, evidence = multiblock()
+    for i, row in enumerate(evidence["outcomes"]):
+        state_a = i % 2 == 0 or i >= 8
+        row.update(state="A" if state_a else "B", state_known_ns=i * 10 - 1)
+        row["candidates"][0].update(status="COMPLETE", utility=0 if state_a else .25)
+        row["candidates"][1].update(status="COMPLETE", utility=1e308 if i >= 8 else (.125 if state_a else 0))
+    report = read_blocks(tmp_path / "large-finite", plan, evidence)
+    summary = report["summary"]
+    assert summary["matched"] == summary["registered"] == 6
+    assert summary["full_origin_signed_gap"] == summary["common_mask_signed_gap"] == 1e308 / 3
+    assert [row["signed_gap"] for row in report["blocks"][-1]["evaluation_rows"]] == [1e308, 1e308]
+    for name in ("fixed_fit", "refit"):
+        uncertainty = report[name]
+        assert uncertainty["status"] == "OBSERVED"
+        assert uncertainty["range"] == [.0625, 1e308 / 2]
 
 
 def test_multiblock_earlier_review_is_invariant_to_future_outcomes_and_state(tmp_path):

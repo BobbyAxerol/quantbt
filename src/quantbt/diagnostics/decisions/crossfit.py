@@ -1,5 +1,6 @@
 """Read a frozen chronological comparison of training-selected candidates."""
 
+from fractions import Fraction
 from io import StringIO
 from math import fsum
 
@@ -86,7 +87,30 @@ def _facts(source, plan_id, bank, roster, witness, cutoff):
 def _train(rows, bank):
     if not rows or any(row["candidates"][c]["utility"] is None for row in rows for c in bank):
         return None
-    return max(bank, key=lambda key: fsum(row["candidates"][key]["utility"] for row in rows))
+
+    def utilities(candidate):
+        return (row["candidates"][candidate]["utility"] for row in rows)
+
+    try:
+        return max(bank, key=lambda candidate: fsum(utilities(candidate)))
+    except OverflowError:
+        # Compare exact totals for the whole bank and retain its tie order.
+        return max(bank, key=lambda candidate: sum(map(Fraction, utilities(candidate))))
+
+
+def _signed_gap(challenger, anchor):
+    try:
+        return fsum((challenger, -anchor))
+    except OverflowError as error:
+        raise EvidenceError("cross-fit signed gap exceeds the finite numeric domain") from error
+
+
+def _signed_mean(values):
+    try:
+        return fsum(values) / len(values)
+    except OverflowError:
+        # The mean of finite gaps is finite even when the intermediate sum is not.
+        return float(sum(map(Fraction, values)) / len(values))
 
 
 def _evaluate(rows, static, by_state):
@@ -101,7 +125,7 @@ def _evaluate(rows, static, by_state):
             terminal_disposition="CANDIDATE_TERMINAL_ANCHOR_SURVIVED"
             if filled and operands[0]["status"] == "TERMINAL" and operands[1]["status"] == "COMPLETE"
             else "SEE_ORIGINAL_OUTCOMES",
-            signed_gap=fsum((operands[0]["utility"], -operands[1]["utility"])) if filled else None))
+            signed_gap=_signed_gap(operands[0]["utility"], operands[1]["utility"]) if filled else None))
     return values
 
 
@@ -172,12 +196,13 @@ def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65
     rows = _evaluate(evaluation, static, winners)
     comparable = [row["signed_gap"] for row in rows if row["signed_gap"] is not None]
     complete = bool(rows) and len(comparable) == len(rows)
+    paired_mean = _signed_mean(comparable) if comparable else None
     report = dict(schema="quantbt.ri.crossfit_report.v1", plan_id=plan_id, plan_ref=plan_ref, evidence_ref=evidence_ref,
         bank=plan["bank"], partition=plan["partition"], ledger=plan["ledger"], role=evidence_witness.role,
         training_cutoff_ns=split-1, training_rows=train, tie_break="FROZEN_BANK_ORDER",
         static_winner=static, state_winners=winners, evaluation_rows=rows,
         scope="FROZEN_CHRONOLOGICAL_DEVELOPMENT_ESTIMATE", status="COMPLETE" if complete else "PARTIAL",
-        full_origin_signed_gap=fsum(comparable)/len(rows) if complete else None,
-        common_mask_signed_gap=fsum(comparable)/len(comparable) if comparable else None,
+        full_origin_signed_gap=paired_mean if complete else None,
+        common_mask_signed_gap=paired_mean,
         common_mask_claim="DESCRIPTIVE_PAIRED_SUBSET", evaluation_origins=len(rows), matched_origins=len(comparable))
     return _bounded_report(report, maximum_bytes)

@@ -1,0 +1,123 @@
+{
+  "base_ri": "e14d56dc5c7eba0dd32ae9eec696f29f11a096d0",
+  "calibration_report_streams": {
+    "dominant": {
+      "promotions": 0,
+      "report_stream_sha256": "6fe4e94162ebc9450b4951157f4d5771d65d9e93944a46648ccea9e017628d10",
+      "sample_count": 128
+    },
+    "exact-null": {
+      "promotions": 102,
+      "report_stream_sha256": null,
+      "sample_count": 4096
+    },
+    "null": {
+      "promotions": 2,
+      "report_stream_sha256": "f0b45257157513ada8d4a18649f44148dd3a07f023d1bc814ca8832dc53b65f1",
+      "sample_count": 128
+    },
+    "strong": {
+      "promotions": 128,
+      "report_stream_sha256": "04cb3836ce77337fd7ae91e8035f682d0d3fcb95f548209384a5283e1fb2767c",
+      "sample_count": 128
+    },
+    "weak": {
+      "promotions": 29,
+      "report_stream_sha256": "8b8f3eb1abd6b0fda25126185e92ad8a7bdf59f7ad0d2420c74063b22ab55d68",
+      "sample_count": 128
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 14370770944,
+      "free_inodes": 5636664
+    },
+    "before": {
+      "free_bytes": 14367584256,
+      "free_inodes": 5635984
+    },
+    "deleted": [
+      "fixtures",
+      "numba",
+      "pytest-green",
+      "pytest-red",
+      "tmp"
+    ],
+    "host_processes": 169,
+    "observed_free_byte_change": 3186688,
+    "protected_digests": {
+      "docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.json": "e1dbc258d2cf554b4750126e0237635e9b4f622d4e7efc7332dcad507ec8b411",
+      "src/quantbt/diagnostics/decisions/crossfit.py": "9d7e0ca8d54d9ceacba2fd93ee99d3930bc2bd8a1a9ba4f17301c24bf24f219f",
+      "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "a1cc9294e2413c0f8e3275fda829cf64a250653a8eac39afd45d59fed4793009",
+      "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+      "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+      "tests/diagnostics/test_crossfit.py": "4320d75872bf7af35715691cb53cdd7ce6b69cdd6e4513481dd7c8aa988d309b",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/admission.md": "5b24ecb977499ae976e103d5f07d3265434fde08663256b2c7ef0054b5724b98",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/cleanup.py": "3862df3bfdec7e772e634ab9c2981ef948f37d4bb8af8ca1af1abb233e404501",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/disk-preflight.txt": "0c160e064ec8e8951942eed460cd7bccbd3e7893775c343cdc655a7e71608f4e",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/green.log": "41234acb28afaa2fb83adf5aeb16a23e4de2a7fa7eb4be15909a25850d376e4b",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/green.xml": "a1316dc38c91eed169123cd9c0db4c132f7da294c40fa332882ae4ae1c324c2b",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/parity.log": "0fdb6c5f9819d464e4e27314db89f29b89fb930b28b0bb545d987e88eeb68f5a",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/parity.py": "c7e41dae57d336ec7b9fb2a4d0a66d6e5e0a6363e7f550db80eaa931226dea76",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/record.py": "317b0999c0407e08e3dc7be32fc8b10083e86f985fb0f7ce183265425bbcc68b",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/red.log": "d753b0f3e773f40ab460c95767bc928f9e7a0c8636c88ad65076648c4fa6b7e9",
+      "upgrade/private/ri/RI-12/full-closure-p06/crossfit-finite-domain-124/attempt-1/red.xml": "47781dd1c2423d82e6439ca9629af5e0315cc3df84383545b01eb953fc72a7b3",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/control-baseline.json": "f43809a50ec1ef2011c662b88374aabadeb5acbbe346bb15799ac2652a647104",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/multiblock-baseline.json": "e38fc5305c5f00ff61c61a6c9f7a504d369d53de8aa70a456ef8ee74eae45c51"
+    },
+    "scratch_entries_remaining": 0,
+    "status": "PASS"
+  },
+  "cleanup_sha256": "3a60b2ed98a9ca1eb14a71590883167f85f9db1ff28b13e00c5d496ddb32880a",
+  "controls": {
+    "fixed_fit_range": [
+      0.0625,
+      5e+307
+    ],
+    "matched_origins": 6,
+    "multiblock_mean": 3.333333333333333e+307,
+    "refit_range": [
+      0.0625,
+      5e+307
+    ],
+    "single_split_mean": 1e+308,
+    "training_winner": "base",
+    "unrepresentable_origin": "EVIDENCE_ERROR"
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "prior_installed_candidate": "e4fbbf4345a9a41154e82cf450e00612009eb79d",
+  "prior_installed_receipt_sha256": "e1dbc258d2cf554b4750126e0237635e9b4f622d4e7efc7332dcad507ec8b411",
+  "producer": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "regression": {
+    "green": 83,
+    "new_controls": [
+      "test_multiblock_retains_large_finite_gaps_through_both_deletion_ranges",
+      "test_single_split_retains_finite_mean_of_large_signed_gaps",
+      "test_training_winner_is_ranked_when_finite_utilities_exceed_float_sum",
+      "test_unrepresentable_origin_gap_returns_typed_evidence_error"
+    ],
+    "red": 4
+  },
+  "restore_executions": 0,
+  "source_sha256": {
+    "src/quantbt/diagnostics/decisions/crossfit.py": "9d7e0ca8d54d9ceacba2fd93ee99d3930bc2bd8a1a9ba4f17301c24bf24f219f",
+    "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "a1cc9294e2413c0f8e3275fda829cf64a250653a8eac39afd45d59fed4793009",
+    "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+    "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+    "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+    "tests/diagnostics/test_crossfit.py": "4320d75872bf7af35715691cb53cdd7ce6b69cdd6e4513481dd7c8aa988d309b"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "unchanged_fixture_reports": {
+    "control": {
+      "bytes": 2282,
+      "sha256": "f43809a50ec1ef2011c662b88374aabadeb5acbbe346bb15799ac2652a647104"
+    },
+    "multiblock": {
+      "bytes": 6786,
+      "sha256": "e38fc5305c5f00ff61c61a6c9f7a504d369d53de8aa70a456ef8ee74eae45c51"
+    }
+  }
+}

@@ -3,14 +3,13 @@
 from bisect import bisect_right
 from collections import defaultdict
 from itertools import groupby
-from math import fsum
 
 from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 
 from ..apf.contracts import integer, number, text
 from ..apf.errors import EvidenceError, ResourceLimit
-from .crossfit import EVIDENCE, _bounded_report, _evaluate, _facts, _fields, _train
+from .crossfit import EVIDENCE, _bounded_report, _evaluate, _facts, _fields, _signed_mean, _train
 
 
 EVIDENCE_V2 = "quantbt.ri.crossfit_evidence.v2"
@@ -158,7 +157,7 @@ def _score(block, outcomes, plan, cutoff):
 
 def _gaps(rows):
     values = [row["signed_gap"] for row in rows if row["signed_gap"] is not None]
-    paired = fsum(values) / len(values) if values else None
+    paired = _signed_mean(values) if values else None
     return dict(registered=len(rows), matched=len(values), common_mask_signed_gap=paired,
                 full_origin_signed_gap=paired if len(values) == len(rows) else None)
 
