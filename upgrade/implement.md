@@ -70816,6 +70816,19 @@ scratch or mounts.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-corrections-128.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-corrections-128.json)
 
+<a id="ri-full-closure-p12-review-register-128-direct-corrections"></a>
+**Phase 12 /128 delivery register.** Step 58 verifies 216 guide
+requirements, 241 receipts and 2,030 literal assertions. The reader
+and native ingress candidate is `c8da3dd9884f`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 78 bare expiry-component
+authority findings. The original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-128-direct-corrections.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
