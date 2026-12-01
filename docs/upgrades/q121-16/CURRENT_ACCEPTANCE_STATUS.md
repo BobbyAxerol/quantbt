@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native predeclared market and recorded inputs /140
+
+Rust V6 carries registered modeled quotes and original incremental recorded fills through a detached owner cutoff. The matched fill clock, cash ledger and delayed client receipts agree with the uninterrupted controls.
+[Report](NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md) and [result](native_predeclared_market_reports_result.json).
+
 ## Native predeclared submission handoff /139
 
 Rust V6 preserves scheduled client commands already registered beyond the predecessor cutoff. Modeled and recorded results keep original source clocks, monetary effects and receipt ownership.

@@ -119,7 +119,8 @@ class FinancialActionImportV1:
 
     def modeled_working_handoff(self):
         request = self.history.segments[-1].binding.executed.request
-        return bool(self.working_order_ids()) and modeled_working_authority(request)
+        orders = self.terminal_order_receipts()
+        return orders is not None and bool(orders.working or orders.scheduled) and modeled_working_authority(request)
 
     def product_claims(self):
         rows = imported_product_claims(self.history.segments[-1].pages,

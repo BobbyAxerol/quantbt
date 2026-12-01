@@ -167,7 +167,7 @@ def capture_action_segment(result, *, context=None):
             working = packet[2]
             observed = {label for _, pending, _ in facts for label in pending}
             predeclared = tuple(sorted({order for event, order, _ in packet[3]
-                                        if event < 1 << 56 and f'order:{order}' not in observed}))
+                                        if order is not None and event < 1 << 56 and f'order:{order}' not in observed}))
     return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts),
                                    terminal_feedback_digest=digest, working_order_ids=working,
                                    predeclared_order_ids=predeclared)

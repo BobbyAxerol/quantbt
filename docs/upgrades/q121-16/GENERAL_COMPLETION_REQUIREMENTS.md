@@ -908,3 +908,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed client submissions awaiti
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared client submissions at their original clocks. Both margin laws reconcile predeclared modeled exits and recorded fees against the uninterrupted owner. General qualification remains open.
 [Report](NATIVE_PREDECLARED_SUBMISSIONS_REPORT.md) and [result](native_predeclared_submissions_result.json).
+
+
+### Native predeclared market and recorded inputs /140
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared modeled quotes and original incremental recorded fills. Both margin laws reconcile modeled capacity and recorded fees against the uninterrupted owner. General qualification remains open.
+[Report](NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md) and [result](native_predeclared_market_reports_result.json).

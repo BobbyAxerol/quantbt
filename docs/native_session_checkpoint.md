@@ -21,6 +21,16 @@ the /139 pair carries them without a second user submission. A
 predeclared command keeps its original source and receive time.
 The successor request supplies only new inputs.
 
+With the /140 pair, a registered modeled quote may cross the cutoff
+without a working order. Its original market identity and availability
+clock still govern matching. An original incremental recorded-fill event
+retains its operation and order ownership until exchange dispatch. At
+a cut after settlement but before receipt, only the client receipt
+remains pending. Omit carried event rows from the successor request.
+These controls cover quote opportunities and original recorded fills.
+Future depth checkpoints and revised reports retain their other restore
+requirements.
+
 A submitted placement whose original exchange-arrival event is still
 pending can transfer before its first order report. The successor keeps
 the submitted phase, command terms and due time. Its original

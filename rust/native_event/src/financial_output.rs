@@ -338,7 +338,7 @@ impl FinancialReplayOutputCore {
         self.audit_facts.as_ref()?.terminal_order_feedback_v1(py)
     }
     fn financial_working_order_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,u64,u32)>)> {
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,Option<u64>,Option<u32>)>)> {
         self.audit_facts.as_ref()?.working_order_handoff_v1(py)
     }
     fn financial_imported_correction_handoff_v1<'py>(&self, py: Python<'py>) -> Option<Bound<'py, pyo3::types::PyBytes>> {

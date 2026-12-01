@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native predeclared market and recorded inputs /140
+
+Use the paired /140 core and native wheels for inherited modeled quotes and original incremental recorded fills. Export the audited prefix at its completed observed cutoff. Omit any quote or report already registered and carried by that prefix. New suffix inputs use their own source identities.
+[Report](NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md) and [result](native_predeclared_market_reports_result.json).
+
 ## Native predeclared submission handoff /139
 
 Use the paired /139 core and native wheels for already registered client submissions. Export the prefix at the completed observed cutoff and leave the already registered submissions out of the successor request. The prefix also carries the original modeled response plan. New suffix inputs use their own source identities.

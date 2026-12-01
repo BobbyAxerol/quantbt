@@ -30,14 +30,14 @@ impl ModeledWorkingOrderHandoffV1 {
             .map(|row| row.place.order_id)).collect::<BTreeSet<_>>().into_iter()
     }
 
-    pub fn scheduled_owners(&self) -> Vec<(u64, u64, u32)> {
+    pub fn scheduled_owners(&self) -> Vec<(u64, Option<u64>, Option<u32>)> {
         let mut rows = self.book.scheduled_owners();
         let owners = self.book.order_owners();
         if let Some(plan) = &self.business_plan {
             let responses: BTreeMap<_, _> = plan.responses.iter().map(|row| (row.event_id, row.order_id)).collect();
             rows.extend(self.business_events.iter().filter_map(|event| {
                 let order = *responses.get(&event.event_id)?;
-                Some((event.event_id, order, owners.get(&order)?.0))
+                Some((event.event_id, Some(order), Some(owners.get(&order)?.0)))
             }));
         }
         rows.sort_unstable();
@@ -64,7 +64,8 @@ impl ModeledWorkingOrderHandoffV1 {
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
         self.book.validate_book(Some(&self.business_pending))?;
-        if self.book.report_mode() != Some(ReportModeV1::Incremental) || self.working_ids().next().is_none()
+        if self.book.report_mode() != Some(ReportModeV1::Incremental)
+            || (self.working_ids().next().is_none() && !self.book.has_scheduled_inputs())
             || self.used_liquidity_ids.len() > MAX_LIQUIDITY_IDS || self.opportunities.len() > 512
             || self.used_external_event_ids.len() > MAX_EXTERNAL_IDENTITIES
             || self.used_external_event_ids.len() != self.used_external_source_slots.len()
@@ -196,7 +197,7 @@ impl CarrySessionV1 {
             + used_external_source_slots.len() + owner.current_liquidity.len()
             + business_events.len() + owner.business_plan.as_ref().map_or(0, |row| row.responses.len()))?;
         let row = ModeledWorkingOrderHandoffV1 {
-            book: self.capture_working_book(observed_at, budget)?,
+            book: self.capture_working_book(observed_at, budget, true)?,
             opportunities: owner.current_liquidity.clone(),
             used_liquidity_ids,
             used_external_event_ids,

@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native predeclared market and recorded inputs /140
+
+The /140 pair qualifies predeclared modeled quotes and original incremental recorded fills through owner changes, including a market-only prefix and a cut between settlement and client receipt. General execution and outcome remain open.
+[Report](NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md) and [result](native_predeclared_market_reports_result.json).
+
 ## Native predeclared submission handoff /139
 
 The /139 pair qualifies predeclared modeled and recorded client submissions through owner changes, including an empty initial order history. General execution and outcome remain open.

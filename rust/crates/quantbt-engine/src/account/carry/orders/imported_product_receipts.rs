@@ -343,7 +343,7 @@ impl CarrySessionV1 {
                     != (times.economic.0, times.available.0, times.received.0)) {
                 return Err(invalid());
             }
-            if working.book().inherited_submissions().any(|event| self.economic.get(&event.event_id) != Some(&event)) {
+            if working.book().inherited_inputs().any(|event| self.economic.get(&event.event_id) != Some(&event)) {
                 return Err(invalid());
             }
             if let WorkingReceiptHandoff::Modeled(row) = working {

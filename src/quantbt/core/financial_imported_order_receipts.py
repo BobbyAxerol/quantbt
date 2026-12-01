@@ -19,7 +19,7 @@ WORKING_SEED_ROLE = 'imported_working_orders'
 
 def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
     payload = [sha256(body).hexdigest(), pending]
-    if working:
+    if working or scheduled:
         payload.extend((working, scheduled))
     if correction is not None:
         payload.append(sha256(correction).hexdigest())
@@ -65,7 +65,12 @@ class TerminalOrderFeedback:
         return self.digest(), self.monetary_exit_reports
 
     def retains_order_history(self):
-        return bool(self.working) or self.correction is not None
+        return bool(self.working or self.scheduled) or self.correction is not None
+
+
+def _scheduled_row(row):
+    return (type(row) is tuple and len(row) == 3 and type(row[0]) is int
+            and ((row[1] is None and row[2] is None) or (type(row[1]) is int and type(row[2]) is int)))
 
 
 def read_order_feedback(result, request, roster=None):
@@ -94,15 +99,15 @@ def read_order_feedback(result, request, roster=None):
     else:
         require(type(packet) is tuple and len(packet) == 4, 'exact native working order handoff required')
         body, ids, working, scheduled = packet
-        require(type(working) is list and 0 < len(working) <= 4096 and all(type(order) is int for order in working)
+        require(type(working) is list and len(working) <= 4096 and all(type(order) is int for order in working)
                 and len(set(working)) == len(working) and type(scheduled) is list and len(scheduled) <= 4096
-                and all(type(row) is tuple and len(row) == 3 and all(type(cell) is int for cell in row) for row in scheduled),
+                and (working or scheduled) and all(_scheduled_row(row) for row in scheduled),
                 'invalid native working order roster')
         working, scheduled = tuple(sorted(working)), tuple(scheduled)
         correction = correction_reader() if callable(correction_reader) else None
     retain_delivered = MODELED_TERMINAL_CAPABILITY in result.metadata.get('financial_transport_capabilities', ())
     require(type(body) is bytes and 0 < len(body) <= 2 * 1024**2 and type(ids) is list
-            and (working or ids or correction is not None or retain_delivered)
+            and (working or scheduled or ids or correction is not None or retain_delivered)
             and len(ids) <= 4096 and all(type(event) is int for event in ids)
             and len(set(ids)) == len(ids), 'invalid native terminal order feedback envelope')
     if roster is None:
@@ -143,13 +148,13 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
             and 0 < len(packet.body) <= 2 * 1024**2 and type(packet.pending) is tuple
             and (packet.pending or packet.retains_order_history() or modeled) and len(packet.pending) <= 4096
             and (not modeled or not packet.retains_order_history()
-                 or modeled_working_authority(request) and packet.working and packet.correction is None)
+                 or modeled_working_authority(request) and (packet.working or packet.scheduled) and packet.correction is None)
             and type(packet.working) is tuple and packet.working == segment.working_order_ids
-            and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
+            and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096
+            and all(_scheduled_row(row) for row in packet.scheduled)
             and (packet.correction is None or type(packet.correction) is bytes
                  and 0 < len(packet.correction) <= 2 * 1024**2)
-            and all(type(row) is tuple and len(row) == width and all(type(cell) is int for cell in row)
-                    for rows, width in ((packet.pending, 6), (packet.scheduled, 3)) for row in rows)
+            and all(type(row) is tuple and len(row) == 6 and all(type(cell) is int for cell in row) for row in packet.pending)
             and packet.digest() == expected, 'terminal order feedback differs from the original native segment')
     from .financial_fx_source import FinancialActionFxSourceV1
     if type(source) is not FinancialActionFxSourceV1 or source.clock_binding is None:
@@ -162,23 +167,35 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     events = {row['event_id']: row for row in clock.events()}
     scheduled = {row[0] for row in packet.scheduled}
     require(len(scheduled) == len(packet.scheduled) and scheduled.isdisjoint(events)
-            and all(order in packet.working and account in accounts for _, order, account in packet.scheduled),
+            and all((modeled and order is None and account is None)
+                    or (order in packet.working and account in accounts) for _, order, account in packet.scheduled),
             'working order scheduled actions changed owner or dispatch state')
+    prior_scheduled = set(predecessor.scheduled) if predecessor is not None else set()
+    market = {event for event, order, _ in packet.scheduled if order is None}
+    if market:
+        original_quotes = {row.event_id for row in source.component.order_bundle.opportunities
+                           if row.available_at > closing}
+        require(market <= original_quotes | {event for event, order, _ in prior_scheduled if order is None},
+                'pending opportunity lacks its sealed original market input')
     if segment.predeclared_order_ids:
-        prior_scheduled = set(predecessor.scheduled) if predecessor is not None else set()
         original = {row.event_id: row.command for row in source.component.order_bundle.scheduled_commands
                     if row.received_at > closing}
+        from .order_recorded import recorded_fill_rows
+        recorded = {(row.event_id, row.order_id, row.operation.payload[0])
+                    for row in recorded_fill_rows(source.component.order_bundle.recorded_reports)
+                    if row.available_at > closing and row.report_revision == 0 and row.operation is not None
+                    and row.operation.kind == 'position_fill'}
         owners = set()
         for event, order, account in packet.scheduled:
             if event >= 1 << 56:
                 continue
             command = original.get(event)
-            if ((event, order, account) in prior_scheduled
+            if ((event, order, account) in prior_scheduled or (event, order, account) in recorded
                     or command is not None and command.order_id == order
                     and (command.action != 'place' or command.account == account)):
                 owners.add(order)
         require(set(segment.predeclared_order_ids) <= owners,
-                'predeclared order lacks its sealed original submission')
+                'predeclared order lacks its sealed original input')
     order_ids = {row['operation_id']: row['order_id'] for row in segment.pages.rows('carry.execution_links')
                  if row['operation_id'] is not None}
     exits = {(row['event_id'], order_ids[row['operation_id']]) for row in clock.roots()

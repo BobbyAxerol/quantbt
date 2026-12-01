@@ -348,7 +348,7 @@ impl FinancialFeedbackOwner {
         let mut carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
         if let Some(boundary) = &stream.imported {
             validate_receipt_only(audit.as_ref(), Some(&carry), &financial.operations, boundary)?;
-            boundary.attach_receipts(&mut carry).map_err(error)?;
+            boundary.attach_receipts(&mut carry, &financial.operations).map_err(error)?;
             boundary.validate_inputs(&financial.operations, &carry.events).map_err(error)?;
         }
         let stream=self.stream.as_mut().unwrap();

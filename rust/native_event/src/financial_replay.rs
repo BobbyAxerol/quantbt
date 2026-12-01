@@ -69,7 +69,7 @@ pub(crate) fn run_financial_account_v1(
         let (executed, captured, observed_risk) = if let Some(bundle) = carry {
             let (executed, observed) = if audit.is_some() || recorded_order_risk {
                 run_financial_carry_with_final_observer_v1(request, bundle, observations, |session| {
-                    let captured = audit.map(|plan| plan.observe_session(session));
+                    let captured = audit.map(|plan| plan.observe_session(session, false));
                     let risk = if recorded_order_risk {
                         risk_request.as_ref().map(|risk| session.assess_committed_order_risk_v2(risk))
                     } else { None };

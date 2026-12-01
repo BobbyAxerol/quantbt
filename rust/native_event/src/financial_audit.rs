@@ -60,7 +60,7 @@ impl FinancialAuditPlanV1 {
         }
     }
 
-    pub(crate) fn observe_session(self, session: &CarrySessionV1) -> FinancialAuditObservationV1 {
+    pub(crate) fn observe_session(self, session: &CarrySessionV1, recorded_stream: bool) -> FinancialAuditObservationV1 {
         let mut captured = self.observe_account(session.account());
         captured.carry = Some(
             session
@@ -81,6 +81,8 @@ impl FinancialAuditPlanV1 {
             session.capture_execution_clock_with_modeled_handoff_v1(self.as_of, remaining)
         } else if self.modeled_action_receipts {
             session.capture_execution_clock_with_modeled_receipts_v1(self.as_of, remaining)
+        } else if recorded_stream {
+            session.capture_execution_clock_with_recorded_stream_v1(self.as_of, remaining)
         } else {
             session.capture_execution_clock_v2(self.as_of, remaining)
         };
@@ -145,7 +147,7 @@ impl FinancialAuditOutputV1 {
     }
 
     pub(crate) fn working_order_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,u64,u32)>)> {
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,Option<u64>,Option<u32>)>)> {
         let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
         if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
         if let Some(handoff) = clock.modeled_working_order_handoff.as_ref() {

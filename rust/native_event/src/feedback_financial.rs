@@ -46,7 +46,7 @@ impl FinancialFeedbackOwner {
         if let Some(boundary) = imported {
             stream::validate_receipt_only(audit.as_ref(), carry.as_ref(), &native.operations, boundary)?;
             let bundle = carry.as_mut().ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
-            boundary.attach_receipts(bundle).map_err(|error| PyValueError::new_err(error.to_string()))?;
+            boundary.attach_receipts(bundle, &native.operations).map_err(|error| PyValueError::new_err(error.to_string()))?;
             boundary.validate_inputs(&native.operations, carry.as_ref().map_or(&[], |bundle| bundle.events.as_slice()))
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
@@ -317,7 +317,9 @@ impl FinancialFeedbackOwner {
     fn audit_observation(&self) -> Option<(crate::financial_audit_request::FinancialAuditPlanV1,
         crate::financial_audit::FinancialAuditObservationV1)> {
         if !self.done && !self.failed { return None; }
-        self.audit.map(|plan| (plan, self.audit_observation.get_or_init(|| plan.observe_session(&self.session)).clone()))
+        let recorded_stream = self.stream.as_ref().is_some_and(|stream| stream.metadata.execution_source == "recorded_reports");
+        self.audit.map(|plan| (plan, self.audit_observation.get_or_init(||
+            plan.observe_session(&self.session, recorded_stream)).clone()))
     }
 
     fn stop_failed_callback(&mut self) {

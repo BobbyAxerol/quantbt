@@ -105,7 +105,7 @@ impl ImportedFinancialBoundaryV1 {
         self.working_orders.as_ref().or_else(|| self.modeled_working_orders.as_ref().map(|row| &row.book))
     }
 
-    pub fn attach_receipts(&self, carry: &mut CarryBundleV1) -> FinancialResult<()> {
+    pub fn attach_receipts(&self, carry: &mut CarryBundleV1, operations: &[FinancialOperationV1]) -> FinancialResult<()> {
         if self.correction.is_some() && self.working_orders.is_none() {
             return Err(FinancialErrorV1::InvalidInput("imported correction requires native working order state"));
         }
@@ -126,6 +126,7 @@ impl ImportedFinancialBoundaryV1 {
         }
         if let Some(book) = self.working_book() {
             book.validate_new_submissions(&carry.events)?;
+            book.validate_new_market_and_reports(&carry.events, operations)?;
         }
         let action = match (&self.terminal_orders, &self.working_orders, &self.modeled_working_orders) {
             (_, _, Some(handoff)) => {
@@ -156,7 +157,7 @@ impl ImportedFinancialBoundaryV1 {
             action: CarryActionV1::Order(action),
         });
         if let Some(book) = self.working_book() {
-            carry.events.extend(book.inherited_submissions());
+            carry.events.extend(book.inherited_inputs());
         }
         if let Some(handoff) = &self.modeled_working_orders {
             for event in handoff.inherited_business_events() {
