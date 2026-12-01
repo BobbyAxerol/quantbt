@@ -70681,6 +70681,21 @@ this scoped producer. The owner-wide index remains sealed through
 [Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json)
 
+<a id="ri-full-closure-p12-installed-position-response-127"></a>
+**Phase 12 /127 installed position receipts and response reader.**
+Steps 56–57 qualify `3871c1afece3` on `abcb43c`.
+Source and both byte-identical offline wheels pass all 277
+reader cases. Twenty-four core/native pairings preserve earlier
+decisions. /127 admits delayed opening and exit receipts. /126
+refuses both before the factory and retains cash-only behavior.
+The exact /126 raw-opening witness is covered. The expanded
+matrix retains 72 bare expiry-component authority failures.
+Broader outcome, restore, historical source-profile and owner-wide
+custody gates remain open. Cleanup verifies 129 pins and
+leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
