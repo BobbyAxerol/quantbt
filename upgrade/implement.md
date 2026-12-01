@@ -70484,6 +70484,38 @@ and three changed originals, ten RI-F bindings and 29 final signoffs
 remain open. Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-125-settlement-dispatch-crossfit.json)
 
+<a id="quantbt-parallel-oma-handoff-125"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 01:40–01:45 UTC).**
+The handoff uses Q121 /125 `557fcfb`, RI `2c69805` and OMA
+`f65db3d`. Q121 and OMA have owner work in progress. Q121 /125
+is authenticated in the RI reports above. RI installed reader candidate
+`b80e3206e5d7` retains the scoped custody and expiry authority gates.
+OMA-06–08 has an installed closeout at `00f4411`. OMA-09 has source
+evidence for ordinary package STP, effective amendment timing and cold
+continuation, with allocation, downstream readback and installed exit
+still open.
+
+Q121–RI and Q121–OMA trackers have a clean three-way preview. RI–OMA
+has one append hunk and one .gitattributes hunk. The dry section join
+carries Q121, RI and OMA anchors and both guide attributes. Q121–OMA has
+committed source conflicts in `orders/execution_v1/types.rs` and
+`core/order_execution.py`. The observed working changes also conflict
+in `core/financial_transport.py`. Q121 owns the recorded and imported
+action wire, capabilities, reserves and canonical accounting. OMA owns
+the opt-in binding, package controls and feasibility oracle. RI owns
+downstream population, timing and cutoff. Check these contracts and
+connected call sites before shared edits, base sync and commits. Resolve
+producer wire first, then qualify OMA and affected RI/APF/WFO consumers
+on the same exact artifacts. Record owner agreement and affected tests
+on the synchronized candidate.
+
+A session continuing OMA uses its existing worktree after the write
+handoff. Q121 /112 remains the approved OMA-09–11 baseline. OMA-12
+has a separate /122 plus RI lane in its approval package. /125 is the
+proposed producer base for independent new scope or for impact review.
+Any changed integration pin requires its own approval and regression.
+[Three-way comparison, guide mapping and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
