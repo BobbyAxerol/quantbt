@@ -70777,6 +70777,21 @@ Git, owner-receipt and documentation verification. RI /128 installed
 qualification and three-branch runtime verification remain separate.
 [Comparison and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p01-handoff-direct-corrections-128"></a>
+**Phase 1 /128 direct correction handoff.** Steps 4–5 authenticate
+`102d9ca`, its exact parent /127, 153 retained owner entries and
+the matching direct and rebuilt offline core wheels. Eleven focused
+cases and the 215-case installed roster include all 204 prior cases.
+Two additional installed controls preserve historical fee FX for both
+margin profiles. The exact predecessor refuses the new correction
+authority. Eight checkpoint/input archives preserve the scoped readback,
+including the earlier raw opening witness. RI checks 143 pins twice
+with zero scratch and no new execution. Q121 retains broader outcome,
+restore and producer custody. RI retains Phase 2 custody and Phase 12
+installed checks.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
