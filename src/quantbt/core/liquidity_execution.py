@@ -183,6 +183,7 @@ class LiquidityExecutionBundle:
 
 
 SYNTHETIC_DEPTH_STP_CAPABILITY = "order_synthetic_depth_stp_v1"
+PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY = "order_package_synthetic_depth_stp_v1"
 MARKET_LIFECYCLE_CAPABILITY = "order_modeled_market_lifecycle_v1"
 
 

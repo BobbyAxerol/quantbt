@@ -67,6 +67,7 @@ const CAPABILITIES: &[&str] = &[
     "order_modeled_immediate_match_frontier_v1",
     "order_depth_quote_fok_residual_v1",
     "order_synthetic_depth_stp_v1",
+    "order_package_synthetic_depth_stp_v1",
     "order_modeled_market_lifecycle_v1",
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",

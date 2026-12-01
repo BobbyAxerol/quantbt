@@ -442,6 +442,7 @@ pub(super) fn configuration(event: &CarryEventV1) -> bool {
         CarryActionV1::Order(
             OrderActionV1::Configure { .. }
                 | OrderActionV1::ConfigureLiquidity(_)
+                | OrderActionV1::ConfigureSyntheticDepthStp { .. }
                 | OrderActionV1::ConfigureAlgorithms(_)
                 | OrderActionV1::ConfigureCloseAll(_)
                 | OrderActionV1::ConfigureRiskObservations(_)
@@ -501,6 +502,12 @@ pub(super) fn merge(
             return Err(error("duplicate package_id"));
         }
         specs.push(spec);
+    }
+    if specs.iter().any(|plan| plan.policy.uses_atomic_execution())
+        && added.iter().any(|event| matches!(&event.action,
+            CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp { .. })))
+    {
+        return Err(error("synthetic depth STP cannot combine with atomic package matching"));
     }
     reservations(&specs, scheduled, added)?;
     let quotes = rows(bundle, "quotes", 100_000)?;

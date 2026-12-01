@@ -2,8 +2,12 @@
 
 from dataclasses import replace
 
+import pytest
+
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.liquidity_execution import PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY
 from quantbt.core.order_execution import OrderExecutionFee
-from quantbt.core.package_execution import PackagePlan, PackageResource, PackageTrade
+from quantbt.core.package_execution import PackageExecutionBundle, PackagePlan, PackageResource, PackageTrade
 from tests.algorithms_q12110.test_q12110_public import reports
 from test_public_packages import balances, command, instrument, opportunity, request, rows, run
 
@@ -110,3 +114,62 @@ def test_modeled_spread_matches_six_to_three_and_retains_parent_remainder():
     match, = rows(output, "match_values")
     assert match["actual_units"] == 3
     assert_account(result, 999_964, 6, 97)
+
+
+def grouped_package(later_lots):
+    from tests.q12116.test_oma_matching_constraints import grouped_book
+
+    value = grouped_book("cancel_maker", "fok", later_lots=later_lots, control=True)
+    maker, taker, control = value.order_bundle.scheduled_commands
+    plan = PackagePlan(
+        package_id=1, profile_revision=1, account=1, starts_at=3,
+        deadline_at=90, policy="sequential",
+        nodes=(PackageTrade(node_id=1, command=replace(taker.command, command_id=20_000, order_id=20_000)),),
+    )
+    return replace(value, order_bundle=replace(
+        value.order_bundle, scheduled_commands=(maker, control),
+        package_bundle=PackageExecutionBundle(plans=(plan,)),
+    ))
+
+
+@pytest.mark.parametrize("later_lots", [2, 3])
+def test_package_fok_uses_grouped_stp_and_only_one_physical_liquidity_owner(later_lots):
+    from tests.liquidity_q12109.test_public_depth import fills
+
+    request = grouped_package(later_lots)
+    envelope = FinancialExecutionRequestV1(financial=request)
+    assert PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY in envelope.handshake.required_capabilities
+    result = run(request)
+    actual = result.native.order_execution
+    leg, = rows(actual.packages, "leg_values")
+    wallets = balances(result)
+    assert wallets[(0, 0)][:2] == (20_000, 0)
+    if later_lots == 2:
+        assert fills(result) == [(30, 100, 2), (30, 102, 2)]
+        assert leg["actual_fill_lots"] == 0
+        assert wallets[(0, 1)][:2] == (0, 2)
+        assert wallets[(1, 0)][:2] == (20_000, 0)
+        assert wallets[(2, 0)][:2] == (19_596, 0)
+        assert "STP_CANCEL_MAKER" not in actual.report_reasons
+    else:
+        assert fills(result) == [(20_000, 100, 2), (20_000, 102, 3)]
+        assert leg["actual_fill_lots"] == 5
+        assert wallets[(0, 1)][:2] == (2, 0)
+        assert wallets[(1, 0)][:2] == (19_494, 0)
+        assert wallets[(2, 0)][:2] == (20_000, 0)
+        assert "STP_CANCEL_MAKER" in actual.report_reasons
+    assert all(wallets[(account, 0)][1] == 0 for account in (0, 1, 2))
+
+
+def test_atomic_package_stp_refuses_before_resource_mutation_at_both_boundaries():
+    from test_events_boundary import assert_raw_guard
+
+    value = grouped_package(3)
+    package = value.order_bundle.package_bundle
+    plan, = package.plans
+    atomic = replace(package, plans=(replace(plan, policy="sim_account_atomic"),))
+    error = "synthetic depth STP cannot combine with atomic package matching"
+    with pytest.raises(ValueError, match=error):
+        replace(value.order_bundle, package_bundle=atomic)
+    object.__setattr__(value.order_bundle, "package_bundle", atomic)
+    assert_raw_guard(value, match=error)

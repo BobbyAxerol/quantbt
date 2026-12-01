@@ -37,11 +37,19 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::InvalidInput("synthetic depth STP account scope"));
         }
-        if self.economic.values().any(|row| matches!(&row.action,
-            CarryActionV1::Order(OrderActionV1::ConfigureFees { .. }
-                | OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigurePackagesControlled { .. })))
-        {
-            return Err(FinancialErrorV1::InvalidInput("synthetic depth STP requires fixed fees and ordinary orders"));
+        for row in self.economic.values() {
+            match &row.action {
+                CarryActionV1::Order(OrderActionV1::ConfigureFees { .. }) => {
+                    return Err(FinancialErrorV1::InvalidInput("synthetic depth STP requires fixed fees"));
+                }
+                CarryActionV1::Order(OrderActionV1::ConfigurePackages(specs)
+                    | OrderActionV1::ConfigurePackagesControlled { specs, .. })
+                    if specs.iter().any(|plan| plan.policy.uses_atomic_execution()) =>
+                {
+                    return Err(FinancialErrorV1::InvalidInput("synthetic depth STP cannot combine with atomic package matching"));
+                }
+                _ => {}
+            }
         }
         Ok(())
     }

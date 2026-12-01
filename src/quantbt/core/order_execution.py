@@ -412,7 +412,10 @@ class OrderExecutionBundle:
             if self.opportunities:
                 raise ValueError("liquidity_bundle cannot mix with legacy opportunities")
             if type(self.liquidity_bundle) is SyntheticDepthStpBundleV1 and self.package_bundle is not None:
-                raise ValueError("synthetic depth STP policy requires the ordinary matching route")
+                from .package_execution import _ATOMIC_POLICIES
+
+                if any(plan.policy in _ATOMIC_POLICIES for plan in self.package_bundle.plans):
+                    raise ValueError("synthetic depth STP cannot combine with atomic package matching")
             liquidity_events = self.liquidity_bundle.events
         _tuple(self.fee_profiles, "fee_profiles", OrderExecutionFeeProfile, 16)
         _tuple(self.definition_events, "definition_events", OrderExecutionDefinition, 4096)

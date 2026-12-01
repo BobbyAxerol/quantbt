@@ -305,9 +305,6 @@ pub(crate) fn merge(
     if let Some(value) = &liquidity_bundle {
         let liquidity = liquidity::spec(&value.getattr("profile")?)?;
         let action = if optional_attr(value, "stp_accounts")?.is_some() {
-            if package_bundle.is_some() {
-                return Err(error("synthetic depth STP policy requires the ordinary matching route"));
-            }
             let accounts = rows(value, "stp_accounts", 256)?.iter().map(|row| {
                 let mode = match row.getattr("mode")?.extract::<&str>()? {
                     "cancel_taker" => SyntheticStpModeV1::CancelTaker,

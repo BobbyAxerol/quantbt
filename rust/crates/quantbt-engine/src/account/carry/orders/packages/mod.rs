@@ -37,14 +37,6 @@ fn actor(locus: AlgorithmLocusV1) -> ActorV1 {
         AlgorithmLocusV1::Native => ActorV1::Native,
     }
 }
-fn atomic(policy: PackagePolicyV1) -> bool {
-    matches!(
-        policy,
-        PackagePolicyV1::SimAccountAtomic
-            | PackagePolicyV1::ModeledNativeSpread
-            | PackagePolicyV1::ModeledRfq
-    )
-}
 fn invalid<T>(reason: &'static str) -> FinancialResult<T> {
     Err(FinancialErrorV1::InvalidInput(reason))
 }

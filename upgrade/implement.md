@@ -62006,9 +62006,14 @@ END-07/R1M-04/05 plus Q121 atomic, joint-risk, leg/carry and affected RI-09/10 c
 **Source checkpoint.** The `/112` source candidate passed 906 cases. Literal
 cash contention, net-of-fee handoff, modeled spread ratio, coherent hedge
 marks and raw package schema refusal are evidenced. The exact FX fixture
-was rebound to its sealed repository copy. Internal allocation,
-joined contention/readback and installed parity remain open before exit.
-[Source receipt](../docs/upgrades/oma/oma-09-source-candidate-112.json)
+was rebound to its sealed repository copy.
+[Initial source receipt](../docs/upgrades/oma/oma-09-source-candidate-112.json)
+The next scope passed 1,031 source cases and two exact predecessor checks
+for the negotiated non-atomic package and grouped STP route. Its shortfall
+preserved the other account's hold and capacity for the later order.
+Internal allocation, joined amend/close sequencing, downstream readback
+and installed parity remain open before exit.
+[Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json)
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.

@@ -191,12 +191,16 @@ class OrderBusinessResponsePlan:
 
 def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]:
     """Additive Packet A requirements shared by direct and envelope ingress."""
-    from .liquidity_execution import MARKET_LIFECYCLE_CAPABILITY
+    from .liquidity_execution import (
+        MARKET_LIFECYCLE_CAPABILITY, PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1,
+    )
     from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
 
     required = set()
     plan = bundle.business_response_plan
     liquidity = bundle.liquidity_bundle
+    if type(liquidity) is SyntheticDepthStpBundleV1 and bundle.package_bundle is not None:
+        required.add(PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY)
     if (
         (liquidity is not None and any(event.kind == "market_halt" for event in liquidity.events))
         or (plan is not None and any(row.outcome == "place_rate_limited" for row in plan.responses))

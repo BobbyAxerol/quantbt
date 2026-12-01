@@ -99,3 +99,30 @@ separate package risk-ingress delta and RI's custody/readback work.
 `packages.rs` composed cleanly in the textual three-way check. A future
 approved composition must recheck its raw and typed schemas and the
 physical package transaction on the exact artifacts.
+
+## Package entries share grouped STP and external capacity
+
+Non-atomic package orders use the same native arrival, reserve and STP
+stages as ordinary orders. Setup now binds package scheduling after the
+synthetic group configuration. The request negotiates
+`order_package_synthetic_depth_stp_v1` for this combination. Atomic
+package matching has a typed refusal at Python and raw native ingress
+until the separate atomic path has a matching group contract.
+
+On the shortfall tape, the package FOK for five lots faced four external
+lots and an own-group maker. It filled zero, preserved the maker's two-lot
+hold and preserved all four external lots for the later, different-group
+order. Its physical buying account stayed at 20,000. With five external
+lots, it filled 2 at 100 and 3 at 102, kept the accounts distinct, and released
+the canceled maker's two lots. The later order had no remaining depth.
+These controls assert physical cash, holds, package leg results and STP
+reasons on each arm. The current native source passed 1,031 cases.
+The exact predecessor refused the combined request at typed negotiation
+and raw ingress and retained the ordinary grouped-STP route. The first
+predecessor control hit the stream fixture's explicit carry requirement
+before negotiation. The corrected test selects the typed native descriptor
+before owner construction. Both original and corrected receipts remain.
+[Exact source, predecessor and cleanup](oma-09-package-stp-source.json)
+
+Joined effective amendments and close sequencing, the internal quote-cap
+case and installed phase parity remain open.
