@@ -920,3 +920,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared modeled quote
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for native recorded single reports, including cumulative confirmations, correction lineage and exact registered retries. Both margin laws reconcile fees, reserves and delayed client receipts. General qualification remains open.
 [Report](NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) and [result](native_predeclared_report_lineage_result.json).
+
+
+### Native predeclared atomic corrections /142
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for pending recorded atomic corrections and the tested individual and joint futures-claim revisions, paid funding, FX and hedged positions. General qualification remains open.
+[Report](NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) and [result](native_predeclared_atomic_corrections_result.json).

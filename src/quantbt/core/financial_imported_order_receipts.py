@@ -73,22 +73,51 @@ def _scheduled_row(row):
             and ((row[1] is None and row[2] is None) or (type(row[1]) is int and type(row[2]) is int)))
 
 
-def _scheduled_recorded_reports(bundle, closing):
-    from .order_recorded import OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2
+def _scheduled_recorded_reports(component, closing):
+    from .order_recorded import (
+        OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1,
+        OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2, recorded_fill_rows,
+    )
 
-    owners = {}
-    for row in bundle.recorded_reports:
-        if type(row) not in (OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2) or row.available_at <= closing:
+    owners, authorities = {}, {}
+    for row in component.order_bundle.recorded_reports:
+        if row.available_at <= closing:
             continue
-        fact = row.operation
-        if fact is None and row.mode == 'cumulative':
-            owners[row.event_id] = row.order_id, None
-        else:
-            if fact is not None and fact.kind == 'correction':
-                fact = fact.replacement
-            if fact is not None and fact.kind == 'position_fill':
-                owners[row.event_id] = row.order_id, fact.payload[0]
+        if type(row) not in (OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2,
+                             OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedCorrectionBatchV1):
+            continue
+        for member in recorded_fill_rows((row,)):
+            operation = member.operation
+            if operation is None:
+                if member.mode == 'cumulative':
+                    owners.setdefault(row.event_id, set()).add((member.order_id, None))
+                continue
+            fact = operation.replacement if operation.kind == 'correction' else operation
+            if fact is None or fact.kind != 'position_fill':
+                continue
+            owner = member.order_id, fact.payload[0]
+            owners.setdefault(row.event_id, set()).add(owner)
+            if type(row) is OrderExecutionRecordedCorrectionBatchV1 and operation.causation_id is not None:
+                authorities[operation.causation_id, operation.operation_id, operation.available_at] = owner
+    if component.product_bundle is not None:
+        for row in component.product_bundle.events:
+            if row.available_at > closing and row.kind == 'authorize_fill_restatement_v3':
+                owner = authorities.get((row.event_id, row.payload[0], row.available_at))
+                if owner is not None:
+                    owners[row.event_id] = {owner}
     return owners
+
+
+def _scheduled_owners(rows):
+    owners = {}
+    for event, order, account in rows:
+        owners.setdefault(event, set()).add((order, account))
+    return owners
+
+
+def _matches_recorded_owners(actual, expected):
+    return actual == expected or (len(actual) == len(expected) == 1
+                                  and all((order, None) in expected for order, _ in actual))
 
 
 def read_order_feedback(result, request, roster=None):
@@ -183,28 +212,35 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     closing = segment.binding.executed.request.closing_ns
     accounts = segment.binding.plan.accounts
     events = {row['event_id']: row for row in clock.events()}
-    scheduled = {row[0] for row in packet.scheduled}
-    require(len(scheduled) == len(packet.scheduled) and scheduled.isdisjoint(events)
+    scheduled = _scheduled_owners(packet.scheduled)
+    require(len(set(packet.scheduled)) == len(packet.scheduled) and scheduled.keys().isdisjoint(events)
             and all((modeled and order is None and account is None)
                     or (order in packet.working and account in accounts) for _, order, account in packet.scheduled),
             'working order scheduled actions changed owner or dispatch state')
-    prior_scheduled = set(predecessor.scheduled) if predecessor is not None else set()
+    prior_scheduled = _scheduled_owners(predecessor.scheduled) if predecessor is not None else {}
+    recorded = _scheduled_recorded_reports(source.component, closing) if scheduled and not modeled else {}
+    for event, owners in scheduled.items():
+        if event in prior_scheduled:
+            require(owners == prior_scheduled[event], 'pending order event changed its inherited owners')
+        elif event in recorded:
+            require(_matches_recorded_owners(owners, recorded[event]), 'pending recorded event changed its physical owners')
+        else:
+            require(len(owners) == 1, 'multiple order owners require one sealed recorded event')
     market = {event for event, order, _ in packet.scheduled if order is None}
     if market:
         original_quotes = {row.event_id for row in source.component.order_bundle.opportunities
                            if row.available_at > closing}
-        require(market <= original_quotes | {event for event, order, _ in prior_scheduled if order is None},
+        require(market <= original_quotes | {event for event, owners in prior_scheduled.items() if (None, None) in owners},
                 'pending opportunity lacks its sealed original market input')
     if segment.predeclared_order_ids:
         original = {row.event_id: row.command for row in source.component.order_bundle.scheduled_commands
                     if row.received_at > closing}
-        recorded = _scheduled_recorded_reports(source.component.order_bundle, closing)
         owners = set()
         for event, order, account in packet.scheduled:
             if event >= 1 << 56:
                 continue
             command = original.get(event)
-            if ((event, order, account) in prior_scheduled or recorded.get(event) in ((order, account), (order, None))
+            if (event in prior_scheduled or event in recorded
                     or command is not None and command.order_id == order
                     and (command.action != 'place' or command.account == account)):
                 owners.add(order)

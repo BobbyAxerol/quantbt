@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native predeclared atomic corrections /142
+
+Rust V6 carries registered atomic recorded corrections and linked futures claim authority. Both margin laws preserve grouped cash and receipt timing, including the tested hedged FX case.
+[Report](NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) and [result](native_predeclared_atomic_corrections_result.json).
+
 ## Native predeclared report lineage /141
 
 Rust V6 carries predeclared cumulative confirmations, linear fills and authorized single corrections or restatements through audited recorded owners. Both margin laws keep receipt clocks, fees and native cash.

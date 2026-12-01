@@ -38,6 +38,12 @@ Transfer keeps the original report and financial operation identities.
 Grouped or batched corrections registered beyond the cutoff still need
 their own detached authority.
 
+The /142 audited recorded stream carries a pending atomic correction
+event and all of its orders through the same sealed boundary. Its
+linked claim-restatement authorizations travel with the batch. The original
+exchange and receipt clocks govern each claim and visible order update.
+Leave all carried rows out of the successor inputs.
+
 A submitted placement whose original exchange-arrival event is still
 pending can transfer before its first order report. The successor keeps
 the submitted phase, command terms and due time. Its original

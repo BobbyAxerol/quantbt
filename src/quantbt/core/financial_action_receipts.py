@@ -62,8 +62,9 @@ class ActionReceipts:
         if self.unknown_pending:
             pending.append('carry:unassigned-future-events')
         if self.terminal_order_feedback is not None:
-            pending.extend(f'order:pending-event:{event}' for event, _, account in self.terminal_order_feedback.scheduled
-                           if account in accounts)
+            events = dict.fromkeys(event for event, _, account in self.terminal_order_feedback.scheduled
+                                   if account in accounts)
+            pending.extend(f'order:pending-event:{event}' for event in events)
         terminal = max(((at, sequence) for account, at, sequence in self.terminal if account in accounts), default=None)
         if self.exit_accounts.isdisjoint(accounts):
             pending.append('orders:no-received-monetary-exit')

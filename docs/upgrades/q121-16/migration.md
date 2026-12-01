@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native predeclared atomic corrections /142
+
+Use paired /142 core and native wheels for registered atomic corrections across a recorded owner cutoff. Omit carried groups, batches and their already registered linked authorizations from the successor request. Keep the original recorded risk/profile and provide only new inputs.
+[Report](NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) and [result](native_predeclared_atomic_corrections_result.json).
+
 ## Native predeclared report lineage /141
 
 Use paired /141 core and native wheels for inherited individual recorded corrections and cumulative confirmations. Omit the reports already registered and carried by the imported prefix. The successor schedules them at their original availability even when the execution being corrected precedes the cutoff.

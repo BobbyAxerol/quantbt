@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native predeclared atomic corrections /142
+
+The /142 pair qualifies pending recorded atomic groups, multi-order batches, linked futures claim authorizations and cold restore. General execution and outcome remain open.
+[Report](NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) and [result](native_predeclared_atomic_corrections_result.json).
+
 ## Native predeclared report lineage /141
 
 The /141 pair qualifies individual registered incremental and cumulative reports and corrective lineage. The cold pooled-cross case crosses two detached boundaries. General execution and outcome remain open.
