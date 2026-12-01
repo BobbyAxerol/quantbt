@@ -71712,6 +71712,19 @@ rehashes 222 paths and leaves zero scratch. Q121 `fac95c0` and OMA
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p12-installed-physical-depth-policy-138"></a>
+**Phase 12 /138 installed physical drawdown policy.** Steps 56–57
+qualify `954536f02c93` with one changed APF core module and the
+same Q121 `/138` producer. The exact offline wheels match bytes.
+Source and both installed roles each pass 287 cases, including the
+three strict-mode funding controls and two serializer controls.
+Four current and predecessor native pairings preserve all prior
+dispositions and 12 expiry authority omissions. Q121 owns expiry
+adoption and RI owns the consumer. Cleanup rehashes 73 inputs,
+reclaims 298,184,704 tmpfs bytes and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
