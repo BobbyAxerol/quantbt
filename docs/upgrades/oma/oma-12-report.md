@@ -1535,6 +1535,14 @@ confirms that the OMA and RI reporting tips do not contain their detached
 or isolated runtime candidates. The merge inputs need both runtime and
 reporting refs. This comparison did not create a successor commit.
 
+At the final workspace check, the separate
+`integration/q121-ri-oma-convergence` worktree was staging `e76a513`
+on `/147 fdefea7`. Git reported both exact merge inputs and zero unmerged
+paths. The observable `HEAD` was still `/147`. That staged merge covers
+the partial `/145` composition and establishes the working base for the
+remaining OMA and RI review. Use the committed convergence tree and its
+new artifacts for integrated qualification.
+
 1. Obtain a single local integration approval naming the Q121 source,
    the OMA runtime and reporting refs, and the RI reader source and evidence
    refs. Use `e76a513` as the verified guard and integration reference.

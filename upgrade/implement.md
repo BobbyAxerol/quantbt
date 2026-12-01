@@ -63045,6 +63045,8 @@ and has six source conflicts for full OMA candidate `4b5be4d`. Keep the
 Q121 expiry-guard adoption, RI signed native cash and remaining OMA,
 Q121 and RI owner gates open. The next decision is exact local successor
 approval, followed by affected integrated tests and artifact certification.
+The existing `integration/q121-ri-oma-convergence` worktree was staging
+`e76a513` on `/147` at the last read-only check.
 Promote to `dev` for the approved RC only after that exit. The final
 `main` native-first release follows the protected release procedure.
 [Three-branch remaining work and release order](../docs/upgrades/oma/oma-12-report.md#three-branch-integration-and-release-readiness)
