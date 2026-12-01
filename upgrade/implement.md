@@ -64413,6 +64413,21 @@ Phase 2 metadata continuity can proceed under the existing approval.
 [Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.json)
 
+<a id="ri-full-closure-p01-bindings-135"></a>
+**Phase 1 /135 exact guide rebind.** Steps 1–5 map all 31 guide
+operations, 40 V1.1 rows and A01–A16 to 47 definitions in 29
+modules on candidate `60efc360fb41`. All three artifact roles
+retain the 281-case roster. Four additional reader controls pass
+in each role, restoring the 12 distinct regressions across 13
+findings. Q121's direct wheel retains four A04 neighboring
+correction/receipt controls. The A01/A04/A06 originals, final
+`INT-02` and `V11-01`, and 29 signoffs remain open. Cleanup
+rehashes 65 paths, retains all verifier nonpasses and leaves zero
+scratch. Q121 owns execution. RI owns the guide binding and
+consumer controls. The Q121–RI plan preview remains clean.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
