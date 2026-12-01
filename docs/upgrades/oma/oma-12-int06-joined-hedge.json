@@ -1,0 +1,466 @@
+{
+  "approved_q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "approved_ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+  "artifact_pins": {
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cases_sha256": "58e4c5727857a9ed3a00df008ed978c597cca1158efc9d48239494b2edbc9999",
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 12947161088,
+      "inodes": 5618306
+    },
+    "available_before": {
+      "bytes": 12805537792,
+      "inodes": 5614729
+    },
+    "host_pids_checked": 173,
+    "observed_free_bytes_delta": 141623296,
+    "observed_free_inodes_delta": 3577,
+    "protected_files": 49,
+    "retained_allocated_bytes": 1241088,
+    "scratch_absent": true
+  },
+  "earlier_nonpass": {
+    "cleanup": {
+      "active_owners": [],
+      "available_after": {
+        "bytes": 12994756608,
+        "inodes": 5618358
+      },
+      "available_before": {
+        "bytes": 12853161984,
+        "inodes": 5614787
+      },
+      "host_pids_checked": 172,
+      "observed_free_bytes_delta": 141594624,
+      "observed_free_inodes_delta": 3571,
+      "protected_files": 26,
+      "retained_allocated_bytes": 61440,
+      "scratch_absent": true
+    },
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "A38 used the nonexistent carry.funding_entitlements section. A39 uses the registered carry.entitlements audit page with the same tape.",
+    "retained": {
+      "admission.json": {
+        "bytes": 6998,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/admission.json",
+        "sha256": "a1630c0702816a1254001520c090bd0a3b977dc84385a15d971e4cad54ce8391"
+      },
+      "cleanup.json": {
+        "bytes": 5476,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/cleanup.json",
+        "sha256": "14188c3ff52a000efda5b778e1ad2c3174d9361b87b602f394470aa295a34100"
+      },
+      "cleanup.py": {
+        "bytes": 3163,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/cleanup.py",
+        "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+      },
+      "direct-install.log": {
+        "bytes": 461,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/direct-install.log",
+        "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+      },
+      "direct-install.time": {
+        "bytes": 11,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/direct-install.time",
+        "sha256": "7d3622d065bbe3640f808b15398ca9ace2219ddb18691b23db085cb74531c756"
+      },
+      "int06-direct.log": {
+        "bytes": 988,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/int06-direct.log",
+        "sha256": "ac8371473c04ba85811ccca4815ed81c6f1fa23b369929f0a66aa324e536052f"
+      },
+      "int06-direct.time": {
+        "bytes": 50,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/int06-direct.time",
+        "sha256": "6a33b9ab7b5e334e33c40395c8bad0d4658e651fc3cb18395f0d167cf9cf3807"
+      },
+      "journal.jsonl": {
+        "bytes": 3546,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/journal.jsonl",
+        "sha256": "8ed1c5efc1ce2d4db5d8cb45d96794aaf7765c4f4b52c5c18517195ae0d80d6d"
+      },
+      "probe.py": {
+        "bytes": 5440,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/probe.py",
+        "sha256": "027867f3ed72a153bc2d5b96f2bc9fb9f5032d2e2e7e96a72f33ddb86819f691"
+      },
+      "rebuilt-install.log": {
+        "bytes": 468,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/rebuilt-install.log",
+        "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+      },
+      "rebuilt-install.time": {
+        "bytes": 11,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/rebuilt-install.time",
+        "sha256": "0101c81bbbf2de04b1b5921318b1d248c6af867c2043022e651e848c58b14fc7"
+      },
+      "run.py": {
+        "bytes": 3825,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/run.py",
+        "sha256": "d478aaebaa654b17e03702e7f1cfd80cd7b9a70c64614a8c339a1c4bb27c8608"
+      },
+      "source-install.log": {
+        "bytes": 251,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/source-install.log",
+        "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+      },
+      "source-install.time": {
+        "bytes": 11,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-38/source-install.time",
+        "sha256": "108999f73a13c8332886014ec81102e872bf2fd1055fd26a4790493808c350f8"
+      }
+    },
+    "status": "FAIL_HARNESS_AUDIT_SECTION"
+  },
+  "expectations_frozen_before_execution": "One gross 30,000-lot spot fill precedes a derivative hedge. Funding entitlement at 21 uses the actual -20,000 lots, not the requested 100,000 or the late 5,000 fill at 22. Payment amount at 23 is +20,000 quote counts with client receipt 26. Base fee 300 counts reduces actual spot exposure and completed hedge to 29,700 lots. Quote fee 3,000 quote counts reduces cash but preserves 30,000 base and hedge lots. Pending cancellation at 20 remains until 24, and new hedge only after the receipt. Compare full native account, fees, reports, package and clocks and retain negative cases.",
+  "fixtures": {
+    "src/quantbt/core/carry.py": "df21aa214d875675cd51b79df857894f7f8a3532cc68175e87ae2f4d498c556c",
+    "src/quantbt/core/financial_audit.py": "7fba195c0f21d55daa8128c911e98475059d033174aa6415c95b5c8267cbea1e",
+    "tests/packages_q12111/test_public_financial_packages.py": "e9398506ecaed15122e3c854001fb2fa133028eff7413d70a34936c48cc01693",
+    "tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208"
+  },
+  "guide_id": "OMA:INT-06",
+  "limits": [
+    "The joined synthetic fixture uses the existing native modeled policy and public audit APIs. Funding booked at 23 is observed in the ledger; the funding event's received_at=26 is a declared input. Separate observed order cancellation and fill reports give the tested client frontiers.",
+    "Account-effective venue authority, actual external fees/funding, broader product modes, a durable continuation for this joined fixture and independent review retain their own scope."
+  ],
+  "normalized_case_receipt": {
+    "bytes": 13626,
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/verified.json",
+    "sha256": "f3819a2f3b6e97fbe0aeaeee8f066736f433b755293f66a2a1e94fea9f79f950"
+  },
+  "owner": "OMA-05/07/09 and Q121 package/account",
+  "resources": {
+    "commands_wall_seconds": 30.08,
+    "peak_rss_bytes": 215920640,
+    "peak_scratch_bytes": 141619200,
+    "reserve_bytes": 5368709120,
+    "rss_limit_bytes": 1073741824,
+    "scratch_limit_bytes": 402653184,
+    "wall_per_subprocess_seconds": 120,
+    "workers": 1
+  },
+  "retained": {
+    "admission.json": {
+      "bytes": 9231,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/admission.json",
+      "sha256": "69af5d8b0e0767f9c898ef82f914d4d2d28d4d44abbeea3e60ec83afa5c7c123"
+    },
+    "cleanup.json": {
+      "bytes": 9170,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/cleanup.json",
+      "sha256": "61723c8b9e2fb974d50eb29d2b10a8a8e9ef66051e295b2d3a3e7e605c11fb41"
+    },
+    "cleanup.py": {
+      "bytes": 3163,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/cleanup.py",
+      "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+    },
+    "direct-install.log": {
+      "bytes": 461,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/direct-install.log",
+      "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+    },
+    "direct-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/direct-install.time",
+      "sha256": "564ce779e8237ca76da6cb50624239279c1720a29df9270439f296fef196bdd8"
+    },
+    "direct.json": {
+      "bytes": 373248,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/direct.json",
+      "sha256": "ef0124a56b90e536e24c39f08b05d7ff0988b3ea8bc61caa1af83320c6738769"
+    },
+    "int06-direct.log": {
+      "bytes": 40,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-direct.log",
+      "sha256": "2644170c89bde731d86661e36cbacdbbe2b8927e2757cc280c35b3d2d1177203"
+    },
+    "int06-direct.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-direct.time",
+      "sha256": "284bb889f215056a7615b2d2f8dcd6306996850f034f6079db934f57ad9e2a9d"
+    },
+    "int06-rebuilt.log": {
+      "bytes": 41,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-rebuilt.log",
+      "sha256": "6bac9a08f586be32a126e937fc738f0eb4318218e2ffc1f8298add208939e6f5"
+    },
+    "int06-rebuilt.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-rebuilt.time",
+      "sha256": "4866e8b865be0f964a00517cecfc8c62b44f3ec0369177c651008e71f47435f5"
+    },
+    "int06-source.log": {
+      "bytes": 40,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-source.log",
+      "sha256": "893f4ecc589e705b85bafc870c78c9e9809aae5358f14c5b482603f9622c261e"
+    },
+    "int06-source.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/int06-source.time",
+      "sha256": "72a29b469cb2eaca015695fb993bb219eb51de4d4b5675242b6f281348b9ccac"
+    },
+    "journal.jsonl": {
+      "bytes": 5609,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/journal.jsonl",
+      "sha256": "13877b08561d8b5cdeb6dd94a5b96a479d48cdea476bb4d80c49dc34810c899f"
+    },
+    "probe.py": {
+      "bytes": 5432,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/probe.py",
+      "sha256": "5123ffcddff85894955d057092830098be3eadd1762910ef3c34477acfdda72d"
+    },
+    "rebuilt-install.log": {
+      "bytes": 468,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/rebuilt-install.log",
+      "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+    },
+    "rebuilt-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/rebuilt-install.time",
+      "sha256": "6b89fc24844de308132299dac916d5412bf41d4d4a8601f370b0a6d14127cf3e"
+    },
+    "rebuilt.json": {
+      "bytes": 373249,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/rebuilt.json",
+      "sha256": "059a2e3e1745ead550aa5523c04773b778b6a50fed6c86a7308a57747539c7c9"
+    },
+    "run.py": {
+      "bytes": 3825,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/run.py",
+      "sha256": "d478aaebaa654b17e03702e7f1cfd80cd7b9a70c64614a8c339a1c4bb27c8608"
+    },
+    "source-install.log": {
+      "bytes": 251,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/source-install.log",
+      "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+    },
+    "source-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/source-install.time",
+      "sha256": "2a56c6e9f9967f2c935f6d22042444a9048b92eb425ee1e6e52abced7f849ead"
+    },
+    "source.json": {
+      "bytes": 373248,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/source.json",
+      "sha256": "3f29e3623599cb4be6afa606d5bf1c72e5054d8943d69d1585334dab84f47161"
+    },
+    "verified.json": {
+      "bytes": 13626,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/verified.json",
+      "sha256": "f3819a2f3b6e97fbe0aeaeee8f066736f433b755293f66a2a1e94fea9f79f950"
+    },
+    "verify.py": {
+      "bytes": 7518,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/verify.py",
+      "sha256": "47d48cb10ae3bf54275008ae6c443d930fb712a00fa9efee05c9767ff2b2c555"
+    }
+  },
+  "roles": {
+    "direct": {
+      "cases": 26,
+      "origins": 290,
+      "raw": {
+        "bytes": 373248,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/direct.json",
+        "sha256": "ef0124a56b90e536e24c39f08b05d7ff0988b3ea8bc61caa1af83320c6738769"
+      }
+    },
+    "rebuilt": {
+      "cases": 26,
+      "origins": 290,
+      "raw": {
+        "bytes": 373249,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/rebuilt.json",
+        "sha256": "059a2e3e1745ead550aa5523c04773b778b6a50fed6c86a7308a57747539c7c9"
+      }
+    },
+    "source": {
+      "cases": 26,
+      "origins": 290,
+      "raw": {
+        "bytes": 373248,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-39/source.json",
+        "sha256": "3f29e3623599cb4be6afa606d5bf1c72e5054d8943d69d1585334dab84f47161"
+      }
+    }
+  },
+  "route": "QuantBTEndpoint.event_driven(input_mode='orders', backend='rust', profile='audit', accounting_backend='native_currency_v1').simulate",
+  "schema": "quantbt.oma.phase12.int06-joined-hedge-receipt.v1",
+  "scope": "OMA:INT-06 and OMA-12/W1/W7. Existing modeled Q121 package hedge with one same-account base/quote spot fee and native derivative funding on exact OMA-12.",
+  "selected_observations": {
+    "base_fee_before_late_receipt": {
+      "actual_hedge_lots": -25000,
+      "actual_residual_base": 0.47,
+      "available_quote_count": 220000,
+      "booked_funding_count": 20000,
+      "fee_debits": [
+        [
+          1,
+          300
+        ]
+      ],
+      "first_order_pending": "Cancel",
+      "first_order_working": 4700,
+      "funding_entitlement_lots": -20000,
+      "known_residual_base": 0.97,
+      "replacement_order_working": null,
+      "reserved_quote_count": 700000,
+      "spot_native_count": 29700
+    },
+    "base_fee_on_cancel_effect": {
+      "actual_hedge_lots": -25000,
+      "actual_residual_base": 0.47,
+      "available_quote_count": 220000,
+      "booked_funding_count": 20000,
+      "fee_debits": [
+        [
+          1,
+          300
+        ]
+      ],
+      "first_order_pending": "None",
+      "first_order_working": 0,
+      "funding_entitlement_lots": -20000,
+      "known_residual_base": 0.47,
+      "replacement_order_working": null,
+      "reserved_quote_count": 700000,
+      "spot_native_count": 29700
+    },
+    "base_fee_on_cancel_receipt_and_replacement": {
+      "actual_hedge_lots": -25000,
+      "actual_residual_base": 0.47,
+      "available_quote_count": 220000,
+      "booked_funding_count": 20000,
+      "fee_debits": [
+        [
+          1,
+          300
+        ]
+      ],
+      "first_order_pending": "None",
+      "first_order_working": 0,
+      "funding_entitlement_lots": -20000,
+      "known_residual_base": 0.47,
+      "replacement_order_working": 4700,
+      "reserved_quote_count": 700000,
+      "spot_native_count": 29700
+    },
+    "base_fee_on_replacement_fill": {
+      "actual_hedge_lots": -29700,
+      "actual_residual_base": 0.0,
+      "available_quote_count": 220000,
+      "booked_funding_count": 20000,
+      "fee_debits": [
+        [
+          1,
+          300
+        ]
+      ],
+      "first_order_pending": "None",
+      "first_order_working": 0,
+      "funding_entitlement_lots": -20000,
+      "known_residual_base": 0.47,
+      "replacement_order_working": 0,
+      "reserved_quote_count": 700000,
+      "spot_native_count": 29700
+    },
+    "cancel_report": [
+      24,
+      24,
+      26
+    ],
+    "final_by_fee_role": {
+      "base_fee": {
+        "actual_hedge_lots": -29700,
+        "actual_residual_base": 0.0,
+        "available_quote_count": 920000,
+        "booked_funding_count": 20000,
+        "fee_debits": [
+          [
+            1,
+            300
+          ]
+        ],
+        "first_order_pending": "None",
+        "first_order_working": 0,
+        "funding_entitlement_lots": -20000,
+        "known_residual_base": 0.0,
+        "replacement_order_working": 0,
+        "reserved_quote_count": 0,
+        "spot_native_count": 29700
+      },
+      "none": {
+        "actual_hedge_lots": -30000,
+        "actual_residual_base": 0.0,
+        "available_quote_count": 920000,
+        "booked_funding_count": 20000,
+        "fee_debits": [],
+        "first_order_pending": "None",
+        "first_order_working": 0,
+        "funding_entitlement_lots": -20000,
+        "known_residual_base": 0.0,
+        "replacement_order_working": 0,
+        "reserved_quote_count": 0,
+        "spot_native_count": 30000
+      },
+      "quote_fee": {
+        "actual_hedge_lots": -30000,
+        "actual_residual_base": 0.0,
+        "available_quote_count": 917000,
+        "booked_funding_count": 20000,
+        "fee_debits": [
+          [
+            0,
+            3000
+          ]
+        ],
+        "first_order_pending": "None",
+        "first_order_working": 0,
+        "funding_entitlement_lots": -20000,
+        "known_residual_base": 0.0,
+        "replacement_order_working": 0,
+        "reserved_quote_count": 0,
+        "spot_native_count": 30000
+      }
+    },
+    "funding_cash_booked_ns": 23,
+    "funding_source_input_received_ns": 26,
+    "future_control": {
+      "doubled_payment_quote_count": 40000,
+      "same_prefix_before_funding": true
+    },
+    "late_fill_report": [
+      22,
+      22,
+      24
+    ],
+    "replacement_acceptance": [
+      26,
+      26,
+      28
+    ],
+    "replacement_fill": [
+      28,
+      28,
+      30
+    ]
+  },
+  "status": "PASS_JOINED_SYNTHETIC_NATIVE_ACCOUNT",
+  "utc": "2026-12-01T05:40:27.236286+00:00"
+}

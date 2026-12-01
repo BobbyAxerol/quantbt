@@ -4326,12 +4326,12 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-int06-joined-hedge.json",
       "expected": "actual delta/entitlement and remaining commitments; 05/07/09",
       "guide": "OMA:INT-06",
       "guide_line": 1684,
-      "limit_or_closing_test": "The hedge cancel/replace, fee-currency and funding receipt arms pass separately. Their joined trace remains open.",
-      "local_status": "CLOSING_TEST_OPEN",
+      "limit_or_closing_test": "The joined synthetic fixture passes on all three exact roles. Funding uses the 20,000 actual short lots at entitlement. Base and quote fees give different cash and replacement hedge sizes, and the late fill, cancel-effect and cancel-receipt clocks remain distinct. Dated venue profile and independent review gates remain open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA-05/07/09 and Q121 package/account",
       "scenario": "Hedge pending cancel × partial leg × fee currency × funding",
       "tests": [

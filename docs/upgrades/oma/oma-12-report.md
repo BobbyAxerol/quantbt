@@ -483,3 +483,31 @@ retain their closing tests. Cleanup verified 45 protected paths and
 observed 141,623,296 bytes and 3,578 inodes returned.
 [188 requirement dispositions](oma-12-acceptance-register.json) ·
 [Inherited roster, exact node IDs and cleanup receipt](oma-12-inherited-regression.json)
+
+## INT-06 joined hedge, fees and funding
+
+The public native package route passes 26 joined cases on each exact source,
+direct wheel and sdist-built wheel role. The fixture uses three fee choices,
+eight cutoffs and two funding-rate controls. All roles preserve the same
+native account, order, fee, entitlement and package trace. An independent
+oracle checks the literal lot and currency counts and actual versus
+client-known exposure.
+
+The spot leg fills 30,000 lots. The base fee debits 300 base counts and the
+completed hedge carries 29,700 lots. The quote fee debits 3,000 quote
+counts and the completed hedge carries 30,000 lots. The funding entitlement
+retains the 20,000 actual short lots at time 21. The extra 5,000 lots fill
+at 22 and reach the client at 24. Funding books 20,000 quote counts once at
+23. The funding input declares receipt at 26. The order cancel becomes
+effective at 24 and reaches the client at 26. Only then can the package
+submit a replacement for the appropriate 4,700 or 5,000 lots. It can fill
+at 28 and reach the client at 30.
+
+Doubling the future funding rate leaves the time-22 trace unchanged and
+doubles the booked payment. The first harness run queried the wrong audit
+section and is retained with its cleanup receipt. The accepted run uses
+the registered entitlement section. Cleanup verified 49 protected paths
+and observed 141,623,296 bytes and 3,577 inodes returned. This is scoped
+synthetic evidence for INT-06. Durable continuation of this exact fixture,
+venue authority and independent review retain their own scope.
+[Joined trace, literal oracle and cleanup](oma-12-int06-joined-hedge.json)

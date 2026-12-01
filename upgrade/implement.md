@@ -62581,6 +62581,20 @@ Cleanup verified 45 protected paths and observed 141,623,296 bytes freed.
 [Inherited exact regression receipt](../docs/upgrades/oma/oma-12-inherited-regression.json) ·
 [Complete guide disposition register](../docs/upgrades/oma/oma-12-acceptance-register.json)
 
+**INT-06 joined modeled hedge.** Twenty-six cases pass on each exact role.
+The public native package retains actual spot and hedge fills together
+with base/quote fees, remaining working lots and funding entitlement.
+The base-fee arm hedges 29,700 lots. The quote-fee arm hedges 30,000 lots.
+The entitlement uses the 20,000 actual short lots at time 21 and books
+20,000 quote counts at 23. The late 5,000-lot fill reaches the client at
+24. Cancel takes effect at 24 and receipt at 26 permits replacement
+sizing. The doubled-rate arm preserves the before-funding prefix and pays
+twice the original count. Keep the nonpassing audit-page query and original
+traces. Cleanup verified 49 protected paths and returned 141,623,296
+observed free bytes. Venue-profile authority and reviewer acceptance remain
+open.
+[Joined hedge, cash and timing evidence](../docs/upgrades/oma/oma-12-int06-joined-hedge.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.
