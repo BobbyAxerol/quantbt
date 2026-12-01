@@ -270,7 +270,7 @@ class _OwnedSpotPackagePlan:
     def validate_request(self, request):
         from .financial_execution_binding import _component
         from .order_execution import OrderExecutionBundle
-        from .package_execution import PackageExecutionBundle, PackageTrade
+        from .package_execution import PackageExecutionBundle, PackageExecutionBundleV3, PackageTrade
 
         self.__post_init__()
         component, _ = _component(request)
@@ -287,8 +287,9 @@ class _OwnedSpotPackagePlan:
                  and all(currency.principal_limit == 0 for currency in component.currencies),
                  'V4 requires opening cash in the reporting currency')
         bundle = component.order_bundle
-        _require(type(bundle) is OrderExecutionBundle and type(bundle.package_bundle) is PackageExecutionBundle,
-                 'V4 requires an explicit native package bundle V1')
+        _require(type(bundle) is OrderExecutionBundle
+                 and type(bundle.package_bundle) in (PackageExecutionBundle, PackageExecutionBundleV3),
+                 'V4 requires an explicit native package bundle V1 or cash-budget V3')
         packages = bundle.package_bundle
         _require(not (bundle.algorithm_bundle or bundle.liquidity_bundle or bundle.initial_risk
                       or bundle.risk_observation_plan or bundle.business_response_plan

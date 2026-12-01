@@ -195,8 +195,11 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
         MARKET_LIFECYCLE_CAPABILITY, PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1,
     )
     from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
+    from .package_execution import PACKAGE_CASH_BUDGET_CAPABILITY, PackageExecutionBundleV3
 
     required = set()
+    if type(bundle.package_bundle) is PackageExecutionBundleV3:
+        required.add(PACKAGE_CASH_BUDGET_CAPABILITY)
     plan = bundle.business_response_plan
     liquidity = bundle.liquidity_bundle
     if type(liquidity) is SyntheticDepthStpBundleV1 and bundle.package_bundle is not None:

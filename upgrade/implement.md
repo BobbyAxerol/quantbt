@@ -62013,8 +62013,12 @@ for the negotiated non-atomic package and grouped STP route. Its shortfall
 preserved the other account's hold and capacity for the later order.
 Separate witnesses passed for effective amendment ordering and cold
 continuation with the package arrival pending, bringing the affected
-source roster to 1,057. Internal allocation, joined position-close
-sequencing, downstream readback and installed parity remain open.
+source roster to 1,057. Internal cash allocation passed its literal
+50,000/100,000, shared hold/effective cancel, and owned-package
+readback controls on the next 1,074-case source candidate.
+[Cash budget receipt](../docs/upgrades/oma/oma-09-cash-budget-source.json).
+Joined position-close sequencing, remaining eligible consumer checks
+and installed parity remain open.
 [Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json) ·
 [Amend and restore](../docs/upgrades/oma/oma-09-package-stp-continuation-source.json)
 

@@ -104,6 +104,14 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureCloseAll(specs) => self.configure_close_all(event, specs)?,
             OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,
             OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
+            OrderActionV1::ConfigurePackagesBudgeted { specs, budgets } => {
+                use crate::orders::packages_v1::{PACKAGE_SETUP_EVENT_ID, validate_package_cash_budgets};
+                if event.event_id != PACKAGE_SETUP_EVENT_ID {
+                    return Err(FinancialErrorV1::InvalidInput("package cash budget setup identity"));
+                }
+                validate_package_cash_budgets(specs, budgets, self.account.plan.currencies.len())?;
+                self.configure_packages(event, specs)?;
+            }
             OrderActionV1::ConfigurePackageParentControls(commands) => self.configure_package_parent_controls(commands)?,
             OrderActionV1::ConfigurePackagesControlled {specs,commands} => {
                 let mut workspace=self.checkpoint()?;

@@ -111,7 +111,8 @@ impl CarrySessionV1 {
             match &row.action {
                 CarryActionV1::Order(OrderActionV1::Submit(command)) => check_external(&state, command)?,
                 CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)
-                    | OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigureLiquidity(_)
+                    | OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigurePackagesBudgeted { .. }
+                    | OrderActionV1::ConfigureLiquidity(_)
                     | OrderActionV1::ConfigureBusinessResponses(_) | OrderActionV1::ObservedReport { .. }
                     | OrderActionV1::ObservedCorrectionGroup(_)) =>
                     return invalid("bar controller incompatible future execution authority"),
@@ -143,7 +144,7 @@ impl CarrySessionV1 {
         let Some(state) = &self.bar_controller else { return Ok(()); };
         match action {
             OrderActionV1::ConfigureAlgorithms(_) | OrderActionV1::ConfigurePackages(_)
-            | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::ConfigurePackageParentControls(_)
+            | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::ConfigurePackagesBudgeted { .. } | OrderActionV1::ConfigurePackageParentControls(_)
             | OrderActionV1::ConfigureLiquidity(_) | OrderActionV1::ConfigureBusinessResponses(_)
             | OrderActionV1::ObservedReport { .. } | OrderActionV1::ObservedCorrectionGroup(_) =>
                 invalid("bar controller exclusive modeled execution authority"),

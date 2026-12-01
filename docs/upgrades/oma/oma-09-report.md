@@ -143,3 +143,42 @@ including the existing ordinary margin chronology, with the unchanged
 STP native artifact. The joined position-close and portfolio allocation
 controls, downstream readback and the phase installed exit remain open.
 [Amend, restore and cleanup evidence](oma-09-package-stp-continuation-source.json)
+
+## Internal allocation and owned-package readback
+
+`PackageExecutionBundleV3` negotiates `order_package_cash_budget_v1`.
+Each `PackageCashBudgetV1` binds an independent scope ID, physical account,
+native currency quantum, maximum count and explicit package membership.
+A package can belong to its book and portfolio scopes. Admission checks
+every applicable ceiling after the physical order reservation preview.
+Committed package order cash and the live holds from the financial
+journal are the resource basis. Cancel submissions leave the hold in
+place through the effective clock. A virtual cap creates no wallet
+credit, entitlement to a fill, or share of a different account's funds.
+Atomic package orders retain the established unbudgeted contract.
+The cash ceiling measures cash consumed by order execution and held for
+working orders. Margin, collateral, direct financial legs and custody
+continue to use their existing authorities.
+
+With 100,000 quote counts available, three simultaneous proposals needed
+30,000, 30,000 and 20,000. The uncapped control filled all three. A 50,000
+ceiling held 30,000 plus 20,000 and refused the middle proposal as
+`PACKAGE_INTERNAL_CASH_LIMIT`. Native funds failure has a separate
+reason. On the cancellation tape the first package spent 10,000 and
+held 30,000, so a further 12,000 was refused at 8. Cancellation took
+effect at 9 and the next 12,000 order filled. The physical wallet
+ended at 78,000 with zero held. A nested 30,000 book ceiling and 50,000
+portfolio ceiling both affected the declared members, with one
+physical wallet.
+
+The existing owned-spot authority now binds this package variant while
+preserving its account and receipt restrictions. Its two-package
+fixture retained the denied package without a fabricated fill or
+outcome. One completed action reported 18 net, two allocated fee counts
+and terminal receipt at 18. The shared physical wallet ended at 2,018
+and readback preserved the closed-action count of one.
+
+The exact source roster passed 1,074 cases. The predecessor refused
+V3 at both typed negotiation and raw ingress and executed the uncapped
+control. Build, runtime and both cleanup receipts remain pinned.
+[Internal allocation and readback receipt](oma-09-cash-budget-source.json)

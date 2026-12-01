@@ -21,7 +21,6 @@ mod parent;
 use contracts::{hedge_binding, reservations, validate};
 use input_guards::risk_shape;
 
-const PACKAGE_SETUP_ID: u64 = SETUP_ID + (1 << 52);
 
 fn currency(
     row: &Bound<'_, PyAny>,
@@ -432,7 +431,7 @@ fn external(
         }
         event.causes.push(cause);
     }
-    event.causes.push(PACKAGE_SETUP_ID);
+    event.causes.push(PACKAGE_SETUP_EVENT_ID);
     Ok(event)
 }
 
@@ -462,7 +461,7 @@ pub(super) fn merge(
     added: &mut Vec<CarryEventV1>,
 ) -> PyResult<()> {
     let version = unsigned(bundle, "schema_version")?;
-    if !matches!(version, 1 | 2) || native.admission != FinancialAdmissionV1::ModelProposal {
+    if !matches!(version, 1..=3) || native.admission != FinancialAdmissionV1::ModelProposal {
         return Err(error("package schema/model-proposal admission"));
     }
     let controls = if version == 2 {
@@ -489,6 +488,40 @@ pub(super) fn merge(
         }
         None
     };
+    let budgets = if version == 3 {
+        let module = bundle.py().import("quantbt.core.package_execution")?;
+        if !bundle.get_type().is(&module.getattr("PackageExecutionBundleV3")?) {
+            return Err(error("package schema 3 requires exact PackageExecutionBundleV3"));
+        }
+        let budget_class = module.getattr("PackageCashBudgetV1")?;
+        let mut budgets = Vec::new();
+        for row in rows(bundle, "cash_budgets", 64)?.iter() {
+            if !row.get_type().is(&budget_class) {
+                return Err(error("package cash_budgets requires exact PackageCashBudgetV1"));
+            }
+            let package_ids = rows(&row, "package_ids", 64)?.iter()
+                .map(|id| {
+                    if !id.is_exact_instance_of::<PyInt>() {
+                        return Err(error("cash budget package_id must be an exact integer"));
+                    }
+                    id.extract::<u64>()
+                })
+                .collect::<PyResult<_>>()?;
+            budgets.push(PackageCashBudgetV1 {
+                scope_id: bounded(&row, "scope_id", 1, u64::MAX)?,
+                account: physical(signed(&row, "account")?)?,
+                currency: currency(&row, "currency", native)?,
+                maximum_count: signed(&row, "maximum_count")?,
+                package_ids,
+            });
+        }
+        Some(budgets)
+    } else {
+        if optional_attr(bundle, "cash_budgets")?.is_some() {
+            return Err(error("package cash_budgets requires schema 3"));
+        }
+        None
+    };
     let plan_rows = rows(bundle, "plans", 64)?;
     if plan_rows.is_empty() {
         return Err(error("package plans must be nonempty"));
@@ -508,6 +541,10 @@ pub(super) fn merge(
             CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp { .. })))
     {
         return Err(error("synthetic depth STP cannot combine with atomic package matching"));
+    }
+    if let Some(ref budgets) = budgets {
+        validate_package_cash_budgets(&specs, budgets, native.plan.currencies.len())
+            .map_err(error)?;
     }
     reservations(&specs, scheduled, added)?;
     let quotes = rows(bundle, "quotes", 100_000)?;
@@ -589,11 +626,15 @@ pub(super) fn merge(
         )?);
     }
     let action=if let Some(ref component)=controls {
-        let commands=parent::merge(component,&specs,native,started_at,limits,&mut events,PACKAGE_SETUP_ID)?;
+        let commands=parent::merge(component,&specs,native,started_at,limits,&mut events,PACKAGE_SETUP_EVENT_ID)?;
         OrderActionV1::ConfigurePackagesControlled {specs,commands}
-    } else {OrderActionV1::ConfigurePackages(specs)};
+    } else if let Some(budgets) = budgets {
+        OrderActionV1::ConfigurePackagesBudgeted { specs, budgets }
+    } else {
+        OrderActionV1::ConfigurePackages(specs)
+    };
     let mut setup = super::internal(
-        PACKAGE_SETUP_ID,
+        PACKAGE_SETUP_EVENT_ID,
         started_at,
         action,
     );
@@ -603,7 +644,7 @@ pub(super) fn merge(
         .map(|event| event.event_id)
         .collect();
     for event in added.iter_mut().filter(|event| !configuration(event)) {
-        event.causes.push(PACKAGE_SETUP_ID);
+        event.causes.push(PACKAGE_SETUP_EVENT_ID);
     }
     added.push(setup);
     added.extend(events);

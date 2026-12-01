@@ -43,7 +43,8 @@ impl CarrySessionV1 {
                     return Err(FinancialErrorV1::InvalidInput("synthetic depth STP requires fixed fees"));
                 }
                 CarryActionV1::Order(OrderActionV1::ConfigurePackages(specs)
-                    | OrderActionV1::ConfigurePackagesControlled { specs, .. })
+                    | OrderActionV1::ConfigurePackagesControlled { specs, .. }
+                    | OrderActionV1::ConfigurePackagesBudgeted { specs, .. })
                     if specs.iter().any(|plan| plan.policy.uses_atomic_execution()) =>
                 {
                     return Err(FinancialErrorV1::InvalidInput("synthetic depth STP cannot combine with atomic package matching"));

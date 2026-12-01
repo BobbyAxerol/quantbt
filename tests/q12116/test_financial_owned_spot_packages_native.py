@@ -11,7 +11,9 @@ from quantbt.core.order_execution import (
     OrderExecutionBundle, OrderExecutionCommand, OrderExecutionFee,
     OrderExecutionInstrument, OrderExecutionOpportunity, OrderExecutionProfile,
 )
-from quantbt.core.package_execution import PackageExecutionBundle, PackagePlan, PackageTrade
+from quantbt.core.package_execution import (
+    PackageCashBudgetV1, PackageExecutionBundle, PackageExecutionBundleV3, PackagePlan, PackageTrade,
+)
 
 
 def request(shared=True, as_of=35):
@@ -145,3 +147,24 @@ def test_fill_from_another_packages_inventory_does_not_qualify_for_local_pnl():
     report = result.closed_outcomes()["closed_action"]
     assert report["status"] == "unavailable"
     assert "sold another action" in report["reason"]
+
+
+def test_capped_shared_account_keeps_rejected_package_in_authoritative_readback():
+    base = request()
+    orders = base.order_bundle
+    policy = PackageCashBudgetV1(
+        scope_id=9, account=7, currency=0, maximum_count=300, package_ids=(91, 92),
+    )
+    packages = PackageExecutionBundleV3(plans=orders.package_bundle.plans, cash_budgets=(policy,))
+    result = simulate(replace(base, order_bundle=replace(orders, package_bundle=packages)))
+
+    assert filled(result.native) == 2
+    assert "PACKAGE_INTERNAL_CASH_LIMIT" in result.native.order_execution.report_reasons
+    actions, metrics = actions_and_metrics(result)
+    assert tuple(actions[p]["reporting_net_count"] for p in (91, 92)) == (18, None)
+    assert actions[91]["completion"]["terminal_at_ns"] == 18
+    assert actions[92]["completion"]["terminal_at_ns"] is None
+    assert (metrics["closed_count"], metrics["allocated_fee"]) == (1, 2)
+    cash = result.native.financial_audit_page_v1("account.terminal_balances", 0, 8, 32)["rows"]
+    assert [(row["available"], row["reserved"]) for row in cash if row["currency"] == 0] == [(2018, 0)]
+    assert actions_and_metrics(result) == (actions, metrics)

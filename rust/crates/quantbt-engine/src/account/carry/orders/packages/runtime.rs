@@ -334,7 +334,11 @@ impl CarrySessionV1 {
         self.observe_package_physical(at)?;
         if matches!(
             action,
-            OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigurePackageParentControls(_) | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::PackageWake { .. }
+            OrderActionV1::ConfigurePackages(_)
+            | OrderActionV1::ConfigurePackageParentControls(_)
+            | OrderActionV1::ConfigurePackagesControlled { .. }
+            | OrderActionV1::ConfigurePackagesBudgeted { .. }
+            | OrderActionV1::PackageWake { .. }
         ) {
             return Ok(());
         }

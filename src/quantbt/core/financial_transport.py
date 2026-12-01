@@ -72,7 +72,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY,
     liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
-    "package_execution_v1", "historical_funding_entitlement_v1",
+    "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
@@ -121,12 +121,17 @@ def _state(value: object, names: frozenset[str], path: str) -> None:
 
 def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
-    expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
+    if type(value) is package_execution.PackageExecutionBundleV3:
+        expected = 3
+    elif type(value) in (financial_observations.FinancialObservationPlanV2,
                                    RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
                                    order_risk_observations.OrderRiskObservationPlanV2,
                                    FinancialAuditedReplayRequestV2,
                                    OrderExecutionRecordedRestatementV2,
-                                   package_execution.PackageExecutionBundleV2) else 1
+                                   package_execution.PackageExecutionBundleV2):
+        expected = 2
+    else:
+        expected = 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
@@ -228,15 +233,16 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY)
             if any(type(report) is OrderExecutionRecordedCorrectionGroupV1 for report in reports):
                 required.add(RECORDED_CORRECTION_GROUP_CAPABILITY)
+        package_type = type(orders.package_bundle)
+        if package_type not in (package_execution.PackageExecutionBundleV2, package_execution.PackageExecutionBundleV3):
+            package_type = package_execution.PackageExecutionBundle
         for name, record_type, capability in (
             ("liquidity_bundle", liquidity_execution.SyntheticDepthStpBundleV1
              if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1
              else liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2
              else order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
-            ("package_bundle", package_execution.PackageExecutionBundleV2
-             if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2
-             else package_execution.PackageExecutionBundle, "package_execution_v1"),
+            ("package_bundle", package_type, "package_execution_v1"),
         ):
             component = getattr(orders, name)
             if component is not None:
@@ -249,6 +255,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                   prefix + "package_bundle.parent_controls")
             package_execution.PackageExecutionBundleV2.__post_init__(orders.package_bundle)
             required.add(_PARENT_CONTROL_CAPABILITY)
+        if package_type is package_execution.PackageExecutionBundleV3:
+            package_type.__post_init__(orders.package_bundle)
         if orders.package_bundle is not None and _tuple(
                 orders.package_bundle.risk_updates, prefix + "package_bundle.risk_updates"):
             required.add("financial_risk_v1")

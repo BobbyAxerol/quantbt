@@ -286,6 +286,10 @@ pub enum OrderActionV1 {
         accounts: Vec<SyntheticStpAccountV1>,
     },
     ConfigureCampaignEntrySlots(super::CampaignEntrySlotsV1),
+    ConfigurePackagesBudgeted {
+        specs: Vec<crate::orders::packages_v1::PackageSpecV1>,
+        budgets: Vec<crate::orders::packages_v1::PackageCashBudgetV1>,
+    },
 }
 
 pub const LIQUIDITY_SETUP_EVENT_ID: u64 = (1 << 56) + (1 << 54);
@@ -352,6 +356,7 @@ impl OrderActionV1 {
             | Self::ConfigurePackages(_)
             | Self::ConfigurePackageParentControls(_)
             | Self::ConfigurePackagesControlled { .. }
+            | Self::ConfigurePackagesBudgeted { .. }
             | Self::PackageQuote(_)
             | Self::PackageRiskUpdate(_)
             | Self::PackageHedgeUpdate { .. }

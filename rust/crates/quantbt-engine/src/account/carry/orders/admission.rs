@@ -123,7 +123,12 @@ impl CarrySessionV1 {
         let mut prepared = None;
         if reason.is_none() {
             match self.prepare_order_reservation(&old, &mut next, event) {
-                Ok(packet) => prepared = Some(packet),
+                Ok((packet, count)) => {
+                    reason = self.package_cash_budget_refusal(&next, &packet.preview)?;
+                    if reason.is_none() {
+                        prepared = Some((packet, count));
+                    }
+                }
                 Err(error) => match business_error(&error) {
                     Some(value) => reason = Some(value),
                     None => return Err(error),

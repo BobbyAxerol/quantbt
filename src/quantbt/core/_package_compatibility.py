@@ -1,13 +1,14 @@
 """Cold ingress identity checks shared by every financial-order route."""
-from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2, PackageTrade
+from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2, PackageExecutionBundleV3, PackageTrade
 
 
 def validate_package_combinations(bundle):
     packages = bundle.package_bundle
-    if type(packages) not in (PackageExecutionBundle, PackageExecutionBundleV2):
-        raise TypeError("package_bundle must be a PackageExecutionBundle or PackageExecutionBundleV2")
-    if type(packages) is PackageExecutionBundleV2:
-        PackageExecutionBundleV2.__post_init__(packages)
+    package_type = type(packages)
+    if package_type not in (PackageExecutionBundle, PackageExecutionBundleV2, PackageExecutionBundleV3):
+        raise TypeError("package_bundle must be an exact PackageExecutionBundle, V2 or V3")
+    if package_type is not PackageExecutionBundle:
+        package_type.__post_init__(packages)
     symbols = {item.symbol for item in bundle.instruments}
     ranges = []
     for plan in packages.plans:

@@ -227,6 +227,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
             "cancel_maker_fok": "ATOMIC_ROLLBACK",
         },
     }
+    from ..core.package_execution import PackageExecutionBundleV3
+    package = bundle.package_bundle
+    budget_metadata = {} if type(package) is not PackageExecutionBundleV3 else {
+        "package_cash_budget_v1": {
+            "scopes": tuple((row.scope_id, row.account, row.currency, row.maximum_count, row.package_ids)
+                            for row in package.cash_budgets),
+            "basis": "COMMITTED_ORDER_CASH_AND_LIVE_RESERVATIONS",
+        },
+    }
     from ..core.order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
     recorded_risk = type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
     from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
@@ -245,6 +254,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
            if information_view is not None else {}),
         **venue_metadata,
         **stp_metadata,
+        **budget_metadata,
         **({"account_position_close_all_v1": native.order_execution.close_all_states(),
             "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",
             "close_all_scope": "MODELED_WHOLE_NET_POSITION_NOT_CAMPAIGN_OWNERSHIP",

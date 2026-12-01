@@ -18,7 +18,7 @@ from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
-    from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2
+    from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2, PackageExecutionBundleV3
     from .order_algorithms import ExecutionAlgorithmBundle
     from .order_close_all import ExecutionAlgorithmBundleV2
     from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
@@ -357,7 +357,7 @@ class OrderExecutionBundle:
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | SyntheticDepthStpBundleV1 | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
-    package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | None = None
+    package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | PackageExecutionBundleV3 | None = None
     recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2
                             | OrderExecutionRecordedCorrectionGroupV1, ...] = ()
     business_response_plan: OrderBusinessResponsePlan | None = None
