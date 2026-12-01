@@ -71132,6 +71132,17 @@ zero scratch or new executions.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.json)
 
+<a id="ri-full-closure-p12-review-register-132-oma-minute-comparator"></a>
+**Phase 12 /132 minute and comparator review overlay.** Step 58
+verifies 216 guide rows, 258 receipts and 2,306 literal assertions.
+The installed RI tuple remains `c386fd1416c4`. The OMA
+readback adds scoped evidence for source binding, watermark and
+pilot linkage. INT-09 keeps its unestablished status and all six
+unestablished rows remain unchanged. The comparator operation,
+full BAR1M and final release signoffs retain their owner gates.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-oma-minute-comparator.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

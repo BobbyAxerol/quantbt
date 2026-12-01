@@ -8253,6 +8253,79 @@
           "oma112": 10060409417
         }
       }
+    },
+    "oma-ri-minute-consumer-and-comparator-132": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.json",
+      "receipt_sha256": "ca882012edf27de2604e2163cd089ed8b75166e9420d65d725a4bc00ef4953e5",
+      "receipt_commit": "70ceeac4adc9db737228724962a01b4d886e7eb3",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "comparator": "2ac36e00d1da8c01207a1132a909ea90e4bc223d",
+        "minute": "a31c8fde59519eb0c31b973e9e6414a37853b162"
+      },
+      "path": "Prepared minute inputs, separate finite consumers and QuantBT comparator baseline",
+      "contract_profile": "Three OMA roles on pinned /122 and RI composition. Read-only validation of archive and synthetic public outcomes.",
+      "data_role": "Role-separated minute fixture, native V2 binding and one comparator-side synthetic tape",
+      "oracle": "Match causal fills, valuation facts, immutable-grid refusal and exact decimal fee oracles.",
+      "observed": "The finite consumer, valuation and stable-grid scopes corroborate the existing local claims. INT-09 retains its full route gate.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_MINUTE_AND_QUANTBT_COMPARATOR_READBACK",
+        "role_results": {
+          "source": {
+            "inherited_controls": 8,
+            "fixture_variants": 4
+          },
+          "direct": {
+            "inherited_controls": 8,
+            "fixture_variants": 4
+          },
+          "rebuilt": {
+            "inherited_controls": 8,
+            "fixture_variants": 4
+          }
+        },
+        "finite_scope.parent_signal_forwarded": false,
+        "finite_scope.baseline_fill_lots": [
+          10,
+          5
+        ],
+        "finite_scope.zero_volume_fill_lots": [
+          5
+        ],
+        "finite_scope.before_receipt_prefix_equal": true,
+        "finite_scope.fill_receipt_lag_ns": 20,
+        "finite_scope.prior_failure_logs": 2,
+        "fixture_variants.baseline.nav": [
+          1000,
+          null,
+          990,
+          990
+        ],
+        "fixture_variants.revised-mark.nav": [
+          1000,
+          null,
+          980,
+          980
+        ],
+        "fixture_variants.on-time-mark.nav": [
+          1000,
+          990,
+          990,
+          990
+        ],
+        "stream_scope.grid_change_refused_before_mutation": true,
+        "stream_scope.unchanged_grid_generations": 2,
+        "stream_scope.fixed_fact_v2_refusal": "VALUATION_EXECUTION_BINDING_REQUIRED",
+        "comparator_scope.terminal_nav": "999.964",
+        "comparator_scope.nautilus_calls": 0,
+        "comparator_scope.differential_complete": false,
+        "int09_established": false,
+        "producer_bar1m_full": false,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -12630,7 +12703,8 @@
         "oma-130-ri-scoped-checkpoint-rollback",
         "oma-130-ri-modeled-reader-capture-and-cost",
         "q121-132-ri-modeled-amend-ack-handoff",
-        "q121-132-ri-installed-modeled-amend-ack"
+        "q121-132-ri-installed-modeled-amend-ack",
+        "oma-ri-minute-consumer-and-comparator-132"
       ],
       "open_items": {
         "owners": [
@@ -14493,7 +14567,8 @@
         "q121-131-ri-installed-maintenance-ack",
         "oma-130-ri-scoped-checkpoint-rollback",
         "q121-132-ri-modeled-amend-ack-handoff",
-        "q121-132-ri-installed-modeled-amend-ack"
+        "q121-132-ri-installed-modeled-amend-ack",
+        "oma-ri-minute-consumer-and-comparator-132"
       ],
       "open_items": {
         "owners": [
@@ -15023,7 +15098,8 @@
         "risk-inventory",
         "native-capture",
         "next-local-six-family-usability",
-        "oma-ri-native-lifecycle-and-cost-132"
+        "oma-ri-native-lifecycle-and-cost-132",
+        "oma-ri-minute-consumer-and-comparator-132"
       ],
       "open_items": {
         "owners": [
