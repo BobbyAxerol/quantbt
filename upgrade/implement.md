@@ -71340,6 +71340,18 @@ inherited-registration matrix retain their own review scopes.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-134-modeled-action-fx-conversion.json) ·
 [Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-oma-inherited-regression-readback-134"></a>
+**Phase 12 OMA inherited regression and guide readback.** Steps
+56–58 authenticate `0e496de` on the separate
+OMA /122 candidate. Resolve all 188 rows to exact guide lines and
+22 linked claims to 50 named nodes, each passing on source and
+both installed roles. The 159-case roster covers 11 modules.
+All ten owner groups retain their explicit open gates. The
+100 new dispositions include 22 authority gaps and five closing
+tests. RI rechecks 60 pins with zero scratch or new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -1,0 +1,215 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "case_rosters": {
+    "attempt-11": 185,
+    "attempt-37": 159,
+    "attempt-6": 548
+  },
+  "checkout": {
+    "oma": "0e496de7224e0c7afd18899aeab1965d95aaf968",
+    "q121": "a081c8ac038fd241c8968995da47e1322d12e54a",
+    "ri": "0eb7112e5c75a1e60980f7ae7608beb5130eb3b0"
+  },
+  "cleanup": {
+    "after": {
+      "available_bytes": 12761767936,
+      "free_inodes": 5614726
+    },
+    "before": {
+      "available_bytes": 12761767936,
+      "free_inodes": 5614726
+    },
+    "rehashed": 60,
+    "scratch": 0
+  },
+  "current_cases_per_role": 159,
+  "current_source_modules": 11,
+  "guide_rows": 188,
+  "holdout_looks": 0,
+  "installed_origin_counts": {
+    "direct": 341,
+    "rebuilt": 341
+  },
+  "linked_case_nodes": {
+    "OMA:ALG-01": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_full_or_cancel_protection_waits_for_partial_parent_cancel_ack"
+    ],
+    "OMA:ALG-07": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice",
+      "tests/algorithms_q12110/test_q12110_public.py::test_chase_deadline_cancels_honest_remainder_without_implicit_market_order",
+      "tests/algorithms_q12110/test_q12110_public.py::test_two_lot_children_complete_five_actual_lots_on_sparse_opportunities[twap]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_two_lot_children_complete_five_actual_lots_on_sparse_opportunities[visible-slicing]"
+    ],
+    "OMA:ECOA-01": [
+      "tests/packages_q12111/test_public_packages.py::test_retention_preserves_single_account_and_native_readonly_buffers[audit]",
+      "tests/packages_q12111/test_public_packages.py::test_retention_preserves_single_account_and_native_readonly_buffers[compact]",
+      "tests/packages_q12111/test_public_packages.py::test_retention_preserves_single_account_and_native_readonly_buffers[score]"
+    ],
+    "OMA:ECOA-03": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_retention_changes_detail_not_actual_fills_balances_or_nav[audit]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_retention_changes_detail_not_actual_fills_balances_or_nav[compact]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_retention_changes_detail_not_actual_fills_balances_or_nav[score]"
+    ],
+    "OMA:INT-01": [
+      "tests/algorithms_q12110/test_q12110_boundaries.py::test_external_cancel_identity_accepts_a_real_fill_before_cancel_effective[client]",
+      "tests/algorithms_q12110/test_q12110_boundaries.py::test_external_cancel_identity_accepts_a_real_fill_before_cancel_effective[native]"
+    ],
+    "OMA:INT-06": [
+      "tests/packages_q12111/test_public_hedge.py::test_partial_fill_cancel_pending_and_replacement_never_overhedge",
+      "tests/q12116/test_imported_action_transfer_fx_fees.py::test_transfer_fees_survive_two_import_boundaries_and_account_restore[isolated]",
+      "tests/q12116/test_imported_action_transfer_fx_fees.py::test_transfer_fees_survive_two_import_boundaries_and_account_restore[pooled-cross]"
+    ],
+    "OMA:INT-10": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[index]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[mark]"
+    ],
+    "OMA:MTX-03": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_chase_post_only_rejected_amendment_retains_previous_accepted_revision"
+    ],
+    "OMA:MTX-04": [
+      "tests/packages_q12111/test_public_atomic.py::test_one_quote_capacity_is_shared_across_duplicate_facts_and_later_wakes[client]",
+      "tests/packages_q12111/test_public_atomic.py::test_one_quote_capacity_is_shared_across_duplicate_facts_and_later_wakes[native]"
+    ],
+    "OMA:MTX-05": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_unavailable_bbo_reference_cannot_create_an_accepted_child_or_fill[missing-level]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_unavailable_bbo_reference_cannot_create_an_accepted_child_or_fill[stale-at-decision]"
+    ],
+    "OMA:MTX-08": [
+      "tests/algorithms_q12110/test_q12110_boundaries.py::test_fill_exactly_at_cancel_effective_boundary_is_not_a_pre_cancel_fill"
+    ],
+    "OMA:PAK-03": [
+      "tests/accounting_q12104/test_native_transfers_exposure.py::test_unsettled_claim_cannot_be_spent_by_destination_or_collected_as_generic_income[fee-payload0]",
+      "tests/accounting_q12104/test_native_transfers_exposure.py::test_unsettled_claim_cannot_be_spent_by_destination_or_collected_as_generic_income[settle_receivable-payload1]",
+      "tests/packages_q12111/test_public_financial_packages.py::test_redemption_cash_is_physical_before_client_receipt_but_dependent_order_waits",
+      "tests/packages_q12111/test_public_packages.py::test_delayed_resource_receipt_cannot_fund_next_leg_early"
+    ],
+    "OMA:PAK-04": [
+      "tests/packages_q12111/test_public_packages.py::test_triangle_three_leg_actual_net_received[False-1000000]",
+      "tests/packages_q12111/test_public_packages.py::test_triangle_three_leg_actual_net_received[True-970299]"
+    ],
+    "OMA:PAK-05": [
+      "tests/packages_q12111/test_public_atomic.py::test_sim_atomic_failure_does_not_undo_an_independently_committed_fill",
+      "tests/packages_q12111/test_public_packages.py::test_concurrent_independent_fok_failure_preserves_committed_leg"
+    ],
+    "OMA:PAK-06": [
+      "tests/packages_q12111/test_public_atomic.py::test_matched_portion_keeps_two_three_ratios_and_parent_remainder[modeled_native_spread]",
+      "tests/packages_q12111/test_public_atomic.py::test_matched_portion_keeps_two_three_ratios_and_parent_remainder[modeled_rfq]"
+    ],
+    "OMA:PAK-07": [
+      "tests/packages_q12111/test_public_atomic.py::test_sim_account_atomic_rolls_back_first_leg_when_second_leg_is_insufficient[inventory]",
+      "tests/packages_q12111/test_public_atomic.py::test_sim_account_atomic_rolls_back_first_leg_when_second_leg_is_insufficient[liquidity]"
+    ],
+    "OMA:PAK-08": [
+      "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes0]",
+      "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes1]",
+      "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes2]",
+      "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes3]",
+      "tests/packages_q12111/test_public_atomic.py::test_ineligible_quotes_are_not_executable_liquidity[changes4]",
+      "tests/packages_q12111/test_public_atomic.py::test_private_firm_quote_neither_consumes_public_depth_nor_uses_its_prices",
+      "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes0]",
+      "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes1]",
+      "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes2]",
+      "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes3]",
+      "tests/packages_q12111/test_public_atomic.py::test_quote_scope_and_signed_ratios_must_bind_the_plan[changes4]"
+    ],
+    "OMA:RES-05": [
+      "tests/accounting_q12104/test_native_transfers_exposure.py::test_source_claim_and_destination_cash_are_never_counted_twice"
+    ],
+    "OMA:RES-06": [
+      "tests/accounting_q12104/test_native_transfers_exposure.py::test_three_currency_output_fees_follow_real_received_quantities"
+    ],
+    "OMA:TRG-05": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[index]",
+      "tests/algorithms_q12110/test_q12110_public.py::test_unselected_trigger_source_cannot_execute_last_price_protection[mark]"
+    ],
+    "OMA:TRG-07": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice"
+    ],
+    "OMA:TRG-08": [
+      "tests/algorithms_q12110/test_q12110_public.py::test_later_high_cannot_raise_the_stop_before_an_earlier_low_observation"
+    ]
+  },
+  "linked_guide_rows": 22,
+  "named_nodes": 50,
+  "new_financial_executions": 0,
+  "new_rows": 100,
+  "new_states": {
+    "AUTHORITY_OPEN": 22,
+    "CLOSING_TEST_OPEN": 5,
+    "SCOPED_RUNTIME_WITNESS": 70,
+    "STATIC_COMPATIBILITY_WITNESS": 3
+  },
+  "oma_int06_open": true,
+  "oma_int09_open": true,
+  "open_owner_gates": 10,
+  "pins": {
+    "upgrade/local/oma-v1.2/docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-acceptance-register.json": "456cb7a96d7af0f4f7d138e1b04e3934e5c91b726dba0c9a3deb26b341fd3793",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-inherited-regression.json": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-installed-parity.json": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-owner-gate-audit.json": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-reader-and-bounded-cost.json": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629",
+    "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/accounting_q12104/test_native_transfers_exposure.py": "949dc4e3c024178751db38453044b6496a742ca752eed2cd886672254ea7a91e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/algorithms_q12110/test_q12110_boundaries.py": "3699fcb33fde0392585385f22c8b81820e475aab245ae75887cc2e196320f0b6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_joint_risk_atomic.py": "dca893187da09174ec0dc6faa11a936dab40a4637ac5756a9d02ef667b2bb1e7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_atomic.py": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_financial_packages.py": "e9398506ecaed15122e3c854001fb2fa133028eff7413d70a34936c48cc01693",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_prefix_and_sharing.py": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_risk_recovery.py": "8a38afd63a35d3ab036ffd2c73d9554668ebe5ddb670577d35f400d3f69071e0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_imported_action_transfer_fx_fees.py": "9d8e81df1cb20720326d2d7de17d7226ecf490df20266a524840823c1dd1486d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-11/direct.xml": "bfbc130fdf152e841a7d568157f00b32b86c55366e89161ff52453e663633c48",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-11/nodes.json": "f9d2ed3bf76e956c123cf48f8a78835d670d85456e5798bbad91d5bbc04c0828",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-11/rebuilt.xml": "0e225400acb6b42a9146e03ac48bb0aefb1a2f83c5acbc751be4e9e03fa45431",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-11/source.xml": "40cddda156f3bc9155fe23bd455245dbee92f3863f032732fb5468dbd918a03d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/admission.json": "47d1017724ff0a6dfcdf82f5acd93010ff64bc393bfd1fc4bc580b189bdbe4c5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/cleanup.json": "5ebee4077f66d240a798f2b5d6dfc25fe69b5ef731259bee1544f2343a96590b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/collect.log": "ff59b3e553a020d9938847b430a55ddbc392d6b760ed1ec3d8065921066f4e43",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/collect.time": "7a96e20435f2ad3557cb6c2076783a0f348ebb8e60aaa93378fdcb8448005868",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-install.time": "ba7e6934905cc4042aca4641202d8e3a945d722d61b124f1432cfda3f0721660",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-origins.json": "9919d171cf325f556714ed5c36f1930f5b82b2d7748f0dfcae2ab28c49678a7a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.log": "7f6a96bca879af80cc4bb41aa8bc8fbf9e5bf4491b9fe9c8de0b6db90f555984",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.time": "b8e19b0b74bb082c184f736b7c6541e140da1de91b4b46663e226ad6b4b227bd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.xml": "489ccac83d88f65f71c803054c3a043f18f3aae8897dbaa39c32cd1907543df9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/journal.jsonl": "fcab8ad27c7126fa83333b795c5b460c8a1b8c0c756070af405f535c9dfc2117",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/nodes.json": "d82e165aadba36c315d34c2e3a6d3756e0b14886b3284d840c157aa1ac2d0a80",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/qualify.py": "651e09e05a0bbd2fbdcc9e3c373150556e3f93b22cd505297cedf87ca945264f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-install.time": "a4ffbc987fedd7093e107c304825bf5adafbfd3ab8679260d1769203a18b7dbd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-origins.json": "0a0395a3312cff171a58ec00213452d31b948cd4457f67101c604925a9595f89",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.log": "4ca2fe6a9e814bb5f89cf74231c202e1201abeeffce36b1e19181edb34f24a7b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.time": "984355b6989ad553f682651a899b040ea8b73ae8023b3327ee9fcd5e6847c075",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.xml": "39412f345d56dc27c41c9f286a417fcb097b2bc69a130e02d8eccc40f073e8f3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/source-install.time": "8d9fc4c2311c10eecbd673b7843687774a45050473934cb1bd6080517937a5c9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.log": "c18e60da764a7a1c33ed7063b0b68c86fb6226b01af7fc0004cfef844682c5c2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.time": "fb16bef70b9ca2ddb86ea609d73544bcf193a552a22f6f43636a796b741562ca",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.xml": "e32ec30274e15ab43860e09e0273a55ee75fb3dd3deee72480f4c049d2f21c29",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct.xml": "a2c9b90f2cbbd7501ac16656d5cdbf509318537eb9fcdf863b3971029a842eb6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/nodes.json": "7e0a09a3f407f3e70cbe539a177298fb9adbb98d14b2c6a695bf0bff98d72834",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt.xml": "5b5a29b6a7e0780d2d078362e71a7ba7dc91969ef1e7f42705045dc6707425c9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/source.xml": "8eb71f67b185bee3173a3116335ba0dc11c0ea2a62ceb5a8e41fe0ec743aa101",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-inherited-regression-readback-134/admission.md": "b8cefa9dfdc0632670d9642a90cc012ac2d2dfc52f7b7ff9dc36834fbf3f5950",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-inherited-regression-readback-134/verify-first.log": "1a99b5efc3d3838f4f1ddbba3f4247e9106118b9bfedf5fdeab4fcc3d1dc0982",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-inherited-regression-readback-134/verify-first.py": "368fe5cee7445c071c47b6e693c0ecfb9f2ea053c04a19c8e99f78ef8932c84b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-inherited-regression-readback-134/verify.py": "5195254c47789e4ae70e4fb10111f40141ed2dce7513f7da65c6dd363a57f26f"
+  },
+  "prior_rows": 88,
+  "publication": "0e496de7224e0c7afd18899aeab1965d95aaf968",
+  "ri_verifier_failure": {
+    "kind": "ARCHIVE_CORE_ROLE_NAME",
+    "log_sha256": "1a99b5efc3d3838f4f1ddbba3f4247e9106118b9bfedf5fdeab4fcc3d1dc0982"
+  },
+  "status": "SCOPED_OMA_INHERITED_REGRESSION_AND_GUIDE_DISPOSITIONS_READBACK",
+  "verification_log_sha256": "d411400217e071262c0cfa0f3a15c2fab178cfafef034cd704e5c9d91f9c9525"
+}
