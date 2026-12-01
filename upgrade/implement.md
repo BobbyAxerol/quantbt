@@ -70748,6 +70748,35 @@ gates, original evidence, ten RI-F bindings and 29 signoffs stay
 open. Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-confirmation-checkpoint.json)
 
+<a id="quantbt-parallel-oma-handoff-128"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 03:00–03:05 UTC).**
+Q121 /128 `102d9ca` seals scoped direct position corrections and
+historical fee FX. The handoff checks all 153 retained hashes,
+its parent /127, the tracked result and both producer artifact manifests.
+The qualified RI reader remains `d47f32967ff4` on /127. The native
+pairing scope remains `3871c1afece3`. OMA `7b971c5` has scoped local
+OMA-09/10 handoffs and installed OMA-11 evidence. OMA-11 remains open for
+route capabilities, population and RI binding. OMA-12 retains its approved
+isolated /122 plus RI composition and entry gates.
+
+The Q121–RI and Q121–OMA plan previews merge cleanly. RI–OMA has one
+plan append hunk and one guide-attribute hunk. The section join retains
+the three plans and both guide attributes. The committed Q121–OMA source
+conflicts touch `orders/execution_v1/types.rs`, `core/order_execution.py`
+and `core/financial_transport.py`. Q121 owns the recorded/imported
+wire and canonical accounting. OMA owns STP, slot and package opt-in
+policy. Resolve the contract in that order with both owners, then verify
+OMA and downstream RI/APF/WFO on the same exact artifacts. See the handoff
+for each contested symbol, affected regressions and rollback boundaries.
+
+Use the existing OMA worktree for the same guide after the write handoff.
+Q121 /128 is the proposed producer base for a separately approved new
+scope. It is available for OMA delta review. Changing the current OMA
+qualification pins needs its own disposition. This checkpoint covers
+Git, owner-receipt and documentation verification. RI /128 installed
+qualification and three-branch runtime verification remain separate.
+[Comparison and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
