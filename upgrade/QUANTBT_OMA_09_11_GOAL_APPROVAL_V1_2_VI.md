@@ -1,5 +1,7 @@
 # Gói phê duyệt goal OMA-09 đến OMA-11
 
+Phạm vi W1–W7, roster và exit trong tài liệu này là phụ lục kỹ thuật của [gói duyệt năm phase](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md) khi maintainer chọn goal hợp nhất. Câu duyệt ở cuối tài liệu này áp dụng cho đề nghị ba phase đã trình trước đó.
+
 | Mục | Đề nghị |
 | --- | --- |
 | Goal | `oma-09-11-portfolio-risk-sdk` |

@@ -60449,8 +60449,11 @@ Fresh native execution and cold restore retain their admission gates.
 ### OMA operational phase — Resource cleanup and recovery
 
 **Status.** Initial inventory and scoped artifact verification complete.
-Resource recovery remains open. OMA owns its scratch. Q121 and RI retain
-ownership of their active lanes, shared resources and evidence.
+The OMA-06–08 closeout audited 47 owned lanes with no scratch roots remaining.
+The broader operational phase remains open and is included in the
+[five-phase goal proposal](#oma-09-12-completion-goal). OMA owns its scratch.
+Q121 and RI retain ownership of their active lanes, shared resources and evidence.
+[Prior cleanup receipts](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
@@ -61855,12 +61858,61 @@ the phase approval, then submit the next phase when review-ready.
 **Commit Boundary / Rollback.** Preserve original strategy inputs, sizing/parameters and
 every pilot arm. Revert to the qualified named protection policy for future runs.
 
+<a id="oma-09-12-completion-goal"></a>
+#### OMA-09 through OMA-12 and operational resource recovery — Five-phase goal
+
+**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
+`oma-09-12-completion-and-resource-recovery`. The
+[five-phase approval package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
+consolidates the earlier OMA-09–11 proposal with OMA-12 and the existing
+operational cleanup phase. Follow the same 12 technical tracks and guide
+requirements. [Guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16) ·
+[Acceptance register](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
+
+| Phase | Entry and required exit |
+| --- | --- |
+| [OMA-09](#oma-09) | Verify the named `/112` source/core/native entry and applicable producer receipts. Reconcile shared packages, resource contention, fees, partials/settlement and readback. |
+| [OMA-10](#oma-10) | Follow OMA-09 and relevant profile/producer gates. Reconcile recovery, eligible liquidation, stalls and terminal liabilities with postings and restore. |
+| [OMA-11](#oma-11) | Follow OMA-09/10. Prove SDK, typed opt-ins, canonical telemetry, Mode 1/4/5, RI/APF reads and default-off counters. Seal the source and two offline installed roles for OMA-12. |
+| [OMA-12](#oma-12) | Use the sealed OMA-11 exit and exact, separately isolated candidate recipe in this package. Run independent and applicable `VAL`, `COR`, `SDK`, BAR1M and inherited producer/consumer witnesses. Record signoff and exact rollback before candidate acceptance. |
+| [Operational resource recovery](#oma-resource-cleanup) | Inventory before execution and at each lane. Prove owner, inactivity, preservation and actual bytes/inodes at exit. Complete the goal-owned and eligible OMA recovery inventory after final test/build workers stop. |
+
+**Entry and ownership.** The [OMA-06–08 receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
+pins source `3af20ea`, producer `/112`, exact core/native artifacts and
+1,550 matching cases per role. OMA-09–11 keep that producer on the main
+worktree. For OMA-12 only, the proposal pins Q121 `/122`
+`fd80034017df2cdc9c6a6cc721689429118810aa` and RI source
+`4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5` for local isolated composition.
+Those inputs are the recorded parents of an RI receipt. The new integrated
+tree needs a fresh exact artifact and affected runtime evidence. Recheck the
+three live worktrees, file/symbol/contract overlap and producer, OMA and RI
+owners before edits and commits. [Pin and overlap](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#entry-candidate-và-điều-phối-ba-nhánh)
+
+**Scope, debt and exit.** One approval covers all named WPs, effective fixes,
+reruns, offline builds, measured qualification and cleanup in scope. The
+[10-group register](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#register-10-nhóm-gap)
+maps inherited and planned gaps to original IDs, owners, required inputs and
+closure tests. Fix all in-scope gaps and keep failed evidence linked. An
+unresolved mandatory row keeps its phase and claim open. Continue separately
+eligible lanes. Additional authority, changed exact pins, scope or budget,
+changes to the parallel branches, CI and release decisions retain owner gates.
+Follow the [phase journal](#oma-journal-contract), record and commit each exit,
+then proceed when its dependency passes.
+
+**Budget and rollback.** Thirty hours, one sequential worker, 2 GiB test
+RSS, 4 GiB offline build RSS, at most 3 GiB incremental scratch in a lane
+and 728 MiB total newly retained evidence. Maintain 5 GiB of free reserve
+beyond each lane estimate. Preserve the predecessor core/native and
+compatibility reader for local rollback, and keep committed economic
+history and all original receipts. [Budget and approval text](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#duyet-goal)
+
 <a id="oma-09-11-goal"></a>
 #### OMA-09 through OMA-11 — Shared portfolio, risk and SDK goal approval
 
-**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
-`oma-09-11-portfolio-risk-sdk`. The [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
-defines one approval, W1–W7 and the fixtures, owners and limits for three phase exits.
+**Status and goal.** Earlier proposal `oma-09-11-portfolio-risk-sdk`.
+The [five-phase goal proposal](#oma-09-12-completion-goal) inherits
+the W1–W7, fixtures, owners and limits for these three phases from the
+[original approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md).
 The [OMA-06–08 closeout](#oma-06-08-goal) supplies three scoped exits and the
 exact candidate for the remaining entry checks after approval.
 [Closeout receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json). Follow the
@@ -61902,7 +61954,7 @@ phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
 <a id="oma-09"></a>
 #### OMA-09 — Shared portfolio and multi-leg feasibility
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and its
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and its
 closeout dependency.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
@@ -61978,7 +62030,7 @@ signed ledgers. Already-committed fills and obligations retain their provenance.
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and
 the OMA-09 exit.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
@@ -62056,7 +62108,7 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and
 the OMA-09/10 exits.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
@@ -62128,8 +62180,9 @@ Endpoint/RI owners keep these gates open.
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
 items with owners and the named next decision. Complete in-scope closeout,
-report and commit, then run the three-phase closeout and submit OMA-12 for
-separate approval.
+report and commit, then run the three-phase closeout. Under the
+[five-phase goal](#oma-09-12-completion-goal), proceed to OMA-12
+when its exact candidate and evidence authority pass entry.
 
 **Commit Boundary / Rollback.** Keep the previous public default and old artifact
 readers. Disable the named optional contract without changing previously committed
@@ -62138,12 +62191,16 @@ result provenance.
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** PLANNED / NOT_STARTED. Await the
+[five-phase goal approval](#oma-09-12-completion-goal) and the listed dependency gates.
 
-**Execution Admission.** Before execution, obtain the maintainer's approval for the
-exact base/candidate, deliverable, profiles, input rights, test roster and
-CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+**Execution Admission.** The
+[goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
+requests the exact, local isolated integration recipe, deliverables and budget.
+Before execution, record approval, sealed OMA-11 input, producer and RI source
+pins, reviewer and input rights, selected profiles, exact roster and scratch
+inventory. Validate the composed source tree and new artifacts before reusing
+any prior receipt as evidence on the integrated candidate.
 
 **Goal.** Qualify one exact candidate by evidence axis with independent oracles,
 integrated public routes, compatibility, performance and rollback proof.
