@@ -50,3 +50,52 @@ action enum and Python lowering conflicts. RI–OMA kept the plan and
 guide-attributes conflicts. Q121 remains the physical execution producer,
 OMA tests the allocation overlay and RI owns downstream lineage.
 [Source checkpoint and receipt](oma-09-12-entry-112.json)
+
+## Shared cash, net proceeds, coherent marks and raw schema
+
+Three same-clock orders each requested 10,000 quote counts against the
+same physical 20,000. Before matching, two orders held all 20,000 and
+the third reported `INSUFFICIENT_NATIVE_CURRENCY`. The book had enough
+for all three. Exactly 10,000 lots filled across the first two packages,
+leaving zero reserved quote and no working orders. The triangle fixture
+sold one unit for gross two. The first leg's .002 fee left 1.998 in the
+next currency. The second leg could convert 1.99 at its declared lot
+step, leaving .008 dust. The third leg returned .995 units of the
+original asset. The modeled spread filled 6:3 against 10:5 and retained
+a two-unit parent remainder. Its actual postings matched cash, both
+legs and native match provenance. This is the modeled matching witness
+for PAK-06. The exact external settlement gate retains its source owner.
+
+The same-account spot/linear hedge valued to 100 throughout 100→110→90→100,
+under both declared same-clock source orders. The fixed-fact observer
+reported zero drawdown and produced zero postings. The inherited
+stale/missing and inverse-FX cases retained their distinct scopes.
+
+The native package reader now checks the exact V2 package and control-plan
+types before walking payloads. A V1 object with a forged schema 2 receives
+a typed error. A V2 object advertised as schema 1 cannot silently discard
+its parent commands. Order schema 2 already required the recorded-algorithm
+type. The negative test now checks that exact refusal. The original pure
+contract suite keeps its no-native-import guard. The runtime cases use
+model-proposal admission to exercise the intended package gate.
+
+The native wheel built offline on the pinned `/112` lineage. The exact
+source lane passed 906 cases, including all eight retained FX cases using
+the already-sealed repository copy. The fixture itself was unchanged.
+The first collection attempt produced module counts instead of node IDs.
+Subsequent failed runs showed the FX path error, native schema error and
+two fixture deficiencies. The original logs, JUnit, builder inputs,
+capability artifacts and cleanup receipts remain linked. Six attempt
+inventories verified zero remaining scratch roots. The read-only cleanup
+inventory checked six historical OMA roots and found 85 cleanup receipts
+across the two previous goals with no remaining scratch in those roots.
+[Source candidate and evidence](oma-09-source-candidate-112.json)
+
+The local internal allocation gate for 50k against 100k physical buying
+power remains open. Integrated package and STP contention, package result
+and APF/RI readback, and installed candidate parity still need their
+exact scoped evidence. The latest parallel checkpoint retains Q121's
+separate package risk-ingress delta and RI's custody/readback work.
+`packages.rs` composed cleanly in the textual three-way check. A future
+approved composition must recheck its raw and typed schemas and the
+physical package transaction on the exact artifacts.

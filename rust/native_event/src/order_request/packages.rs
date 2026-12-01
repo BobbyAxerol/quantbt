@@ -460,12 +460,34 @@ pub(super) fn merge(
     existing_events: usize,
     added: &mut Vec<CarryEventV1>,
 ) -> PyResult<()> {
-    let version=unsigned(bundle,"schema_version")?;
-    if !matches!(version,1|2)
-        || native.admission != FinancialAdmissionV1::ModelProposal
-    {
+    let version = unsigned(bundle, "schema_version")?;
+    if !matches!(version, 1 | 2) || native.admission != FinancialAdmissionV1::ModelProposal {
         return Err(error("package schema/model-proposal admission"));
     }
+    let controls = if version == 2 {
+        let bundle_class = bundle
+            .py()
+            .import("quantbt.core.package_execution")?
+            .getattr("PackageExecutionBundleV2")?;
+        if !bundle.get_type().is(&bundle_class) {
+            return Err(error("package schema 2 requires exact PackageExecutionBundleV2"));
+        }
+        let controls = optional_attr(bundle, "parent_controls")?
+            .ok_or_else(|| error("package schema 2 requires parent_controls"))?;
+        let control_class = bundle
+            .py()
+            .import("quantbt.core.package_parent_control")?
+            .getattr("PackageParentControlPlanV1")?;
+        if !controls.get_type().is(&control_class) {
+            return Err(error("package schema 2 requires exact PackageParentControlPlanV1"));
+        }
+        Some(controls)
+    } else {
+        if optional_attr(bundle, "parent_controls")?.is_some() {
+            return Err(error("package parent_controls requires schema 2"));
+        }
+        None
+    };
     let plan_rows = rows(bundle, "plans", 64)?;
     if plan_rows.is_empty() {
         return Err(error("package plans must be nonempty"));
@@ -484,7 +506,6 @@ pub(super) fn merge(
     let quotes = rows(bundle, "quotes", 100_000)?;
     let risks = rows(bundle, "risk_updates", 100_000)?;
     let hedges = rows(bundle, "hedge_updates", 100_000)?;
-    let controls=if version==2 {Some(bundle.getattr("parent_controls")?)} else {None};
     let control_count=if let Some(ref component)=controls {rows(component,"commands",MAX_PARENT_COMMANDS_V1)?.len()} else {0};
     if quotes.len() + risks.len() + hedges.len() + control_count > 100_000 {
         return Err(error("combined package fact capacity"));

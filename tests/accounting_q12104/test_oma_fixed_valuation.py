@@ -108,3 +108,37 @@ def test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct(side, 
     assert valuable.status == "VALID" and valuable.economic_nav == pytest.approx((1000., expected, expected))
     assert valuable.capital_operation_count == result.native.posting_count == 0
     assert result.resource_snapshot(account=0).wallets[0].available == 100
+
+
+@pytest.mark.parametrize("fx_source_first", [False, True])
+def test_same_factor_hedge_marks_a_single_account_on_its_union_grid(fx_source_first):
+    max_age = 5 * MINUTE
+    horizon = 4 * MINUTE
+    grid = (MINUTE, 2 * MINUTE, 3 * MINUTE)
+    fx_source, mark_source = (1, 2) if fx_source_first else (2, 1)
+    events = []
+    for sequence, (at, price) in enumerate(zip(grid, (110, 90, 100), strict=True), 1):
+        events.extend((
+            CarryEvent(2 * sequence, "mark", (0, max_age), at, at,
+                       mark_source, sequence, reference=str(price), revision=sequence + 1),
+            CarryEvent(2 * sequence + 1, "fx", (1, max_age), at, at,
+                       fx_source, sequence, reference=str(price), revision=sequence + 1),
+        ))
+    request = audited(FinancialReplayRequest(
+        (0,), (FinancialCurrency("1"), FinancialCurrency("1")), (), horizon, 0,
+        (FinancialPrice(1., 0, 0, maximum_age_ns=max_age),
+         FinancialPrice(100., 0, 0, maximum_age_ns=max_age)),
+        instruments=(FinancialInstrument(0, "1"),),
+        marks=(FinancialPrice(100., 0, 0, maximum_age_ns=max_age),),
+        opening_balances=((0, 1, (1, 0, 0, 0, 0, 0, 0)),),
+        opening_positions=((0, 0, -1, 100., 0),),
+        carry_bundle=CarryBundle(tuple(events)), retention="audit",
+        observation_plan=FinancialObservationPlan(opening_at=0, grid_times=grid, capture_events=False),
+    ))
+    result = execute(request)
+    valued = result.fixed_fact_valuation(request, sample_times_ns=grid, reporting=BASIS)
+    assert valued.status == "VALID"
+    assert valued.sampled_at_ns == (0, *grid, horizon)
+    assert valued.unit_nav == valued.economic_nav == (100.,) * 5
+    assert valued.drawdown_depth == valued.unit_drawdown_depth == 0.
+    assert valued.capital_operation_count == result.native.posting_count == 0

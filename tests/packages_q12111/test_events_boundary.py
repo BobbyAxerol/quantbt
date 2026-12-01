@@ -331,7 +331,39 @@ def test_raw_replay_schema_versions_fail_before_financial_execution(layer, bad):
         target = {"financial": value, "order": value.order_bundle,
                   "package": value.order_bundle.package_bundle}[layer]
         object.__setattr__(target, "schema_version", bad)
-    assert_raw_guard(value, match="schema|version|int|bool")
+    if layer == "order" and bad == 2:
+        expected = "recorded algorithms require exact RecordedAlgorithmOrderBundleV2"
+    elif layer == "package" and bad == 2:
+        expected = "package schema 2 requires exact PackageExecutionBundleV2"
+    else:
+        expected = "schema|version|int|bool"
+    assert_raw_guard(value, match=expected)
+
+
+def test_raw_parent_control_roots_cannot_downgrade_or_use_subclasses():
+    from tests.packages_q12111 import test_parent_control_contract as fixture
+
+    original = fixture.bundle()
+    value = replace(fixture.request(original), admission="model_proposal")
+    object.__setattr__(original, "schema_version", 1)
+    assert_raw_guard(value, match="package parent_controls requires schema 2")
+
+    class DerivedBundle(fixture.PackageExecutionBundleV2):
+        pass
+
+    original = fixture.bundle()
+    value = replace(fixture.request(original), admission="model_proposal")
+    derived = DerivedBundle(plans=original.plans, parent_controls=original.parent_controls)
+    object.__setattr__(value.order_bundle, "package_bundle", derived)
+    assert_raw_guard(value, match="requires exact PackageExecutionBundleV2")
+
+    class DerivedControls(fixture.PackageParentControlPlanV1):
+        pass
+
+    derived = DerivedControls(commands=original.parent_controls.commands)
+    object.__setattr__(original, "parent_controls", derived)
+    object.__setattr__(value.order_bundle, "package_bundle", original)
+    assert_raw_guard(value, match="requires exact PackageParentControlPlanV1")
 
 
 @pytest.mark.parametrize("case", ["event_id", "source_sequence"])

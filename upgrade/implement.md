@@ -62003,6 +62003,13 @@ ratio, accounting transaction and settlement finality.
 **Tests / Acceptance.** PAK-01…08, INT-03…08, COR-03/05/06/15, SDK-11/12,
 END-07/R1M-04/05 plus Q121 atomic, joint-risk, leg/carry and affected RI-09/10 controls.
 
+**Source checkpoint.** The `/112` source candidate passed 906 cases. Literal
+cash contention, net-of-fee handoff, modeled spread ratio, coherent hedge
+marks and raw package schema refusal are evidenced. The exact FX fixture
+was rebound to its sealed repository copy. Internal allocation,
+joined contention/readback and installed parity remain open before exit.
+[Source receipt](../docs/upgrades/oma/oma-09-source-candidate-112.json)
+
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.
 
