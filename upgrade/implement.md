@@ -71250,7 +71250,7 @@ RI rehashes 100 pins with zero scratch.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.json)
 
 <a id="ri-full-closure-p12-oma-fixed-reactive-cost-readback-134"></a>
-**Phase 9/12 OMA fixed public reactive WFO readback.** Steps 38–39
+**Phase 9/12 OMA fixed public reactive WFO readback.** Steps 43–44
 and 56–57 authenticate OMA `2f036cd` on its
 existing /122 composition. Six public routes, four installed
 processes and 48 fresh/reused stage references reconcile exact
@@ -71273,6 +71273,20 @@ Q121 owns producer-wide custody beyond /124, and original
 recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json)
+
+<a id="ri-full-closure-p12-oma-installed-archive-readback-134"></a>
+**Phase 10/12 OMA installed predecessor APF archive readback.**
+Steps 46–47 and 56–57 verify OMA `f8f4459` and
+eight original archive, plan and report files from the exact /112
+predecessor. The source example bytes, both installed candidate roles,
+API metrics and CLI exports hold. A 50 USD deposit leaves 10% TWR
+and 65% physical-funds growth. The earlier cutoff reads zero tables.
+The original APF schema refusal and ten Quick output hashes are
+verified. OMA, APF and RI own compatibility for other versions.
+Native cash authority and independent review remain open. The
+lane rechecks 111 pins with zero scratch and preserves failed logs.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.json)
 
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
