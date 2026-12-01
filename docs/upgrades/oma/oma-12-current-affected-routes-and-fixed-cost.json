@@ -1,0 +1,682 @@
+{
+  "artifacts": {
+    "core_sdist": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+    },
+    "cores": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+      }
+    },
+    "native": {
+      "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+      "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+      "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "baseline_112": {
+    "core": "upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+    "core_digest": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+    "core_manifest": "upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json",
+    "core_role": "wheel",
+    "elf_digest": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "wheel": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_digest": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "budgets": {
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/journal.jsonl",
+      "sha256": "e23a24352904d8d9b9203ff607aee10563c83b437254231df0dd553fad1461e3"
+    },
+    "limits": {
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 2147483648,
+      "subprocess_seconds": 120,
+      "wall_seconds": 600,
+      "workers": 1,
+      "workspace_bytes": 536870912
+    },
+    "observed": {
+      "minimum_free_bytes": 10196029440,
+      "minimum_free_inodes": 5549503,
+      "peak_rss_bytes": 294637568,
+      "scratch_allocated_observed_bytes": 233410560
+    }
+  },
+  "candidate": {
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "source_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "audit_log": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-5/audit.log",
+      "sha256": "f88e56648db715e0ff20675b0f2a02c70050161535cfb3980dd457e0cf46f393"
+    },
+    "free_bytes_delta": 233414656,
+    "free_inodes_delta": 4427,
+    "lane": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/cleanup.json",
+      "sha256": "a2814ab92de1ef571ccae71a7712e403d1329f386d79bbc4bd832560a560b396"
+    },
+    "open_historical_preimages": 13,
+    "refreshed_inventory": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-5/refresh.json",
+      "sha256": "107f5dc7263b889e43c2a4988e39fb70e4762fbc19424b913ad3f055b50feb72"
+    },
+    "retained_source_checkouts": {
+      "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate": {
+        "commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0"
+      },
+      "upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate": {
+        "commit": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "tree": "8ddb4f7d33a42276ad1a77e153ad380fba9f4ac4"
+      },
+      "upgrade/local/oma-09-12-goal/oma-12/attempt-52/scratch/candidate": {
+        "commit": "d1d58647669e9f0355010cf0a87fb837ab3f0c88",
+        "tree": "5df276565e1bf8e251d1d2585a42619948e54b1a"
+      },
+      "upgrade/local/oma-09-12-goal/oma-12/attempt-53/scratch/candidate": {
+        "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+      }
+    },
+    "total_cleanup_receipts": 81
+  },
+  "fixed_workload": {
+    "bars": 180,
+    "frozen_trace_hashes": {
+      "retained-mode_1_decay-batch.json": "2de3523d08bf9124597c3a6c1468947a89794be1565ce6e8bed0a681cee419db",
+      "retained-mode_1_decay-scalar.json": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+      "retained-mode_4_is_only_robust-batch.json": "337bd95c62642c08c424df9d808eb3080a4fef632eb6a89743d022075887ffa5",
+      "retained-mode_4_is_only_robust-scalar.json": "cac760aea24dea896a7d5259bee6e4b08931795f47fa5fe955961624934dd06a",
+      "retained-mode_5_full_robust-batch.json": "3bd59e62a70b21f42a0b1ca7ace4adb2310106f25b490932a6531b40144ab32d",
+      "retained-mode_5_full_robust-scalar.json": "6c8cef5ee509a5a69bc0bde8914adb93a21938f35b809c162df677b4ae5b7c9d"
+    },
+    "metric_scope": "Medians of two samples. Wall, CPU and callback durations use nanoseconds; RSS is a maximum in bytes. Use the sample as matched bounded evidence.",
+    "minute_prepare_calls": 0,
+    "minute_reads": 0,
+    "optimizer_calls": 0,
+    "performance": {
+      "direct": {
+        "cases": {
+          "mode_1_decay-batch": {
+            "close": {
+              "cpu_ns": 13992.5,
+              "wall_ns": 16737.0
+            },
+            "first": {
+              "cpu_ns": 155649280.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 174296072.0
+            },
+            "preparation": {
+              "cpu_ns": 7807281.0,
+              "wall_ns": 8088892.5
+            },
+            "reused": {
+              "cpu_ns": 148720848.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 199135503.5
+            }
+          },
+          "mode_1_decay-scalar": {
+            "close": {
+              "cpu_ns": 15823.0,
+              "wall_ns": 18265.0
+            },
+            "first": {
+              "cpu_ns": 182463765.5,
+              "scalar_python_callback_ns": 1215985.0,
+              "wall_ns": 207201109.0
+            },
+            "preparation": {
+              "cpu_ns": 74878426.5,
+              "wall_ns": 82979212.5
+            },
+            "reused": {
+              "cpu_ns": 136573554.5,
+              "scalar_python_callback_ns": 1244814.0,
+              "wall_ns": 146799668.5
+            }
+          },
+          "mode_4_is_only_robust-batch": {
+            "close": {
+              "cpu_ns": 7979.5,
+              "wall_ns": 10631.5
+            },
+            "first": {
+              "cpu_ns": 3404774651.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 4807495823.0
+            },
+            "preparation": {
+              "cpu_ns": 8163167.5,
+              "wall_ns": 8372793.0
+            },
+            "reused": {
+              "cpu_ns": 158887475.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 194862646.0
+            }
+          },
+          "mode_4_is_only_robust-scalar": {
+            "close": {
+              "cpu_ns": 9473.0,
+              "wall_ns": 11802.0
+            },
+            "first": {
+              "cpu_ns": 146288451.5,
+              "scalar_python_callback_ns": 1355229.5,
+              "wall_ns": 264222055.0
+            },
+            "preparation": {
+              "cpu_ns": 7801692.5,
+              "wall_ns": 15131748.0
+            },
+            "reused": {
+              "cpu_ns": 146900819.5,
+              "scalar_python_callback_ns": 6567378.0,
+              "wall_ns": 250711459.0
+            }
+          },
+          "mode_5_full_robust-batch": {
+            "close": {
+              "cpu_ns": 8592.5,
+              "wall_ns": 11652.0
+            },
+            "first": {
+              "cpu_ns": 60684071.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 65459091.0
+            },
+            "preparation": {
+              "cpu_ns": 8335190.0,
+              "wall_ns": 8499667.5
+            },
+            "reused": {
+              "cpu_ns": 60142248.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 91201959.5
+            }
+          },
+          "mode_5_full_robust-scalar": {
+            "close": {
+              "cpu_ns": 8643.5,
+              "wall_ns": 10761.0
+            },
+            "first": {
+              "cpu_ns": 55629959.0,
+              "scalar_python_callback_ns": 950503.5,
+              "wall_ns": 78686934.5
+            },
+            "preparation": {
+              "cpu_ns": 8515679.0,
+              "wall_ns": 12805840.0
+            },
+            "reused": {
+              "cpu_ns": 56236586.0,
+              "scalar_python_callback_ns": 913879.5,
+              "wall_ns": 56509626.5
+            }
+          }
+        },
+        "maximum_rss_bytes": 288976896,
+        "setup": {
+          "cpu_ns": 5020352865.0,
+          "wall_ns": 6441404159.0
+        },
+        "total_process": {
+          "cpu_ns": 10518907642.0,
+          "wall_ns": 14015436230.0
+        }
+      },
+      "oma112": {
+        "cases": {
+          "mode_1_decay-batch": {
+            "close": {
+              "cpu_ns": 15232.5,
+              "wall_ns": 17705.5
+            },
+            "first": {
+              "cpu_ns": 148672287.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 169364729.5
+            },
+            "preparation": {
+              "cpu_ns": 8227375.5,
+              "wall_ns": 12431901.5
+            },
+            "reused": {
+              "cpu_ns": 145385863.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 145871178.0
+            }
+          },
+          "mode_1_decay-scalar": {
+            "close": {
+              "cpu_ns": 11097.0,
+              "wall_ns": 13333.0
+            },
+            "first": {
+              "cpu_ns": 181807087.5,
+              "scalar_python_callback_ns": 1089127.0,
+              "wall_ns": 250980130.5
+            },
+            "preparation": {
+              "cpu_ns": 76849326.0,
+              "wall_ns": 111216105.5
+            },
+            "reused": {
+              "cpu_ns": 134932489.0,
+              "scalar_python_callback_ns": 1098356.0,
+              "wall_ns": 158559670.0
+            }
+          },
+          "mode_4_is_only_robust-batch": {
+            "close": {
+              "cpu_ns": 8497.0,
+              "wall_ns": 10965.5
+            },
+            "first": {
+              "cpu_ns": 3341042077.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 4230120111.5
+            },
+            "preparation": {
+              "cpu_ns": 7603936.5,
+              "wall_ns": 7775392.0
+            },
+            "reused": {
+              "cpu_ns": 164731867.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 204245413.5
+            }
+          },
+          "mode_4_is_only_robust-scalar": {
+            "close": {
+              "cpu_ns": 8627.0,
+              "wall_ns": 11258.0
+            },
+            "first": {
+              "cpu_ns": 136786982.5,
+              "scalar_python_callback_ns": 1273707.5,
+              "wall_ns": 143973955.0
+            },
+            "preparation": {
+              "cpu_ns": 7590380.5,
+              "wall_ns": 7703865.0
+            },
+            "reused": {
+              "cpu_ns": 143655293.5,
+              "scalar_python_callback_ns": 1245798.5,
+              "wall_ns": 198035444.5
+            }
+          },
+          "mode_5_full_robust-batch": {
+            "close": {
+              "cpu_ns": 7510.5,
+              "wall_ns": 9818.0
+            },
+            "first": {
+              "cpu_ns": 56196925.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 57531428.5
+            },
+            "preparation": {
+              "cpu_ns": 8396409.5,
+              "wall_ns": 17295345.0
+            },
+            "reused": {
+              "cpu_ns": 54406837.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 54875061.5
+            }
+          },
+          "mode_5_full_robust-scalar": {
+            "close": {
+              "cpu_ns": 7935.0,
+              "wall_ns": 11726.5
+            },
+            "first": {
+              "cpu_ns": 54018139.0,
+              "scalar_python_callback_ns": 1072850.5,
+              "wall_ns": 55003578.0
+            },
+            "preparation": {
+              "cpu_ns": 8217829.0,
+              "wall_ns": 8388232.0
+            },
+            "reused": {
+              "cpu_ns": 55545363.5,
+              "scalar_python_callback_ns": 6375807.5,
+              "wall_ns": 80792560.0
+            }
+          }
+        },
+        "maximum_rss_bytes": 288866304,
+        "setup": {
+          "cpu_ns": 4895289024.5,
+          "wall_ns": 6453167911.0
+        },
+        "total_process": {
+          "cpu_ns": 10294866730.5,
+          "wall_ns": 13216673577.5
+        }
+      },
+      "sdist": {
+        "cases": {
+          "mode_1_decay-batch": {
+            "close": {
+              "cpu_ns": 12180.0,
+              "wall_ns": 14592.0
+            },
+            "first": {
+              "cpu_ns": 154685503.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 185037721.5
+            },
+            "preparation": {
+              "cpu_ns": 8455331.5,
+              "wall_ns": 8744232.5
+            },
+            "reused": {
+              "cpu_ns": 155184108.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 189196626.5
+            }
+          },
+          "mode_1_decay-scalar": {
+            "close": {
+              "cpu_ns": 11627.0,
+              "wall_ns": 14122.0
+            },
+            "first": {
+              "cpu_ns": 189421470.5,
+              "scalar_python_callback_ns": 1185647.0,
+              "wall_ns": 229960953.5
+            },
+            "preparation": {
+              "cpu_ns": 76138635.5,
+              "wall_ns": 76608749.0
+            },
+            "reused": {
+              "cpu_ns": 147534312.0,
+              "scalar_python_callback_ns": 1204016.5,
+              "wall_ns": 186413628.5
+            }
+          },
+          "mode_4_is_only_robust-batch": {
+            "close": {
+              "cpu_ns": 8370.0,
+              "wall_ns": 11132.5
+            },
+            "first": {
+              "cpu_ns": 3249914978.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 3966965522.0
+            },
+            "preparation": {
+              "cpu_ns": 8214742.5,
+              "wall_ns": 8352826.5
+            },
+            "reused": {
+              "cpu_ns": 157848345.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 184148625.0
+            }
+          },
+          "mode_4_is_only_robust-scalar": {
+            "close": {
+              "cpu_ns": 8343.0,
+              "wall_ns": 10755.0
+            },
+            "first": {
+              "cpu_ns": 142441947.5,
+              "scalar_python_callback_ns": 1455336.5,
+              "wall_ns": 142945062.5
+            },
+            "preparation": {
+              "cpu_ns": 7935619.5,
+              "wall_ns": 8175660.0
+            },
+            "reused": {
+              "cpu_ns": 146339075.5,
+              "scalar_python_callback_ns": 1396974.0,
+              "wall_ns": 173082247.0
+            }
+          },
+          "mode_5_full_robust-batch": {
+            "close": {
+              "cpu_ns": 8143.0,
+              "wall_ns": 10474.5
+            },
+            "first": {
+              "cpu_ns": 57539356.5,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 64631651.0
+            },
+            "preparation": {
+              "cpu_ns": 7871289.5,
+              "wall_ns": 7973054.0
+            },
+            "reused": {
+              "cpu_ns": 56465072.0,
+              "scalar_python_callback_ns": null,
+              "wall_ns": 56736857.5
+            }
+          },
+          "mode_5_full_robust-scalar": {
+            "close": {
+              "cpu_ns": 7838.0,
+              "wall_ns": 10032.0
+            },
+            "first": {
+              "cpu_ns": 53516710.5,
+              "scalar_python_callback_ns": 884437.0,
+              "wall_ns": 102028155.0
+            },
+            "preparation": {
+              "cpu_ns": 8220880.5,
+              "wall_ns": 12593304.5
+            },
+            "reused": {
+              "cpu_ns": 52951778.0,
+              "scalar_python_callback_ns": 999275.0,
+              "wall_ns": 73358329.5
+            }
+          }
+        },
+        "maximum_rss_bytes": 288866304,
+        "setup": {
+          "cpu_ns": 5115711660.0,
+          "wall_ns": 6258589363.5
+        },
+        "total_process": {
+          "cpu_ns": 10468618880.0,
+          "wall_ns": 12791223310.5
+        }
+      }
+    },
+    "process_order": [
+      "oma112",
+      "direct",
+      "sdist",
+      "sdist",
+      "direct",
+      "oma112"
+    ],
+    "reference": {
+      "fixture": {
+        "path": "tests/test_phase76_reactive_wfo.py",
+        "sha256": "ab4e3b66915e12566d0c4e2cd47917b1561252e4a182a12d6e1dbd91bb6100e3"
+      },
+      "fixture_data_sha256": "68206d845307cb1981d58c69b2c324480be15091378d69d7899f8f22285491f8",
+      "old_cost_report": {
+        "path": "docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json",
+        "sha256": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31"
+      },
+      "old_probe": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-31/probe.py",
+        "sha256": "ec2c3f7380272f653c99265667a5d31bedd03b5627092a9cb4376e48bbed3047"
+      },
+      "old_roster": {
+        "bytes": 20448,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/nodes.json",
+        "sha256": "d82e165aadba36c315d34c2e3a6d3756e0b14886b3284d840c157aa1ac2d0a80"
+      }
+    },
+    "repetitions_per_role": 2,
+    "single_cpu": 0,
+    "whole_workload_authority": "OPEN"
+  },
+  "gates": [
+    {
+      "clock_capability": "Fixture-declared local submission, admission, match and posting ordering",
+      "gap": "Exact venue settlement/channel and shared Original gates require their owner inputs",
+      "guide": [
+        "OMA:INT-12",
+        "OMA:VAL-08"
+      ],
+      "owner": "Q121 producer, OMA policy and risk",
+      "route": "Existing Q121 quote and lifecycle, trigger, reserve, matching and package/order entry routes",
+      "scope": "Exact pytest node roster on source, installed direct core and installed sdist-built core",
+      "source": [
+        "tests/packages_q12111/test_package_cash_budget.py",
+        "tests/q12116/test_oma_campaign_entry_slots.py",
+        "tests/q12116/test_oma_matching_constraints.py",
+        "upgrade/local/oma-09-12-goal/oma-12/attempt-37/nodes.json"
+      ]
+    },
+    {
+      "clock_capability": "Daily synthetic bars, Mode 1, 4 and 5, one scalar and a fixed two-candidate batch per mode",
+      "gap": "Group 8 representative whole public WFO and any authorized wider workload remain open",
+      "guide": [
+        "OMA:VAL-07",
+        "OMA:SDK-05",
+        "OMA:SDK-13"
+      ],
+      "owner": "Endpoint/WFO execution and scheduling, OMA evidence, with RI for applicable reader scope",
+      "route": "QuantBTEndpoint.prepare_reactive_walk_forward \u2192 backtest",
+      "scope": "Exact trace bytes match the frozen /112 roles through first use and prepared reuse",
+      "source": [
+        "src/quantbt/endpoint.py::QuantBTEndpoint.prepare_reactive_walk_forward",
+        "tests/test_phase76_reactive_wfo.py",
+        "upgrade/local/oma-09-12-goal/oma-12/attempt-31/probe.py"
+      ]
+    }
+  ],
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "original_nonpasses": [
+    {
+      "effect": "Member filter excluded the five recorded metadata members; no financial worker launched.",
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/run-first-failed.log",
+        "sha256": "fc470724f4e1d54b9088ebfc89d282c8d524b55bc756fa785a48726b788da90d"
+      },
+      "stage": "Historical wheel seal setup"
+    },
+    {
+      "effect": "Initial RSS assertion fired. Audit child reran within the same limit with measured worker RSS.",
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/operational/attempt-5/audit-first-failed.log",
+        "sha256": "5e0321aa62881b1cf19cd441dcc981784eacaef49f9701d1a8fab2ec8aa40c0b"
+      },
+      "stage": "Operational audit initial process launch"
+    }
+  ],
+  "parallel_source": {
+    "acceptance_scope": "Source overlap observation only. Scoped runtime evidence here uses exact /122",
+    "joint_commit": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+    "matching_paths": [
+      "rust/crates/quantbt-engine/src/account/risk/tiered.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/borrow_quota.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs",
+      "tests/risk_q12107/test_venue_maintenance.py",
+      "tests/carry_q12105/test_venue_order_quota.py"
+    ],
+    "projected_quota_patch_id": "808f6ae0513bf37b482cb2268fef5c3190233133",
+    "q121": "b0c5b4183799d1c71a5d42b225ac4e113075f920",
+    "retained_delta": [
+      "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs"
+    ],
+    "retained_delta_contract": "Q121 /142 correction-account preview against the working resource packet",
+    "ri": "327e41cf20ebd821def84b9be580e1fc40ba6173"
+  },
+  "reproduction": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/admission.json",
+      "sha256": "07053084c68a86ad6297d4fa80331d421f563f37a423b16d430502f464eaf3a9"
+    },
+    "operational_admission": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-5/admission.json",
+      "sha256": "3501e62cd756e66ee0a5576a83d9ac8fce85e1167286b596d7d8bdc6d7d18179"
+    },
+    "operational_audit": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-5/audit.py",
+      "sha256": "6fdb9b4eace359d60735501d5b24bf0e8631c255f5b3affde0e390d76497da6b"
+    },
+    "raw_index": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/verification.json",
+      "sha256": "445200673b27511c0f19150a3b35c433656d0f55d901644f05e961b9e290f11d"
+    },
+    "run": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/run.py",
+      "sha256": "ca7c1101574c8e6523ac236a9f2a10142fc500773aee6d9676539bda834fa0e3"
+    },
+    "verify": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/verifier.py",
+      "sha256": "3cb2df6836b32fad6421c68b976e5e2dfe2b111e9c88d80a3363ec7afc50d19c"
+    }
+  },
+  "reviewer_index": {
+    "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+    "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+  },
+  "schema": "quantbt.oma.current-affected-routes-and-fixed-cost.v1",
+  "status": "LOCAL_SCOPED_EVIDENCE_PASS_MANDATORY_ACCEPTANCE_OPEN",
+  "test_outcomes": {
+    "added_paths": {
+      "tests/packages_q12111/test_package_cash_budget.py": 5,
+      "tests/q12116/test_oma_campaign_entry_slots.py": 9,
+      "tests/q12116/test_oma_matching_constraints.py": 29
+    },
+    "cases_per_role": 202,
+    "combined_distinct_case_count_per_role": 871,
+    "failures": 0,
+    "historical_nodes": 159,
+    "prior_exact_669_overlap": 0,
+    "role_xml": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-direct.xml",
+        "sha256": "d5a12ca076381b44b50579f9e7fa4596d4939094588cf1a9c13bda45057e5ea4"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-sdist.xml",
+        "sha256": "9dbb0258781b6fa1b91396916a51b9b54179643250be076aa964fc579a77e9a7"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-55/regression-source.xml",
+        "sha256": "38be8fb65eb4d0d2a7deeb6bc238f341d562186fe39490257809486b6f592eab"
+      }
+    },
+    "skips": 0
+  },
+  "utc": "2026-12-01T15:53:19.779384+00:00"
+}

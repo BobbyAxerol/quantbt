@@ -1,0 +1,143 @@
+{
+  "artifacts": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/venue-native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "5fa3aa1d0a24f8bac41b1f79fbb3df0982ac5091d05469b73738c7de375f8801"
+  },
+  "candidate": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+  "checkpoints": {
+    "direct": {
+      "previous_oma_restores": 3,
+      "q121_112_refusals": 3,
+      "q121_122_restores": 4
+    },
+    "sdist": {
+      "previous_oma_restores": 3,
+      "q121_112_refusals": 3,
+      "q121_122_restores": 4
+    }
+  },
+  "evidence_sha256": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/admission.json": "d238fbbbbce6b0af7baf53bf9e386b41181f18837b3599be529e5f3aac0781ed",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-admission.json": "8bc2a15798cef26c66a5127c846f25b363d3ca5b6328d5addb67c03241644f18",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-direct.json": "6d2788f44f7c72760b85fc0999eca2bedf9b33c7e1af47eaf8d7ae2cb6a3c3e2",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-direct.time": "bfc12228df56c49ff4bb9fa86e5cafb07d32ccd788734aadb283ef1caa82c7a0",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-sdist.json": "6c0ad242d72d60b5220493204f2b411066be9cc285e3dfdce0c110e54b56a0d6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-sdist.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint-sdist.time": "81690505782cd45b0fa42b6fd3015a57f16eb8ab053ea78ba12aa946c388e4b7",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/checkpoint.py": "4b8f8a8bdfa3f4903420003580fb7349d2a316825b989ec2d664d6a1dad66238",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/cleanup.json": "41e3356cc91713384a70c344ea397da2053633ba442c5eaeca3af9403176ef74",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/cleanup.py": "0953478f54e9ff7a8583005ed4dd450297bdec0ef8c81b5c8200d10499f2d875",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/continuation-admission.json": "1f99e5fdcc7911cb6e7a0981dca750839142ef5459296743032c6dba13f83812",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/direct.log": "019c786221f5aac357c04b3dc0cb87869d81afb7adf4a92280233d60990ac83b",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/direct.xml": "78e340c9317cb28d6b272522fe8f046401bd935851f7d2f5efc7db903438e45c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/owner-reconciliation.json": "6612a297155ea5029a9932d4348a535599109561a37bd169bde3f698f23a4927",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/plan-addendum.md": "181727159c512e8085aa325619850f8f4ad829eab97658796b3a1627d945a33a",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/probe-before-child-origin.py": "c06547526a138558b635633f17ba36dd6e9d721a73e5c0b0c7568d783b447107",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/probe-original.py": "ebafcbb67e7ade6a652bfe18b9cf097a78d3c88110d3a5b78246b9e4ccae1ea5",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/probe.py": "402b83881a234a37e32e22331e1673ddc5d73f94dc57b5a1f5170e7d7ed396e5",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/report-addendum.md": "24f7b10d49fc8bef48d7270e7224434b0d1d25b824c18d7cb3d0277dea1ffaba",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/sdist.log": "def7b0c97991f882ac3b42667794e0ae74736dec8d3469a590a5dff03044300f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/sdist.xml": "1d920a11df11187cfbc18f1db5601fa927c54e2d4e6fdb1c80711694e823105b",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source-cli.log": "da18c24875f8e92d771383d4c5c61d0026b932ceb6684e8df10fef2d2c1ed81e",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source-cli.xml": "7cdfa062ffe0b7a4f6558970fca40e29ad78a5dc30164a08755b724100732822",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source-collection-failed.log": "9c1e974812acde3c6bdf15c70187c7e35652dea46b9b31d1925100a2f9be301e",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source-collection-failed.xml": "1aaf4711fc2c9edade019801609cf1dd32dcfa389b9377918ee0f1c199334d77",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source.log": "7147e1d3e7e2f50775ae7145af0232be8d5cc12facefbaa46f310a28aa90db65",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/source.xml": "22dd58ec85a4f097d9664b8092d522e05f5dcb0990b0f1961efb0daa8e15c42f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-51/verify.py": "233efdf4995d49bb1285fa7e405973770439ac9a97337a64b6a8420a29fd584a"
+  },
+  "exact_q121_pin": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "exact_ri_pin": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+  "final_authority_groups_open": 10,
+  "installed_matching_cases_each": 228,
+  "measured_cleanup": {
+    "after": {
+      "bytes": 11559501824,
+      "inodes": 5593191
+    },
+    "before": {
+      "bytes": 11414216704,
+      "inodes": 5591135
+    },
+    "observed_free_bytes_delta": 145285120,
+    "observed_free_inodes_delta": 2056
+  },
+  "original_source_roster_count": 237,
+  "peer_review": {
+    "q121_141": {
+      "commit": "074d060e540f80a7f8f59e2e1aae4513611fdf5a",
+      "path": "docs/upgrades/q121-16/native_predeclared_report_lineage_result.json",
+      "sha256": "c09c91ddfc03c7bf31712db331f22eb094a0eb62f28370fb3d6a2c4f4ce6eee0"
+    },
+    "ri_integrity_readback": {
+      "commit": "ec012877676231975f965b60109b1a8cd79be127",
+      "path": "docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.json",
+      "sha256": "4a258a47f9182fec0fd1a42aea3a1d79724874f7f3ea3dff74b69f1dd0076406"
+    },
+    "ri_q121_141_handoff": {
+      "commit": "0d1d1937779930b73d958998bc9b88f5059ae865",
+      "path": "upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md",
+      "sha256": "9055cfb28a95766fb19836bbf3ad860438b8665d447fb11f4848d903fd7619dc"
+    },
+    "ri_q121_141_installed": {
+      "commit": "1394f7b716cd63bcfe6bf9dcb56da3e7ec383283",
+      "path": "docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.json",
+      "sha256": "77e8873448b8c30d8e3aec028791b6a10942d8997ff7fcb414ef92a8c7800096"
+    },
+    "ri_scoped_register": {
+      "commit": "90881f3a1c3fb48491f316d670bd90b85dedc441",
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json",
+      "sha256": "2b9679cefc2e2f0f2564e1b6e13f697502284597a5bd41ed4787c06ab32fce68"
+    }
+  },
+  "schema": "quantbt.oma.successor_reader_and_restore.v1",
+  "scope_counts": {
+    "AUTHORITY_OPEN": 23,
+    "SCOPED_RUNTIME_WITNESS": 161,
+    "STATIC_COMPATIBILITY_WITNESS": 4
+  },
+  "source_child_retry_passing": 1,
+  "source_first_passing": 236,
+  "source_only_cases": [
+    [
+      "tests.q12116.test_imported_terminal_order_receipts",
+      "test_terminal_cancel_can_arrive_ahead_of_its_inherited_fill_detail[isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_terminal_order_receipts",
+      "test_terminal_cancel_can_arrive_ahead_of_its_inherited_fill_detail[pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_terminal_order_receipts",
+      "test_terminal_order_and_funding_receipts_survive_a_second_detached_owner[isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_terminal_order_receipts",
+      "test_terminal_order_and_funding_receipts_survive_a_second_detached_owner[pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_working_order_handoff",
+      "test_imported_cancel_effective_once_through_a_second_working_order_cut"
+    ],
+    [
+      "tests.q12116.test_imported_working_order_handoff",
+      "test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_working_order_handoff",
+      "test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_working_order_handoff",
+      "test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[during-cancel-isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_working_order_handoff",
+      "test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[during-cancel-pooled-cross]"
+    ]
+  ],
+  "status": "LOCAL_READER_AND_PREDECESSOR_RESTORE_PASS_FINAL_AUTHORITY_OPEN"
+}

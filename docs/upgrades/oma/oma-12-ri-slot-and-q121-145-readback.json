@@ -1,0 +1,118 @@
+{
+  "schema": "quantbt.oma.12.parallel-owner-readback.v1",
+  "status": "EXACT_MODELED_RI_HANDOFF_VERIFIED_PRODUCER_ADOPTION_OPEN",
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "requirements": ["OMA:ALG-05", "OMA:INT-12", "OMA:VAL-05", "OMA:SDK-16", "RI:RI-10"]
+  },
+  "approved_oma": {
+    "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1",
+    "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+    "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+    "review": {
+      "path": "docs/upgrades/oma/oma-12-independent-review-receipt.json",
+      "sha256": "a8e5ce99b9f5e9435704be9521cd4c0b096ea43dc2d3d35c06f4b48d61b6dfb7"
+    }
+  },
+  "ri_owner_scoped_witness": {
+    "development_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+    "register_commit": "ea1aded384f8960aee7d16b218f5fcdbe3bdff98",
+    "admitted_candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "owner": "RI-10/APF scope and outcome readback, OMA campaign slot policy, Q121 native order and wallet",
+    "route": "NativeFinancialStreamSessionV2 modeled campaign slot policy at one fixed account and horizon",
+    "development_evidence": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c"
+    },
+    "register": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json",
+      "sha256": "a5c35e2f30d82adddb5f6e7320b1a7abc1ae0a621a648b698ddae7e1de733f40"
+    },
+    "retained_custody": {
+      "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/cleanup-receipt.json",
+      "sha256": "7693591d8f265829e0ee281cc9e956108e95c5fe47560a8cb80dcb0b3d1662ec",
+      "rehash_samples": ["retained/oma-slot/design.json", "retained/oma-slot/summary.json", "retained/oma-slot/incumbent.json", "retained/oma-slot/challenger.json", "slot-oma.exit", "slot-oma.log"]
+    },
+    "fixtures": {
+      "run_id": "RI12-DEV-SLOT-122",
+      "opening_capital": 2000,
+      "fees": 0,
+      "horizon": 25,
+      "origins": 7,
+      "sole_request_delta": "financial.order_bundle.maximum_entry_slots from 2 to 1"
+    },
+    "literal_readback": {
+      "two_slot_origin_20": {"status": "EXPIRED", "economic_at": 21, "available_at": 21, "received_at": 24},
+      "one_slot_origin_20": {"status": "SLOT_REFUSED", "economic_at": 2, "available_at": 2, "received_at": 5},
+      "fills": [[10, 0, 3, 10, "100"], [51, 0, 11, -10, "100"]],
+      "reduce_only_received_at": 14,
+      "terminal_cash_and_nav": 2000,
+      "terminal_lots": 0
+    },
+    "disposition": "PASS_EXACT_SCOPE_SYNTHETIC_CROSS_OWNER_HANDOFF",
+    "production_scope": "RI-10 remains PLAN_ONLY. Exact venue-native exclusivity and same-capital Original replay and signed population remain required for owner groups 3 and 5."
+  },
+  "q121_145_owner_witness": {
+    "commit": "2a6508f5b5e4d33c18c3b58b6ae28aa02e681e4e",
+    "parent_144": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+    "evidence": {
+      "path": "docs/upgrades/q121-16/native_live_product_result.json",
+      "sha256": "46e71f91502cb26e224b4af78993e535482f67c37eafd1fb26a50f1f51ffdb57"
+    },
+    "capability": "financial_imported_product_lifecycle_v1",
+    "scope": "Recorded linear futures fixing, expiry and settlement across audited detached native owners.",
+    "verified_literals": {
+      "baseline_144_refusals": 4,
+      "fresh_145_restores": 2,
+      "inherited_144_funding_restores": 2,
+      "expiry_clocks": [[16, 17, 20], [16, 17, 21]],
+      "terminal_cash": [111, 95],
+      "final_receipt_clocks": [31, 32],
+      "suffix_fills": 0
+    },
+    "bare_ingress": {
+      "path": "src/quantbt/core/financial_replay.py",
+      "q121_144_145_git_blob": "52549339b4bcea9d33aa58ea185cabd34dc1c6e4",
+      "oma_guard_commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+      "static_finding": "The Q121 AST evaluates recorded_linear_product_risk_capabilities under both order bundle and risk plan conditions. The exact OMA AST evaluates it before those branches.",
+      "adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION"
+    },
+    "delta_shared_with_oma": [
+      "rust/crates/quantbt-engine/src/account/carry/types.rs",
+      "rust/native_event/src/feedback_financial/stream.rs",
+      "rust/native_event/src/financial_transport.rs",
+      "src/quantbt/backends/financial_stream_adapter.py",
+      "upgrade/implement.md"
+    ],
+    "full_comparison_conflicts_with_oma": [
+      "rust/crates/quantbt-engine/src/account/carry/orders/business.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs",
+      "rust/crates/quantbt-engine/src/orders/execution_v1/business.rs",
+      "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+      "rust/native_event/src/feedback_financial/stream.rs",
+      "src/quantbt/core/order_business.py"
+    ],
+    "next_owner_closing_test": "Q121 confirms or ports the pre-dispatch refusal and registers the exact approved producer. Repeat bare, typed and mapping expiry ingress with order bundle and risk plan omissions, successful expiry and funding restore, and signed RI/APF cutoff and currency readback on the same installed tuple."
+  },
+  "ri_145_joint_preview": {
+    "ref": "feat/ri-oma-q121-145-expiry",
+    "commit": "e76a513f4f913ae8762d0c5134b0408f273aee5b",
+    "tree": "37e20c98d3bc4e2a8815eb1745fa2e382c74605c",
+    "producer_parent": "2a6508f5b5e4d33c18c3b58b6ae28aa02e681e4e",
+    "admitted_oma_candidate": false,
+    "source_result": "The isolated RI composition moves retirement capability evaluation before native import and adds four pre-import omission tests for isolated and pooled cross.",
+    "observed_lane": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-145-expiry/attempt-001",
+    "status_at_readback": "SOURCE_PORT_PRESENT_NATIVE_BUILD_OBSERVED_ACTIVE"
+  },
+  "exit": {
+    "full_oma_12": "OPEN_MANDATORY_OWNER_EVIDENCE",
+    "successor_requires_exact_pin_approval": true,
+    "review_runtime_executions": 0,
+    "scratch_created": [],
+    "scratch_removed": [],
+    "retained_documentation_budget_bytes": 1048576
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cleanup": {
+    "available_after": {
+      "bytes": 12962000896,
+      "inodes": 5617910
+    },
+    "available_before": {
+      "bytes": 12805312512,
+      "inodes": 5614110
+    },
+    "host_pids_checked": 175,
+    "observed_free_bytes_delta": 156688384,
+    "observed_free_inodes_delta": 3800,
+    "protected_files": 55,
+    "retained_allocated_bytes": 516096,
+    "scratch_absent": true
+  },
+  "embedded_export_verification": {
+    "bytes": 2536,
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/embedded-export-verified.json",
+    "sha256": "b2987c04f896312794af5e1665871aa06bec626db9844d6bec1dff9c34329281"
+  },
+  "guide_id": "OMA:SRC-05",
+  "issues": {
+    "ISS30": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "7a30e1922a18e68631508dd959308be364c44117e014205de43d69f088678ffb",
+        "canonical_record_sha256": "87b889f4d45503fc5634d1cc75fe7c5edbbabb8321dadfab84ef907dfabb18be",
+        "comments_in_export": 0,
+        "number": 30,
+        "snapshot_state": "closed"
+      },
+      "historical_disposition": "PRESERVE_CLOSED_SNAPSHOT; SELECTED_HISTORICAL_REGRESSION_EVIDENCE_ONLY",
+      "node_count_per_role": 19,
+      "passing_nodes_per_role": [
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_cancel_prevents_later_gtc_limit_fill",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_replace_cancels_old_slot_and_fills_replacement",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_amend_updates_working_limit_before_matching",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_stop_market_uses_high_low_trigger_and_trigger_fill_price",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_stop_limit_requires_trigger_and_limit_touch",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_cancel_all_cancels_active_and_waiting_child_orders",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_parent_child_bracket_activates_and_oco_cancels_sibling",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_without_opposite_position_cancels_noop",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_clips_to_existing_position_size",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_rejects_order_above_buying_power",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_dca_ladder_style_limits_fill_at_grid_prices",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_gtd_expires_before_later_touch",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_unfilled_gtc_remains_active_in_snapshot",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_matches_v1_for_simple_market_and_limit_intents",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_lifecycle_accepts_order_commands",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_v2_converts_legacy_intents_to_lifecycle_place_commands",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_bracket_uses_parent_oco_lifecycle",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_dca_grid_reports_grid_fills_and_oco_cancel",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_nautilus_accepts_order_commands_via_package_payload"
+      ],
+      "prior_first_divergence_receipt": {
+        "current_complete_legacy_scope": "NOT_MEASURED_HERE",
+        "retained_selected_scope": null
+      },
+      "recorded_current_scope": "Root modeled lifecycle kernel and endpoint tests. The Nautilus payload adapter case is mocked. Independent common-contract comparator remains group 9."
+    },
+    "ISS41": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "335d9a050448b61e1750f267c3a57941596a236221057af6aa9dbb164ad6382d",
+        "canonical_record_sha256": "4ecfd2fcb606ec008581020ee0caac24d7662b09faa6a4a833b26a32c2e201c1",
+        "comments_in_export": 1,
+        "number": 41,
+        "snapshot_state": "closed"
+      },
+      "historical_disposition": "PRESERVE_CLOSED_SNAPSHOT; HISTORICAL_SUBSET_AND_CURRENT_TEST_DEFINITIONS_NOT_BLANKET_PASS",
+      "node_count_per_role": 66,
+      "passing_nodes_per_role": [
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-isolated-NativePortfolioConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-isolated-NativeVectorizedConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-isolated-NativeEventConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-cash-NativePortfolioConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-cash-NativeVectorizedConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-cash-NativeEventConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-portfolio-NativePortfolioConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-portfolio-NativeVectorizedConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_mode-portfolio-NativeEventConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[oms_mode-hedging-NativePortfolioConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[oms_mode-hedging-NativeVectorizedConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[oms_mode-hedging-NativeEventConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_buffer-0.1-NativePortfolioConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_buffer-0.1-NativeVectorizedConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_account_capabilities_fail_closed[margin_buffer-0.1-NativeEventConfig]",
+        "tests/test_portfolio_account_review_fixes.py::test_close_portfolio_rejects_ignored_execution_options[execution0]",
+        "tests/test_portfolio_account_review_fixes.py::test_close_portfolio_rejects_ignored_execution_options[execution1]",
+        "tests/test_portfolio_account_review_fixes.py::test_close_portfolio_rejects_ignored_execution_options[execution2]",
+        "tests/test_portfolio_account_review_fixes.py::test_close_portfolio_rejects_ignored_execution_options[execution3]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[nan-initial_capital]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[nan-leverage]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[nan-maintenance_ratio]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[nan-margin_buffer]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[inf-initial_capital]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[inf-leverage]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[inf-maintenance_ratio]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[inf-margin_buffer]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[-inf-initial_capital]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[-inf-leverage]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[-inf-maintenance_ratio]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_account_values_rejected[-inf-margin_buffer]",
+        "tests/test_portfolio_account_review_fixes.py::test_nonfinite_per_symbol_leverage_cannot_bypass_margin",
+        "tests/test_portfolio_account_review_fixes.py::test_funding_daily_counts_all_carried_events",
+        "tests/test_portfolio_account_review_fixes.py::test_gapped_funding_uses_each_event_rate_and_preserves_input",
+        "tests/test_portfolio_account_review_fixes.py::test_raw_funding_not_reconstructed_after_liquidation[full]",
+        "tests/test_portfolio_account_review_fixes.py::test_raw_funding_not_reconstructed_after_liquidation[standard]",
+        "tests/test_portfolio_account_review_fixes.py::test_raw_funding_not_reconstructed_after_liquidation[minimal]",
+        "tests/test_portfolio_account_review_fixes.py::test_opposite_side_execution_fees_match_actual_leg_prices",
+        "tests/test_portfolio_account_review_fixes.py::test_partial_reduction_below_im_is_accepted_above_maintenance",
+        "tests/test_portfolio_account_review_fixes.py::test_increase_still_requires_initial_margin_after_costs",
+        "tests/test_portfolio_account_review_fixes.py::test_order_minima_apply_to_increasing_delta_and_allow_reduction",
+        "tests/test_portfolio_account_review_fixes.py::test_notional_minimum_uses_close_mark_before_slippage[50-1.5-998.5--1]",
+        "tests/test_portfolio_account_review_fixes.py::test_notional_minimum_uses_close_mark_before_slippage[50-1.5-998.5-1]",
+        "tests/test_portfolio_account_review_fixes.py::test_notional_minimum_uses_close_mark_before_slippage[50.25-1-999--1]",
+        "tests/test_portfolio_account_review_fixes.py::test_notional_minimum_uses_close_mark_before_slippage[50.25-1-999-1]",
+        "tests/test_portfolio_account_review_fixes.py::test_heterogeneous_leverage_exposes_margin_not_fictional_scalar_capacity",
+        "tests/test_portfolio_account_review_fixes.py::test_shared_dca_sizing_applies_multiplier_to_base_and_safety_orders",
+        "tests/test_portfolio_account_review_fixes.py::test_event_order_clock_uses_same_default_funding_interval_aggregation",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_flat_portfolio_stays_at_initial_equity",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_long_short_and_short_only_pnl_are_directionally_correct",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_missing_data_alignment_does_not_create_nan_reports",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_fee_and_funding_reconcile_to_contract_report",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_leverage_gates_buying_power_without_scaling_target_size",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase11c_liquidation_is_auditable_without_fake_force_flat_fee",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_turnover_uses_traded_delta_for_reversals",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_slippage_is_charged_for_all_trade_directions",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_endpoint_legacy_slippage_parameter_is_converted",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_fee_rate_is_canonical_one_way_and_legacy_fee_is_compat_bridge",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_legacy_multisymbol_fee_rate_is_one_way_with_fee_round_trip_alias",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_fixed_and_equity_sizing_accounting_share_same_accepted_delta_contract",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reversal_gate_includes_post_cost_equity_even_when_gross_unchanged",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_market_neutral_missing_one_side_rejects_directional_exposure",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_risk_parity_has_causal_warmup_without_backward_fill",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_leading_missing_price_is_not_tradable_until_valid_observation",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reconciliation_report_balances_costs_positions_and_pnl"
+      ],
+      "prior_first_divergence_receipt": {
+        "current_complete_issue_scope": "NOT_MEASURED_HERE",
+        "retained_selected_scope": null
+      },
+      "recorded_current_scope": "The two named root portfolio suites certify modeled positions, fees, reversal, buying-power and causal calendars. Original reporter inputs and complete historical scope remain separately gated."
+    },
+    "ISS68": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "6f8e3545ccb721c33abb85c69404e0dc29910b39b3f800d77133be148c686767",
+        "canonical_record_sha256": "720bcbaf01e3973214526610fdc541dce0c44185623bf3044afd5209226fadd5",
+        "comments_in_export": 0,
+        "number": 68,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "RETAINED_DECLARED_CONTRACT_FIX; FINAL_PAIR_PENDING",
+      "node_count_per_role": 12,
+      "passing_nodes_per_role": [
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates0-native_vectorized]",
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates0-native_event]",
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates1-native_vectorized]",
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates1-native_event]",
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates2-native_vectorized]",
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates2-native_event]",
+        "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[RENAMED-PERP-min]",
+        "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[RENAMED-PERP-h]",
+        "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[UNRELATED-INSTRUMENT-min]",
+        "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[UNRELATED-INSTRUMENT-h]",
+        "tests/test_q12105_funding_clock.py::test_public_exact_events_use_actual_quantized_carried_quantity_before_rebalance",
+        "tests/families_q12112/test_late_entitlement.py::test_public_spot_perp_entitlement_published_after_exit_uses_actual_past_two"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Exact native-lot/cashflow witnesses in retained source gates; not rerun here.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "Registered synthetic funding and post-exit entitlement, including missing binding, clock, actual carried lot and late payment controls."
+    },
+    "ISS69": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "e6aa1d738d119db57199a48ee8156f73f74f796c8aa3045a5cbb823e3ecca806",
+        "canonical_record_sha256": "e736d33f63c4d150d101a63630ce99d783d808fd2ef3dfccb08f86e300dfb2b5",
+        "comments_in_export": 0,
+        "number": 69,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "LEGACY_PROXY_REJECTED; RETAINED_NATIVE_DEBT_CONFORMANCE; FINAL_PAIR_PENDING",
+      "node_count_per_role": 16,
+      "passing_nodes_per_role": [
+        "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[native_event]",
+        "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[native_vectorized]",
+        "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[nautilus]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-score]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-compact]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-audit]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-score]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-compact]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-audit]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-score]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-compact]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-audit]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-score]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-compact]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-audit]",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_flat_market_inventory_does_not_erase_debt_before_repayment"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Literal native balances/debt/repay and guard assertions in retained source gates.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "Modeled native borrowing, interest, repayment and unliquidated liabilities with the legacy linear proxy guard. No venue credit authority."
+    },
+    "ISS70": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "538fcd09420a2d13f39fcd779db6d830c5179bda3388c60cf082d8f3070c169a",
+        "canonical_record_sha256": "3534085a3b5ecae9e3e00a6dbe235e44ee17bc9159f155afde33c66454ae4f8b",
+        "comments_in_export": 0,
+        "number": 70,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "RETAINED_PUBLIC_MODELED_EXECUTION; NOT_VENUE_ATOMIC; FINAL_PAIR_PENDING",
+      "node_count_per_role": 10,
+      "passing_nodes_per_role": [
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-score]",
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-compact]",
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-audit]",
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-score]",
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-compact]",
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-audit]",
+        "tests/families_q12112/test_triangle_venues.py::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+        "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[0-base_quantity-110-0-200]",
+        "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[1-quote_notional-100-0-180]",
+        "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[2-native_per_lot-100-10-200]"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Independent Fraction arithmetic plus actual native integer balances, not three PLACE commands alone.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "Modeled triangular accounting and named fee-currency variants on the existing shared owner. The matched partial route preserves unswept C and separate NAV."
+    },
+    "ISS71A": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "37b7a53362dafff7e4f73c17ff5274a4089d345bee695d578336cbfeba661b4f",
+        "canonical_record_sha256": "8cfc6d9591328a9010b204b4a5001bc49929b47981715ff83fd98ab0a458aed7",
+        "comments_in_export": 0,
+        "number": 71,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "RETAINED_GENERIC_RECEIPT_CONFORMANCE; PRIVATE_REPORTER_NOT_REPRODUCED",
+      "node_count_per_role": 15,
+      "passing_nodes_per_role": [
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-distribution]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-rebase]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-share]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-distribution]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-rebase]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-share]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-distribution]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-rebase]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-share]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-distribution]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-rebase]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-share]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[distribution]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[rebase]",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[share]"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Literal frozen-state exposure, debt/claim balances and actual hedge/repay traces; scope does not reproduce private reporter economics.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "Named synthetic distribution, rebase and share receipts preserve liabilities and residual exposure. Original private reporter and venue authority remain separate."
+    },
+    "ISS71B": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": true,
+        "body_sha256": "37b7a53362dafff7e4f73c17ff5274a4089d345bee695d578336cbfeba661b4f",
+        "canonical_record_sha256": "8cfc6d9591328a9010b204b4a5001bc49929b47981715ff83fd98ab0a458aed7",
+        "comments_in_export": 0,
+        "number": 71,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "RETAINED_SCENARIO_CONFORMANCE; NO_UNIVERSAL_REALIZED_LIQUIDATION_FIX_CLAIM",
+      "node_count_per_role": 4,
+      "passing_nodes_per_role": [
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock",
+        "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed[False]",
+        "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed[True]",
+        "tests/families_q12112/test_receipt_options.py::test_option_local_zero_delta_retains_nonzero_finite_shock_and_expiry_residual"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Scenario model oracles, not an observed liquidation path or equivalence to every legacy OHLC route.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "The bounded declared joint scenario and option hedge-removal controls exercise risk, with a separate open venue PM gate."
+    },
+    "ISS72": {
+      "current_exact_artifact_qualification": "PASS_NAMED_RUNTIME_SELECTORS",
+      "first_detected_assertion_divergence": null,
+      "frozen_export": {
+        "body_present": false,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "canonical_record_sha256": "784d5d0cbcad519dcff2bfe104cd989baddfe03a31ffe08264e9c238c3c39fcb",
+        "comments_in_export": 0,
+        "number": 72,
+        "snapshot_state": "open"
+      },
+      "historical_disposition": "RETAINED_PUBLIC_APF_SOURCE_SCOPE_IMPLEMENTED; FINAL_PAIR_AND_OBSERVED_ARCHIVES_PENDING",
+      "node_count_per_role": 3,
+      "passing_nodes_per_role": [
+        "tests/apf_q12114/test_dependence.py::test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+        "tests/apf_q12114/test_research.py::test_cash_dilution_is_not_candidate_edge",
+        "tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves"
+      ],
+      "prior_first_divergence_receipt": {
+        "basis": "Local APF numerical/source/bridge controls; supplied terminal NAV alone remains insufficient for full reconciliation.",
+        "retained_new_scope": null
+      },
+      "recorded_current_scope": "Frozen issue export has no body. The selected APF shared-replay, same-capital and estimator tests certify those contracts. The pinned predecessor APF archive is a separate installed compatibility witness."
+    }
+  },
+  "limits": [
+    "Uses repository-held issue export and public synthetic fixture sources. Original private inputs, missing issue text, long-form original runs, dated venue calibration and independent reviewer permission remain separate.",
+    "All retained issue status fields describe the supplied export. No remote state was queried or edited.",
+    "No assertion divergence appeared in the selected candidate runs. Historical comparison records and missing source inputs remain explicit."
+  ],
+  "owner": "OMA-01, Q121 issue evidence owners and RI/APF source owners",
+  "proof_inputs": {
+    "candidate_test_files": {
+      "tests/apf_q12114/test_dependence.py": "db8fca824121d392b1e9d6670e736e2c92d84783ca3491c5a9e31e02a9125b7e",
+      "tests/apf_q12114/test_native_replay.py": "9fcc74400b128fd2577070ed0f6c90e6ce8acc12ab0033bc6a7fe8b029e3af6b",
+      "tests/apf_q12114/test_research.py": "3a45da513e7dbdb932c3a58d34a15683f070218c5a643d7296784fc38670a06d",
+      "tests/families_q12112/test_funding_calendar.py": "4eb81edbc241fd2344ed2f0730f33fdeee8f5952184e7af71e9158cf6eb303d1",
+      "tests/families_q12112/test_late_entitlement.py": "03637c1756c0cf23b33c12101bcff68f7fb5dba28d35d65524dc544b7cf24114",
+      "tests/families_q12112/test_public_families.py": "9eab606610cbf830efb0cc264d5f97bac61d0d96a4b94b0883b6036c70904622",
+      "tests/families_q12112/test_receipt_options.py": "b7119dc49c6d3ebb74aa242ba9ff142daaca66564d9e83de81a63660b50cb285",
+      "tests/families_q12112/test_triangle_venues.py": "0d900731f061902aaf90eb706e47bff3202a33ff4b3a2e658b0f38150489d3fc",
+      "tests/risk_q12107/test_scenarios_and_paths.py": "1328caa92e93c3e4ba3682bb674f65de4b026c2350d58cfd90ede473ba9a246f",
+      "tests/test_phase11_portfolio_institutional_scenarios.py": "57f103bb9c745dc2c35ab9a6b0893a9f74f6121a81db706783ca26e64354262f",
+      "tests/test_phase30b_native_event_lifecycle_kernel.py": "d7fd17ac63bae3e1cd4cac25960d05451eaaf830727e2c00051ef8aff87ae4a1",
+      "tests/test_phase30c_native_event_endpoint_lifecycle.py": "ce84d919197d1573f212993c6378e88bc72cd4eb03c0ab133ae6152c6b3c16d8",
+      "tests/test_portfolio_account_review_fixes.py": "c259a217e3ddf700cf6a79b93bc777b44bd162d4f5e939e4eb2b3d05aa93f9ea",
+      "tests/test_q12105_funding_clock.py": "9307a99ad6090f3896d1587335512bf775bfcd569088e4543aa037a52e7b7407"
+    },
+    "embedded_export_sha256_from_owner_record": "1a1dab8cd1d29bc34b9344c634df3d14310b71b990ae8f0772e6ec7af43fb5b9",
+    "frozen_sources": {
+      "docs/upgrades/q121-01/evidence/issue_repro_matrix.json": "73f8d7055588b6699637ddea58bea2945eb668ef7d763937d31831daef1cbc2c",
+      "docs/upgrades/q121-12/issue68_71_public_regressions-current.json": "4d3ace0247de9c4fb63097a5cd0d015e852343477189899c1cf866c22ea22236",
+      "docs/upgrades/q121-16/issue_resolution_register.json": "b3087b49e64b345602d557ab37350a30ad0eda4d28baddfd320e33ec22a4fca2",
+      "docs/upgrades/q121-16/review_scope.md": "d96b866f75c89cbea455878531ad026fcd0320a84b6b1f6dd80648ddceaf26b5"
+    },
+    "original_export_sha256_reported_not_byte_verified": "f10e878c9db2a66bec945f66686fcaac920bb21a83e13c045fb5057686eccc3b"
+  },
+  "resources": {
+    "commands_wall_seconds": 236.37,
+    "peak_rss_bytes": 474247168,
+    "peak_scratch_bytes": 156684288,
+    "scratch_limit": 402653184,
+    "wall_per_role_seconds": 150,
+    "workers": 1
+  },
+  "retained": {
+    "admission.json": {
+      "bytes": 12778,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/admission.json",
+      "sha256": "8a35cd3d6b53c50c9c13f51b251ed49ebd0aaba9ee435c780927469ffaeef968"
+    },
+    "cleanup.json": {
+      "bytes": 10848,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/cleanup.json",
+      "sha256": "9b6db6f2e5bcb77e3f4b5958fd3182c22cf8c70faf134d6e553deff50595f29f"
+    },
+    "cleanup.py": {
+      "bytes": 3163,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/cleanup.py",
+      "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+    },
+    "collect.log": {
+      "bytes": 17672,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/collect.log",
+      "sha256": "80b729ccd2e4a340928fe1ffcb9aeb33cbc70a96b5f7baae6d1b5073982acaae"
+    },
+    "collect.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/collect.time",
+      "sha256": "bb2c73324c59730a58b17a0bb3f8bad437fc74c1224b5f2c8fe5c6ca96db967b"
+    },
+    "direct-install.log": {
+      "bytes": 461,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct-install.log",
+      "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+    },
+    "direct-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct-install.time",
+      "sha256": "ea6b14335d33e4aa2fb76d44e16fce9e39b83d167fa5321552673551abf98d0a"
+    },
+    "direct-origins.json": {
+      "bytes": 91481,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct-origins.json",
+      "sha256": "86f6a957c330a6b4c3aba5b8f91e8f4c8fbb5dd3b6754d031976c014c909904b"
+    },
+    "direct.log": {
+      "bytes": 2087,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct.log",
+      "sha256": "b9a59954de64c6445fa90b4c0bc13f64d478367cf063df656c691e6c88f25669"
+    },
+    "direct.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct.time",
+      "sha256": "99f2da45fda8b8a0f834968255242768203a13cf497057b1ca468e3e8c921663"
+    },
+    "direct.xml": {
+      "bytes": 33011,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct.xml",
+      "sha256": "2d99383b9b1cd919473e71b8f3b2d72f9ea4e18ee16b6df96d5dcd3ce0627386"
+    },
+    "embedded-export-verified.json": {
+      "bytes": 2536,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/embedded-export-verified.json",
+      "sha256": "b2987c04f896312794af5e1665871aa06bec626db9844d6bec1dff9c34329281"
+    },
+    "journal.jsonl": {
+      "bytes": 70986,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/journal.jsonl",
+      "sha256": "c84d537849f11c3dca7b93966ac109d92daadc6a33505f60dcb56ae6fcc734de"
+    },
+    "nodes.json": {
+      "bytes": 18370,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/nodes.json",
+      "sha256": "1f2d3a2affbfb642cb9ed82cd782d29f48385ccad66e426a10e0e002cc55a2f6"
+    },
+    "qualify.py": {
+      "bytes": 9750,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/qualify.py",
+      "sha256": "de6bab92f2815bc59397c2a2970628b5740b2fca28615705836491d847c85dd1"
+    },
+    "rebuilt-install.log": {
+      "bytes": 468,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt-install.log",
+      "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+    },
+    "rebuilt-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt-install.time",
+      "sha256": "2dda10988faeedc0811a75f3fd0342f408d838d2b7c725e9dd2a99e3db9548b6"
+    },
+    "rebuilt-origins.json": {
+      "bytes": 91487,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt-origins.json",
+      "sha256": "3d18e9276a186e614d896aff6fd7b51b531a9f102ec0ef27e53e2633902bccaf"
+    },
+    "rebuilt.log": {
+      "bytes": 2088,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt.log",
+      "sha256": "3ce61955f0d254c07aaaf1352aa0678c86e3d9470ecff7385b690d401aeae526"
+    },
+    "rebuilt.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt.time",
+      "sha256": "59d5363dcc19faedbe1910f26073ae3b58e23e53d11b1e394f84dc8860706f97"
+    },
+    "rebuilt.xml": {
+      "bytes": 33011,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt.xml",
+      "sha256": "29dcde39b9d8fbc2019f08154426677fab44191477db8e0b168b7c14521bcd25"
+    },
+    "source-install.log": {
+      "bytes": 251,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source-install.log",
+      "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+    },
+    "source-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source-install.time",
+      "sha256": "6266a9bae5096de60961f76473a4f6ea0669e13b1671ded12ea3f609506ebe3f"
+    },
+    "source.log": {
+      "bytes": 2088,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source.log",
+      "sha256": "e28487f35c7c89f81f6d5fe2586a2ec33e6a5d5ab476678dae3271010fd9218a"
+    },
+    "source.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source.time",
+      "sha256": "f23dea8b65ea4d8c95ea70e0c6e0c35d4dfae082be429bcde39a32e0d7c97d7e"
+    },
+    "source.xml": {
+      "bytes": 33011,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source.xml",
+      "sha256": "330461dbf2f5f2a094554abc4fa6328a8e6df859deb707a04afaefc05ee991e2"
+    },
+    "verify-export-attempt.json": {
+      "bytes": 214,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/verify-export-attempt.json",
+      "sha256": "c91f8c3ad78a7a689e9cebc6002f8bb8a2eb665b59a324c721dc04e8e30df318"
+    },
+    "verify_export.py": {
+      "bytes": 2226,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/verify_export.py",
+      "sha256": "11cd30fd61cc6c63ce79ffb6d0d040a54b1f4f70e7ac19a56e0ced00b8af0fec"
+    },
+    "verify_export_count.py": {
+      "bytes": 2216,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/verify_export_count.py",
+      "sha256": "c86c7cbae48b9166da600e947aa626375fa57d0fef655762c7d3d4a8df1114ee"
+    }
+  },
+  "roles": {
+    "direct": {
+      "cases": 145,
+      "junit": {
+        "bytes": 33011,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct.xml",
+        "sha256": "2d99383b9b1cd919473e71b8f3b2d72f9ea4e18ee16b6df96d5dcd3ce0627386"
+      },
+      "origin_count": 464,
+      "origins": {
+        "bytes": 91481,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct-origins.json",
+        "sha256": "86f6a957c330a6b4c3aba5b8f91e8f4c8fbb5dd3b6754d031976c014c909904b"
+      }
+    },
+    "rebuilt": {
+      "cases": 145,
+      "junit": {
+        "bytes": 33011,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt.xml",
+        "sha256": "29dcde39b9d8fbc2019f08154426677fab44191477db8e0b168b7c14521bcd25"
+      },
+      "origin_count": 464,
+      "origins": {
+        "bytes": 91487,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt-origins.json",
+        "sha256": "3d18e9276a186e614d896aff6fd7b51b531a9f102ec0ef27e53e2633902bccaf"
+      }
+    },
+    "source": {
+      "cases": 145,
+      "junit": {
+        "bytes": 33011,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/source.xml",
+        "sha256": "330461dbf2f5f2a094554abc4fa6328a8e6df859deb707a04afaefc05ee991e2"
+      }
+    }
+  },
+  "schema": "quantbt.oma.phase12.src05-frozen-issue-regression-receipt.v1",
+  "scope": "OMA:SRC-05 against the frozen embedded issue export and owner register. Run the admitted synthetic public/legacy controls on all three exact artifact roles. Private reporter data, absent history, venue calibration and remote issue state remain outside runtime scope.",
+  "scope_first_differences": {
+    "initial_export_verifier": {
+      "record": {
+        "bytes": 214,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/verify-export-attempt.json",
+        "sha256": "c91f8c3ad78a7a689e9cebc6002f8bb8a2eb665b59a324c721dc04e8e30df318"
+      },
+      "status": "FAIL_HARNESS_COMMENT_COUNT_TYPE"
+    },
+    "named_reruns": "No failing, skipped or divergent fixture assertions. Historical issue scope and unavailable original inputs retain their exact statuses."
+  },
+  "status": "PASS_SCOPED_FROZEN_EXPORT_REGRESSION_ROSTER",
+  "utc": "2026-12-01T05:58:18.350619+00:00"
+}

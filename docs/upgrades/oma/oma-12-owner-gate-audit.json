@@ -1,0 +1,473 @@
+{
+  "admission": {
+    "path": "upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "027ad79467f0d0aac8671f0c9190dae49124635057fff07073f39e1158474f4b"
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "fixed_pins": {
+    "q121_oma_09_11": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "q121_oma_12": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri_oma_12": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "nautilus_dependency_historical": {
+    "identity_limit": "The observed dist-info WHEEL member is not a preserved third-party wheel archive or original wheel SHA.",
+    "manifest": {
+      "path": "../../../.maturin/q121-16-8/attempt-002/nautilus-owned-03/dependencies.json",
+      "sha256": "1b91a3a667e37bfb18d7e57a3029cfee14225f380fc54b52ad328deb8ccfb87a"
+    },
+    "manifest_pin_count": 1591,
+    "scope": "Manifest hashes from the Q121 receipt only; no file outside the repo opened.",
+    "scoped_member_pins": {
+      "LICENSE": "ee907919ec88c9c017b1f8b608db20960b6598aefcc4fe58820bde955d65ed3c",
+      "METADATA": "7b49c73f334253540de0287cdfb563a42f1f59a11692967d23bfa17043780344",
+      "RECORD": "63fbd4f89cb2a79874c4329d8bd7c719c4bc81fec25e5b4fa0eb648d49293f7c",
+      "WHEEL": "59efe9016834098f8afdfa2fd203efaf17a0f439bd3c0113e6bae912ba54845f",
+      "nautilus_trader/__init__.py": "1142b07afc3c55eed4c543785b4380d122939d03ed8b408718e37ccd239ef573",
+      "nautilus_trader/backtest/engine.cpython-312-x86_64-linux-gnu.so": "4ec7d79c999b3326a021b5ad31b9734cfe38c2963763f0c778b00b54051d5f30",
+      "nautilus_trader/risk/engine.cpython-312-x86_64-linux-gnu.so": "6421dcfc1f161b943fad702e1bd669cd5fefa9a91ef4c31c0b5d2ce74c91ecc4"
+    },
+    "version": "1.230.0",
+    "zero_account_import_receipt": true
+  },
+  "observed_heads": {
+    "OMA": "fb846ac47599cde8965535c7e1fc0e55381a79f4",
+    "Q121": "130087e76c53e982961832c9b7590c7a3ac7714b",
+    "RI": "3d82bb7ce4502b0eec5baa9da582f4c2aebc944d"
+  },
+  "owner_gates": [
+    {
+      "closing_test": "Bind baseline to its original clock and report first divergent intent, admission, reserve, order, fill, slot, fee and equity.",
+      "current_binding": "Dynamic Grid directed synthetic roster and literal risk controls available. The admitted OMA packet still excludes Original D0/DG-E0/DG-R0.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-08-closeout.json",
+          "sha256": "0cd89e6a31eb38491592117609f3a47b409fdaf734338c40450fc11b3d76895b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-01-108-action-e.json",
+          "sha256": "08eda82a6b7425622752e9bfed2cfbc91f604abd22658260cd63054e8223b588"
+        }
+      ],
+      "group": 1,
+      "intake_packet": "Exact strategy and config hash, calendar and data snapshot/range/grant, account opening money/positions/holds, costs and original trace or approved bounded read/run.",
+      "owner": "Alpha/data owner and OMA",
+      "status": "BLOCKED_ORIGINAL_PACKET"
+    },
+    {
+      "closing_test": "Run POL-01 through POL-08 and VAL-03 with native count and literal account checks on OKX and the separately authorized Binance tuple.",
+      "current_binding": "OKX SWAP and Binance USD-M have scoped translation and profile clock evidence. The Q121 translation receipt states that declarations lack historical venue authority.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/venue_profile_specs/synthetic.json",
+          "sha256": "7743d5bddbcedfa6e773a167ee63b80de2fe632c892a807fbaf1d2ab8eb170dd"
+        },
+        {
+          "path": "../../../docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md",
+          "sha256": "74f13ae9aaf6db5e71720422bc4cdd757081b9d6ec37eb00edaa428ec446b360"
+        },
+        {
+          "path": "../../../docs/upgrades/q121-16/VENUE_PROFILE_CLOCK_REPORT.md",
+          "sha256": "0ae80a245cab64ef545bc63fac9dd444f720e694c6c5b92d85c39c52f6f365f1"
+        }
+      ],
+      "group": 2,
+      "intake_packet": "Credential-free dated product/account/position profile, effective and observed/known clocks, unit/tick/lot/fee and applicable margin schedule, registration/resize/eligibility and calibrated trade receipts.",
+      "owner": "Venue/data with OMA policy and Q121 financial owner",
+      "status": "BLOCKED_DATED_PROFILE_AND_RAW_AUTHORITY"
+    },
+    {
+      "closing_test": "Observe group resize or refusal under simultaneous activation, cancel-pending, late fill and restore with exact group budget.",
+      "current_binding": "The OMA modeled cap and independent-channel overshoot control qualify their own rules. No shared native group exclusivity is admitted.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-08-closeout.json",
+          "sha256": "0cd89e6a31eb38491592117609f3a47b409fdaf734338c40450fc11b3d76895b"
+        }
+      ],
+      "group": 3,
+      "intake_packet": "Authorized concurrent trigger, group admission, rule vintage, effective cancel, late-fill and terminal group receipt chain.",
+      "owner": "Venue producer with Q121 and OMA",
+      "status": "BLOCKED_EXCLUSIVE_NATIVE_SLOT_AUTHORITY"
+    },
+    {
+      "closing_test": "PAK-06/08 with 6:3 fill of 10:5 target, quote denial, residual, per-leg fees and cash finality on exact route.",
+      "current_binding": "Modeled native spread, package STP and cash cap are bound. Account/size/expiry-bound exact RFQ and native finality remain open.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-09-closeout.json",
+          "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+        }
+      ],
+      "group": 4,
+      "intake_packet": "Firm quote and validity, leg mapping, authorized account/size with actual fills, signed bills/fees, recognition and settlement receipts.",
+      "owner": "Q121, venue and OMA",
+      "status": "BLOCKED_FIRM_QUOTE_SETTLEMENT_AUTHORITY"
+    },
+    {
+      "closing_test": "Match continuous actual shared replay with separately funded mixture, verify no midboarding, membership, coverage and signed RI readback.",
+      "current_binding": "RI source custody reports eight books at 2,000 cash with different horizon, order roster and profile. Its modeled pilot evidence leaves displaced/denied/expired origins open.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-09-closeout.json",
+          "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+        },
+        {
+          "path": "../ri-v1.2/docs/upgrades/ri/ri-local-closure-p02-originals.md",
+          "sha256": "59eb07e08cd2e2a4ad02aac9fd7093bd4bf2494ba4d6dad02f33b578276ffc6c"
+        },
+        {
+          "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p10-usability.md",
+          "sha256": "80875ecc646bd065952d5d3dd218385a716c11e41e61f0e0311143d654501b95"
+        }
+      ],
+      "group": 5,
+      "intake_packet": "Group 1 packet plus a matched cohort, cutoff/horizon/fees, opening capital and source-role policy, same-capital replay permission, displaced/denied/expired membership.",
+      "owner": "RI, alpha/data, Q121 and APF",
+      "status": "BLOCKED_SAME_CAPITAL_ORIGINAL_REPLAY"
+    },
+    {
+      "closing_test": "Check due, arrival, actual proceed, fee/cash posting, duplicate/revision, partial/stall, residual debt and restore on the admitted channel.",
+      "current_binding": "Actual modeled maintenance IOC, fundable partial fill, recalled debt and restore pass. Exact takeover, conversion and async special settlement require their own producer contract and receipts.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-10-closeout.json",
+          "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-10-evidence/risk_action_limitations.json",
+          "sha256": "7862739035fa7a061a79fc7b031e48f99c54583d3e4a05c4870498c67fa70f26"
+        }
+      ],
+      "group": 6,
+      "intake_packet": "Registered product/profile, exact eligible channel, takes/liquidation/repayment/FX or bills and revisions, timing/known facts, residual liability chain.",
+      "owner": "Q121, venue/data and OMA",
+      "status": "BLOCKED_SPECIAL_SETTLEMENT_PRODUCER_AND_AUTHORITY"
+    },
+    {
+      "closing_test": "Bind END and EX1 applicable rows; measure joint minute batches, missing marks, future suffix, default-off, prepared cache and sealed resume.",
+      "current_binding": "Byte-verified minute preparation preserves clocks and roles. Separate finite trade path/feedback and funded fixed-fact VALUATION_ONLY scopes have evidence. OMA-11 retains full execution/risk readiness as producer-gated.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/bar1m_resolution_plan_schema.md",
+          "sha256": "ea08f0e4ce91e90ecfcaf68cb6c7cf0fde42d0b5255edb71be21c6872d64ff0e"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-11-closeout.json",
+          "sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+          "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+        }
+      ],
+      "group": 7,
+      "intake_packet": "Named exact producer and public route, calendar, trade/mark/index/FX/liability and known/availability roles, source/licensing, feedback and state lifetime, explicit workload and candidate receipt.",
+      "owner": "Endpoint/Q121 and data with OMA and RI",
+      "status": "BLOCKED_FULL_LOWER_BAR_PRODUCER"
+    },
+    {
+      "closing_test": "Same admitted workload, population and output at phase-appropriate cold/prepared and end-to-end budgets, with RSS and counters.",
+      "current_binding": "Candidate has bounded Mode 1/4/5, timed both with/without setup, and account/mechanical soak. The older Q121 financial WFO report is one synthetic caller with no measured performance scope.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-12-mode4-cold-cost.json",
+          "sha256": "fa3927032135cda73d6e2fa3eee15f38a53c3e501a4e3e49d1c738c687dade62"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+          "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+        },
+        {
+          "path": "../../../docs/upgrades/q121-16/FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md",
+          "sha256": "b0bde7f07d4a033b20afa1a70494608bfd139f10ff9120baeb3bba4d90e0542c"
+        }
+      ],
+      "group": 8,
+      "intake_packet": "Owner-bound representative workload, methods/modes and prepared/fresh schedule, data and retention, gates for representative opt-in, seeds, metric/telemetry and runtime caps; separate authority as needed for any enlarged replay or optimizer.",
+      "owner": "Endpoint/WFO with RI and OMA",
+      "status": "BLOCKED_REPRESENTATIVE_WORKLOAD_ENVELOPE"
+    },
+    {
+      "closing_test": "Feed the same in-budget validated synthetic tape to both named matching owners and retain statuses, physical fill, receipt clock, fee/position/wallet and first difference. Establish rules actually common prospectively.",
+      "current_binding": "Historical Q121 scope has a dependency inventory of Nautilus 1.230.0, explicitly scoped to its own installed environment. The new OMA-side synthetic round trip has exact fills, fees and terminal positions on all three roles.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-01-108-action-e.json",
+          "sha256": "08eda82a6b7425622752e9bfed2cfbc91f604abd22658260cd63054e8223b588"
+        },
+        {
+          "path": "../../../docs/upgrades/q121-16/nautilus_partial_execution_result.json",
+          "sha256": "0d6e68184766eaa6d0cdd40823bef5f48ee21cca3366c2e27b5da87e3ce187e7"
+        },
+        {
+          "path": "../../../docs/upgrades/q121-16/OWNED_NAUTILUS_COMPLETION_ADMISSION.md",
+          "sha256": "a75901d29580d4fb5b77aa5a90944ecea2210f0104a6a22d49368ded578dd3e5"
+        },
+        {
+          "path": "../../../.maturin/q121-16-8/attempt-002/nautilus-owned-03/dependencies.json",
+          "sha256": "1b91a3a667e37bfb18d7e57a3029cfee14225f380fc54b52ad328deb8ccfb87a"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/tape.json",
+          "sha256": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d"
+        }
+      ],
+      "group": 9,
+      "intake_packet": "Exact upstream source or released source identity, original third-party wheel bytes and SHA, ELF/RECORD and toolchain/dependencies, license review and explicit OMA differential permission, independent reviewer.",
+      "owner": "Comparator/license custodian, Q121 and independent reviewer",
+      "status": "BLOCKED_EXACT_COMPARATOR_AND_REVIEW"
+    },
+    {
+      "closing_test": "Verify local patch adoption/compatibility, admitted signed native currency membership and dated cutoff and exact reader failure modes, preserve ABI, checkpoint and rollback. Seal independent disposition.",
+      "current_binding": "Local /122 bare expiry fix and verified checkpoint/rollback are sealed. RI owns the modeled close-ingress confirmation. Native cash types are refused by that reader. RI /132 custody and receipt readback carry a different tuple.",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-12-ingress-and-core.json",
+          "sha256": "67414bbd1574cbb7468afd1479d464fd1c0c46280f187de53a6785940f06522b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+          "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        },
+        {
+          "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md",
+          "sha256": "22f2513859eb1f3559ecd4279a3d0777cf63c5b8a9a2da12910695fa1af8156e"
+        }
+      ],
+      "group": 10,
+      "intake_packet": "Q121 adoption decision for exact local ingress guard, RI/APF authority and typed native cash reader scope with signed registered membership/cutoff, independent reviewer scoped to the composed candidate. Any successor needs exact approval.",
+      "owner": "Q121, RI/APF, OMA and independent reviewer",
+      "status": "BLOCKED_OWNER_ADOPTION_NATIVE_CASH_AND_REVIEW"
+    }
+  ],
+  "quantbt_side_witness": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/admission.json",
+      "sha256": "e82fba97f14d7991b650f88b717d72c23a23acec1379f0563d56bd2ebc74d34e"
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/cleanup.json",
+      "sha256": "5cf5a4bccdc15c8e93ffe8b8262276a18dd51a3814c276b599ec4bc88b0a1067"
+    },
+    "cleanup_protected_files": 33,
+    "expected": {
+      "cash_and_nav": "999.964",
+      "fees": [
+        [
+          0,
+          1800000
+        ],
+        [
+          0,
+          1800000
+        ]
+      ],
+      "fills": [
+        [
+          1,
+          10,
+          10,
+          1000,
+          1000
+        ],
+        [
+          2,
+          30,
+          30,
+          -1000,
+          1000
+        ]
+      ],
+      "gross_pnl": "0",
+      "position_lots": 0,
+      "terminal_wallet": {
+        "available": 99996400000,
+        "reserved": 0
+      }
+    },
+    "guide": "OMA:VAL-02",
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/journal.jsonl",
+      "sha256": "a28318e21ed46f79bcfed82cf6fc72970f153d7b3f6e22a0c6b2e282cf8b875f"
+    },
+    "max_allocated_scratch_bytes": 141647872,
+    "max_rss_bytes": 207757312,
+    "nautilus_runtime_calls": 0,
+    "observed_free_bytes_delta": 141647872,
+    "role_results": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/direct-result.json",
+        "sha256": "7c2ecfc7c688022c0aa9511b839721911979a08fc3de5fa631aff0438e8e8444"
+      },
+      "rebuilt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/rebuilt-result.json",
+        "sha256": "e8c8dbb96a0f4073aae99cccc94a563c097b8effe0d616531b64c93c3e0e966e"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/source-result.json",
+        "sha256": "c4ad0d3a1bec320a7421c5b64222a49e6c6c1ce2f0241aa33b7af037be25b1f3"
+      }
+    },
+    "same_tape_differential_completed": false,
+    "short_name": "funded-flat-linear-roundtrip",
+    "status": "PASS_QUANTBT_SIDE_SYNTHETIC",
+    "tape": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-21/tape.json",
+      "sha256": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d"
+    },
+    "trace": {
+      "fees": [
+        [
+          0,
+          1800000
+        ],
+        [
+          0,
+          1800000
+        ]
+      ],
+      "fills": [
+        [
+          1,
+          10,
+          10,
+          1000,
+          1000
+        ],
+        [
+          2,
+          30,
+          30,
+          -1000,
+          1000
+        ]
+      ],
+      "native_fill_count": 2,
+      "nav": 999.964,
+      "orders": [
+        {
+          "accepted_count": 1000,
+          "actual_fill_lots": 0,
+          "available_at": 10,
+          "command_id": 1,
+          "economic_at": 10,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 1,
+          "reason": null,
+          "received_at": 10,
+          "report_id": 1,
+          "report_kind": 1,
+          "revision_id": 1,
+          "side": 1,
+          "task_id": 1,
+          "terminal_unfilled_count": 0,
+          "working_count": 1000
+        },
+        {
+          "accepted_count": 1000,
+          "actual_fill_lots": 1000,
+          "available_at": 10,
+          "command_id": 1,
+          "economic_at": 10,
+          "execution_detail_watermark": 2,
+          "fill_delta_lots": 1000,
+          "fill_price_ticks": 1000,
+          "filled_count": 1000,
+          "liquidity_role": 1,
+          "order_id": 1,
+          "reason": null,
+          "received_at": 10,
+          "report_id": 2,
+          "report_kind": 3,
+          "revision_id": 1,
+          "side": 1,
+          "task_id": 1,
+          "terminal_unfilled_count": 0,
+          "working_count": 0
+        },
+        {
+          "accepted_count": 1000,
+          "actual_fill_lots": 0,
+          "available_at": 30,
+          "command_id": 2,
+          "economic_at": 30,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 2,
+          "reason": null,
+          "received_at": 30,
+          "report_id": 3,
+          "report_kind": 1,
+          "revision_id": 1,
+          "side": -1,
+          "task_id": 2,
+          "terminal_unfilled_count": 0,
+          "working_count": 1000
+        },
+        {
+          "accepted_count": 1000,
+          "actual_fill_lots": 1000,
+          "available_at": 30,
+          "command_id": 2,
+          "economic_at": 30,
+          "execution_detail_watermark": 4,
+          "fill_delta_lots": 1000,
+          "fill_price_ticks": 1000,
+          "filled_count": 1000,
+          "liquidity_role": 1,
+          "order_id": 2,
+          "reason": null,
+          "received_at": 30,
+          "report_id": 4,
+          "report_kind": 3,
+          "revision_id": 1,
+          "side": -1,
+          "task_id": 2,
+          "terminal_unfilled_count": 0,
+          "working_count": 0
+        }
+      ],
+      "positions": [
+        {
+          "account": 0,
+          "average_entry": 0.0,
+          "instrument": 0,
+          "lots": 0,
+          "realized_native_count": 0,
+          "row": 0
+        }
+      ],
+      "tape_sha256": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d",
+      "wallet": {
+        "account": 0,
+        "available": 99996400000,
+        "currency": 0,
+        "interest": 0,
+        "locked": 0,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0,
+        "row": 0
+      }
+    }
+  },
+  "schema": "quantbt.oma.phase12.owner-intake-audit.v1",
+  "state": "LOCAL_QUANTBT_WITNESS_PASSES_EXTERNAL_GATES_OPEN",
+  "utc": "2026-12-01T04:35:30.393190+00:00"
+}

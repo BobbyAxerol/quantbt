@@ -1,0 +1,270 @@
+{
+  "cache_disposition": {
+    "after": {
+      "bytes": 13470547968,
+      "inodes": 5620296
+    },
+    "before": {
+      "bytes": 13468925952,
+      "inodes": 5619911
+    },
+    "files": 384,
+    "host_pids_checked": 165,
+    "observed_bytes_delta": 1622016,
+    "observed_inodes_delta": 385,
+    "path": ".hypothesis/constants",
+    "verified_after": 4292
+  },
+  "cleanup": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-3/cleanup.json",
+    "sha256": "2bd186acd6ced8f5848cb06f58192679a2e2bd34ec7931e506c19b9e36763807"
+  },
+  "developer_goal": "oma-09-12-completion-and-resource-recovery",
+  "final_closeout_links": {
+    "oma-09-closeout.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-09-closeout.json",
+        "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+      },
+      "verified_pairs": 11
+    },
+    "oma-10-closeout.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-10-closeout.json",
+        "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+      },
+      "verified_pairs": 23
+    },
+    "oma-11-closeout.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-11-closeout.json",
+        "sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7"
+      },
+      "verified_pairs": 23
+    },
+    "oma-12-checkpoint-and-rollback.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+        "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+      },
+      "verified_pairs": 22
+    },
+    "oma-12-ingress-and-core.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-12-ingress-and-core.json",
+        "sha256": "67414bbd1574cbb7468afd1479d464fd1c0c46280f187de53a6785940f06522b"
+      },
+      "verified_pairs": 19
+    },
+    "oma-12-installed-parity.json": {
+      "closeout": {
+        "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+        "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+      },
+      "verified_pairs": 14
+    }
+  },
+  "full_custody_index": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-3/protected-audit.json",
+    "sha256": "00421b159e5b97d208ffafaec9a0f867f676bfd2e67e628a51c61bb7db5d57bf"
+  },
+  "history": {
+    "current_path_matches": 4262,
+    "distinct_original_pairs": 4339,
+    "effect": "Thirteen earlier working-tree variants cannot be verified from the inspected repository bytes. Their receipts, logs and exact final phase files remain. This audit does not qualify historical source restoration.",
+    "historical_cross_ref_search": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-3/historical-recovery.json",
+      "sha256": "38225d1e315ebfaf9a337a5162981250b972eea9f0f80fae4c03b88f9187cdf3"
+    },
+    "historical_loose_blob_search": {
+      "path": "upgrade/local/oma-09-12-goal/operational/attempt-3/loose-recovery.json",
+      "sha256": "faeeda8c185f1c993bce61573b3cd56501caa4ce0052e1df65e5e575208dfb44"
+    },
+    "older_git_exact_pairs": 64,
+    "unresolved_historical_preimages": [
+      {
+        "current_sha256": "2007063575de694c369ac205a471520ce4ad735fbb398c447cb60760112e6dfd",
+        "expected_sha256": "01807abb7e0dc105711bffdb5b1af104fc24f6d1e01b8103e87fe1529b4b81db",
+        "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_risk_actions.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-1/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "163a8bd61fc17624625103d0290de1412f786f79c684144a0242d09f26381c08",
+        "expected_sha256": "12a96c612a0623105d55d298905fbdcf9545520c17c4ff592ebe7ffc8d4b8e03",
+        "path": "upgrade/local/oma-v1.2/tests/packages_q12111/test_parent_control_contract.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-3/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-4/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "2007063575de694c369ac205a471520ce4ad735fbb398c447cb60760112e6dfd",
+        "expected_sha256": "298d79706cc7eadbd228256fe7c9fc657da50f938eeb591b026270f61d04c784",
+        "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_risk_actions.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "43a883d69c5e1ee62799ba5c6ad072a36b317ad937c3416e9b5b806bd4d8e7de",
+        "expected_sha256": "43d561e59144a0a7208de695d37ceb5647da210b66c307ffea75335305ad1f7a",
+        "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_risk_recovery.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-4/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "539275410ebc94ac4e45e8d3c35d242ed44b12795f5fbbff3f26b4585c228647",
+        "expected_sha256": "52986fc79e567142dfbc02512aa74a0c96da3afc0fe7769dc1b74b4a49519710",
+        "path": "upgrade/local/oma-v1.2/tests/packages_q12111/test_events_boundary.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-5/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "c1321d8c6818fac4aa6b6bf24b1da3771bdf8f867cf1c45ebc87e4e840fed62c",
+        "expected_sha256": "5b3241b679dfe7f91eaf971b0f849712afaceef06170f9ce4a3a7fffbf5ff489",
+        "path": "upgrade/local/oma-v1.2/upgrade/implement.md",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-11/attempt-1/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "73cb1e0317bdb4e56eca02736c4565d2a7d28788eaf23174aafc57fb45332d7f",
+        "expected_sha256": "66d36677b4bfdc3b4dc67bef1e1a1055bab02196a85f55d3e28fc2e79c3ea2e1",
+        "path": "upgrade/local/oma-v1.2/tests/packages_q12111/test_oma_package_contention.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-1/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-2/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-3/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-4/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-5/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "09c7d081328fc5952cb8113156ae2f774f0969ce46157e0b33c4878176ae703d",
+        "expected_sha256": "6d418d123ef35d77e352ee6aa1faa9881b4d2183bbb84790d1af87e2ce33b59a",
+        "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-11-report.md",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-11/attempt-1/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "539275410ebc94ac4e45e8d3c35d242ed44b12795f5fbbff3f26b4585c228647",
+        "expected_sha256": "7a5f3e28904d707abb45d862fd41a057b0428ad32f529bd71711a42e8fa2ed40",
+        "path": "upgrade/local/oma-v1.2/tests/packages_q12111/test_events_boundary.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-3/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-4/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "72c377e5fd0ccf55e232a55b5e6ef7c04e94b55c05f6b09aa34b5856b936f617",
+        "expected_sha256": "c6dc2fe60a2c071f71a87c156b5aea95292351c5e0e82c28c53eab4600b61c94",
+        "path": "upgrade/local/oma-v1.2/tests/q12116/test_oma_sdk_population.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-11/attempt-3/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "c1321d8c6818fac4aa6b6bf24b1da3771bdf8f867cf1c45ebc87e4e840fed62c",
+        "expected_sha256": "d4dd159f446436abb0667ed91543e66cdac7a08a13b4ed03ba4f031e6b3ef142",
+        "path": "upgrade/local/oma-v1.2/upgrade/implement.md",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-1/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-3/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "b2896fe8dba8d807b0a7b38418c6b0159a4ba5ff02ad7b5b3745f88b4982dca4",
+        "expected_sha256": "e9f81ac58c559626198327143813c14b97643a1d603b4554ebc519603fc93b03",
+        "path": "upgrade/local/oma-v1.2/tests/packages_q12111/test_package_position_close.py",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-14/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      },
+      {
+        "current_sha256": "a5bd01b873b11e8d06c8851bf639a73ec5ef498ec0e37ae3017075e2496e306c",
+        "expected_sha256": "f23b63d86ca0b7ee186ea93597d83ac3637079ccbd050d75f85bdf9079260ffc",
+        "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-10-report.md",
+        "references": [
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-1/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/cleanup.json",
+          "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-3/cleanup.json"
+        ],
+        "resolution": "SOURCE_NOT_FOUND_IN_CURRENT_PATH"
+      }
+    ]
+  },
+  "initial_preflight": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-3/admission.json",
+    "sha256": "ec49b55f36ad4891fa7d53ee161b675f46340d1d9a729d22767b0251a410de4b"
+  },
+  "lane_receipts_checked": 57,
+  "latest_candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "omacandidate_artifacts": {
+    "core": {
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      },
+      "wheel": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      }
+    },
+    "native": {
+      "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    }
+  },
+  "retained_candidate": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate",
+    "reason": "Registered detached checkout for exact candidate and follow-up acceptance. Keep its Git refs, source proof and readback fixture origins."
+  },
+  "ri_owner_readback": {
+    "commit": "6dd6816",
+    "report": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md",
+      "sha256": "1d23cc4023a5270ce430488e449fdc8d3973003f4201d80e646bf78d65c12507"
+    }
+  },
+  "schema": "quantbt.oma.resource.followup-verified-custody.v1",
+  "status": "ELIGIBLE_CACHE_RECOVERED_HISTORICAL_PREIMAGE_FOLLOWUP_OPEN",
+  "storage": {
+    "accounting": "Allocated regular files, once per unique inode/device. Monitoring keeps the original bytes of all sealed evidence.",
+    "retained_lanes_bytes_ignoring_git_and_candidate": {
+      "entry": 258048,
+      "oma-09": 47312896,
+      "oma-10": 11624448,
+      "oma-11": 2772992,
+      "oma-12": 25346048,
+      "operational": 962560
+    },
+    "total_ignoring_git_and_candidate": 88276992
+  },
+  "utc": "2026-12-01T05:00:20.398717+00:00",
+  "worker_phase_closed": false
+}

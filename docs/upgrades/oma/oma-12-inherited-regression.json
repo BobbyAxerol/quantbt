@@ -1,0 +1,356 @@
+{
+  "artifacts": {
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "candidate_inputs": {
+    "tests/accounting_q12104/test_native_transfers_exposure.py": "949dc4e3c024178751db38453044b6496a742ca752eed2cd886672254ea7a91e",
+    "tests/algorithms_q12110/test_q12110_boundaries.py": "3699fcb33fde0392585385f22c8b81820e475aab245ae75887cc2e196320f0b6",
+    "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+    "tests/packages_q12111/test_joint_risk_atomic.py": "dca893187da09174ec0dc6faa11a936dab40a4637ac5756a9d02ef667b2bb1e7",
+    "tests/packages_q12111/test_public_atomic.py": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+    "tests/packages_q12111/test_public_financial_packages.py": "e9398506ecaed15122e3c854001fb2fa133028eff7413d70a34936c48cc01693",
+    "tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208",
+    "tests/packages_q12111/test_public_prefix_and_sharing.py": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+    "tests/packages_q12111/test_risk_recovery.py": "8a38afd63a35d3ab036ffd2c73d9554668ebe5ddb670577d35f400d3f69071e0",
+    "tests/q12116/test_imported_action_transfer_fx_fees.py": "9d8e81df1cb20720326d2d7de17d7226ecf490df20266a524840823c1dd1486d"
+  },
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 12999122944,
+      "inodes": 5617806
+    },
+    "available_before": {
+      "bytes": 12857499648,
+      "inodes": 5614228
+    },
+    "host_pids_checked": 179,
+    "observed_free_bytes_delta": 141623296,
+    "observed_free_inodes_delta": 3578,
+    "protected_files": 45,
+    "retained_allocated_bytes": 446464,
+    "scratch_absent": true
+  },
+  "guide": {
+    "new_disposition_states": {
+      "AUTHORITY_OPEN": 22,
+      "CLOSING_TEST_OPEN": 5,
+      "SCOPED_RUNTIME_WITNESS": 70,
+      "STATIC_COMPATIBILITY_WITNESS": 3
+    },
+    "new_dispositions": 100,
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "previous_dispositions": 88,
+    "requirement_ids_with_new_run": [
+      "OMA:RES-05",
+      "OMA:RES-06",
+      "OMA:TRG-05",
+      "OMA:TRG-07",
+      "OMA:TRG-08",
+      "OMA:MTX-03",
+      "OMA:MTX-04",
+      "OMA:MTX-05",
+      "OMA:MTX-08",
+      "OMA:ALG-01",
+      "OMA:ALG-07",
+      "OMA:PAK-03",
+      "OMA:PAK-04",
+      "OMA:PAK-05",
+      "OMA:PAK-06",
+      "OMA:PAK-07",
+      "OMA:PAK-08",
+      "OMA:ECOA-01",
+      "OMA:ECOA-03",
+      "OMA:INT-01",
+      "OMA:INT-06",
+      "OMA:INT-10"
+    ],
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "total_requirement_rows": 188
+  },
+  "limits": [
+    "A guide requirement is a disposition. Named tests cover the explicit scoped witnesses, and different joined scenarios still require direct proof.",
+    "The new run is exact installed synthetic coverage for its 11 modules. It establishes neither new exchange authority nor independent approval."
+  ],
+  "native": {
+    "baseline": {
+      "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+    },
+    "candidate_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+    "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+  },
+  "origin_checks": {
+    "direct": {
+      "manifest": {
+        "bytes": 67896,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-origins.json",
+        "sha256": "9919d171cf325f556714ed5c36f1930f5b82b2d7748f0dfcae2ab28c49678a7a"
+      },
+      "module_count": 341
+    },
+    "rebuilt": {
+      "manifest": {
+        "bytes": 67902,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-origins.json",
+        "sha256": "0a0395a3312cff171a58ec00213452d31b948cd4457f67101c604925a9595f89"
+      },
+      "module_count": 341
+    }
+  },
+  "resources": {
+    "case_limit": 255,
+    "commands_wall_seconds": 108.53,
+    "peak_rss_bytes": 221556736,
+    "peak_scratch_bytes": 141619200,
+    "reserve_bytes": 5368709120,
+    "retained_limit_bytes": 16777216,
+    "rss_limit_bytes": 2147483648,
+    "scratch_limit_bytes": 402653184,
+    "wall_limit_seconds_per_role": 150,
+    "worker_count": 1
+  },
+  "retained": {
+    "admission.json": {
+      "bytes": 6563,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/admission.json",
+      "sha256": "47d1017724ff0a6dfcdf82f5acd93010ff64bc393bfd1fc4bc580b189bdbe4c5"
+    },
+    "cleanup.json": {
+      "bytes": 8888,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/cleanup.json",
+      "sha256": "5ebee4077f66d240a798f2b5d6dfc25fe69b5ef731259bee1544f2343a96590b"
+    },
+    "cleanup.py": {
+      "bytes": 3163,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/cleanup.py",
+      "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+    },
+    "collect.log": {
+      "bytes": 19680,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/collect.log",
+      "sha256": "ff59b3e553a020d9938847b430a55ddbc392d6b760ed1ec3d8065921066f4e43"
+    },
+    "collect.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/collect.time",
+      "sha256": "7a96e20435f2ad3557cb6c2076783a0f348ebb8e60aaa93378fdcb8448005868"
+    },
+    "direct-install.log": {
+      "bytes": 461,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-install.log",
+      "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+    },
+    "direct-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-install.time",
+      "sha256": "ba7e6934905cc4042aca4641202d8e3a945d722d61b124f1432cfda3f0721660"
+    },
+    "direct-origins.json": {
+      "bytes": 67896,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct-origins.json",
+      "sha256": "9919d171cf325f556714ed5c36f1930f5b82b2d7748f0dfcae2ab28c49678a7a"
+    },
+    "direct.log": {
+      "bytes": 261,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.log",
+      "sha256": "7f6a96bca879af80cc4bb41aa8bc8fbf9e5bf4491b9fe9c8de0b6db90f555984"
+    },
+    "direct.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.time",
+      "sha256": "b8e19b0b74bb082c184f736b7c6541e140da1de91b4b46663e226ad6b4b227bd"
+    },
+    "direct.xml": {
+      "bytes": 36666,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.xml",
+      "sha256": "489ccac83d88f65f71c803054c3a043f18f3aae8897dbaa39c32cd1907543df9"
+    },
+    "journal.jsonl": {
+      "bytes": 75456,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/journal.jsonl",
+      "sha256": "fcab8ad27c7126fa83333b795c5b460c8a1b8c0c756070af405f535c9dfc2117"
+    },
+    "nodes.json": {
+      "bytes": 20448,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/nodes.json",
+      "sha256": "d82e165aadba36c315d34c2e3a6d3756e0b14886b3284d840c157aa1ac2d0a80"
+    },
+    "qualify.py": {
+      "bytes": 9587,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/qualify.py",
+      "sha256": "651e09e05a0bbd2fbdcc9e3c373150556e3f93b22cd505297cedf87ca945264f"
+    },
+    "rebuilt-install.log": {
+      "bytes": 468,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-install.log",
+      "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+    },
+    "rebuilt-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-install.time",
+      "sha256": "a4ffbc987fedd7093e107c304825bf5adafbfd3ab8679260d1769203a18b7dbd"
+    },
+    "rebuilt-origins.json": {
+      "bytes": 67902,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt-origins.json",
+      "sha256": "0a0395a3312cff171a58ec00213452d31b948cd4457f67101c604925a9595f89"
+    },
+    "rebuilt.log": {
+      "bytes": 261,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.log",
+      "sha256": "4ca2fe6a9e814bb5f89cf74231c202e1201abeeffce36b1e19181edb34f24a7b"
+    },
+    "rebuilt.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.time",
+      "sha256": "984355b6989ad553f682651a899b040ea8b73ae8023b3327ee9fcd5e6847c075"
+    },
+    "rebuilt.xml": {
+      "bytes": 36666,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.xml",
+      "sha256": "39412f345d56dc27c41c9f286a417fcb097b2bc69a130e02d8eccc40f073e8f3"
+    },
+    "source-install.log": {
+      "bytes": 251,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source-install.log",
+      "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+    },
+    "source-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source-install.time",
+      "sha256": "8d9fc4c2311c10eecbd673b7843687774a45050473934cb1bd6080517937a5c9"
+    },
+    "source.log": {
+      "bytes": 261,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.log",
+      "sha256": "c18e60da764a7a1c33ed7063b0b68c86fb6226b01af7fc0004cfef844682c5c2"
+    },
+    "source.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.time",
+      "sha256": "fb16bef70b9ca2ddb86ea609d73544bcf193a552a22f6f43636a796b741562ca"
+    },
+    "source.xml": {
+      "bytes": 36666,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.xml",
+      "sha256": "e32ec30274e15ab43860e09e0273a55ee75fb3dd3deee72480f4c049d2f21c29"
+    }
+  },
+  "run_records": {
+    "attempt-11": {
+      "junit": {
+        "direct": {
+          "bytes": 65482,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/direct.xml",
+          "sha256": "bfbc130fdf152e841a7d568157f00b32b86c55366e89161ff52453e663633c48"
+        },
+        "rebuilt": {
+          "bytes": 65482,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/rebuilt.xml",
+          "sha256": "0e225400acb6b42a9146e03ac48bb0aefb1a2f83c5acbc751be4e9e03fa45431"
+        },
+        "source": {
+          "bytes": 65482,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/source.xml",
+          "sha256": "40cddda156f3bc9155fe23bd455245dbee92f3863f032732fb5468dbd918a03d"
+        }
+      },
+      "node_roster": {
+        "bytes": 23859,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/nodes.json",
+        "sha256": "f9d2ed3bf76e956c123cf48f8a78835d670d85456e5798bbad91d5bbc04c0828"
+      },
+      "per_role_cases": {
+        "direct": 185,
+        "rebuilt": 185,
+        "source": 185
+      }
+    },
+    "attempt-37": {
+      "junit": {
+        "direct": {
+          "bytes": 36666,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/direct.xml",
+          "sha256": "489ccac83d88f65f71c803054c3a043f18f3aae8897dbaa39c32cd1907543df9"
+        },
+        "rebuilt": {
+          "bytes": 36666,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/rebuilt.xml",
+          "sha256": "39412f345d56dc27c41c9f286a417fcb097b2bc69a130e02d8eccc40f073e8f3"
+        },
+        "source": {
+          "bytes": 36666,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/source.xml",
+          "sha256": "e32ec30274e15ab43860e09e0273a55ee75fb3dd3deee72480f4c049d2f21c29"
+        }
+      },
+      "node_roster": {
+        "bytes": 20448,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-37/nodes.json",
+        "sha256": "d82e165aadba36c315d34c2e3a6d3756e0b14886b3284d840c157aa1ac2d0a80"
+      },
+      "per_role_cases": {
+        "direct": 159,
+        "rebuilt": 159,
+        "source": 159
+      }
+    },
+    "attempt-6": {
+      "junit": {
+        "direct": {
+          "bytes": 122560,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct.xml",
+          "sha256": "a2c9b90f2cbbd7501ac16656d5cdbf509318537eb9fcdf863b3971029a842eb6"
+        },
+        "rebuilt": {
+          "bytes": 122557,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt.xml",
+          "sha256": "5b5a29b6a7e0780d2d078362e71a7ba7dc91969ef1e7f42705045dc6707425c9"
+        },
+        "source": {
+          "bytes": 122784,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/source.xml",
+          "sha256": "8eb71f67b185bee3173a3116335ba0dc11c0ea2a62ceb5a8e41fe0ec743aa101"
+        }
+      },
+      "node_roster": {
+        "bytes": 67409,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/nodes.json",
+        "sha256": "7e0a09a3f407f3e70cbe539a177298fb9adbb98d14b2c6a695bf0bff98d72834"
+      },
+      "per_role_cases": {
+        "direct": 547,
+        "rebuilt": 547,
+        "source": 548
+      }
+    }
+  },
+  "schema": "quantbt.oma.phase12.inherited-regression-receipt.v1",
+  "scope": "Already admitted local synthetic Q121 order algorithms, package execution and transfer/fee fixtures, exact source and both exact installed OMA-12 roles. Owner and capability proof apply to the executed synthetic contracts.",
+  "scoped_selected_new_run_nodes": 50,
+  "status": "PASS_NAMED_REGRESSION_SCOPE_MANDATORY_QUALIFICATION_OPEN",
+  "tests_by_module": {
+    "tests/accounting_q12104/test_native_transfers_exposure.py": 8,
+    "tests/algorithms_q12110/test_q12110_boundaries.py": 33,
+    "tests/algorithms_q12110/test_q12110_public.py": 50,
+    "tests/packages_q12111/test_joint_risk_atomic.py": 2,
+    "tests/packages_q12111/test_public_atomic.py": 34,
+    "tests/packages_q12111/test_public_financial_packages.py": 8,
+    "tests/packages_q12111/test_public_hedge.py": 7,
+    "tests/packages_q12111/test_public_packages.py": 10,
+    "tests/packages_q12111/test_public_prefix_and_sharing.py": 3,
+    "tests/packages_q12111/test_risk_recovery.py": 2,
+    "tests/q12116/test_imported_action_transfer_fx_fees.py": 2
+  },
+  "utc": "2026-12-01T05:33:26.863620+00:00"
+}

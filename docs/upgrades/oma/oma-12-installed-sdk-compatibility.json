@@ -1,0 +1,762 @@
+{
+  "actual": {
+    "commands_wall_seconds": 44.24,
+    "peak_rss_bytes": 301760512,
+    "peak_scratch_bytes": 165847040
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 13026631680,
+      "inodes": 5618844
+    },
+    "available_before": {
+      "bytes": 12860780544,
+      "inodes": 5613585
+    },
+    "host_pids_checked": 179,
+    "observed_free_bytes_delta": 165851136,
+    "observed_free_inodes_delta": 5259,
+    "protected_files": 63,
+    "retained_allocated_bytes": 585728,
+    "scope": {
+      "cache": {
+        "allocated_bytes": 1613824,
+        "entries": 40
+      },
+      "site": {
+        "allocated_bytes": 164110336,
+        "entries": 5188
+      },
+      "tmp": {
+        "allocated_bytes": 110592,
+        "entries": 27
+      }
+    },
+    "scratch_absent": true
+  },
+  "constraints": {
+    "incremental_disk_bytes": 402653184,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 8388608,
+    "rss_bytes": 1073741824,
+    "wall_limit_seconds": 120,
+    "workers": 1
+  },
+  "exact_source_inputs": {
+    "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+    "src/quantbt/__init__.py": "7e76023817e9597a3e687f20b9b22e977d71bc37cc2b0ff776df17f0b2bccd01",
+    "src/quantbt/endpoint.py": "70192a47a99f5f48b8aa3e0b7a611cf8fe5d1281e9581f079029e0b5b448e41f"
+  },
+  "guide": [
+    "OMA:SDK-02",
+    "OMA:SDK-14",
+    "OMA-12/W4",
+    "OMA-12/W7"
+  ],
+  "inherited_census": {
+    "inherited_optional_feedback_change": "4c93288",
+    "method_count": 50,
+    "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/sdk-census.json",
+    "sha256": "cfa2db4cd00a81a8a31f946bb89428838a17e8d5eff2a471fb0f25cc4c244161"
+  },
+  "limitations": [
+    "Named public endpoint/config/result scopes on the exact three locally installed artifact roles.",
+    "Previous OMA-06 added the optional backtest feedback policy. The current composition preserves the predecessor signature and only tests the omitted/None behavior in these routes.",
+    "Independent reviewer, broader exported callable behavior and venue-specific SDK contracts remain separate."
+  ],
+  "predecessor_oma_exit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+  "prior_attempts": [
+    {
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 13038100480,
+          "inodes": 5618990
+        },
+        "available_before": {
+          "bytes": 12873424896,
+          "inodes": 5613786
+        },
+        "host_pids_checked": 173,
+        "observed_free_bytes_delta": 164675584,
+        "observed_free_inodes_delta": 5204,
+        "protected_files": 28,
+        "retained_allocated_bytes": 65536,
+        "scope": {
+          "cache": {
+            "allocated_bytes": 225280,
+            "entries": 10
+          },
+          "site": {
+            "allocated_bytes": 164110336,
+            "entries": 5188
+          },
+          "tmp": {
+            "allocated_bytes": 4096,
+            "entries": 1
+          }
+        },
+        "scratch_absent": true
+      },
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34",
+      "reason": "A34 required the untouched default fixture to have nonflat equity. A35 retains its actual trace, adds funded existing 0.5 equity-fraction and 1000 notional controls, and tests each factory with the bystander placed in that case's working directory.",
+      "retained_artifacts": {
+        "admission.json": {
+          "bytes": 7635,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/admission.json",
+          "sha256": "6ee542a3283576b630c79ac592cf5f3c52d504b55461116eeac283d388cb16d9"
+        },
+        "cleanup.json": {
+          "bytes": 5712,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/cleanup.json",
+          "sha256": "a37292cb82eb14dec3f7693815ff29a65b188ea6723bcb22f13f929b5c1bb5a5"
+        },
+        "cleanup.py": {
+          "bytes": 3163,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/cleanup.py",
+          "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+        },
+        "direct-install.log": {
+          "bytes": 461,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/direct-install.log",
+          "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+        },
+        "direct-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/direct-install.time",
+          "sha256": "7452a745811865a720e147869abddd0ffb1d4d33309d837481a05f8a3f6da1e8"
+        },
+        "journal.jsonl": {
+          "bytes": 3598,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/journal.jsonl",
+          "sha256": "44e8c0b0a6f196cfc8b6f6bf81332c1cd97c002dc93197ccc98e1d83006fc88c"
+        },
+        "predecessor-install.log": {
+          "bytes": 462,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/predecessor-install.log",
+          "sha256": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882"
+        },
+        "predecessor-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/predecessor-install.time",
+          "sha256": "ea288b4cd6a59c0d428a7b2b7288d6dd942473b908953018acf1b015ea3008e9"
+        },
+        "probe.py": {
+          "bytes": 9496,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/probe.py",
+          "sha256": "d78f65f27317b6dcc8aeb0a674feed863ce6ef6599d116cf7875f9c25c92cbb6"
+        },
+        "rebuilt-install.log": {
+          "bytes": 468,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/rebuilt-install.log",
+          "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+        },
+        "rebuilt-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/rebuilt-install.time",
+          "sha256": "f5207217f43008c562e7c37f7412278ff63f5f3f8bbc4f8dc2f47d2b1e00a73e"
+        },
+        "run.py": {
+          "bytes": 3919,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/run.py",
+          "sha256": "ba5010fe6e2f48376b375033c891f21bece9ac108a9e8fddb92babb8c2a0c863"
+        },
+        "sdk-direct.log": {
+          "bytes": 834,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/sdk-direct.log",
+          "sha256": "409ba8513e046d092878b99baa63bb60744faa6e96f5594302aa68eef819c81b"
+        },
+        "sdk-direct.time": {
+          "bytes": 50,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-34/sdk-direct.time",
+          "sha256": "9e61770a3b74d75b9e61e9ba0e1554cbd664ff1156bfbda317ba3003e8a99534"
+        }
+      },
+      "status": "FAIL_DEFAULT_TRADE_ASSUMPTION"
+    },
+    {
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 13037772800,
+          "inodes": 5618974
+        },
+        "available_before": {
+          "bytes": 12873412608,
+          "inodes": 5613770
+        },
+        "host_pids_checked": 170,
+        "observed_free_bytes_delta": 164360192,
+        "observed_free_inodes_delta": 5204,
+        "protected_files": 42,
+        "retained_allocated_bytes": 69632,
+        "scope": {
+          "cache": {
+            "allocated_bytes": 225280,
+            "entries": 10
+          },
+          "site": {
+            "allocated_bytes": 164110336,
+            "entries": 5188
+          },
+          "tmp": {
+            "allocated_bytes": 8192,
+            "entries": 2
+          }
+        },
+        "scratch_absent": true
+      },
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35",
+      "reason": "A35 required V2 cost fields on BacktestResult. A36 checks core/types.py's stable legacy fields and records actual availability for fees and funding. It preserves the economic outputs and literal funded trade assertions.",
+      "retained_artifacts": {
+        "admission.json": {
+          "bytes": 10111,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/admission.json",
+          "sha256": "d749c5f6dd048ac8f9fd9d31b8f11405aef68a93eb790fa6fdd99265e72d5407"
+        },
+        "cleanup.json": {
+          "bytes": 7971,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/cleanup.json",
+          "sha256": "a4c60b314a2bebb4ac28fa066d8dbc0ba99d1fc161a17333f08ccc9466f6c0c0"
+        },
+        "cleanup.py": {
+          "bytes": 3163,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/cleanup.py",
+          "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+        },
+        "direct-install.log": {
+          "bytes": 461,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/direct-install.log",
+          "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+        },
+        "direct-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/direct-install.time",
+          "sha256": "92594137ecbc4b669c0575350fe8f91d56e287cecfdd45f404a6bea93f2bd5b9"
+        },
+        "journal.jsonl": {
+          "bytes": 3599,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/journal.jsonl",
+          "sha256": "03074862a76c3a7861cfa0706f64218dadc1ce4033fe0b00f579d070651a1efc"
+        },
+        "predecessor-install.log": {
+          "bytes": 462,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/predecessor-install.log",
+          "sha256": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882"
+        },
+        "predecessor-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/predecessor-install.time",
+          "sha256": "9141161867c75dae014656517b7e5eca9a8e9e9b4992c56df78d914554c58c35"
+        },
+        "probe.py": {
+          "bytes": 10058,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/probe.py",
+          "sha256": "ae756a7156b9fe5a7b06cb51d1dab54a5473b9910b6db3ab8c515bfaaddcdc14"
+        },
+        "rebuilt-install.log": {
+          "bytes": 468,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/rebuilt-install.log",
+          "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+        },
+        "rebuilt-install.time": {
+          "bytes": 11,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/rebuilt-install.time",
+          "sha256": "5784580c19d66c3795f82a425a0093495eb118ac42ae98f2adb73f8ccca2ef38"
+        },
+        "run.py": {
+          "bytes": 3919,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/run.py",
+          "sha256": "ba5010fe6e2f48376b375033c891f21bece9ac108a9e8fddb92babb8c2a0c863"
+        },
+        "sdk-direct.log": {
+          "bytes": 913,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/sdk-direct.log",
+          "sha256": "25e83dd49cd1534843dd9b5e744ded3c13e3ba081922471e9b3cfe72cc3c8408"
+        },
+        "sdk-direct.time": {
+          "bytes": 50,
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-35/sdk-direct.time",
+          "sha256": "5e50e97afd553fbb9f4fd5f253c2649b4af25b277d3f77aafd2a2ffd584dc44f"
+        }
+      },
+      "status": "FAIL_HARNESS_LEGACY_RESULT_SHAPE"
+    }
+  ],
+  "q121_predecessor": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "retained_artifacts": {
+    "admission.json": {
+      "bytes": 12434,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/admission.json",
+      "sha256": "2dc00b71e185416de7a516a5f28adc2290c413efadc9ef306ab47ef3e97f8cf6"
+    },
+    "cleanup.json": {
+      "bytes": 11366,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/cleanup.json",
+      "sha256": "a6b2b48fc5fbc3943575ea2927aa8d6c4e3eaee20ca8c372c8163ea23e2fe33a"
+    },
+    "cleanup.py": {
+      "bytes": 3163,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/cleanup.py",
+      "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+    },
+    "direct-install.log": {
+      "bytes": 461,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/direct-install.log",
+      "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+    },
+    "direct-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/direct-install.time",
+      "sha256": "33a590f7f02691739e3a7322b054f3e97a565809f7d24d3dedbd4377ab81204e"
+    },
+    "direct.json": {
+      "bytes": 163348,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/direct.json",
+      "sha256": "edc6da66a94c58def0188a28f74ab9bc6d37ca9308682b8b5d428b7f1cc62a2d"
+    },
+    "journal.jsonl": {
+      "bytes": 5440,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/journal.jsonl",
+      "sha256": "8e77f906d41b5750d9a61150d8edc6609c5d5403e35118b64182c9c1b891e550"
+    },
+    "predecessor-install.log": {
+      "bytes": 462,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/predecessor-install.log",
+      "sha256": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882"
+    },
+    "predecessor-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/predecessor-install.time",
+      "sha256": "2d7234d8fbd056f2a6e3079a93c720f4cc430f067c99374b578016e20dab05a7"
+    },
+    "predecessor.json": {
+      "bytes": 163353,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/predecessor.json",
+      "sha256": "b3413d324187f24eaf02e7e54523df28ba36f2e1396757444dd3a7527f57f2f0"
+    },
+    "probe.py": {
+      "bytes": 10218,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/probe.py",
+      "sha256": "2ccc118a211936632f77dc085d36cc61cfbad8367ae2756994198f8fb71044cb"
+    },
+    "rebuilt-install.log": {
+      "bytes": 468,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/rebuilt-install.log",
+      "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+    },
+    "rebuilt-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/rebuilt-install.time",
+      "sha256": "64b792967503f04c609882efb6072bb0b0fe38025757f69b9c92e0cd24355a62"
+    },
+    "rebuilt.json": {
+      "bytes": 163349,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/rebuilt.json",
+      "sha256": "4871ae77fd8855585f6c363498b9c15a6222c7cc43d3554fea857ab9a40a0940"
+    },
+    "run.py": {
+      "bytes": 3919,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/run.py",
+      "sha256": "ba5010fe6e2f48376b375033c891f21bece9ac108a9e8fddb92babb8c2a0c863"
+    },
+    "sdk-direct.log": {
+      "bytes": 51,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-direct.log",
+      "sha256": "ecde05f4993a272252582b6b4f5762a1bf7f81685ca322d76682b09307582125"
+    },
+    "sdk-direct.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-direct.time",
+      "sha256": "90da10c95c4d20dd547a2f63f2c2b2942b45656a9e0a488878dd0a0335b311a0"
+    },
+    "sdk-predecessor.log": {
+      "bytes": 56,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-predecessor.log",
+      "sha256": "d9e253c8717a28175936ee693aedd9c892620448a4b928293b4cae1e6098a052"
+    },
+    "sdk-predecessor.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-predecessor.time",
+      "sha256": "71025376510333327470785584fa1938a34f66cbdcbe72da86355026b91679fe"
+    },
+    "sdk-rebuilt.log": {
+      "bytes": 52,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-rebuilt.log",
+      "sha256": "6dfde3be9dac3f63240cf7edaee08f05a6995e2537b38be4b7407e2c8432fc9a"
+    },
+    "sdk-rebuilt.time": {
+      "bytes": 13,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-36/sdk-rebuilt.time",
+      "sha256": "68c60a1311affa4fcc865b783b88d701887fe4e2cc5b8f833bbaaddc28019794"
+    }
+  },
+  "roles": {
+    "direct": {
+      "artifact": {
+        "core": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "core_digest": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+        "core_manifest": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json",
+        "core_role": "wheel",
+        "elf_digest": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+        "wheel": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "wheel_digest": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+      },
+      "calls": 16,
+      "controls": {
+        "lower_bar_preparations": 0,
+        "lower_bar_reads": 0,
+        "native_imports": [],
+        "network": 0
+      },
+      "verified_core_modules": 244
+    },
+    "predecessor": {
+      "artifact": {
+        "core": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "core_digest": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+        "core_manifest": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json",
+        "core_role": "wheel",
+        "elf_digest": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+        "wheel": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "wheel_digest": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+      },
+      "calls": 16,
+      "controls": {
+        "lower_bar_preparations": 0,
+        "lower_bar_reads": 0,
+        "native_imports": [],
+        "network": 0
+      },
+      "verified_core_modules": 244
+    },
+    "rebuilt": {
+      "artifact": {
+        "core": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "core_digest": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+        "core_manifest": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json",
+        "core_role": "sdist-wheel",
+        "elf_digest": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+        "wheel": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "wheel_digest": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+      },
+      "calls": 16,
+      "controls": {
+        "lower_bar_preparations": 0,
+        "lower_bar_reads": 0,
+        "native_imports": [],
+        "network": 0
+      },
+      "verified_core_modules": 244
+    }
+  },
+  "runtime_contract": {
+    "declared_root_exports": 571,
+    "live_method_signatures": {
+      "arbitrage": "(cls, arb_type: 'str', spec, backend: 'str' = 'native_event', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "arbitrage_support_matrix": "() -> 'Dict[str, Dict[str, str]]'",
+      "backtest": "(self, data=None, signal: 'Optional[pd.Series]' = None, signal_col: 'Optional[str]' = None, positions: 'Optional[Union[pd.DataFrame, SeriesMap]]' = None, orders: 'Optional[Sequence[OrderIntent]]' = None, order_commands: 'Optional[Sequence[OrderCommand]]' = None, strategy=None, basket: 'Optional[BasketSpec]' = None, closes: 'Optional[SeriesMap]' = None, highs: 'Optional[SeriesMap]' = None, lows: 'Optional[SeriesMap]' = None, hedge_ratios: 'Optional[SeriesMap]' = None, datetime_index: 'Optional[Union[pd.DatetimeIndex, pd.Series]]' = None, symbols: 'Optional[Sequence[str]]' = None, params: 'Optional[Dict]' = None, param_ranges: 'Optional[Dict]' = None, chain: 'Optional[pd.DataFrame]' = None, instruments: 'Optional[Union[OptionInstrumentRegistry, Sequence[OptionInstrumentSpec], Dict[str, OptionInstrumentSpec]]]' = None, packages: 'Optional[Sequence[OptionPackageIntent]]' = None, strategy_run: 'Optional[OptionStrategyRun]' = None, intent: 'Optional[IntrabarIntentTape]' = None, intent_cols: 'Optional[Dict[str, str]]' = None, session_tape: 'Optional[IntrabarSessionTape]' = None, funding_event_timestamps=None, funding_event_rates=None, fill_replay: 'Optional[Union[FillReplayTape, FillReplayTapeV2, pd.DataFrame]]' = None, funding_replay: 'Optional[Union[FundingReplayTapeV2, pd.DataFrame]]' = None, underlying: 'Optional[Union[pd.DataFrame, pd.Series]]' = None, hedge_policy: 'Optional[OptionHedgeConfig]' = None, net_option_delta: 'Optional[pd.Series]' = None, settlement_events: 'Optional[Sequence]' = None, conversion_rates: 'Optional[Dict[str, float]]' = None, prepared_cache: 'Optional[OptionPreparedRunCache]' = None, prepared_market: 'Optional[PreparedMarketHandleV2]' = None, prepared_instruments: 'Optional[InstrumentRegistryV2]' = None, calendar_contract: 'str' = 'legacy_v1', *, meta_history=None, financial_request=None, outcome_plan=None, venue_binding=None, information_view=None, strategy_margin_plan=None, feedback_policy=None)",
+      "basket": "(cls, basket: 'Optional[BasketSpec]' = None, backend: 'str' = 'native_event', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "dca_ladder": "(cls, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "event_driven": "(cls, *, input_mode: 'str' = 'strategy', profile: 'Union[str, NativeEventProfile]' = <NativeEventProfile.RESEARCH: 'research'>, backend: 'str' = 'auto', accounting_backend: 'Optional[str]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "event_driven_chronological": "(cls, *, chronology, input_mode: 'str' = 'strategy', profile='audit', backend: 'str' = 'python', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "export_fills": "(self, path: 'Union[str, Path]') -> 'None'",
+      "export_orders": "(self, path: 'Union[str, Path]') -> 'None'",
+      "fill_replay": "(cls, *, report_level: 'str' = 'audit', accounting_backend: 'str' = 'numba_v1', funding_phase: 'str' = 'after_fills_at_close', liquidation_fee_rate: 'float' = 0.0, invariant_checks: 'Optional[bool]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "fills": "(self)",
+      "fills_report": "(self) -> 'pd.DataFrame'",
+      "full_report": "(self, trading_days: 'int' = 365, scope: 'str' = 'auto', *, reporting=None) -> 'Dict'",
+      "intrabar_bracket": "(cls, *, level_mode: 'Union[str, IntrabarLevelMode]' = <IntrabarLevelMode.PERCENT_DISTANCE: 'percent_distance'>, intrabar_sizing_mode: 'Union[str, IntrabarSizingMode]' = <IntrabarSizingMode.UNITS: 'units'>, close_on_last_bar: 'bool' = True, execution_contract: 'Optional[ExecutionContract]' = None, session_policy: 'Optional[SessionExecutionPolicy]' = None, report_level: 'str' = 'standard', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "intrabar_bracket_chronological": "(cls, *, path: 'str', backend: 'str' = 'rust', close_on_last_bar: 'bool' = False, report_level: 'str' = 'audit', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "intrabar_bracket_reference": "(cls, *, level_mode: 'Union[str, IntrabarLevelMode]' = <IntrabarLevelMode.PERCENT_DISTANCE: 'percent_distance'>, intrabar_sizing_mode: 'Union[str, IntrabarSizingMode]' = <IntrabarSizingMode.UNITS: 'units'>, close_on_last_bar: 'bool' = True, execution_contract: 'Optional[ExecutionContract]' = None, session_policy: 'Optional[SessionExecutionPolicy]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "intrabar_bracket_rust": "(cls, *, level_mode: 'Union[str, IntrabarLevelMode]' = <IntrabarLevelMode.PERCENT_DISTANCE: 'percent_distance'>, intrabar_sizing_mode: 'Union[str, IntrabarSizingMode]' = <IntrabarSizingMode.UNITS: 'units'>, close_on_last_bar: 'bool' = True, execution_contract: 'Optional[ExecutionContract]' = None, session_policy: 'Optional[SessionExecutionPolicy]' = None, report_level: 'str' = 'standard', audit_detail_limit: 'Optional[int]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "latest_orders": "(self)",
+      "metrics": "(self) -> 'Dict'",
+      "native_event_bracket_orders": "(cls, spec: 'Optional[BracketOrderSpec]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "native_event_dca_grid": "(cls, spec: 'Optional[DcaGridSpec]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "native_event_lifecycle": "(cls, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "native_event_strategy": "(cls, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "nautilus_bracket_orders": "(cls, spec: 'Optional[BracketOrderSpec]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "nautilus_dca_grid": "(cls, spec: 'Optional[DcaGridSpec]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "nautilus_pct_equity_diagnostic": "(self, *, data, signal=None, signal_col: 'Optional[str]' = None, native_fee_round_trip: 'Optional[float]' = None, native_fee_one_way: 'Optional[float]' = None, native_use_funding: 'Optional[bool]' = None, native_slippage: 'Optional[float]' = None) -> 'Dict'",
+      "nautilus_support_matrix": "() -> 'Dict[str, Dict[str, str]]'",
+      "nautilus_validation": "(cls, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "options": "(cls, backend: 'str' = 'native_option', *, option_config: 'Optional[NativeOptionConfig]' = None, option_execution: 'Optional[OptionExecutionConfig]' = None, option_margin: 'Optional[OptionMarginConfig]' = None, fee_schedule: 'Optional[OptionFeeSchedule]' = None, reporting_currency: 'str' = 'USD', initial_balances: 'Optional[Dict[str, float]]' = None, conversion_rates: 'Optional[Dict[str, float]]' = None, settle_expired: 'bool' = False, settlement_policy: 'Optional[OptionSettlementPolicy | str]' = None, allow_future_then_cash_research: 'bool' = False, require_venue_exact_margin: 'bool' = False, external_margin_validator: 'Optional[ExternalOptionMarginValidator]' = None, liquidate_on_maintenance_breach: 'bool' = True, max_spread_bps: 'Optional[float]' = None, max_source_latency_ns: 'Optional[int]' = None, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "options_support_matrix": "() -> 'Dict[str, Dict[str, str]]'",
+      "order_report": "(self) -> 'pd.DataFrame'",
+      "orders": "(cls, backend: 'str' = 'native_event', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "pct_equity": "(cls, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "portfolio": "(cls, portfolio_mode: 'str' = 'longshort', backend: 'str' = 'native_portfolio', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "prepare_execution_plan": "(cls, *, market: 'PreparedMarketHandleV2', instruments: 'InstrumentRegistryV2', account_contract: 'str' = 'linear_gross_cross_v1', timing_contract: 'str' = 'event_lifecycle_v3_next_open', execution_model: 'Optional[Dict[str, object]]' = None, metric_contract: 'str' = 'standard_daily_v2', catalog=None, boundary_handshake=None, native_module=None) -> 'PreparedExecutionPlanV2'",
+      "prepare_instruments": "(cls, *, specs: 'Optional[Union[Dict[str, InstrumentSpec], Sequence[InstrumentSpec]]]' = None, symbols: 'Optional[Sequence[str]]' = None, contract_size: 'Optional[Union[float, Dict[str, float]]]' = None, leverage: 'Union[float, Dict[str, float]]' = 1.0, fee_rate: 'Union[float, Dict[str, float]]' = 0.0, qty_step: 'Optional[Union[float, Dict[str, float]]]' = None, min_qty: 'Optional[Union[float, Dict[str, float]]]' = None, min_notional: 'Optional[Union[float, Dict[str, float]]]' = None, catalog=None, effective_at=None, known_at=None, allow_counterfactual: 'bool' = False) -> 'InstrumentRegistryV2'",
+      "prepare_intrabar": "(self, *, data, datetime_index=None, symbols: 'Optional[Sequence[str]]' = None, session_tape: 'Optional[IntrabarSessionTape]' = None, funding_event_timestamps=None, funding_event_rates=None) -> 'PreparedIntrabarRunner'",
+      "prepare_market": "(cls, data, *, symbols: 'Optional[Sequence[str]]' = None, calendar_policy: 'CalendarPolicyV2 | str' = 'exact', missing_policy: 'MissingObservationPolicyV1 | str' = 'no_observation', primary_symbol: 'Optional[str]' = None, cutoff_timestamp=None, cache: 'Optional[PreparedMarketCacheV2]' = None) -> 'PreparedMarketHandleV2'",
+      "prepare_native_event_strategy": "(self, *, data=None, closes=None, highs=None, lows=None, datetime_index=None, symbols: 'Optional[Sequence[str]]' = None, _validated_canonical_frame: 'bool' = False) -> 'PreparedNativeEventStrategyRunner'",
+      "prepare_reactive_walk_forward": "(self, *, data: 'pd.DataFrame', strategy_factory: 'object', walkforward_config: 'WalkForwardConfig', runtime_config=None, symbols: 'Optional[Sequence[str]]' = None)",
+      "prepare_service_context": "(self, *, data=None, closes=None, highs=None, lows=None, datetime_index=None, symbols=None) -> \"'QuantBTPreparedContext'\"",
+      "quick_plot": "(self, theme: 'str' = 'dark', figsize: 'tuple' = (14, 6), scope: 'str' = 'auto', *, reporting=None, view=None, preset=None, export=None)",
+      "research_audit": "(self)",
+      "research_report": "(self, *, access, source_ref, **options)",
+      "show_metrics": "(self, trading_days: 'int' = 365, scope: 'str' = 'auto', *, reporting=None) -> 'Dict'",
+      "signal_notional": "(cls, backend: 'str' = 'native_vectorized', **kwargs) -> \"'QuantBTEndpoint'\"",
+      "simulate": "(self, *args, show_order_logs: 'bool' = False, order_log_mode: 'str' = 'fills_only', order_log_limit: 'int' = 500, **kwargs)",
+      "tearsheet": "(self, theme: 'str' = 'dark', benchmark=None, scope: 'str' = 'auto', *, view=None, preset=None, export=None, figsize=None)",
+      "train_test_split": "(cls, strategy_class, test_start: 'Union[str, int, pd.Timestamp]', target_mode: 'str' = 'signal_notional', window_mode: 'str' = 'expanding', train_window: 'Optional[str]' = None, optimization_mode: 'str' = 'none', optimization_schedule: 'str' = 'global', fold_boundary_position_policy: 'str' = 'carry', calendar_contract: 'str' = 'exact_v2', optimization_config: 'Optional[Dict]' = None, optuna_trials: 'int' = 0, optuna_early_stopping: 'Optional[int]' = None, random_seed: 'int' = 42, **kwargs) -> \"'QuantBTEndpoint'\"",
+      "walk_forward": "(cls, strategy_class, split_mode: 'Union[str, int, pd.Timestamp]' = 'walk_forward_2022', split_frequency: 'str' = 'quarterly', target_mode: 'str' = 'signal_notional', window_mode: 'str' = 'expanding', train_window: 'Optional[str]' = None, optimization_mode: 'str' = 'none', optimization_schedule: 'str' = 'global', fold_boundary_position_policy: 'str' = 'carry', calendar_contract: 'str' = 'exact_v2', optimization_config: 'Optional[Dict]' = None, optuna_trials: 'int' = 0, optuna_early_stopping: 'Optional[int]' = None, random_seed: 'int' = 42, execution_endpoint: \"Optional['QuantBTEndpoint']\" = None, financial_wfo_provider=None, **kwargs) -> \"'QuantBTEndpoint'\""
+    },
+    "named_default_and_funded_routes": {
+      "pct_equity-defaults": {
+        "calls": [
+          "positional",
+          "keyword",
+          "alias",
+          "explicit_none"
+        ],
+        "config": {
+          "alloc_per_trade": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "backend": "legacy",
+          "fee_override": null,
+          "funding_rate": {
+            "float64": "0x0.0p+0"
+          },
+          "initial_capital": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "legacy_fee": {
+            "float64": "0x1.a36e2eb1c432dp-12"
+          },
+          "leverage": {
+            "float64": "0x1.0000000000000p+0"
+          },
+          "mode": "pct_equity",
+          "slippage": {
+            "float64": "0x1.a36e2eb1c432dp-14"
+          },
+          "target_runtime": "numba",
+          "use_funding": true
+        },
+        "equity": [
+          100000.0,
+          100000.0,
+          100000.0,
+          100000.0,
+          100000.0
+        ],
+        "exposed_cost_fields": {
+          "fees": false,
+          "funding": false
+        },
+        "num_trades_legacy_metric": 1,
+        "order_report_rows": 0,
+        "result_type": "BacktestResult",
+        "route_metadata": {
+          "hedge_type": "%_equity"
+        }
+      },
+      "pct_equity-funded": {
+        "calls": [
+          "positional",
+          "keyword",
+          "alias",
+          "explicit_none"
+        ],
+        "config": {
+          "alloc_per_trade": {
+            "float64": "0x1.0000000000000p-1"
+          },
+          "backend": "legacy",
+          "fee_override": null,
+          "funding_rate": {
+            "float64": "0x0.0p+0"
+          },
+          "initial_capital": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "legacy_fee": {
+            "float64": "0x1.a36e2eb1c432dp-12"
+          },
+          "leverage": {
+            "float64": "0x1.0000000000000p+0"
+          },
+          "mode": "pct_equity",
+          "slippage": {
+            "float64": "0x1.a36e2eb1c432dp-14"
+          },
+          "target_runtime": "numba",
+          "use_funding": true
+        },
+        "equity": [
+          100000.0,
+          99984.999,
+          104984.999,
+          109967.0002,
+          109967.0002
+        ],
+        "exposed_cost_fields": {
+          "fees": false,
+          "funding": false
+        },
+        "num_trades_legacy_metric": 3,
+        "order_report_rows": 0,
+        "result_type": "BacktestResult",
+        "route_metadata": {
+          "hedge_type": "%_equity"
+        }
+      },
+      "signal_notional-defaults": {
+        "calls": [
+          "positional",
+          "keyword",
+          "alias",
+          "explicit_none"
+        ],
+        "config": {
+          "alloc_per_trade": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "backend": "native_vectorized",
+          "fee_override": null,
+          "funding_rate": {
+            "float64": "0x0.0p+0"
+          },
+          "initial_capital": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "legacy_fee": {
+            "float64": "0x1.a36e2eb1c432dp-12"
+          },
+          "leverage": {
+            "float64": "0x1.0000000000000p+0"
+          },
+          "mode": "signal_notional",
+          "slippage": {
+            "float64": "0x1.a36e2eb1c432dp-14"
+          },
+          "target_runtime": "numba",
+          "use_funding": true
+        },
+        "equity": [
+          100000.0,
+          100000.0,
+          100000.0,
+          100000.0,
+          100000.0
+        ],
+        "exposed_cost_fields": {
+          "fees": true,
+          "funding": true
+        },
+        "num_trades_legacy_metric": 1,
+        "order_report_rows": 0,
+        "result_type": "BacktestResultV2",
+        "route_metadata": {
+          "backend": "native_vectorized",
+          "target_runtime": "numba_units_v2"
+        }
+      },
+      "signal_notional-funded": {
+        "calls": [
+          "positional",
+          "keyword",
+          "alias",
+          "explicit_none"
+        ],
+        "config": {
+          "alloc_per_trade": {
+            "float64": "0x1.f400000000000p+9"
+          },
+          "backend": "native_vectorized",
+          "fee_override": null,
+          "funding_rate": {
+            "float64": "0x0.0p+0"
+          },
+          "initial_capital": {
+            "float64": "0x1.86a0000000000p+16"
+          },
+          "legacy_fee": {
+            "float64": "0x1.a36e2eb1c432dp-12"
+          },
+          "leverage": {
+            "float64": "0x1.0000000000000p+0"
+          },
+          "mode": "signal_notional",
+          "slippage": {
+            "float64": "0x1.a36e2eb1c432dp-14"
+          },
+          "target_runtime": "numba",
+          "use_funding": true
+        },
+        "equity": [
+          100000.0,
+          99999.8,
+          100099.8,
+          100199.56,
+          100199.56
+        ],
+        "exposed_cost_fields": {
+          "fees": true,
+          "funding": true
+        },
+        "num_trades_legacy_metric": 3,
+        "order_report_rows": 0,
+        "result_type": "BacktestResultV2",
+        "route_metadata": {
+          "backend": "native_vectorized",
+          "target_runtime": "numba_units_v2"
+        }
+      }
+    },
+    "root_exports_added": 0,
+    "root_exports_removed": 0,
+    "runtime_added_methods": 0,
+    "runtime_changed_signatures": 0,
+    "runtime_removed_methods": 0,
+    "selected_public_imports": {
+      "AccountConfig": {
+        "module": "quantbt.core.schema",
+        "signature": "(initial_capital: 'float', base_currency: 'str' = 'USD', leverage: 'float' = 1.0, maintenance_ratio: 'float' = 0.005, margin_mode: 'MarginMode' = <MarginMode.CROSS: 'cross'>, oms_mode: 'OmsMode' = <OmsMode.NETTING: 'netting'>, margin_buffer: 'float' = 0.0, metadata: 'Dict' = <factory>, liquidation_execution: 'object' = None) -> None"
+      },
+      "BacktestResult": {
+        "module": "quantbt.core.types",
+        "signature": "(equity: 'pd.Series', returns: 'pd.Series', positions: 'pd.DataFrame', closes: 'pd.DataFrame', symbols: 'List[str]', initial_capital: 'float', leverage: 'float', liquidated: 'bool' = False, liquidation_bar: 'int' = -1, metadata: 'Dict' = <factory>) -> None"
+      },
+      "BacktestResultV2": {
+        "module": "quantbt.core.results",
+        "signature": "(equity: 'pd.Series', returns: 'pd.Series', positions: 'pd.DataFrame', closes: 'pd.DataFrame', symbols: 'List[str]', initial_capital: 'float', leverage: 'float' = 1.0, liquidated: 'bool' = False, liquidation_bar: 'int' = -1, orders: 'Sequence[OrderIntent]' = <factory>, fills: 'Sequence[Fill]' = <factory>, trades: 'Sequence[Trade]' = <factory>, fees: 'pd.Series' = <factory>, funding: 'pd.Series' = <factory>, margin: 'pd.DataFrame' = <factory>, diagnostics: 'pd.DataFrame' = <factory>, metadata: 'Dict' = <factory>) -> None"
+      },
+      "EndpointConfig": {
+        "module": "quantbt.endpoint",
+        "signature": "(mode: 'str' = 'single_signal', backend: 'str' = 'auto', native_backend: 'Optional[str]' = None, backend_policy: 'Optional[str]' = None, native_static_abi: 'str' = '0.5', native_order_ambiguity_capture_limit: 'Optional[int]' = None, target_runtime: 'str' = 'numba', sizing: 'str' = 'signal_notional', account: 'AccountConfig' = <factory>, execution: 'ExecutionConfig' = <factory>, fee: 'float' = 0.0004, fee_rate: 'Optional[float]' = None, alloc_per_trade: 'Union[float, Dict[str, float]]' = 100000.0, use_pyramiding: 'bool' = True, use_funding: 'bool' = True, funding_rate: 'Union[float, pd.Series, Dict]' = 0.0, contract_size: 'Union[float, Dict[str, float]]' = 1.0, instruments: 'Optional[Union[Dict[str, InstrumentSpec], Sequence[InstrumentSpec]]]' = None, qty_step: 'Optional[Union[float, Dict[str, float]]]' = None, lot_size: 'Optional[Union[float, Dict[str, float]]]' = None, slot_size: 'Optional[Union[float, Dict[str, float]]]' = None, min_qty: 'Optional[Union[float, Dict[str, float]]]' = None, min_notional: 'Optional[Union[float, Dict[str, float]]]' = None, slippage: 'float' = 0.0001, portfolio_mode: 'str' = 'longshort', portfolio_execution: 'object' = None, betas: 'Union[float, Dict[str, float], None]' = None, risk_lookback: 'int' = 60, asset_type: 'str' = 'crypto', basket: 'Optional[BasketSpec]' = None, arbitrage_spec: 'object' = None, structured_order_spec: 'object' = None, event_engine_version: 'str' = 'v1', execution_contract: 'object' = None, reactive_execution_mode: 'str' = 'fast', reactive_kernel_mode: 'str' = 'replay_certified', reactive_runtime: 'str' = 'legacy_python_loop', reactive_gil_policy: 'str' = 'held_for_session', audit_mode: 'Optional[str]' = None, oracle_sample_rate: 'float' = 0.0, oracle_sample_seed: 'int' = 0, symbols: 'Optional[Sequence[str]]' = None, dca_kwargs: 'Dict' = <factory>, nautilus_config: 'object' = None, nautilus_depth_config: 'Optional[NautilusExecutionDepthConfig]' = None, option_config: 'object' = None, report_level: 'str' = 'full', audit_sink: 'str' = 'memory', audit_sink_path: 'Optional[str]' = None, runtime_budget: 'RuntimeBudgetV1' = <factory>, shadow_evidence_dir: 'Optional[str]' = None, strategy_class: 'object' = None, walkforward_config: 'Optional[WalkForwardConfig]' = None, wfo_execution_config: \"Optional['EndpointConfig']\" = None, wfo_financial_provider: 'object' = None, walkforward_target_mode: 'str' = 'signal_notional', metadata: 'Dict' = <factory>) -> None"
+      },
+      "ExecutionConfig": {
+        "module": "quantbt.core.schema",
+        "signature": "(fill_price_policy: 'FillPricePolicy' = <FillPricePolicy.CLOSE: 'close'>, same_bar_policy: 'SameBarPolicy' = <SameBarPolicy.CONSERVATIVE: 'conservative'>, slippage_bps: 'float' = 0.0, allow_partial_fill: 'bool' = False, reject_on_insufficient_margin: 'bool' = True, min_order_notional: 'float' = 0.0, metadata: 'Dict' = <factory>) -> None"
+      },
+      "OrderIntent": {
+        "module": "quantbt.core.orders",
+        "signature": "(timestamp: 'object', symbol: 'str', side: 'OrderSide', order_type: 'OrderType', qty: 'float', price: 'Optional[float]' = None, trigger_price: 'Optional[float]' = None, tif: 'TimeInForce' = <TimeInForce.GTC: 'gtc'>, reduce_only: 'bool' = False, order_id: 'Optional[str]' = None, tag: 'Optional[str]' = None, metadata: 'Dict' = <factory>) -> None"
+      },
+      "PreparedExecutionPlanV2": {
+        "module": "quantbt.core.prepared_execution_v2",
+        "signature": "(market: 'PreparedMarketHandleV2', instruments: 'InstrumentRegistryV2', account_contract: 'str', timing_contract: 'str', execution_model: 'Mapping[str, object]', metric_contract: 'str', fingerprint: 'str', boundary_json: 'Optional[str]' = None) -> None"
+      },
+      "QuantBTEndpoint": {
+        "module": "quantbt.endpoint",
+        "signature": "(config: 'Optional[EndpointConfig]' = None, **kwargs)"
+      },
+      "WalkForwardConfig": {
+        "module": "quantbt.walkforward",
+        "signature": "(split_mode: 'Union[str, int, pd.Timestamp]' = 'walk_forward_2022', split_frequency: 'str' = 'quarterly', window_mode: 'str' = 'expanding', train_window: 'Optional[str]' = None, min_train_bars: 'int' = 1, min_test_bars: 'int' = 1, target_mode: 'str' = 'signal_notional', fill_value: 'float' = 0.0, optimization_mode: 'str' = 'none', optimization_schedule: 'str' = 'global', fold_boundary_position_policy: 'str' = 'carry', inner_split_frequency: 'Optional[str]' = None, inner_window_mode: 'Optional[str]' = None, inner_train_window: 'Optional[str]' = None, inner_min_folds: 'int' = 2, calendar_contract: 'str' = 'exact_v2', calendar_primary_symbol: 'Optional[str]' = None, calendar_missing_policy: 'str' = 'no_observation', label_horizon_bars: 'int' = 0, purge_bars: 'int' = 0, embargo_bars: 'int' = 0, warmup_policy: 'str' = 'none', warmup_bars: 'Optional[int]' = None, fold_account_policy: 'str' = 'carry_position', intent_contract: 'Optional[Union[WfoIntentContractV1, Mapping[str, Any]]]' = None, strategy_lifecycle_policy: 'str' = 'isolated_v1', trusted_strategy_global: 'bool' = False, proxy_validation_mode: 'str' = 'off', proxy_validation_top_fraction: 'float' = 0.1, proxy_min_spearman: 'float' = 0.7, proxy_min_top_k_overlap: 'float' = 0.5, proxy_max_winner_regret: 'float' = 0.25, proxy_max_false_positive_rate: 'float' = 0.25, optuna_trials: 'int' = 0, optuna_early_stopping: 'Optional[int]' = None, random_seed: 'int' = 42, decay_lambda: 'float' = 0.5, decay_gamma: 'float' = 0.5, top_is_fraction: 'float' = 0.1, top_is_k: 'Optional[int]' = None, candidate_selection_metric: 'str' = 'robust_decay', candidate_decay_lambda: 'Optional[float]' = None, candidate_decay_gamma: 'Optional[float]' = None, sbb_samples: 'int' = 256, sbb_block_length: 'int' = 20, sbb_decay_lambda: 'float' = 0.5, sbb_std_penalty: 'float' = 0.1, sbb_simulation: 'str' = 'stationary', regime_count: 'int' = 3, regime_lookback: 'int' = 20, regime_weights: 'Optional[Dict[Union[int, str], float]]' = None, stress_vol_multiplier: 'float' = 1.0, garch_p: 'int' = 1, garch_q: 'int' = 1, garch_dist: 'str' = 't', garch_vol_multiplier: 'float' = 1.0, flat_top_fraction: 'float' = 0.1, flat_eps: 'float' = 0.15, flat_min_samples: 'int' = 3, flat_selector: 'str' = 'medoid', plateau_quantile: 'float' = 0.25, plateau_median_weight: 'float' = 0.25, plateau_std_penalty: 'float' = 0.5, plateau_size_bonus: 'float' = 0.01, is_subperiods: 'int' = 6, q25_weight: 'float' = 0.3, dispersion_penalty: 'float' = 0.5, temporal_weight: 'float' = 0.65, plateau_weight: 'float' = 0.35, use_bootstrap_penalty: 'bool' = False, use_complexity_penalty: 'bool' = False, scoring_backend: 'str' = 'proxy', scoring_trading_days: 'int' = 365, min_trades_per_year: 'Optional[float]' = None, trade_penalty_factor: 'Optional[float]' = None, use_numba: 'bool' = True, metadata: 'Dict[str, Any]' = <factory>, sampler_config: 'Optional[Union[SamplerConfig, Mapping[str, Any]]]' = None, sampler_warm_start: 'Tuple[Mapping[str, Any], ...]' = (), parameter_constraints: 'Optional[Callable]' = None, result_constraints: 'Optional[Callable]' = None, meta_selection: 'Any' = None, mode5_calibration: 'Any' = None) -> None"
+      }
+    },
+    "test_input": "Five synthetic UTC daily OHLCV bars and the existing position signal used by tests/test_endpoint.py."
+  },
+  "schema": "quantbt.oma.phase12.installed-sdk-compatibility-receipt.v1",
+  "scope": "SDK-02 and SDK-14 on the exact OMA-11 predecessor and both exact OMA-12 wheel roles. No new market data, optimizer, authority, or semantic change.",
+  "status": "PASS_INSTALLED_SDK_02_AND_SDK_14_SCOPED_COMPATIBILITY",
+  "utc": "2026-12-01T05:24:24.104355+00:00"
+}

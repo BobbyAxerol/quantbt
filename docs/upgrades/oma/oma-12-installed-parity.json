@@ -1,0 +1,297 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "candidate_tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0",
+  "cleanup": {
+    "available_after": {
+      "bytes": 13662253056,
+      "inodes": 5622246
+    },
+    "observed_free_bytes_delta": 149340160,
+    "protected_files": 72,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/cleanup.json",
+      "sha256": "faf9222681d1fa5407e41550b66f025ba0a25dcf86e4a384eaba2965cf6e14ff"
+    }
+  },
+  "core_manifest": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json",
+    "sha256": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3"
+  },
+  "native": {
+    "baseline": {
+      "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+    },
+    "candidate_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+    "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+  },
+  "open_gates": [
+    "Independent signoff",
+    "Checkpoint cross-generation and rollback",
+    "Full signed result readback and representative actual/venue/profile gates"
+  ],
+  "profile_scope": "Bounded synthetic fixtures and registered retained inputs. The case roster is the authority for this passage.",
+  "reruns": {
+    "initial_prelaunch_dedup_check": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/prelaunch-retry.json",
+      "sha256": "8f3df42905b9a788700bd42b5b036476f374138f80d133a6da5e049586804691"
+    },
+    "runner_template_preparation": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/runner-template-erratum.json",
+      "sha256": "2909ddbaf4353bc1cf23e734041c06080f90ffdc16a9cf08b2ca6335b4287e31"
+    }
+  },
+  "roles": {
+    "direct": {
+      "descriptor_membership": {
+        "core_abi": "0.5",
+        "native_api": "0.4",
+        "required_capabilities": [
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_envelope_v1",
+          "financial_account_v1",
+          "financial_carry_v1",
+          "financial_products_v1",
+          "financial_product_fill_revision_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_model_restatement_v3",
+          "financial_actual_clock_v2",
+          "financial_action_receipt_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_imported_product_claims_v1",
+          "financial_imported_product_receipts_v1",
+          "financial_imported_cash_receipts_v1",
+          "financial_imported_terminal_order_receipts_v1",
+          "financial_imported_working_orders_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_linear_product_expiry_retirement_v1",
+          "order_recorded_product_claim_correction_batch_v1",
+          "order_raw_correction_authority_v1",
+          "financial_risk_v1",
+          "order_execution_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_correction_group_v1",
+          "order_recorded_correction_batch_v1",
+          "order_recorded_working_spot_reduction_correction_v1",
+          "order_recorded_working_spot_reduction_group_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_spot_liquid_owned_reduction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "financial_observations_v1",
+          "order_effective_rules_v1",
+          "liquidity_execution_v1",
+          "order_algorithms_v1",
+          "order_contingent_bracket_v1",
+          "order_recorded_algorithms_v1",
+          "order_account_close_all_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_synthetic_depth_stp_v1",
+          "order_package_synthetic_depth_stp_v1",
+          "order_package_stp_position_close_v1",
+          "order_package_cash_budget_v1",
+          "order_modeled_market_lifecycle_v1",
+          "order_campaign_entry_slots_v1",
+          "order_depth_definition_epoch_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "package_execution_v1",
+          "package_parent_control_v1",
+          "historical_funding_entitlement_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_recorded_gross_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "financial_cross_margin_gross_v1",
+          "order_protective_handoff_v2",
+          "financial_observation_budget_v2",
+          "financial_fx_invalidation_v1",
+          "order_business_responses_v1",
+          "order_report_frontiers_v1",
+          "order_protective_expiry_v1",
+          "financial_ohlc_controller_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_outcome_audit_v1",
+          "financial_carry_trace_rows_v1"
+        ]
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct.xml",
+        "sha256": "a2c9b90f2cbbd7501ac16656d5cdbf509318537eb9fcdf863b3971029a842eb6"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct.log",
+        "sha256": "5accfdad7812399dfe7668c7cad5f24602ee04fa4fcb7857f014e5374ef1016f"
+      },
+      "origin": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct-origins.json",
+        "sha256": "88b74d0946e30b8b4737bdf78ea2bc746282fdb7be32e15655fecd1e1571a5a4"
+      },
+      "seconds": 201.93,
+      "tests": 547,
+      "verified_import_members": 548
+    },
+    "rebuilt": {
+      "descriptor_membership": {
+        "core_abi": "0.5",
+        "native_api": "0.4",
+        "required_capabilities": [
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_envelope_v1",
+          "financial_account_v1",
+          "financial_carry_v1",
+          "financial_products_v1",
+          "financial_product_fill_revision_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_model_restatement_v3",
+          "financial_actual_clock_v2",
+          "financial_action_receipt_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_imported_product_claims_v1",
+          "financial_imported_product_receipts_v1",
+          "financial_imported_cash_receipts_v1",
+          "financial_imported_terminal_order_receipts_v1",
+          "financial_imported_working_orders_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_linear_product_expiry_retirement_v1",
+          "order_recorded_product_claim_correction_batch_v1",
+          "order_raw_correction_authority_v1",
+          "financial_risk_v1",
+          "order_execution_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_correction_group_v1",
+          "order_recorded_correction_batch_v1",
+          "order_recorded_working_spot_reduction_correction_v1",
+          "order_recorded_working_spot_reduction_group_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_spot_liquid_owned_reduction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "financial_observations_v1",
+          "order_effective_rules_v1",
+          "liquidity_execution_v1",
+          "order_algorithms_v1",
+          "order_contingent_bracket_v1",
+          "order_recorded_algorithms_v1",
+          "order_account_close_all_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_synthetic_depth_stp_v1",
+          "order_package_synthetic_depth_stp_v1",
+          "order_package_stp_position_close_v1",
+          "order_package_cash_budget_v1",
+          "order_modeled_market_lifecycle_v1",
+          "order_campaign_entry_slots_v1",
+          "order_depth_definition_epoch_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "package_execution_v1",
+          "package_parent_control_v1",
+          "historical_funding_entitlement_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_recorded_gross_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "financial_cross_margin_gross_v1",
+          "order_protective_handoff_v2",
+          "financial_observation_budget_v2",
+          "financial_fx_invalidation_v1",
+          "order_business_responses_v1",
+          "order_report_frontiers_v1",
+          "order_protective_expiry_v1",
+          "financial_ohlc_controller_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_outcome_audit_v1",
+          "financial_carry_trace_rows_v1"
+        ]
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt.xml",
+        "sha256": "5b5a29b6a7e0780d2d078362e71a7ba7dc91969ef1e7f42705045dc6707425c9"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt.log",
+        "sha256": "8e10c5d715a03c1fbbef7b96ea769495a846d4c12a9aefa75f7a457b20d9abe7"
+      },
+      "origin": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt-origins.json",
+        "sha256": "cbb76e876482a290a90e859af7efc243e740f03658aec3cd35bbf43cd9eb9546"
+      },
+      "seconds": 169.631,
+      "tests": 547,
+      "verified_import_members": 548
+    },
+    "source": {
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/source.xml",
+        "sha256": "8eb71f67b185bee3173a3116335ba0dc11c0ea2a62ceb5a8e41fe0ec743aa101"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/source.log",
+        "sha256": "ef4983dfda55015397d0bd326665fb6a469363bd316b6d075fc7f8d6e0ac7752"
+      },
+      "seconds": 177.66,
+      "tests": 548
+    }
+  },
+  "roster": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/nodes.json",
+    "sha256": "7e0a09a3f407f3e70cbe539a177298fb9adbb98d14b2c6a695bf0bff98d72834"
+  },
+  "schema": "quantbt.oma.phase12.installed-parity.v1",
+  "source_only": "Source import path assertion. Installed equivalent public archive roundtrip runs on both wheels.",
+  "status": "PASS_COMPOSED_ROLE_REGRESSION_SCOPE",
+  "work": {
+    "child_wall_seconds": 581.05,
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-6/journal.jsonl",
+      "sha256": "1396c5e41eb4823d8f4eacd58a6748a34e8892c06bf93d55bd5b0e27a496e248"
+    },
+    "peak_RSS_bytes": 512073728,
+    "peak_scratch_bytes": 149336064,
+    "worker_count": 1
+  }
+}

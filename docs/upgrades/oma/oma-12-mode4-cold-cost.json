@@ -1,0 +1,347 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "closing_test": "Bind an admitted representative workload and retention tuple. Match process startup, fresh/prepared WFO, run order, scheduler, selected outputs, traces, RSS and callback/copy/load counts. Review cold-start budgets with Endpoint/WFO and RI. Preserve the clustering backend and selection provenance.",
+  "controlled_workload": {
+    "mode_1_decay": {
+      "candidate_first_CPU_ratio": 1.189317,
+      "candidate_second_CPU_ratio": 0.876448,
+      "first_median": {
+        "direct": {
+          "process_cpu_ns": 2328016850,
+          "wall_ns": 2338021199
+        },
+        "oma112": {
+          "process_cpu_ns": 1957440904,
+          "wall_ns": 1994536186
+        }
+      },
+      "prepared_counts": {
+        "fallback_rows": 0,
+        "native_batches": 4,
+        "native_rows": 8,
+        "native_scored_bars": 1088
+      },
+      "retained_output_sha256": "040e4f5110f8d221c6a7827ad26c90e36becac6b000ef579698f53b4858293dc",
+      "second_median": {
+        "direct": {
+          "process_cpu_ns": 110546567,
+          "wall_ns": 110661958
+        },
+        "oma112": {
+          "process_cpu_ns": 126130240,
+          "wall_ns": 126679454
+        }
+      }
+    },
+    "mode_4_is_only_robust": {
+      "candidate_first_CPU_ratio": 3.118797,
+      "candidate_second_CPU_ratio": 0.998563,
+      "first_median": {
+        "direct": {
+          "process_cpu_ns": 3006781839,
+          "wall_ns": 3041211561
+        },
+        "oma112": {
+          "process_cpu_ns": 964083838,
+          "wall_ns": 988278307
+        }
+      },
+      "prepared_counts": {
+        "fallback_rows": 0,
+        "native_batches": 5,
+        "native_rows": 11,
+        "native_scored_bars": 1264
+      },
+      "retained_output_sha256": "d449b63fb2f7b88706d87b1bbe725a24b06972a6b4c7db599b3fdf26b2bf9fc9",
+      "second_median": {
+        "direct": {
+          "process_cpu_ns": 131289765,
+          "wall_ns": 131583145
+        },
+        "oma112": {
+          "process_cpu_ns": 131478719,
+          "wall_ns": 131641317
+        }
+      }
+    },
+    "mode_5_full_robust": {
+      "candidate_first_CPU_ratio": 0.965812,
+      "candidate_second_CPU_ratio": 0.946045,
+      "first_median": {
+        "direct": {
+          "process_cpu_ns": 98007919,
+          "wall_ns": 98123448
+        },
+        "oma112": {
+          "process_cpu_ns": 101477257,
+          "wall_ns": 102037065
+        }
+      },
+      "prepared_counts": {
+        "fallback_rows": 0,
+        "native_batches": 2,
+        "native_rows": 4,
+        "native_scored_bars": 1464
+      },
+      "retained_output_sha256": "9390d26fa2ae299a55b0bae47c023214b5101b3992b9c859ca88aa25726dab46",
+      "second_median": {
+        "direct": {
+          "process_cpu_ns": 98299169,
+          "wall_ns": 98358954
+        },
+        "oma112": {
+          "process_cpu_ns": 103905422,
+          "wall_ns": 104078595
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.0"
+  },
+  "evidence_interpretation": "The /112 harness imports scipy.stats during benchmark setup. RI source commit c3e9691de518f98b03666665a23b9ace8f9e233b defers the geometry imports of scipy.stats to qmc and rankdata use. The candidate carries that code and first loads scipy.stats on the scikit-learn DBSCAN path. The import shift explains much of the first-call increase. The instrumented process CPU medians still differ after setup is counted. Profile frames overlap and profile timings are diagnostic.",
+  "fixture_sha256": "27ced5afb845f32d70994a398ed5cca9a4826d55ea4e0710af6bd93e5e4a4daa",
+  "gate": "BOUNDED_MECHANISM_VERIFIED_REPRESENTATIVE_COST_OPEN",
+  "group": 8,
+  "guide_cases": [
+    "OMA:VAL-07"
+  ],
+  "import_and_end_to_end": {
+    "direct": {
+      "clock_medians": {
+        "harness_process_cpu_ns": 10752912764,
+        "harness_wall_ns": 10932182651,
+        "setup_cpu_ns": 4382357686,
+        "setup_wall_ns": 4483611039
+      },
+      "first_mode4_median": {
+        "process_cpu_ns": 3156841589,
+        "wall_ns": 3202031075
+      },
+      "first_resident": {
+        "quantbt.diagnostics.geometry.design": "benchmark_imports",
+        "quantbt.diagnostics.geometry.finite_panel": "benchmark_imports",
+        "scipy.stats": "mode_4_is_only_robust_0",
+        "sklearn": "mode_4_is_only_robust_0",
+        "sklearn.cluster": "mode_4_is_only_robust_0"
+      }
+    },
+    "oma112": {
+      "clock_medians": {
+        "harness_process_cpu_ns": 10060409417,
+        "harness_wall_ns": 10123755232,
+        "setup_cpu_ns": 6535601310,
+        "setup_wall_ns": 6577341456
+      },
+      "first_mode4_median": {
+        "process_cpu_ns": 944107622,
+        "wall_ns": 948144576
+      },
+      "first_resident": {
+        "quantbt.diagnostics.geometry.design": "benchmark_imports",
+        "quantbt.diagnostics.geometry.finite_panel": "benchmark_imports",
+        "scipy.stats": "benchmark_imports",
+        "sklearn": "mode_4_is_only_robust_0",
+        "sklearn.cluster": "mode_4_is_only_robust_0"
+      }
+    }
+  },
+  "lane_receipts": {
+    "12": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/admission.json",
+        "sha256": "42ad6c29e14d3f46c517791673d21d33cc78a67d664410feb73d1c5c84ec43cb"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/cleanup.json",
+        "sha256": "1e77acd98903b5a8fc26dc9b431912bc0a17f8d3683a9fc021a9ce09c807f7ec"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/journal.jsonl",
+        "sha256": "f9b35b2e4ea42f4c154ee63f625a138bda8b622c46000e8d57e05c80c9823436"
+      },
+      "max_allocated_scratch_bytes": 108994560,
+      "max_worker_RSS_bytes": 346001408,
+      "observed_free_bytes_delta": 108998656,
+      "observed_free_inodes_delta": 3458,
+      "process_order": [
+        "oma112",
+        "direct",
+        "direct",
+        "oma112"
+      ],
+      "protected_files": 30,
+      "worker_count": 1
+    },
+    "13": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/admission.json",
+        "sha256": "9d64090727456a14809db5827d925660c4f239fa27011307587921654e78f6a1"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/cleanup.json",
+        "sha256": "9922c104dc4a3a0cbedac4a63544a6ea3858db29e4c4a4810ffb85a95edc1610"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/journal.jsonl",
+        "sha256": "6662c8d23f79a2fabe928029bba3f89fa4bb1204744987d49133bece093a362f"
+      },
+      "max_allocated_scratch_bytes": 108666880,
+      "max_worker_RSS_bytes": 361779200,
+      "observed_free_bytes_delta": 108670976,
+      "observed_free_inodes_delta": 3438,
+      "process_order": [
+        "oma112",
+        "direct"
+      ],
+      "protected_files": 28,
+      "worker_count": 1
+    },
+    "14": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/admission.json",
+        "sha256": "ecfbc411f1a90e82a5702f6c16e75c39ef2128b63548c92962bf03293358d1c7"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/cleanup.json",
+        "sha256": "a1e6f66daee964a7d0a42727d9670e431a529eeb5c1dca9ac9462ad9958cad27"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/journal.jsonl",
+        "sha256": "d0495af6184b17f2630167c142f8b963a01f9c41f6f4d7a67b1c193afb88b129"
+      },
+      "max_allocated_scratch_bytes": 108994560,
+      "max_worker_RSS_bytes": 355430400,
+      "observed_free_bytes_delta": 108756992,
+      "observed_free_inodes_delta": 3457,
+      "process_order": [
+        "oma112",
+        "direct",
+        "direct",
+        "oma112"
+      ],
+      "protected_files": 29,
+      "worker_count": 1
+    }
+  },
+  "owner": "Endpoint/WFO with RI geometry owner and OMA",
+  "pins": {
+    "direct": {
+      "core_digest": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+      "elf_digest": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "wheel_digest": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    },
+    "oma112": {
+      "core_digest": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+      "elf_digest": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+      "wheel_digest": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+    }
+  },
+  "production_changes": false,
+  "profile_attribution": [
+    {
+      "cumulative": {
+        "DBSCAN_route": {
+          "calls": 1,
+          "cumulative_seconds": 1.157934
+        },
+        "scipy_stats_module": {
+          "calls": 0
+        },
+        "sklearn_fixes_module": {
+          "calls": 1,
+          "cumulative_seconds": 0.02339
+        },
+        "sklearn_module": {
+          "calls": 1,
+          "cumulative_seconds": 0.373908
+        }
+      },
+      "file": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/measurement-0-oma112.json.mode4.prof",
+        "sha256": "52ed6bbdb1e4c889b927a12af7ff2752a5e6bf81f4df89de3f07c0700d79fbd9"
+      },
+      "total_calls": 423750,
+      "total_seconds": 1.420541,
+      "warmup_context": "First Mode 4 after the same Mode 1 pair"
+    },
+    {
+      "cumulative": {
+        "DBSCAN_route": {
+          "calls": 1,
+          "cumulative_seconds": 3.610781
+        },
+        "scipy_stats_module": {
+          "calls": 1,
+          "cumulative_seconds": 2.23741
+        },
+        "sklearn_fixes_module": {
+          "calls": 1,
+          "cumulative_seconds": 2.384244
+        },
+        "sklearn_module": {
+          "calls": 1,
+          "cumulative_seconds": 2.975623
+        }
+      },
+      "file": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/measurement-1-direct.json.mode4.prof",
+        "sha256": "d87ae6195fe12be33c23bad8116152deeee95396abada2eafc85cc0bd3095dcf"
+      },
+      "total_calls": 2049961,
+      "total_seconds": 4.009934,
+      "warmup_context": "First Mode 4 after the same Mode 1 pair"
+    }
+  ],
+  "raw_measurements": {
+    "12": [
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/measurement-1-direct.json",
+        "sha256": "bbfd3dc81be91f917874bdbde5b9b4c76c582648138d4681e667d8d5788032dd"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/measurement-2-direct.json",
+        "sha256": "d244003bfc7fd2940f66d2608039e5ab9c707719140ac81eec4230f5886008a6"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/measurement-0-oma112.json",
+        "sha256": "c5dafe814cfbcdf9783b1c8c0ddc15a26a2a0b81066104e82ad33f314ad2766d"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-12/measurement-3-oma112.json",
+        "sha256": "53345a461bcb9ec5bbc0054721d4ab6fdfce42910a0b302fa15434554bfd70a6"
+      }
+    ],
+    "13": [
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/measurement-1-direct.json",
+        "sha256": "ea4c3720b8968975f2124cca5e2aaccee83ca844d302fc751e971b08ebea4314"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-13/measurement-0-oma112.json",
+        "sha256": "4e22b0b21c7ac62c5d72ab2d488772d01ce519be43ec7bbbbde86844451bbfb6"
+      }
+    ],
+    "14": [
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/measurement-1-direct.json",
+        "sha256": "3ffd9a99e6075e0e376e55be8ebf9fccfb516c8f060abd5b743fc22cf00be50f"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/measurement-2-direct.json",
+        "sha256": "e5c71051e7c02024c0ad4bdc0a0450a4215bb8c841e3dac48341f92b7773caf6"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/measurement-0-oma112.json",
+        "sha256": "f68c50fca99c9e0cdf89f139eea8bbc218091a8747120b4ee72d853f6359707e"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-14/measurement-3-oma112.json",
+        "sha256": "ee055f933649127cf77e8d10beabd82b3d36dbd810991a05925fe6e9732acd4b"
+      }
+    ]
+  },
+  "schema": "quantbt.oma.phase12.bounded-mode4-cold-cost.v1",
+  "scope": "Existing installed bounded WFO fixture, 366 synthetic bars, Mode 1/4/5, two seeded trials, fixed retention, CPU 0, fresh cache per process."
+}

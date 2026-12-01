@@ -1,0 +1,387 @@
+{
+  "available_at_audit": {
+    "bytes": 13590593536,
+    "inodes": 5621254
+  },
+  "deleted_paths_this_audit": [],
+  "named_scratch_receipts": {
+    "upgrade/local/oma-09-12-goal/entry/attempt-1/cleanup.json": {
+      "observed_free_bytes_delta": 209874944,
+      "observed_free_inodes_delta": 6579,
+      "phase": "entry",
+      "protected_files_verified_at_cleanup": 47,
+      "sha256": "78b497617483803d49b73d0a5253a9ecb261c1d9c64599c3e99c0f6b85bb22e7"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-1/cleanup.json": {
+      "observed_free_bytes_delta": 28741632,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 34,
+      "sha256": "9f5cf314da81810c9c86dd46146a7f42a95900003f2548d387a902ed0782efde"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-10/cleanup.json": {
+      "observed_free_bytes_delta": 28762112,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 59,
+      "sha256": "477dae0e9756163a475f6ce72886c30568a18ba470315b6c51befb01dedee444"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-11/cleanup.json": {
+      "observed_free_bytes_delta": 293580800,
+      "observed_free_inodes_delta": 479,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 588,
+      "sha256": "d4393431b3cce74042f0352d660e7c948a9f68bd8c058b4959c2d9660bf6abe9"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-12/cleanup.json": {
+      "observed_free_bytes_delta": 57544704,
+      "observed_free_inodes_delta": 38,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 82,
+      "sha256": "b0d264eb0cb4ab278d892436c1aaadf3389027f0fe8f3e69ef59796a2465a223"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-13/cleanup.json": {
+      "observed_free_bytes_delta": 293593088,
+      "observed_free_inodes_delta": 479,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 589,
+      "sha256": "903c15b3859aaaa1889f69749ffb6222286f82a840a83fab5e5e9885b8d9e522"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-14/cleanup.json": {
+      "observed_free_bytes_delta": 28815360,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 634,
+      "sha256": "dc823aef647f21638f3ff5d3043e0f41d812f942f49178d4a04aaeb232ace06a"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-15/cleanup.json": {
+      "observed_free_bytes_delta": 57597952,
+      "observed_free_inodes_delta": 38,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 640,
+      "sha256": "d82c51376580d0b06725a1be96f6820e0f3c87e122844096baa9b5da0b4b759e"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-17/cleanup.json": {
+      "observed_free_bytes_delta": 285925376,
+      "observed_free_inodes_delta": 10404,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 1487,
+      "sha256": "237f2f0ec1dfde695c372c6d9cf3cc084fa88f33818d408b1275acf355a43995"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-18/cleanup.json": {
+      "observed_free_bytes_delta": 207409152,
+      "observed_free_inodes_delta": 187,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 593,
+      "sha256": "2ca8403b49976e290a1db7741101ab68a7cf1963702165bb48e8fcc8536fc71b"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-19/cleanup.json": {
+      "observed_free_bytes_delta": 133955584,
+      "observed_free_inodes_delta": 3310,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 50,
+      "sha256": "5abe7ba3a3c2d1fd5f41736b66b66ee51aff34da508586bccaed9e98403f158a"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-2/cleanup.json": {
+      "observed_free_bytes_delta": 28741632,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 39,
+      "sha256": "c6db1e239501eab0d84ad4cf4660db7af99191623c408478a797aa1ac818ebbf"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-3/cleanup.json": {
+      "observed_free_bytes_delta": 292995072,
+      "observed_free_inodes_delta": 479,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 578,
+      "sha256": "28db1813d26c0d1cb9347d95f420d680bad24ca629b88fc17a7aee8c96b66993"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-4/cleanup.json": {
+      "observed_free_bytes_delta": 28749824,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 43,
+      "sha256": "b67edaa401a2527902659dc4263b05d1011ecc073a7bf1bab364061dc9629216"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-5/cleanup.json": {
+      "observed_free_bytes_delta": 28745728,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 43,
+      "sha256": "324dd55c7856f6d5cb9d716be3d857787ebcaf2f746719d2c5a3411f66b8651b"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-6/cleanup.json": {
+      "observed_free_bytes_delta": 28745728,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 42,
+      "sha256": "49f8e3c7e4a05ef0b86f93336a6124fc5bd196fcaf07834f119fc00edb6f23ff"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-7/cleanup.json": {
+      "observed_free_bytes_delta": 293109760,
+      "observed_free_inodes_delta": 479,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 582,
+      "sha256": "dc2a8565dd76a87dca3de03a6c9d72e4a896fe084bb8fcb9fe0a7fb59d85595e"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-8/cleanup.json": {
+      "observed_free_bytes_delta": 57475072,
+      "observed_free_inodes_delta": 38,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 65,
+      "sha256": "76e8ca94d60055e6bf82346efec0da48967b546d839f05ab164404753e003290"
+    },
+    "upgrade/local/oma-09-12-goal/oma-09/attempt-9/cleanup.json": {
+      "observed_free_bytes_delta": 28745728,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-09",
+      "protected_files_verified_at_cleanup": 55,
+      "sha256": "41bb0a3964ca8172d1bd75ec212a82581fdd46a1bb2fb1d2b586869ea919bfab"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-1/cleanup.json": {
+      "observed_free_bytes_delta": 28815360,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 54,
+      "sha256": "090bfc795d5aee79e1285de7654668e3af6711b51b89dc9a214485eba2bda4a8"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-2/cleanup.json": {
+      "observed_free_bytes_delta": 293490688,
+      "observed_free_inodes_delta": 479,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 583,
+      "sha256": "ba51ce692747a5c9cfb7f9b0a99ff4a8235f6f3c24ac1e749e151573549215dd"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-3/cleanup.json": {
+      "observed_free_bytes_delta": 57585664,
+      "observed_free_inodes_delta": 38,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 659,
+      "sha256": "529030038cbb11c958a9291118c36404651a19886d649e3c4aef0de857882c7d"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-4/cleanup.json": {
+      "observed_free_bytes_delta": 28803072,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 33,
+      "sha256": "617a4839b6e8ae1286d4422a7b8e2f8ac443d3262a7759b82a45f89320fd6604"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-5/cleanup.json": {
+      "observed_free_bytes_delta": 28803072,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 34,
+      "sha256": "a71aa64f00a505bb2bfb74fe92e2759a4b634340b64e9228e1899306f0cb2b9a"
+    },
+    "upgrade/local/oma-09-12-goal/oma-10/attempt-6/cleanup.json": {
+      "observed_free_bytes_delta": 239063040,
+      "observed_free_inodes_delta": 6597,
+      "phase": "oma-10",
+      "protected_files_verified_at_cleanup": 1472,
+      "sha256": "50a1c1ad9d981b8765f362b4df67c07caa0d930cfb6f459b874cc7f9266e1fc2"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-1/cleanup.json": {
+      "observed_free_bytes_delta": 29130752,
+      "observed_free_inodes_delta": 73,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 43,
+      "sha256": "707c40ef3f2c31cf86b29a34867aa3a651205eb065f5be4ac9579468166cf920"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-2/cleanup.json": {
+      "observed_free_bytes_delta": 240316416,
+      "observed_free_inodes_delta": 6755,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 856,
+      "sha256": "3309730e763b3ca2afe9ef5a0dcc58c7b43af2d422d5dc0905858431a1c00032"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-3/cleanup.json": {
+      "observed_free_bytes_delta": 30703616,
+      "observed_free_inodes_delta": 74,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 37,
+      "sha256": "9b044ff1dcef20cefa50c757d49309c5199e5e5657d5e81aa337d59f9e57d5bb"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-4/cleanup.json": {
+      "observed_free_bytes_delta": 139649024,
+      "observed_free_inodes_delta": 3465,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 54,
+      "sha256": "5be30f74c1d198db753ad8dc2810b63757dde739f51cf3ab4733b370ba43cd97"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-5/cleanup.json": {
+      "observed_free_bytes_delta": 133926912,
+      "observed_free_inodes_delta": 3310,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 43,
+      "sha256": "d64d30e404ee458c2562066a028affc75179858ac2b3032391a7f796ebed3b2f"
+    },
+    "upgrade/local/oma-09-12-goal/oma-11/attempt-6/cleanup.json": {
+      "observed_free_bytes_delta": 140476416,
+      "observed_free_inodes_delta": 3580,
+      "phase": "oma-11",
+      "protected_files_verified_at_cleanup": 74,
+      "sha256": "5d5ba1e876ebb1f60d95ed4008130c2d32bc21c26eeb287d7684250928b8297d"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-10/cleanup.json": {
+      "observed_free_bytes_delta": 217575424,
+      "observed_free_inodes_delta": 6837,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 89,
+      "sha256": "645c72ef12ab1745961b221b8bbfbff93c1ee4ef34cfae4f7783177e5023e515"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-11/cleanup.json": {
+      "observed_free_bytes_delta": 196222976,
+      "observed_free_inodes_delta": 5459,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 215,
+      "sha256": "a4030313f72b9f7fa013fe8f9f08e239c3d4af6c167c75f0920d9f8502548d9c"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-12/cleanup.json": {
+      "observed_free_bytes_delta": 108998656,
+      "observed_free_inodes_delta": 3458,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 30,
+      "sha256": "1e77acd98903b5a8fc26dc9b431912bc0a17f8d3683a9fc021a9ce09c807f7ec"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-13/cleanup.json": {
+      "observed_free_bytes_delta": 108670976,
+      "observed_free_inodes_delta": 3438,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 28,
+      "sha256": "9922c104dc4a3a0cbedac4a63544a6ea3858db29e4c4a4810ffb85a95edc1610"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-14/cleanup.json": {
+      "observed_free_bytes_delta": 108756992,
+      "observed_free_inodes_delta": 3457,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 29,
+      "sha256": "a1e6f66daee964a7d0a42727d9670e431a529eeb5c1dca9ac9462ad9958cad27"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-2/cleanup.json": {
+      "observed_free_bytes_delta": 301088768,
+      "observed_free_inodes_delta": 477,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 591,
+      "sha256": "c6d5a333ed99bcb0b543c98b2bd467d350c66429ba97ed12fbaaa366dc51d019"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-3/cleanup.json": {
+      "observed_free_bytes_delta": 30412800,
+      "observed_free_inodes_delta": 79,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 34,
+      "sha256": "e152149bd49639affa5b4b5bcf0254a5bf62baf5f5200d069cea969c97fce5e7"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-4/cleanup.json": {
+      "observed_free_bytes_delta": 30027776,
+      "observed_free_inodes_delta": 23,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 34,
+      "sha256": "4f37ed97e4977a125dcc8da18680e764c9ffb1335a0fd888ff4df722e166afd6"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-5/cleanup.json": {
+      "observed_free_bytes_delta": 50163712,
+      "observed_free_inodes_delta": 4075,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 873,
+      "sha256": "239d25a62424e633d5e071a2c056c3f43b9ed9307feaba6f90d92aff9ae31199"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-6/cleanup.json": {
+      "observed_free_bytes_delta": 149340160,
+      "observed_free_inodes_delta": 4016,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 72,
+      "sha256": "faf9222681d1fa5407e41550b66f025ba0a25dcf86e4a384eaba2965cf6e14ff"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-7/cleanup.json": {
+      "observed_free_bytes_delta": 217550848,
+      "observed_free_inodes_delta": 6831,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 47,
+      "sha256": "64d60f11c2c0338ab7a69e0a79b826ab75737562816fa9ccacc3daf7814a87dd"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-8/cleanup.json": {
+      "observed_free_bytes_delta": 30031872,
+      "observed_free_inodes_delta": 24,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 46,
+      "sha256": "61fe4f172a74be9d86750f11dd885b97b4d0d71e0de09963cf65bee71adcbdef"
+    },
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-9/cleanup.json": {
+      "observed_free_bytes_delta": 217559040,
+      "observed_free_inodes_delta": 6831,
+      "phase": "oma-12",
+      "protected_files_verified_at_cleanup": 59,
+      "sha256": "1a9a2ce21d9331ad8c87d8c4e7e15abbff4cb8fdc8bd8df7f758e195fa4abb2b"
+    }
+  },
+  "note": "Cleanup PASS certifies resource disposition at each lane. It preserves the original build or test outcome.",
+  "observed_delta_basis": "Each lane has its own pre/post filesystem snapshots. Do not add them as a net filesystem recovery measurement.",
+  "prelaunch_disposition": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-16/disposition.json",
+    "sha256": "ec167e61b4527c471eae910f254b65dec775d9d0da21b90bd53a16be3035cefa"
+  },
+  "prior_inventory": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-2/inventory.json",
+    "receipt_count": 37,
+    "sha256": "0e3913746c2c1177828623d5c4708b68ef98dc31672efe398930e8d678f809b8"
+  },
+  "receipt_count_by_phase": {
+    "entry": 1,
+    "oma-09": 18,
+    "oma-10": 6,
+    "oma-11": 6,
+    "oma-12": 13
+  },
+  "remaining_named_scratch": {
+    "candidate_commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "closing_test": "After final candidate-dependent work, verify exact source and recovery method, preserve artifacts and logs, audit host inactivity and rehash protected evidence.",
+    "owner": "OMA; Q121 and RI for producer and reader review",
+    "reason": "Registered detached Git worktree contains the approved isolated candidate and its fixture source.",
+    "retained_source": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate",
+    "root": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch"
+  },
+  "retained_accounting": "Regular file allocation, once per device and inode. Excludes the retained candidate checkout and repository Git storage.",
+  "retained_allocated_files_bytes_excluding_candidate_by_phase": {
+    "entry": 258048,
+    "oma-09": 47312896,
+    "oma-10": 11624448,
+    "oma-11": 2772992,
+    "oma-12": 22761472
+  },
+  "retained_allocated_files_total_excluding_candidate_bytes": 84729856,
+  "retained_historical_oma_roots": [
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-01-106-action-b",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    },
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-01-107-action-d2",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    },
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-01-109-action-f2",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    },
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-01-111-closeout",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    },
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-02-05-goal",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    },
+    {
+      "named_scratch_at_phase_level": [],
+      "path": "upgrade/local/oma-06-08-goal",
+      "state": "RETAINED_HISTORICAL_RECORDS"
+    }
+  ],
+  "schema": "quantbt.oma.resource-recovery.goal-audit.v1",
+  "status": "NAMED_CONSUMER_SCRATCH_CLOSED_STAGING_CUSTODY_OPEN",
+  "utc": "2026-12-01T04:11:58.724883+00:00"
+}

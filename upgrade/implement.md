@@ -60732,13 +60732,138 @@ Fresh native execution and cold restore retain their admission gates.
 <a id="oma-resource-cleanup"></a>
 ### OMA operational phase — Resource cleanup and recovery
 
-**Status.** `APPROVED / IN_PROGRESS`. Initial inventory and scoped artifact
-verification complete.
+**Status.** `APPROVED / LOCAL_OPERATIONAL_EXIT_MET` for the executed lanes
+of the five-phase goal. Reopen the inventory after any later OMA-12 run.
 The OMA-06–08 closeout audited 47 owned lanes with no scratch roots remaining.
-The broader operational phase remains open and is included in the
-[approved five-phase goal](#oma-09-12-completion-goal). OMA owns its scratch.
+The operational phase is part of the [approved five-phase goal](#oma-09-12-completion-goal).
+OMA owns its scratch.
 Q121 and RI retain ownership of their active lanes, shared resources and evidence.
 [Prior cleanup receipts](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
+
+**Five-phase goal inventory (2026-12-01 UTC).** Verified 44 lane cleanup receipts
+against current scratch absence, including matching hashes for the 37 recorded
+at the previous audit. The named runtime, install and build scratch is absent.
+The only remaining named scratch root contains the registered detached OMA-12
+source at `e1842fa`. Keep it in custody for candidate work and final recovery
+verification. Retained lane files occupy 84,729,856 allocated bytes excluding
+the checkout, counted once per device and inode. Audit-time free capacity was
+13,590,593,536 bytes and 5,621,254 inodes. The audit removed no additional
+paths and records the observed deltas separately for each lane.
+[Goal resource inventory](../docs/upgrades/oma/oma-09-12-resource-recovery.json)
+
+Later OMA-12 diagnostics have separate host cleanup receipts for the exact
+Rust source tests, the first mutation lane and the fee-mutation repeat.
+The reviewed scratch includes copied source, Cargo target, temporary files
+and cache aliases. Retained logs include the initial harness nonpass.
+[Rust diagnostic cleanup receipts](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
+
+The lifecycle inventory verified 50 named cleanup receipts and absent
+runtime/build scratch, including the lifecycle soak, seeded checkpoint
+and earlier role-order harness stop. The registered candidate checkout
+remains in custody.
+[Lifecycle cleanup receipts](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
+
+The subsequent inventory verifies 55 named cleanup receipts. It includes
+the comparison baseline and all four minute-boundary lanes, with both
+nonpassing harness logs preserved. [Minute cleanup receipts](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
+
+The group-10 follow-up verifies 57 named cleanup receipts and retains both
+the expiry guard and native cash cutoff lane outputs.
+[Group-10 cleanup](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
+
+**OMA-owned recovery follow-up (2026-12-01 UTC).** Host checks found no
+active users of the exact Hypothesis constants cache. Recovery removed its 384
+generated files and observed 1,622,016 additional free bytes and 385 free
+inodes. The pre/post check rehashed all 4,292 distinct protected files.
+The six local closeout, artifact and rollback receipts also reconcile all
+112 path/hash entries. The direct core wheel, sdist, rebuilt core wheel and
+native wheel/ELF remain verifiable. The registered detached candidate
+remains in custody for acceptance.
+
+Of the 77 historical path/hash variants, 64 verify against exact Git
+versions. Thirteen earlier working-tree preimages remain unverified after
+the cross-ref, reflog and dated loose-blob checks. Their original logs and
+receipts remain in custody. The unrecovered versions are a historical
+source-custody item, with exact paths and hashes retained in the follow-up
+receipt.
+[Follow-up recovery and historical source custody](../docs/upgrades/oma/oma-09-12-resource-recovery-followup.json)
+
+**Operational exit (2026-12-01 UTC).** Verified 75 lane cleanup receipts,
+including all 18 OMA-12 attempts since the previous inventory. The host
+check inspected 177 processes and found no users in the OMA goal and
+named legacy roots. Two reads verified 4,707 protected paths. The
+previous unified plan digest resolves to its exact Git version. The
+current core wheels, sdist, native wheel and ELF match their pins.
+The nine command failures in attempts 28–45 and the additional frozen
+export verifier failure remain in custody. The audit issued no deletes.
+Available bytes and inodes held at 12,905,877,504 and 5,616,835 across
+the host check. Retained goal files account for 96,952,320 allocated bytes
+before the terminal receipt, excluding the detached checkout, Git and
+shared tooling. The single remaining staging root contains the registered
+clean candidate `e1842fa`. Cleaned consumers require fresh isolated
+installation and origin/ELF checks before rerun. Keep the 13 open
+historical preimages in the custody register. OMA-12 qualification still
+requires its mandatory owner inputs and independent review.
+[Operational exit receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json)
+
+**Refreshed operational exit (2026-12-01 UTC).** Rehashed the 75 prior
+receipts and six more on the corrected OMA-12 lane sequence. The terminal
+host check inspected 181 processes and rechecked the current 64 protected
+hashes. Four registered detached checkouts remain as evidence custody.
+The latest runtime cleanup observed 233,414,656 additional free bytes and
+4,427 additional free inodes. The read-only refresh preserves the 13
+historical source gaps, exact wheels, evidence and the first audit
+nonpass. It records 10,428,551,168 free bytes and 5,553,940 free inodes.
+[Operational refresh and exact runtime receipt](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
+
+The exact-candidate reader and cash-cutoff lane rechecked those 81
+receipts and added its own terminal cleanup. The host check verified
+145 hashes and 182 processes. Removing three registered scratch paths
+observed 114,978,816 additional free bytes and 2,039 free inodes.
+[Reader-lane qualification and cleanup](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
+
+The W6 minute lane rehashed the preceding 82 receipts and added its own
+terminal cleanup. The host check verified 191 hashes and 177 processes.
+Removing three exact scratch paths observed 115,138,560 additional
+free bytes and 2,069 free inodes. The four source checkouts remain in
+custody. [W6 qualification and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
+
+The installed W4/W7 compatibility lane rehashed the preceding 83
+cleanup receipts. The host checked 173 processes and 223 protected
+hashes. Removal of four registered scratch paths observed 124,129,280
+additional free bytes and 2,745 free inodes.
+[Installed compatibility and cleanup](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
+
+The exact W5 rollback lane rehashed the preceding 84 receipts and
+adds its own. The terminal host check inspected 176 processes and 232
+protected hashes. Removing three exact scratch paths returned
+122,642,432 observed bytes and 2,734 free inodes. Both checkpoint sets
+and the original negative and harness results remain in custody.
+[W5 rollback and cleanup receipt](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
+
+The exact INT-06 and POL-04 lane adds receipt 86. Host verification
+checked 183 processes and 192 protected paths. The three admitted
+scratch removals observed 113,373,184 additional free bytes and 1,880
+free inodes. The first source nonpasses and all checkpoint bytes remain
+in custody. [Policy, hedge and cleanup](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
+
+The pilot and distressed-account lane adds receipt 87. Its host
+check covered 185 processes and 178 protected paths. The three
+admitted scratch removals observed 113,410,048 additional free bytes
+and 1,886 free inodes. [Exact pilot and cleanup](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
+
+The current-source W1 fault lane adds receipt 88. The host check
+verified 171 processes and 131 protected hashes. Removing the
+four exact Rust scratch paths observed 85,512,192 additional free
+bytes and 822 free inodes. The clean and intentionally failing
+test logs, exact wheels and source checkouts remain in custody.
+[W1 oracle and cleanup](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
+
+The exact W3 reuse and continuation lane adds receipt 89. The host
+check covered 178 processes and 188 protected hashes. Removal of
+three exact scratch paths observed 113,274,880 additional free bytes
+and 1,856 free inodes. Exact checkpoint bytes, wheels and logs stay
+in custody. [W3 qualification and cleanup](../docs/upgrades/oma/oma-12-current-lifecycle-rng.json)
 
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
@@ -62162,6 +62287,16 @@ requirements. [Guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATIO
 | [OMA-12](#oma-12) | Use the sealed OMA-11 exit and exact, separately isolated candidate recipe in this package. Run independent and applicable `VAL`, `COR`, `SDK`, BAR1M and inherited producer/consumer witnesses. Record signoff and exact rollback before candidate acceptance. |
 | [Operational resource recovery](#oma-resource-cleanup) | Inventory before execution and at each lane. Prove owner, inactivity, preservation and actual bytes/inodes at exit. Complete the goal-owned and eligible OMA recovery inventory after final test/build workers stop. |
 
+OMA-09, OMA-10 and OMA-11 have scoped local exits. The operational phase
+has a local exit for all executed lanes. Mandatory OMA-12 qualification
+keeps the goal active. The original register carries all ten owner groups.
+The exact corrected candidate now has local closures for modeled RES-03
+and MAR-07. The reviewer index carries the remaining authority-dependent
+dispositions and the exact formal review gate.
+[Operational receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json) ·
+[OMA-12 acceptance register](../docs/upgrades/oma/oma-12-acceptance-register.json) ·
+[Exact reviewer index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
+
 **Entry and ownership.** The [OMA-06–08 receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 pins source `3af20ea`, producer `/112`, exact core/native artifacts and
 1,550 matching cases per role. The approved entry completed fresh offline checks
@@ -62604,8 +62739,608 @@ result provenance.
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Status.** `APPROVED / WAITING_DEPENDENCIES`. Apply the listed source, profile
-and independent-review gates to each qualifying lane.
+**Status.** `APPROVED / LOCAL_REVIEW_PACKET_READY / MANDATORY_ACCEPTANCE_OPEN`.
+The sealed OMA-11 comparator, exact Q121 `/122` and authorized RI source
+are bound in the detached candidate lineage through `4b5be4d`. The
+artifact, inherited routes, modeled profiles and named restore gates
+have scoped local evidence. The owner register and independent reviewer
+govern the remaining mandatory exit.
+[OMA-12 journal](../docs/upgrades/oma/oma-12-report.md) ·
+[Source composition receipt](../docs/upgrades/oma/oma-12-source-composition.json) ·
+[Exact reviewer index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
+
+**Local runtime and artifact checkpoint.** The initial composed source passed
+139 native-backed tests. The separate bare expiry preflight reproduced three
+missing-authority admissions. Detached candidate `e1842fa` repairs the
+Python guard and passed 25 focused source controls on the same native ELF.
+The direct and sdist-built core wheels match across the 837 package members.
+Queue exact installed parity, producer adoption review and cross-generation
+checkpoint tests against these frozen artifacts.
+[Ingress and core artifact receipt](../docs/upgrades/oma/oma-12-ingress-and-core.json)
+
+**Integrated role parity.** Candidate `e1842fa` passed 548 matching source
+cases and 547 per installed core role with verified exact native ELF and
+548 core import origins per wheel. The source-path-only archive assertion has
+an installed public-reader counterpart. Scratch cleanup and remaining gates
+are recorded in the receipt. Continue the cross-generation restore, exact
+rollback, signed readback and independent review gates.
+[Integrated parity receipt](../docs/upgrades/oma/oma-12-installed-parity.json)
+
+**Scoped cross-generation restore and rollback.** Both installed candidate
+roles resumed the four sealed Q121 `/122` working-order checkpoints with
+identical economic and client-clock traces. STP, campaign and cash-budget
+packets restored on their original artifact pairs. Foreign OMA packets failed
+the native root check without changing the target frontier. The exact
+`/112` rollback preserved modeled fills, cash, fees, holds and receipts.
+[Cross-generation and cleanup receipt](../docs/upgrades/oma/oma-12-checkpoint-and-rollback.json)
+
+**Scoped RI/APF readback and guide dispositions.** The supplemental roster
+passed 185 cases per role. The existing modeled linear-close RI/APF path
+preserves native account population, fees, carry, net result and source
+identity. The distinct cash-native action result keeps its original signed
+scope and receives a typed refusal at that RI profile. The default bounded
+Mode 1/4/5 comparison preserves outputs and zero lower-data work. Higher
+measured candidate times leave performance parity and the representative
+workload open. The tracked register maps all 88 requested cases and ten gap
+groups to evidence, owners and closing tests.
+[Reader and measured-cost receipt](../docs/upgrades/oma/oma-12-reader-and-bounded-cost.json) ·
+[Guide and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
+**Controlled cold-start cost and owner readback.** With CPU affinity and
+interleaved cold processes, first Mode 4 uses 3.12× the predecessor's process
+CPU. The within-process repeat is approximately equal. The existing RI
+geometry import deferral moves `scipy.stats` from setup to the first Mode 4
+scikit-learn call in this harness. In a separate import-phase run including
+setup and all studies, candidate and predecessor median CPU are 10.75 s and
+10.06 s. Outputs, prepared-work counts and zero lower-bar work match. Group
+8 retains the representative whole-WFO cost and retention test with
+Endpoint/WFO, RI and OMA. Cleanup receipts cover the three diagnostic lanes.
+RI verified the scoped rollback and reader evidence from sealed records.
+[Mode 4 receipt](../docs/upgrades/oma/oma-12-mode4-cold-cost.json) ·
+[RI rollback readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[RI reader readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
+
+**Successor overlap at resource audit.** Q121 `cb51755` with the in-progress
+business acknowledgement work intersects OMA in maintenance risk, the
+capability allowlist and native order business response and outcome types.
+Q121 owns typed amend responses and the native acknowledgement clock. OMA
+owns its campaign, package, STP and partial-risk witnesses. For a later
+approved pin, rerun delayed and amended acknowledgement, capability refusal,
+partial close and deficit, checkpoint restore and RI cutoff readback. Keep
+the composition ledger for the reviewed, approved OMA-12 tuple.
+The follow-up source review sees the same contract overlap in Python
+`OrderBusinessResponsePlan` and `required_order_capabilities`. The successor
+roster must also check typed response-to-revision binding before native
+dispatch. [Updated parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+Q121 `130087e` now carries that typed amend work. The read-only comparison
+at the lifecycle lane still finds the response, capability and maintenance
+intersections. Retests remain bound to a separately approved successor.
+[Q121 modeled amend owner receipt](../../../../docs/upgrades/q121-16/MODELED_AMEND_BUSINESS_ACK_REPORT.md)
+
+**Scoped VAL-01, VAL-05 and VAL-06.** The exact source passes 18 selected
+Rust cases. Cache reports match full recomputation after marks, FX, debt,
+reservations and order commitments change. Literal native-count assertions
+catch a missing resting reserve and a duplicate fee debit in isolated
+source mutations. Keep the first harness nonpass and repeated fee witness.
+Checkpoint and reset controls cover the tested financial and atomic owners.
+The acceptance register keeps independent review and other producer tuples
+with their existing owners and gates.
+[Scoped arithmetic and risk-cache receipt](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
+
+**Callback, durable RNG and bounded-soak follow-up.** Each exact role passes
+12 lifecycle controls and 32 public cycles of callback failure, fresh
+equivalent reuse and grouped package STP/FOK. The committed fill remains at
+economic time 10, with receipt at 12. No staged failure command posts.
+Both installed roles open the source checkpoint at time 23 and reproduce
+all 31 lots, the seeded child sequence and the 16 suffix receipts. In the
+separate prepared score control, native buffer capacities and tape reuse
+stay bounded over 100 repeats. Keep VAL-05 and VAL-07 scoped to the named
+routes, with representative whole-WFO, full BAR1M and independent review
+separately gated.
+[Lifecycle, seeded checkpoint and cleanup receipt](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
+
+**Owner intake and VAL-02 baseline.** The ten-group audit pins original,
+venue, package, risk, producer, WFO, comparator and signed-handoff scope
+against the current owner receipts. Nautilus 1.230.0 has historical
+dependency-member pins in Q121. The third-party wheel, exact upstream source
+and reuse/reviewer authorization remain prerequisites for the common-tape
+run. On the exact OMA-12 candidate, source and both installed roles pass its
+frozen QuantBT-side linear IOC reference with matching fills, receipt
+clocks, native fees, wallet and positions. Cleanup verified 33 protected
+files. VAL-02 retains the independent comparator gate.
+[Owner intake and scoped trace](../docs/upgrades/oma/oma-12-owner-gate-audit.json)
+
+The read-only audit also finds the in-progress Q121 modeled action receipt
+identity change in `feedback_financial/stream.rs::policy_identity`. Q121
+owns identity and codec migration. A successor needs the receipt capability,
+same-generation and foreign-root controls, working-order and seeded resume,
+and the RI signed cutoff readback before acceptance.
+
+**BAR1M preparation, finite consumers and stream boundaries.** Four
+qualified synthetic variants and eight inherited controls pass per exact
+role. The verified trade role changes modeled fills and reaches the client
+only at receipt. The late mark preserves unavailable minute-one NAV and
+drawdown in the separate retained-fact route. Native stream append refuses
+a changed observation grid before mutation. The unchanged-grid append and
+dense one-shot stream preserve their matched static observation sets.
+The fixed-fact reader's static execution-binding gate refuses finalized V2
+streams. Group 7 records the producer grid and reader provenance decisions
+and the full route's remaining exit tests.
+RI rehashed the minute and comparator-side evidence at `70ceeac` and
+confirmed the same group-7 and comparator owner gates.
+[Minute, native stream and reader evidence](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json) ·
+[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md)
+
+**Group 10 preflight and native cash cutoffs.** Source and both installed
+roles each reject 48 malformed expiry requests before any native import.
+Q121's read-only `130087e` ingress blob matches `/122`; the isolated
+remedy still has a producer adoption gate. The cash producer retains both
+package members at each cutoff. The physical exit at 21 joins its receipt
+and signed −22 at 24; the cutoff-21 result rejects borrowed completion
+provenance. Both RI readers give their typed scope refusals. The reader
+owner's closing test now has retained per-cutoff inputs, including pending
+and cash-cap controls. [Group-10 witness](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
+RI independently recomputes the retained cutoff economics and guard scope
+at `6dd6816`. The paired producer adoption and signed reader decision
+remain with their owners.
+[RI cash cutoff and expiry readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
+
+**Group 8 fixed reactive WFO.** The 180-bar synthetic Phase 76 fixture
+matches across the exact `/112` and OMA-12 installed pairs for the public
+scalar and fixed two-candidate batch routes in Modes 1, 4 and 5. Four
+one-CPU processes in interleaved order verify six original trace hashes,
+reset-flat accounts, fresh and reused preparation, equal callback and score
+counts, and zero Optuna or lower-bar work. Mode 5 is full-sample calibration.
+Median process CPU for the first Mode 4 batch is 3.240 s on the predecessor
+and 3.401 s on the candidate. The prepared repeat uses 0.261 s and 0.258 s.
+Keep the three nonpassing harness attempts, original outputs and cleanup
+receipts. The accepted host cleanup preserved 74 hashed paths and observed
+108,433,408 bytes freed. Group 8 retains representative cost, service budget
+review and the explicit fine-route workload with Endpoint/WFO, RI and OMA.
+[Scoped reactive WFO receipt](../docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json)
+RI readback `0e68ee5` verifies the 48 retained study-stage references and
+recomputes the four-process timings within the same synthetic scope.
+[RI reactive WFO readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md)
+
+Read-only overlap review at Q121 `a081c8a` and RI `2e7e2b6` finds ten
+source conflict hunks across eight Q121 files and two RI conflict hunks
+in the plan and guide attributes. Q121's modeled spot FX receipt intersects
+cash action admission, posting and cutoffs. Q121 owns authority and booking.
+OMA owns the cash package witness, and RI owns the signed cutoff projection.
+A future approved composition also needs the affected transport, maintenance,
+checkpoint and receipt tests in the parallel handoff. The producer's
+`financial_replay.py` ingress blob still matches `/122`, so the separate
+producer adoption gate for bare expiry remains open.
+[Parallel handoff and affected tests](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[Q121 modeled spot FX](../../../../docs/upgrades/q121-16/MODELED_ACTION_FX_CONVERSION_REPORT.md)
+
+**W4/W7 installed examples and SDK-15 predecessor archive.** Both exact
+candidate installs run the existing fixed-fact, APF and RI Quick examples
+outside the checkout. The APF API and CLI consume the archived result and
+plan written by the exact OMA-11 wheel pair on `/112`. Eight original files
+retain their hashes, and CLI exports match the original report byte-for-byte.
+The deposit fixture gives 10% TWR and 65% physical-funds growth. The catalog
+reads zero tables before availability. Report readers make zero replay and
+lower-bar preparation calls and return the typed error on an unknown
+directory envelope. Preserve the initial plan-conversion failure and the
+original export. Accepted cleanup verified 105 protected paths and observed
+164,249,600 bytes freed. Broader schema and signed native cash consumer
+scope and independent reviewer acceptance remain open.
+[Installed predecessor archive and example receipt](../docs/upgrades/oma/oma-12-installed-archive-migration.json)
+RI readback `daf34b1` verifies the predecessor archive, APF report parity and
+the scoped Quick outputs from the original retained files.
+[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md)
+
+**SDK-02 and SDK-14 live compatibility.** The exact predecessor and both
+installed candidate wheels match 50 public endpoint signatures and defaults,
+571 declared package exports, and nine named imports. The `pct_equity` and
+`signal_notional` default and funded controls each match positional, keyword,
+`simulate` and explicit-`None` results. The native fence and local minute
+bystander verify zero native imports and lower-bar work on these calls.
+Preserve the two nonpassing harness logs and the three installed snapshots.
+Cleanup preserved 63 hashed paths and observed 165,851,136 bytes freed.
+The broader release and independent review gates stay open.
+[Live SDK compatibility receipt](../docs/upgrades/oma/oma-12-installed-sdk-compatibility.json)
+
+**W7 inherited regression roster.** Eleven Q121 order, package and transfer
+test modules pass 159 cases each on exact source, direct and rebuilt wheel
+roles, with zero skips. The acceptance register maps all 188 guide IDs
+and keeps the original ten owner gap groups. The 100 added dispositions
+include 70 scoped runtime witnesses, three source witnesses, 22 authority
+gates and five open closing tests. Twenty-two dispositions use named nodes
+from this run, joined to passing XML for all roles. Individual controls
+retain their scope wherever a combined synthetic or dated venue case is due.
+Cleanup verified 45 protected paths and observed 141,623,296 bytes freed.
+[Inherited exact regression receipt](../docs/upgrades/oma/oma-12-inherited-regression.json) ·
+[Complete guide disposition register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
+**INT-06 joined modeled hedge.** Twenty-six cases pass on each exact role.
+The public native package retains actual spot and hedge fills together
+with base/quote fees, remaining working lots and funding entitlement.
+The base-fee arm hedges 29,700 lots. The quote-fee arm hedges 30,000 lots.
+The entitlement uses the 20,000 actual short lots at time 21 and books
+20,000 quote counts at 23. The late 5,000-lot fill reaches the client at
+24. Cancel takes effect at 24 and receipt at 26 permits replacement
+sizing. The doubled-rate arm preserves the before-funding prefix and pays
+twice the original count. Keep the nonpassing audit-page query and original
+traces. Cleanup verified 49 protected paths and returned 141,623,296
+observed free bytes. Venue-profile authority and reviewer acceptance remain
+open.
+[Joined hedge, cash and timing evidence](../docs/upgrades/oma/oma-12-int06-joined-hedge.json)
+
+**INT-06 and VAL-05 cold restore.** The base and quote fee arms restore
+at cutoffs 23 and 24 on the three exact roles. Each restore retains three
+inherited fills and executes one replacement fill. A changed booked
+funding event is refused atomically. The matched uninterrupted stream
+agrees with the cold stream, including raw ordinals. Funding and cancel
+reach the client at 26 once each by report identity. The funding receipt
+changes known quote cash by 20,000 counts. The endpoint comparison retains
+its three different absolute terminal ordinals and checks unchanged
+relative order, remaining order fields and audited economics. Record the
+three nonpasses and preserve all checkpoints. Host cleanup verified 111
+paths and observed 141,623,296 bytes freed.
+[Joined checkpoint and client report receipt](../docs/upgrades/oma/oma-12-int06-cold-restore.json)
+
+RI `1c53923` verified all 12 checkpoint digests and both distinct
+client receipts at cutoff 26. Its corrected verifier preserves the
+one-shot terminal ordinal differences and its first prefix-verification
+failure. The readback covers the same-owner case. RI-05 authority,
+distinct-owner acceptance and independent review remain open.
+[RI cold hedge and receipt readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md)
+
+Q121 `01851b6` adds the opt-in terminal-receipt handoff for a distinct native
+owner. Its changed transport and stream identity intersect the OMA
+checkpoint and receipt contracts. Q121 owns the handoff authority, OMA owns
+the modeled package restoration witness, and RI owns signed cutoff
+readback. Test same-owner restore, pending receipts across a new owner,
+fee currency and known cash, then verify RI cutoff on any separately
+approved composition.
+[Q121 terminal owner handoff](../../../../docs/upgrades/q121-16/MODELED_TERMINAL_HANDOFF_REPORT.md)
+
+**POL-04 modeled rule transition.** The same GTC fills three of seven
+lots under definition 1. Definition 2 preserves instrument identity and
+canonical units while changing its tick multiple and minimum lots. At
+availability 20 s, the modeled rule cancels the four remaining lots and
+releases their 400 quote counts. Its receipt is at 22 s. The earlier fill
+retains its original price and definition. The successor rejects the
+off-grid price and undersized order, accepts the compliant five lots and
+refuses canonical encoding changes. All three exact artifact roles match
+at eight cutoffs. Cleanup verified 35 protected paths and observed
+141,619,200 bytes freed. Dated venue authority remains in group 2.
+[Exact POL-04 model evidence](../docs/upgrades/oma/oma-12-pol04-definition-transition.json)
+
+**SRC-05 frozen issue regression.** Seven embedded issue records match
+the Q121 owner hashes and supplied status. The exact OMA-12 source,
+direct and rebuilt roles each pass 145 public/legacy cases over eight
+issue scopes, with zero skips. Preserve the body-null APF record, the
+first comment-count verifier error, the mocked external adapter scope
+and the named OHLCV/DCA and slippage warnings. Cleanup verified 55
+protected paths and observed 156,688,384 bytes freed. Original inputs,
+dated venue calibration and independent acceptance keep their own gates.
+[Frozen issue and installed test roster](../docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json)
+
+At the initial candidate review, RES-03 needed owner-approved
+potential-credit reservation/release and its actual draw alternative. The resource view flags potential credit
+unavailable without the qualified policy. MAR-07 needed a dated margin schedule and native
+tier/deduction producer because the existing gross profile had one
+maintenance rate, floor and add-on. OMA policy, Q121 resource and
+margin owners and the dated venue/data owner retain the corresponding
+closing tests.
+[Requirement and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
+The MAR-07 reference check verifies 200 at 40,000, 250 at 50,000 and
+450 at 70,000. The flat 1% minus 250 control passes the latter two
+examples and fails the lower-tier check. RES-03's closing test adds
+competition while quota is held, cancel-effective release and the
+alternate actual debt/accrual branch. RI `08b0303` verifies the distinct
+POL-04 modeled rule-transition readback on all three candidate roles.
+Keep dated schedule, producer authority and independent review open.
+[Closing-test inputs and RI readback](../docs/upgrades/oma/oma-12-report.md#owner-inputs-for-res-03-and-mar-07)
+
+**Public policy source intake.** The maintainer approved official
+OKX and Binance public sources for modeled simulation. The dated
+manifest seals OKX's BTC and USDT loan ceilings and 99 BTC-USDT-SWAP
+cross tiers, plus 12 Binance BTCUSDT brackets from a dated exchange
+announcement. It records different borrow clocks, margin bases and
+deduction provenance for each venue. Exact arithmetic checks cover
+the held and released quota and the margin tier boundaries. Caller
+overrides use a new scoped policy revision with parent/source digests
+and effective and known times. The accepted source snapshot was used
+for the separately scoped native candidate below.
+[Source, simulation scope and override contract](../docs/upgrades/oma/oma-12-report.md#public-okx-and-binance-policy-snapshot)
+
+**RES-03 and MAR-07 native candidate.** Goal is to close the two local
+modeled tests from the public manifest while keeping the prior exact
+composition reproducible. The authorized scope used Q121 `/122 fd80034`,
+RI `4f4d388` and detached parent `e1842fa`. Successor `b614801` holds
+and returns potential OKX spot sell quota at native order clocks, posts
+debt only with the eligible fill, and applies dated OKX and Binance
+maintenance tiers on the native risk route. Typed overrides are hash
+bound to their source snapshot. The guide's literal 250/450 maintenance
+cases and post-fee admission boundary pass. RES-03 includes a partial
+fill, competing claim, cancel-effective release, actual interest and
+checkpoint suffix. Source, direct wheel and sdist-built wheel each
+passed 502 cases. The exact predecessor passed a legacy reserve and
+three opt-in guards. The one-worker cleanup returned 567,271,424 observed
+bytes and 6,898 inodes with six named scratch roots removed. Treat the
+two rows as local modeled PASS. Record separate technical debt for
+broader and joint profiles, authenticated account authority and the
+generic potential-credit view. Q121 owns producer acceptance and RI
+owns downstream cutoffs. Latest checked Q121 `f7544eb` overlaps ten
+candidate files and RI `fde0189` has no candidate file overlap. RI
+`2a0eea4` verifies the ten changed paths in a textual preview on /140.
+Before integration, obtain the applicable owner evidence and independent
+review, name the intended destination, and rerun affected contracts on
+that exact composition. OMA-12 final exit remains open.
+[Guide closing tests](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report, evidence and debt](../docs/upgrades/oma/oma-12-report.md#native-res-03-and-mar-07-modeled-closing-tests) ·
+[Pinned runtime and artifacts](../docs/upgrades/oma/oma-12-venue-policy-runtime.json)
+
+**Reader and predecessor restore on the venue-policy successor.** Goal is
+to requalify action, outcome and RI/APF readback on `b614801` with the
+approved /122 tuple. Source covers 237 cases across the primary run and
+corrected source child probe. Both offline installed roles pass the same
+228 cases. Each restores four Q121 /122 and three earlier OMA checkpoints
+and refuses three foreign /112 roots with no frontier mutation. Seal the
+retained roles, parent and CLI origins, failed harness attempts, economic
+and cutoff equality, and host cleanup before closing the local scope.
+RI authenticated the exact venue-policy artifacts and registered the
+scoped readback. The guide register now contains 161 scoped runtime,
+four static and 23 authority-dependent rows. The /141 receipt qualifies
+its own tree. Preserve the ten owner groups and use a separate approval
+for the proposed /141 and RI successor pins, independent reviewer and
+any official merge destination.
+[Guide W3–W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-12--independent-review-performance-qualification-and-handoff) ·
+[Report, gates and owner dependencies](../docs/upgrades/oma/oma-12-report.md#resumed-acceptance-on-the-pinned-oma-successor) ·
+[Exact receipt](../docs/upgrades/oma/oma-12-successor-reader-and-restore.json)
+
+**MAR-07 inclusive cap regression.** Goal is to preserve ordered tier
+selection on the approved /122 composition for opted-in native margin.
+The predecessor rejected an exact 1,800,000,000 USDT Binance cap when
+binary calculation placed it just above the boundary. `d1d5864` uses the
+native decimal lattice for representable near-boundary inputs. The
+literal oracle covers each of the 111 public tier caps on both sides
+and at equality. One distinct higher quote is still rejected beyond the
+last tier. Source and both installed roles pass the same 753 test IDs.
+The two installed roles preserve after-fee admission, checkpoint and
+predecessor safeguards. Keep the predecessor rejection and first
+harness failures in custody. The applicable formal reviewer, exact
+venue/account inputs and wider modeled coverage retain their owner gates.
+[Guide MAR-07](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report and exact artifacts](../docs/upgrades/oma/oma-12-report.md#mar-07-inclusive-notional-boundary-correction)
+
+**RES-03 projected debt and reservation.** Goal is to test the actual
+draw and its remaining quota in one precommit capacity check on the
+approved /122 composition. The earlier quota path could retain 12 actual
+and nine pending on a cap of 20 after capitalized interest. Candidate
+`4b5be4d` preserves 11 principal and the accrued posting and rejects the
+second draw before posting. The noncapitalized control retains one
+interest and admits the partial draw at 11 principal plus nine pending.
+The combined candidate passes 669 matched cases on source, direct and
+rebuilt wheels and repeats live post-fee margin and predecessor restore. A
+read-only preview carries six paths onto RI's prior /141 joint witness.
+Keep the pinned /122 local qualification, the formal independent
+review and the ten-group owner gates in the acceptance record.
+[Guide RES-03](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report and exact evidence](../docs/upgrades/oma/oma-12-report.md#res-03-quota-check-against-projected-principal)
+
+**Exact review inputs for the corrected candidate.** Goal is to give the
+formal reviewer one evidence index on `4b5be4d` with the approved /122
+and RI pins. The locked Rust engine passes 1,204 cases. The 12 retained
+continuation controls pass in separate runs and match 300 historical
+raw payloads. Two first-run timeouts are preserved. The frozen IOC tape
+matches the full QuantBT trace on source and both installed roles.
+These results support W1, W3 and W4 for the named scopes. The index
+binds the 27 checklist items, 188 guide requirements and ten owner
+groups to current or historical provenance. Cleanup verified 466 hashes
+and observed 567,275,520 additional free bytes. Formal reviewer
+signature, comparator admission and original owner inputs remain
+required before final OMA-12 exit.
+[Guide and reviewer handoff](../docs/upgrades/oma/oma-12-report.md#exact-reviewer-inputs-for-the-corrected-oma-candidate) ·
+[Exact artifacts and owner input index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
+
+**Affected routes and matched fixed cost.** Cover the inherited order and
+package dependencies and the VAL-07 fixed workload on exact `4b5be4d`.
+Source, direct and rebuilt roles each pass 202 matched cases, distinct
+from the earlier 669. Using 180 synthetic daily bars, six serial
+processes on one CPU reproduce all six Mode 1/4/5 scalar/batch traces
+from the approved `/112` comparator at first use and prepared reuse.
+Measure setup, stage wall and CPU, callback duration, RSS and work
+counters. Lower-data and optimizer calls remain zero. Group 8 still
+requires representative whole-WFO evidence. The parallel `/142` source
+composition carries both corrections and has a producer-owned
+correction-preview delta. Qualification here uses the approved `/122`
+artifacts. The formal reviewer gate remains open. Cleanup reverified
+81 receipts and retained the four registered source checkouts.
+[Guide and closing scope](../docs/upgrades/oma/oma-12-report.md#affected-routes-and-matched-fixed-cost-on-the-exact-candidate) ·
+[Scope, artifacts, costs and cleanup](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
+
+**Exact expiry and native cash readback.** Requalify group 10's
+producer ingress and RI/APF reader witnesses on `4b5be4d` using the
+approved `/122` wheels. Source and both installed roles each pass all
+228 frozen reader tests, including 77 cases outside the earlier 871.
+All roles reproduce the 48 invalid expiry controls before native
+load, five native cash cutoffs, selected wrong-source and future-price
+controls, and both typed reader refusals. The source audit finds
+Q121 `/142` still holds the original dispatcher blob and the joint
+`/142` branch still binds expiry only in the risk-plan branch.
+The producer-adoption, typed RI/APF population and exact reviewer
+gates remain open. Cleanup leaves no new scratch and preserves 82
+receipts across the goal.
+[Guide, owners and exit witnesses](../docs/upgrades/oma/oma-12-report.md#exact-candidate-expiry-and-native-cash-readback) ·
+[Machine-readable evidence](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json)
+
+**Exact BAR1M finite and fixed-fact routes.** W6 uses `4b5be4d`, both
+installed core roles and the same corrected native ELF. Four minute
+witnesses reproduce the registered trade, mark and receipt clocks and
+distinct valuation status. The V2 stream refuses a changed grid with a
+preserved frontier. The same-grid append preserves finalized observations
+and the reader returns its documented type refusal. Eight minute
+controls and 341 affected regressions pass per role, bringing the union
+of passing case IDs to 1,297. Exact producer, full market roles and the
+finalized observation reader still govern group 7. The RI `0b15083`
+register binds OMA's prior `/122` group-10 receipt. Its separate
+`/142` runtime reports three bare authority omissions per installed
+role and the `/142` tree lacks the two OMA W6 modules. Scope and
+approval remain tied to each source and artifact tuple.
+[Guide, evidence and closure tests](../docs/upgrades/oma/oma-12-report.md#bar1m-finite-and-fixed-fact-readback-on-the-exact-candidate) ·
+[Exact logs, peer evidence and cleanup](../docs/upgrades/oma/oma-12-current-minute-boundaries.json)
+
+**Exact installed SDK and predecessor APF archive.** W4/W7 repeats both
+installed roles on `4b5be4d` with the exact predecessor `/112` pair
+as comparator. Fifty public signatures, 571 exports, nine imports,
+and the named default and funded calls match. Both candidate roles
+reproduce identical APF report and CLI bytes from the unchanged archive
+and saved plan. Arrival minus one ns reads no tables. The affected
+tests map registered examples to 127 guide rows across 1,297 distinct
+case IDs per role. Keep all 23 authority-open dispositions and the
+formal reviewer gate. Q121's separately qualified `/143` funding
+producer intersects carry, stream and transport. Any successor gate
+must bind funding, restore, expiry and RI cutoff on its own approved
+artifact tuple. The OMA inventory covers 84 cleanup receipts.
+[Guide, SDK and owner journal](../docs/upgrades/oma/oma-12-report.md#exact-installed-sdk-predecessor-archive-and-reviewer-sample-map) ·
+[Exact receipts and current sample map](../docs/upgrades/oma/oma-12-current-installed-compatibility.json)
+
+**Exact W5 rollback on both wheels.** Use OMA `4b5be4d` on approved
+`/122` and the exact `/112` predecessor. All three installed roles
+restore their STP/FOK, campaign and package cash-budget checkpoints.
+Unused targets reject the other root. On active targets the native
+pristine guard rejects both matching and foreign packets before state
+changes. Nine independent live snapshots cold-restore from their own
+bytes and preserve the same economic suffix and receipt clocks.
+Both current wheels also reopen the four original Q121 working-order
+packets. Keep the old expectation failures and the distinct capture
+hashes for campaign and package-budget. The exact owner and reviewer
+gates remain in the register.
+[Route, guide and scoped rollback](../docs/upgrades/oma/oma-12-report.md#exact-rollback-and-restore-on-the-final-wheel-pair) ·
+[Raw packet and role evidence](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
+
+**Exact INT-06, POL-04 and parallel expiry witness.** On `4b5be4d`
+source and both offline wheels reproduce 26 joined account cells,
+four cold restores and eight definition cutoffs per role. Native
+lot, cash, fee and funding oracles agree. The joined continuation
+keeps separate funding and cancel receipts at clock 26. Definition
+cancellation releases 400 quote counts at 20 s with receipt at 22 s.
+The original absolute ordinals across execution routes remain in
+custody. RI's isolated `/143` composition `17e890f` records zero bare
+expiry omissions and two funding restores per installed role. Its
+producer patch has Q121 adoption pending. The exact venue scopes,
+signed population and formal reviewer still govern OMA acceptance.
+[Route, guide and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-joined-hedge-funding-and-definition-transition-readback) ·
+[Exact artifact and peer evidence](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
+
+**Exact W2 pilot and five-phase exit audit.** Source and both wheels
+on `4b5be4d` reproduce the OMA-09/10 terminal traces and pass 52
+additional cases, including the registered Grid, actual-fill bracket,
+partial package and risk recovery cases. Equal source/installed
+rosters now cover 1,349 case IDs per role. The updated sample map
+binds 147 guide rows across the exact rosters. Keep the 23 authority
+dispositions and independent reviewer gate open. The five linked
+phase records and W1–W7 scope map preserve all ten owner dependencies.
+The operational exit covers 87 executed lanes. `/143` expiry
+adoption remains a separate Q121 producer decision.
+[Public route, guide and five-phase audit](../docs/upgrades/oma/oma-12-report.md#final-candidate-pilot-shared-portfolio-and-distressed-account-witnesses) ·
+[Exit matrix, exact witnesses and remaining owner decisions](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
+
+**Exact-source W1 fault and cache witnesses.** The current `4b5be4d`
+source passes the native three-leg book and quote oracle before and
+after both source-copy fault controls. Omission of the resting hold
+and duplication of the positive-fee debit each fails the literal
+book wallet assertion at the expected native counts. All three
+uncached-risk comparison tests pass. RI's committed `/143` receipt
+records 237 installed cases and six restores per role, with zero bare
+expiry omissions. The producer-only guard replay passes 17 cases.
+Q121 adoption, the admitted comparator and independent OMA signoff
+retain their gates. The approved OMA source tuple remains `/122`.
+[Guide, expected faults and peer evidence](../docs/upgrades/oma/oma-12-report.md#current-source-financial-oracle-and-committed-ri-expiry-evidence) ·
+[Exact logs and rechecked paths](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
+
+**Exact W3 lifecycle and seeded checkpoint.** Source, direct wheel and
+sdist-built wheel on `4b5be4d` pass 12 tests and 32 reuse cycles per role.
+The callback exception retains the committed fill and cash and discards
+the staged command. Five sampled descriptors remain stable. Cold
+restore matches warm append and reuses the exact source-captured
+checkpoint at 23, including 10 seeded draws and 16 restored callbacks.
+Seven cases extend the exact roster to 1,356 IDs per role. The
+representative WFO, full BAR1M and independent reviewer gates remain
+in scope. The verified operational inventory covers 89 receipts.
+[Guide, exits and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-w3-lifecycle-bounded-reuse-and-seeded-continuation) ·
+[Exact artifacts, measurements and cleanup](../docs/upgrades/oma/oma-12-current-lifecycle-rng.json)
+
+**Q121 `/144` funding overlap.** Q121 `740e667` qualifies late funding
+with audited historical lots and restores two fresh and two `/143` packets.
+Three paths in its delta also changed on OMA. The full source comparison
+finds six text conflicts against `4b5be4d`, including native feedback
+ingress. RI's separate `/143` composition has zero text conflicts against
+`/144`. The source audit assigns producer codec and clock checks to Q121,
+feedback and joined-hedge checks to Q121 and OMA, and archive outcome and
+cutoff to RI/APF. The recorded closing tests apply to an approved exact
+successor. The OMA candidate and independent-review gate retain their
+approved `/122` tuple.
+[Report and owner gates](../docs/upgrades/oma/oma-12-report.md#q121-144-historical-funding-and-oma-integration-gates) ·
+[Source pins, overlap and closing tests](../docs/upgrades/oma/oma-12-q121-144-funding-overlap.json)
+
+**W7 candidate review packet.** The pinned guide supplies 27 checklist
+items across §§19.4–19.5. The packet links each to artifact/evidence
+scope, unresolved owner gates or the separate maintainer decision.
+All 328 cited test references and 460 named node references (270 unique)
+resolve to passing evidence on source and both installed roles. The 15
+hashed XML files also cover 145 frozen issue cases per role. The
+read-only audit leaves no scratch and preserves its earlier harness
+nonpasses. This packet records the evidence before external owner intake
+and the independent review recorded below.
+[Candidate review and evidence index](../docs/upgrades/oma/oma-12-candidate-review.json)
+
+**W7 independent review of retained local evidence.** Three independent
+subagents completed the review on the exact candidate `4b5be4d` and its
+ELF. They verified the artifact and SDK/rollback receipts, recomputed
+the ledger and venue-model oracles against the raw evidence, and
+reconstructed the runtime roster, bounded WFO parity and cleanup chain.
+The local evidence review passes in the verified scopes. The full
+OMA-12 exit remains open for 23 authority-dependent requirements across
+ten owner groups. Preserve the signed owner inputs, closing tests and
+separate release decision.
+[Reviewer findings and limits](../docs/upgrades/oma/oma-12-report.md#independent-local-review-of-the-pinned-oma-12-candidate) ·
+[Candidate-bound review receipt](../docs/upgrades/oma/oma-12-independent-review-receipt.json)
+
+**RI owner readback and Q121 `/145` expiry.** RI `ea1aded` records the
+seven-origin slot comparison on exact OMA `4b5be4d` and its reviewed ELF.
+Raw requests differ only by the native slot cap. Origin 20 expires at 21
+with two slots and is refused at 2 with one. Both arms retain the same
+fills, final cash and terminal positions. The scoped modeled handoff
+passes. The venue-native and same-capital Original gates remain open.
+Q121 `2a6508f` qualifies its recorded detached product route. Its bare
+ingress check still uses the `/144` source blob. The required pre-dispatch
+guard and signed RI/APF cash scope retain group 10 owner decisions. Review
+of the new producer was static and OMA remains on the approved `/122`.
+RI preview `e76a513` ports the pre-import check and has an active
+build in the owner lane at the source checkpoint. Its later build and
+both installs succeeded. The first direct expiry probe stopped on a
+missing harness helper. The peer expiry scope remains pending a rerun.
+[Owner scope, literal clocks and successor tests](../docs/upgrades/oma/oma-12-report.md#ri-slot-handoff-on-oma-122-and-q121-145-expiry-adoption) ·
+[Exact readback and hashes](../docs/upgrades/oma/oma-12-ri-slot-and-q121-145-readback.json)
+
+RI handoff `c9739f8` confirms the pin and preserves the overlap across
+action authority, transport, receipt identity and restore. Q121
+`/135` and the approved `/122` share the original expiry ingress
+blob. RI's distinct installed `/135` tuple records 114 accumulated
+bare-component admissions without authority. The local OMA guard
+remains on `e1842fa`; Q121 owns adoption. Repeat ingress, valid expiry,
+checkpoint and RI cutoff checks if a successor is separately approved.
+[Refreshed parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Read-only merge readiness after goal resume.** Rehashed all 15
+review XMLs and the exact source/core/native artifact references for
+`e1842fa`. Its expiry guard remains on the detached candidate.
+Q121 `fb8e8ba` (/137) has eight text hunks across six files against
+the tested candidate and ten across eight files against the OMA reporting
+branch. The RI `b738e40` comparison with the reporting branch identifies
+one hunk each in `.gitattributes` and this plan. Pending sibling edits are
+listed separately in the audit. Partner owner receipts are scoped to
+their own tuples. This audit leaves the approved OMA /122 composition
+intact. Obtain applicable owner inputs and independent review, then name
+the destination and verify the exact merge composition.
+[Merge readiness, owners and affected regression](../docs/upgrades/oma/oma-12-report.md#read-only-merge-readiness-after-goal-resume)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
