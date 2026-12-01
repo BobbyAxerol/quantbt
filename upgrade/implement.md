@@ -71013,6 +71013,21 @@ Owner approval, exact composition and the affected installed tests
 remain prerequisites for accepting the integration.
 [Worktree and guide map, conflict procedure, and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-installed-maintenance-business-ack-131"></a>
+**Phase 12 /131 installed reader and maintenance acknowledgement.**
+Steps 56–57 qualify `01960984e22e` on `cb51755`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Thirty-two core/native pairings preserve earlier
+ingress. /131 admits a correctly bound maintenance response. /130
+refuses pending and received authored variants and accepts default
+maintenance. Invalid identity and clocks refuse before dispatch. The matrix records 96 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 182 pins and leaves zero
+scratch or mounts. Both stopped attempts retain their dispositions.
+The final rerun used a clean worktree and the original memory floor.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-maintenance-business-ack-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-maintenance-business-ack-131.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
