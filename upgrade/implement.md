@@ -70558,6 +70558,21 @@ execution or independent look was booked.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.json) ·
 [Prior review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-125-settlement-dispatch-crossfit.json)
 
+<a id="ri-full-closure-p01-handoff-cumulative-order-126"></a>
+**Phase 1 /126 cumulative working-order handoff.** Q121 `753bb61`
+has the exact /125 Git parent and a sealed 199-entry owner scope.
+RI authenticates its compatibility rebuild, 23 focused and 197
+installed cases, 1,095 Rust passes, both margin-law cold controls,
+the /125 predecessor refusal and the opted-in terminal expiry batch.
+Q121 owns the cumulative capability, reserve, original request
+authority and receipt restoration. RI owns scoped custody and
+readback. OMA's package and shared transport contracts retain their
+own integration gates. The raw-opening fill at cut 7 with receipt
+due at 8 remains a Q121 full-state restore gap. The 276-case
+Forward reader roster carries to the next exact qualification.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
