@@ -71853,6 +71853,21 @@ serializer scope remain open with their owners.
 [Source report](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.json)
 
+<a id="ri-full-closure-p12-installed-catalog-deep-snapshot-139"></a>
+**Phase 12 /139 installed catalog depth.** Steps 56–57 check one
+changed Python member on exact composition `b799f64` from `071ae40`
+and current terminal `2d4b436`. Both offline wheels are byte-identical.
+All 287 inherited reader cases and the additional detached-depth probe
+pass in each role. Native remains byte-identical, and four fresh
+current and predecessor pairs retain all scoped ingress verdicts,
+including the 12 bare expiry omissions already assigned to Q121.
+Cleanup verifies 74 hashes and zero remaining scratch, with
+298,557,440 isolated tmpfs bytes recovered. Account and restore results
+retain their prior producer evidence. The wider runtime, originals,
+independent and final release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

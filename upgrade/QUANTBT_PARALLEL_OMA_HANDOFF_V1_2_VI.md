@@ -15,6 +15,11 @@ policy references công khai và lane OMA-12 giữ pin đã duyệt.
 [Custody /139](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.md) ·
 [Q121 /139](../../../../docs/upgrades/q121-16/NATIVE_PREDECLARED_SUBMISSIONS_REPORT.md)
 
+RI sau đó nghiệm thu ứng viên `b799f64` trên cùng producer /139. Module
+catalog đã sửa ở `071ae40` qua thêm kiểm tra snapshot sâu trên source và
+cả hai bản cài đặt. Bốn cặp native giữ nguyên kết quả preflight.
+[Bản cài đặt có bản sửa catalog](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.md)
+
 ## 1. Worktree và lựa chọn nền
 
 Bảng ghi HEAD tại lượt rà soát này. Đọc lại Git và trạng thái quyền ghi khi
@@ -84,7 +89,7 @@ phát hành vẫn mở.
 | [6](implement.md#ri-full-closure-p06) | RI-06/07/08. Frozen common bank, geometry, Mode 4 development `ea926ab`, Mode 5 continuous readback `f0280c0`. `90d72b0` nối 72 participant đến native return trên archive đã seal, gồm 12 lần thất bại. [§6](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) · [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | Ánh xạ canonical candidate, schema tham số, objective và trial result từ owner WFO. Còn label theo cutoff, actual policy rộng hơn và độ bất định của refit nhiều block. |
 | [7](implement.md#ri-full-closure-p07) | RI-09/10. APF context và kế hoạch causal allocation. `4e6bb28` kiểm đơn vị khi so economics. [§8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) | RI-10 `PLAN_ONLY`. Cặp slot/policy cùng vốn, kỳ hạn và chi phí, `INT-09` mixed cadence và `ALC-05` no-midboarding. |
 | [8](implement.md#ri-full-closure-p08) | RI-07/08/10. Ba đề xuất development cho sizing, same-capital slot và reactive. [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | Chốt run ID, artifact, output cap và quyền cho từng replay, optimizer hoặc workload mới sau khi rà archive. |
-| [9](implement.md#ri-full-closure-p09) | RI-03/06/08/12. Bounded input, catalog, reducer và forecast. `f33f276` giữ kiểm SHA-256 của Markdown dossier theo luồng và qua 60 source tests. Fixture 20 MiB giảm median peak RSS 34.612 KiB. [§10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) | Snapshot JSON sâu của catalog cần seal source và installed riêng. Còn portable live continuation và matched public Mode 1/4/5, reactive/native ở phạm vi rộng hơn. |
+| [9](implement.md#ri-full-closure-p09) | RI-03/06/08/12. Bounded input, catalog, reducer và forecast. `f33f276` kiểm Markdown theo luồng. `071ae40` sửa snapshot JSON sâu, qua 152 ca source và đã kiểm trên hai wheel offline. [§10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) | Portable live continuation, downstream serialization và matched public Mode 1/4/5, reactive/native ở phạm vi rộng hơn. |
 | [10](implement.md#ri-full-closure-p10) | RI-11. Quick đã nghiệm thu cho profile một tài khoản. Research dossier, Python/CLI và sáu handoff pilot theo scope. `533f47c` giới hạn publication trong thư mục có quyền. [§9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) | Actual outcomes, bảy interaction dispositions và nghiệm thu scientific usability độc lập. |
 | [11](implement.md#ri-full-closure-p11) | RI-F. Protocol đóng băng, tập dượt local, `cd65e5c` bảo toàn ledger qua authorization và booking. **0 lần xem, 0 lần đọc outcome độc lập.** [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | 10 binding, custodian, grant, operator, reviewer độc lập và duyệt một lần xem. |
 | [12](implement.md#ri-full-closure-p12) | RI-12. `5a673a6` nghiệm thu /139 với 287 ca mỗi vai trò, bốn cặp native và ba dạng action history cũ. `70ceeac` và `6dd6816` xác thực các lát cắt BAR1M, QuantBT comparator, cash cutoff và expiry OMA /122. [§12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) · [§13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) | Ứng viên cuối. Bốn cặp mới ghi lại 12 lượt admission thiếu expiry authority. Q121 xét adoption guard. Còn 29 signoff và phê duyệt CI, merge, phát hành. |
