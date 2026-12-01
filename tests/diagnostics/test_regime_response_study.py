@@ -4,6 +4,7 @@ from copy import deepcopy
 from hashlib import sha256
 from itertools import product
 
+import numpy as np
 import pytest
 
 from quantbt.diagnostics import AccessPolicy, ResearchDecisionReport, bind_regime_evidence_source
@@ -130,6 +131,30 @@ def test_four_arms_positive_control_and_scenario_sign_reversal(tmp_path):
     assert sensitivity["uncertainty_kind"] == "SCENARIO_SENSITIVITY"
     assert sensitivity["coverage"] == 2 and sensitivity["declared"] == 3
     assert sensitivity["scenarios"]["UNOBSERVED_EXECUTION"]["status"] == "UNAVAILABLE"
+
+
+def test_response_bootstrap_gathers_every_draw_in_bounded_batches(tmp_path, monkeypatch):
+    plan, rows, scenarios = report_inputs(response_inputs(), "positive_outcome")
+    plan.update(draws=40_000, block_size=5)
+    gathered_bytes = []
+    original_stack = np.column_stack
+
+    class TracedContrasts(np.ndarray):
+        def __getitem__(self, key):
+            result = super().__getitem__(key)
+            if isinstance(key, np.ndarray) and result.ndim == 3:
+                gathered_bytes.append(result.nbytes)
+            return result
+
+    def traced_stack(values):
+        return original_stack(values).view(TracedContrasts)
+
+    monkeypatch.setattr(np, "column_stack", traced_stack)
+    comparison = read_report(tmp_path, plan, rows, scenarios).data["comparison"]
+    assert comparison["uncertainty"]["status"] == "CONDITIONAL_FIXED_FIT"
+    assert comparison["uncertainty"]["draws"] == 40_000
+    assert sum(gathered_bytes) == 40_000 * 24 * 3 * 8
+    assert max(gathered_bytes) <= 2 * 1024**2
 
 
 def test_no_gain_on_block_shift_null_and_presentation_aliases(tmp_path):

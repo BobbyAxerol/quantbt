@@ -18,6 +18,7 @@ from .response_similarity import NeighborOutputBudget, origin_similarity, valida
 _PLAN = "quantbt.ri.response_study_plan.v1"
 _SIMILARITY_PLAN = "quantbt.ri.response_study_plan.v2"
 _EVIDENCE = "quantbt.ri.response_study_labels.v1"
+_BOOTSTRAP_GATHER_BYTES = 2 * 1024**2
 _ARM_FEATURES = {
     "A_NO_CONTEXT": (),
     "B_FULL_SOURCE_FEATURES": ("source",),
@@ -256,7 +257,13 @@ def _comparisons(rows, plan):
         indices = paired_indices(n,recipe)
         contrasts = np.column_stack((errors[:, 1] - errors[:, 0], errors[:, 2] - errors[:, 1],
                                      errors[:, 3] - errors[:, 1]))
-        bounds = np.quantile(contrasts[indices].mean(axis=1), (alpha, 1 - alpha), axis=0)
+        draw_means = np.empty((len(indices), contrasts.shape[1]), dtype=contrasts.dtype)
+        bytes_per_draw = n * contrasts.shape[1] * contrasts.itemsize
+        draws_per_batch = max(1, _BOOTSTRAP_GATHER_BYTES // bytes_per_draw)
+        for start in range(0, len(indices), draws_per_batch):
+            batch = slice(start, start + draws_per_batch)
+            draw_means[batch] = contrasts[indices[batch]].mean(axis=1)
+        bounds = np.quantile(draw_means, (alpha, 1 - alpha), axis=0)
         interval.update(status="CONDITIONAL_FIXED_FIT", family_confidence=plan["confidence"], reason=None,
                         method="PAIRED_ORDERED_ORIGIN_GROUP_BLOCKS_BONFERRONI",
                         intervals={key: bounds[:, i].tolist() for i, key in enumerate(differences)})

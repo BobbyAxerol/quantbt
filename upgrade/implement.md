@@ -65990,6 +65990,21 @@ confirmation retain their own gates.
 [Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 [Budget guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
 
+<a id="ri-full-closure-p09-response-bootstrap-gather-126"></a>
+**Phase 9 response bootstrap gather bound on /126.** Steps 41 and 45
+bound the loss-contrast gather to 2 MiB per batch under the existing
+registered support. They retain every draw, original order, existing
+per-draw means and exact report bytes. The ordinary v1 control and
+v2 control with 2,097,144 index cells both match their original
+payloads. The larger public control falls from 69,479,771 to
+21,883,254 traced bytes. The full index and mean arrays retain the
+existing work cap. All 45 source tests pass. Cleanup rehashes 32
+protected paths and leaves zero scratch. Exact installed recheck
+and full public workload gates remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.json) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
