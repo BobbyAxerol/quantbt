@@ -89,3 +89,38 @@ scopes are those exercised by the retained test cases. Cross-generation
 checkpoint, signed reader scope and independent review still have their own
 evidence gates.
 [Integrated role and cleanup receipt](oma-12-installed-parity.json)
+
+## Cross-generation checkpoint and exact rollback
+
+The four sealed Q121 `/122` working-order checkpoints were reopened under the
+original installed pair and under both composed core wheel roles. All scopes
+and cut points reproduced the original two suffix fills (operations 220 and
+255), terminal clocks 34 and 31, callback trace, zero remaining reservations
+and the same signed economic trace and action metrics. The base checkpoint
+identities and bytes came from the recorded producer receipt.
+
+The STP, campaign-slot and package cash-budget checkpoints preserved prefix and
+suffix economics on their own `/112` and composed binaries. The foreign
+checkpoint failed the native root identity check before changing the target
+frontier, in both directions. Restoring the original checkpoint with the
+exact `/112` pair reproduced the same fills, cash postings, fees, positions,
+reservations and receipts. This is the verified rollback procedure for the
+three tested action families. New-generation checkpoints retain their own
+artifact identity.
+
+Two harness stops remain in the journal. The legacy fixture was initially
+loaded through a Q121-only import, then the capture and origin receipt used
+the same create-only filename. The replay separated checkout-specific fixtures
+and output paths and ran all roles from fresh installs. Cleanup verified 89
+protected files and observed 217,575,424 bytes returned in the passing lane.
+The compatibility evidence is scoped to the four producer packets and three
+OMA policies, with broader tuple and independent signoff requirements still
+recorded separately.
+[Checkpoint, rollback and cleanup receipt](oma-12-checkpoint-and-rollback.json)
+
+The latest read-only coordination check observed a new merge overlap in the
+producer's `orders/risk/maintenance.rs` worktree changes. Any later candidate
+that adopts those changes needs Q121 review of the maintenance and admission
+clock and OMA retests for partial close, deficit and cash/fee reconciliation.
+The tested artifacts in this journal remain bound to the approved `/122` and
+RI commits.

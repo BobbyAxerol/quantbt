@@ -62344,6 +62344,14 @@ are recorded in the receipt. Continue the cross-generation restore, exact
 rollback, signed readback and independent review gates.
 [Integrated parity receipt](../docs/upgrades/oma/oma-12-installed-parity.json)
 
+**Scoped cross-generation restore and rollback.** Both installed candidate
+roles resumed the four sealed Q121 `/122` working-order checkpoints with
+identical economic and client-clock traces. STP, campaign and cash-budget
+packets restored on their original artifact pairs. Foreign OMA packets failed
+the native root check without changing the target frontier. The exact
+`/112` rollback preserved modeled fills, cash, fees, holds and receipts.
+[Cross-generation and cleanup receipt](../docs/upgrades/oma/oma-12-checkpoint-and-rollback.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.
