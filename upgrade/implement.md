@@ -64867,6 +64867,20 @@ readback, and broader provider profiles and grant scaling remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.json)
 
+<a id="ri-full-closure-p03-confirmation-checkpoint-bound-127"></a>
+**Phase 3 confirmation checkpoint byte admission on /127.** Steps
+12 and 15, and Phase 9 steps 41 and 45, cap serialized fields before
+validating a complete immutable checkpoint. The original empty and
+2,048-observation payloads match byte for byte and cold resume
+reconstructs the same tape. At the 64 KiB cap, the source now converts
+89 emissions, down from 2,048, and reduces traced peak allocation from
+10,829,562 to 291,666 bytes. The accepted large trace takes 1.23 s
+versus 1.09 s. All 60 source cases pass. Cleanup verifies 32 hashes
+and leaves zero scratch. Exact installed and wider live-provider
+gates remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.json)
+
 <a id="ri-full-closure-p04"></a>
 #### Phase 4 — RI-04 canonical economics, flow and FX
 

@@ -2,9 +2,10 @@
 
 from collections import deque
 from dataclasses import asdict, dataclass, replace
+from io import StringIO
 
 from quantbt.mode5.diagnostics.access import AccessPolicy, AccessWitness
-from quantbt.mode5.diagnostics.identity import digest
+from quantbt.mode5.diagnostics.identity import canonical, digest
 from quantbt.mode5.dossier.records import Record
 
 from .apf.contracts import EvidenceBudget, integer, text
@@ -216,15 +217,35 @@ class RegimeConfirmationSession:
         return RegimeAxisTapeV1(context, self._rule.identity, "ASOF_ELIGIBLE", reasons=tuple(self._reasons))
 
     def checkpoint(self):
-        snapshot = Record.of(dict(schema=_CHECKPOINT, rule_id=self._rule.identity,
+        fields = dict(schema=_CHECKPOINT, rule_id=self._rule.identity,
             rule_witness_id=self._rule_witness.identity, access_id=self._access.identity,
-            budget=asdict(self._budget), seen=sorted(self._seen.items()),
-            last=asdict(self._last) if self._last is not None else None,
-            pending=[asdict(row) for row in self._pending], output=[asdict(row) for row in self._output],
-            reasons=self._reasons))
-        if len(snapshot.payload.encode()) > self._budget.max_total_bytes:
-            raise ResourceLimit("confirmation checkpoint exceeds the evidence byte budget")
-        return snapshot
+            budget=asdict(self._budget), last=asdict(self._last) if self._last is not None else None)
+        arrays = dict(seen=self._seen.items(), pending=map(asdict, self._pending),
+                      output=map(asdict, self._output), reasons=self._reasons)
+        remaining = self._budget.max_total_bytes
+        with StringIO() as output:
+            def write(fragment):
+                nonlocal remaining
+                size = len(fragment) if fragment.isascii() else len(fragment.encode("utf-8"))
+                if size > remaining:
+                    raise ResourceLimit("confirmation checkpoint exceeds the evidence byte budget")
+                remaining -= size
+                output.write(fragment)
+
+            write("{")
+            for index, name in enumerate(sorted(fields.keys() | arrays.keys())):
+                write(("," if index else "") + canonical(name) + ":")
+                if name in arrays:
+                    write("[")
+                    rows = sorted(arrays[name]) if name == "seen" else arrays[name]
+                    for row_index, row in enumerate(rows):
+                        write(("," if row_index else "") + canonical(row))
+                    write("]")
+                else:
+                    write(canonical(fields[name]))
+            write("}")
+            payload = output.getvalue()
+        return Record(payload)
 
     @classmethod
     def resume(cls, checkpoint, *, expected_id, rule, rule_witness, access, budget=None):

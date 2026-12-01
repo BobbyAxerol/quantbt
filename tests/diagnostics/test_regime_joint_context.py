@@ -12,6 +12,9 @@ from quantbt.diagnostics import (
     RegimeConfirmationSession, RegimeConfirmationV1, build_quick_efficiency_tape,
 )
 from quantbt.diagnostics.apf import EvidenceError, export_evidence
+from quantbt.diagnostics.apf.contracts import EvidenceBudget
+from quantbt.diagnostics.apf.errors import ResourceLimit
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 from tests.diagnostics.test_quick_preflight import HOUR, account, inputs, state
 
@@ -65,6 +68,47 @@ def test_confirmation_one_shot_chunk_and_cold_checkpoint_are_identical():
         RegimeConfirmationSession.resume(checkpoint, expected_id=checkpoint.identity, **revised)
     with pytest.raises(EvidenceError, match="registered confirmation checkpoint"):
         RegimeConfirmationSession.resume(checkpoint, expected_id=RECIPE, **registration)
+
+
+def test_confirmation_checkpoint_caps_serialization_without_changing_state(monkeypatch):
+    from quantbt.diagnostics import regime_axis
+
+    raw, registration = provider_fixture()
+    recipe = raw.audit.data["rule_id"]
+    rows = raw.context.observations
+
+    def session(**options):
+        result = RegimeConfirmationSession(**(registration | options))
+        result.append(rows, source_recipe_id=recipe)
+        return result
+
+    original = session().checkpoint()
+    expected = original.data
+    expected["budget"]["max_total_bytes"] = len(original.payload.encode())
+    exact_bytes = len(canonical(expected).encode())
+    expected["budget"]["max_total_bytes"] = exact_bytes
+    exact = session(budget=EvidenceBudget(max_total_bytes=exact_bytes))
+    assert exact.checkpoint().payload == canonical(expected)
+    with pytest.raises(ResourceLimit, match="confirmation checkpoint exceeds"):
+        session(budget=EvidenceBudget(max_total_bytes=exact_bytes - 1)).checkpoint()
+
+    cap = len(canonical(expected["output"][:2]).encode()) - 1
+    limited = session(budget=EvidenceBudget(max_total_bytes=cap))
+    emitted = limited.tape().context.observations
+    visits = []
+    to_dict = regime_axis.asdict
+
+    def track(value):
+        if value in emitted:
+            visits.append(value.delivery_key)
+        return to_dict(value)
+
+    monkeypatch.setattr(regime_axis, "asdict", track)
+    with pytest.raises(ResourceLimit, match="confirmation checkpoint exceeds"):
+        limited.checkpoint()
+    assert visits == [row.delivery_key for row in emitted[:2]]
+    assert limited.tape().context.observations == emitted
+    assert limited.append(rows, source_recipe_id=recipe) == ()
 
 
 def test_stale_and_corrected_inputs_cannot_advance_original_checkpoint():
