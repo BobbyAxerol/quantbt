@@ -61888,9 +61888,10 @@ own decisions. [Budget and approval text](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_V
 
 **Journal and review.** Recheck Q121 and RI across files, symbols, clock/schema,
 population and rights before each phase, shared edit and commit. The proposal's
-checkpoint records the sealed Q121 `/121`, pending `/122` and RI installed
-readbacks, including the working-order handoff vs synthetic STP overlap and
-owner-specific tests. Report and commit each phase, then start the next approved
+checkpoint records Q121 `/123`, pending `/124` and RI's installed `/122`
+readback and `/123` custody gate. The conflict map links the Q121 action
+wire and Python lowering with OMA synthetic STP/campaign slots, plus
+the RI reader and plan/guide overlaps. Report and commit each phase, then start the next approved
 phase when its dependency passes. Preserve failed attempts, append JSON and Markdown
 receipts, and follow the [journal contract](#oma-journal-contract) and
 [cleanup gate](#oma-resource-cleanup).
@@ -61944,8 +61945,8 @@ physical accounts. Keep APF mixture and joint-account evidence distinct.
 inventory, pending hedge and remaining obligations at their own clocks. Separate matched
 ratio, accounting transaction and settlement finality.
 
-**Tests / Acceptance.** PAK-01…08, INT-03…08, COR-03/05/06/15, END-07/R1M-04/05 plus
-Q121 atomic, joint-risk, leg/carry and affected RI-09/10 controls.
+**Tests / Acceptance.** PAK-01…08, INT-03…08, COR-03/05/06/15, SDK-11/12,
+END-07/R1M-04/05 plus Q121 atomic, joint-risk, leg/carry and affected RI-09/10 controls.
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.
