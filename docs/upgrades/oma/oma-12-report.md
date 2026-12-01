@@ -1504,3 +1504,58 @@ mapping ingress, then successful expiry, funding and restore and RI/APF
 readback on the same approved artifacts. This evidence check was read-only.
 OMA retains the approved `/122` pin and the full exit awaits its remaining
 owner inputs.
+
+## Three-branch integration and release readiness
+
+RI has since resolved the original helper failure on the same `/145`
+installed artifacts. The terminal evidence at `b29d64d`, registered in
+`a4d7722`, gives `e76a513` 300 passing tests per installed role, 16
+expiry authority refusals per role, zero bare bypasses, and 10 sealed
+producer restores per role. It retains the initial failures and 29 open
+RI owner signoffs. This is the verified partial integration baseline.
+[RI terminal report](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-q121-145-native-lifecycle.md) ·
+[RI owner register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json)
+
+Q121 `/147 fdefea7` adds separately qualified expiry boundaries and later
+authorized expiry corrections. The producer records 783 passing direct
+wheel tests and independent sdist install and import. Its bare expiry
+ingress source blob is the same as `/145`, so the producer adoption
+decision is still open. Q121 has uncommitted edits beyond `/147`. The
+successor pin proposal uses the committed boundary. The broad native
+profiles, general outcome and restore, and Q121-16.7–16.8 remain open.
+[Q121 /147 owner report](../../../../../../docs/upgrades/q121-16/NATIVE_EXPIRY_CORRECTION_REPORT.md)
+
+The read-only three-way comparisons found zero text conflicts between
+`fdefea7` and `e76a513`, six between `fdefea7` and the full OMA runtime
+candidate `4b5be4d`, and eight between `fdefea7` and the OMA reporting tip
+`a79c3b4`. The full-candidate conflicts are order business rules, risk
+maintenance, execution types and native feedback. `dev a443138` is an
+ancestor of the Q121 and peer `/145` source tips. Git ancestry also
+confirms that the OMA and RI reporting tips do not contain their detached
+or isolated runtime candidates. The merge inputs need both runtime and
+reporting refs. This comparison did not create a successor commit.
+
+1. Obtain a single local integration approval naming the Q121 source,
+   the OMA runtime and reporting refs, and the RI reader source and evidence
+   refs. Use `e76a513` as the verified guard and integration reference.
+   Resolve financial producer and codec ownership first, then OMA policy
+   and feedback, then RI/APF reader contracts and the unified plan.
+2. On the exact integrated tree, build direct, sdist-derived and native
+   artifacts. Verify SDK defaults and typed refusals, rerun affected Q121,
+   OMA and RI economics and receipts, check expiry, funding, quota, margin,
+   compatible cold restore and rollback, and repeat matched performance
+   with measured resources. Carry earlier evidence only for the unchanged
+   contract and artifact scope it actually verifies.
+3. Record the certification decision by profile and apply the ten owner
+   closing tests. The old local review receipt still binds `4b5be4d`.
+   The new candidate gets its own integrated review. Certification for the
+   full scope remains dependent on the 23 OMA requirements, the open Q121
+   producer gates and the applicable RI signoffs.
+4. After exact-candidate approval, use the protected release sequence.
+   The RC uses the exact `dev` tip and TestPyPI consumer proof. The final
+   release uses the exact `main` tip, publishes native before core, and
+   verifies a clean public consumer. CI, merge, version and publication
+   retain their separate approval gates.
+
+[Goal and scope gates](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md) ·
+[Protected release procedure](../../../../../../docs/release_packaging.md)

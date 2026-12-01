@@ -63036,6 +63036,19 @@ missing harness helper. The peer expiry scope remains pending a rerun.
 [Owner scope, literal clocks and successor tests](../docs/upgrades/oma/oma-12-report.md#ri-slot-handoff-on-oma-122-and-q121-145-expiry-adoption) ·
 [Exact readback and hashes](../docs/upgrades/oma/oma-12-ri-slot-and-q121-145-readback.json)
 
+**Joint certification and release readiness.** RI's terminal `/145`
+receipt at `b29d64d` resolves the expiry runner issue and verifies 300
+cases, 16 authority refusals, zero bare bypasses and 10 sealed restores
+per wheel on `e76a513`. Q121 `/147 fdefea7` has scoped producer evidence.
+The read-only merge comparison with `/147` is text-clean for `e76a513`
+and has six source conflicts for full OMA candidate `4b5be4d`. Keep the
+Q121 expiry-guard adoption, RI signed native cash and remaining OMA,
+Q121 and RI owner gates open. The next decision is exact local successor
+approval, followed by affected integrated tests and artifact certification.
+Promote to `dev` for the approved RC only after that exit. The final
+`main` native-first release follows the protected release procedure.
+[Three-branch remaining work and release order](../docs/upgrades/oma/oma-12-report.md#three-branch-integration-and-release-readiness)
+
 RI handoff `c9739f8` confirms the pin and preserves the overlap across
 action authority, transport, receipt identity and restore. Q121
 `/135` and the approved `/122` share the original expiry ingress
