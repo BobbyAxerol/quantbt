@@ -1,0 +1,97 @@
+{
+  "schema": "quantbt.oma.sdk.public-route-matrix.v1",
+  "producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "phase": "OMA-11",
+  "rows": [
+    {
+      "guide": "OMA:END-01",
+      "public_route": "QuantBTEndpoint.pct_equity and QuantBTEndpoint.signal_notional with close targets",
+      "source_symbol": "src/quantbt/preparation/native_target_requests.py:prepare_direct_target_request",
+      "owner": "Q121 target execution and endpoint preparation",
+      "clock_capability": "Close target cadence. pct_equity and signal_notional retain distinct sizing and unchanged leverage semantics.",
+      "evidence": "Three-way sizing, funding, fees and positions agree for the matched native, Numba and independent target control.",
+      "exit_test": "tests/test_phase66_rust_target_vectorized.py::test_target_units_three_way_parity_with_independent_oracle_and_numba_production",
+      "gap": "Group 7. Qualify minute marks with unchanged target cadence and explicit full-risk contract.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-02",
+      "public_route": "QuantBTEndpoint.event_driven, event_lifecycle_v2_next_bar_close",
+      "source_symbol": "src/quantbt/core/execution_contract.py:ExecutionContract.event_lifecycle",
+      "owner": "Q121 event clock and native static runtime",
+      "clock_capability": "Legacy V2 effective-bar close under the original plan and distinct price basis.",
+      "evidence": "Literal 110 close versus 100 open oracle, and matched Python/native V2 economics on actual public admission.",
+      "exit_test": "tests/test_phase61_static_event_rust_primary.py::test_default_static_abi05_is_typed_no_legacy_session_and_matches_oracles",
+      "gap": "Group 7. Minute valuation on retained legacy facts needs its own producer and role evidence.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-03",
+      "public_route": "QuantBTEndpoint.event_driven, event_lifecycle_v3_next_open",
+      "source_symbol": "src/quantbt/core/execution_contract.py:ExecutionContract.event_lifecycle_v3_next_open",
+      "owner": "Q121 event contract registry and native static runtime",
+      "clock_capability": "V3 nominal next-open with actual prepared opens. Standalone next_open_v1 remains reserved for close-target ingress.",
+      "evidence": "Native capability matches the generated registry. Public V3 and prepared score agree on the qualified pair. The close-target control refuses the reserved timing.",
+      "exit_test": "tests/test_phase61_static_event_rust_primary.py::test_prepared_v3_score_requires_real_opens_and_matches_public_static_accounting",
+      "gap": "Group 7. Qualify lower-data availability and after-arrival behavior for each full minute route.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-04",
+      "public_route": "QuantBTEndpoint.intrabar_bracket_chronological and existing QuantBTEndpoint.intrabar_bracket",
+      "source_symbol": "src/quantbt/endpoint.py:QuantBTEndpoint.intrabar_bracket_chronological",
+      "owner": "Q121 bracket execution, OMA bracket scope and clock policy",
+      "clock_capability": "Named path model, trailing reference governed by the bracket contract, explicit terminal close policy.",
+      "evidence": "Positive resolved profile, terminal policy and typed refusals on the supported public factories. Scoped execution proof remains in OMA-07/08.",
+      "exit_test": "tests/q12116/test_ohlcv_entrypoints.py::test_bracket_selects_corrected_policy_without_forced_terminal_exit",
+      "gap": "Group 7. Run paired native/reference per-event entry, SL/TP and reversal with an eligible minute producer.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-05",
+      "public_route": "Existing prepared static event order path and qualified minute bundle",
+      "source_symbol": "src/quantbt/contracts/minute_resolution.py:resolve_minute_data",
+      "owner": "Q121 prepared command tape and OMA role/clock resolution",
+      "clock_capability": "Original prepared command order and calendar identity are bound. Minute bundle checks exact closed membership and revisions.",
+      "evidence": "Prepared command-order check and minute membership, asymmetric roles, DST and cutoff tests on the same /112 tuple.",
+      "exit_test": "tests/native_event/contract/test_phase52a_preparation.py::test_prepared_command_tape_matches_effective_command_order_and_plan",
+      "gap": "Group 7. Named parent-clock rebinding into the actual minute execution producer and carried orders across duplicates and revisions.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-06",
+      "public_route": "QuantBTEndpoint.backtest(feedback_policy=...) on the native account strategy route",
+      "source_symbol": "src/quantbt/backends/financial_stream_adapter.py:NativeFinancialStreamSessionV2",
+      "owner": "Q121 native execution and OMA publication policy",
+      "clock_capability": "Eligible received reports and sequential or sealed-batch policy are explicit. The active market phase is one-use.",
+      "evidence": "Sequential 10/6/0 versus sealed 0, preserved economics, no past-phase callback fill, and cold restore of pending reports on the finite native route.",
+      "exit_test": "tests/q12116/test_oma_feedback_publication.py::test_sealed_publication_checkpoint_keeps_pending_reports_and_binds_policy",
+      "gap": "Group 7. Bind actual full-minute producer, private phase and registered market roles per profile.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-07",
+      "public_route": "QuantBTEndpoint.event_driven(...).simulate(financial_request=..., outcome_plan=...)",
+      "source_symbol": "src/quantbt/backends/financial_replay_adapter.py:NativeFinancialReplayResult.closed_outcomes",
+      "owner": "Q121 native portfolio/package and official outcome owners",
+      "clock_capability": "One native account, terminal legs, original receipt frontier, auditable per-action readback.",
+      "evidence": "Shared cash contention, original package completion, blocked attribution from another package's inventory, fill/reject counts and signed per-action economics.",
+      "exit_test": "tests/q12116/test_financial_owned_spot_packages_native.py::test_capped_shared_account_keeps_rejected_package_in_authoritative_readback",
+      "gap": "Groups 4, 5 and 7. Exact venue finality, Original same-capital replay and full minute producer require their declared authority.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    },
+    {
+      "guide": "OMA:END-08",
+      "public_route": "QuantBTEndpoint.fill_replay(...).simulate and retained fixed_fact_valuation; APF DirectoryEvidenceSource",
+      "source_symbol": "src/quantbt/metrics/financial_fixed_valuation.py:fixed_fact_valuation",
+      "owner": "Q121 retained execution and metric authority, APF and RI readers",
+      "clock_capability": "Signed static audit and explicit sealed observation clocks. APF reads under catalog cutoff without invoking the engine.",
+      "evidence": "Fixed execution lineage under two grids, 25% sampled MDD and zero replay. Missing mark remains unavailable on the retained requested grid.",
+      "exit_test": "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay",
+      "gap": "Groups 7 and 10. Stream projection binding, integrated RI/API lineage and exact cross-reader checks.",
+      "status": "SCOPED_WITNESS_PASS_FULL_ROUTE_GAP_OPEN"
+    }
+  ],
+  "supplemental_receipt": "docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json",
+  "default_and_fixed_fact_receipt": "docs/upgrades/oma/oma-11-installed-sdk-112.json"
+}

@@ -71,3 +71,36 @@ directories and observed 240,316,416 additional free bytes. The per-route
 capability matrix, population and RI binding remain phase work.
 [Installed and measured receipt](oma-11-installed-sdk-112.json) ·
 [Runnable example and scope](oma-11-fixed-fact-example.md)
+
+## Public route and population checkpoint
+
+The source, direct wheel and sdist-built wheel each passed the same 69
+supplemental cases. The suite binds END-01…08 to the confirmed route,
+capability and remaining producer gap. It exercises public V2 close and
+V3 open on the exact native pair, reserved timing refusal, close-target
+sizing, bracket configuration, prepared command order, finite reactive
+publication and restore, scoped spot package outcomes and fixed-fact readback.
+[Public route matrix](oma-11-evidence/public_route_matrix.json)
+
+Across score, compact and audit, the literal shared account held 75,000 quote
+counts before filling. Two packages bought 25,000 lots and one package was
+rejected. Terminal cash was 49,998 quote and 25,000 base counts with zero hold.
+The public completion reader retained all three original package identities
+and the aggregate reject and fill counts at every retention level. Audit also
+carried the two one-count paid fees and a typed `PACKAGE_INTERNAL_CASH_LIMIT`
+receipt. Score and compact reported `OMITTED_BY_RETENTION` for those details.
+The first three failed assertions used a cap of 50,010 that did not cover the
+native split-fill fee bound. That run and its cleanup remain sealed. The
+corrected fixture checks the pre-fill reserve explicitly. The verified run
+used at most 465,580,032 bytes RSS. Host-reviewed cleanup restored
+139,649,024 observed free bytes and verified 54 protected files.
+[Three-role and cleanup receipt](oma-11-evidence/result_evidence_schema_delta.json)
+
+The RI source binding pins the authorized public opportunity reader, the
+original test roster for 20 revisions, three child orders and two fills,
+and the RI owner's separate `/122` reader receipt of 236 cases per role.
+The distinct APF directory archive route has passed on the OMA `/112` pair.
+The integrated reader must still exercise signed OMA output, role/cutoff
+and deny controls on the OMA-12 candidate. Original same-capital replay
+continues to require the registered authority from group 5.
+[RI and APF source binding](oma-11-evidence/ri_apf_binding_receipt.json)

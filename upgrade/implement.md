@@ -62252,6 +62252,19 @@ file reads and zero declared minute preparation calls.
 [Installed receipt](../docs/upgrades/oma/oma-11-installed-sdk-112.json) ·
 [Fixed-fact example](../docs/upgrades/oma/oma-11-fixed-fact-example.md)
 
+**Route and population checkpoint.** The same 69 supplemental tests passed
+on source, direct wheel and sdist-built wheel. All three retention levels
+preserve two fills, one reject, the native cash and inventory, and all three
+original package identities. Audit exposes the paid fees and rejection reason.
+The first fixture failure underestimated the split-fill fee hold and remains
+in the receipt. END-01…08 have source-to-route bindings and scoped evidence.
+The RI `/122` public reader and exact owner receipt are pinned for the OMA-12
+join. Full BAR1M, integrated reader/restore and representative WFO cost gates
+remain open with their owners.
+[Route matrix](../docs/upgrades/oma/oma-11-evidence/public_route_matrix.json) ·
+[Population and cleanup](../docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json) ·
+[RI/APF binding](../docs/upgrades/oma/oma-11-evidence/ri_apf_binding_receipt.json)
+
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss
 data stay visible.
