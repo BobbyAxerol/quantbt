@@ -1,0 +1,291 @@
+{
+  "baseline_shared_q121_paths": 21,
+  "candidate_shared_q121_paths": 26,
+  "cleanup": {
+    "after": {
+      "bytes": 11654828032,
+      "inodes": 5597173
+    },
+    "before": {
+      "bytes": 11654828032,
+      "inodes": 5597173
+    },
+    "scratch": 0
+  },
+  "holdout_looks": 0,
+  "merge_bases": {
+    "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+  },
+  "oma_delta_shared_q121_paths": [
+    "rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+    "rust/crates/quantbt-engine/src/account/carry/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/core/order_risk_observations.py"
+  ],
+  "oma_delta_shared_ri_paths": [],
+  "oma_isolated_source": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+  "oma_reporting": "e91b131260cde48a2b4124228a429f6dc38734fd",
+  "oma_source_delta": 37,
+  "original_reads": 0,
+  "original_scope_error": "d360c44b4409ebed9ed34fd9f2e071b8ff805103c08d25ca8dbaa97a4d5a09b7",
+  "paths_previewed": {
+    "rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "89824fbf9464bc4e317bd64e90e89dff273696de081fd7da57eae3f0dda084f3",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "9ab810865a40965e4f3a3c05b30acfe3bcd984794db354d0097c427c4bbfa8e9",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "49683a49a1a06dac4617c8e3d2603989adf8a6cc93258baf766b5d27f52d3cdc"
+      },
+      "preview_sha256": "e5ae2c10ef92f3343fa8182bff8591c34489f6eb754fd371843420a96194b826"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/financial.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "d9d2f872a199305c6106a07639a8fe786ab9bb4a053d38aea76c8d649ac1fb24",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "1c1a5ff390226a2576f533af3542a200e076545d8bd5d6d874513d7ae0346737",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "e96b41d95a76a529b1eb49d4b5d97e0eea05f279138bb760ec1b2fc058604d07"
+      },
+      "preview_sha256": "b85dc5431eb4c31a71feecadcfd22f7a61d97012001d871ab26cb55ccf3fe306"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "0c00ff8629cc543ae6af3786a8b6bb3119061f1469c10b1f7160545b8926ec12",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "703356c3a9cda2a8dbaa8dea52dcc25561b341ccfb95fd212dd4ab23aa965a54",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "b1950cefef57d690a67b19f6b96f55ada97f5dc9bb562b7bb3ea6c1604e8829b"
+      },
+      "preview_sha256": "2a0777e909f0df2d902a5efde158ee2457a4d30e94702eabc9c2a35b4d9d5e2a"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "056e88877b7ba731a411d6706befa1a39b62e35840a3fc2f4cbabe0f11c8c67d",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "1c727c9e1977b17bc4cc906e1064407dc01b9587bac8f33dca06f5189a89f8f0",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "6d0c6e80ea3664f4a3bb16a046adeeb2bac6b32c0572f2cc2c4b95482192f3e3"
+      },
+      "preview_sha256": "06244fc1e46ff6b524b9b10726cff890a59242747e65a4c1c48339bb50b73e75"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "560dc99d4ace339b91de73203494405f7220f8d0fc48f798fd2c6296283723a1",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "8f87e77ca3434b70a82ec2462a65297942d86107c391aa11707ac1b0c7c4d1b3",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "99542af2bd1c32faccb0de59b71ec355e9833a89b8ee9b5a50d1a18d75d4d015"
+      },
+      "preview_sha256": "def51fab48a0809e4e009d0e7c23399add91d11b28c8af3776eed56569ab4eb2"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "035895480ced8bd416050426a449b444ad3809c29d992f8cc67567687c1b5e31",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "20df027491166c8bc677150a19e10765c896dbfeb454b0cae0725dd362c91363",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "04e2d5505a6ec0816568921e62bb87efc4c39a23ecc529742bbc645d99da2cf1"
+      },
+      "preview_sha256": "75e85a99d0346d426d3bcefe43da34490c051ae1df8facda3ee95d18067679a4"
+    },
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "a2927965eee9f1c9c05098d5822ca975d56063ea9c22e3d98e3790efd4f17404",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "770d44aca50b6d898c29fb40f91adfcba861bf914967aa3f9acb23cc8435e246",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "6943147491407223a2ad286bacdaec147ac2d2b631345ad9c9534b8dab2f9170"
+      },
+      "preview_sha256": "088d6cfbff8b02cc7ac8bc584d90d010310a12d0da958f5f5b69fe5845ddf380"
+    },
+    "rust/native_event/src/financial_transport.rs": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "65a49343c8093982ac32a387e7437d29286a3e023340c05eb965242bb0e3ffb5",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "778e3a35f839b80725a047d307c51d8d80b65248843ff6210f16ecba35434873",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "b5b741989eb549630d02faa639fe78a603e46dd46ee8180d30305210f9363c3b"
+      },
+      "preview_sha256": "b5ff69956123d7f69c504aa748dc7b3848ec2d8a25c9ff72dda8dac06097f843"
+    },
+    "src/quantbt/core/financial_transport.py": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "f2e4b1a47eb93ab09c8d4638e49bf9085a4f2881927c7d577514088a3d0074f6",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "e371044a9ff6425aeb5f1798371f7cab9cdf112ef3f50e1d4a140c99886339f0",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "ad93afd747e7689f0e63b29f7ac2640f6f430f880d0d2a04ff8333fb43218072"
+      },
+      "preview_sha256": "1f721da0c9ecb351428ea9b4774a63b81fe17fd8c049dc3b47234993f64b211c"
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "conflict_hunks": 0,
+      "pinned": {
+        "b614801cd829cb27402ee0cbcc71c304bff187bd": "66a3c77744d6114e027f7949ce607dff595498398d1860917421a76fbdcea41e",
+        "f7544eba4de93e6f1af904c4fb24bb771e68f2ca": "673a4cf2a3f7df84c21e9260d14f63df63a679e38c5c8d26ecadc5c676dc63d6",
+        "fd80034017df2cdc9c6a6cc721689429118810aa": "3f1198a6ced51868e2eb1d5785914abe9c9b6aae5fbd242664ce45601dc52af3"
+      },
+      "preview_sha256": "20122c67b7c51fce9240122dea437f79088962afc59920c2ddad0d3f2ea3f784"
+    }
+  },
+  "previous_oma_candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "q121": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+  "q121_at_check": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+  "q121_working_paths": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs",
+    "src/quantbt/core/financial_imported_order_receipts.py",
+    "tests/q12116/test_predeclared_report_lineage_handoff.py",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+    "upgrade/implement.md"
+  ],
+  "release_ready": false,
+  "ri": "fde0189557587dff98b23d639d29457efa9a4f9e",
+  "source_bindings": {
+    "OMA": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/borrow_quota.rs": {
+        "match_lines": {
+          "fn order_quota_available(": [
+            231
+          ],
+          "fn order_quota_reservation(": [
+            201
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe"
+      },
+      "rust/crates/quantbt-engine/src/account/risk/tiered.rs": {
+        "match_lines": {
+          "fn maintenance(": [
+            51
+          ],
+          "fn validate(": [
+            6
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e"
+      },
+      "rust/native_event/src/financial_transport.rs": {
+        "match_lines": {
+          "financial_order_quota_borrow_v1": [
+            47
+          ],
+          "financial_tiered_maintenance_v1": [
+            46
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "65a49343c8093982ac32a387e7437d29286a3e023340c05eb965242bb0e3ffb5"
+      },
+      "src/quantbt/adapters/venue_margin_policy.py": {
+        "match_lines": {
+          "maintenance": [
+            59,
+            60,
+            64,
+            70,
+            73,
+            75,
+            82,
+            85,
+            87
+          ],
+          "order_quota": [
+            113
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "2a45a40341eb985f29a2fe370ab78a403abe7c2123ea15d0b863f889bd868070"
+      },
+      "src/quantbt/core/financial_replay.py": {
+        "match_lines": {
+          "order_quota_capabilities": [
+            146,
+            151
+          ],
+          "required_tiered_maintenance_capabilities": [
+            147,
+            150
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "ab355700d8dc67fa3b6ff7428d11eb10962f831ee37c35006be22be4d7d17078"
+      },
+      "src/quantbt/core/financial_transport.py": {
+        "match_lines": {
+          "ORDER_QUOTA_CAPABILITY": [
+            93
+          ],
+          "def _required_capabilities": [
+            179
+          ]
+        },
+        "revision": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "sha256": "f2e4b1a47eb93ab09c8d4638e49bf9085a4f2881927c7d577514088a3d0074f6"
+      }
+    },
+    "Q121": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "match_lines": {
+          "WorkingOrderHandoffV1": [
+            41,
+            356,
+            367,
+            380,
+            407
+          ],
+          "validate_new_market_and_reports": [
+            116
+          ]
+        },
+        "revision": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+        "sha256": "635cb991ec51c9a0da96cfe31af3cdb0a0157f342e0765199bcba58f2c336db5"
+      },
+      "rust/native_event/src/feedback_financial/stream.rs": {
+        "match_lines": {
+          "fn policy_identity(": [
+            30
+          ]
+        },
+        "revision": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+        "sha256": "c89155bffb3918830bf060b1da723b683f059d082a50fef04f3998b737c2de47"
+      },
+      "src/quantbt/core/financial_imported_order_receipts.py": {
+        "match_lines": {
+          "def feedback_digest": [
+            20
+          ],
+          "def validate_pending_order_receipts": [
+            140
+          ]
+        },
+        "revision": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+        "sha256": "baf29466cab9fd85bc82d2a868c458c840e6cf42b16593bbac78146d2be77540"
+      }
+    },
+    "RI": {
+      "src/quantbt/diagnostics/apf/normalization.py": {
+        "match_lines": {
+          "native_equity=point[\"equity\"]": [
+            289
+          ],
+          "point[\"available_at_ns\"] > plan.asof_ns": [
+            198
+          ]
+        },
+        "revision": "fde0189557587dff98b23d639d29457efa9a4f9e",
+        "sha256": "4998cc8cd5fc86ecdfd19e2239c6891da7ce660f6d1ab2ff860841c3badaf174"
+      }
+    }
+  },
+  "status": "READ_ONLY_SOURCE_OVERLAP_REVIEW_RUNTIME_OPEN",
+  "venue_policy_runtime_join_open": true,
+  "verification_inputs": {
+    "admission.md": "deb92e1184f9b7a64073c66bc0330866ba76db5f7a1fab8345303ca57977d4ef",
+    "verified.json": "3ad1d3c9b24b69aeb5dac8e52a6e7adbaf8c2a64a54edb7effe0bf97481ca58f",
+    "verify-combined.log": "6b318f80178f33f74ee6d0c810a51c15caed0e7a4d105d9b066a1f2169028008",
+    "verify-combined.py": "e61b71edb6545d20cc8a6d1b99afbbcc1e0e19f05fa8946555b052a082c649d1",
+    "verify.log": "d360c44b4409ebed9ed34fd9f2e071b8ff805103c08d25ca8dbaa97a4d5a09b7",
+    "verify.py": "85c43c613c84b255b52e25a42b71ede1a36d365f5bed1bf10a4c97a54fccbb06"
+  }
+}

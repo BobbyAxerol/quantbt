@@ -1,0 +1,304 @@
+{
+  "accepted_scope_complete": true,
+  "baseline": {
+    "overlap": "Independent unified plan hunks. Pending Q121 live risk and bracket-protection concern execution. Detached follow-up owns WFO capture. RI owns archived QMS origin/decision readback and the shared RI catalog boundary. Integrate the accepted Q121 base first and rerun affected gates.",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "q121_detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "q121_parallel_at_review": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+    "ri": "88db4989d3114704b39dfa07755af6d45aff3b6d",
+    "source_sha256": {
+      "examples/ri_forward_origin.py": "9e510e87367df51bfdc25887039870ba98ce6292347d5a3a5204ef223a4f6e09",
+      "src/quantbt/diagnostics/__init__.py": "e46f0ed5ddbcab2dd58b38533041c646915e92666ef115c134f42a7c10fff88b",
+      "src/quantbt/diagnostics/decisions/__init__.py": "ba0795594c23e6a6cf5f25f34d40710a8fede815a02a33f0837664c881fae2f5",
+      "src/quantbt/diagnostics/decisions/contracts.py": "bdff03f1a774267d62e76f9c96b3117c3f91252cf19c4b1b2cd1abad81e9f3e0",
+      "src/quantbt/diagnostics/decisions/forward_evidence.py": "96a6394f0a792a3ab04a99ed5dfb844fa03791e76970fa8f579d1587db39aa4c",
+      "src/quantbt/diagnostics/decisions/report.py": "e12e8991d7d367d6833be067ace5c57a527986a2877868a2c61b92afc3a822e7",
+      "src/quantbt/diagnostics/regime_catalog.py": "7c3d709f4627ae3de785b01de3318541c6b4ad84d7617218b0acc11dac8cd86d",
+      "src/quantbt/diagnostics/regime_trial_evidence.py": "0f88f389556b6575dac787180ebd343c6672c987ff37371c8723d3c084f22a6e",
+      "src/quantbt/mode5/dossier/evidence.py": "ebe30e071be267e055c7883ac6195f8cfe7877a27bae4275b9c79915c6c22eb1",
+      "src/quantbt/optimization/meta_selection/artifacts.py": "e171631931f74df341b30f78d95e0a34bcd0656713ac29daf1f14e27f27ab4bf",
+      "src/quantbt/optimization/meta_selection/history.py": "f14de2e18c84c58859acb28aa74d515a2644d2140dd25808215255ba5c0f8071",
+      "src/quantbt/optimization/meta_selection/persistence.py": "01b65133756761b454873f4aeb724f19b251c4109a794e1df3f3c55c41f0a6b8",
+      "src/quantbt/optimization/meta_selection/records.py": "4ea85cb7aafe1691982f9515a7509327e21afa0938222a6210a878f9e5402e31",
+      "tests/diagnostics/test_forward_evidence.py": "288708dac0d0bedb38116ca00c4126e189058bfd1f608c645821a8c79fa6856e"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 7665074176,
+      "free_inodes": 5624973
+    },
+    "allocated_scratch_bytes": 3379200,
+    "before": {
+      "free_bytes": 7661690880,
+      "free_inodes": 5624691
+    },
+    "event": "CUSTODY",
+    "host_process_entries_reviewed": 170,
+    "observed_free_delta": 3383296,
+    "protected_paths_rechecked_twice": 82,
+    "remaining_scratch_bytes": 0,
+    "removed": {
+      "directories": 91,
+      "files": 152,
+      "links": 38
+    },
+    "retained_lane_bytes": 28017,
+    "status": "PASS",
+    "utc": "2026-11-27T23:10:25.397063+00:00"
+  },
+  "contract": {
+    "cutoff": "Original QMS publication chronology and same-clock event ordering.",
+    "entry": "quantbt.diagnostics.ResearchDecisionReport.qualify_forward_origin",
+    "known_blockers": [
+      "FORWARD_RESPONSE_EVIDENCE_REQUIRED",
+      "MATCHED_FULL_POLICY_OUTCOMES_REQUIRED"
+    ],
+    "schema": "quantbt.ri.forward_origin_preflight.v1",
+    "scope": "Single Mode 4 retained same-task forward diagnostic pair, native anchor versus proposed or applied evaluation.",
+    "source_binding": "Separate pre-cutoff comparator registration and sealed QMS decision/revision content under exact current source, role and clock grants."
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "FWD-03",
+        "FWD-05",
+        "FWD-08",
+        "FWD-09",
+        "FWD-12",
+        "V11-24",
+        "V11-25",
+        "V12-13",
+        "V12-16",
+        "V12-29"
+      ],
+      "scope": "Exact origin and fixed window, decision clocks, role/grants, label and revision readiness, paired identities and unavailable/failed labels. Full purge, activation, outcome and fitting gates stay open.",
+      "status": "EVIDENCE_SCOPE_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "FWD-01",
+        "FWD-02",
+        "FWD-04",
+        "FWD-06",
+        "FWD-07",
+        "FWD-10",
+        "FWD-11",
+        "V12-21",
+        "V12-22",
+        "V12-24",
+        "V12-25",
+        "V12-26",
+        "V12-42",
+        "V12-43",
+        "V12-45",
+        "V12-62"
+      ],
+      "scope": "Forward relative response, matched actual arms and costs, independent confirmation, group purge/embargo, inference, sensitivity and actual activation.",
+      "status": "OPEN_OUTSIDE_APPROVED_SLICE"
+    }
+  ],
+  "full_ri07_track_complete": false,
+  "next_decisions": [
+    "Accept RI-07 evidence qualification",
+    "Separately approve initial RI-08 read-only Mode 4/5 integration inventory"
+  ],
+  "open_items": [
+    {
+      "disposition": "Qualify the original complete population and authorized masks before statistical use.",
+      "gap": "Origin-group target interval purge, embargo and independent confirmation",
+      "owner": "RI-07/QMS"
+    },
+    {
+      "disposition": "Register comparable outcomes and the accepted evaluation route separately.",
+      "gap": "Actual matched policy arms, migration, activation and costs, response estimators and controls",
+      "owner": "RI-07/08 and evaluators"
+    },
+    {
+      "disposition": "Retain the discrepancy and verify the exact accepted base and later artifacts.",
+      "gap": "Historical exact source pin, installed and integrated-base proof",
+      "owner": "Q121/RI-12"
+    }
+  ],
+  "owner_review": "PENDING",
+  "phase_id": "RI-07",
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 16777216,
+      "rss_bytes": 1073741824,
+      "scratch_bytes": 117440512,
+      "timeout_seconds": 120,
+      "workers": 1
+    },
+    "max_command_rss_kib": 208936
+  },
+  "ri06_evidence_owner_acceptance": "APPROVED_COMPLETE",
+  "schema": "quantbt.ri.phase_report.v1",
+  "slice": "EVIDENCE_QUALIFICATION",
+  "status": "EVIDENCE_SCOPE_REVIEW_READY",
+  "verification": {
+    "admitted_source_regressions": 386,
+    "builds": 0,
+    "canonical_source_layout": "PASS",
+    "commands": {
+      "docs-close-v1": {
+        "exit_code": 0,
+        "log_sha256": "e2d04b0314226438abf92f14ff056877eff347a3c8407bc4f1422882ce74f78e",
+        "max_rss_kib": 36696,
+        "wall_seconds": 0.94
+      },
+      "evidence-source-v1": {
+        "exit_code": 0,
+        "log_sha256": "7e2a3395b10fd86037a2fd4eae35e8fab38d48779cd348ad043ebc60a7a9d98e",
+        "max_rss_kib": 188676,
+        "passed": 26,
+        "wall_seconds": 4.08
+      },
+      "inherited-source-pin-v1": {
+        "exit_code": 0,
+        "log_sha256": "fa272878563e2dbbe051b624c5c5a87b99f1a19993c14c2bbce6808ec7ee472f",
+        "max_rss_kib": 40040,
+        "wall_seconds": 0.19
+      },
+      "owner-source-v1": {
+        "exit_code": 1,
+        "failed": 1,
+        "log_sha256": "6810ac3b88cee3f1487846d8031e67f7f8ffd34d03a6c1dfa5fe69b37e2b09d2",
+        "max_rss_kib": 208936,
+        "passed": 386,
+        "wall_seconds": 35.57,
+        "xfailed": 1
+      },
+      "owner-source-v2": {
+        "deselected": 1,
+        "exit_code": 0,
+        "log_sha256": "b021250d5e44616b37c09eead13b958df94833cc684aa5f060c784e20781afea",
+        "max_rss_kib": 198896,
+        "passed": 386,
+        "wall_seconds": 37.26,
+        "xfailed": 1
+      },
+      "retained-preflight-v1": {
+        "exit_code": 0,
+        "log_sha256": "f38d421c48c1ca75840a0e5941f25aef3485b7593bf38dd117f2d7d886b8c196",
+        "max_rss_kib": 166864,
+        "wall_seconds": 2.03
+      },
+      "source-layout-v1": {
+        "exit_code": 0,
+        "log_sha256": "f4c3e33fbc1ef940725d090282ec96d39e4b92d056fdadf50c2a780969d0d6c6",
+        "max_rss_kib": 159476,
+        "wall_seconds": 2.14
+      }
+    },
+    "documentation_links": "PASS",
+    "excluded_historical_guard": "test_current_endpoint_and_result_accessors_match_reviewed_q121_source",
+    "existing_strict_xfail": "test_cau10_target_interval_purge_gap",
+    "financial_executions": 0,
+    "inherited_guard_evidence": {
+      "historical_profile_commit": "952c0dd05feb0a1a69db15c7b2231021a74aa7a0",
+      "paths": {
+        "src/quantbt/core/results.py": {
+          "actual_matches_ri_and_q121_base": true,
+          "actual_sha256": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+          "existing_accessors": 4,
+          "historical_expected_sha256": "0637e164d32ea303da22e07a2a609a810e8cad6834eacc1ec3fee002686588d5",
+          "matching_historical_profile": false
+        },
+        "src/quantbt/core/types.py": {
+          "actual_matches_ri_and_q121_base": true,
+          "actual_sha256": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+          "existing_accessors": 1,
+          "historical_expected_sha256": "76c162a779a00f7ef2d0fbb6b8b68b8af820212eb3a824b9bfc64122f74f12e1",
+          "matching_historical_profile": false
+        },
+        "src/quantbt/endpoint.py": {
+          "actual_matches_ri_and_q121_base": true,
+          "actual_sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+          "existing_accessors": 1,
+          "historical_expected_sha256": "d828d609cfbee9dc22a963a3a023a85455adbdf3151596e729ca4a6d2fdc0c96",
+          "matching_historical_profile": false
+        }
+      },
+      "profile_sha256": "a0bff182c4af46c49112e9819e34683052e711cffd86db3769657532c76d80e3",
+      "receipt_sha256": "734bfadc30dec61ce43717e428b416631951e1acba00a3ee0242f5727e65fa0f",
+      "schema": "quantbt.ri.q121_baseline_drift.v1"
+    },
+    "new_fits": 0,
+    "new_installed_proofs": 0,
+    "new_trial_evaluations": 0,
+    "private_alphas": 0,
+    "remote_actions": 0,
+    "retained_control": {
+      "comparison": {
+        "anchor": {
+          "candidate_id": "candidate-0-0",
+          "evaluation_id": "evaluation-0-0",
+          "label_available_ns": 1617235200000000000,
+          "nominal_maturity_ns": 1617235200000000000,
+          "observation_id": "b03186657ee659edf6b78701d8bd61974b723a000882ef349735020d5074a1b5",
+          "output_ref": "forward-0-0",
+          "publication_order": null,
+          "reason": null,
+          "status": "VALID"
+        },
+        "blockers": [],
+        "challenger": {
+          "candidate_id": "candidate-0-1",
+          "evaluation_id": "evaluation-0-1",
+          "label_available_ns": 1617235200000000000,
+          "nominal_maturity_ns": 1617235200000000000,
+          "observation_id": "580e0e1f4dcea38513444c045252f26a9a791f6b6d293ee7f37e59f8df02f54a",
+          "output_ref": "forward-0-1",
+          "publication_order": null,
+          "reason": null,
+          "status": "VALID"
+        },
+        "challenger_role": "PROPOSED",
+        "economics_id": "synthetic-economics",
+        "metric_contract_id": "synthetic-raw-sharpe",
+        "scope": "SAME_TASK_FORWARD_WINDOW",
+        "status": "MATCHED_RETAINED_LABELS"
+      },
+      "origin": "public repository synthetic Mode 4 original-record fixture",
+      "origin_clocks": {
+        "clock_mode": "historical_replay",
+        "family_id": "f4994bb36f0b89dc27e5a595da7a384384b61d89539ad975346d9daa6fff904b",
+        "first_forward_action_ns": 1609459200000000000,
+        "fold_id": "0",
+        "forward_start_ns": 1609459200000000000,
+        "forward_stop_ns": 1617231600000000001,
+        "information_cutoff_ns": 1609455600000000000,
+        "origin_ns": 1609455600000000000,
+        "task_id": "8005ffaea2fc1b7189ff94a75b3a1b7ce9d1193a27a95b75ee81a1c91dfa8c3d"
+      },
+      "preflight_sha256": "89e51e017f0d3b00ac724be7a0b0d206fc2235446f6547bf26a7db387163be5d",
+      "producer_source_sha256": {
+        "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678"
+      },
+      "readback": "PASS",
+      "sealed_artifact_sha256": {
+        "evidence.json": "0583f3b37898f234325aea5c1325101e3778066842cd2cf79863807c3377f693",
+        "preflight.json": "89e51e017f0d3b00ac724be7a0b0d206fc2235446f6547bf26a7db387163be5d",
+        "qms-decision.json": "597353531818ca826dbadf136e97bae64c0e5330f2e95fbe13a44e9399caa31c",
+        "qms-revision.json": "34899f1d443a9721c60c8f549e050677ccdc18c492bdb80cb524eab8424399c2",
+        "registration.json": "a51d5a6ffcf37f956db572c5faa43f8a6aec83fc7319c59c340f29801db8d7d5"
+      },
+      "vintage": {
+        "applied_evaluation_id": "evaluation-0-1",
+        "decision_id": "70457b1158e4c8381aef98b3f6ef742caea65e67e0d412ef2cc1eefbc84c5d13",
+        "decision_information_as_of_ns": 1609455600000000000,
+        "decision_ready_ns": 1609455610000000000,
+        "decision_sealed_ns": 1609455610000000000,
+        "parent_revision_id": null,
+        "proposed_evaluation_id": "evaluation-0-1",
+        "publication_order": null,
+        "revision_available_ns": 1617235200000000000,
+        "revision_id": "8114f5416c5b925d09d48a738bb734be43ab5cfc4c1147767b1f417c006835bd"
+      }
+    },
+    "scoped_source_cases": 26
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "quantbt.ri.next_local_recovery_receipt.v1",
+  "phase": "ri-next-local-p06-recovery-cohorts",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T21:25:21.297942+00:00",
+  "steps": [
+    {
+      "step": 26,
+      "status": "SCOPED_PASS",
+      "observed": "One clocked age cohort plus exact V5 archive; distinct price and cash targets registered."
+    },
+    {
+      "step": 27,
+      "status": "SCOPED_PASS",
+      "observed": "Age 8 on durations 1 and 9 leaves residual 1; empty, sparse, unknown onset, and censored cases are distinct."
+    },
+    {
+      "step": 28,
+      "status": "SCOPED_PASS",
+      "observed": "Reproduced the sealed native report with recovery, competing exit, right-censor and excluded rows retained."
+    },
+    {
+      "step": 29,
+      "status": "SCOPED_PASS",
+      "observed": "Price at 31 and cost-adjusted cash at 33 on the independent control. Tied stop wins in the campaign cash path."
+    },
+    {
+      "step": 30,
+      "status": "SCOPED_PASS",
+      "observed": "Native and synthetic output retains complete roster, evidence, bounds, uncertainty and unqualified excursions."
+    }
+  ],
+  "approval": {
+    "local": "APPROVED",
+    "further_local": false,
+    "phase_7": "ADVANCE_APPROVED",
+    "separate": [
+      "new financial replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "e7efc25b5c089ae6f521e186333f0fd2720dc05d",
+    "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+    "source": "456e8d4fc0196cdc3c121126a9773ad17f1e924d",
+    "tree": "93408c5d86ed3a4a7636b224c2933cd8c229517e",
+    "source_pack": {
+      "sha256": "9309745c3c14c8b10bcb9f0df4667d12f70cd5b94f5e3ceaf2a92ff95abfa224",
+      "bytes": 1419869,
+      "candidate_commit": "456e8d4fc0196cdc3c121126a9773ad17f1e924d",
+      "candidate_tree": "93408c5d86ed3a4a7636b224c2933cd8c229517e",
+      "exact_parents": [
+        "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+        "e7efc25b5c089ae6f521e186333f0fd2720dc05d"
+      ]
+    }
+  },
+  "parallel": {
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/exit-custody.json",
+      "sha256": "902cf67c0e95b2ec9664c1991d2b2f66e7b7a36e7ac3acd779932b2445532217"
+    },
+    "shared_path": "upgrade/implement.md",
+    "hunks": "DISJOINT",
+    "owner": {
+      "Q121": "Native exit and account marks",
+      "RI": "Cohort, clock and recovery report"
+    },
+    "in_flight": {
+      "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_ADMISSION.md",
+      "sha256": "9c050bb4a9ef7302d4146bdc27ee1b8f57e7422788a5058cca29a2e4aa6fc5fd"
+    },
+    "order": "Q121 terminal /61 first, followed by RI source and exact cold readback.",
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/admission.json",
+    "sha256": "5c416461c8723a6383e773ea5cea8d57ecfdb82b4b281998448fe6af811481c7"
+  },
+  "verification": {
+    "source_tests": 29,
+    "test_log": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/logs/source-tests-final.log",
+      "sha256": "8ca363ae3bc18f69f4d594190d2e6b6eb359c342ca2ab0084e9c809cb8b62cbf"
+    },
+    "scope": "EXACT_SOURCE_AND_RETAINED_NATIVE_ARCHIVE",
+    "installed_status": "CARRY_TO_FINAL_PACKAGE_QUALIFICATION",
+    "cold": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/retained-control/source-recovery.json",
+      "sha256": "556a8369a7ed49177515d253be8b0a8e82e1ca20a46de065398adb1e3da32e5c"
+    },
+    "control_registration": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/retained-control/control-registration.json",
+      "sha256": "b74bdb5322d2b162ae933dbb5e0115ff396a548ca7e57383cf3ec03cae37525c"
+    },
+    "failed_collection": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/logs/source-tests.log",
+      "sha256": "19bf305454eb6ba778dbd6fb9f3071faf9bc19d117945c74ce106249ca95a978"
+    },
+    "exact_supporting_fixture": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/retained-control/fixture-export.json",
+      "sha256": "a1b89c606debe831cef7130176dc3117d4f6e1187f3a212d18f54deb19b7e58a"
+    },
+    "original": {
+      "report": "1744ce22f1aff37eabc75971ec3f14fc7d50fdcec4333739647e39dfbfe54145",
+      "coverage": {
+        "COMPETING_NATIVE_EXIT": 1,
+        "OVERLAP_EXCLUDED": 1,
+        "RECOVERED": 1,
+        "RIGHT_CENSORED": 1,
+        "STATE_NOT_CONFIRMED_AT_BOUNDARY": 1
+      },
+      "bounds": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "terminal_fill": "native-fill-9",
+      "duration_ns": 28800000000000
+    },
+    "synthetic": {
+      "age_ns": 8,
+      "remaining_ns": 1,
+      "price_at": 31,
+      "cash_at": 33,
+      "bounds": [
+        0.25,
+        0.75
+      ]
+    },
+    "replay_calls": 0,
+    "optimizer_calls": 0,
+    "holdout_looks": 0
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-05/next-local-recovery-01/attempt-001/custody.json",
+      "sha256": "c9f139d247769d11f30387fdfefd748a3ccbf1968903eb21c982f5b2bd33a8e8"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5440516096,
+      "inodes": 5556790
+    },
+    "observed_free_bytes": 37986304,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 63,
+    "retained_bytes": 1661024
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-03",
+        "RI-05"
+      ],
+      "status": "OPEN",
+      "item": "Richer age estimation and qualified excursion sampling."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "strategy owners"
+      ],
+      "status": "OPEN",
+      "item": "Matched original campaign prices, cost-adjusted cash and continuous excursions for wider use."
+    },
+    {
+      "owner": [
+        "RI-12"
+      ],
+      "status": "OPEN",
+      "item": "Installed regression for the new recovery path during package qualification."
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p07-risk-and-slots"
+}

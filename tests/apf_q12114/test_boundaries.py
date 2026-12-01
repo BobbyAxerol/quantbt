@@ -81,6 +81,21 @@ def test_paired_block_indices_share_shocks_and_do_not_wrap_or_scramble_inside_bl
     assert contrast_intervals(shock,shock,recipe,family_size=6,work_cache=cache)==ci
 
 
+def test_paired_indices_keep_only_the_requested_part_of_the_final_block():
+    options, _ = study()
+    recipe = replace(options["analysis_recipe"], block_size=5, draws=7)
+    observations = 11
+    starts = np.random.default_rng(recipe.seed).integers(0, 7, size=(7, 3))
+    expected = [[*range(first, first + 5), *range(second, second + 5), third]
+                for first, second, third in starts]
+
+    indices = paired_indices(observations, recipe)
+
+    np.testing.assert_array_equal(indices, expected)
+    assert indices.flags.owndata
+    assert indices.nbytes == recipe.draws * observations * np.dtype(np.int64).itemsize
+
+
 def test_materiality_is_not_a_demand_for_every_period_to_be_profitable():
     options,_ = study()
     x = np.tile([-.02,.021],128)

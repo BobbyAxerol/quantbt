@@ -7,6 +7,29 @@
 - After each coherent change is implemented and verified, create a commit immediately.
 - Preserve unrelated dirty changes; do not revert or include them without explicit user approval.
 
+## Parallel Upgrades And Phase Review
+
+- When upgrades run in parallel, check Git and the handoff of each relevant
+  branch before editing a shared area, syncing the base, or committing. Check
+  overlapping files, symbols, and contracts even when the changes live in
+  different files. Record the checkpoint and overlap in the plan or phase
+  report, agree on who owns the change and the integration order, and rerun
+  affected tests on the synchronized base. Continue independent work within
+  its approved scope. Use the [Q121, RI and OMA handoff](upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+  for the three-worktree check and conflict resolution procedure.
+- If a detailed guide differs from the codebase, document the actual source
+  and behavior, explain the mismatch, and propose a binding or adaptation that
+  meets the guide's objective. Reuse an equivalent existing contract when
+  verified. Bring changes to approved scope, semantics, defaults, or acceptance
+  criteria to the owner before implementing them.
+- At each phase review, state whether the phase is complete against its
+  approved exit gates and cite actual verification. List remaining technical
+  debt and evidence or coverage gaps, or explicitly record when none were
+  found. Give each open item's impact, owner, and disposition. State what
+  decisions or approvals are needed for the current phase and whether the
+  next phase is ready and being submitted for approval. Start the next phase
+  only with explicit owner approval for that phase.
+
 ## Build And Test Cleanup
 
 - Every build/test phase must include a disk budget and an explicit cleanup

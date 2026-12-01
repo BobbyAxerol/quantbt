@@ -55,6 +55,8 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_product_claim_correction_batch_v1",
     "order_raw_correction_authority_v1",
     "financial_risk_v1",
+    "financial_tiered_maintenance_v1",
+    "financial_order_quota_borrow_v1",
     "order_execution_v1",
     "order_recorded_reports_v1",
     "order_recorded_limit_and_reduce_integrity_v1",

@@ -1,0 +1,150 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 13131489280,
+      "inodes": 5617503
+    },
+    "before": {
+      "bytes": 13104701440,
+      "inodes": 5616418
+    },
+    "green": 60,
+    "host_processes": 171,
+    "observed_reclaimed_bytes": 26787840,
+    "protected": {
+      "src/quantbt/diagnostics/apf/exports.py": "f2acab49975b6a626daf1e3efa6882de6e77b656be8d8aa095dab7dcb43923e5",
+      "src/quantbt/diagnostics/apf/safe_io.py": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d",
+      "tests/diagnostics/test_quick_dossier.py": "de2045ac45b4a3c35c65071edfe7c7e31f4fd75aa1778991a09bcb087f4a123a",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/admission.md": "3aff30a67d3f9fd4cc9d8747e96c083c393ae266ddca40f5d1c47526942d778e",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/baseline-source.json": "edc2b0d85afb881587683d1ba719a22b0927a87b353658cd300571c815fc7b5a",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-1.json": "4bb5368a408e322426610182d61051e7fa22e4d07200c380eecafea7464df541",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-2.json": "90a247e92ebdc0016a69908fe79b9106e2400200ffee46045cde0331f59c9d94",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-3.json": "e1e6445c04af613cf88862781bc30576a098fc774a2b48c891930e4ba6449ab8",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/cleanup.py": "02b1369eefb8affaa88cd4f159514e21bd327d9c5d6cc09fd892f4863b0e2039",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/fixture.json": "e76ea5f3060f795140c9f740c2b0db1c00cb2ed7caa9e1c805076d40d7c5fa12",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/probe.py": "0fcc9f1f5771fce1e0f2812cdae901a9e67ba7aa6f8f39d6f3c327ac62aa6d2d",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/pytest.log": "a74a05c76cd4f80ee149b0586a16992324a09900a279dc9df7a5e346572f9311",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/pytest.xml": "515ec88bcf9b09954869cb1185d95b9f6e7685e37892116480ff347e451f0d27",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-1.json": "67958fb7c7deff42a82d8aa7be752a97e327f6a428037663581a309febb5168b",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-2.json": "e56eec8dfefa9897e9fd1a223594f0314eab4554ff25b65536a98f3d3487875a",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-3.json": "04d535b3eb154a66a44659ce78ee5328d631dbca7a4fea2ad559ca43e9d4f5b6",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/pytest.log": "885c3873bb25b9a677ca36280f22a86e71b2d5cbecc191c3c7b0333b624a435e",
+      "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/pytest.xml": "caefbe495429f799ef01403f163f5eecf56a130a5f69394439bb83b956260a67"
+    },
+    "red": 1,
+    "rehashes": 18,
+    "roster": {
+      "directory": 310,
+      "regular": 739,
+      "symlink": 35
+    },
+    "scratch": "upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/scratch",
+    "scratch_left": 0,
+    "source": {
+      "src/quantbt/diagnostics/apf/exports.py": "f2acab49975b6a626daf1e3efa6882de6e77b656be8d8aa095dab7dcb43923e5",
+      "src/quantbt/diagnostics/apf/safe_io.py": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d",
+      "tests/diagnostics/test_quick_dossier.py": "de2045ac45b4a3c35c65071edfe7c7e31f4fd75aa1778991a09bcb087f4a123a"
+    },
+    "status": "PASS_EXACT_SCRATCH_CLEANUP"
+  },
+  "fixture": {
+    "expected_bytes": 20976495,
+    "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+    "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff"
+  },
+  "heads": {
+    "oma": "a00cc82ccd0c46cb8aba4af575c5475c4789e304",
+    "q121": "fb8e8ba1f18f919281372f1dccddf766a82881fa",
+    "ri": "b738e40471f4eb4d19ff19c2afddc0c1f373f636"
+  },
+  "holdout_looks": 0,
+  "identity_parity": true,
+  "measurements": {
+    "after": [
+      {
+        "elapsed": 0.061818887013942,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 179632,
+        "peak_kib": 179632
+      },
+      {
+        "elapsed": 0.060543233063071966,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 179528,
+        "peak_kib": 179528
+      },
+      {
+        "elapsed": 0.06275009270757437,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 179772,
+        "peak_kib": 179772
+      }
+    ],
+    "before": [
+      {
+        "elapsed": 0.12058720225468278,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 178020,
+        "peak_kib": 214768
+      },
+      {
+        "elapsed": 0.11909546284005046,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 179008,
+        "peak_kib": 213908
+      },
+      {
+        "elapsed": 0.0927474251948297,
+        "expected_bytes": 20976495,
+        "expected_id": "7cc63b1c3a71b35036c2e09b68252b42f936de3d866d2ca9a4619ade3f632928",
+        "expected_manifest": "c26eec5862ea39b0a86ce4762080e8d86367cc8eb3527dcb8dd99fcdb7ff5aff",
+        "imports_kib": 179660,
+        "peak_kib": 214244
+      }
+    ]
+  },
+  "median_read_wall_seconds": {
+    "after": 0.061818887013942,
+    "before": 0.11909546284005046
+  },
+  "new_native_executions": 0,
+  "peak_rss_kib": {
+    "after": 179632,
+    "before": 214244,
+    "reduction": 34612
+  },
+  "pins": {
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/apf/exports.py": "f2acab49975b6a626daf1e3efa6882de6e77b656be8d8aa095dab7dcb43923e5",
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/apf/safe_io.py": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_quick_dossier.py": "de2045ac45b4a3c35c65071edfe7c7e31f4fd75aa1778991a09bcb087f4a123a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/admission.md": "3aff30a67d3f9fd4cc9d8747e96c083c393ae266ddca40f5d1c47526942d778e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/baseline-source.json": "edc2b0d85afb881587683d1ba719a22b0927a87b353658cd300571c815fc7b5a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-1.json": "4bb5368a408e322426610182d61051e7fa22e4d07200c380eecafea7464df541",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-2.json": "90a247e92ebdc0016a69908fe79b9106e2400200ffee46045cde0331f59c9d94",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/bench-3.json": "e1e6445c04af613cf88862781bc30576a098fc774a2b48c891930e4ba6449ab8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/cleanup.json": "54e0b7a4ec0d7e39dce2de2aea797564febafb2b893f1bd84e406fb94e638739",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/cleanup.py": "02b1369eefb8affaa88cd4f159514e21bd327d9c5d6cc09fd892f4863b0e2039",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/fixture.json": "e76ea5f3060f795140c9f740c2b0db1c00cb2ed7caa9e1c805076d40d7c5fa12",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/probe.py": "0fcc9f1f5771fce1e0f2812cdae901a9e67ba7aa6f8f39d6f3c327ac62aa6d2d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/pytest.log": "a74a05c76cd4f80ee149b0586a16992324a09900a279dc9df7a5e346572f9311",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/pytest.xml": "515ec88bcf9b09954869cb1185d95b9f6e7685e37892116480ff347e451f0d27",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-1.json": "67958fb7c7deff42a82d8aa7be752a97e327f6a428037663581a309febb5168b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-2.json": "e56eec8dfefa9897e9fd1a223594f0314eab4554ff25b65536a98f3d3487875a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/bench-3.json": "04d535b3eb154a66a44659ce78ee5328d631dbca7a4fea2ad559ca43e9d4f5b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/pytest.log": "885c3873bb25b9a677ca36280f22a86e71b2d5cbecc191c3c7b0333b624a435e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/dossier-report-stream-137/red/pytest.xml": "caefbe495429f799ef01403f163f5eecf56a130a5f69394439bb83b956260a67"
+  },
+  "reproduced_unnecessary_read": true,
+  "source_tests": 60,
+  "status": "SCOPED_SOURCE_DOSSIER_REPORT_HASH_STREAMING_PASS"
+}

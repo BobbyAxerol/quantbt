@@ -1,0 +1,498 @@
+{
+  "schema": "quantbt.ri.next_local_phase02_economics_receipt.v1",
+  "phase": 2,
+  "status": "LOCAL_SCOPE_READY_ORIGINAL_GATES_OPEN",
+  "source": {
+    "ri": "3fd75456d70847fa811317a1302812f001b1aa2e",
+    "q121": "7303f3e63939ecd816c4d4ea8c38c111195b72d8",
+    "candidate_commit": "78daf16e00f8afe009af26f8dae75f806efaa10c",
+    "candidate_tree": "68b38304e00b2f2fbb0d0b4aaf59f4731f56d472",
+    "source_pack": {
+      "sha256": "32f7fb5813e85ea87e173401c4d6f8ab36b9ed4e62c96d0a213bb2e092fd224c",
+      "bytes": 1401482,
+      "candidate_commit": "78daf16e00f8afe009af26f8dae75f806efaa10c",
+      "candidate_tree": "68b38304e00b2f2fbb0d0b4aaf59f4731f56d472",
+      "exact_parents": [
+        "7303f3e63939ecd816c4d4ea8c38c111195b72d8",
+        "3fd75456d70847fa811317a1302812f001b1aa2e"
+      ]
+    }
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/next-local-economics-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e4f8b50ded75feb29576a063640cc83cf39748917fc31801c8b83b21f4970969",
+      "bytes": 2513415
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/next-local-economics-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "4a4583d63489a8a523f06ed96c72c2964794113616dd0d3a5bbf7e0f60661764",
+      "bytes": 2116344
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/next-local-economics-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e4f8b50ded75feb29576a063640cc83cf39748917fc31801c8b83b21f4970969",
+      "bytes": 2513415
+    }
+  },
+  "package_members": 809,
+  "environments": {
+    "source": {
+      "tests": 33,
+      "test_seconds": 8.65,
+      "max_rss_kib": 192752,
+      "outputs": {
+        "economics": "91dcad49116d0999062a1abea449dce01615229a994b85ddb11d380c166835a3",
+        "funding": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+      },
+      "logs": {
+        "source-tests": "6316f1bbe985dd720251231244e2d94810c8cefecd77127817c7d140b1c2a486",
+        "source-economics": "c3b4d68562a731e1f8ab229f8db3305d4938e2688235af1f306d244c27acf5eb",
+        "source-funding": "5b9f8e83663e222006dcca459b7fefd0646ca69d94647693fa5a58d14edbe3a0"
+      }
+    },
+    "wheel": {
+      "tests": 33,
+      "test_seconds": 8.55,
+      "max_rss_kib": 191460,
+      "outputs": {
+        "economics": "91dcad49116d0999062a1abea449dce01615229a994b85ddb11d380c166835a3",
+        "funding": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+      },
+      "logs": {
+        "wheel-tests": "c3d40cac897b7568961f05b2f1c32e2f29b58f545fffe034fd15f67ff9f9f328",
+        "wheel-economics": "94705dd68aa701a8f6099853f90b4e720974b2a891d61cd2bc6332826b821c24",
+        "wheel-funding": "c7d40ce1359ad92cf9ec6e6726ad58aba115da3b5ef09612c30c7c6f921e9295"
+      }
+    },
+    "sdist-wheel": {
+      "tests": 33,
+      "test_seconds": 8.21,
+      "max_rss_kib": 192748,
+      "outputs": {
+        "economics": "91dcad49116d0999062a1abea449dce01615229a994b85ddb11d380c166835a3",
+        "funding": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+      },
+      "logs": {
+        "sdist-wheel-tests": "7c1c792554a3f20c0d3b71c747caa5764513e2753b7ac322f8bc5974ae47603b",
+        "sdist-wheel-economics": "03b9199cc600a6e144b95cda3d80b5bade14ef02032e934d914898b2136391c2",
+        "sdist-wheel-funding": "b12b167a33d127984c4e3e77b4b439415c4c5bf88435896a5a854ad20e40fd99"
+      }
+    }
+  },
+  "clock_role": "Original development/archive; no confirmation data",
+  "economics": {
+    "fee": {
+      "archive_manifest_sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1",
+      "canonical_one_way": 0.0004,
+      "explicit_override": 0.0004,
+      "legacy_alias": 0.0008,
+      "original_arms": [
+        {
+          "arm": "applied",
+          "engine_reported_fees": 505.04081531002424,
+          "fees": 505.04081531002424,
+          "first_entry": {
+            "bar": 17585,
+            "fee": 0.8,
+            "kind": "entry",
+            "price": 3838.39,
+            "quantity": 0.5210517951536973,
+            "sequence": 0,
+            "side": 1,
+            "timestamp": "2022-01-02T18:00:00+00:00"
+          },
+          "first_exit": {
+            "bar": 17586,
+            "fee": 0.7901375059269795,
+            "kind": "stop_loss",
+            "price": 3791.0698767188237,
+            "quantity": 0.5210517951536973,
+            "sequence": 0,
+            "side": -1,
+            "timestamp": "2022-01-02T19:00:00+00:00"
+          },
+          "label": "applied:audit",
+          "marked_funding": 0.0,
+          "max_fee_error": 2.220446049250313e-16,
+          "opening_equity": 20000.0,
+          "retained_fills": 631,
+          "terminal": 19202.49612201657
+        },
+        {
+          "arm": "same_pool_native",
+          "engine_reported_fees": 541.531370977441,
+          "fees": 541.531370977441,
+          "first_entry": {
+            "bar": 17585,
+            "fee": 0.8,
+            "kind": "entry",
+            "price": 3838.39,
+            "quantity": 0.5210517951536973,
+            "sequence": 0,
+            "side": 1,
+            "timestamp": "2022-01-02T18:00:00+00:00"
+          },
+          "first_exit": {
+            "bar": 17586,
+            "fee": 0.7901375059269795,
+            "kind": "stop_loss",
+            "price": 3791.0698767188237,
+            "quantity": 0.5210517951536973,
+            "sequence": 0,
+            "side": -1,
+            "timestamp": "2022-01-02T19:00:00+00:00"
+          },
+          "label": "same-pool-native:audit",
+          "marked_funding": 0.0,
+          "max_fee_error": 2.220446049250313e-16,
+          "opening_equity": 20000.0,
+          "retained_fills": 677,
+          "terminal": 18986.234578422354
+        }
+      ],
+      "original_compact_fills": 0,
+      "quote_per_2000": 0.8
+    },
+    "financial_replays": 0,
+    "funding": {
+      "cold_vintage_sha256": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79",
+      "journal": [
+        {
+          "available_at": 9,
+          "economic_at": 9,
+          "event_id": 20010,
+          "event_type": "funding_estimate",
+          "original_row": [
+            20010,
+            9,
+            9,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "posting_cash_counts": 0,
+          "received_at": 9
+        },
+        {
+          "available_at": 15,
+          "economic_at": 15,
+          "event_id": 20011,
+          "event_type": "funding_entitlement",
+          "original_row": [
+            20011,
+            15,
+            15,
+            0,
+            0,
+            -2,
+            0,
+            10,
+            0
+          ],
+          "posting_cash_counts": 0,
+          "received_at": 19
+        },
+        {
+          "available_at": 20,
+          "economic_at": 20,
+          "event_id": 20012,
+          "event_type": "funding_payment",
+          "original_row": [
+            20012,
+            20,
+            20,
+            0,
+            0,
+            -2,
+            20,
+            10,
+            0
+          ],
+          "posting_cash_counts": 20,
+          "received_at": 20
+        }
+      ],
+      "native_nav": 992.0,
+      "request_sha256": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2"
+    },
+    "optimizer_asks": 0,
+    "route_comparison": {
+      "cross_route_financial_parity": "NO_CONTRACT_MATCHED_ORIGINAL_TUPLE",
+      "matched_ta_public_arms": "SAME_MARKET_COST_CAPITAL_CLOCK_DIFFERENT_RECORDED_DECISIONS",
+      "native_funding_route": "SEPARATE_Q12112_ACCOUNT_AND_BOOKING_TIMELINE",
+      "sizing_owner": "PCT_EQUITY_COMPILED_INTRABAR_AND_NATIVE_500_RECEIPT"
+    },
+    "schema": "quantbt.ri.next_local_cost_sizing_funding_readback.v1",
+    "sizing": [
+      {
+        "allocation_fraction": 0.5,
+        "contract_size": 10.0,
+        "entry_fraction": 1.0,
+        "equity_basis": 1000,
+        "fill_price": 100.0,
+        "owner_request_sha256": "db532862f5b6ca33ca8c8c18106dd76cdbbc8b1848319e684cb81aa5c9423011",
+        "prepared_notional": 500.0,
+        "prepared_quantity": 0.5,
+        "retained_fill_status": "OWNER_ORIGINAL_NUMBA_REFERENCE_AND_RUST_PARITY_RECEIPT"
+      },
+      {
+        "allocation_fraction": 0.5,
+        "contract_size": 10.0,
+        "entry_fraction": 0.5,
+        "equity_basis": 1000,
+        "fill_price": 100.0,
+        "prepared_notional": 250.0,
+        "prepared_quantity": 0.25,
+        "retained_fill_status": "ORIGINAL_MATCHED_250_FILL_UNAVAILABLE"
+      }
+    ]
+  },
+  "original_funding": {
+    "NAV": 992.0,
+    "changed_suffix_prefix_equal": true,
+    "financial_executions": 0,
+    "holdout_looks": 0,
+    "original_packet": {
+      "actual_fills": 4,
+      "expected_nav": 992.0,
+      "family": "funding",
+      "first_divergence": null,
+      "id": "funding",
+      "nav": 992.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+      "sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099"
+    },
+    "original_rows": [
+      [
+        20010,
+        9,
+        9,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        20011,
+        15,
+        15,
+        0,
+        0,
+        -2,
+        0,
+        10,
+        0
+      ],
+      [
+        20012,
+        20,
+        20,
+        0,
+        0,
+        -2,
+        20,
+        10,
+        0
+      ]
+    ],
+    "readings": {
+      "8": {
+        "cutoff_ns": 8,
+        "estimate": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "5c07a17912ebcc9fb1d2592842052d6adbea80c34291d33b7873c254fea4e516"
+      },
+      "9": {
+        "cutoff_ns": 9,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": "0.9",
+          "ready_ns": 9,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e19b5f4c02594c9a98d98d5991626265a973c8ed6a81a042bf6642698fc4fb8a"
+      },
+      "16": {
+        "cutoff_ns": 16,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": "0.9",
+          "ready_ns": 9,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "f72ffd36835b3ba4e85fafaa91e7dd9b044d2398217f4a12225d871f85ea99e4"
+      },
+      "17": {
+        "cutoff_ns": 17,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e5d188b7fa11080144f166adc3d0344ba10e959b5b449c5efc7aba8244531161"
+      },
+      "19": {
+        "cutoff_ns": 19,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "da680e093e781a129e410ac1a4b56a41107e34d33b2467a22c6c61aba873a8e0"
+      },
+      "20": {
+        "cutoff_ns": 20,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "economic_at_ns": 20,
+          "event_id": 20012,
+          "rate": "0.001",
+          "ready_ns": 20,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "17f8e5a177e8e754bb35e120e71de36f133bcf46094715dbdcc0af0529cbd4e6"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e3cf9867dde5e913a053701c0f998bef42dcd5f3834b2eb8ad23fdd1a2e0e704"
+      }
+    },
+    "request_id": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2",
+    "warm_revocation": "PERMISSION_DENIED"
+  },
+  "q121": {
+    "terminal_sha256": "cb0d11f08ff8bcada95a07d424885ee435cc07c0a73a9ef895526b8767cd2c12",
+    "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "native_wheel_sha256": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "inherited_missing": 15988,
+    "inherited_changed": 3
+  },
+  "coverage": [
+    {
+      "step": 6,
+      "status": "SCOPED_PASS",
+      "scope": "Original P-TA request/profile with compact plus two audited arms, sizing and funding sources"
+    },
+    {
+      "step": 7,
+      "status": "SCOPED_PASS",
+      "scope": "1308 original fees, signed entry/exit economics and public one-way/round-trip alias"
+    },
+    {
+      "step": 8,
+      "status": "SCOPED_PASS_ORIGINAL_250_FILL_OPEN",
+      "scope": "Compiled 500/250 requests and owner-witnessed 500 fill"
+    },
+    {
+      "step": 9,
+      "status": "SCOPED_PASS",
+      "scope": "Original funding request, journal entitlement, payment and cold rights/vintage"
+    },
+    {
+      "step": 10,
+      "status": "SCOPED_PASS_CROSS_ROUTE_ORIGINAL_OPEN",
+      "scope": "Two matched TA arms and explicit independent funding/sizing profiles"
+    }
+  ],
+  "intake_erratum": {
+    "status": "CORRECTED_BEFORE_START",
+    "previous": "Mistook producer request manifest for merged archive index",
+    "admitted": "Exact tracked archive index and selected original chunk descriptors verified",
+    "build_or_test_started": false
+  },
+  "gaps": {
+    "Q121": "Exact original 250 fill to match 500; original historical lab comparison and fully matched cross-route economics.",
+    "RI": "Other currencies, market phases and funding/fee combinations require their own typed scope."
+  },
+  "approval": {
+    "local": "RECORDED",
+    "next": "PHASE_03_ADVANCE_APPROVAL",
+    "external": "SEPARATE"
+  },
+  "holds": {
+    "financial_replays": 0,
+    "optimizer_asks": 0,
+    "holdout_looks": 0
+  },
+  "cleanup": {
+    "before": {
+      "bytes": 5480210432,
+      "inodes": 5549669
+    },
+    "after": {
+      "bytes": 5583634432,
+      "inodes": 5556587
+    },
+    "observed_free_bytes": 103424000,
+    "protected_paths": 113,
+    "remaining_scratch_bytes": 0,
+    "allocated_scratch_bytes": 103419904,
+    "sha256": "d94354bac073cef312a332aa1aa84adb13a9fba3abf064f0ba959b340db3e997"
+  }
+}

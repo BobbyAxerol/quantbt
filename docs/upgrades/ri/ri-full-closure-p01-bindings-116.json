@@ -1,0 +1,544 @@
+{
+  "archived_finding_count": 16,
+  "authority_preflight_counts": {
+    "component.ACCEPTED_WITHOUT_AUTHORITY": 12,
+    "component.REFUSED": 4,
+    "mapping.REFUSED": 16,
+    "product.REFUSED": 16,
+    "typed.REFUSED": 16
+  },
+  "authority_preflight_open": {
+    "native_mutations_exercised": 0,
+    "owner": "Q121",
+    "producer_runtime_guard": "commit_product_expiry_and_orders",
+    "route": "native_financial_module bare component",
+    "source": "src/quantbt/core/financial_replay.py"
+  },
+  "batch_capability": "order_recorded_correction_batch_v1",
+  "candidate": "268c8bb9b1d7b6571451c9e981000b8809ca6897",
+  "claim_batch_capability": "order_recorded_product_claim_correction_batch_v1",
+  "claim_batch_scope": [
+    "atomic recorded-order correction batch for disjoint terminal linear futures with separately authorized product causes",
+    "independent replay of eligible claims preserving paid amounts, original funding and cash before settlement",
+    "isolated and pooled cross outcomes with authoritative payment and correction receipt clocks",
+    "cold restore before and after the correction group plus one supported predecessor expiry packet"
+  ],
+  "crossfit": {
+    "definitions": {
+      "_deletion": [
+        166,
+        177
+      ],
+      "_uncertainty": [
+        180,
+        200
+      ],
+      "compare_crossfit_blocks": [
+        203,
+        232
+      ]
+    },
+    "path": "src/quantbt/diagnostics/decisions/crossfit_blocks.py",
+    "sha256": "1f2fcb9be7e834b8486c953f4c62c6bbc5bdc9ef40b1d499f4337ffec8e4c0a5"
+  },
+  "definitions": {
+    "src/quantbt/backends/financial_stream_adapter.py:NativeFinancialStreamSessionV2.__init__": [
+      44,
+      94
+    ],
+    "src/quantbt/core/financial_action_import.py:_native_imported_owner_boundary": [
+      125,
+      148
+    ],
+    "src/quantbt/core/financial_action_plan.py:FinancialActionPlanV6.validate_request": [
+      103,
+      180
+    ],
+    "src/quantbt/core/financial_action_receipts.py:collect_action_receipts": [
+      358,
+      478
+    ],
+    "src/quantbt/core/financial_fx_knowledge.py:FinancialFxKnowledgeV1.validate_successor_opening": [
+      134,
+      161
+    ],
+    "src/quantbt/core/financial_replay.py:native_financial_module": [
+      128,
+      344
+    ],
+    "src/quantbt/core/financial_replay.py:run_financial_replay": [
+      347,
+      364
+    ],
+    "src/quantbt/core/order_risk_observations.py:validate_recorded_order_risk_continuity": [
+      108,
+      122
+    ],
+    "src/quantbt/diagnostics/apf/inference.py:contrast_intervals": [
+      38,
+      78
+    ],
+    "src/quantbt/diagnostics/apf/inference.py:paired_indices": [
+      10,
+      25
+    ],
+    "src/quantbt/diagnostics/apf/regime_cohort.py:describe_regime_cohort": [
+      68,
+      102
+    ],
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.export": [
+      194,
+      195
+    ],
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure": [
+      141,
+      150
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick": [
+      127,
+      135
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism": [
+      146,
+      191
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays": [
+      207,
+      223
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes": [
+      225,
+      232
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.plan_regime_allocation": [
+      234,
+      239
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.qualify_regime_axes": [
+      137,
+      144
+    ],
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier": [
+      241,
+      246
+    ],
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.analyze": [
+      59,
+      188
+    ],
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel": [
+      190,
+      197
+    ],
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationRecipe.continuous": [
+      45,
+      85
+    ],
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationWorksheet": [
+      156,
+      314
+    ],
+    "src/quantbt/diagnostics/decisions/confirmation_results.py:analyze_pair": [
+      205,
+      253
+    ],
+    "src/quantbt/diagnostics/decisions/forward_comparison.py:compare_forward_origins": [
+      167,
+      208
+    ],
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.authorize": [
+      326,
+      333
+    ],
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins": [
+      129,
+      137
+    ],
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result": [
+      162,
+      165
+    ],
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.qualify_forward_origin": [
+      118,
+      126
+    ],
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration": [
+      111,
+      115
+    ],
+    "src/quantbt/diagnostics/decisions/response_study.py:_features": [
+      126,
+      140
+    ],
+    "src/quantbt/diagnostics/decisions/response_study.py:compare_regime_representations": [
+      305,
+      361
+    ],
+    "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry": [
+      57,
+      72
+    ],
+    "src/quantbt/diagnostics/quick_analysis.py:_episodes": [
+      98,
+      144
+    ],
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.export": [
+      251,
+      253
+    ],
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot": [
+      169,
+      175
+    ],
+    "src/quantbt/diagnostics/quick_efficiency.py:build_quick_efficiency_tape": [
+      88,
+      167
+    ],
+    "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe": [
+      34,
+      92
+    ],
+    "src/quantbt/diagnostics/regime_trial_evidence.py:freeze_regime_trial_ledger": [
+      19,
+      35
+    ],
+    "src/quantbt/diagnostics/regime_vintages.py:review_regime_namespaces": [
+      123,
+      175
+    ],
+    "src/quantbt/endpoint.py:EndpointConfig.canonical_one_way_fee_rate": [
+      418,
+      419
+    ],
+    "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward": [
+      2173,
+      2493
+    ],
+    "src/quantbt/mode5/geometry/schema.py:EffectiveGeometry.resolve": [
+      90,
+      123
+    ],
+    "src/quantbt/mode5/selection/selectors.py:select": [
+      11,
+      60
+    ],
+    "src/quantbt/preparation/intrabar_profile.py:bind_intrabar_profile_v2": [
+      43,
+      67
+    ],
+    "src/quantbt/walkforward.py:WalkForwardConfig": [
+      373,
+      870
+    ]
+  },
+  "disposable_paths": [],
+  "final_signoffs_open": 29,
+  "forecast": {
+    "definitions": {
+      "_reliability": [
+        172,
+        192
+      ],
+      "_summarize": [
+        195,
+        206
+      ],
+      "review_regime_forecast": [
+        209,
+        250
+      ]
+    },
+    "path": "src/quantbt/diagnostics/regime_forecast.py",
+    "sha256": "9501e187bb4a573bbe8942920eeb54cdad32e9d60713d74e6d5f88c445f2584e"
+  },
+  "grouped_recorded_capability": "order_recorded_correction_group_v1",
+  "grouped_scope": [
+    "general product-claim revisions, package and algorithm authority with shared physical accounts",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "guide_operation_count": 31,
+  "independent_looks": 0,
+  "mapped_modules": {
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "8ae829dbb21043ba013d1fbebfa30d2c024cb743af292b777191f52e7d0b63c1"
+    },
+    "src/quantbt/core/financial_action_import.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "addce1746e80a0d0387130e76c2fd6b9c835b4b84b7322566822acf6324ceb9e"
+    },
+    "src/quantbt/core/financial_action_plan.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "b3e0f07992e4368883b253848762ea1c6caf385583e8d7fd2195273b997e6fb7"
+    },
+    "src/quantbt/core/financial_action_receipts.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "57168f589b42b5b6f001d3dd2f90da0b3e1d6117b61805c194d312352a5c2fa1"
+    },
+    "src/quantbt/core/financial_fx_knowledge.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "44bb9aecd1aff0907a3c37639838dd7b916f9529be716a5c1836b43c12181366"
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "a0265848ee9f3467b973ca3a13cd988f0dd13ffaac54148f2f266233e005076c"
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "owner": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+      "sha256": "3f1198a6ced51868e2eb1d5785914abe9c9b6aae5fbd242664ce45601dc52af3"
+    },
+    "src/quantbt/diagnostics/apf/inference.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f"
+    },
+    "src/quantbt/diagnostics/apf/service.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/assessment.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+    },
+    "src/quantbt/diagnostics/decisions/report.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+    },
+    "src/quantbt/diagnostics/geometry/regime.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+    },
+    "src/quantbt/diagnostics/quick_analysis.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e"
+    },
+    "src/quantbt/diagnostics/quick_dossier.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441"
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+    },
+    "src/quantbt/diagnostics/regime_vintages.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+    },
+    "src/quantbt/endpoint.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+    },
+    "src/quantbt/mode5/geometry/schema.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+    },
+    "src/quantbt/mode5/selection/selectors.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+    },
+    "src/quantbt/preparation/intrabar_profile.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675"
+    },
+    "src/quantbt/walkforward.py": {
+      "owner": "c93456d7698fac97efef73c395a5579d09022216",
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+    }
+  },
+  "open_originals": [
+    "A01",
+    "A04",
+    "A06"
+  ],
+  "opportunity_and_apf": {
+    "src/quantbt/diagnostics/apf/execution_adapters.py": {
+      "definitions": {
+        "financial_execution_evidence": [
+          11,
+          63
+        ]
+      },
+      "sha256": "39e34837018a8b34695b59051d2fdba9d524a264d1ca96f8b16b49e769a0097d"
+    },
+    "src/quantbt/diagnostics/regime_opportunity.py": {
+      "definitions": {
+        "_view": [
+          266,
+          285
+        ],
+        "read_opportunity_lifecycle": [
+          288,
+          306
+        ]
+      },
+      "sha256": "3aeaf1c6c275870c56ce8fe359ccd5eef0c9a3481f624aa53f36b7b9b07028b9"
+    }
+  },
+  "parents": [
+    "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+    "c93456d7698fac97efef73c395a5579d09022216"
+  ],
+  "pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-107.json": "a73ecb6b0b08073f86b388c9264dfe63734588c877252756157096275c196e91",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.json": "6d38ba283169e8d4cb248c5ba972f14baa2e1e3d31bb582fc25f014463ee195c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json": "523ee929ab92ccf29e2f549b946b95749935a6e441ab470acb23713d36b767ed",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json": "74a2b8887d50e495cc7fb4d51b19396597d3da8265dcc64fcba374b514426a53",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.json": "8b9fa81321da6f6bb9586fa3aef6a78aab190b3111fd1d57717986960e75ab9f",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-115-expiry.json": "10cf1f5c7fe03081e5ae443edb51d03034d5622a9afc2e78cb58903da30c7a2a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri_coverage_matrix.json": "a7f1d666e65026514c1fb25baf7ffcffdb05bc1140d3c01f61a612e8074533f4",
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-116/admission.md": "af1886883e7146f77a6df9856670be5f9e8d918e5b0f992167e73bc3f4f37753",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-116/verify.py": "d4884f8ae6a1934b7cbd36ed77bb1c084028e731bfaaab42ed6668df36bc0b3a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-131-static-claim-batch-116/retained-control/candidate-parent-relative.pack": "0fdb88e4802b7c759c50c0e89256c4cef21a487c50be63362a241151ce714d7b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-131-static-claim-batch-116/retained-control/synchronization.json": "00bcb35eb6bf680e8dc50cf564ce2fb6da94c860a21351f4b667043c0cfb2a60"
+  },
+  "producer_scope_open": [
+    "general mixed-product or shared owner and action correction batches",
+    "general outcome imports and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "requirements_open": [
+    "INT-02",
+    "V11-01"
+  ],
+  "retirement_capability": "order_recorded_linear_product_expiry_retirement_v1",
+  "retirement_scope": [
+    "explicit recorded linear futures expiry with native retirement of its physical order owner",
+    "atomic native settlement and reserve release after combined account and order receipt preflight",
+    "authorized historical fill and claim restatement preserving the terminal order remainder and paid funding",
+    "actual isolated and pooled cross outcomes with FX and compensation receipt clocks"
+  ],
+  "scoped_expected_predecessor_refusals": 12,
+  "scoped_installed_ingress_accepted": 204,
+  "status": "SCOPED_CURRENT_GUIDE_BINDING",
+  "typed_public_bindings": {
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "definitions": {
+        "NativeFinancialStreamSessionV2.append": [
+          100,
+          111
+        ]
+      },
+      "sha256": "8ae829dbb21043ba013d1fbebfa30d2c024cb743af292b777191f52e7d0b63c1"
+    },
+    "src/quantbt/core/financial_action_receipts.py": {
+      "definitions": {
+        "_product_order_retirements": [
+          340,
+          355
+        ],
+        "_recorded_roots": [
+          164,
+          210
+        ],
+        "_revised_product_totals": [
+          241,
+          301
+        ]
+      },
+      "sha256": "57168f589b42b5b6f001d3dd2f90da0b3e1d6117b61805c194d312352a5c2fa1"
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "definitions": {
+        "native_financial_module": [
+          128,
+          344
+        ]
+      },
+      "sha256": "a0265848ee9f3467b973ca3a13cd988f0dd13ffaac54148f2f266233e005076c"
+    },
+    "src/quantbt/core/financial_transport.py": {
+      "definitions": {
+        "FinancialExecutionRequestV1.validate_components": [
+          387,
+          391
+        ],
+        "_required_capabilities": [
+          157,
+          260
+        ]
+      },
+      "sha256": "fa30ca96ea70d2d0a099f07e35852919d31e677decdee4dff66e9603242ce16b"
+    },
+    "src/quantbt/core/order_execution.py": {
+      "definitions": {
+        "OrderExecutionBundle": [
+          333,
+          453
+        ]
+      },
+      "sha256": "ff124f3f1c3ba44e60490070aecd6ca3ce41b6de9793b3a3fd9db0560f74ad49"
+    },
+    "src/quantbt/core/order_recorded.py": {
+      "definitions": {
+        "OrderExecutionRecordedCorrectionBatchV1.__post_init__": [
+          192,
+          201
+        ],
+        "OrderExecutionRecordedCorrectionGroupV1.__post_init__": [
+          143,
+          154
+        ],
+        "OrderExecutionRecordedCorrectionLegV1.__post_init__": [
+          165,
+          174
+        ],
+        "OrderExecutionRecordedCorrectionMemberV1.__post_init__": [
+          115,
+          123
+        ],
+        "OrderExecutionRecordedRestatementV2.__post_init__": [
+          93,
+          100
+        ]
+      },
+      "sha256": "fe0bd580e8b5b03fcb2022e513f9953903ca8ba7f95b36ea7a34f2ad7a6df4fa"
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "definitions": {
+        "recorded_linear_product_risk_capabilities": [
+          141,
+          168
+        ]
+      },
+      "sha256": "3f1198a6ced51868e2eb1d5785914abe9c9b6aae5fbd242664ce45601dc52af3"
+    }
+  },
+  "v11_count": 40,
+  "working_spot_capability": "order_recorded_working_spot_reduction_correction_v1"
+}

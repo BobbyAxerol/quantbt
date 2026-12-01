@@ -23,7 +23,8 @@ impl CarrySessionV1 {
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
             || risk.profiles.iter().any(|p| {
-                p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross())
+                (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
+                    || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
             || !risk.scenarios.is_empty() || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))

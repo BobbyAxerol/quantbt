@@ -1,0 +1,229 @@
+{
+  "baseline_source_blob": "2f0a5cfdf9ae77e2dd8085f0e3b53a8e57638ebd",
+  "benchmark": {
+    "baseline_full": {
+      "cap": 4194304,
+      "cutoff_ns": 3629145600000000001,
+      "elapsed_seconds": 1.6152711152099073,
+      "input_bytes": 918553,
+      "input_paths": 513,
+      "input_sha256": "461cc96087cf4c7615686f4f0401c589c0495fb8513920b573d4cd3e051be1a0",
+      "mode": "full",
+      "output": {
+        "sha256": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+        "size_bytes": 363937
+      },
+      "process_max_rss_kib": 180312,
+      "qualified_origins": 128,
+      "status": "COMPLETE",
+      "traced_peak_bytes": 3025998
+    },
+    "baseline_limit": {
+      "cap": 32768,
+      "cutoff_ns": 3629145600000000001,
+      "elapsed_seconds": 1.5090075037442148,
+      "input_bytes": 918553,
+      "input_paths": 513,
+      "input_sha256": "461cc96087cf4c7615686f4f0401c589c0495fb8513920b573d4cd3e051be1a0",
+      "mode": "limited",
+      "output": null,
+      "process_max_rss_kib": 180292,
+      "qualified_origins": 128,
+      "status": "BUDGET_REFUSED",
+      "traced_peak_bytes": 3026993
+    },
+    "candidate_full": {
+      "cap": 4194304,
+      "cutoff_ns": 3629145600000000001,
+      "elapsed_seconds": 1.4880102081224322,
+      "input_bytes": 918553,
+      "input_paths": 513,
+      "input_sha256": "461cc96087cf4c7615686f4f0401c589c0495fb8513920b573d4cd3e051be1a0",
+      "mode": "full",
+      "output": {
+        "sha256": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+        "size_bytes": 363937
+      },
+      "process_max_rss_kib": 179836,
+      "qualified_origins": 128,
+      "status": "COMPLETE",
+      "traced_peak_bytes": 3026000
+    },
+    "candidate_limit": {
+      "cap": 32768,
+      "cutoff_ns": 3629145600000000001,
+      "elapsed_seconds": 0.14201855100691319,
+      "input_bytes": 918553,
+      "input_paths": 513,
+      "input_sha256": "461cc96087cf4c7615686f4f0401c589c0495fb8513920b573d4cd3e051be1a0",
+      "mode": "limited",
+      "output": null,
+      "process_max_rss_kib": 180312,
+      "qualified_origins": 12,
+      "status": "BUDGET_REFUSED",
+      "traced_peak_bytes": 264055
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 13981904896,
+      "free_inodes": 5634517
+    },
+    "allocated_scratch_bytes": 23584768,
+    "before": {
+      "free_bytes": 13959061504,
+      "free_inodes": 5629730
+    },
+    "deleted": [
+      "cache",
+      "fixtures",
+      "mpl",
+      "numba",
+      "pytest-green",
+      "pytest-local",
+      "pytest-red",
+      "tmp"
+    ],
+    "host_processes": 186,
+    "observed_free_byte_change": 22843392,
+    "observed_free_inode_change": 4787,
+    "protected_digests": {
+      "docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.json": "6317851c8f632e9daaa2b284280ff67d66f088728328b804bf1b1c06ec329997",
+      "examples/ri_research_forward.py": "a4548660e813089f4b2302ccbedfe169315054915d50c91938f903dafb1b94c4",
+      "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678",
+      "src/quantbt/diagnostics/decisions/forward_comparison.py": "5788c574deebf659c9c0e4384437434a7c995e81ee0239f875fb6e9013937e93",
+      "src/quantbt/diagnostics/decisions/forward_evidence.py": "96a6394f0a792a3ab04a99ed5dfb844fa03791e76970fa8f579d1587db39aa4c",
+      "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+      "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+      "tests/diagnostics/test_regime_forward_comparison.py": "eb6d097c1ddd669e9314a344bf062afcc323378a93c15abe094e02b1e539847e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/admission.md": "424c227da0e5ef83b53989b6ae252981758a9fe5e80766ff0da547e352b7d3dd",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-commit.txt": "9861e9fd23c4a2e995940189f9f5a0127f88a51e02e8aa42b3d209d2fd8a7d78",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-full.json": "9edb97c4e912941caa5626720e03886f0a7a949b8481448dde642c064b0fee1f",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-limited.json": "1d4ff4f6a9d9e7963ec4ccb4f6df97b5e065208ff48435428a9ba92b7402c22e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-report.json": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-source-blob.txt": "15b097216ce5d56f05194e5a716526cdab900a53a4d2545a5b40dd9b91e59416",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/bench-horizon-rejected.py": "0d63d9843fe2a5b9eeb4da87bde0ab3378a929d79e0e76f8568334fba350e72f",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/bench.py": "dc335b26f18edc8876c3cb8a41ccbaef2461d3742819cc83ce48d112172dae17",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-full.json": "75d3d08b85e1a75a2ef7bdc8371616bdbbd26fe87b6fab72397ad0e79c9704ad",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-limited.json": "d509c45e7ab332d7d4f0d086beee716851653e43292f63c16726ac9e9031e0a2",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-report.json": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/cleanup-first.py": "ff3afa601e4e090a5aab2cf6a2ffc5d0e48f8f98dbf09549392118df73009c0e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/cleanup.py": "433a4b44ff058506261104e8cf105cd46b833721a3477c0a04fb1334c1a00c8c",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/fixture-horizon-rejected.stderr": "16e10cefb7685ca9e021538736354be067bc6ac91e39ec13ae5942b5ab1214d0",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/fixture-horizon-rejected.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/producer-profile-admission.md": "736a1c368df158a25d2f6c72ebc20e104cf7e8135f7ca94527845a43f337b699",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/producer-profile-disposition.json": "d8d33f753c2e9e1c703e84c0ea8936700e20c594ad94ce2eb0c62c9211e1ce10",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-green.log": "ad339a381f41286d74c45414ce09ffcc9ca40666a090a364ccf7dde18a18bbaa",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-green.xml": "7b6a812f859cc9ab58032fb10c8269a808736e0d95c9acd5ef42c27b01402671",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-local.log": "af21a6f3e288261de96c7e491ecfa3810cbf1f1d4b4aaf518101125098a63ced",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-local.xml": "b0e91d5df116973101cc721eacdb178118e821c1488ebbcc7d964670a1608a63",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-red.log": "6871fbc0ded08b6555e6daf468d9db9c387d54ab9b19dec506c53adf6f4625ed",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-red.xml": "f336ecc3f165eb0166a2cfd774f1d1bd57011b3df89e0df63a2ebfd2aced841f",
+      "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/record.py": "a8ecb79fb48cdf2e1e7cdcfd6e85365fb07c33f36a8160cd968fc95efcd1eaa7"
+    },
+    "scratch_entries_remaining": 0,
+    "status": "PASS"
+  },
+  "evidence": {
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/admission.md": "424c227da0e5ef83b53989b6ae252981758a9fe5e80766ff0da547e352b7d3dd",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-commit.txt": "9861e9fd23c4a2e995940189f9f5a0127f88a51e02e8aa42b3d209d2fd8a7d78",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-full.json": "9edb97c4e912941caa5626720e03886f0a7a949b8481448dde642c064b0fee1f",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-limited.json": "1d4ff4f6a9d9e7963ec4ccb4f6df97b5e065208ff48435428a9ba92b7402c22e",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-report.json": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/baseline-source-blob.txt": "15b097216ce5d56f05194e5a716526cdab900a53a4d2545a5b40dd9b91e59416",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/bench-horizon-rejected.py": "0d63d9843fe2a5b9eeb4da87bde0ab3378a929d79e0e76f8568334fba350e72f",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/bench.py": "dc335b26f18edc8876c3cb8a41ccbaef2461d3742819cc83ce48d112172dae17",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-full.json": "75d3d08b85e1a75a2ef7bdc8371616bdbbd26fe87b6fab72397ad0e79c9704ad",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-limited.json": "d509c45e7ab332d7d4f0d086beee716851653e43292f63c16726ac9e9031e0a2",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/candidate-report.json": "e42740c812405955c0af11e3cbace9d42b4f388da7f51f9ffdb8c786d7a188c8",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/cleanup-first.py": "ff3afa601e4e090a5aab2cf6a2ffc5d0e48f8f98dbf09549392118df73009c0e",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/cleanup.json": "7845e9973655c1dc72fd39e3df976f287f4363cd4a41625a63332efcc2289748",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/cleanup.py": "433a4b44ff058506261104e8cf105cd46b833721a3477c0a04fb1334c1a00c8c",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/fixture-horizon-rejected.stderr": "16e10cefb7685ca9e021538736354be067bc6ac91e39ec13ae5942b5ab1214d0",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/fixture-horizon-rejected.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/producer-profile-admission.md": "736a1c368df158a25d2f6c72ebc20e104cf7e8135f7ca94527845a43f337b699",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/producer-profile-disposition.json": "d8d33f753c2e9e1c703e84c0ea8936700e20c594ad94ce2eb0c62c9211e1ce10",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-green.log": "ad339a381f41286d74c45414ce09ffcc9ca40666a090a364ccf7dde18a18bbaa",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-green.xml": "7b6a812f859cc9ab58032fb10c8269a808736e0d95c9acd5ef42c27b01402671",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-local.log": "af21a6f3e288261de96c7e491ecfa3810cbf1f1d4b4aaf518101125098a63ced",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-local.xml": "b0e91d5df116973101cc721eacdb178118e821c1488ebbcc7d964670a1608a63",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-red.log": "6871fbc0ded08b6555e6daf468d9db9c387d54ab9b19dec506c53adf6f4625ed",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/pytest-red.xml": "f336ecc3f165eb0166a2cfd774f1d1bd57011b3df89e0df63a2ebfd2aced841f",
+    "upgrade/private/ri/RI-12/full-closure-p09/forward-origin-budget-125/attempt-1/record.py": "a8ecb79fb48cdf2e1e7cdcfd6e85365fb07c33f36a8160cd968fc95efcd1eaa7"
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "next": "Exact offline installed reader qualification and separately scoped historical-source disposition",
+  "phase": 9,
+  "prior_installed_candidate": "b80e3206e5d70e614289f93f2ef0907aa2ee98f7",
+  "prior_installed_receipt_sha256": "6317851c8f632e9daaa2b284280ff67d66f088728328b804bf1b1c06ec329997",
+  "q121_terminal": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+  "regression": {
+    "exact_cap_and_one_byte_short_verified": true,
+    "historical_profile": {
+      "files": {
+        "src/quantbt/core/results.py": {
+          "pinned_expected": "0637e164d32ea303da22e07a2a609a810e8cad6834eacc1ec3fee002686588d5",
+          "q121_125": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+          "ri_candidate": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+          "ri_parent": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b"
+        },
+        "src/quantbt/core/types.py": {
+          "pinned_expected": "76c162a779a00f7ef2d0fbb6b8b68b8af820212eb3a824b9bfc64122f74f12e1",
+          "q121_125": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+          "ri_candidate": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+          "ri_parent": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c"
+        },
+        "src/quantbt/endpoint.py": {
+          "pinned_expected": "d828d609cfbee9dc22a963a3a023a85455adbdf3151596e729ca4a6d2fdc0c96",
+          "q121_125": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+          "ri_candidate": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+          "ri_parent": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+        }
+      },
+      "historical_git": "952c0dd05feb0a1a69db15c7b2231021a74aa7a0",
+      "manifest_sha256": "a0bff182c4af46c49112e9819e34683052e711cffd86db3769657532c76d80e3",
+      "status": "HISTORICAL_SOURCE_PROFILE_MISMATCH_UNCHANGED"
+    },
+    "red": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "source_green": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 182
+    },
+    "with_historical_profile": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 183
+    }
+  },
+  "requirements": [
+    "V12-59"
+  ],
+  "ri_parent": "91785b7933ec023e39035a24a81c823929666e44",
+  "source_sha256": {
+    "src/quantbt/diagnostics/decisions/forward_comparison.py": "5788c574deebf659c9c0e4384437434a7c995e81ee0239f875fb6e9013937e93",
+    "tests/diagnostics/test_regime_forward_comparison.py": "eb6d097c1ddd669e9314a344bf062afcc323378a93c15abe094e02b1e539847e"
+  },
+  "status": "SCOPED_FORWARD_OUTPUT_ADMISSION_SOURCE_PASS_HISTORICAL_PROFILE_OPEN",
+  "steps": [
+    41,
+    45
+  ]
+}

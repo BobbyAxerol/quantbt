@@ -7,6 +7,13 @@ impl CarrySessionV1 {
         operation: FinancialOperationV1,
     ) -> FinancialResult<()> {
         self.validate_raw_order_correction(&operation)?;
+        use FinancialOperationKindV1 as K;
+        if let K::Borrow { account, amount } = operation.kind
+            && self.state.borrow.get(&(account, amount.currency))
+                .is_some_and(|loan| loan.terms.law.order_quota().is_some())
+        {
+            return Err(FinancialErrorV1::BorrowCapacity);
+        }
         self.validate_financial_dependency(&operation)?;
         if let Some(packet) = self.prepare_modeled_product_correction_v3(&operation, self.mode)? {
             self.commit_prepared_account_effects_v3(operation.operation_id, operation.economic_at,
@@ -14,7 +21,6 @@ impl CarrySessionV1 {
             self.state = packet.state;
             return Ok(());
         }
-        use FinancialOperationKindV1 as K;
         let key = match operation.kind {
             K::Borrow { account, amount }
             | K::Repay { account, amount }

@@ -8,19 +8,46 @@ pub const RISK_MAX_ACTIONS_V1: usize = 64;
 pub const RISK_MAX_SCENARIOS_V1: usize = 256;
 pub const RISK_MAX_PACKET_OPERATIONS_V1: usize = 64;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub enum RiskMethodV1 {
     Gross,
     Scenario,
     VenueExact,
     CrossGross(u64),
+    TieredGross(std::sync::Arc<RiskMaintenanceScheduleV1>),
 }
 
 impl RiskMethodV1 {
-    pub const fn is_gross(self) -> bool {
-        matches!(self, Self::Gross | Self::CrossGross(_))
+    pub const fn is_gross(&self) -> bool {
+        matches!(self, Self::Gross | Self::CrossGross(_) | Self::TieredGross(_))
     }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum RiskMaintenanceBasisV1 {
+    Lots {
+        contract_step: quantbt_domain::quantity_contract::ExactDecimalV1,
+        contract_multiplier: quantbt_domain::quantity_contract::ExactDecimalV1,
+    },
+    SettlementNotional,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskMaintenanceTierV1 {
+    /// Inclusive upper bound in the schedule's declared basis.
+    pub upper_bound: f64,
+    pub rate: f64,
+    pub deduction: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskMaintenanceScheduleV1 {
+    pub instrument: InstrumentId,
+    pub basis: RiskMaintenanceBasisV1,
+    pub tiers: Vec<RiskMaintenanceTierV1>,
+    pub manifest_sha256: String,
+    pub resolved_sha256: String,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

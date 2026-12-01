@@ -68,6 +68,9 @@ class PublicMetaRuntime:
             context,
             engine.config.meta_selection,
         )
+        self.regime_gate = context.regime_gate
+        if self.regime_gate is not None:
+            self.regime_gate.validate_route(engine.config, timeframe=context.timeframe)
         self.domain_adapter = adapter_for(self)
         self.schema = DescriptorSchema(ranges)
         # Qualification/require failure occurs before market/search/financial calls.
@@ -184,6 +187,11 @@ class PublicMetaRuntime:
 
     def validate_market(self, data, idx, folds):
         self.domain_adapter.validate_market(data, idx, folds)
+        if self.regime_gate is not None:
+            self.regime_states = {
+                int(fold.fold_id): self.regime_gate.state_at(data, fold.train_index[-1])
+                for fold in folds
+            }
 
     def begin_fold(self, fold):
         self.started = perf_counter()
@@ -282,6 +290,11 @@ class PublicMetaRuntime:
         sealed = self.completed(fold, "seal")
         task = replace(task, decision_sealed_at=sealed)
         proposal = replace(proposal, decision_sealed_at=sealed, ready_at=sealed)
+        ranked_proposal = proposal
+        if self.regime_gate is not None:
+            proposal, regime_witness = self.regime_gate.apply(
+                task, proposal, self.regime_states[int(fold.fold_id)],
+            )
         actual_id = (
             proposal.proposed_evaluation_id
             if self.config.mode == "active"
@@ -291,8 +304,8 @@ class PublicMetaRuntime:
             proposal = replace(proposal, mode="active", actual_evaluation_id=actual_id)
         current = {c.evaluation_id: c for c in pool.candidates}
         chosen = current[actual_id]
-        learned = proposal.status == "META_MODEL_PROPOSAL"
-        active_learned = self.config.mode == "active" and learned
+        learned = ranked_proposal.status == "META_MODEL_PROPOSAL"
+        active_learned = self.config.mode == "active" and proposal.status == "META_MODEL_PROPOSAL"
         sidecar = {
             "fold_id": int(fold.fold_id),
             "task_id": task.task_id,
@@ -341,13 +354,15 @@ class PublicMetaRuntime:
             "proposal": proposal,
             "numeric_backend": self.numeric.metadata,
         }
+        if self.regime_gate is not None:
+            sidecar["regime_gate"] = regime_witness
         from .nested import is_nested, selection_metadata
         if is_nested(self.engine.config):
             sidecar.update(selection_metadata(pool, chosen, native))
         self.panel = freeze_panel(
             task,
             self.schema,
-            required_winners=(proposal.proposed_evaluation_id, actual_id),
+            required_winners=(ranked_proposal.proposed_evaluation_id, actual_id),
             sealed_at=sealed,
         )
         sidecar.update(
@@ -454,6 +469,8 @@ class PublicMetaRuntime:
             "witness_reuse": (self.engine.scorer._meta_witness.metadata
                               if getattr(self.engine.scorer, "_meta_witness", None) is not None else None),
         }
+        if self.regime_gate is not None:
+            result.metadata["meta_selection"]["regime_gate"] = self.regime_gate.metadata()
         if self.config.mode == "active":
             fields = (
                 "native_selection_information_scope",

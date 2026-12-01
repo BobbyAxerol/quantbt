@@ -16,6 +16,19 @@ fn flag(value: i64) -> PyResult<bool> {
     }
 }
 
+fn parse_order_quota_law(law: &str) -> PyResult<RateLawV1> {
+    let (digest, quantum) = law.strip_prefix("order_quota_per_period:")
+        .and_then(|value| value.split_once(':'))
+        .filter(|(value, _)| value.len() == 64 && value.bytes().all(|b|
+            b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
+        .ok_or_else(|| error("unsupported rate law or order quota digest"))?;
+    let mut bytes = [0; 32];
+    for (index, byte) in bytes.iter_mut().enumerate() {
+        *byte = u8::from_str_radix(&digest[index * 2..index * 2 + 2], 16).map_err(error)?;
+    }
+    Ok(RateLawV1::OrderQuotaPerPeriod { digest: bytes, quantum: quantum.parse().map_err(error)? })
+}
+
 pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
     let payload = ints(&row.getattr("payload")?)?;
     let kind = row.getattr("kind")?.extract::<String>()?;
@@ -60,7 +73,7 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                         "per_period" => RateLawV1::PerPeriod,
                         "nominal_apr" => RateLawV1::NominalApr,
                         "effective_apy" => RateLawV1::EffectiveApy,
-                        _ => return Err(error("unsupported rate law")),
+                        _ => parse_order_quota_law(&law)?,
                     },
                     period_ns: *period,
                     free_count: *free,

@@ -4,7 +4,6 @@ from collections import Counter
 from collections.abc import Mapping
 
 import numpy as np
-from scipy.stats import rankdata
 
 from .estimators import _bootstrap_config
 
@@ -48,6 +47,8 @@ def _association(rows, axis, metric):
         return "NO_AXIS_VARIATION_ON_PANEL", None, support
     if support["unique_metric_values"] < 2:
         return "CONSTANT_METRIC_ON_PANEL", None, support
+    from scipy.stats import rankdata
+
     x, y = rankdata(x, method="average"), rankdata(y, method="average")
     x, y = x - x.mean(), y - y.mean()
     rho = float(

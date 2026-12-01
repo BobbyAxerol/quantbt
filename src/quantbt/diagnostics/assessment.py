@@ -58,26 +58,11 @@ class AlphaDiagnostics:
 
     def analyze(self, observations=(), *, analyses=(), catalog=None, advice=(),
                 bootstrap_seed=731, bootstrap_resamples=64, research=None):
-        rows = tuple(islice(iter(observations), self.budget.max_observations + 1))
+        rows = self._qualified_observations(observations)
         analyses, advice = tuple(analyses), tuple(advice)
-        if len(rows) > self.budget.max_observations:
-            raise ValueError("diagnostic observation budget exceeded; no rows silently dropped")
         units = dict(self.context.metric_units)
-        seen, witnesses = set(), {}
-        for row in rows:
-            if not isinstance(row, DiagnosticObservation):
-                raise ValueError("typed diagnostic observations required")
-            self.access.require(row.witness)
-            if (row.context_id != self.context.identity or row.point.schema_id != self.geometry.identity
-                    or set(row.metrics.data) != set(units) or row.evaluation_id in seen):
-                raise ValueError("context/schema/metric mismatch or duplicate evaluation ID")
-            actual = self.geometry.resolve(row.point.params)
-            if actual.identity != row.point.identity or actual.active_names != row.point.active_names:
-                raise ValueError("effective point does not match canonical geometry")
-            if row.activity_count is not None and self.context.activity_definition is None:
-                raise ValueError("activity units/definition must be declared before analysis")
-            seen.add(row.evaluation_id)
-            witnesses[row.witness.identity] = row.witness
+        seen = {row.evaluation_id for row in rows}
+        witnesses = {row.witness.identity: row.witness for row in rows}
 
         if research is not None:
             from .researcher import require_research
@@ -201,6 +186,37 @@ class AlphaDiagnostics:
         if len(record.payload.encode()) > self.budget.max_report_bytes:
             raise ValueError("diagnostic report byte budget exceeded; evidence not truncated")
         return AlphaDiagnosticReport(record)
+
+    def qualify_regime_panel(self, observations, *, research, catalog, bank_ref, ledger_ref,
+                             partition_ref=None, paths_ref=None, geometry_ref=None):
+        """Check frozen trial and candidate-bank evidence through the diagnostic owners."""
+        from .regime_trial_evidence import qualify_regime_panel
+
+        return qualify_regime_panel(self, observations, research=research, catalog=catalog,
+                                    bank_ref=bank_ref, ledger_ref=ledger_ref,
+                                    partition_ref=partition_ref, paths_ref=paths_ref, geometry_ref=geometry_ref)
+
+    def _qualified_observations(self, observations):
+        rows = tuple(islice(iter(observations), self.budget.max_observations + 1))
+        if len(rows) > self.budget.max_observations:
+            raise ValueError("diagnostic observation budget exceeded; no rows silently dropped")
+        context_id, geometry_id = self.context.identity, self.geometry.identity
+        units = dict(self.context.metric_units)
+        seen = set()
+        for row in rows:
+            if not isinstance(row, DiagnosticObservation):
+                raise ValueError("typed diagnostic observations required")
+            self.access.require(row.witness)
+            if (row.context_id != context_id or row.point.schema_id != geometry_id
+                    or set(row.metrics.data) != set(units) or row.evaluation_id in seen):
+                raise ValueError("context/schema/metric mismatch or duplicate evaluation ID")
+            actual = self.geometry.resolve(row.point.params)
+            if actual.identity != row.point.identity or actual.active_names != row.point.active_names:
+                raise ValueError("effective point does not match canonical geometry")
+            if row.activity_count is not None and self.context.activity_definition is None:
+                raise ValueError("activity units/definition must be declared before analysis")
+            seen.add(row.evaluation_id)
+        return rows
 
     def _associations(self, rows, units, seed, resamples):
         if not self.context.outcome_blind_roster:

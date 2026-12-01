@@ -60,6 +60,15 @@ pub fn validate_risk_request_v1(
             return invalid("risk profile identity/timestamps");
         }
         let p = &profile.margin;
+        if let RiskMethodV1::TieredGross(schedule) = &profile.method {
+            if p.maintenance_rate != 0.0 || p.maintenance_addon != 0.0
+                || !request.scenarios.is_empty() || request.planner.is_some()
+                || !request.factor_bands.is_empty()
+            {
+                return invalid("tiered maintenance requires an unambiguous gross profile");
+            }
+            super::tiered::validate(account, schedule)?;
+        }
         let pairs = [
             (p.initial_rate, p.maintenance_rate),
             (p.initial_floor, p.maintenance_floor),
@@ -364,7 +373,7 @@ pub(super) fn finite(value: f64) -> FinancialResult<f64> {
 pub(super) fn invalid<T>(message: &'static str) -> FinancialResult<T> {
     Err(FinancialErrorV1::InvalidInput(message))
 }
-fn nonnegative(value: f64) -> bool {
+pub(super) fn nonnegative(value: f64) -> bool {
     value.is_finite() && value >= 0.0
 }
 fn unit_factor(value: f64) -> bool {

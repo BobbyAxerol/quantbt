@@ -1,0 +1,179 @@
+{
+  "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418739200,
+        "inodes": 1272274
+      },
+      "checked_host_processes": 180,
+      "observed_tmpfs_reclaimed": 23711744,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420533248,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 185,
+      "observed_tmpfs_reclaimed": 21917696,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429544448,
+        "inodes": 1273141
+      },
+      "checked_host_processes": 180,
+      "observed_tmpfs_reclaimed": 12906496,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "distributions": {
+    "direct": {
+      "artifact": {
+        "bytes": 2572520,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "fb675ea5b21e4fab3ec9820ad1660da5f4bd5cd64044777bc3d5dc1b18adc171",
+      "tree": "5812ad1f227411051ddc89eb5a2023b5b1bfdea8"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2572520,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "fb675ea5b21e4fab3ec9820ad1660da5f4bd5cd64044777bc3d5dc1b18adc171",
+      "tree": "5812ad1f227411051ddc89eb5a2023b5b1bfdea8"
+    },
+    "sdist": {
+      "added": [],
+      "artifact": {
+        "bytes": 2165115,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/artifacts/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "fb675ea5b21e4fab3ec9820ad1660da5f4bd5cd64044777bc3d5dc1b18adc171"
+      },
+      "backend": "setuptools 82.0.1 build_meta.build_sdist",
+      "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+      "metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "other_members": 12,
+      "package_members": 825,
+      "replaced": [
+        "src/quantbt/core/financial_replay.py",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/diagnostics/decisions/crossfit_blocks.py"
+      ]
+    }
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "mounts_empty_and_inactive": true,
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "native_builds": 0,
+  "network_calls": 0,
+  "parents": [
+    "320cc4a80213502a13287531f893ad76754d2fe2",
+    "2a1ca54d92a929a93f3b19174fd1dcc15f455ae5"
+  ],
+  "retained_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/admission.json": "44860cec0aa36a42789dcf03ac095b5ede9b0128ab2c956d23a8cfa875df6c43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/admission.md": "3301cb331f6750d4343e31de66780421451cd31e026072388610267049c95933",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/artifacts/quantbt_engine-1.2.1.tar.gz": "fb675ea5b21e4fab3ec9820ad1660da5f4bd5cd64044777bc3d5dc1b18adc171",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/console.log": "dda964632ec546a317b90ee2b720b6143443f44c2ee3091cc66d1a17075a122a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/journal.jsonl": "387ff45f0c8e92f1ee55ac2bf19c5133ee3c927078b7dcb63e6cbf053f7103f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/logs/build.log": "b1e8bca39dc13ff886d4f2d90a605b4e3435e982e5db1db262509a608f091169",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/logs/restore.log": "26bda207e47c2c74e7c410559ace539e5ab6151ae40ce350e1008f775dfd7c29",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/mount.sh": "07b3b4b4e43fbeffe9a44bf0d578f72ee36c0e594a6590a4ec23cea15b23dec7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/retained-control/mount.log": "e164655ae836be9eaa54d581cc7f71b897dc5534c4fff771243ee95a3b217fb4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/retained-control/restored.json": "8ab3890beb86927642c72ea01f8f2ae04e23dd296f6da571c7202fe68a23ac61",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/retained-control/retire-package.json": "e0e570b767f07f15b47e5757e2fccecee307558a454a07683ccb9388b273905c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/retained-control/sdist.json": "810bc4c2cd2a6e6b6daa27a2d0370bc079610e33d15d4240f192cabae57bdc20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-100-sdist-working-spot-reduction-112/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/admission.json": "5555f1bec71694eb580ea87ef5a52b064d558a109c43644892a4830653e16962",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/admission.md": "98265d057fd25b01dacf0a4c964d00fc9516824001b539333c3fff8a7ff6cc80",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/console.log": "8dc3e39ea8b1e92505fd3fb70a2037b5f13b2bd5bbaa87a0bb88693f7304a2b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/journal.jsonl": "b35bf2d0ebf1e2f182b896e9e9e9e984d19ab70ba2e73795599d91cec96ac53a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/logs/direct.log": "24dbd94c46283e1b1165d51b9ac2e5501d518a5a3237d8bd9f43c7ab3bd22e01",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/logs/rebuilt.log": "e59944ad2827d2e83c0614530b11e068d35a3adf89a65cd289773b8472c32a28",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/logs/restore.log": "da65d4c2f03f35f43809c3ed6e14ed101611d2ed2be771010b08cb4500701247",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/mount.sh": "d9e3cb540017f3047f879ac832ca7ac1619c5359e25d86377f8f3311caaf181f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/direct.json": "8e76dca57e2582dc15029079b5a9b42282718b5775b01f64a35a7a1593d39098",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/mount.log": "dadedb7d97a4a8b5fbaa32f8a67b880c8fc319e88192b8448125610f615affdb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/rebuilt.json": "c5a51f56d1551338f65402ea9b4ce2310ea0873d4a67da72f6e8c7ba8a32526e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/restored.json": "8ab3890beb86927642c72ea01f8f2ae04e23dd296f6da571c7202fe68a23ac61",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/retire-direct.json": "384e7e019c2cbab09f1b9c3dcf4b1b1ba1185f77168dd9bb126d4306fd6f3b97",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retained-control/retire-rebuilt.json": "8a2b204af7ae6e44cf98995f4d9a683269d97c8f0d3b4a0fab8262bcacf3633c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-101-wheels-working-spot-reduction-112/wheel.py": "02dab3f0c4e576a05ac21c4b99895229034dc7466e54612fde5310b3711e2d2b"
+  },
+  "status": "LOCAL_EXACT_CORE_DISTRIBUTIONS_BUILT",
+  "tree": "5812ad1f227411051ddc89eb5a2023b5b1bfdea8"
+}

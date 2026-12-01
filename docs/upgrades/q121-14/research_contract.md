@@ -89,6 +89,10 @@ scope/units, source revisions and observation vintage. Accounting-from-fills,
 observed-intent execution and policy rerun are different questions. The bridge
 reports first divergence and unexplained quantities/costs; it never removes
 observed facts or forces an explanatory residual into a causal allocation.
+For a paired event with incompatible instrument or quantity units the bridge
+leaves quantity and price deltas unavailable. Incompatible reporting currency
+or risk numeraire leaves price and monetary deltas unavailable. The output
+retains the original facts, affected field names and identity or unit blocker.
 
 Native projection requires `FinancialExecutionWitness` from the explicitly
 requested `capture_financial_execution(endpoint, request, strategy=...)` call.
@@ -103,6 +107,22 @@ Replay requests are immutable, explicitly unexecuted manifests. Actual runs use
 QuantBT outside the analyzer. Changed account/fill state requires a fresh
 reactive policy instance; static tapes cannot substitute for it. Synthetic
 conformance, observed data and empirical calibration remain separate axes.
+
+RI can pass an `ExecutionStageReview` as `stage_review` to
+`reconcile_execution`. The review authorizes two sealed
+`quantbt.apf_execution_stages.v1` catalog sources and anchors each to its
+exact `ExecutionEvidence`. Matching requires deployment, account, sizing,
+cost, cohort, currency and observation window. Each stage fact keeps the
+origin, knowledge clock, decision context, source and superseded revision.
+
+The attached comparison carries an as-known view and a restated diagnostic
+view. First attribution requires matching predecessor stages in economic
+order through the earlier clock of the divergent pair. An unavailable or
+out-of-order predecessor remains listed in the earlier-stage gaps. The
+visible difference retains its source and first attribution stays
+unavailable. The scope is the origin of that visible difference. Existing
+accounting, fixed-intent and policy claims retain their own evidentiary
+requirements. [RI retained comparison](../ri/ri-next-local-p04-first-divergence.md)
 
 Representative light/dark views consume canonical paths and deltas, including
 all attempts and unavailable statuses. Final shared rendering/public WFO and

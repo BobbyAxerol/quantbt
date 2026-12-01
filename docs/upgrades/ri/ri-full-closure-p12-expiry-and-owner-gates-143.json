@@ -1,0 +1,309 @@
+{
+  "artifacts": {
+    "core": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "0eb18c08ac4de1319be431d97a9a04a2c845218148c2ea18e51c48820a656357",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "be8719f72180c0ba44fc12a660bcdd7a02c0d2c0fb314ea0366050dbd29d14f1",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "0eb18c08ac4de1319be431d97a9a04a2c845218148c2ea18e51c48820a656357"
+    },
+    "core_members": 833,
+    "exact_core_wheels": true,
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "4fa86c79f54a63d510abffaf5b0996e0aea1261486833aed238b25a09670637e",
+      "sha256": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "branch": "feat/ri-oma-q121-143-expiry",
+  "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+  "cleanup": {
+    "observed_free_bytes": 863539200,
+    "protected": 130,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/cleanup-receipt.json",
+      "sha256": "1670060cfc8017658fc4bd42e021a3d646a47c68860a60f69e72d253cd3d2e47"
+    },
+    "scratch_roots_remaining": 0
+  },
+  "coverage_inputs": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/coverage-preflight.json",
+    "sha256": "6136755f5c9214230789527071cf093068f4e621411d524cc8d6463193f412e6"
+  },
+  "custody": {
+    "index_paths": 544574,
+    "metadata_aliases": 0,
+    "pending_originals": {
+      "changed": 3,
+      "missing": 15988
+    },
+    "proof": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/custody-reconciliation.json",
+      "sha256": "09e421d0d181b92f6f94dcc0fd3754fae1ae9f2eb34e70a97378217cb6141fb3"
+    },
+    "restored_originals": 0,
+    "through": "68451fe464bba1842fc6cabd41b56edf6cf54873"
+  },
+  "expiry": {
+    "direct": {
+      "apf_observed_counts": [
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bare_omissions": 0,
+      "complete_ingress_forms": 12,
+      "missing_authority_refusals": 16,
+      "native_dispatches": 0,
+      "receipt": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/expiry-direct.json",
+        "sha256": "4d285ee0d6b988bdbc7bf7e141f64a4fef4f81515ffe556599f89f3eb63bd1fc"
+      }
+    },
+    "preceding-native": {
+      "apf_observed_counts": [
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bare_omissions": 0,
+      "complete_ingress_forms": 12,
+      "missing_authority_refusals": 16,
+      "native_dispatches": 0,
+      "receipt": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/expiry-preceding-native.json",
+        "sha256": "63ed9941de0c793698e76f15ff42c37e4f188ac591fb5da5089c91ce377a2d13"
+      }
+    },
+    "rebuilt": {
+      "apf_observed_counts": [
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bare_omissions": 0,
+      "complete_ingress_forms": 12,
+      "missing_authority_refusals": 16,
+      "native_dispatches": 0,
+      "receipt": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/expiry-rebuilt.json",
+        "sha256": "caf73d828a10a0ad1ffd1ca34349c1a3b11a4a1450b9f55a2ff17f7d35866858"
+      }
+    }
+  },
+  "expiry_fence": {
+    "after": {
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/fence-after.xml",
+        "sha256": "eb30c43f1d32bd6e9027fecfe72faa7f94eb870c840a146ac40943cd155e2f78"
+      },
+      "roster_sha256": "b3006e954036bd581833c801550518a1662954b30e1b65f1394ec1a1e6d53bea",
+      "skipped": 0,
+      "tests": 4
+    },
+    "before": {
+      "errors": 0,
+      "failures": 3,
+      "junit": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/fence-before.xml",
+        "sha256": "c755f791021010d7783e8c231345a69f42456ed3cef44a9bf705d7b010d385b4"
+      },
+      "roster_sha256": "b3006e954036bd581833c801550518a1662954b30e1b65f1394ec1a1e6d53bea",
+      "skipped": 0,
+      "tests": 4
+    }
+  },
+  "expiry_owner_adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION",
+  "joint_witnesses": {
+    "amend-direct": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/amend-direct.json",
+      "sha256": "6962f24f5fe674d47a0bf644092f3661dab7612ee15fe04f0bfb7b55d14c77d3"
+    },
+    "amend-rebuilt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/amend-rebuilt.json",
+      "sha256": "4255ecaaac8256ba3baea9b9ff71706c56d7d9a33d09547239bf579c45b7aafd"
+    },
+    "funding-restore-direct": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/funding-restore-direct.json",
+      "sha256": "bbcc942a37f6b5446573f2839a553c394cc95d08e789a38351b01b76bfbe6dba"
+    },
+    "funding-restore-rebuilt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/funding-restore-rebuilt.json",
+      "sha256": "c37a293b16d6e6d9cf3288848ceb119fc35b58800bbb6f91e23672281641bd11"
+    },
+    "joint-direct": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/joint-direct.json",
+      "sha256": "f376af14f7b88306c16bbff06f7ccd870937bbc85ffb9f417ebd8a1cca5726f2"
+    },
+    "joint-preceding-native": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/joint-preceding-native.json",
+      "sha256": "09e0a000793e48fbb67806a3238f5d7fbaf46f2fb4767ab8bc2c818035c73d93"
+    },
+    "joint-rebuilt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/joint-rebuilt.json",
+      "sha256": "7f16269f1cc38d8587937fde9214623ee8920d3f679d6e2e2b21e587bbbd5c73"
+    },
+    "prior-restore-direct": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/prior-restore-direct.json",
+      "sha256": "7edff0da2485f598e911499eb11dc2529a876b0753dd3610e7baba7da35e9744"
+    },
+    "prior-restore-rebuilt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/prior-restore-rebuilt.json",
+      "sha256": "15fb668fe2cfce0c006853c053698bcfed305773b2453c8e7659a446888303fd"
+    }
+  },
+  "new_funding_packets_per_installed_role": 2,
+  "oma_ingress_reference": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "oma_policy_source": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+  "open_signoffs": 29,
+  "owner_intake": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/owner-intake.json",
+    "sha256": "f7e3bd2d2d002582827518593bce373d8468401d5d9792d75e2204f83743db05"
+  },
+  "peer_exit": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/peer-exit.json",
+    "sha256": "4ee1736dd87ad5e74f7c14d84008a145ad8b3e56c78469d9f12d130e0f49e1f1"
+  },
+  "previous_joint": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+  "python": {
+    "direct": {
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/suite-direct.xml",
+        "sha256": "2d4670ed4c3da720de70940ff1b6e8cb9cee210c5fc9264f668ebb4f77aa6014"
+      },
+      "roster_sha256": "2925e829ae92a7f96d7db689c1eea55de9ab9dd7e6a377c5a559cd963eeafcc6",
+      "skipped": 0,
+      "tests": 237
+    },
+    "rebuilt": {
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/suite-rebuilt.xml",
+        "sha256": "2b109fff0164bb217f8fa44f9008c6c4a92086100e5e86b6366f7ffa47eb3fd6"
+      },
+      "roster_sha256": "2925e829ae92a7f96d7db689c1eea55de9ab9dd7e6a377c5a559cd963eeafcc6",
+      "skipped": 0,
+      "tests": 237
+    },
+    "source": {
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/suite-source.xml",
+        "sha256": "faf68e753f2a3b09a9582e347e3ef2ee3f7bbbf7f429e463c43b5c51ef1c02d2"
+      },
+      "roster_sha256": "8d171802660f2e5a094902301be7e49c85ef01116d8c56187273288ad86f6e81",
+      "skipped": 0,
+      "tests": 17
+    }
+  },
+  "q121": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+  "q121_adoption_check": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/q121-adoption.json",
+    "sha256": "7c48905f1cf854a030ca133b79a343dd3e683210b26e5416415de577f9fa5d5c"
+  },
+  "q121_adoption_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/q121-143-expiry-adoption.patch",
+    "sha256": "ef79ba107aa86d43188c65981bcbe06bcb1a3a252a0929ea2f4d3e2304a60d6e"
+  },
+  "q121_adoption_runtime": {
+    "errors": 0,
+    "failures": 0,
+    "junit": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/owner-guard.xml",
+      "sha256": "862d0431742c9f48fe19c13bd20514d594cbedc00a679b1568560b7c21cc326b"
+    },
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/owner-guard.json",
+      "sha256": "b7ea245c90423ddb8e0afcc71830f64dc9de78a9c8444fc6a98b0b3671989484"
+    },
+    "roster_sha256": "8d171802660f2e5a094902301be7e49c85ef01116d8c56187273288ad86f6e81",
+    "skipped": 0,
+    "tests": 17
+  },
+  "q121_sealed_paths": 163,
+  "recovered_harness_nonpasses": {
+    "custody": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/custody-initial-nonpass.log",
+      "sha256": "8fdf730cc1d6f7a70faef126c095afef2e9ebac80f2cbc59456baacd814def83"
+    },
+    "producer_only_pytest": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/owner-guard-initial.log",
+      "sha256": "103ea296cb35b05fbe313001dc265164bc36bf784804692df5098d9265446903"
+    }
+  },
+  "release_ready": false,
+  "restored_packets_per_installed_role": 6,
+  "ri": "0b15083877378717804ed5bff5f1e1676533172d",
+  "ri_f_looks": 0,
+  "ri_f_missing_bindings": [
+    "evaluation_manifest_id",
+    "evaluation_source_sha256",
+    "covered_utc_interval",
+    "registered_origins",
+    "cutoff_utc",
+    "untouched_attestation_id",
+    "current_grant_id",
+    "permitted_development_manifests_and_eligible_revisions",
+    "independent_reviewer",
+    "reviewer_admission_id"
+  ],
+  "ri_f_outcomes_read": 0,
+  "rust": {
+    "ignored": 12,
+    "passed": 1095,
+    "suites": {
+      "engine": {
+        "ignored": 12,
+        "log": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/rust-engine.log",
+          "sha256": "ee17d62058667df371bea3f51aba7184ee5d190f5ba2f3e42c0e16c42142631d"
+        },
+        "passed": 1040
+      },
+      "orders": {
+        "ignored": 0,
+        "log": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/rust-orders.log",
+          "sha256": "4f3119e626ca7c9f36414214675c9cb82a18afcb50f52c878363c3e71052d400"
+        },
+        "passed": 8
+      },
+      "product": {
+        "ignored": 0,
+        "log": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/attempt-001/rust-product.log",
+          "sha256": "aa51d11ab7a034b7fc2e3fadbc554851c26e949180aa1fafce1db9926ce9a499"
+        },
+        "passed": 47
+      }
+    }
+  },
+  "schema": "quantbt.ri.q121_143_expiry_and_owner_gates.v1",
+  "source_overlap_paths": [
+    "rust/crates/quantbt-engine/src/account/carry/types.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "upgrade/implement.md"
+  ],
+  "source_projection": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/source-composition.json",
+    "sha256": "b84d450ea16290ed289bcc9a9bc968baf8381d72e53f26bcea88048cbf17a702"
+  },
+  "status": "PASS_LOCAL_EXPIRY_OWNER_GATES_OPEN",
+  "unresolved_original_evidence": [
+    "RI-05",
+    "RI-06",
+    "RI-07/08"
+  ],
+  "worktree": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-oma-q121-143-expiry"
+}

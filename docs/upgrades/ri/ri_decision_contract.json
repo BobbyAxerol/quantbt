@@ -1,0 +1,52 @@
+{
+  "schema": "quantbt.ri.decision_plan.v1",
+  "phase": "RI-01",
+  "status": "PROPOSED_FOR_OWNER_REVIEW",
+  "identity_fields": [
+    "source/run/revision",
+    "path_kind",
+    "scope_entry_and_capital_segment",
+    "economic_contract_and_numeraire",
+    "axis/scope/namespace",
+    "tape_vintage_and_available_key",
+    "data_role",
+    "consumer_cutoff",
+    "metric_and_estimator",
+    "cohort"
+  ],
+  "decisions": [
+    {
+      "id": "RI-D01",
+      "intent": "Keep independent populations and flow bases.",
+      "source_binding": "ReportingRequest + ReportingContractV1 for completed account/execution/closed_trade/closed_action, QuantBTDiagnostics.prepare_returns for qualified investor-flow-adjusted canonical path.",
+      "consequence": "Require authoritative valuations at both sides of each investor flow. Initial Quick admits ATTESTED_NONE only. Missing facts block affected outputs."
+    },
+    {
+      "id": "RI-D02",
+      "intent": "Keep source validity and data rights through derived evidence.",
+      "source_binding": "EvidenceManifest clock and role plus AccessPolicy/AccessWitness; InformationViewV1 for supported actor queries.",
+      "consequence": "Hash equality identifies bytes. Verify current rights, dependency availability and cutoff at consumer access. Quick is descriptive."
+    },
+    {
+      "id": "RI-D03",
+      "intent": "Scope conditionals to the original economic account.",
+      "source_binding": "Use canonical APF rows and drawdown, with complete intervals, currency and scope entry. Existing daily_path requires position arrays and separate no-flow/validity assumptions.",
+      "consequence": "Do not use its no-return sentinel as an observed zero or request more retention implicitly. Reset and continuous paths have distinct identities."
+    },
+    {
+      "id": "RI-D04",
+      "intent": "Preserve decision ownership and separate evidence levels.",
+      "source_binding": "ResearchDecisionReport and existing AlphaDiagnostics records. Researcher choice belongs to existing explicit contracts.",
+      "consequence": "Report descriptive attribution and data limitations. Forecast, selection value, policy value and live claims require separate evidence."
+    }
+  ],
+  "verdict_axes": [
+    "software_conformance",
+    "evidence_coverage",
+    "scientific_verdict",
+    "researcher_decision",
+    "deployment_authority"
+  ],
+  "default_change": "NONE_PROPOSED",
+  "performance_methodology_change": "NONE_PROPOSED"
+}

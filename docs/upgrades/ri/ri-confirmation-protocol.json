@@ -1,0 +1,88 @@
+{
+  "schema": "quantbt.ri.confirmation_protocol_registration.v1",
+  "protocol_id": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05",
+  "protocol": {
+    "account_policy": "carry_position",
+    "arms": {
+      "C0": "active QMS",
+      "C1": "same active QMS with frozen efficiency gate"
+    },
+    "costs": {
+      "currency": "USD",
+      "external_cash_flows": "none",
+      "funding": "actual original postings",
+      "initial_capital": 20000.0,
+      "leverage": 2.0,
+      "one_way_fee_rate": 0.0005,
+      "slippage_bps": 1.0
+    },
+    "execution": "MODE4_PER_FOLD_CAUSAL_RUST_ORDER_COMMANDS",
+    "horizon": "one fixed common continuous account, complete UTC calendar-month origin groups",
+    "hypothesis_family_id": "ri-mode4-calendar-efficiency-v1",
+    "inference": {
+      "block_size": 3,
+      "confidence": 0.95,
+      "draws": 4096,
+      "method": "paired_nonwrapping_contiguous_monthly_group_bootstrap_on_net_equity_changes",
+      "min_blocks": 4,
+      "min_groups": 12,
+      "primary_hypotheses": 1,
+      "scope": "conditional on the frozen policy, not refit uncertainty",
+      "seed": 270611
+    },
+    "initial_exposure": "same cash-only opening; preserve actual exposure, carry, and execution thereafter",
+    "materiality_usd": 20.0,
+    "parent_registration_sha256": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+    "primary": "C1 minus C0 terminal equity in USD; retain all origins and failed/missing pairs",
+    "regime_rule": {
+      "chop_at_or_below": 0.2,
+      "efficient_at_or_above": 0.8,
+      "exclude_cutoff_bar": true,
+      "frequency_ns": 86400000000000,
+      "lookback": 20
+    },
+    "risk": {
+      "both_terminal_loss": "inconclusive",
+      "max_drawdown_delta": 0.01,
+      "new_terminal_loss": "fails"
+    },
+    "schema": "quantbt.ri.confirmation_protocol.v1",
+    "search": {
+      "attempts_per_origin": 8,
+      "optimizer": "legacy_tpe",
+      "rolling_days": 90,
+      "seed": 731,
+      "windows": [
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    "selection_features": "same IS bank and market; C1 uses only the 21 completed closes strictly before cutoff",
+    "selection_history": "frozen reviewed development labels only; no evaluated labels or outcomes returned to fitting",
+    "use": "one fixed look after complete registered horizon or explicit terminal failure; never extend after opening"
+  },
+  "status": "PROTOCOL_FROZEN_EXTERNAL_BINDINGS_PENDING",
+  "external_bindings": {
+    "evaluation_manifest_id": null,
+    "evaluation_source_sha256": null,
+    "covered_utc_interval": null,
+    "registered_origins": null,
+    "cutoff_utc": null,
+    "untouched_attestation_id": null,
+    "current_grant_id": null,
+    "permitted_development_manifests_and_eligible_revisions": null,
+    "independent_reviewer": null,
+    "reviewer_admission_id": null
+  },
+  "prior_usage": {
+    "E04": "research-exposed, different policy",
+    "M5-11.6": "other policy, inconclusive",
+    "RI_phase_1_and_2": "registered synthetic engineering evidence"
+  },
+  "stopping_rule": "Book one look after the frozen readiness and cutoff. Include terminal failure and all origin dispositions. Do not refresh or extend the registered cohort after opening.",
+  "review_contract": "The data owner and trusted independent reviewer attest the exact source, grant and plan before access. The independent reviewer signs the exact result separately before scientific confirmation.",
+  "independent_outcomes_read": 0,
+  "independent_looks_booked": 0
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "quantbt.ri.phase3.percentile_budget_source.v1",
+  "status": "SOURCE_PROVIDER_BUDGET_REGRESSION_CORRECTED",
+  "baseline": "2600fa63e181e471ba2ee781057053596ff905a8",
+  "q121": "45817efba6ff64a4519d95c1b29617b57080420b",
+  "provider": {
+    "path": "src/quantbt/diagnostics/regime_percentile.py",
+    "baseline_sha256": "2c00b03423eaf1c66cae4fdf39604e3369fa32618217d4365d4bb66977ca6d88",
+    "candidate_sha256": "4bc1dc7d105233d5ca31cdbeb7ec3bbb3c6ba3e9af196ffcd01a452c3a4b0f56"
+  },
+  "reproduced_false_refusals": [
+    "sparse",
+    "missing",
+    "late"
+  ],
+  "source_passed": 57,
+  "exact_output_byte_boundary": true,
+  "dense_reference_budget_refusal_before_sealing": true,
+  "profiles": {
+    "dense": {
+      "audit": "f5c08044c2e7644c09933477f51f14d22b210e0f487a8bf77bc3d9a2efd0e6af",
+      "bytes": 2868276,
+      "prior_references": 15060,
+      "rows": 640,
+      "tape": "cd71ead915d744935e8f326d171940ffd821ee473166288bbc64b3b6426a6668",
+      "baseline_ms": 425.17907498404384,
+      "candidate_ms": 314.95681777596474
+    },
+    "mixed": {
+      "audit": "6df69d2ef4676928c2a9b7e04c767f760096657de3e80a8c0a7c007cd02b4bc1",
+      "bytes": 2843637,
+      "prior_references": 14492,
+      "rows": 712,
+      "tape": "6ae82e120bf7cfa6acf600b1cde6e902f2d5186872e5381eb651a23594a56747",
+      "baseline_ms": 449.8546179383993,
+      "candidate_ms": 339.9426080286503
+    },
+    "reverse_delivery": {
+      "audit": "760269717199c78b6c79df648dedea8f7b82901bc1587bee2c6209ae3162ffdb",
+      "bytes": 1669166,
+      "prior_references": 0,
+      "rows": 2048,
+      "tape": "a6fb6fc130eba98cd6e3d130df69a49579b22957ea8ab19bc37a8e6192b4e51e",
+      "baseline_ms": 837.934133131057,
+      "candidate_ms": 309.9962240085006
+    },
+    "sparse": {
+      "audit": "d97aad0b49b6c18fdc5abe23ede67fa6ce68dd8bb7f208a631fe6893552a3361",
+      "bytes": 423542,
+      "prior_references": 0,
+      "rows": 512,
+      "tape": "3159d471c4693e416c7fedeb9c2176b5d8c00b4d951e1eb589ea055070977e6e",
+      "baseline_ms": 84.21512367203832,
+      "candidate_ms": 67.20346212387085
+    }
+  },
+  "financial_and_optimizer_runs": 0,
+  "holdout_looks": 0,
+  "installed_followup_required": true,
+  "cleanup": {
+    "verified_pins": 26,
+    "retired_entries": 69,
+    "observed_bytes": 462848,
+    "remaining_scratch_bytes": 0,
+    "host_processes": 171
+  },
+  "retained": {
+    "admission-plan.patch": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/admission-plan.patch",
+      "sha256": "bace3b2274a108aa46f6f270a07c69ee1f613516560e4224129a83a653d1b2b1",
+      "bytes": 1782
+    },
+    "cleanup.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/cleanup.json",
+      "sha256": "2a675c0aef3d384e293c8b9efa71c9340b76854a914d64c1c6596da3932da339",
+      "bytes": 19420
+    },
+    "disk-before.txt": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/disk-before.txt",
+      "sha256": "cde3467dacb7a3c1521154f79f637e8a51c280f0448aa4f9ea361f6563c2b195",
+      "bytes": 288
+    },
+    "fixture.patch": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/fixture.patch",
+      "sha256": "50f87901e70f74957cb395df7c6ea162a1c7c26a56ce555c0cc688f7f7ee9e54",
+      "bytes": 3455
+    },
+    "logs/baseline-profile.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/baseline-profile.json",
+      "sha256": "aa0b01786309ff2a5bd2292b7ba27fda07cbfd20796c7565b8534cd9a0e5b475",
+      "bytes": 1135
+    },
+    "logs/baseline-profile.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/baseline-profile.log",
+      "sha256": "599a7aa10c721d083763eb8ca4bf9c86dace948044686f330999948b6abe5e06",
+      "bytes": 37
+    },
+    "logs/candidate-profile.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/candidate-profile.json",
+      "sha256": "8325057fc6da0d10e44016a47c87d3390d94efcf3fccbcaed5868c12b1eccd93",
+      "bytes": 1136
+    },
+    "logs/candidate-profile.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/candidate-profile.log",
+      "sha256": "c3f99fb15f1d33d9d6f40d0a0a4f144d92066ab2ea6b354d0eeebdbd9cce9b7c",
+      "bytes": 37
+    },
+    "logs/candidate.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/candidate.log",
+      "sha256": "35928820694cea1810b782df709d5575d7588fb8cd8505bdf1d1da63ea3372e3",
+      "bytes": 136
+    },
+    "logs/candidate.xml": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/candidate.xml",
+      "sha256": "c149e52abfc0af74610c31f9f28f25228c014a97634e9c95e1b07b7282ad713e",
+      "bytes": 9033
+    },
+    "logs/red.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/red.log",
+      "sha256": "d3619fea529c36d588114ab85fedf250eda5b1f899c8ebaa7de831f92768405d",
+      "bytes": 15978
+    },
+    "logs/red.xml": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/logs/red.xml",
+      "sha256": "cda669cad82ea2fd1a987ef7203775e7de31e66e76ec281bf08ed893c1493a22",
+      "bytes": 16636
+    },
+    "profile.py": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/profile.py",
+      "sha256": "320214ec72d8aedfa39c6e7f2c0ac73642ceef3d8d4f74e40cd3bb3496804e15",
+      "bytes": 3256
+    },
+    "retire.py": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/retire.py",
+      "sha256": "cb08b27ffc4718da56f2b25cfc0b0c110a98daa34b03b71d3272da033b83a7fb",
+      "bytes": 3884
+    },
+    "suite.txt": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/percentile-budget-95/suite.txt",
+      "sha256": "16489e922703eb9729fb3452f8f44cb1ab685975a15623ffe3ff948769192549",
+      "bytes": 267
+    }
+  }
+}

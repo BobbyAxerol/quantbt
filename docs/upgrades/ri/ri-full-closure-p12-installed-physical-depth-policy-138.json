@@ -1,0 +1,241 @@
+{
+  "authority_preflight_counts": {
+    "component.ACCEPTED_WITHOUT_AUTHORITY": 12,
+    "component.REFUSED": 4,
+    "mapping.REFUSED": 16,
+    "product.REFUSED": 16,
+    "typed.REFUSED": 16
+  },
+  "authority_preflight_open": true,
+  "candidate": "954536f02c93184882791380072ada76f9b9f8bd",
+  "cleanup": {
+    "host_available_bytes_at_exit": 12567154688,
+    "observed_tmpfs_reclaimed_bytes": 298184704,
+    "scratch_roots_remaining": 0,
+    "stages": {
+      "ingress": [
+        {
+          "sha256": "9e8d386df50529582f49dfc25eb82dbd141bf1c273537e50fdd90cffe7ebfbc6",
+          "tmpfs_reclaimed_bytes": 42151936
+        },
+        {
+          "sha256": "70ef697967517f9f3513f2505519622256627d612d2e41aac900b07a9fb489d2",
+          "tmpfs_reclaimed_bytes": 42151936
+        },
+        {
+          "sha256": "820ceec076cdd38df39035a2fca04b58f96747c957de042689cc8a7ccf87a4aa",
+          "tmpfs_reclaimed_bytes": 42151936
+        },
+        {
+          "sha256": "c8c59e0817deca957646a01d956ff6643f9ec8f46ec8343dd00f3045a857235d",
+          "tmpfs_reclaimed_bytes": 42151936
+        }
+      ],
+      "reader": [
+        {
+          "sha256": "d71c96eea96a06e5f08ec99a232ede8db21dc72aa4b5ded7a8329abe2fe4454b",
+          "tmpfs_reclaimed_bytes": 9814016
+        },
+        {
+          "sha256": "7e45e45aa8a058c9b740bce5fb07c5a97a91751321ce9b2745cfdf06a65f8e16",
+          "tmpfs_reclaimed_bytes": 20934656
+        },
+        {
+          "sha256": "ede05423f83b392959d5770954f154a3ced993c0ba2bb6cecd0a2a20881d11a1",
+          "tmpfs_reclaimed_bytes": 20934656
+        },
+        {
+          "sha256": "58237d6edbfe84329a13179fc9d019303c2146b104d21b4c8c7623802452e889",
+          "tmpfs_reclaimed_bytes": 13611008
+        }
+      ],
+      "sdist": [
+        {
+          "sha256": "35bc29801de8b92bc5c08d90b19dde6b4279bcca3a5b9714045bede7cdaa10d9",
+          "tmpfs_reclaimed_bytes": 13090816
+        }
+      ],
+      "static": [
+        {
+          "sha256": "bffa9c6e6a1c71c033bcc2471e802f9ee9a15276ddccdbae5041cf14423f744d",
+          "tmpfs_reclaimed_bytes": 4972544
+        }
+      ],
+      "wheels": [
+        {
+          "sha256": "2b07921bcd2653f92fee0704524a12a6872dfbcaa58864718947c0f695282da3",
+          "tmpfs_reclaimed_bytes": 24031232
+        },
+        {
+          "sha256": "b13b496e941c8d0733891879fa9888b9a375f55b820417422901a5cfa765e8f6",
+          "tmpfs_reclaimed_bytes": 22188032
+        }
+      ]
+    }
+  },
+  "current_and_predecessor_invalid_expiry_component_admissions": 12,
+  "current_native_pairs": {
+    "direct-modeled-placement-current": {
+      "elf": "f8588ae8af4eeb2088004a81c6b33a3250c9d1c34c7c07d0a4571cc48ab80e3d",
+      "native": "cb2fce29339802cf0e1acb1de5af6aceff8684ea5e9a1ce273b0fad98039fd97",
+      "sha256": "c68e7a545723b4d84b4a202e1931507a178ae4e332cabb99c0ca79c36876d197"
+    },
+    "direct-pending-arrival-current": {
+      "elf": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+      "native": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf",
+      "sha256": "79c563acca7c4f95cd65b08b7b86acc6239288f51f01a3124bc7d29a1569d21f"
+    },
+    "rebuilt-modeled-placement-current": {
+      "elf": "f8588ae8af4eeb2088004a81c6b33a3250c9d1c34c7c07d0a4571cc48ab80e3d",
+      "native": "cb2fce29339802cf0e1acb1de5af6aceff8684ea5e9a1ce273b0fad98039fd97",
+      "sha256": "63e918bcd7ff3ae9493dadb526b5999a5a83eacaa6886e2150713320b8acb628"
+    },
+    "rebuilt-pending-arrival-current": {
+      "elf": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+      "native": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf",
+      "sha256": "aadfb42747089fa8114c8e6fb3ee1c413ce86d5e03a0f02f0b7f4ccba8dab865"
+    }
+  },
+  "distributions": {
+    "direct": {
+      "bytes": 2601330,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "ca680c87d7acc31db53ceb44b99f4aa388b21d5e52f122124d6b1ead6337734b"
+    },
+    "rebuilt": {
+      "bytes": 2601330,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "ca680c87d7acc31db53ceb44b99f4aa388b21d5e52f122124d6b1ead6337734b"
+    },
+    "sdist": {
+      "bytes": 2189817,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6aee151f03f10f3c37b72f20930278d951d710aadf94d5e21291dd0806e81084"
+    }
+  },
+  "fixture_files": 55,
+  "historical_matrix_reference": "c71a138e5adf5e3f56baf8c1944975bad501633d",
+  "holdout_looks": 0,
+  "inherited_cases_per_role": 285,
+  "native": {
+    "elf_sha256": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-pending-arrival-138/native79/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf"
+  },
+  "native_reused": true,
+  "new_financial_executions": 0,
+  "owner_core_changes": [],
+  "owner_rust_changes": [],
+  "pack_sha256": "ebf058c71dd6a52b867aa64e1d74a05bdc48f3420fb9e120317512d81b217929",
+  "parents": [
+    "fac95c036a05237543f9e2c8863e5eeaa4208178",
+    "2151a6790fd5e2b38a4f9f70de9aefc6bad67c40"
+  ],
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "cb2fce29339802cf0e1acb1de5af6aceff8684ea5e9a1ce273b0fad98039fd97",
+    ".maturin/q121-16-8/attempt-002/native-pending-arrival-138/native79/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.json": "404d793c158f54c3b28df1f9062ae1e3fa8edebb58d33ae904d92aa7ef054f8e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.json": "f197653cc6b09a2033826283bc021dda7fc2e7b8384f184b80e275492dfbd267",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.json": "d9ea9418b11c85b031c6b3063fd8b884c9a203ecf0b799a553ba6119bfeb49d4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.json": "2d92e85a19ad4697105ef2f94ec3062e66fa402d5bd3fec5c1a4c5cd4b0286f5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-285-wheels-modeled-placement-137/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "e61bf2939b591afd0958407dcac9f264a970446f0e4efa03e7a0f37e44196f0c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-286-reader-modeled-placement-137/retained-control/restore.json": "8fd3ed95bfb9ecd49c5c7dcb31040c461db5dbbddcc3eb68ced1b48019a1f0c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-286-reader-modeled-placement-137/retained-control/source.json": "de0cba8b869d5490ebe5869dc915705777fe3377eebd8ef0663d2e6e150e5985",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-287-ingress-modeled-placement-137/retained-control/direct-modeled-placement-current.json": "e6e91c47d03c5276fcda33dd7dd449dadd0dcb899adc4c4517f9fa867f36709d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-287-ingress-modeled-placement-137/retained-control/rebuilt-modeled-placement-current.json": "931dde889badee6bc5c046c0c588ee2ef4bd53cb529c17d677055b7d7bb6a741",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-288-static-native-pending-arrival-138/retained-control/synchronization.json": "b8846fe6152bfefe9654e59adab1f39606c4e167827d2b07d52ccc37924eabbf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-289-ingress-native-pending-arrival-138/retained-control/direct-pending-arrival-current.json": "0529d114cc17eee202cb1dd3f0f6a0ecb660926ffadfa573c9df10d6f38a0b2e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-289-ingress-native-pending-arrival-138/retained-control/rebuilt-pending-arrival-current.json": "ad91e2a8805e361b41a65eb106c0998db90f208d3393887df766a29316d080c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/admission.json": "faa0e8eccdabfe627c8d5da5078e77ec4559598720f25ddf9d92096824bf966d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/journal.jsonl": "a6371b7ff363fa270dc0e0a57aa4cb4833a6e0088575dc8e5fafe5f528e78563",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/retained-control/candidate-parent-relative.pack": "ebf058c71dd6a52b867aa64e1d74a05bdc48f3420fb9e120317512d81b217929",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/retained-control/candidate_pack.json": "3320030780146ab2e2d78aed5703c40d9fdeda03313fa6a8819df130ce8d0f86",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/retained-control/fixture-identities.json": "4a08122f02e0c9996f807973c1e48caa69d2d33964447a8eed89f56e4c86af6c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/retained-control/retire-composition.json": "bffa9c6e6a1c71c033bcc2471e802f9ee9a15276ddccdbae5041cf14423f744d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/retained-control/synchronization.json": "fa0bb0013eda8bab7a1c96e146e09422761d262e3f643878df127a0e3802d7bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-290-static-physical-depth-policy-138/verified.json": "59e3bafce2b1d15f8e3c1b2f16532eb5d0097dde2b4e6b89e2e04d86f99ece60",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/admission.json": "21d5a173495ed54ea445e6ea1337fffed9c200b872f78046f1c246b25043fe55",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/artifacts/quantbt_engine-1.2.1.tar.gz": "6aee151f03f10f3c37b72f20930278d951d710aadf94d5e21291dd0806e81084",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/journal.jsonl": "fc492a7f70aac840b563ad2c65a517280835e3712cd04fb1965c5e9bc19314aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/retained-control/retire-package.json": "35bc29801de8b92bc5c08d90b19dde6b4279bcca3a5b9714045bede7cdaa10d9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-291-sdist-physical-depth-policy-138/retained-control/sdist.json": "de12b6fea9265b20093294ec76ef3bb67e937970828c919470e378625097d550",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/admission.json": "2c388b7cf0058d55e4713f4c00e26df41a59c12efba3cae2128f3b686ec03253",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "ca680c87d7acc31db53ceb44b99f4aa388b21d5e52f122124d6b1ead6337734b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "ca680c87d7acc31db53ceb44b99f4aa388b21d5e52f122124d6b1ead6337734b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/journal.jsonl": "47dc4d4eb80c9f5370f4a895e4bd11dcb27777bd1fc447699c2b18ecb91f395f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/retained-control/direct.json": "86f3c5c0aa019d09d54121413a69d73fadcb74d79de66da9fa6acb6be8d4c3a0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/retained-control/rebuilt.json": "4da52e594cf954ed1673267f12f60663aae33014cd92eb7ea054cc8aa330832c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/retained-control/retire-direct.json": "2b07921bcd2653f92fee0704524a12a6872dfbcaa58864718947c0f695282da3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-292-wheels-physical-depth-policy-138/retained-control/retire-rebuilt.json": "b13b496e941c8d0733891879fa9888b9a375f55b820417422901a5cfa765e8f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/admission.json": "e39fb3b9974b82fa5615375b453ec2a01a5d56027a33e696630ece5c6a9422a8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/journal.jsonl": "c9c8fccc77b0d0cc226040efda895f3b5a47149ea83a19d6b49ce741e4770bdd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/logs/direct.log": "2cce1d464413cb878dd65b71d58e22fb3a0583f687ede1b73ae5df2eb74b62b1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/logs/rebuilt.log": "3034ab111e2d266f7d71c9fbef969a5c67811431f40a0313b3c825e2c1c8f35a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/logs/source.log": "56d21749aa22aed35953da311c8bc89167d1dd462ae217a1b37c6bff56f47055",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/cleanup-direct.json": "7e45e45aa8a058c9b740bce5fb07c5a97a91751321ce9b2745cfdf06a65f8e16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/cleanup-rebuilt.json": "ede05423f83b392959d5770954f154a3ced993c0ba2bb6cecd0a2a20881d11a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/cleanup-source.json": "d71c96eea96a06e5f08ec99a232ede8db21dc72aa4b5ded7a8329abe2fe4454b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/cleanup-terminal.json": "58237d6edbfe84329a13179fc9d019303c2146b104d21b4c8c7623802452e889",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/direct.json": "f9290d4fa0f6b50387d736b46725fe075096220c289fe43b3b3db4e5557e64de",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/readers-direct.xml": "eecd924a24ec76cc56c7e619279e42b36b8def1a990e25bb949bdb4a7e92c977",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/readers-rebuilt.xml": "4b4e3f60f085efe84f0eb73840d2bd4d2aa5cb2f283808327929b0aa46794e0e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/readers-source.xml": "07f79d81458f2463f333375c9b3fc677250843921b56c2b192ab95c1dc5bea18",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/rebuilt.json": "b23c16a03c50a717b471a75c3978ec9f048c0ce7b51da40499c25043aef58d63",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/restore.json": "db0d2a67348f9dbd742ec5d9f1e3096defe8e4c76cd8f37718d22bbe57a79163",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-293-reader-physical-depth-policy-138/retained-control/source.json": "5903260f16d6a54da323335ae620060e690085011194c6390fe66629b11b21f7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/admission.json": "85850604d4de0dbaeb1db99fca2f25adea18cc1bcfe9126a11dcc1cfd7108d6c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/journal.jsonl": "2d476df8faf222067e879c556bebd7fd28ecdcf1b4f8201ad14565bfc42b69df",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/cleanup-direct-modeled-placement-current.json": "9e8d386df50529582f49dfc25eb82dbd141bf1c273537e50fdd90cffe7ebfbc6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/cleanup-direct-pending-arrival-current.json": "70ef697967517f9f3513f2505519622256627d612d2e41aac900b07a9fb489d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/cleanup-rebuilt-modeled-placement-current.json": "820ceec076cdd38df39035a2fca04b58f96747c957de042689cc8a7ccf87a4aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/cleanup-rebuilt-pending-arrival-current.json": "c8c59e0817deca957646a01d956ff6643f9ec8f46ec8343dd00f3045a857235d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/direct-modeled-placement-current.json": "c68e7a545723b4d84b4a202e1931507a178ae4e332cabb99c0ca79c36876d197",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/direct-pending-arrival-current.json": "79c563acca7c4f95cd65b08b7b86acc6239288f51f01a3124bc7d29a1569d21f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/rebuilt-modeled-placement-current.json": "63e918bcd7ff3ae9493dadb526b5999a5a83eacaa6886e2150713320b8acb628",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-294-ingress-physical-depth-policy-138/retained-control/rebuilt-pending-arrival-current.json": "aadfb42747089fa8114c8e6fb3ee1c413ce86d5e03a0f02f0b7f4ccba8dab865",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/attempt-290-static-physical-depth-policy-138.outer.log": "42e1d1df15064293e5e6db60900c0c72e2d403c1327d7359a5b824c2948732d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/attempt-291-sdist-physical-depth-policy-138.outer.log": "326ef496ccf66a0ab18d02aec604bde41fbe8941f4a11a88c605f343d5662c94",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/attempt-292-wheels-physical-depth-policy-138.outer.log": "611ca2569f3dcad2e9816a646af5262d282d7dd8a7044932ea586fb1a390d7ca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/attempt-293-reader-physical-depth-policy-138.outer.log": "6485400e0a189ac66642159adcce2379faf15831ed5caabf0f3eb50b9b14634c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/attempt-294-ingress-physical-depth-policy-138.outer.log": "b06cb3a049ea2cf311095f5828d4151a1a136764e68b1c5603da840527405e1b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/execute.sh": "b8b05760a11336e3dfe7ab5b06756517f8dc5620a2e713bdf1252155d94c7a38",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/ingress.sh": "a01c08e607b6aacd8f4c71d853aae226f39cc7445c9077b5d95fe250e698da53",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/prepare-ingress.py": "ba4badfc6624f592545ad48b9b668dd3e0cd05f118feec92b358f59652c2097c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/prepare.py": "ccca683846dd6ddca5e9bd6b215cd0e8d85991495d6c2c6b43ab0097675cab86",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/verification-admission.md": "ef708337fbbc7fb957af5f23f933f867502700f73ae39e2cc96f7dcdeabfca59",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-physical-depth-policy-138/verify.py": "58baed3a748a1e1dab57196421945e42c7d88af218fa7e6b7d990f385a1b3b2f"
+  },
+  "prior_installed_candidate": "c71a138e5adf5e3f56baf8c1944975bad501633d",
+  "producer": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+  "producer_at_exit": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+  "reader_cases_per_role": 287,
+  "ri": "2151a6790fd5e2b38a4f9f70de9aefc6bad67c40",
+  "ri_core_changes": [
+    "src/quantbt/diagnostics/apf/normalization.py"
+  ],
+  "roles": {
+    "direct": {
+      "cases": 287,
+      "junit_sha256": "eecd924a24ec76cc56c7e619279e42b36b8def1a990e25bb949bdb4a7e92c977",
+      "native_imports": 0
+    },
+    "rebuilt": {
+      "cases": 287,
+      "junit_sha256": "4b4e3f60f085efe84f0eb73840d2bd4d2aa5cb2f283808327929b0aa46794e0e",
+      "native_imports": 0
+    },
+    "source": {
+      "cases": 287,
+      "junit_sha256": "07f79d81458f2463f333375c9b3fc677250843921b56c2b192ab95c1dc5bea18",
+      "native_imports": 0
+    }
+  },
+  "status": "SCOPED_PHYSICAL_DRAWDOWN_POLICY_138_INSTALLED_OPEN_GATES",
+  "tree": "1a306d8f51e789b157708e84cf4d07db2c87e5f2",
+  "verification_log_sha256": "bc2af7413ff209bf4d9699dd0c7f6c8dafb80eefaa85f82cf8c64cad3a20bc1b",
+  "working_ingress_decisions": {
+    "ADMITTED_BEFORE_OWNER": 96,
+    "REFUSED_WORKING_SCOPE": 20
+  }
+}

@@ -177,6 +177,15 @@ class SafeDirectory:
 
     def read_bytes(self, path, *, max_bytes, budget, expected_bytes=None,
                    expected_sha256=None, prefix=False):
+        return self._read_member(path, max_bytes=max_bytes, budget=budget, expected_bytes=expected_bytes,
+                                 expected_sha256=expected_sha256, prefix=prefix, retain=True)
+
+    def verify_bytes(self, path, *, max_bytes, budget, expected_bytes, expected_sha256):
+        """Verify an entire committed member without retaining its payload."""
+        self._read_member(path, max_bytes=max_bytes, budget=budget, expected_bytes=expected_bytes,
+                          expected_sha256=expected_sha256, prefix=False, retain=False)
+
+    def _read_member(self, path, *, max_bytes, budget, expected_bytes, expected_sha256, prefix, retain):
         parts = relative_parts(path)
         if type(prefix) is not bool:
             raise EvidenceError("explicit prefix policy required")
@@ -203,13 +212,15 @@ class SafeDirectory:
             if before.st_size < count or (not prefix and before.st_size != count):
                 raise EvidenceError("artifact length differs from committed byte count")
             budget.take(count)
-            chunks, remaining = [], count
+            chunks = [] if retain else None
+            remaining = count
             digest = sha256()
             while remaining:
                 chunk = os.read(descriptor, min(remaining, 64 * 1024))
                 if not chunk:
                     raise EvidenceError("artifact was shortened during read")
-                chunks.append(chunk)
+                if chunks is not None:
+                    chunks.append(chunk)
                 digest.update(chunk)
                 remaining -= len(chunk)
             after = os.fstat(descriptor)
@@ -221,7 +232,8 @@ class SafeDirectory:
                 raise EvidenceError("committed artifact changed during read")
             if expected_sha256 is not None and digest.hexdigest() != expected_sha256:
                 raise EvidenceError("artifact SHA256 differs from committed content")
-            return b"".join(chunks)
+            if chunks is not None:
+                return b"".join(chunks)
         except OSError as error:
             raise ArchiveSecurityError("archive payload cannot be safely read") from error
         finally:

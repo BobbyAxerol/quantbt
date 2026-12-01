@@ -72,6 +72,32 @@ class CrossMarginRiskProfileV1(RiskProfile):
 
 
 @dataclass(frozen=True, slots=True)
+class MaintenanceTierV1:
+    upper_bound: float
+    rate: float
+    deduction: float = 0.0
+
+
+@dataclass(frozen=True, slots=True)
+class MaintenanceScheduleV1:
+    instrument: int
+    basis: str
+    tiers: tuple[MaintenanceTierV1, ...]
+    manifest_sha256: str
+    resolved_sha256: str
+    contract_step: str = "1"
+    contract_multiplier: str = "1"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class TieredMaintenanceRiskProfileV1(RiskProfile):
+    """Single linear-instrument profile using an explicit maintenance schedule."""
+
+    maintenance_schedule: MaintenanceScheduleV1
+    method: str = field(default="tiered_gross", init=False)
+
+
+@dataclass(frozen=True, slots=True)
 class RiskScenario:
     scenario_id: int
     frame: RiskFrame
@@ -151,7 +177,7 @@ class RiskFactorBand:
 @dataclass(frozen=True, slots=True)
 class RiskRequest:
     frame: RiskFrame
-    profiles: tuple[RiskProfile | CrossMarginRiskProfileV1, ...]
+    profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -162,6 +188,32 @@ class RiskRequest:
 
 
 CROSS_MARGIN_CAPABILITY = "financial_cross_margin_gross_v1"
+TIERED_MAINTENANCE_CAPABILITY = "financial_tiered_maintenance_v1"
+
+
+def uses_tiered_maintenance(request):
+    if request is None:
+        return False
+    enabled = False
+    for profile in request.profiles:
+        typed = type(profile) is TieredMaintenanceRiskProfileV1
+        if typed != (profile.method == "tiered_gross"):
+            raise ValueError("tiered maintenance requires an exact TieredMaintenanceRiskProfileV1")
+        enabled |= typed
+    return enabled
+
+
+def required_tiered_maintenance_capabilities(financial):
+    orders = financial.order_bundle
+    live = orders is not None and uses_tiered_maintenance(orders.initial_risk)
+    if live:
+        from .order_risk_observations import OrderRiskObservationPlanV2
+
+        if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+                or orders.recorded_reports or orders.package_bundle is not None
+                or orders.algorithm_bundle is not None):
+            raise ValueError("tiered maintenance requires a modeled ordinary order risk V2 route")
+    return (TIERED_MAINTENANCE_CAPABILITY,) if live or uses_tiered_maintenance(financial.risk_request) else ()
 
 
 def uses_cross_margin(request):

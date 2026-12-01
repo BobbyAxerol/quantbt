@@ -1,0 +1,174 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 16777216,
+      "inodes": 4095
+    },
+    "before": {
+      "bytes": 15859712,
+      "inodes": 3928
+    },
+    "command_status": 0,
+    "host_processes": 171,
+    "protected_digests": {
+      "src/quantbt/diagnostics/decisions/crossfit.py": "2f05e715bacc66a38efdc516495c80a1fe97fa323b28ebddbb7bde1ca936b1b8",
+      "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "1f2fcb9be7e834b8486c953f4c62c6bbc5bdc9ef40b1d499f4337ffec8e4c0a5",
+      "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "tests/diagnostics/test_crossfit.py": "9f6b4d2ce96ef3adb2648724b0d8698a286737f7d61daede525c672585fc45c4",
+      "tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+      "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/admission.md": "3ea3bd571a6ee0dea3b299f15c1c3311b69fdc3b487a5d2a793ab5f63d09942d",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/bench.py": "311599879309abd7502183f9e8a502110516221e255cf5bd8eb71f6853f63e98",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/benchmark.json": "e492bd3f0a73ae6fd2bd8c9694b9b0b95d9a655ce1046f3323bb5dc45db7c8d3",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/benchmark.log": "9bd91090aeb3688ff8033ba2cd0047d982a5bc9f95467981f5a8e39598ced1d0",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/cleanup.py": "608afde02f08a9c75509bbb983b8219cd9397778e5bc69724ca86a5b07ebd10a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/focused.log": "7df1153804690a9ab97276b55a8ba2f4f6d2d56bf5154eb9d9204b470304aa94",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/focused.xml": "c993518cad42223b127947533609c78625c4457849a1c95b856ac53112b53843",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/mount.log": "abff52f12654156a4c932dfbe90de180b67f76319c5f1b2a591c58e61f47ea25",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/mount.sh": "c773ce1bf83469f7b01d2855a7c2e724204296ca506e3c55013c7c8d2cdd7fcb",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/preimage.py": "80ec3e6107592189572c828c23b3fb4b3a2c4d6e63f26fe3b3af7ea17c5f34be",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-inactive-deletions-111/source-pins.json": "a9d5b0838629dd8e69e4729507ecf34a5ef62b2d57b5a492ace726c25523e884"
+    },
+    "recovered_tmpfs_bytes": 917504,
+    "removed": [
+      "numba-cache",
+      "oracle",
+      "pytest",
+      "tmp"
+    ]
+  },
+  "coordination": {
+    "heads_at_exit": {
+      "OMA": "d8abadac89bc773af7e38b46cfbf17a2a9d33355",
+      "Q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "RI": "ab79e66085a534dd34738e45c76da2b161f89ce8"
+    },
+    "plan_conflict_hunks": {
+      "Q121\u2013OMA": 0,
+      "Q121\u2013RI": 0,
+      "RI\u2013OMA": 1
+    },
+    "q121_at_admission": "2627438ead2dd4daf1f91e1528f0783f0bc944e0"
+  },
+  "independent_looks": 0,
+  "mount_inactive": true,
+  "optimizer_runs": 0,
+  "physical_account_runs": 0,
+  "plan_steps": [
+    41,
+    45
+  ],
+  "profiles": {
+    "many-block": {
+      "allocations": {
+        "after": {
+          "main_fits": 40,
+          "main_ledger_entries": 7140,
+          "refit_ledger_entries": 0,
+          "refits": 342
+        },
+        "before": {
+          "main_fits": 40,
+          "main_ledger_entries": 7140,
+          "refit_ledger_entries": 0,
+          "refits": 444
+        }
+      },
+      "candidates": 3,
+      "elapsed_ns": {
+        "after": [
+          289465296,
+          218039979,
+          246732899
+        ],
+        "before": [
+          270405994,
+          272092891,
+          283239364
+        ]
+      },
+      "exact_report": true,
+      "inputs": {
+        "evidence": "d0ec2e2f8236097d2090fba04306ebede67d513a0960e96c62a4d3c62aae9bfb",
+        "plan": "b0df2533a0dce29a5305523ca297d7efb5c8d2b386d94461701bb6b922bef998"
+      },
+      "market_blocks": 12,
+      "median_elapsed_ns": {
+        "after": 246732899,
+        "before": 272092891
+      },
+      "origins": 240,
+      "outer_fits": 40,
+      "report_bytes": 434376,
+      "report_sha256": "e2d227fd93c657e2afd0a55d5070565dc15ef2c73d4ec33edcb11c7a943e5c4a",
+      "traced_peak_bytes": {
+        "after": [
+          5156389
+        ],
+        "before": [
+          5156397
+        ]
+      }
+    },
+    "short": {
+      "allocations": {
+        "after": {
+          "main_fits": 8,
+          "main_ledger_entries": 180,
+          "refit_ledger_entries": 0,
+          "refits": 28
+        },
+        "before": {
+          "main_fits": 8,
+          "main_ledger_entries": 180,
+          "refit_ledger_entries": 0,
+          "refits": 40
+        }
+      },
+      "candidates": 3,
+      "elapsed_ns": {
+        "after": [
+          5310101,
+          5687403,
+          6271174
+        ],
+        "before": [
+          6412317,
+          7263991,
+          6418548
+        ]
+      },
+      "exact_report": true,
+      "inputs": {
+        "evidence": "e2381344c94bd9cc67b152dfcdbae4960029eda4c63bc57a0a038e6172907371",
+        "plan": "ebb9e35d595a08212579b31523b9768bc000f927a7f01357bf2a2933b1bcac31"
+      },
+      "market_blocks": 6,
+      "median_elapsed_ns": {
+        "after": 5687403,
+        "before": 6418548
+      },
+      "origins": 36,
+      "outer_fits": 8,
+      "report_bytes": 27185,
+      "report_sha256": "6e8d8e9400ea9fd01c930d54f2723ebac0231947f7631806ce9065bde19956c4",
+      "traced_peak_bytes": {
+        "after": [
+          275864
+        ],
+        "before": [
+          275880
+        ]
+      }
+    }
+  },
+  "qualification": "source synthetic only",
+  "remaining_scratch_paths": [],
+  "source_after": "1f2fcb9be7e834b8486c953f4c62c6bbc5bdc9ef40b1d499f4337ffec8e4c0a5",
+  "source_before": "80ec3e6107592189572c828c23b3fb4b3a2c4d6e63f26fe3b3af7ea17c5f34be",
+  "status": "SCOPED_INACTIVE_DELETION_REFITS_ELIMINATED",
+  "tests": {
+    "focused_pass": 23,
+    "junit_sha256": "c993518cad42223b127947533609c78625c4457849a1c95b856ac53112b53843"
+  }
+}

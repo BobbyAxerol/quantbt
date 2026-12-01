@@ -31,6 +31,9 @@ RECIPE_IDENTITIES = (
 PANEL_METRICS = {
     "total_return", "cagr", "investment_max_drawdown", "physical_funds_max_drawdown",
     "physical_funds_growth", "closed_trade_profit_factor", "closed_action_win_rate",
+    "worst_period_return", "drawdown.mean_recovered_duration_ns", "drawdown.longest_recovered_duration_ns",
+    "drawdown.current_open_duration_ns", "drawdown.longest_duration_ns", "drawdown.deepest_duration_ns",
+    "drawdown.mean_all_episode_duration_ns", "drawdown.episode_count", "drawdown.recovered_episode_count",
 }
 
 

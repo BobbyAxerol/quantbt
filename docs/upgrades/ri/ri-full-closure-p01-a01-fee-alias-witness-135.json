@@ -1,0 +1,667 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 12771061760,
+      "inodes": 5616607
+    },
+    "before": {
+      "bytes": 12771188736,
+      "inodes": 5616607
+    },
+    "rehashes": 54,
+    "scratch_paths": []
+  },
+  "heads": {
+    "oma": "a00cc82ccd0c46cb8aba4af575c5475c4789e304",
+    "q121": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+    "ri": "6c25e2f7b8cb74d97b4d82f00703caab11a19462"
+  },
+  "holdout_looks": 0,
+  "initial_nonpass": "The first independent parser treated a tagged f64 field as a plain number",
+  "new_financial_executions": 0,
+  "oma": {
+    "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "cases_per_role": 145,
+    "fees_per_fill": 0.05,
+    "fixture": "tests/test_phase11_portfolio_institutional_scenarios.py",
+    "legacy_round_trip_alias": 0.001,
+    "node": "test_phase41_portfolio_fee_rate_is_canonical_one_way_and_legacy_fee_is_compat_bridge",
+    "one_way_fee_rate": 0.0005,
+    "per_fill_notional": 100,
+    "publication": "faaab4856051a5b096928b77bec9c9d972210724",
+    "roles": [
+      "direct",
+      "rebuilt",
+      "source"
+    ],
+    "scope": "ISS41",
+    "terminal_equity": 9999.9
+  },
+  "original_combined_witness_open": true,
+  "pins": {
+    ".maturin/q121-16-7/attempt-001/execution-runner-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": "12f857650c8f7ed8ec3e65e5c559fd140425992019c3300cfd15decb22b2b4f9",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/accounting-result.json": "69916c2f9278c8e287ca13d245127317ceace8fcfa5fd7a96e0458644c31d324",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/candidate.json": "ad6b2ba990b32b1265348a66e8379baf6f91691b3cf4562665e3fba852d4666c",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-False/native/37-1/output.json.gz": "d3de3ca671d9916219095113e15918632a3fa2acd0489aadbd23e11e6dd9578b",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-False/native/37-2/output.json.gz": "037fbd61e8fd22a9be43b973b90e751af2c6edaf8f7ea6a52bc0de97de28f2b0",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-False/native/37-3/output.json.gz": "89382c70bc89270423ad83b15b675b7678ad8ad5b533dcb78ffe99c66da57c5a",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-False/native/37-4/output.json.gz": "df02935fd3cffa109a8577293091e70bc6338b1443d639bd912027fb5323a9be",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-True/native/44-1/output.json.gz": "0d3d6e6903db136a7459d4527f7dbc28a38233fed94bf895b1676b37c626eaee",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-True/native/44-2/output.json.gz": "f6d88a6d6acd6908ad121c9d67fd3172f86b8f6d30ed2b040bcbd0530add834e",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-True/native/44-3/output.json.gz": "1d0830a08aea0d61d23de980bdff1c4465eb1cc1e15fc045ba1ccc0f79d06c00",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-process-True/native/44-4/output.json.gz": "3bea332bc6081694807ba3adf1e63965c3219166f295606c7beed2c94a3fe492",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-False/native/25-10/output.json.gz": "3b5a1f98fdbc22b4635336024b1da38a314a057b6017b8eb1d8086ac73973f41",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-False/native/25-11/output.json.gz": "23f5fd27aab6e6afeeb6bf50bb8f93dd4909b345876b0f8ad5e4cfe1621e5b80",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-False/native/25-12/output.json.gz": "9a6c5b441df5d4e5479a62e101eeac02a772165cd5d0166876ba124ba8c35442",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-False/native/25-9/output.json.gz": "fc58769c73f332b19393c2750032678bbe57e6c76394172b7c1e4f679475d3d4",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-True/native/31-10/output.json.gz": "48bf4d7ba1a49a00c0ba6d506fa77196506f73e7ec27fc06bdfae1c0409062f2",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-True/native/31-11/output.json.gz": "f7c08a7bc85bcd2eccde531bdf9e5235391fa1193763fe813c5caf1f88241c19",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-True/native/31-12/output.json.gz": "981050c85d2e454b52ce446388267e8aee449b2c3e158f58976df13f1fce9331",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m1-scalar-True/native/31-9/output.json.gz": "7825103dabac39da72de565261d1fe50fd93afd783fcbe935c236b474c0ba9e0",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-False/native/11-1/output.json.gz": "fce2d35c53d47b1b50ee470fddd93cb6cdeb4fa9e56e9c9fd3c9def49c960446",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-False/native/11-2/output.json.gz": "d2bac6da6402231dfaebbdda1384793c92e56be6f34d47617f7daa585684747e",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-False/native/11-3/output.json.gz": "b6b01cee6a0073057a6571ef650aa80e3f686490add744c7b146136208901e9b",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-False/native/11-4/output.json.gz": "071f9c057ae68eecdd01518ed1046c08cc8ad3168f0fd431ea7ca61999a340ca",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-True/native/18-1/output.json.gz": "095d3c1b9835774e99b72687ab28f358a85c90330054678fc307449ef9884c37",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-True/native/18-2/output.json.gz": "04e1f43b642c786ee1bcbb0e0266bc6bef00e93b2c15637b088ef969934f6181",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-True/native/18-3/output.json.gz": "453953ebca7ca1ade78cb7b1e5cfc2747ae22c582e316b0cfb918f7e11091182",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-process-True/native/18-4/output.json.gz": "9b89da0788e90c58942dec3628387e064a8c9467f52f078a48401f9d47c6973a",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-False/native/9-13/output.json.gz": "55965fa717b29b65905646226370a875edb0f71bb5c609302b041e8a906855fd",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-False/native/9-14/output.json.gz": "803f98def3cd322ff78a4f73992c6a652db87cb81dea28e4800436f9f7b8fc53",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-False/native/9-15/output.json.gz": "ad8ca68fbfd85b085ac1072f1168371d23e67f218491170f56ae32715b9666d6",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-False/native/9-16/output.json.gz": "25c6dfbcee6c9c08a1e7a3cc2ff26f03709f1171b0509544f6dc15f93cea61fa",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-True/native/9-13/output.json.gz": "349b44dec7ed298cb7c793f9d73b2a5fe949e6a68605c1a69d45709edbcee6fe",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-True/native/9-14/output.json.gz": "3ee1cf67ef67cdb8385e4c36b04c24b869dc4d5de9fad9cef6644e0fbeedb373",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-True/native/9-15/output.json.gz": "4b3ac0a8b4cbd378e6e39f675c7fe7cde18a31fc130ddbebd69f2d2901befdb4",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cases/m4-scalar-True/native/9-16/output.json.gz": "71d7ce53cd9cc0716c5848251c34592b899f3ef765b19b616a6ed12293884b28",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/cleanup/protected-delta.json": "0db2f0b80be443e72a71601a8468fe9882bc42d74889570a09f4b1d3853ac39d",
+    ".maturin/q121-16-7/attempt-001/reactive-wfo-public-controls-01/registration.json": "dd7843498017e3ea5707b80f4846607d4af4dd4aaf6ed8660076b0a40835c01f",
+    "docs/upgrades/q121-16/reactive_wfo_public_controls_result.json": "352fd88e1ed9752f54e449804c58129dea376bb8ee19c722a556c870acc090c0",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json": "6b6fb5ce7a48eb5f82745212e0a910abc30ddc0ba0834ff0d48d72404d7dac57",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/test_phase11_portfolio_institutional_scenarios.py": "57f103bb9c745dc2c35ab9a6b0893a9f74f6121a81db706783ca26e64354262f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-45/admission.json": "8a35cd3d6b53c50c9c13f51b251ed49ebd0aaba9ee435c780927469ffaeef968",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-45/direct.xml": "2d99383b9b1cd919473e71b8f3b2d72f9ea4e18ee16b6df96d5dcd3ce0627386",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-45/rebuilt.xml": "29dcde39b9d8fbc2019f08154426677fab44191477db8e0b168b7c14521bcd25",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-45/source.xml": "330461dbf2f5f2a094554abc4fa6328a8e6df859deb707a04afaefc05ee991e2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-135.json": "bf4972a26bdd22e8510c78680a776682738a93128fad4d59672aea9670f7f6ec",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/a01-fee-alias-witness-135/admission.md": "ae9456a374db1d5674d9974243694bede0037e23131375cf1afe723adc4d52ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/a01-fee-alias-witness-135/verify-first.log": "f13c85f1c71c9ebcc34999b0bf1cd1a58077a6dd136e576ea3e4a6bc2f948422",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/a01-fee-alias-witness-135/verify-first.py": "64948d2daa8713ec774ceed4e19849845a04a938b74adb3b1354361965f8e629",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/a01-fee-alias-witness-135/verify.py": "40009fcca50f6e9f682f477684d025dc326ac97eb067c5ac14343683a2f66510"
+  },
+  "q121": {
+    "account_count_by_call": {
+      "m1-process-False": 4,
+      "m1-process-True": 4,
+      "m1-scalar-False": 4,
+      "m1-scalar-True": 4,
+      "m4-process-False": 4,
+      "m4-process-True": 4,
+      "m4-scalar-False": 4,
+      "m4-scalar-True": 4
+    },
+    "accounts": 32,
+    "fills": 64,
+    "maximum_fee_error": 0.0,
+    "notional_bounds": [
+      108.52405128748138,
+      119.55579904202567
+    ],
+    "publication": "17c53f10795a89f088d23abb98006a8f630f42a1",
+    "rate": 0.0004,
+    "retained": [
+      {
+        "case": "m1-process-False",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "37-1"
+      },
+      {
+        "case": "m1-process-False",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "37-2"
+      },
+      {
+        "case": "m1-process-False",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "37-3"
+      },
+      {
+        "case": "m1-process-False",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "37-4"
+      },
+      {
+        "case": "m1-process-True",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "44-1"
+      },
+      {
+        "case": "m1-process-True",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "44-2"
+      },
+      {
+        "case": "m1-process-True",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "44-3"
+      },
+      {
+        "case": "m1-process-True",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "44-4"
+      },
+      {
+        "case": "m1-scalar-False",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "25-10"
+      },
+      {
+        "case": "m1-scalar-False",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "25-11"
+      },
+      {
+        "case": "m1-scalar-False",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "25-12"
+      },
+      {
+        "case": "m1-scalar-False",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "25-9"
+      },
+      {
+        "case": "m1-scalar-True",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "31-10"
+      },
+      {
+        "case": "m1-scalar-True",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "31-11"
+      },
+      {
+        "case": "m1-scalar-True",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "31-12"
+      },
+      {
+        "case": "m1-scalar-True",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "31-9"
+      },
+      {
+        "case": "m4-process-False",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "11-1"
+      },
+      {
+        "case": "m4-process-False",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "11-2"
+      },
+      {
+        "case": "m4-process-False",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "11-3"
+      },
+      {
+        "case": "m4-process-False",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "11-4"
+      },
+      {
+        "case": "m4-process-True",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "18-1"
+      },
+      {
+        "case": "m4-process-True",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "18-2"
+      },
+      {
+        "case": "m4-process-True",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "18-3"
+      },
+      {
+        "case": "m4-process-True",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "18-4"
+      },
+      {
+        "case": "m4-scalar-False",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "9-13"
+      },
+      {
+        "case": "m4-scalar-False",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "9-14"
+      },
+      {
+        "case": "m4-scalar-False",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "9-15"
+      },
+      {
+        "case": "m4-scalar-False",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "9-16"
+      },
+      {
+        "case": "m4-scalar-True",
+        "fees": [
+          0.04340962051499256,
+          0.04362167801404729
+        ],
+        "fill_bars": [
+          61,
+          65
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          108.52405128748138,
+          109.05419503511821
+        ],
+        "participant": "9-13"
+      },
+      {
+        "case": "m4-scalar-True",
+        "fees": [
+          0.04385221338429484,
+          0.04419852725292391
+        ],
+        "fill_bars": [
+          92,
+          96
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          109.6305334607371,
+          110.49631813230978
+        ],
+        "participant": "9-14"
+      },
+      {
+        "case": "m4-scalar-True",
+        "fees": [
+          0.04612089173443295,
+          0.04604180151180989
+        ],
+        "fill_bars": [
+          122,
+          126
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          115.30222933608236,
+          115.10450377952473
+        ],
+        "participant": "9-15"
+      },
+      {
+        "case": "m4-scalar-True",
+        "fees": [
+          0.04738466923053499,
+          0.04782231961681027
+        ],
+        "fill_bars": [
+          153,
+          157
+        ],
+        "maximum_absolute_fee_error": 0.0,
+        "notionals": [
+          118.46167307633748,
+          119.55579904202567
+        ],
+        "participant": "9-16"
+      }
+    ],
+    "role": "historical public synthetic native"
+  },
+  "status": "SCOPED_A01_PORTFOLIO_ALIAS_AND_REACTIVE_NATIVE_FEES",
+  "verification_log_sha256": "8e8dbfbd41aadd37b7a422fc5c3a4014fc5221ba2ac758d241b579c4a6d748d7"
+}

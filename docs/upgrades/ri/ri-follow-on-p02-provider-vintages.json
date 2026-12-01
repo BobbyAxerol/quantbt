@@ -1,0 +1,339 @@
+{
+  "schema": "quantbt.ri.follow_on_provider_report.v1",
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "phase": 2,
+  "source": {
+    "ri": "3d3fdb29067a6e574482404a8b506903b8cf2b2d",
+    "q121": "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+    "candidate_commit": "8e8fefa43761952098dd6030569cb0f959dad945",
+    "candidate_tree": "4ef4917c0e649bcf67d18f8fecff253961f40339",
+    "source_pack": {
+      "sha256": "1bcbb7f3a49a2a205ef8cdba83c645409d1f4d4e4d6a15104858e15eefccb09d",
+      "bytes": 1405222,
+      "candidate_commit": "8e8fefa43761952098dd6030569cb0f959dad945",
+      "candidate_tree": "4ef4917c0e649bcf67d18f8fecff253961f40339",
+      "exact_parents": [
+        "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+        "3d3fdb29067a6e574482404a8b506903b8cf2b2d"
+      ]
+    }
+  },
+  "checked_environments": {
+    "source": {
+      "test_count": 80,
+      "test_log_sha256": "92265174f479216d8f70f43c84747b8420c70f835ff27d1f50ec4d6fb4b182c7",
+      "funding_log_sha256": "4b3568f6b523351fd6bef4f1f23d482cbb44cc224ffef1d4ec4e65590ef696b9",
+      "funding_readback_sha256": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+    },
+    "wheel": {
+      "test_count": 80,
+      "test_log_sha256": "64d0ca1b97fa14db717e3a00961771bd8624d0609095fd1c82cc696526631c46",
+      "funding_log_sha256": "dbb37d9af84d9f0e5e17b6a6e0c219fc89d2810b5eab22c137a69a2113f8868d",
+      "funding_readback_sha256": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+    },
+    "sdist-wheel": {
+      "test_count": 80,
+      "test_log_sha256": "5543af66b7e0774dbe9fb32654baa3902b6638be643a2bb91196baba19a606c0",
+      "funding_log_sha256": "dc1f9812147270c741b07113305ab3f215e034ec4f22b3306336dc68efa6fff3",
+      "funding_readback_sha256": "a52b51d8daf134053c98cbca20a126ecf9fdbc2acf7eccd9e8a3b7e68e8e6d79"
+    }
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/follow-on-provider-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cdebf451a921a63bf9c96f1dbb8c77c4ccbe11fe3422b2333479a6e8e2c1614a",
+      "bytes": 2467096
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/follow-on-provider-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a2506fdc9887eb2d08ec54290696fc3fa8cc79febf05201d7de4c20bb46c0e8e",
+      "bytes": 2078277
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/follow-on-provider-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cdebf451a921a63bf9c96f1dbb8c77c4ccbe11fe3422b2333479a6e8e2c1614a",
+      "bytes": 2467096
+    }
+  },
+  "original_funding": {
+    "NAV": 992.0,
+    "changed_suffix_prefix_equal": true,
+    "financial_executions": 0,
+    "holdout_looks": 0,
+    "original_packet": {
+      "actual_fills": 4,
+      "expected_nav": 992.0,
+      "family": "funding",
+      "first_divergence": null,
+      "id": "funding",
+      "nav": 992.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+      "sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099"
+    },
+    "original_rows": [
+      [
+        20010,
+        9,
+        9,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        20011,
+        15,
+        15,
+        0,
+        0,
+        -2,
+        0,
+        10,
+        0
+      ],
+      [
+        20012,
+        20,
+        20,
+        0,
+        0,
+        -2,
+        20,
+        10,
+        0
+      ]
+    ],
+    "readings": {
+      "8": {
+        "cutoff_ns": 8,
+        "estimate": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "5c07a17912ebcc9fb1d2592842052d6adbea80c34291d33b7873c254fea4e516"
+      },
+      "9": {
+        "cutoff_ns": 9,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": "0.9",
+          "ready_ns": 9,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e19b5f4c02594c9a98d98d5991626265a973c8ed6a81a042bf6642698fc4fb8a"
+      },
+      "16": {
+        "cutoff_ns": 16,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": "0.9",
+          "ready_ns": 9,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "f72ffd36835b3ba4e85fafaa91e7dd9b044d2398217f4a12225d871f85ea99e4"
+      },
+      "17": {
+        "cutoff_ns": 17,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e5d188b7fa11080144f166adc3d0344ba10e959b5b449c5efc7aba8244531161"
+      },
+      "19": {
+        "cutoff_ns": 19,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "rate": null,
+          "reason": "SOURCE_NOT_AVAILABLE_AT_CUTOFF",
+          "status": "MISSING"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "da680e093e781a129e410ac1a4b56a41107e34d33b2467a22c6c61aba873a8e0"
+      },
+      "20": {
+        "cutoff_ns": 20,
+        "estimate": {
+          "economic_at_ns": 9,
+          "event_id": 20010,
+          "rate": null,
+          "ready_ns": 9,
+          "reason": "ESTIMATE_AGE_LIMIT",
+          "status": "STALE",
+          "witness_id": "51df29d744fe5deb0acc450c5a615955a1ea4635f5a8a418e258254fe99e641c"
+        },
+        "final": {
+          "economic_at_ns": 20,
+          "event_id": 20012,
+          "rate": "0.001",
+          "ready_ns": 20,
+          "reason": null,
+          "status": "AVAILABLE",
+          "witness_id": "17f8e5a177e8e754bb35e120e71de36f133bcf46094715dbdcc0af0529cbd4e6"
+        },
+        "schema": "quantbt.ri.funding_vintage_review.v1",
+        "usage": "DESCRIPTIVE_ONLY",
+        "usage_id": "e3cf9867dde5e913a053701c0f998bef42dcd5f3834b2eb8ad23fdd1a2e0e704"
+      }
+    },
+    "request_id": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2",
+    "warm_revocation": "PERMISSION_DENIED",
+    "original_input_sha256": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2",
+    "original_input_source": "1fcc9e3fe31be09191158eec9ec7996356361db7",
+    "original_result_index": "docs/upgrades/q121-12/economic_family_fixture_results-current.json",
+    "original_result_index_sha256": "5f6d50f64973d40d84fdc7b2f80e7ea2f3f7c68f6417705befe58e76ecd87686"
+  },
+  "namespace_control": {
+    "origin": "retained modeled diagnostic fixture",
+    "raw_labels": [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1"
+    ],
+    "semantic_labels": [
+      "LOW",
+      "HIGH",
+      "HIGH",
+      "LOW",
+      "HIGH"
+    ],
+    "boundaries": [
+      "FIRST_OBSERVATION",
+      "MARKET_TRANSITION",
+      "MODEL_REVISION",
+      "MARKET_TRANSITION",
+      "MAPPING_REVISION"
+    ]
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T18:38:35.649333+00:00",
+    "admitted_ri": "3d3fdb29067a6e574482404a8b506903b8cf2b2d",
+    "workspace_head": "3d3fdb29067a6e574482404a8b506903b8cf2b2d",
+    "before": {
+      "bytes": 5580144640,
+      "inodes": 5552886
+    },
+    "after": {
+      "bytes": 5688172544,
+      "inodes": 5560176
+    },
+    "observed_free_bytes": 108027904,
+    "allocated_scratch_bytes": 108023808,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 79,
+    "reviewed_process_entries": 177,
+    "retained_bytes": 9247144,
+    "sha256": "d4c6ab95914a337ee6ba4be8ab6cd4d3abcda86e1267da528bc63f49fd8f7ccc"
+  },
+  "failed_attempts": {
+    "ri-source-vintages": "f7716d552634ad51812e3dda89531e1d9da76a17d3de90c1331df7e0525a1ab3",
+    "ri-source-funding": "78b9128afce5db88b255920cb310df6fa0ecbfb1412e0370a4f2bb0ce522d340"
+  },
+  "budget": {
+    "peak_bytes": 167772160,
+    "scratch_bytes": 134217728,
+    "retained_bytes": 33554432,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 1073741824,
+    "timeout_seconds": 240,
+    "workers": 1
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "coverage": [
+    {
+      "id": "CALENDAR_AND_PERCENTILE",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "independent reviewed calendar",
+        "missing",
+        "stale",
+        "ties",
+        "prior delivery",
+        "suffix mutation"
+      ]
+    },
+    {
+      "id": "MAPPED_NAMESPACE",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "two in-revision transitions",
+        "model revision",
+        "mapping revision",
+        "archive reopen",
+        "authorization"
+      ]
+    },
+    {
+      "id": "ORIGINAL_FUNDING_VINTAGE",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "six cutoff reads",
+        "estimate 0.9",
+        "final 0.001",
+        "native payment +20 counts",
+        "current rights"
+      ]
+    }
+  ],
+  "gaps": [
+    "Retained fitted customer-model namespace revision with independently reviewed semantic mapping",
+    "PIT universe and missing quote or option marks",
+    "Additional provider grids, live price/venue calibration and forecast/deployment capability"
+  ]
+}

@@ -1,0 +1,1712 @@
+{
+  "budget": {
+    "peak_bytes": 12582912,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 4194304,
+    "rss_bytes": 402653184,
+    "scratch_paths": [
+      "scratch/git-objects"
+    ],
+    "timeout_seconds": 120,
+    "workers": 1
+  },
+  "candidate": {
+    "bytes": 1472639,
+    "candidate_commit": "3e0fec2dd27f8e11101790f3f4c3f7679b8b7e7a",
+    "candidate_tree": "3a72aafe9e0ed950a358bb53393653097ad815bf",
+    "exact_parents": [
+      "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "a029beb22c7cebf60fee9733f77edbc8b80b992e"
+    ],
+    "sha256": "93754577775d3154041841d4d2594634a174646b5ad159f894e9bb71bb54ebf1"
+  },
+  "ci_merge_release": false,
+  "coverage": {
+    "assertions": 481,
+    "evidence_delta": {
+      "INT-02": [
+        "q121-95-ri-current-source-bindings"
+      ],
+      "V11-01": [
+        "q121-95-ri-current-source-bindings"
+      ],
+      "V12-30": [
+        "q121-86-opening-frontier-and-refit",
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
+      ],
+      "V12-50": [
+        "q121-86-opening-frontier-and-refit",
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
+      ],
+      "V12-51": [
+        "q121-86-opening-frontier-and-refit",
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
+      ],
+      "V12-59": [
+        "q121-86-opening-frontier-and-refit",
+        "q121-88-ri-canonical-record-identity",
+        "q121-94-ri-apf-index-budget",
+        "q121-94-ri-catalog-buffer-lifetime",
+        "q121-94-ri-catalog-full-core-roster",
+        "q121-95-ri-installed-depth-apf"
+      ],
+      "V12-64": [
+        "q121-90-recorded-revision-frontier",
+        "q121-91-owned-amendment-preflight",
+        "q121-92-recorded-filled-terminal-frontier",
+        "q121-93-modeled-immediate-match-frontier",
+        "q121-94-depth-quote-fok-residual"
+      ]
+    },
+    "evidence_receipts": 97,
+    "requirements": 216,
+    "scoped": 210,
+    "scoped_with_full_gate_open": [
+      "ACC-03",
+      "FWD-04",
+      "V11-27",
+      "V11-28",
+      "V11-30"
+    ],
+    "unestablished": [
+      "ALC-05",
+      "INT-02",
+      "INT-09",
+      "TAG-08",
+      "V11-01",
+      "V11-16"
+    ]
+  },
+  "custody": {
+    "changed": 3,
+    "index_paths": 539110,
+    "missing": 15988,
+    "recovered": 0
+  },
+  "delivery_checks": [
+    {
+      "disposition": "QUALIFIED_LOCAL",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3247,
+      "local_update": "Exact /95 pack, 47 definitions, installed wheel members and composed-plan links are bound.",
+      "new_evidence": {
+        "docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe"
+      },
+      "preceding_update": "Both distributions, the exact native artifact and the 44 current source definitions are bound to /94.",
+      "remaining_decision": "Freeze and admit the final producer, native and RI tuple.",
+      "required_phase": 1,
+      "requirement": "Current working source and package identity pinned; Q121 in-flight change map and approvals understood.",
+      "responsible_owners": "RI-01/12 and Q121"
+    },
+    {
+      "disposition": "ORIGINAL_REPRODUCERS_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3248,
+      "local_update": "The exact /95 roster carries 12 named controls across 13 archived findings. Three original witnesses remain open.",
+      "new_evidence": {
+        "docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe"
+      },
+      "preceding_update": null,
+      "remaining_decision": "Obtain A01 fee alias/fill, A04 corrective exit, A06 route/funding/sizing and original Regime Lab scope or authorized dispositions.",
+      "required_phase": 1,
+      "requirement": "All ten RFC findings dispositioned without treating reported returns as test targets.",
+      "responsible_owners": "RI-01/02, Q121 and archive custodians"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3249,
+      "preceding_update": null,
+      "remaining_decision": "Bind additional qualified producer clocks, observed versus carried data and causal provider routes.",
+      "required_phase": 3,
+      "requirement": "Core regime tape and time/availability/unknown semantics certified, no future mutation before cutoff.",
+      "responsible_owners": "RI-02/03 and market data owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3250,
+      "preceding_update": null,
+      "remaining_decision": "Qualify broader original monetary profiles, flow and FX support.",
+      "required_phase": 4,
+      "requirement": "Five regime performance views, monetary conservation, support, event/entry and episode boundaries correct on public results.",
+      "responsible_owners": "RI-04 and Q121 account/valuation"
+    },
+    {
+      "disposition": "ORIGINAL_PILOTS_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3251,
+      "preceding_update": null,
+      "remaining_decision": "Obtain the original campaign, order, observer and exposure populations of the remaining alpha families.",
+      "required_phase": 5,
+      "requirement": "Mechanism diagnostics can explain opportunity/participation/exposure/cost differences for representative alpha families; missing fields explicit.",
+      "responsible_owners": "RI-05 and strategy/account owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3252,
+      "preceding_update": null,
+      "remaining_decision": "Bind the original capture and feasible bank plus the remaining family behavior evidence.",
+      "required_phase": 6,
+      "requirement": "Parameter panel and selectors reuse existing geometry, typed schema and metrics; common bank, interaction, basin and local probes correct; no auto boundary/Mode4 routing.",
+      "responsible_owners": "RI-06 and WFO/Mode 5"
+    },
+    {
+      "disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3253,
+      "preceding_update": null,
+      "remaining_decision": "Bind original activation, matured labels and actual matched policy results.",
+      "required_phase": 6,
+      "requirement": "Forward maturity, cost, state/model revision, comparative budget and activation semantics verified; no claims from retrospective dates or insufficient support.",
+      "responsible_owners": "RI-07/08, QMS and WFO"
+    },
+    {
+      "disposition": "SCOPED_LIVE_WFO_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3254,
+      "preceding_update": null,
+      "remaining_decision": "Verify actual public Mode 1/4/5 and reactive workloads, original trial audit and continuation.",
+      "required_phase": 6,
+      "requirement": "Mode1/4/5 and sampler behavior preserved by default; opt-in integration with actual route, explicit path/decision scope, applicable label observer and complete trial audit. Continuous-account requirements apply to the declared estimand; reset-environment Mode5 remains intact (§2.4).",
+      "responsible_owners": "RI-08/12, WFO and Q121"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3255,
+      "preceding_update": null,
+      "remaining_decision": "Bind original native risk/grid and both actual same-capital slot arms.",
+      "required_phase": 7,
+      "requirement": "APF conditional analysis, allocation and portfolio assembly use existing canonical authority, no separate accounting, no synthetic-NAV shared margin claim.",
+      "responsible_owners": "RI-09/10, portfolio and Q121"
+    },
+    {
+      "disposition": "SCOPED_OTHER_SURFACES_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3256,
+      "preceding_update": null,
+      "remaining_decision": "Verify remaining notebook, portal, frame and transport scope or an approved disposition.",
+      "required_phase": 10,
+      "requirement": "Headless plots and numeric dossier match; directory/frames/notebook/CLI/portal adapters same outputs; no silent score or capital mutation.",
+      "responsible_owners": "RI-11 and presentation owners"
+    },
+    {
+      "disposition": "LOCAL_PROOFS_CURRENT_LIVE_GAP",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3257,
+      "local_update": "Each /95 role passed 230 RI, 20 Q121 depth and one optional Parquet regression. Broader performance retains its gate.",
+      "new_evidence": {
+        "docs/upgrades/ri/ri-full-closure-p12-installed-95.json": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd"
+      },
+      "preceding_update": "All 209 named cases on three consumers pass with rollback. Five native versions preserve the named compatibility paths.",
+      "remaining_decision": "Rebind the final source and native tuple and qualify current matched public performance and rollback.",
+      "required_phase": 12,
+      "requirement": "Installed candidate package tests, native/reference conformance, required Q121 regressions and performance pass or recorded owner-approved dispositions.",
+      "responsible_owners": "RI-12, Q121 and WFO"
+    },
+    {
+      "disposition": "MANDATORY_GATES_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3258,
+      "preceding_update": null,
+      "remaining_decision": "Complete all mandatory evidence and separately approve CI, merge and publication.",
+      "required_phase": 12,
+      "requirement": "All mandatory tracks have reviewed evidence; optional research unavailable explicitly guarded; release/merge/publish separately authorized.",
+      "responsible_owners": "RI-12 and release owner"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3262,
+      "preceding_update": null,
+      "remaining_decision": "Verify original exposure-time, portfolio netting and campaign-population coverage.",
+      "required_phase": 4,
+      "requirement": "Both causal start and actual exposure-time, net/gross campaign concentrations, benchmark and mix views are correctly labelled and reconcile to evidence.",
+      "responsible_owners": "RI-04/05 and original account owners"
+    },
+    {
+      "disposition": "ORIGINAL_PILOTS_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3263,
+      "preceding_update": null,
+      "remaining_decision": "Obtain original inventory layers, campaigns, competing risks and failure evidence for remaining pilots.",
+      "required_phase": 5,
+      "requirement": "Family recipes produce appropriate hypothesis/abstention, recovery/competing risks, ID funnel, actual inventory and failure episode explorer with coverage; no hallucinated opportunity or PnL.",
+      "responsible_owners": "RI-05/11 and strategy owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3264,
+      "preceding_update": null,
+      "remaining_decision": "Verify eligible common original bank, response histories and bounded inference.",
+      "required_phase": 6,
+      "requirement": "Adaptive opportunity gap and parameter transfer use common feasible bank/units and known data roles; no automatic routing or hard boundary penalty.",
+      "responsible_owners": "RI-06/07 and WFO"
+    },
+    {
+      "disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3265,
+      "preceding_update": null,
+      "remaining_decision": "Bind matched actual policy pair, original failure dispositions and maturity support.",
+      "required_phase": 6,
+      "requirement": "Conditional quality and actual policy value have common comparison clocks; all origin groups mature/purge; response-first and null/cost controls pass framework tests.",
+      "responsible_owners": "RI-07/08 and WFO"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3266,
+      "preceding_update": null,
+      "remaining_decision": "Qualify actual same-capital shared-resource cohort and causally ready risk inputs.",
+      "required_phase": 7,
+      "requirement": "APF within/between covariance and contribution reconcile; tail threshold scopes distinct; no independent margin calculator or changed score.",
+      "responsible_owners": "RI-09/10 and portfolio owners"
+    },
+    {
+      "disposition": "INDEPENDENT_REVIEW_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3267,
+      "preceding_update": null,
+      "remaining_decision": "Authenticate the six-family reviewer packet and signed scientific-usability disposition.",
+      "required_phase": 10,
+      "requirement": "All 40 V11 requirements mapped; six representative pilot categories dispositioned with source/public-route/claim evidence; independent review of scientific usability, negative result permitted.",
+      "responsible_owners": "RI-11, strategy owners and independent reviewer"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3273,
+      "local_update": "The current ingress accepts both release routes, and two installed consumers reject the /94 capability.",
+      "new_evidence": {
+        "docs/upgrades/ri/ri-full-closure-p12-installed-95.json": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd"
+      },
+      "preceding_update": "Both depth quote units pass the /94 admission controls. Q121's 105 scoped cases and eight original packets per environment are pinned.",
+      "remaining_decision": "Complete final source ownership and canonical producer output qualification for the requested profiles.",
+      "required_phase": 3,
+      "requirement": "Owner matrix và per-output preflight map actual source; exact TWR/populations không được RI tự tái tạo khi producer thiếu capability.",
+      "responsible_owners": "RI-01/02/04/12 and Q121"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3274,
+      "preceding_update": null,
+      "remaining_decision": "Verify wider derived-evidence grants, parsed memory and pointer compatibility on exact requested outputs.",
+      "required_phase": 9,
+      "requirement": "Derived evidence, cache/reload và consumers kiểm current access/cutoff; path scopes không bị relabel.",
+      "responsible_owners": "RI-02/03/09/12 and dossier owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3275,
+      "preceding_update": null,
+      "remaining_decision": "Qualify original terminal, deficit and post-terminal profiles by declared flow and valuation contract.",
+      "required_phase": 4,
+      "requirement": "Terminal loss, simple/log eligibility, deficit và post-terminal/recapitalization theo canonical contract.",
+      "responsible_owners": "RI-04 and Q121 account owner"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3276,
+      "preceding_update": "The two retained cross-fit reports match exact bytes and identities. Broader statistical scope remains open.",
+      "remaining_decision": "Qualify wider many-block refit and statistical uncertainty with eligible source history.",
+      "required_phase": 6,
+      "requirement": "Soft estimators, oracle partition controls và full-feature comparisons có tests đúng assumptions.",
+      "responsible_owners": "RI-06/07 and WFO"
+    },
+    {
+      "disposition": "BLOCKED_ZERO_LOOKS",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3277,
+      "preceding_update": null,
+      "remaining_decision": "Bind ten external fields, authoritative store and grant, separate first-look approval and signed exact review.",
+      "required_phase": 11,
+      "requirement": "Hypothesis family, repeated looks, stopping và confirmation feedback giữ xuyên report/run revisions.",
+      "responsible_owners": "RI-11, access and data owners, operator and independent reviewer"
+    },
+    {
+      "disposition": "ORIGINAL_LIFECYCLE_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3278,
+      "preceding_update": null,
+      "remaining_decision": "Join original lifecycle and recognition/settlement to the remaining actual pilot profiles.",
+      "required_phase": 5,
+      "requirement": "Opportunity lifecycle/denominator, recognition/settlement và toàn origin/package outcomes có evidence→claim trace.",
+      "responsible_owners": "RI-05/11 and Q121 evidence owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3279,
+      "preceding_update": null,
+      "remaining_decision": "Bind matched actual risk and missing-stress scenarios.",
+      "required_phase": 6,
+      "requirement": "Model sensitivity khác sampling CI; missing stress observations giới hạn verdict đúng scope.",
+      "responsible_owners": "RI-07 and portfolio risk owners"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3280,
+      "preceding_update": null,
+      "remaining_decision": "Bind producer-backed same-capital, horizon and resource displacement evidence.",
+      "required_phase": 7,
+      "requirement": "APF size/resource và research–execution views dùng authority hiện có, common capital/horizon và pinned vintages.",
+      "responsible_owners": "RI-09/10, portfolio and Q121"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3281,
+      "preceding_update": null,
+      "remaining_decision": "Verify current public provider tuples, cache, concurrency and portable continuation where supported.",
+      "required_phase": 9,
+      "requirement": "Provider batch/chunk/resume, age/boundary statuses và concurrency được qualify riêng.",
+      "responsible_owners": "RI-02/03/12 and WFO"
+    },
+    {
+      "disposition": "SCOPED",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3282,
+      "preceding_update": null,
+      "remaining_decision": "Verify current production transports and pilot scope for the four dossier slices.",
+      "required_phase": 10,
+      "requirement": "Quick/Research/Forward/APF slices chạy end-to-end; hypotheses không thay researcher choice hoặc actual winner.",
+      "responsible_owners": "RI-11/12 and strategy owners"
+    },
+    {
+      "disposition": "ORIGINAL_AND_RELEASE_GATES_OPEN",
+      "final_release_signoff": "OPEN",
+      "guide_line": 3283,
+      "local_update": "The current matrix matches all 216 rows, 97 receipts and 481 assertions.",
+      "new_evidence": {
+        "docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe"
+      },
+      "preceding_update": "All 216 requirement identities, 92 receipt hashes and 419 literal assertions were verified.",
+      "remaining_decision": "Reconcile the final 64 V1.2 records with exact approved producer and package evidence or permitted dispositions.",
+      "required_phase": 12,
+      "requirement": "Q121 pilot/critical pairs được reuse; 64 V12 records có implementation dispositions và source/wheel evidence trước promotion.",
+      "responsible_owners": "RI-12, Q121, WFO and release owner"
+    }
+  ],
+  "external_confirmation_bindings": 10,
+  "independent_looks": 0,
+  "independent_reads": 0,
+  "new_financial_and_optimizer_runs": 0,
+  "open_signoffs": 29,
+  "peak_rss_bytes": 23498752,
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/exit-custody.json": {
+      "bytes": 1749,
+      "sha256": "4dbd0a37272d8c31feff39aab851ee1ecefb2ac8d3acb940e99eb9a7873183e4"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/final-validation.json": {
+      "bytes": 3209,
+      "sha256": "9b5747dd24d01380b83cfc8512beaec4ecd086a6322d7c09a65565f82f1e2f51"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/publication-delta.json": {
+      "bytes": 68276,
+      "sha256": "4a010b6c309db0979e363fbe962bbf325c6d5462c740a6a45d9a75681b88e695"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/exit-custody.json": {
+      "bytes": 1737,
+      "sha256": "03f253aea4f0afee2747496a3ef078561e8bb7b9ffa225989e28ea1987bb578a"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/final-validation.json": {
+      "bytes": 2254,
+      "sha256": "7810909575ea3a173d210d3e41c2ce49437201fbcf59178929380d55fdfca782"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/publication-delta.json": {
+      "bytes": 54300,
+      "sha256": "c5bd458e9109e977edb8a0bb11736bee5cae892bc6e621c5651f2d2290f9e74d"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/exit-custody.json": {
+      "bytes": 815,
+      "sha256": "a57946e369142d217c70b040f7331837781a533aac17b52f73af3f7b1244ba95"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/final-validation.json": {
+      "bytes": 313,
+      "sha256": "b97f8badbd67f22b22d6517fc4c141656cfbc28c791a6f28f6bba5f4efbdaff2"
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/publication-delta.json": {
+      "bytes": 7068,
+      "sha256": "266663f8d0f4ce19587f8114d5ff4cc03c793a65baba21d444979af76fff0e9a"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/exit-custody.json": {
+      "bytes": 1808,
+      "sha256": "0767f473cbe7f6f45c860cf021aa50d8b3f90c5107465d97d5d4d4464465c52c"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/final-validation.json": {
+      "bytes": 3298,
+      "sha256": "19645107c8e83e8b4eb23505d08184a6683a119416823f8d8c5f2aeda4a9504e"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/publication-delta.json": {
+      "bytes": 56908,
+      "sha256": "99cf67599e5b0d4faa2f1159347cd1376d6e2db8d26964af8e4ee32f536e7d2f"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/exit-custody.json": {
+      "bytes": 1848,
+      "sha256": "a4eeaa412a1c8a6e94432fb441bddb310ff8251e7ece44788c5a37fc420add3b"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/final-validation.json": {
+      "bytes": 2049,
+      "sha256": "710db26a51ae6d192ddb567fd1f83e3d8b96a708d1e2aab80a0141fc68e4209e"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/publication-delta.json": {
+      "bytes": 56417,
+      "sha256": "5de9d6cb3ee9c6363187fe36a240766210c7d8372ad99f57713e2759c69bb8e0"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/exit-custody.json": {
+      "bytes": 1832,
+      "sha256": "956df6984fe5391764cc0253c29b1ad45d147bc06e689244bafd6aa8f557f815"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/publication-delta.json": {
+      "bytes": 38527,
+      "sha256": "d422142b84aeecbe39be663b28da4033fc77a569f2b3f1071cdeced107afb204"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/exit-custody.json": {
+      "bytes": 1797,
+      "sha256": "cde964328d949ff2670fedb22ee43255663130e5408464eb7316d628c2fc778b"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/final-validation.json": {
+      "bytes": 2664,
+      "sha256": "719eda2cc7506e4d070c1dbb0830e6ad4a393de2520b222c5e8dbe020ee7fc23"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/publication-delta.json": {
+      "bytes": 55338,
+      "sha256": "daad1e32e38c00cc2fecadb8b07265573998ae092691535840b197a551c31791"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/exit-custody.json": {
+      "bytes": 1841,
+      "sha256": "4aa648370299e01f63cdf094b42496d495f566f24b3ce9b6ccf8605a6338e024"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/final-validation.json": {
+      "bytes": 1796,
+      "sha256": "6762b83651513612c9822a4e65b12ac1a30881f2dd8553baaa02af81157a68e4"
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/publication-delta.json": {
+      "bytes": 67362,
+      "sha256": "d4ef2968f5787319f6c1077865b19e25bcd83890363a21cdbca5659f87320c36"
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/exit-custody.json": {
+      "bytes": 1843,
+      "sha256": "9984e77463a7a0277df0d521fbfcb8e3ff5b00d4acec577ef044e4389f410721"
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/final-validation.json": {
+      "bytes": 2575,
+      "sha256": "0c0520fb07bd67b822b78b24fe152a2048a20f7b898ddeb024f2bf8228f40e83"
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/publication-delta.json": {
+      "bytes": 58204,
+      "sha256": "613c88177b116089a5f426641795109e8248fb8409ed55779ca9c3230b1f570b"
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": {
+      "bytes": 876258,
+      "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6"
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": {
+      "bytes": 876255,
+      "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050"
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/exit-custody.json": {
+      "bytes": 1843,
+      "sha256": "1d32f1f24701b5d9e36b4cddd848b4849f1939a638acb53716fa55c0858e4062"
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/final-validation.json": {
+      "bytes": 1794,
+      "sha256": "61b56d3995c8d49e556fb019bca9329e4f9e75156113996da832abd8ec9612dc"
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/publication-delta.json": {
+      "bytes": 48214,
+      "sha256": "740e712beab2b50816c22fb79e497ce6ff884d8e78d33fb4cebeb7689118bc95"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-sdist-wheel-01/receipt.json": {
+      "bytes": 197,
+      "sha256": "b29b32c8b71a02f3c317a6880c9be815a5b228eaf7686525eff023738e1ab605"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-source-smoke-03/receipt.json": {
+      "bytes": 188,
+      "sha256": "9bdacb15aa6438f4a4e7f98e3331c560cea717700064c4b9f22a957177002e05"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-wheel-01/receipt.json": {
+      "bytes": 197,
+      "sha256": "9877fed128d0170f83a95bf14a4fde7d8f36eeffa5618317ef09112eed975327"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/exit-custody.json": {
+      "bytes": 1859,
+      "sha256": "a5fad16c5082f9c484834c1e12886f32def28a6c429fa24a3b3298b75563c587"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/final-validation.json": {
+      "bytes": 2417,
+      "sha256": "f2927f1fb7d2af51a39cc8c7de1657e9f91548e8ff0f3cb0ac409e02b175dfcd"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/publication-delta.json": {
+      "bytes": 76725,
+      "sha256": "97643b183e61752f8174277d6e056ef0ae71d69bb88a9d225005011b13d12890"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/exit-custody.json": {
+      "bytes": 1816,
+      "sha256": "bfdc165d41e6d2a1e58192255f9700ee486ebf0482d62d5e73dde1ea53bf32c5"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/final-validation.json": {
+      "bytes": 2445,
+      "sha256": "d9c56d9ecbcd1e3101db3332908492e1aefbb1367b5c4a7edcadea15417bce03"
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/publication-delta.json": {
+      "bytes": 59129,
+      "sha256": "d4529de6a41fe1ac850e6c4216729fff107fa6219f3ca6e3e69e8729bc794e19"
+    },
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "bytes": 339528,
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "upgrade/implement.md": {
+      "bytes": 3994375,
+      "sha256": "07676be7abbd4e8da6846f604f22a7d7c2ae217a469ad29f3e1882e5179ac64e"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-01-report.json": {
+      "bytes": 26168,
+      "sha256": "7b4386a2877f9de3e5a0ef488ad200d1c7a22cbad8d2bff73400d44701af8b87"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-02-quick-report.json": {
+      "bytes": 7480,
+      "sha256": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-03-quick-report.json": {
+      "bytes": 4967,
+      "sha256": "c436176f68c8050211f4dc678f2e676746a3d4ce6be4fc13dbac267a3664706b"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-04-quick-report.json": {
+      "bytes": 5312,
+      "sha256": "8b34dcf9c862b3d4e8828d8693aa9f705c8a5b976f20a3b4d2da831cd22f6183"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-05-evidence-report.json": {
+      "bytes": 9546,
+      "sha256": "3ce5449c7e9cf03cd635946157f1846438fc4e3031b4f4f79ef8974c3a792e91"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-06-evidence-report.json": {
+      "bytes": 8335,
+      "sha256": "cc6e0fb851fe2623b2f418b1434dc1dfc784d87d73a2139a70548b2412a2e063"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-07-evidence-report.json": {
+      "bytes": 13080,
+      "sha256": "e934ac8b86385e4a6be8f4122cc5452f57b0537df9e3b9fd61e863f240c8d831"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-08-inventory-report.json": {
+      "bytes": 35785,
+      "sha256": "25924eb96c671ab06053376118824aba3999d99a75eea6b8c5df373c20ae32eb"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-09-inventory-report.json": {
+      "bytes": 19591,
+      "sha256": "99aa3898902419fa02385d043613563f71b08b2869cc104fd07a9ed78c8a9c65"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-11-quick-report.json": {
+      "bytes": 13065,
+      "sha256": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-apf-multi-size.json": {
+      "bytes": 12959,
+      "sha256": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-phase-1.json": {
+      "bytes": 137620,
+      "sha256": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-phase-2.json": {
+      "bytes": 20933,
+      "sha256": "db47e4b19c89ab6f0ea59b6bafa445c1ec4060475eb5969eecdc0bfd015e1b52"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": {
+      "bytes": 3537,
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-coverage-installed.json": {
+      "bytes": 19507,
+      "sha256": "be8a65d067fb86c558a750978780fea0caa7a6b389cd286c3dbfdffec25b5f31"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p01-populations.json": {
+      "bytes": 9348,
+      "sha256": "dd0e4e791084f8d7b51c124dd75acbc878f17d10f8674e633b09386dcf05b332"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json": {
+      "bytes": 10730,
+      "sha256": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json": {
+      "bytes": 19564,
+      "sha256": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json": {
+      "bytes": 13901,
+      "sha256": "3f24a78abab77723a419a7272d8355181a634cebfd5a29eec1a3616dc843998a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json": {
+      "bytes": 21269,
+      "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p06-representation.json": {
+      "bytes": 13014,
+      "sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json": {
+      "bytes": 26226,
+      "sha256": "1fa073e5916b7022a6810d3a23980de513a9e03faa38120d2fb677f8efb2b8bd"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json": {
+      "bytes": 16171,
+      "sha256": "5087c8f0e1dc4537865b18bfc438a8712e336bac86cac665e8695d93536df179"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json": {
+      "bytes": 9329,
+      "sha256": "a8ece94c2bfcd79534f3775cb3967c4ee3a2f65f155675bd8a942702e193e9b3"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json": {
+      "bytes": 30698,
+      "sha256": "746d4e8bc8e9f8e6774e9b0341cd258b7bc3ee8be187b16bc247c1b372a18f51"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-followup-synchronized-checkpoint.json": {
+      "bytes": 27562,
+      "sha256": "6c2c13a4b7eed73a13504f8e06e7fcb2398e3240fad63311d0b96cda0ecdb717"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-baseline.json": {
+      "bytes": 14460,
+      "sha256": "8f2dc42167485d2ac8ae341137a68169f0c600222b6e2f9f82768564a0c154b0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-81.json": {
+      "bytes": 87020,
+      "sha256": "0c9c71bf39c9bb4a920b7f9f2b538eb5f701f7967cdc327fa5369666f1c3cb28"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-84.json": {
+      "bytes": 29303,
+      "sha256": "8e7f5def241dd1fcac51a5d4eb9e399c1bbf766d10227d93ea042b58fa1a4c3f"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-87.json": {
+      "bytes": 19027,
+      "sha256": "1c9b6dfea52b0b80e816d5af5a2fb2aff83c900b474c5255bcd1763078022f82"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": {
+      "bytes": 106691,
+      "sha256": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.json": {
+      "bytes": 9316,
+      "sha256": "e9ddb2808b414caacff4a94943deb570807e1abe80d9140f192fed6a22be985b"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.json": {
+      "bytes": 17499,
+      "sha256": "a61b15666957bdb75e0c988df2c3cb2f1b8b342c47d818f42851661c58f15bc0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p03-providers.json": {
+      "bytes": 13742,
+      "sha256": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p04-economics.json": {
+      "bytes": 11200,
+      "sha256": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p05-mechanism.json": {
+      "bytes": 11412,
+      "sha256": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p06-crossfit.json": {
+      "bytes": 8792,
+      "sha256": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p07-resources.json": {
+      "bytes": 9598,
+      "sha256": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.json": {
+      "bytes": 7419,
+      "sha256": "fb920af36111a9fb37d8cc15b0798ac07c3863c79006ef64c07802af0ee666aa"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.json": {
+      "bytes": 12941,
+      "sha256": "c12e41e3531e752c0c7865f6e225b99aa1fd0dd48bda91283a84539eb69d1293"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json": {
+      "bytes": 25064,
+      "sha256": "95bb845e22d40820c39ddf4047f3f03f927fd27033b701f4ff700a14a7163af7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-runtime.json": {
+      "bytes": 17885,
+      "sha256": "28faac903cb5039a79b4233463070da9c16fa3d2608cc28072a45491335cd447"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.json": {
+      "bytes": 41540,
+      "sha256": "a653fd785ba049554baa4f4af0c3213752f87037b3c7f248c802f9a9b3b6057d"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p10-usability.json": {
+      "bytes": 19814,
+      "sha256": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p11-confirmation.json": {
+      "bytes": 7910,
+      "sha256": "7946c93ace363b838edcbdd2a44ee0a29449079e4b534fc6f21d399f6cae2817"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p11-recovery-80.json": {
+      "bytes": 4416,
+      "sha256": "6be8c4fae7108065ab1f6b321dfb0985df96aab0185fc1c9b66449eac6ecb1d5"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p11-review-correction-84.json": {
+      "bytes": 10179,
+      "sha256": "241fc665d70f599b5cc93a0a57b808f0ff7c98871fdd20a5d700ab754d05e90c"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-acceptance.json": {
+      "bytes": 41291,
+      "sha256": "9e45a66ce666891822f984a72ea2bba48149b8bcf8f64fc16001ab597b1c4032"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.json": {
+      "bytes": 61941,
+      "sha256": "8312eacd85dccbaae9849dfe880180d46a1da4d3f9ee40d9934a05641efaa99f"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.json": {
+      "bytes": 17939,
+      "sha256": "ddb98d71742413ac1b048474a39707748bee0efa68989cbd6f71c68ddb39b5dc"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.json": {
+      "bytes": 16549,
+      "sha256": "2cad4024d55884da5c6cad9334f3c6b7c15d659f27ed45dd0ce30009c1c632a7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.json": {
+      "bytes": 21630,
+      "sha256": "53b05be5cbde9b136a2dde4deed3e31a7d0185837cbb9ddf32ce092f20e37e46"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-evidence-80.json": {
+      "bytes": 18674,
+      "sha256": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-78.json": {
+      "bytes": 29041,
+      "sha256": "65c29513b3a4cba3ebe279dd6e77e4fdebf7b2642acbd4797d0510239adecd88"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-79.json": {
+      "bytes": 35440,
+      "sha256": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-81.json": {
+      "bytes": 362204,
+      "sha256": "52bfc1ff865dfee19227b278370f4860b0d1e8b20952bf4685f9a05073473911"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-82.json": {
+      "bytes": 27469,
+      "sha256": "8f516ca653f8e006f143b4b76d41afa587e86ec4fbba53b499ed07bbfced9233"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-83.json": {
+      "bytes": 31158,
+      "sha256": "c3c33991ac5d206d97927855ad4fc26def154ce81b54ba1676d50aeab2729cad"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-84.json": {
+      "bytes": 30866,
+      "sha256": "6b3f0f94956fa7ba28c3c283afe93bc81fe0060bc65fd9cee728b0c068a64b0b"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-85.json": {
+      "bytes": 39363,
+      "sha256": "64421425bf1d3ba7d51d6352cb190779cde7c1f375dc7fe0c35e18544d2f96ec"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-86.json": {
+      "bytes": 47952,
+      "sha256": "fe751bd2c81cea431a1eb13757748e70fe90c66e49c5d8de0250330b91b71bf0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-87.json": {
+      "bytes": 51512,
+      "sha256": "4d5b82616620db1ab466efc6b99504b0d51e3d0dfcf80c5b8faa3863783495cf"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-88.json": {
+      "bytes": 59784,
+      "sha256": "bb724f264bc78fa4776ef1b7a2f94289386bb387d66e8be8614e1afb0abdef27"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-90.json": {
+      "bytes": 72726,
+      "sha256": "5e79425a3f3000d40b29820ff33177749bd463a0c0e9c489f236896b3af29215"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-91.json": {
+      "bytes": 81418,
+      "sha256": "ade7afd15a581fea014cdc866203dc13058dcda38c63c69749b86385b8b0d87a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-92.json": {
+      "bytes": 89360,
+      "sha256": "550e4abc9a337fa9637543db310993bab57fde834acf7d547b0a7dd861d25861"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-93.json": {
+      "bytes": 111555,
+      "sha256": "49f392f88273ed6f55085ad0349b3b525e898ce383f21166f584275fbfbc0464"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-94.json": {
+      "bytes": 125816,
+      "sha256": "cb7c3230707897a47f8337ef0728e1f82e964218baf901ebac24a8f4c6e9c07e"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-95.json": {
+      "bytes": 57588,
+      "sha256": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-package-84.json": {
+      "bytes": 30827,
+      "sha256": "62331d6570363a355bdb93f90ae80be626c7c0e67cd72064ef6a61018848387a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-85.json": {
+      "bytes": 200229,
+      "sha256": "e03cf2cbda985e55da25681b2c12c77833382f5b8e6e3f6605fa0eb0c41c9c3a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-94.json": {
+      "bytes": 97879,
+      "sha256": "4d2aee539a766669a2c17dbd91340477e4a7a98218209d1aa5abb6d83dafcf6c"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p01-charts.json": {
+      "bytes": 51399,
+      "sha256": "0ac2e57f94c2f880f4f98cea16d8429507453a4f8a45e510f1a408f89555a299"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p02-axes.json": {
+      "bytes": 20030,
+      "sha256": "d2e2e304c672fa2559b751369cc50f0ae1cc0c2bf73d3fec33f772e19ece60fb"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p03-flow-fx.json": {
+      "bytes": 20464,
+      "sha256": "9962c0865b45a037bf96fa4396486738f64e44f0dd1ab1a5d038d5e6461e61b5"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p04-native-lifecycle.json": {
+      "bytes": 25459,
+      "sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p05-regime-geometry.json": {
+      "bytes": 12718,
+      "sha256": "11982b59c2fe7ab141ed42a45e55776777fdb2b76fd040594b77350616aad41f"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json": {
+      "bytes": 13429,
+      "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p07-native-risk.json": {
+      "bytes": 26682,
+      "sha256": "9732fc723d443a2d8ea88042c33ed24f2ef2255dc1c9e76ff23f034210a0d58a"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p08-native-slot-readback.json": {
+      "bytes": 9400,
+      "sha256": "ad0550cc1f5b78595cdb7e05eba7e7aeda11d834b76c4798a27fa137472b2479"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p09-confirmation-admission.json": {
+      "bytes": 7580,
+      "sha256": "0d76a976aa10ebc0e005beae9da37245bdadeb2010ff06318435e1e520bc49f3"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-local-closure-p04-acceptance.json": {
+      "bytes": 25924,
+      "sha256": "673493990269ba6ec474d84b5af700cdedcbf4a87e4b3176f5556899a7dea069"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-mode4-native-integration.json": {
+      "bytes": 69181,
+      "sha256": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-mode5-continuous-readback.json": {
+      "bytes": 14001,
+      "sha256": "0f4ad2cbdb00230ead395b8272bf06d87cdaaeaf94d855ab2197c73e1004c0c6"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-mode5-reset-readback.json": {
+      "bytes": 22340,
+      "sha256": "d062145d5c60aeec9d9b02aef936c239c9ca8de6cbb1bd327f5c099ee9a7bd58"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-native-capture-custody.json": {
+      "bytes": 20107,
+      "sha256": "cb52fb025b975fc32575cb0937eb6665a85077b218d1479a8537b3582b1fb9f9"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-native-reset-panel.json": {
+      "bytes": 10666,
+      "sha256": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-native-transition.json": {
+      "bytes": 10810,
+      "sha256": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p02-economics-controls.json": {
+      "bytes": 16032,
+      "sha256": "ce26edd3c62ba1f6968e29f95a47ec9198bcd225954145577cd6da42fdcb20af"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json": {
+      "bytes": 12321,
+      "sha256": "1c872fdd3addbb0f4689ed19e549c8136d16ed5166868f268cdc2f24b7b4d3e9"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p04-first-divergence.json": {
+      "bytes": 10701,
+      "sha256": "a425a6d2c8c9aa7cd177b835b209d3f482a78ab48e5b956ff6dadfe51be1ed31"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p05-reactive-migration.json": {
+      "bytes": 14968,
+      "sha256": "b43361a41bd2f9636bcb0fb95609f4455eeeaed9006f7f8e04c37aacd0e110b2"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json": {
+      "bytes": 6262,
+      "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json": {
+      "bytes": 6317,
+      "sha256": "dc5dfe67bde54077192bab518315ce48a63ab69b21b6317865df2e93a4a9eae7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p08-pilot-usability.json": {
+      "bytes": 20113,
+      "sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json": {
+      "bytes": 7030,
+      "sha256": "2953ac2dbceb774e1f81200fb7a7fa441427bf4543ae1cd9ac8a9f7832082f5b"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": {
+      "bytes": 38140,
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-p-02-regime-comparison.json": {
+      "bytes": 8105,
+      "sha256": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-p-03-causal-allocation.json": {
+      "bytes": 5567,
+      "sha256": "a3a31a8f2c04b257ce4bb1413394d684379e7d26a3959a0aa2dcca147103f23c"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-p-05-qualification.json": {
+      "bytes": 22904,
+      "sha256": "3d230f7cf903e28232fe368db5fc537bc73923d53659a1bbd60e4a23cde4b985"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-quick-headless.json": {
+      "bytes": 15995,
+      "sha256": "0d9ab989475f0ce5a173aadc8c52f29a6c71c3f955d7d45618a70146c86de3b7"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-r-01-mechanism.json": {
+      "bytes": 6950,
+      "sha256": "16e157149f2c62366784baacdf496f657d62d0f484dc3c4bb3a7d322f48e033c"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-r-02-parameter-panel.json": {
+      "bytes": 5154,
+      "sha256": "7908677eea2cc29c1811b290f039d795585888db0f4ce548cfdb7dfa1dc4aff0"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-r-03-forward.json": {
+      "bytes": 4633,
+      "sha256": "f2c432661d3a7f4acf0079fe73cffb87c2d952bf07ba1d7b583333ca9af6b697"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-r-05-qualification.json": {
+      "bytes": 146182,
+      "sha256": "78aa86e161fbbdab8eb99f5ad54b187965761df5c51f6cf62203255369ea76c1"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri_coverage_matrix.json": {
+      "bytes": 412308,
+      "sha256": "553a7de7ffe89b66368995082b5ea59aa96ef20749c03bf831ecf62b36db7e31"
+    },
+    "upgrade/local/ri-v1.2/tests/apf_q12114/test_regime_cohort_audit.py": {
+      "bytes": 13561,
+      "sha256": "5cdc65e872a849a9e59e42d5aac0aa332b43a203a99406ddfdc2ae4125b2f87b"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_quick_analysis.py": {
+      "bytes": 8227,
+      "sha256": "9f3ac3004bedbcf78edb344930632abeb0d59b47c8c298166479bef9c415f36c"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_forward_comparison.py": {
+      "bytes": 6222,
+      "sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_geometry_robustness.py": {
+      "bytes": 9333,
+      "sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_provider_vintages.py": {
+      "bytes": 7133,
+      "sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_response_study.py": {
+      "bytes": 12626,
+      "sha256": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_closure_controls.py": {
+      "bytes": 12543,
+      "sha256": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c"
+    },
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_confirmation.py": {
+      "bytes": 24653,
+      "sha256": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca"
+    },
+    "upgrade/local/ri-v1.2/tools/q121_runtime/protected_custody.py": {
+      "bytes": 2563,
+      "sha256": "c7275bccb827d455f61d0637a0241aa8f8049182bc44e23376c8642a1e8c8412"
+    },
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "bytes": 339528,
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "upgrade/local/ri-v1.2/upgrade/implement.md": {
+      "bytes": 4444969,
+      "sha256": "8b32559c81e2291f6d0d9e430bea2a1c3fc6ae3924de37a4e1eca166f66ea78d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/admission-plan.patch": {
+      "bytes": 1646,
+      "sha256": "4bef969ac819d2d24861fcc79e25de53f0c900cbe76785e8378eda8074ff7503"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-fixture-vintage.log": {
+      "bytes": 452,
+      "sha256": "6034ead03043735637192eab9f9acaa7147e0216225ed50a1dc85b9b7992318e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-meta-default.log": {
+      "bytes": 419,
+      "sha256": "08fec867d5d63eaaba23ddbaa44c3d6f57f5a254e9adb9ee6510c073b4fc2f8d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-wfo-owner.log": {
+      "bytes": 448,
+      "sha256": "896e8195e23ff592228504bc1d015d598c45490468dc5c1dff595a778c536a36"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verified.json": {
+      "bytes": 105929,
+      "sha256": "f03c8324a21b7cb94afa149771194595c0c6fa0f84b2ec5325cf139fa49b06f0"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-first.py": {
+      "bytes": 13359,
+      "sha256": "e6d63bc0b2273b0e8d2b5c8548b4f3292a8043345e2ccc73ae36bf9299bb235e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-second.py": {
+      "bytes": 14199,
+      "sha256": "36f40785109940ec087895f2fb418c8fa4574339c36390624ba73faed1458253"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-third.py": {
+      "bytes": 14266,
+      "sha256": "ae0a6275def8c53a1ab0cb1736d7d475b9aa17f64acdd69cbb74237056c16c3b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify.log": {
+      "bytes": 209,
+      "sha256": "2450d0c7ab0abc3e416eae43eb47f710a4e75eb8861aff8e90289f1e8233f827"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify.py": {
+      "bytes": 14788,
+      "sha256": "614b4c3b9c444d51cf78b7ebaf0802d434c2de6820ea4919a1828d794534f644"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/admission-plan.patch": {
+      "bytes": 1635,
+      "sha256": "1a292af3d1d7c42aeb83a19d14a2a5addcd368b544d572984e39897ad4a396e5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/candidate-aliases.json.gz": {
+      "bytes": 23,
+      "sha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verified.json": {
+      "bytes": 16959,
+      "sha256": "840491166201704e8fdb6bd894ac30fbd38375791a3c2c498c292d5c9d05ba6a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verify.log": {
+      "bytes": 406,
+      "sha256": "b2e9b841521106a43fb52e39c19198dfb11dbce5f10e9754c4f226c86ed1106b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verify.py": {
+      "bytes": 12493,
+      "sha256": "9988d59a057d03d25934dd95102ab4a05a1f5289c52b01301441d49faa4d1643"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-033-installed-depth-fok-residual-94/retained-control/source-binding-continuity.json": {
+      "bytes": 13926,
+      "sha256": "a7949a410ca557524eade04d19c40a88f521e74eb4152381c739591cdd27efd8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/admission-plan.patch": {
+      "bytes": 1777,
+      "sha256": "276837d4b86a900dc6b4afb2e0eb1c7dbdc64fc2402f178b09166cd59117257a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/admission.json": {
+      "bytes": 635751,
+      "sha256": "c6ef8e9089d190f6b32049f8b46e1c88a9751888795be4d626e297e585b5713f"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/admit.py": {
+      "bytes": 4077,
+      "sha256": "e544b7cb7a6d00e4f88e9b778a516a1375f2bfe6b4f510c4168501626b0e1cc4"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/apf-parity.py": {
+      "bytes": 1693,
+      "sha256": "d5fc9615d8259bb869a82774ee5d32d3abe5a1a097d23c4fea0228fc40ab90d9"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2561484,
+      "sha256": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1.tar.gz": {
+      "bytes": 2156106,
+      "sha256": "fa78978f0193122cdaf25d443cb87b07dd32fd3bf4ab5497d22b6fd8fac6d79c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2561484,
+      "sha256": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/check-composed-links.py": {
+      "bytes": 4544,
+      "sha256": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/depth-gate.py": {
+      "bytes": 3622,
+      "sha256": "ad7f5d299736e657ae938d185cfd15c01caf4882311b96f44f511aeb8de3acea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/journal.jsonl": {
+      "bytes": 40432,
+      "sha256": "b6f6acdc0f50a8703744852ccf3e44878e73fe9a7fb7868e39b5c989591e617e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/admission-first-stop.log": {
+      "bytes": 274,
+      "sha256": "d131176971ff9c6b8028c5812269353b5085d8484526d4ef314e88bb056845f1"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/apf-sdist-wheel.log": {
+      "bytes": 327,
+      "sha256": "0250d8b2c73833d88bb89f2472d5413648087c64ad21688aa7090a92ebf88059"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/apf-source.log": {
+      "bytes": 322,
+      "sha256": "f0253cf95a55515e21362ab94a22a80a7cea8378aa7ee2b6a4b8e336101ae1ac"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/apf-wheel.log": {
+      "bytes": 321,
+      "sha256": "b45478f32f42676e64b15a9b9f275c1d7f839e9d0d1c1d919a8c589eeb190bbc"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/build-direct.log": {
+      "bytes": 293679,
+      "sha256": "f05418310ea208adcf3979d126d62be5740a1e50cd5adf3913d870cae37d778b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/build-rebuilt.log": {
+      "bytes": 207677,
+      "sha256": "d05e0c7cfcc33c6ad5a121f4149a05696eaa5a364c8df79d7b8409e2b6c20f75"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/depth-sdist-wheel.log": {
+      "bytes": 103,
+      "sha256": "4b9de57a4ec323d5961fca373490bb2e663c71f800508a487b30fd43e548fd3f"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/depth-source.log": {
+      "bytes": 98,
+      "sha256": "44e22a65fd07dfa4cf62455cced6da5f86016ecb51091fdb84028a7c5a5deb0a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/depth-wheel.log": {
+      "bytes": 97,
+      "sha256": "c8d0b05bf9082bb21943be76fbd1b254b3270d555a50a723c5f1f987b75c26f5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/install-mixed-sdist-wheel.log": {
+      "bytes": 497,
+      "sha256": "7ad68e9f7fe88b17a5cd1686741490481700acd54a091d3b0e1b6fe7cc478c6d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/install-mixed-wheel.log": {
+      "bytes": 491,
+      "sha256": "9f7660bc4e945fa606fb821dd2a9ec7690cfa6d9338a4aa9a6b37ae3f40eb061"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/install-sdist-wheel.log": {
+      "bytes": 498,
+      "sha256": "9f08f8cde617792edc7038a9b40ba78cdc8ce5c474e694f7858a7b4b5fe421e7"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/install-wheel.log": {
+      "bytes": 491,
+      "sha256": "465a13c8a926bc3741974dda7a69fbb80963cb9cdeb35213c651333640bbadca"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/mixed-sdist-wheel.log": {
+      "bytes": 107,
+      "sha256": "932cfe237d3a5bb4ac6678d1c5919e0a6e6d2c060597288df06916568acc8149"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/mixed-wheel.log": {
+      "bytes": 101,
+      "sha256": "e0fe11e1a5d9d1627fcf0edba6ad3a5a32516fac8a6ab6f7b97e689be02e5618"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-first-stop.log": {
+      "bytes": 228,
+      "sha256": "d7574c8be89afd1bb98047d9314b61dd396758fe977c0b633dde7080e0dc6559"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-install-sdist-wheel.log": {
+      "bytes": 497,
+      "sha256": "56c8c127ee604bab9670c28cbe7c083d72a8bf3b0b6360256eee4037947c1ccd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-install-wheel.log": {
+      "bytes": 491,
+      "sha256": "e178a725dd2a57c912c5e2ef4a7906f32a44c95db5fe250ce10a70d945b31bdc"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-origin-sdist-wheel.log": {
+      "bytes": 230,
+      "sha256": "cfbc24e4d0de6a2c513bc1d0319ca1a921b40b2a6223c8728b74842756d36cdb"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-origin-source.log": {
+      "bytes": 230,
+      "sha256": "80154958ee1e7c3fc34ede18af9513d1ca00c660d6fc5250375c80b0ac80c5e8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-origin-wheel.log": {
+      "bytes": 230,
+      "sha256": "7e034e8600e2a1b2912764aaf3c180e53311d15c46df45a65d71ff4665238e32"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-restore-source.log": {
+      "bytes": 157,
+      "sha256": "492921ca8a8077a838c92af6360d1d600f3b7991763e2e89ce14bd4ddd5277dd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-sdist-wheel.log": {
+      "bytes": 145,
+      "sha256": "e6e3ed0081176ede5c8a4fae5b760343bdf0447fca79133c4dfcaa59172aa8dd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-source.log": {
+      "bytes": 145,
+      "sha256": "a07989e9605b5a995c92ed8165e895fe145fa18a1d9f1d4aed467b0b93288b41"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/parquet-wheel.log": {
+      "bytes": 145,
+      "sha256": "b749256be33ab0fb5c7e4ed9390cdde270f285fdf38c07dbce0033328bb3c319"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/qtests-sdist-wheel.log": {
+      "bytes": 145,
+      "sha256": "65ea8b1c9fc4dc1c5dc1bcd7f1b641a6754631f40528df19aac92b12cc4df9df"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/qtests-source.log": {
+      "bytes": 145,
+      "sha256": "5d0592f36e3b3a18afdec7e41ab6bd0a5754348b9c7b232f6166ddb1a22d71c5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/qtests-wheel.log": {
+      "bytes": 145,
+      "sha256": "82cfb4a65cc9d4a51c905792d01c4d7d9bf02da7be635c02ff1a9ed2780bfad8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/retain-candidate.log": {
+      "bytes": 118,
+      "sha256": "33fa3fb99d6592f96f929ebf039aa51d32b883f3331b1a38e14474525b2921df"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/source-preflight-first-stop.log": {
+      "bytes": 252,
+      "sha256": "9dea138091c59b60633889e96447b242ed5dfbfdb6d0f27fd45494710a38915c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/stage-native-current.log": {
+      "bytes": 114,
+      "sha256": "f576a8498a75ffe30174b9b8a91e0cd60c00eee32cba5fac1b0a818dd79e9498"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/stage-native-predecessor.log": {
+      "bytes": 118,
+      "sha256": "75c530cd937a26d2a8febfbf9a6032692c9e80a0f94eb265401579dd0b796b9c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/stage-sync.log": {
+      "bytes": 196,
+      "sha256": "3078bd898e0393fe138c75182badc4cf1ae62663d0804b400a3cf26f2a758e2f"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/tests-sdist-wheel.log": {
+      "bytes": 414,
+      "sha256": "f58b4c5564041952a19be44bbf92b7005386ce6788f2a0f13ef311e3645bb397"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/tests-source-final.log": {
+      "bytes": 414,
+      "sha256": "855d8f2a56620ee42dc13b5f206a807c30d7df27d5da01d05a124d2f93edde58"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/tests-source-retry.log": {
+      "bytes": 1116,
+      "sha256": "950868236b8aad8850ea25984f245522d34aa58d2418d9926b5b887d3fb968c0"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/tests-source.log": {
+      "bytes": 146,
+      "sha256": "c7df02676cf5e91784d7a9debb0cb6f588c31107ed28beb30061754ff9570a91"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/logs/tests-wheel.log": {
+      "bytes": 414,
+      "sha256": "1d3168f54f22ad890a8fc841764cbca7a111b3f79fd600bb1e4a3b627e69bda0"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/mixed.sh": {
+      "bytes": 602,
+      "sha256": "e5fa77b0639ea387d9a1d9101f15b9b7d215dfb8953aede8e27f9cd2be164056"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/package.py": {
+      "bytes": 7399,
+      "sha256": "177d555340cf2ad4c33ba8cf62a7521d3ad7b83bd35d3d8b5938183e8d1a2369"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/parquet-admission.json": {
+      "bytes": 863,
+      "sha256": "3b2bb3d6267b45b06f8cd91396bfb9b16081bab7741aa52bed6f9877356f77ea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/parquet.py": {
+      "bytes": 5658,
+      "sha256": "8a538ab3eb7e4c8502801644c9c1def18108419c663a9975746b944866b3e43a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/parquet.sh": {
+      "bytes": 1235,
+      "sha256": "25f2f8f9d34f19c318b95c61dc607f32fe2cc1efb76625b9da1923758be6ff43"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/publish.py": {
+      "bytes": 11253,
+      "sha256": "0a4d42f1e6672c2c945481910bb7432c114a283d1aa2e7a18be60b52ab617915"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/pytest-entry.py": {
+      "bytes": 921,
+      "sha256": "d0bae068a7b63a1fc645bc2db6ac3dfc18cd49ae6ebf6b88267468285866e8b1"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/qualify.sh": {
+      "bytes": 1655,
+      "sha256": "cb992ddd90a5472c051f9639f340d3898362413be702573be8b165a8653a15c4"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retain_candidate.py": {
+      "bytes": 1720,
+      "sha256": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/apf-sdist-wheel.json": {
+      "bytes": 240,
+      "sha256": "17fa7f902f65fd10bda96f04d6c3a7815a50a31ad2939c3b03266621bbdac6ea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/apf-source.json": {
+      "bytes": 240,
+      "sha256": "17fa7f902f65fd10bda96f04d6c3a7815a50a31ad2939c3b03266621bbdac6ea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/apf-wheel.json": {
+      "bytes": 240,
+      "sha256": "17fa7f902f65fd10bda96f04d6c3a7815a50a31ad2939c3b03266621bbdac6ea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/candidate-parent-relative.pack": {
+      "bytes": 1472639,
+      "sha256": "93754577775d3154041841d4d2594634a174646b5ad159f894e9bb71bb54ebf1"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/candidate_pack.json": {
+      "bytes": 354,
+      "sha256": "1c2d4c9f80fa5395d86725b2d4b77f32bfea3da2061b64cb7c4103aa3c85a01b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/depth-sdist-wheel-current.json": {
+      "bytes": 1935,
+      "sha256": "7eeb6fd1da20dde3d024fb3622f1ef204398bee926d026970afdd1b4dd11df7e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/depth-sdist-wheel-predecessor.json": {
+      "bytes": 457,
+      "sha256": "f87bc66d199dbd3d0efad52e33e96382bf65f15f99111143101399085a9896dd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/depth-source-current.json": {
+      "bytes": 1935,
+      "sha256": "7eeb6fd1da20dde3d024fb3622f1ef204398bee926d026970afdd1b4dd11df7e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/depth-wheel-current.json": {
+      "bytes": 1935,
+      "sha256": "7eeb6fd1da20dde3d024fb3622f1ef204398bee926d026970afdd1b4dd11df7e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/depth-wheel-predecessor.json": {
+      "bytes": 457,
+      "sha256": "f87bc66d199dbd3d0efad52e33e96382bf65f15f99111143101399085a9896dd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/direct-receipt.json": {
+      "bytes": 94509,
+      "sha256": "d406b04854015dd4c14c47e7a3e7fbd377af6752f986bd8db36cae8980182883"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-parquet-sdist-wheel.json": {
+      "bytes": 130282,
+      "sha256": "25233c5c6f8c4b187ee014affa3ff6d6bf92b770e7db0e9f2a61781d9e7af508"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-parquet-source.json": {
+      "bytes": 131046,
+      "sha256": "dc6a03e3ef89bdf4a960903c9e24d78aace31fcff2a58c965b1b907d86f6f34a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-parquet-wheel.json": {
+      "bytes": 127990,
+      "sha256": "655e7edaac3393f564b4b1523e06f1f8539535625a8bcc22220d1433459f74a8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-sdist-wheel.json": {
+      "bytes": 148517,
+      "sha256": "a77762f80c936a0f596f020aecc63c07795dd1923c9f389f9b2d2b33dd3178a6"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-source-final.json": {
+      "bytes": 147649,
+      "sha256": "393eba0beac7572dd5209d6f32178b856a44862383a9e48eac9338175ab7f2a9"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-source-retry.json": {
+      "bytes": 151351,
+      "sha256": "f2a3a5e00eec8f9a651791157c3b86aaae8ffa2ee55f7a8a1b6f0e442d40a9f2"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-source.json": {
+      "bytes": 75051,
+      "sha256": "c61269a06043f345a035edc92c0410fe061348246cdd4367b572bff9a34fa57d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-wheel.json": {
+      "bytes": 145913,
+      "sha256": "7c6d3014fbfe18e3292249dff96025c711fce3c8555e731e56fca34484a51ce3"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/native-stage-current.json": {
+      "bytes": 1086,
+      "sha256": "cbfe573313c22d5cca0bbc7b089e53b24a723a14bc7b27292bf4a04b05e7a2f9"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/native-stage-predecessor.json": {
+      "bytes": 1090,
+      "sha256": "1faf5b420cb36799a15e62ea581a828edcafe3ec0f6fe8c0441be9a933d0774b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/package-source.json": {
+      "bytes": 97764,
+      "sha256": "aa637f54f6eced502cb2fa533def36ba45070a927c9c1d82f8ec1f57804f7476"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/parquet-first-admission.json": {
+      "bytes": 863,
+      "sha256": "14988c5084726bfabf6d946aa187c582144f32b154a5bd03982a42c1bb2c1651"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/parquet-sdist-wheel.xml": {
+      "bytes": 369,
+      "sha256": "5d9a359bc39d7792addbaf7af77d33827c1a8444eed724e8070fdc3918522223"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/parquet-source.xml": {
+      "bytes": 369,
+      "sha256": "ce111faa7cce06717e1c411ad857f4dd879b55d72cd328bb43b9be78986ada72"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/parquet-wheel.xml": {
+      "bytes": 369,
+      "sha256": "63d14214d6381618e4f11b486549438c8cc988b4d4744824614488c5fa5352ba"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/producer.json": {
+      "bytes": 95656,
+      "sha256": "2df91957ee8c05fa1fa97a87862cb8ad1340a37491bd7f7c5e6ee68f1159aaea"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pyarrow-stage.json": {
+      "bytes": 85561,
+      "sha256": "061abb6f8cd48405d6d3ef6c8523e0c78377aa5a9e717abae09ad8b0620ebfb7"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-sdist-wheel.xml": {
+      "bytes": 35183,
+      "sha256": "566c459071f1a9c69c1a63679444ccad055e0f688704323f613a5f865d6a3824"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-source-final.xml": {
+      "bytes": 35183,
+      "sha256": "48660e3b877536a2d02cea7c8c04fbb67c9d91097ee10743364a4edf6d924d60"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-source-retry.xml": {
+      "bytes": 1025,
+      "sha256": "3e956968b64909e4c5644e53bff167a3c066c4c2fc7ac6d84523a0af44d492f3"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-source.xml": {
+      "bytes": 231,
+      "sha256": "533cefa2b282db9ffb9b17b3a366bb93b71ffb67f682fc5552e11b779ad4ce3a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-wheel.xml": {
+      "bytes": 35183,
+      "sha256": "b8cae67ae85a5b58ac52230c058430398834bc90073b153799c44036ccb00124"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qimports-sdist-wheel.json": {
+      "bytes": 97452,
+      "sha256": "5d61fd491c03c7191ea804cac25103de01c9b66aa89a217ce58ae20ea23b6ccf"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qimports-source.json": {
+      "bytes": 96880,
+      "sha256": "bc809948518d6a4756b28525719069c967f8950bce90b76e214b1707053436cb"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qimports-wheel.json": {
+      "bytes": 95736,
+      "sha256": "41b3046e6f2b2c67df4ee480cc30e03776978fc3502504c84e2630c63e73199c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qpytest-sdist-wheel.xml": {
+      "bytes": 3719,
+      "sha256": "9429df732a73e3f97a37f9e46335083786e22f85d622e39c0be586a2d959a020"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qpytest-source.xml": {
+      "bytes": 3719,
+      "sha256": "6b35daf59687f9536e29f10e00f8c02c0c5f2625cf9afd18c5a53fd2f47aed39"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/qpytest-wheel.xml": {
+      "bytes": 3719,
+      "sha256": "ea94469c1c727e4ea5c6efbd6f0f787023ca028a9fb9c1c5604ba780d5b9856d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-build.json": {
+      "bytes": 338,
+      "sha256": "d3d3147ea40ab109fa10e496ac4bf5958d665d03074a300f910e7a535b3c7c52"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-current-native.json": {
+      "bytes": 269,
+      "sha256": "39eadee6e6aa25c53b5a9e7d3e2cf6927dd1664d643e6c9a7daf7126b89cdd1e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-final.json": {
+      "bytes": 293,
+      "sha256": "34324e395774a154450e46f7ac6a2dbf10675acf7867a732dccd3dda00785acd"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-mixed-sdist-wheel.json": {
+      "bytes": 277,
+      "sha256": "50525c3f3bd4d305d138133c4ba33fe28349f0b215019786be0ae0f1d23c761e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-mixed-wheel.json": {
+      "bytes": 265,
+      "sha256": "c7f0fe3a490c3c386edc427cd1fd12953e288f1f047b21f49fe4dab537a04bd7"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-parquet-final.json": {
+      "bytes": 288,
+      "sha256": "a72ded3bf38d15a5e5430d0ffbdf924fe3fe86667225039f845d2bd63f48a07b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-parquet-sdist-wheel.json": {
+      "bytes": 313,
+      "sha256": "7a6c5ca7f801f92a19b5a46198447515958ca18688384ead22a7f1497693539d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-parquet-source.json": {
+      "bytes": 324,
+      "sha256": "0f8550c79f50bd1e39fd030081d782ad3d367f0af2952e2af3c74d235dae0e9d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-parquet-wheel.json": {
+      "bytes": 295,
+      "sha256": "f172d887f41353f2d2588d5fe2eef5aac2b5ef9db7b9ca028e47e701e67f765c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-sdist-wheel.json": {
+      "bytes": 297,
+      "sha256": "7f240cb5ccbf7fdde4144f9e10b3e2bb576d85f8d80f1af456d464b34e13d12f"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-source.json": {
+      "bytes": 281,
+      "sha256": "fc75dfc7251cb169fd7d463d885b071830a53530a2005a3acb3499dc0a48d6ab"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/retirement-wheel.json": {
+      "bytes": 279,
+      "sha256": "1c9208733c57b864b23c629d4d65e71e0307996f44c4992a30d1ebc4f9d6c6f2"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/synchronization.json": {
+      "bytes": 97764,
+      "sha256": "aa637f54f6eced502cb2fa533def36ba45070a927c9c1d82f8ec1f57804f7476"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retire.py": {
+      "bytes": 5189,
+      "sha256": "b9c3186bd77027fd20c4316f326922a07e2afad966d51a5c473071ec58dbbf69"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/run.py": {
+      "bytes": 1714,
+      "sha256": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/stage-native-wheel.py": {
+      "bytes": 4572,
+      "sha256": "fea91e3fd85dc2e05f26b837cdde6572b12431dccf9a69946091472899e17028"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/stage_sync.py": {
+      "bytes": 4725,
+      "sha256": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/start.sh": {
+      "bytes": 558,
+      "sha256": "714f5c1e5ebc9b00aea7f7cd185b518ec20cece54e89b58dce737d56af07bcb2"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/suite.txt": {
+      "bytes": 2207,
+      "sha256": "688a2db9a0c55d486374eb3fca71ac10892e2f3cf6a87ba35c5c81a1c3184797"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/admission-plan.patch": {
+      "bytes": 1705,
+      "sha256": "4ed5ef539e1bb995c228429c87fb1a4fe01ec188f674c6ffd5324837deb325b8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/check-composed-links.py": {
+      "bytes": 4565,
+      "sha256": "b532f0200b18639b48b777dc83314c43b157d897d19c4d146daf25262ad31661"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/first-matrix-vintage-stop.log": {
+      "bytes": 887,
+      "sha256": "5bf9017c191e545f6f01658162fe24ade46381f840824c21be635e40126c66e8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/link-audit.log": {
+      "bytes": 158,
+      "sha256": "1ae3b053d972e15a97fa07e2b00aefe41345f11e23f82d58b49ac3d57edcde64"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/retained-control/candidate_pack.json": {
+      "bytes": 354,
+      "sha256": "1c2d4c9f80fa5395d86725b2d4b77f32bfea3da2061b64cb7c4103aa3c85a01b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/retained-control/composed-links.json": {
+      "bytes": 939,
+      "sha256": "a441c09ed0fb58cc9b695a9496b1ac229d76ef09c9f49886df5029dbf7db1c88"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/retained-control/synchronization.json": {
+      "bytes": 97764,
+      "sha256": "aa637f54f6eced502cb2fa533def36ba45070a927c9c1d82f8ec1f57804f7476"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/stage.py": {
+      "bytes": 1830,
+      "sha256": "330e5d84ebca266461c4ec14f451dad17fd19904e7369fbd091b16d4ceaa5a5e"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/verify-first.py": {
+      "bytes": 12626,
+      "sha256": "eddb44294ca345f780ebea54922f1f48ab4ef9f1638480013d6782c451a78fcb"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/verify.py": {
+      "bytes": 12932,
+      "sha256": "fdd1dc8c99db65f4ffbf00d8ef662cba9b30dda5f66d17efa000c1bba0988660"
+    }
+  },
+  "q121_owner": "45817efba6ff64a4519d95c1b29617b57080420b",
+  "qualification": {
+    "artifacts": {
+      "sdist": {
+        "bytes": 2156106,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "fa78978f0193122cdaf25d443cb87b07dd32fd3bf4ab5497d22b6fd8fac6d79c"
+      },
+      "sdist-wheel": {
+        "bytes": 2561484,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+      },
+      "wheel": {
+        "bytes": 2561484,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+      }
+    },
+    "exact_scope_per_role": {
+      "parquet": 1,
+      "q121_depth": 20,
+      "ri": 230
+    },
+    "linked_source": {
+      "archive_findings": 16,
+      "definitions": 47,
+      "findings_with_scoped_current_controls": 13,
+      "modules": 29,
+      "modules_loaded_in_all_ri_test_roles": 21,
+      "operations": 31,
+      "v11_rows": 40
+    },
+    "plan_links": {
+      "local_links": 5540,
+      "markdown_anchors": 1844
+    }
+  },
+  "release_ready": false,
+  "schema": "quantbt.ri.phase12.delivery_register95.v1",
+  "status": "LOCAL_QUALIFICATION_OWNER_GATES_OPEN",
+  "working_states": {
+    "q121": {
+      "diff_sha256": "96957dd6d1b5938b020b573b16444b8aadfa15d1b175a5f03a489f1727c1924e",
+      "head": "45817efba6ff64a4519d95c1b29617b57080420b",
+      "status": " M upgrade/implement.md\n?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md\n"
+    },
+    "ri": {
+      "diff_sha256": "4ed5ef539e1bb995c228429c87fb1a4fe01ec188f674c6ffd5324837deb325b8",
+      "head": "6d465fe3c5dadf674599da5ad1b9dccdb61cc03b",
+      "status": " M upgrade/implement.md\n"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 5642252288,
+      "free_inodes": 5642197
+    },
+    "before": {
+      "free_bytes": 5640761344,
+      "free_inodes": 5642192
+    },
+    "precleanup": {
+      "bytes": 89125,
+      "sha256": "9cd0dc49179be1aa0180ac04f9ee315bb9b7d1c45517756fb44a8932c5c0e211"
+    },
+    "processes_checked": 168,
+    "remaining_scratch_bytes": 0,
+    "removed": {
+      "scratch/git-objects/pack/pack-72009a768aa94a03226a56bd022b23c5f8c09043.idx": {
+        "bytes": 1408,
+        "sha256": "7d0c3da7cfd7f08d5ac2c10dc32d74ef9b6fdee50711331b9ba101803e7a0883"
+      },
+      "scratch/git-objects/pack/pack-72009a768aa94a03226a56bd022b23c5f8c09043.pack": {
+        "bytes": 1472639,
+        "sha256": "93754577775d3154041841d4d2594634a174646b5ad159f894e9bb71bb54ebf1"
+      }
+    },
+    "reverified_pins": 300,
+    "status": "PASS"
+  },
+  "verification_run": {
+    "register-precleanup.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/register-precleanup.json",
+      "sha256": "9cd0dc49179be1aa0180ac04f9ee315bb9b7d1c45517756fb44a8932c5c0e211",
+      "bytes": 89125
+    },
+    "register-audit.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/register-audit.log",
+      "sha256": "38a69573f9c3f67d492dec4d66c6a55c1ad8c94150fec8072dbb3793680b8352",
+      "bytes": 83
+    },
+    "cleanup.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/cleanup.json",
+      "sha256": "03923144f9424a8ba72e1f5bedaf1894bf51f6df8b932fbb3a00016697b5da27",
+      "bytes": 797
+    },
+    "retained-control/composed-links.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-95/retained-control/composed-links.json",
+      "sha256": "a441c09ed0fb58cc9b695a9496b1ac229d76ef09c9f49886df5029dbf7db1c88",
+      "bytes": 939
+    }
+  }
+}

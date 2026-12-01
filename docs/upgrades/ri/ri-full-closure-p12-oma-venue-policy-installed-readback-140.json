@@ -1,0 +1,289 @@
+{
+  "artifacts": {
+    "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444",
+    "retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "retained/venue-native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "5fa3aa1d0a24f8bac41b1f79fbb3df0982ac5091d05469b73738c7de375f8801"
+  },
+  "cases_per_role": {
+    "direct": 502,
+    "sdist": 502,
+    "source": 502
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 12218818560,
+      "inodes": 5604047
+    },
+    "before": {
+      "bytes": 12218818560,
+      "inodes": 5604047
+    },
+    "oma_retired_bytes": 567271424,
+    "scratch": 0,
+    "verified": 96
+  },
+  "direct_and_sdist_core_sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+  "holdout_looks": 0,
+  "native_elf_sha256": "cb84f8545177a54e0b2222f0221ae2548ea87bd5cde1bab5fe8b4cd17e22fc97",
+  "new_financial_executions": 0,
+  "new_q121_composition_approved": false,
+  "old_oma_candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "old_oma_scope": "legacy spot reserve accepted on preserved predecessor",
+  "oma_owner_publication": {
+    "commit": "8c862607e30f12b717ece8f3e84cac4a6c85360f",
+    "path": "docs/upgrades/oma/oma-12-venue-policy-runtime.json",
+    "pinned_retained_evidence_entries": 23,
+    "sha256": "e51757eb471192413235f9c96d63102d26e2e6f5c4e9fa7a09343565c51a1123",
+    "status": "LOCAL_MODELED_CLOSING_TESTS_PASS_FINAL_OMA12_OPEN"
+  },
+  "oma_pinned_q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "original_reads": 0,
+  "package_members": 838,
+  "pins": {
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/admission.json": "6eb9a9c507090c96ea994af35c177b5aa8a7d5171a8d018b3552aede6b304a58",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/candidate-overlap.json": "b31f084f9e032d49334588289069faa12cf0274a9f35da7df140f98fa993709c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup-first-failure.txt": "a83cb7ef9ac36ea39a3639dafdc75698d284234b748083193ddf9d4b4e86aae2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup.json": "40c95b41997c3b6748a3a08768839d0ace90f2f93e52ec9b42cafc01bd63ca6c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup.py": "eec7df4bab9f876cbf9bd673172031bea8a5a2c274bbece1cb5931cd6d425e1c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-check-first.py": "70b1550732222b6ee94d987814ef9d248a438f500cae6a7ef3067a2446fb866b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-check.py": "860df4a5016b0e00b03f87e902fb1a19e3109b7478f474b5f6d335e68773888c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-direct.json": "4b51ca97a0b25702b785e1dbc9cf9c81df9108eea21d4140275b463c2f7c81f7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-rollback.json": "2d4cf776ddd7ce9967fd23b434fe8959130f128b2673caff3065de890783d77f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-sdist.json": "d94ba924e483cb792ce67a6c540dcbb4ea06cb26809ee3bcd7ffb30be6118959",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct-first-failed.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct-first-failed.stderr": "df736d4fff3d2c1d9d3785c52ebf80d4b451ebada188c90e0bba471c61a4df1c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct-first-failed.time": "400f4ccdbfe0b255c93e8e112cc75f4616c72b7b3bfb92eeab5f4ba4e63b3116",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct.json": "fc4d46c8babd52a240eb38fd0aaa0fe16dbf3770f8ec7cf823e77959c28d30f4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct.time": "b7e9d98fea9a5b268c448adce2169d1c08efc99ba070144dc3b8453b9fb3cf82",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-gate-first.py": "8087208d34c80b3de64d93273fb1319ac8d25d98e7e8620868c08b8282b14e8c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-gate.py": "c3845f61a9ce7d422105365072e36380a61ab92f49ed3fc0fe3a27271f6af528",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-sdist.json": "5c25471f764e07e6f7d6e5f09821b504470bdf0ddf88b8b66b1b40273615ca15",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-sdist.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-sdist.time": "4ed5c5efeebf2d9f56abb7417ac275956608f537ab6d3c78728e40f26522ff93",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/mar07-build-retry.log": "b0a78b9999da5f7793da29947bcda25d666dc7d10d8ceea4250597bbc196c5a3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/mar07-build.log": "e89f5132d3f70a4a0d775ac3a69c8b78a77404707d2be79e79f1d010e8433632",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/mar07-pytest.log": "91a390d0cff793d51bcf6469b0b0351982fc985151d8ddbf6d6c56ccb10b90aa",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/mar07-wheel.sha256": "57a2403bb89ec199e5f93df5abab43223ef2a17a97a1084ad8d74f25f8788f5b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/package.json": "f5f7c994ec5213783af7b0e64a45db793d4841ae23f79b539e38575bbaa5ae19",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/package.log": "39c7a6d4defd22e7fedd0c9ea2107f349c9ec76711f05eb8eee12ad645db4fa5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/package.py": "bf1d1c1de7843d0fdbf93abf76c3411f1f87c792a858ce7eec908c8c1dad4e66",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/precommit-overlap.json": "acecd3f508849a8d3e2f5c285bcffd9e77012b47e0ef3cd0c4463ca9c139f042",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/res03-build.log": "c9717b98e68502bc81891dcb068b6246e06b1170500688d28e0dc96899254dd7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/res03-pytest-first.log": "ee846babe573af2e60baa52f26e65470b9d7637debf7284172903143186822f2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/res03-pytest-second.log": "906d4b64c3432a7c5d31c977447bde9d28b8fee5a08dce7f71553779241419de",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/res03-wheel.sha256": "6795a018f61c1ce667998c29e085e1f59651c814a9af8afb1b155a7782e960a2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1.tar.gz": "c90dea97839d0180e717db6cc6049b5fccf0200a829a4fbeae461c9c2fd2fc82",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "85e2b62fa5e5e491b71e738ee3035e7107f0450387a102d24b18699430d499a4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/res03/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "b44c69b9ab8d310d00c4d73a0995a4ed26476c6a518ddb79ae149cae2153e236",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/venue-native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "5fa3aa1d0a24f8bac41b1f79fbb3df0982ac5091d05469b73738c7de375f8801",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json.sha256": "b8694d0be326a86a24d52048e01a2e86bd77e84409c31d00564c99ebcd2c6ca2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs": "89824fbf9464bc4e317bd64e90e89dff273696de081fd7da57eae3f0dda084f3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/borrowing.rs": "bf728a92a0fe50d5d0a7d6b6b882216a35c5549030066c5e56bb467864c35fb3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/financial.rs": "d9d2f872a199305c6106a07639a8fe786ab9bb4a053d38aea76c8d649ac1fb24",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/math.rs": "c00941cbe160e87fd737a693ce2b37e1dd94d7e107b525f6a3dbeed68f8aacd0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "47f81f9075313ddb9a8e6742ceffbcb909966b648e545a3b65d35c7903ad7e20",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/borrow_quota.rs": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": "0c00ff8629cc543ae6af3786a8b6bb3119061f1469c10b1f7160545b8926ec12",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/fills.rs": "a1b1b726b1c623fe355877125e3ee4ba9e57722abd3d131374629ea3586b0996",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/financial.rs": "056e88877b7ba731a411d6706befa1a39b62e35840a3fc2f4cbabe0f11c8c67d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": "560dc99d4ace339b91de73203494405f7220f8d0fc48f798fd2c6296283723a1",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "035895480ced8bd416050426a449b444ad3809c29d992f8cc67567687c1b5e31",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/risk/live_v2.rs": "362e88c0c49256db68bcb4c626080ea4f12e48487fb3718e348bffa0e91c7a2d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs": "a2927965eee9f1c9c05098d5822ca975d56063ea9c22e3d98e3790efd4f17404",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs": "f010f668125d79ff8cc6a2e11149dfd67fd71e5795d9a0912ebf1ee1856cd4fb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/types.rs": "8743783be63163cce7d768e2c8cb03b8c4754520dff75e8165d8169a5f87d9f0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/risk/assessment.rs": "33b7e1301e2b99075edb6cfd5a4f6b094f70437631129965f5905803a62cb249",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/risk/mod.rs": "bea556b084ee8ab91f544283a2a40d69da75e6991baa4605d6def393a5aefbe5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/risk/tiered.rs": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/risk/types.rs": "aaeff56a6f60d401fff532fadc812a6e27142db916d580cf503a5fcb564923e6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/crates/quantbt-engine/src/account/risk/validation.rs": "945972b8b8398230a82b09d9db77c0f0cff13066981f6ff21a3f94b38b7be3f0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/carry_request.rs": "f526d754e89e8d77d39926df80202c1c87c213745db7af393a693b9869e19d34",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/financial_audit_carry.rs": "cde06c29f95e6d90faded3c6d3266a1c4ad1e631272b5a884e6c7ab51d220408",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/financial_audit_carry/products.rs": "8dba93d8cf7828ac25844dd516c872c6710512f6c1f92aa296d6865619b7d301",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/financial_audit_carry_tests.rs": "5841f663ef2b52dffc97f83920f5165a02120c6e4fb8b2c5f15cfa6c3df690af",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/financial_transport.rs": "65a49343c8093982ac32a387e7437d29286a3e023340c05eb965242bb0e3ffb5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/risk_output.rs": "49f3e115f7ced5cbb2cc26d9a6be8ac1de177ee656b0c85305244650620a2c8a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/rust/native_event/src/risk_request.rs": "8cc32760a9e9b44c3610e6691d1d9cea6449649e36d44cec41c921d1da713a09",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/adapters/venue_margin_policy.py": "2a45a40341eb985f29a2fe370ab78a403abe7c2123ea15d0b863f889bd868070",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/core/carry.py": "d12ea140c5c33e438a6bc3b48d19ab75bbec4cba920727c1323bf2db6618c318",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/core/financial_replay.py": "ab355700d8dc67fa3b6ff7428d11eb10962f831ee37c35006be22be4d7d17078",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/core/financial_transport.py": "f2e4b1a47eb93ab09c8d4638e49bf9085a4f2881927c7d577514088a3d0074f6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/core/order_risk_observations.py": "66a3c77744d6114e027f7949ce607dff595498398d1860917421a76fbdcea41e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/src/quantbt/core/risk.py": "b2522051bcd6e75eb59ee7c52d4951d3fcbd300e633ab75c60bb40dbdbaf39bc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/tests/carry_q12105/test_venue_order_quota.py": "365f43c3454666a7aa07e8dbbadd3c04d56a0a356ba0cd5388b7a60c80b0464d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate/tests/risk_q12107/test_venue_maintenance.py": "ad535ba6be1b474c6235165f5a29c9498c376532da3c799d168ab13e17a9687c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-build-retry.log": "88a5bb4e5fc0ee2d222affbe61113b558df9651152b28a90a6ff14effa721021",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-build.log": "b8507786dd1e453dc57ca9cb5d5e89bba7cd48974c5773bd3abe5047762f2e7f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct-collection-failed.log": "3543ffdd7ac5811197d71a774b7f6d7b42ea0bd516ec16df2a86524a353aed5d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct-collection-failed.xml": "a1ff692e36f566bd2495a7b083979d42b40babecb1ec0956d8aac22743c4b9c3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct.log": "6b6dddcce79a63aad4a68a5891f3245f33a6f8c1d19a5247dff5e414feaf7030",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct.xml": "df95f76ceb3780d051f107262df49a195daaaad5ab3d1bde8f18c95db07efb27",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-rollback.log": "d879c3c47aa86f027898bfdc785869dc11ed71e8c0eca873000aed79d678b015",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-sdist.log": "d896b2f7b14af52b4da0348fa5ce1157d5679e9369e28e96872465bead5e0e41",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-sdist.xml": "d80480bbb919953ebd0e9390cc59a0147b6e1416e8e7872cf370d912df49f736",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-native.sha256": "b5abea545246635ab16425b9ae10fa5648fe1764bc7239f098b457ae50cd9d2a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-source.log": "a9b3c7750f101b992a0a107b6fc23d9d43a893559196f78a14d87598cf9a70ca",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-source.xml": "4c174c3cb91c914c8b9aec289d02e10d451a20004528eccd7d09c1eed0ec14e5",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json": "d05d33306994cef74ed422ac6909124a98ddef88eaec4a53169afa4e2482da0d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-venue-policy-installed-readback-140/admission.md": "afe3240482ce9fdb30f954ed09ac0bda598d9025525a5abc13dcb22aeec2a3fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-venue-policy-installed-readback-140/verify.py": "0c6faf778bbbfbfcfecaba56570e6e872dec6e9347ccdfd3ecf3ee50604fa227"
+  },
+  "post_fee_risk_cases": [
+    {
+      "cash": 750,
+      "expected_maintenance": 250,
+      "fills": [
+        [
+          1,
+          0,
+          7,
+          500,
+          "100"
+        ]
+      ],
+      "final_nav": 250.0,
+      "lots": 500,
+      "reasons": [
+        null,
+        null
+      ],
+      "risk_status": "SolventAndLiquid"
+    },
+    {
+      "cash": 749,
+      "expected_maintenance": 250,
+      "fills": [],
+      "final_nav": 749.0,
+      "lots": 500,
+      "reasons": [
+        "order risk worsens maintenance deficit"
+      ],
+      "risk_status": "SolventAndLiquid"
+    },
+    {
+      "cash": 1150,
+      "expected_maintenance": 450,
+      "fills": [
+        [
+          1,
+          0,
+          7,
+          700,
+          "100"
+        ]
+      ],
+      "final_nav": 450.0,
+      "lots": 700,
+      "reasons": [
+        null,
+        null
+      ],
+      "risk_status": "SolventAndLiquid"
+    },
+    {
+      "cash": 1149,
+      "expected_maintenance": 450,
+      "fills": [],
+      "final_nav": 1149.0,
+      "lots": 700,
+      "reasons": [
+        "order risk worsens maintenance deficit"
+      ],
+      "risk_status": "SolventAndLiquid"
+    }
+  ],
+  "predecessor_refusals": 3,
+  "public_policy_sha256": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3",
+  "q121_cross_branch_paths": [
+    "rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+    "rust/crates/quantbt-engine/src/account/carry/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/core/order_risk_observations.py"
+  ],
+  "quota_nodes": [
+    "test_checkpoint_keeps_remaining_quota_and_does_not_replay_the_prior_fill",
+    "test_hold_until_effective_cancel_then_reuse_without_debt",
+    "test_native_rejects_currency_quantum_mismatch",
+    "test_partial_exhausts_owned_reserve_then_draw_is_atomic_with_fill_and_interest_starts_at_draw",
+    "test_snapshot_pins_public_ceiling_and_override_scope_and_clocks"
+  ],
+  "revisions": {
+    "oma": "e91b131260cde48a2b4124228a429f6dc38734fd",
+    "q121": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+    "ri": "2a0eea4edebc425b8a0304dc39d41b7ab214aafe"
+  },
+  "signed_ops": [
+    {
+      "account": 0,
+      "available_at": 15,
+      "causation_id": 144115188075855876,
+      "correlation_id": 10,
+      "count": 10,
+      "currency": 1,
+      "definition_revision": 0,
+      "economic_at": 15,
+      "kind": "Borrow",
+      "operation_id": 2305843009213693957,
+      "parent_row": null,
+      "reservation_use_id": null,
+      "revision": 0,
+      "root_row": 5,
+      "row": 5,
+      "source_event_id": 2305843009213693957
+    },
+    {
+      "account": 0,
+      "available_at": 15,
+      "base": 1,
+      "base_count": -30,
+      "causation_id": 144115188075855876,
+      "correlation_id": 10,
+      "definition_revision": 1,
+      "economic_at": 15,
+      "kind": "SpotFill",
+      "operation_id": 2305843009213693958,
+      "parent_row": null,
+      "price": "100",
+      "quote": 0,
+      "reservation_use_id": null,
+      "revision": 0,
+      "root_row": 6,
+      "row": 6,
+      "source_event_id": 2305843009213693958
+    }
+  ],
+  "source_candidate": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+  "status": "SCOPED_OMA_VENUE_POLICY_INSTALLED_READBACK_OPEN_INTEGRATION",
+  "tier_nodes": [
+    "test_binance_applies_the_selected_deduction[29999999-1199.99996]",
+    "test_binance_applies_the_selected_deduction[30000000-1200.0]",
+    "test_binance_applies_the_selected_deduction[30000001-1200.00005]",
+    "test_declared_lot_units_guard_precedes_position_valuation",
+    "test_full_manifest_policy_selects_same_tier_and_cost_moves_actual_shortfall",
+    "test_guide_mar07_literal_boundary_and_deduction[5000000-250]",
+    "test_guide_mar07_literal_boundary_and_deduction[7000000-450]",
+    "test_okx_counts_use_the_contract_lattice[100000-2400.0]",
+    "test_okx_counts_use_the_contract_lattice[100001-3000.03]",
+    "test_okx_counts_use_the_contract_lattice[99999-2399.976]",
+    "test_override_selects_a_new_schedule_and_retains_parent"
+  ],
+  "venue_exact_established": false,
+  "verification_log_sha256": "4200d510202aa6f9289091a7ab194b91f7e7eaa0ac77beddff5c2c6adc3dd9fb",
+  "verification_payload_sha256": "7ea01f8a3d63417297ad0e6e9dc360acb88771b37157ab4e0aaf59af7ad9f987"
+}

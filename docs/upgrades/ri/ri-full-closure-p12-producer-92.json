@@ -1,0 +1,230 @@
+{
+  "schema": "quantbt.ri.full_closure_q121_producer_readback.v1",
+  "preceding_ri_candidate": "22e1d1ef5ed2d5832f7d23be4b6993b43d3ac615",
+  "preceding_ri_receipt_sha256": "ade7afd15a581fea014cdc866203dc13058dcda38c63c69749b86385b8b0d87a",
+  "status": "PRODUCER_92_AUTHENTICATED_RI_REQUALIFICATION_OPEN",
+  "commit": "4f7adae8c718754d47b3b33bbf214ba57624338e",
+  "parent": "3af7944ea731a01e9e61dd707164789e91955c98",
+  "terminal_sha256": "bfdc165d41e6d2a1e58192255f9700ee486ebf0482d62d5e73dde1ea53bf32c5",
+  "capability": "order_recorded_filled_terminal_frontier_v1",
+  "source_delta": [
+    "src/quantbt/backends/financial_stream_adapter.py",
+    "src/quantbt/core/financial_replay.py"
+  ],
+  "rust_delta": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "producer_cases": {
+    "sdist-wheel": 121,
+    "source": 121,
+    "wheel": 121
+  },
+  "mixed_pair": {
+    "direct_error": "MISSING_NATIVE_CAPABILITY: required_capabilities: order_recorded_filled_terminal_frontier_v1; Correct the declared inputs or request a supported contract",
+    "native_elf_sha256": "5f60e0df705207a8e988424dd178371896ce5b33f0d00efa7974c1c31c710b36",
+    "scratch_removed": true,
+    "status": "REFUSED_PREDECESSOR",
+    "stream_error": "MISSING_NATIVE_CAPABILITY: required_capabilities: order_recorded_filled_terminal_frontier_v1; Correct the declared inputs or request a supported contract"
+  },
+  "packet_outcomes": [
+    {
+      "kind": "earlier",
+      "margin": "isolated",
+      "new_fills": 3,
+      "outcome": "RESTORED",
+      "sha256": "176aa29bbd24f98f4560dad8243adf94cee2de30bd58e5e1c1b7972b417bed83",
+      "state": "pending"
+    },
+    {
+      "kind": "earlier",
+      "margin": "isolated",
+      "new_fills": 0,
+      "outcome": "RESTORED",
+      "sha256": "a3bb986d71334056bb64fe3ccbebf4dab50b126670c08b01f44ad9c5bc5c72b1",
+      "state": "processed"
+    },
+    {
+      "kind": "uncertified",
+      "margin": "isolated",
+      "new_fills": 0,
+      "outcome": "REFUSED_PENDING_FILL",
+      "sha256": "441d5a61667961b13ff2d8b843f078ef38f81a8da073147440ecc9364772181e",
+      "state": "pending"
+    },
+    {
+      "kind": "uncertified",
+      "margin": "isolated",
+      "new_fills": 0,
+      "outcome": "REFUSED_RESTORE",
+      "sha256": "0c303ec39e51ca4b518f91cefe4f178f8b621fa0fafac7f51c5887a26478af76",
+      "state": "processed"
+    },
+    {
+      "kind": "earlier",
+      "margin": "cross",
+      "new_fills": 3,
+      "outcome": "RESTORED",
+      "sha256": "0370aa9324f58a5e6627bfbcab299524245ac5b7dbfa072a2a2f7e3719391229",
+      "state": "pending"
+    },
+    {
+      "kind": "earlier",
+      "margin": "cross",
+      "new_fills": 0,
+      "outcome": "RESTORED",
+      "sha256": "7e87e5b4cdc3377c004d85eabb1688de7af7aaea5d453e8fadec0cf77623df4c",
+      "state": "processed"
+    },
+    {
+      "kind": "uncertified",
+      "margin": "cross",
+      "new_fills": 0,
+      "outcome": "REFUSED_PENDING_FILL",
+      "sha256": "dc43da1cf68d2b2686f1c6d6f1f29e95e73b7dd4498bc3857dab3f818b85a476",
+      "state": "pending"
+    },
+    {
+      "kind": "uncertified",
+      "margin": "cross",
+      "new_fills": 0,
+      "outcome": "REFUSED_RESTORE",
+      "sha256": "0d6eb34d0766b159c54585c0202f341aa7fd5d1a89630a47be4faa89850f8c87",
+      "state": "processed"
+    }
+  ],
+  "owner_result": {
+    "affected_native": {
+      "sdist-wheel": 121,
+      "source": 121,
+      "wheel": 121
+    },
+    "ambiguous_cash_operation": 260,
+    "ambiguous_prior_closed_metrics": [
+      2,
+      9,
+      4,
+      1.0
+    ],
+    "ambiguous_rejected_cash": [
+      100,
+      105
+    ],
+    "ambiguous_rejected_lots": [
+      1,
+      0
+    ],
+    "bust_available_at": 8,
+    "ci_release_push_calls": 0,
+    "cleanup_sha256": "e015df8b3abd80caa2ad05dcb261453f4c611df4ae25d86fd8987d9ad2e600fd",
+    "closed_economic_at": 5,
+    "core_artifact_manifest_sha256": "52f3dc279a8bdb3966d49faec22eaeb348a4074aad827e52b8ef1f044a6161e8",
+    "earlier_valid_closed_metrics": [
+      2,
+      9,
+      4,
+      1.0
+    ],
+    "general_status": "OPEN",
+    "inherited_global_custody_passed": false,
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "native_wheel_sha256": "11710a4da5d79bad5dfe3964a711e2af4f87fe48790af5a214935546115b9ffb",
+    "original_packets_sha256": "7b2a989deec44e1c4d87476540177a1bf3e2fed20ef7833f7374ca7bd29ca545",
+    "original_readback_sha256": "799f796ee099574bf447fc82d0e68687f5220c357d824dd40fae735e6ce43ef0",
+    "predecessor_native_with_current_core": "REFUSED_BEFORE_DIRECT_OR_STREAM_EXECUTION",
+    "processed_valid_suffix_fills": 0,
+    "report_available_at": 14,
+    "rust": {
+      "ignored": 12,
+      "product": 47,
+      "unit": 1035
+    },
+    "software_gate_receipts": {
+      "build-core-terminal-frontier-01": "fd84d8856131ab52d8fbddd2eb5aa052a223bedb66245e5f0e6362fd25dd2abe",
+      "build-native-terminal-frontier-01": "40c21000df39d5e4b6eaf6953ec7419024eb0e3c27a2f50be76cab38c2f390e9",
+      "focused-sdist-wheel-01": "bc757dc4b33b7cd1f902fb62a1fc22611542b1bbe8a95b4f0f968319a9a472bb",
+      "focused-source-01": "57162eebf4364ffb6ba10178f5317c21c17c49216279e21f14d3e96191206df8",
+      "focused-wheel-01": "e817aee54d6547044b61c4841fcdd2985984006b7dc0f4d319cb42d4407c04c5",
+      "native-terminal-frontier-rust-02": "a17aa51e09bc64a15cfc3b01a76f8a03760502cf4cb16b18d1662da1ac547e89",
+      "public-cold-sdist-wheel-02": "e615bbdb3a32c1604e7bbe271323b9691f58119220fc446628e8f0c46ff6ade0",
+      "public-cold-source-02": "0a607a4ddf90e36c2718642f2732f4fdd75e8bdbef50038c448975cb44cb82b5",
+      "public-cold-wheel-02": "c3bf3ca2c5f3f010f095d478cd1a32707529b9259ee3c6a93f95ddf14dc15b86",
+      "public-mixed-pair-01": "cbfdea6fa3293813d3efd48739e4ca63745c994e351dd7f21c5d5e07a99c8172",
+      "public-terminal-smoke-01": "3bf7f8fecaf740526e49d48e332578be2dba7cbca14c56e99e979b29c37333b0",
+      "strict-terminal-source-01": "2050c96c7fd5f2ce0793a71b5ca3d392fabeb71bbf08d9a11cc47855cb792a9c"
+    },
+    "status": "SCOPED_NATIVE_RECORDED_FILLED_TERMINAL_FRONTIER_PASS",
+    "strict_pure_source": 3319,
+    "tested_predecessor_checkpoints_per_role": 8,
+    "whole_requested_program_complete": false
+  },
+  "no_new_financial_runs": true,
+  "independent_looks": 0,
+  "cleanup": {
+    "scratch_paths": 0,
+    "pins_reverified": 43
+  },
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 268435456,
+    "timeout_seconds": 60,
+    "retained_bytes": 2097152,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/exit-custody.json": "bfdc165d41e6d2a1e58192255f9700ee486ebf0482d62d5e73dde1ea53bf32c5",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/publication-delta.json": "d4529de6a41fe1ac850e6c4216729fff107fa6219f3ca6e3e69e8729bc794e19",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/exit-custody.json": "1d32f1f24701b5d9e36b4cddd848b4849f1939a638acb53716fa55c0858e4062",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/publication-delta.json": "740e712beab2b50816c22fb79e497ce6ff884d8e78d33fb4cebeb7689118bc95",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/final-validation.json": "d9c56d9ecbcd1e3101db3332908492e1aefbb1367b5c4a7edcadea15417bce03",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/cleanup.json": "e015df8b3abd80caa2ad05dcb261453f4c611df4ae25d86fd8987d9ad2e600fd",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commit.log": "5e2a6aaa3cae12d4fc1292a3ebea19e6f26caf0cdd3b7418702c71b47d98dfac",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/stage-receipt.json": "c921f4f1ea26cc0dbf1d60f7d2dc1b7105df16a224cc5bd6fb704c09edb8043f",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/staged-plan.patch": "8110611f2d88a4a1d86fce805217b6db98ab67a7e4ec4b6db96535dd77e39313",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/producer/core-artifacts.json": "52f3dc279a8bdb3966d49faec22eaeb348a4074aad827e52b8ef1f044a6161e8",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "a0e3f405f879a09bf8f169089055cb9a6525199487d5359d3252b49b466872f5",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "39230d1005d141ae2620626dd5db593fce140d5f23cf12b4c1e3f6899858d0ce",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "39230d1005d141ae2620626dd5db593fce140d5f23cf12b4c1e3f6899858d0ce",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/native36-wheel.json": "858124d141da57c02f04227ae58547e162d83b7e3891b773098e1d18a36c6842",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/native36-wheel.json": "5bce3afefb76203cc3603274fa66110819dbd0a2a9cb130a5d5bb0387f9df94f",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "11710a4da5d79bad5dfe3964a711e2af4f87fe48790af5a214935546115b9ffb",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ca3563cf3b5a710fe113c0f772fc13ff390fffb6e8306a5c7920f6bec2b407ac",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/build-core-terminal-frontier-01/receipt.json": "fd84d8856131ab52d8fbddd2eb5aa052a223bedb66245e5f0e6362fd25dd2abe",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/build-native-terminal-frontier-01/receipt.json": "40c21000df39d5e4b6eaf6953ec7419024eb0e3c27a2f50be76cab38c2f390e9",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/focused-sdist-wheel-01/receipt.json": "bc757dc4b33b7cd1f902fb62a1fc22611542b1bbe8a95b4f0f968319a9a472bb",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/focused-source-01/receipt.json": "57162eebf4364ffb6ba10178f5317c21c17c49216279e21f14d3e96191206df8",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/focused-wheel-01/receipt.json": "e817aee54d6547044b61c4841fcdd2985984006b7dc0f4d319cb42d4407c04c5",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/native-terminal-frontier-rust-02/receipt.json": "a17aa51e09bc64a15cfc3b01a76f8a03760502cf4cb16b18d1662da1ac547e89",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/public-cold-sdist-wheel-02/receipt.json": "e615bbdb3a32c1604e7bbe271323b9691f58119220fc446628e8f0c46ff6ade0",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/public-cold-source-02/receipt.json": "0a607a4ddf90e36c2718642f2732f4fdd75e8bdbef50038c448975cb44cb82b5",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/public-cold-wheel-02/receipt.json": "c3bf3ca2c5f3f010f095d478cd1a32707529b9259ee3c6a93f95ddf14dc15b86",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/public-mixed-pair-01/receipt.json": "cbfdea6fa3293813d3efd48739e4ca63745c994e351dd7f21c5d5e07a99c8172",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/public-terminal-smoke-01/receipt.json": "3bf7f8fecaf740526e49d48e332578be2dba7cbca14c56e99e979b29c37333b0",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/commands/strict-terminal-source-01/receipt.json": "2050c96c7fd5f2ce0793a71b5ca3d392fabeb71bbf08d9a11cc47855cb792a9c",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/baseline.json": "799f796ee099574bf447fc82d0e68687f5220c357d824dd40fae735e6ce43ef0",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/packets-capture.json": "7b2a989deec44e1c4d87476540177a1bf3e2fed20ef7833f7374ca7bd29ca545",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/isolated-earlier-pending.bin": "176aa29bbd24f98f4560dad8243adf94cee2de30bd58e5e1c1b7972b417bed83",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/isolated-earlier-processed.bin": "a3bb986d71334056bb64fe3ccbebf4dab50b126670c08b01f44ad9c5bc5c72b1",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/isolated-uncertified-pending.bin": "441d5a61667961b13ff2d8b843f078ef38f81a8da073147440ecc9364772181e",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/isolated-uncertified-processed.bin": "0c303ec39e51ca4b518f91cefe4f178f8b621fa0fafac7f51c5887a26478af76",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/cross-earlier-pending.bin": "0370aa9324f58a5e6627bfbcab299524245ac5b7dbfa072a2a2f7e3719391229",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/cross-earlier-processed.bin": "7e87e5b4cdc3377c004d85eabb1688de7af7aaea5d453e8fadec0cf77623df4c",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/cross-uncertified-pending.bin": "dc43da1cf68d2b2686f1c6d6f1f29e95e73b7dd4498bc3857dab3f818b85a476",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/cross-uncertified-processed.bin": "0d6eb34d0766b159c54585c0202f341aa7fd5d1a89630a47be4faa89850f8c87",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/packets-source.json": "33245879ef7c77bd9ba9a8111f1ece723bfba58d73b6904c42053f453bbaff0e",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/packets-wheel.json": "29cc048cd6f5900ddc0e78df1097a39263039ae00159c0925357f006362c9740",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/packets-sdist-wheel.json": "34afab6d092a9bb4700fb2b11aa098c75716c9adaf865c9b7da708f3a470fbf2",
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/mixed-pair-result.json": "fc7e4943d8d488aaf57c238a2fa0d248b2ba6858b01e5728d17740f3d0ba3709"
+  },
+  "source_readback": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-028-producer-terminal-frontier-92/verify-owner.py": "bb45fc9e2aa043e43e9febbc5a41904e85337accf238a9fd11b5e2c3bdb4af4d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-028-producer-terminal-frontier-92/verify-owner-01.log": "bd254bcbffdbbca10fdb93ed7ebbf9de67970caf1c57629f4cb77cfaf0173934",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-028-producer-terminal-frontier-92/owner-verification.json": "29a79fde0e4e4a003dda79a2424696a17cd10f42a11f2942852b96bd8863d725"
+  }
+}

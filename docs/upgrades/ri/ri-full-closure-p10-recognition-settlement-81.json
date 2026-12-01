@@ -1,0 +1,1028 @@
+{
+  "schema": "quantbt.ri.pilot_recognition_settlement_witness.v1",
+  "status": "Q121_OWNER_CONTROL_VERIFIED_RI_PILOT_GATED",
+  "ri": "f45e971a741fac1f2bc974aff828454b51d71997",
+  "q121": "5769c1e8d3d9916a9386fd337d10de88c75503b0",
+  "candidate": "4b4f573cea11a57bb284a4941f96ff78964efd5f",
+  "admission_patch_sha256": "1492d2b6437ea022874c050177b44e109cfe7c7feb889003fdb1619a98fb2e53",
+  "scope": "RI Phase 10 Step 48 supplemental archive witness",
+  "review_handoff": {
+    "pilot": "RI-PILOT-05",
+    "historical_source": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json",
+      "sha256": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725"
+    },
+    "pilot_decision": "HYPOTHESIS_FINANCING_EXPLAINS_NET_DIFFERENCE_AT_FIXED_ACTUAL_HEDGE",
+    "independent_review": "OPEN",
+    "remaining": "Actual same-hedge comparator and native recognition, settlement, fee and residual risk clocks"
+  },
+  "owner_evidence_role": "Q121 named native development control",
+  "cash_state_cutoffs": [
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25
+  ],
+  "cash_state_columns": [
+    "Available",
+    "Receivable",
+    "Payable"
+  ],
+  "cash_state_basis": "Original account 0, currency 1, native ledger units, availability prefix",
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "bytes": 339528
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p10-usability.json": {
+      "sha256": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe",
+      "bytes": 19814
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-81.json": {
+      "sha256": "52bfc1ff865dfee19227b278370f4860b0d1e8b20952bf4685f9a05073473911",
+      "bytes": 362204
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri_pilot_registry.json": {
+      "sha256": "b75028303d229ef1cc894dfaafa7e20d64f561f4d1836f073d2d9d5b86f3ae4b",
+      "bytes": 9775
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/exit-custody.json": {
+      "sha256": "3da48439337b19179ec4ef28eef180d8c734ffc354d30caba7f35b2e5ed4c4b0",
+      "bytes": 1837
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/publication-delta.json": {
+      "sha256": "25bdfb5b54a63f6f81e0b63240fc1d339657c61fd8c08c19400ed980ff37b66c",
+      "bytes": 84419
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/cold.json": {
+      "sha256": "450fb3184db728455799a8649b7cc1318d32bef1f7308ce8b8dc55172efd5cd6",
+      "bytes": 31927
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/stage-0.json": {
+      "sha256": "4ad5ef3b7df84978a4a540c3fe7f67ef3917648062e9e523253015c965c4a423",
+      "bytes": 616
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/stage-1.json": {
+      "sha256": "a62ddc690ab09a764b3e720812bd095391bf48a9ac6d1da86ffd1281506797b0",
+      "bytes": 613
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/stage-2.json": {
+      "sha256": "f406705eef25e7f7047f2a8d8174a851e7f7ace847564ec0c8eb0724ff4e4e88",
+      "bytes": 628
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/stage-3.json": {
+      "sha256": "8715358ca2a4cca009c472383d3e463fc05ea1de6bdb81c3b3104cb91941388f",
+      "bytes": 21570
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/stage-0.json": {
+      "sha256": "25f20ee5c7462fd3dfce90140cf3aa095be200751658776cf271ec1753a28223",
+      "bytes": 611
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/stage-1.json": {
+      "sha256": "d7985c8d923a4b69de2a18d7367b1c9ce22b61058fbbca458394e0dbd3d0c8a2",
+      "bytes": 611
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/stage-2.json": {
+      "sha256": "090d37de35cfb3c16f855750a29420d8cf0d6bf99a3f672634de11f60c7f1904",
+      "bytes": 625
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/stage-3.json": {
+      "sha256": "b858f72d5111b58421ee30b1f1ed06930fad07181125329a781430174b9e0cd7",
+      "bytes": 21563
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/isolated/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/stage-0.json": {
+      "sha256": "882dab8a355e0d7169b5925b3cc3bdb2b430b30bd81ef95a4e24c0ebf46866b5",
+      "bytes": 613
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/stage-1.json": {
+      "sha256": "5a6fcc224fc2d448aa244fa7d59c9673644aad5a410e94c932ea5aec0f96b21f",
+      "bytes": 610
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/stage-2.json": {
+      "sha256": "4666a741b10b2714a7be5cd00106f1aca1f60561a0bec307c2b713c29ce9da7d",
+      "bytes": 625
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/stage-3.json": {
+      "sha256": "358b941b7f8e7f920138ea9029ada0b86eb795b13eec1038f29eaaf12341d5c4",
+      "bytes": 21567
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/stage-0.json": {
+      "sha256": "1f84ab3b7275781dbb55d41b5c0cc3d3d91bd287b09a4b767d00ef4c09bc1730",
+      "bytes": 608
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/stage-1.json": {
+      "sha256": "e9a06ecdfb04cf9b2f1c99b61a1b36c9d516f076b54dffa9374a8be9a980966a",
+      "bytes": 608
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/stage-2.json": {
+      "sha256": "31702b1474509949a2ff9f3bd828e43d71d41feef5d2da065498644f03c156c6",
+      "bytes": 622
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/stage-3.json": {
+      "sha256": "8886769277e0d405085484c552a623df8307b1dce86ea7ec3f0bc62c8bb7ff17",
+      "bytes": 21560
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/source/cross/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/stage-0.json": {
+      "sha256": "5bebca20eb6dd167996b4f9ba4491c77f23c29258353d184d3b313996ea64e34",
+      "bytes": 615
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/stage-1.json": {
+      "sha256": "a3d8157669f32c07024550c8461b54f65dbb0a600ef943258f597f237ea4280d",
+      "bytes": 612
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/stage-2.json": {
+      "sha256": "dd0edb6a14d5a23c60fc5a12883e12e8bbbab4164574e3679c588f7a86dd5305",
+      "bytes": 627
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/stage-3.json": {
+      "sha256": "5ad0d6388d5696c077515545cf1fec4b98b71ba18adbb559775ae090cd68a69d",
+      "bytes": 21569
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/stage-0.json": {
+      "sha256": "1d1406a1f8a819ab951ce05c0ae1ab182478142bab2fa5ab6c0eb7b664fd2f9d",
+      "bytes": 610
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/stage-1.json": {
+      "sha256": "2bdc9ffe4fe2b796cb36a31889499ca62d7583aa90b1bcb40bbc104a94695a08",
+      "bytes": 610
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/stage-2.json": {
+      "sha256": "e757a9b84687777551f2bc912f444afc029d49bc7613dbc4f615fe159b5fd5ba",
+      "bytes": 624
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/stage-3.json": {
+      "sha256": "0f75091de6584c881d5d010e9835b0a2078d6becadfc555fcf0d8231f8378af0",
+      "bytes": 21562
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/isolated/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/stage-0.json": {
+      "sha256": "01392008fe4e10101b2b8ee84d1a5d88a3debd246d4ff61aafbe37ebe36ac318",
+      "bytes": 612
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/stage-1.json": {
+      "sha256": "2c2ecde8e3c6f43b4ef0e3fd986bd20defe905fb6dc3c4bd047429fcaf0591b3",
+      "bytes": 609
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/stage-2.json": {
+      "sha256": "87ebe401335c28ec6a9d0c61fadfe3fb3be1dc9e13ab92533e52b750c85bf0c6",
+      "bytes": 624
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/stage-3.json": {
+      "sha256": "5092212282c7e9de87805049bed4cdb181b05b772b34142aafe4e66c2d49e23d",
+      "bytes": 21566
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/stage-0.json": {
+      "sha256": "e43891876609bc0b1001f447530afe7f321a7a07bf9f8b68fb26cc0ab9c080b0",
+      "bytes": 607
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/stage-1.json": {
+      "sha256": "eb0373af324cb9f933ff4a2c96e572e0c916e5742aedb5dae0fe8ec56c9878ff",
+      "bytes": 607
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/stage-2.json": {
+      "sha256": "fadacc698b5554162fbc8227a80c6d90c22025da1825aabfa0e23d97be09878f",
+      "bytes": 621
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/stage-3.json": {
+      "sha256": "c8fa356eacfb65b76fc096f8702351c9d1ad730476be4508a4506e614bb11ec2",
+      "bytes": 21559
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/wheel/cross/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/stage-0.json": {
+      "sha256": "ab78f12572cd65cb8f8f997b3ac6102ecbed98dde7196ed3c8d4121154808557",
+      "bytes": 621
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/stage-1.json": {
+      "sha256": "e5a9ac4f1475f98eed3b2057a3a247a36687122dece32dde603b6c116c333268",
+      "bytes": 618
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/stage-2.json": {
+      "sha256": "692f04d9631541a2e6d87570e2af5a738df53251925ab2e5f3f683ef712dacc0",
+      "bytes": 633
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/stage-3.json": {
+      "sha256": "0e44a476f3e8c1988dcf822f8795b5051ea9dbea07e4367125a114f1fef8f942",
+      "bytes": 21575
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/stage-0.json": {
+      "sha256": "bd51561f573c138f3481b1492f6ac607a0523a940a51fed4e00ff785064242ed",
+      "bytes": 616
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/stage-1.json": {
+      "sha256": "88f2ec5ef59cb385929cdd52bf2d69c3b9005d8a414c30c88d5205a7cd084cc5",
+      "bytes": 616
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/stage-2.json": {
+      "sha256": "2ce8dd58fa0afc1f8f4a31bd88b7845830ce1d92d9905edf86df6b816dec87c0",
+      "bytes": 630
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/stage-3.json": {
+      "sha256": "6bf377adec30f9ba030cf8255c3b8591962a1d058073cce964bc145594f4c384",
+      "bytes": 21568
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/isolated/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/stage-0.json": {
+      "sha256": "eaaadd70cf4142f0335ac36e8fa488e7403aa72ab747ffda62ce1bdf39043faf",
+      "bytes": 618
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/stage-1.json": {
+      "sha256": "76ef4913703247d8ece7e9e9a621821e8a24bed9aefc70ef9a78b37c31554fd9",
+      "bytes": 615
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/stage-2.json": {
+      "sha256": "6cfec06fab027e34d8fc11b22179c2b779d2a66edc921143a0215ae098b3004d",
+      "bytes": 630
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/stage-3.json": {
+      "sha256": "3cbe3d646c9739ab9f53595f5ee1c912bda29794cfbe8369546bfa2b3718efb0",
+      "bytes": 21572
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/book-0.json": {
+      "sha256": "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+      "bytes": 16689
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/book-1.json": {
+      "sha256": "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+      "bytes": 20693
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/book-2.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/receivable/book-3.json": {
+      "sha256": "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+      "bytes": 24434
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/stage-0.json": {
+      "sha256": "a903fb50a046067d18bc1d7094545725f94c89c5e86925ca2de07d985b73552f",
+      "bytes": 613
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/stage-1.json": {
+      "sha256": "cb9886420a7ba69834d6b9406a964af8b6da5148c74fcd207816968bad89f3a9",
+      "bytes": 613
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/stage-2.json": {
+      "sha256": "668a8744605157ce0abc13f21e13cdf4490897d2938ae02892ab7ceea314f06d",
+      "bytes": 627
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/stage-3.json": {
+      "sha256": "dff607f8e4f2632ac878ceb04ee91b0ee3453c0068f8a9f9f484b44bf4d19564",
+      "bytes": 21565
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/book-0.json": {
+      "sha256": "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+      "bytes": 16686
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/book-1.json": {
+      "sha256": "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+      "bytes": 21010
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/book-2.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/fresh/sdist-wheel/cross/payable/book-3.json": {
+      "sha256": "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+      "bytes": 24744
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/delayed-cash-receipt-source.json": {
+      "sha256": "1045a1db699b6fa4a05f3fe90cb465a0b32466f217379466f893a2d4efc07585",
+      "bytes": 2655
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/delayed-cash-receipt-wheel.json": {
+      "sha256": "1045a1db699b6fa4a05f3fe90cb465a0b32466f217379466f893a2d4efc07585",
+      "bytes": 2655
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/delayed-cash-receipt-sdist-wheel.json": {
+      "sha256": "1045a1db699b6fa4a05f3fe90cb465a0b32466f217379466f893a2d4efc07585",
+      "bytes": 2655
+    }
+  },
+  "disk_rss_timeout_admission": {
+    "free_reserve_bytes": 5368709120,
+    "maximum_disk_bytes": 4194304,
+    "maximum_rss_bytes": 268435456,
+    "seconds": 90,
+    "workers": 1
+  },
+  "initial_free_bytes": 6218305536,
+  "initial_free_inodes": 5643015,
+  "peak_rss_bytes": 17137664,
+  "new_financial_executions": 0,
+  "new_optimizer_executions": 0,
+  "independent_looks": 0,
+  "verified_profiles": {
+    "receivable": {
+      "witness_operations": {
+        "recognition": {
+          "operation_id": 4611686018427419952,
+          "economic_at": 16,
+          "available_at": 16,
+          "cash_bucket_deltas": {
+            "Receivable": 16
+          },
+          "realized_position_delta": 16,
+          "cash_posting_rows": [
+            18
+          ],
+          "realized_posting_rows": [
+            5
+          ]
+        },
+        "first_payment": {
+          "operation_id": 4611686018427419968,
+          "economic_at": 19,
+          "available_at": 19,
+          "cash_bucket_deltas": {
+            "Receivable": -5,
+            "Available": 5
+          },
+          "realized_position_delta": 0,
+          "cash_posting_rows": [
+            19,
+            20
+          ],
+          "realized_posting_rows": []
+        },
+        "fill_correction": {
+          "operation_id": 22,
+          "economic_at": 5,
+          "available_at": 22,
+          "cash_bucket_deltas": {
+            "Available": -3
+          },
+          "realized_position_delta": -3,
+          "cash_posting_rows": [
+            21
+          ],
+          "realized_posting_rows": [
+            6
+          ]
+        },
+        "restatement": {
+          "operation_id": 4611686018427387919,
+          "economic_at": 22,
+          "available_at": 22,
+          "cash_bucket_deltas": {
+            "Receivable": -8
+          },
+          "realized_position_delta": -8,
+          "cash_posting_rows": [
+            22
+          ],
+          "realized_posting_rows": [
+            7
+          ]
+        },
+        "final_payment": {
+          "operation_id": 4611686018427420720,
+          "economic_at": 25,
+          "available_at": 25,
+          "cash_bucket_deltas": {
+            "Receivable": -3,
+            "Available": 3
+          },
+          "realized_position_delta": 0,
+          "cash_posting_rows": [
+            25,
+            26
+          ],
+          "realized_posting_rows": []
+        }
+      },
+      "cash_state_at_cutoffs": [
+        [
+          75,
+          0,
+          0
+        ],
+        [
+          75,
+          16,
+          0
+        ],
+        [
+          75,
+          16,
+          0
+        ],
+        [
+          80,
+          11,
+          0
+        ],
+        [
+          80,
+          11,
+          0
+        ],
+        [
+          87,
+          3,
+          0
+        ],
+        [
+          87,
+          3,
+          0
+        ],
+        [
+          90,
+          0,
+          0
+        ]
+      ],
+      "book_chains": {
+        "source/isolated/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ],
+        "source/cross/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ],
+        "wheel/isolated/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ],
+        "wheel/cross/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ],
+        "sdist-wheel/isolated/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ],
+        "sdist-wheel/cross/receivable": [
+          "e046327246ee18b1cc6351cca5472c44d80bef4190c05e68e739a2774ef0a897",
+          "16dffd336b79aafa8c46883bf0bde55e9093d4c5a1f37d95a714e9fcf62c7aa8",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25",
+          "42940d5cb5f9c20f6ef9ef5781a606f0ff088661124220291dd694f5e57b1f25"
+        ]
+      }
+    },
+    "payable": {
+      "witness_operations": {
+        "recognition": {
+          "operation_id": 4611686018427419952,
+          "economic_at": 16,
+          "available_at": 16,
+          "cash_bucket_deltas": {
+            "Receivable": 10
+          },
+          "realized_position_delta": 10,
+          "cash_posting_rows": [
+            18
+          ],
+          "realized_posting_rows": [
+            5
+          ]
+        },
+        "first_payment": {
+          "operation_id": 4611686018427419968,
+          "economic_at": 19,
+          "available_at": 19,
+          "cash_bucket_deltas": {
+            "Receivable": -8,
+            "Available": 8
+          },
+          "realized_position_delta": 0,
+          "cash_posting_rows": [
+            19,
+            20
+          ],
+          "realized_posting_rows": []
+        },
+        "fill_correction": {
+          "operation_id": 22,
+          "economic_at": 5,
+          "available_at": 22,
+          "cash_bucket_deltas": {
+            "Available": -3
+          },
+          "realized_position_delta": -3,
+          "cash_posting_rows": [
+            21
+          ],
+          "realized_posting_rows": [
+            6
+          ]
+        },
+        "restatement": {
+          "operation_id": 4611686018427387919,
+          "economic_at": 22,
+          "available_at": 22,
+          "cash_bucket_deltas": {
+            "Receivable": -2,
+            "Payable": 3
+          },
+          "realized_position_delta": -5,
+          "cash_posting_rows": [
+            22,
+            23
+          ],
+          "realized_posting_rows": [
+            7
+          ]
+        },
+        "final_payment": {
+          "operation_id": 4611686018427420720,
+          "economic_at": 25,
+          "available_at": 25,
+          "cash_bucket_deltas": {
+            "Available": -3,
+            "Payable": -3
+          },
+          "realized_position_delta": 0,
+          "cash_posting_rows": [
+            26,
+            27
+          ],
+          "realized_posting_rows": []
+        }
+      },
+      "cash_state_at_cutoffs": [
+        [
+          75,
+          0,
+          0
+        ],
+        [
+          75,
+          10,
+          0
+        ],
+        [
+          75,
+          10,
+          0
+        ],
+        [
+          83,
+          2,
+          0
+        ],
+        [
+          83,
+          2,
+          0
+        ],
+        [
+          90,
+          0,
+          3
+        ],
+        [
+          90,
+          0,
+          3
+        ],
+        [
+          87,
+          0,
+          0
+        ]
+      ],
+      "book_chains": {
+        "source/isolated/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ],
+        "source/cross/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ],
+        "wheel/isolated/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ],
+        "wheel/cross/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ],
+        "sdist-wheel/isolated/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ],
+        "sdist-wheel/cross/payable": [
+          "ac20518ac9cdf6f3aa833031b7664354c58d0b78360ef35db9786755d788d03f",
+          "6713c0c5e9388836dba7b9051c0095d375421989918cc593ee69281083903fb9",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295",
+          "14b8e5893c3094cf57a117030d5e22c820fcacc3c0e0452d2f803f3b6170c295"
+        ]
+      }
+    }
+  },
+  "delayed_receipt_witness": {
+    "isolated": [
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          null
+        ],
+        "closed_clocks": [
+          null,
+          null
+        ],
+        "horizon": 32,
+        "margin": "isolated",
+        "metrics": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          null
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      },
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          null
+        ],
+        "closed_clocks": [
+          null,
+          33
+        ],
+        "horizon": 33,
+        "margin": "isolated",
+        "metrics": [
+          1.0,
+          -96.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      },
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          41
+        ],
+        "closed_clocks": [
+          34,
+          33
+        ],
+        "horizon": 34,
+        "margin": "isolated",
+        "metrics": [
+          2.0,
+          -36.0,
+          12.0,
+          14.0,
+          0.5
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      }
+    ],
+    "cross": [
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          null
+        ],
+        "closed_clocks": [
+          null,
+          null
+        ],
+        "horizon": 32,
+        "margin": "cross",
+        "metrics": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          null
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      },
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          null
+        ],
+        "closed_clocks": [
+          null,
+          33
+        ],
+        "horizon": 33,
+        "margin": "cross",
+        "metrics": [
+          1.0,
+          -96.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      },
+      {
+        "actual_receipt": [
+          144115188075855886,
+          2051,
+          9223372036854775814,
+          null,
+          0,
+          34,
+          41
+        ],
+        "closed_clocks": [
+          34,
+          33
+        ],
+        "horizon": 34,
+        "margin": "cross",
+        "metrics": [
+          2.0,
+          -36.0,
+          12.0,
+          14.0,
+          0.5
+        ],
+        "quote_balance": [
+          1260,
+          1104
+        ]
+      }
+    ]
+  },
+  "verification_counts": {
+    "cases": 12,
+    "books": 48,
+    "stage_receipts": 48,
+    "cash_states": 96,
+    "delayed_receipt_rows": 18
+  },
+  "retained_checks": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/admission-plan.patch": {
+      "sha256": "1492d2b6437ea022874c050177b44e109cfe7c7feb889003fdb1619a98fb2e53",
+      "bytes": 1673
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/command-02.log": {
+      "sha256": "5e49bde2e1bb05e1f0ba7c90c77afad74fd05f0db667ef0a9906f8cfb911bb22",
+      "bytes": 74
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/command.log": {
+      "sha256": "9a28c5cf87d7d103bacf9fb004af4dad225715620ea63159e081916201bc440c",
+      "bytes": 303
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/timing-02.log": {
+      "sha256": "d626ab1d618993a2330f2ca114441e8ed7d32bbd311c17997a4c943c5e4a1b89",
+      "bytes": 852
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/timing.log": {
+      "sha256": "a31a64dc9612ff068c0069ece797f60b8af25554d77bbe5da6417a3c96406b46",
+      "bytes": 892
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/verified-02.json": {
+      "sha256": "ed41db214816f054625db7fd2a979885c933aeadb7b45738d0f33f27e1f57009",
+      "bytes": 69816
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/verify-01.py": {
+      "sha256": "1650ca5e7ab0722628a94022d7b567aec74d3da1d69418722f989b22b888af3d",
+      "bytes": 12893
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/recognition-settlement-81/verify.py": {
+      "sha256": "8b05a454a51b04368a10a00ed728bac4037401248609120ab35491a24d0ea402",
+      "bytes": 12903
+    }
+  },
+  "cleanup": {
+    "status": "PASS_NO_SCRATCH_CREATED",
+    "scratch_inventory": [],
+    "remaining_scratch_bytes": 0,
+    "protected_inputs_reverified": 106,
+    "retained_lane_bytes": 99406,
+    "free_bytes_end": 6218002432,
+    "free_inodes_end": 5643013,
+    "observed_free_bytes_change": -303104
+  },
+  "first_failure": "The initial verifier looked up commit instead of candidate_commit while writing the receipt. The failed command and initial script are retained.",
+  "remaining_gates": {
+    "owner_eligibility": "Q121 and the carry strategy owner must bind actual cash, exposure, financing, fees and a same-hedge comparator to the exact pilot account, context availability and review cutoff.",
+    "review": "The authenticated independent reviewer still owns the six-family usability disposition. The historical pilot decision and grant are unmodified.",
+    "delivery": "This is a producer witness for the declared native control. RI pilot-profile qualification and release remain open."
+  }
+}

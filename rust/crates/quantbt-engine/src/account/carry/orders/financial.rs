@@ -18,6 +18,16 @@ impl CarrySessionV1 {
         &self, operation: &FinancialOperationV1,
     ) -> FinancialResult<()> {
         if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
+            && self.order_quota_active()
+            && self.account.applied.get(target).is_some_and(|operation| matches!(&operation.kind,
+                FinancialOperationKindV1::Borrow { account, amount }
+                | FinancialOperationKindV1::AccrueInterest { account, amount }
+                if self.state.borrow.get(&(*account, amount.currency))
+                    .is_some_and(|loan| loan.terms.law.order_quota().is_some())))
+        {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
             && self.order_execution.as_ref().is_some_and(|owner|
                 owner.execution_operations.values().flatten()
                     .any(|(operation, root)| *target == *operation || *target == *root)
@@ -33,7 +43,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        self.prepare_order_financial_inner(operations, mode, false)
+        self.prepare_order_financial_inner(operations, mode, false, None)
     }
 
     pub(super) fn prepare_order_financial_observed(
@@ -41,7 +51,15 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        self.prepare_order_financial_inner(operations, mode, true)
+        self.prepare_order_financial_inner(operations, mode, true, None)
+    }
+
+    pub(super) fn prepare_quota_order_financial(
+        &self,
+        operations: &[FinancialOperationV1],
+        key: BalanceKeyV1,
+    ) -> FinancialResult<PreparedOrderFinancialV1> {
+        self.prepare_order_financial_inner(operations, FinancialAdmissionV1::ModelProposal, false, Some(key))
     }
 
     fn prepare_order_financial_inner(
@@ -49,6 +67,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
         capture_effects: bool,
+        quota: Option<BalanceKeyV1>,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
         if operations.len() == 1 && self.modeled_correction_authority_v3(&operations[0])?.is_some() {
             self.validate_financial_dependency(&operations[0])?;
@@ -73,6 +92,16 @@ impl CarrySessionV1 {
                 | FinancialOperationKindV1::Release { .. }
                 | FinancialOperationKindV1::Fee { .. }
                 | FinancialOperationKindV1::Correction { .. } => (),
+                FinancialOperationKindV1::AccrueInterest { account, amount }
+                    if quota == Some((account, amount.currency)) => (),
+                FinancialOperationKindV1::Borrow { account, amount }
+                    if quota == Some((account, amount.currency)) =>
+                {
+                    let loan = state.borrow.get_mut(&(account, amount.currency))
+                        .filter(|loan| loan.terms.law.order_quota().is_some())
+                        .ok_or(FinancialErrorV1::BorrowCapacity)?;
+                    loan.accrued_through = operation.economic_at;
+                }
                 FinancialOperationKindV1::PositionFill {
                     account,
                     instrument,

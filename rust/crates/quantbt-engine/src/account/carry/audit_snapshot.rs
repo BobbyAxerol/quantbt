@@ -1,5 +1,6 @@
 //! Opt-in dependency facts from the existing carry owner, never another book.
 use super::{CarrySessionV1, CarryStateV1};
+use std::collections::BTreeMap;
 use crate::{
     account::{native_currency::*, products::ProductStateV1},
     orders::execution_v1::OrderExecutionAuditLinksV1,
@@ -19,6 +20,7 @@ pub enum CarryAuditCaptureV1 {
 #[derive(Debug, PartialEq)]
 pub struct CarryAuditSnapshotV1 {
     state: CarryStateV1,
+    pending_order_quota: BTreeMap<BalanceKeyV1, i64>,
     execution_links: Option<OrderExecutionAuditLinksV1>,
     account_owner: u64,
     account_generation: u64,
@@ -37,6 +39,9 @@ pub struct CarryAuditSnapshotV1 {
 impl CarryAuditSnapshotV1 {
     pub fn state(&self) -> &CarryStateV1 {
         &self.state
+    }
+    pub fn pending_order_quota(&self) -> &BTreeMap<BalanceKeyV1, i64> {
+        &self.pending_order_quota
     }
     /// None means no configured execution owner, not omitted link retention.
     pub fn execution_links(&self) -> Option<&OrderExecutionAuditLinksV1> {
@@ -147,8 +152,13 @@ impl CarrySessionV1 {
             .map(|order| order.capture_audit_links(&self.account, max_rows,
                 self.imported_correction().map(|handoff| &handoff.journal)))
             .transpose()?;
+        let pending_order_quota = self.state.borrow.iter()
+            .filter(|(_, loan)| loan.terms.law.order_quota().is_some())
+            .map(|(&key, _)| Ok((key, self.pending_order_quota(key, None)?)))
+            .collect::<FinancialResult<_>>()?;
         Ok(CarryAuditCaptureV1::Complete(CarryAuditSnapshotV1 {
             state: self.state.clone(),
+            pending_order_quota,
             execution_links,
             account_owner: self.account.owner,
             account_generation: self.account.generation,

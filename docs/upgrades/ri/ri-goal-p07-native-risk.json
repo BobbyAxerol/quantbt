@@ -1,0 +1,785 @@
+{
+  "schema": "quantbt.ri.goal_phase_07_native_risk.v1",
+  "phase": 7,
+  "status": "SAMPLED_ORIGINAL_RISK_QUALIFIED_APF_SIZE_MATCH_OPEN",
+  "steps": {
+    "31": "PASS_EXACT_ORIGINAL_SCOPES",
+    "32": "PASS_SAMPLED_NATIVE_TIMELINES_APF_JOIN_OPEN",
+    "33": "OPEN_NO_PHYSICAL_SAME_CAPITAL_SIZE_MAP",
+    "34": "PARTIAL_NATIVE_VALIDITY_AND_SAMPLING_PASS_SHOCK_OPEN",
+    "35": "PASS_SOURCE_AND_INSTALLED_READBACK"
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/admission.json",
+    "sha256": "aa05d86f98bf4a17c17aebe17ce2c36e02f255fff2bd1bccd85fd4785cfd1831"
+  },
+  "source": {
+    "ri": "dcc7554e0b7518723707af7bd0bebb813653153f",
+    "q121": "7ff1fe9e4b623e449875d5bcf7bedec499a45c9f",
+    "candidate_commit": "cb5201456c7c57bbff46132faa0e4f388619f533",
+    "candidate_tree": "cc22bf431e3d6585a3cb46834771635945ca7769"
+  },
+  "owner_source": {
+    "risk_snapshot": "Q121 /49 committed carry prices",
+    "verified_dependency": "Q121 /51 terminal"
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+      "bytes": 2455876
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "65dfd12cd13001433978c3bebaf1bf2ab34bc3d090f002a729f6174a713a8a5c",
+      "bytes": 2069463
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+      "bytes": 2455876
+    }
+  },
+  "candidate_pack": {
+    "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "aeb09af32f4653ee2f003afae82d5b56ada813234b21f4d01fb03c1d7a03a067"
+  },
+  "verification": {
+    "targets": {
+      "source": {
+        "tests": 25,
+        "junit": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/pytest-source.xml",
+          "sha256": "15ef09f818fa37b4e1465dd0a7e2b9a9252744c3d99d58064101be8a5bf75816"
+        },
+        "sampled_report": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/source.json",
+          "sha256": "8bb2264d78dbc129bee9f8247f97933cc20254b68506fec3a81a0f6fabccb09a"
+        }
+      },
+      "wheel": {
+        "tests": 25,
+        "junit": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/pytest-wheel.xml",
+          "sha256": "4d0a5aefcc3d90e2ebf9000357f579687e6186ec4806abe2ca32c8279f528741"
+        },
+        "sampled_report": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/wheel.json",
+          "sha256": "8bb2264d78dbc129bee9f8247f97933cc20254b68506fec3a81a0f6fabccb09a"
+        }
+      },
+      "sdist-wheel": {
+        "tests": 25,
+        "junit": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/pytest-sdist-wheel.xml",
+          "sha256": "2140ea8280ca6993eb35b6e3ebbbf587eb1c47ab486cd597d1a6decd0fb67809"
+        },
+        "sampled_report": {
+          "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/retained-control/sdist-wheel.json",
+          "sha256": "8bb2264d78dbc129bee9f8247f97933cc20254b68506fec3a81a0f6fabccb09a"
+        }
+      }
+    },
+    "original_sampled_risk": {
+      "authority": "Q121_RISK_REPORT_V1",
+      "financial_replays": 0,
+      "grid": {
+        "disposition": "UNAVAILABLE",
+        "excess_size": 0.7,
+        "modeled_receipt_sha256": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+        "modeled_scope": "SAME_CAPITAL_RETURN_MIXTURE",
+        "reason": "NATIVE_LIFETIMES_NOT_BOUND_TO_APF_SIZE_GRID",
+        "unmatched_sizes": [
+          0,
+          0.1,
+          0.2
+        ]
+      },
+      "new_optimizer_runs": 0,
+      "observed": [
+        {
+          "missing_intermediate": "UNOBSERVED",
+          "profile": "cross/recovery",
+          "sample_count": 2,
+          "sampled_min_eligible_collateral": 153.0,
+          "samples": [
+            {
+              "account_generation": 4,
+              "asof": 9,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "recovery",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 296.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 600.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 300.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 4.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 300.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 4.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 296.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 7,
+              "mode": "cross",
+              "physical_scope": "POOL_77",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "CrossGross(77)",
+                "revision": 1
+              },
+              "root_id": "cfcad05a466c3bbd414060ea59fe238f57344c249ea08e47758d0d8035f9e48a",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "13c723f24d87b2ae4eb0b68070f37500796dd6fc19f0a8833696c4b5f70216c4",
+              "stage": "prefix",
+              "state_available_at": 9,
+              "status": "MarginBreach"
+            },
+            {
+              "account_generation": 4,
+              "asof": 15,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "recovery",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 153.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 300.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 150.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 0.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 150.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 0.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 153.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 7,
+              "mode": "cross",
+              "physical_scope": "POOL_77",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "CrossGross(77)",
+                "revision": 1
+              },
+              "root_id": "cfcad05a466c3bbd414060ea59fe238f57344c249ea08e47758d0d8035f9e48a",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "98074ac46e50f8b733d1b25a29579385855a8ac755195cca8b6704fc6000d191",
+              "stage": "suffix",
+              "state_available_at": 15,
+              "status": "SolventAndLiquid"
+            }
+          ]
+        },
+        {
+          "missing_intermediate": "UNOBSERVED",
+          "profile": "cross/stale",
+          "sample_count": 2,
+          "sampled_min_eligible_collateral": 296.0,
+          "samples": [
+            {
+              "account_generation": 4,
+              "asof": 9,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "stale",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 296.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 600.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 300.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 4.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 300.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 4.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 296.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 7,
+              "mode": "cross",
+              "physical_scope": "POOL_77",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "CrossGross(77)",
+                "revision": 1
+              },
+              "root_id": "83dfdf8ed874ec9ff6b3e85439144208dbcbb3a6b94425547e9fc12afc724665",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "a1b1601898e945e31e402e1aa4f4a5521438b9dfb1a0f7f86af1f3a1fec49619",
+              "stage": "prefix",
+              "state_available_at": 9,
+              "status": "MarginBreach"
+            },
+            {
+              "account_generation": 4,
+              "asof": 15,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "stale",
+              "fields": {
+                "eligible_collateral": {
+                  "available": false,
+                  "value": null
+                },
+                "gross_exposure": {
+                  "available": false,
+                  "value": null
+                },
+                "initial_margin": {
+                  "available": false,
+                  "value": null
+                },
+                "initial_shortfall": {
+                  "available": false,
+                  "value": null
+                },
+                "maintenance_margin": {
+                  "available": false,
+                  "value": null
+                },
+                "maintenance_shortfall": {
+                  "available": false,
+                  "value": null
+                },
+                "nav": {
+                  "available": false,
+                  "value": null
+                }
+              },
+              "issues": [
+                "Valuation(StaleFx(CurrencyId(1)))"
+              ],
+              "last_booked_operation_available_at": 7,
+              "mode": "cross",
+              "physical_scope": "POOL_77",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "CrossGross(77)",
+                "revision": 1
+              },
+              "root_id": "83dfdf8ed874ec9ff6b3e85439144208dbcbb3a6b94425547e9fc12afc724665",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "f47b55e2dc3ae17a2f778783523f0ac2d29e413838f3deb9df118f545a68227a",
+              "stage": "suffix",
+              "state_available_at": 15,
+              "status": "Unavailable"
+            }
+          ]
+        },
+        {
+          "missing_intermediate": "UNOBSERVED",
+          "profile": "isolated/recovery",
+          "sample_count": 2,
+          "sampled_min_eligible_collateral": 56.0,
+          "samples": [
+            {
+              "account_generation": 4,
+              "asof": 9,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "recovery",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 114.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 480.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 240.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 126.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 240.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 126.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 114.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 7,
+              "mode": "isolated",
+              "physical_scope": "ISOLATED_ACCOUNT_0",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "Gross",
+                "revision": 1
+              },
+              "root_id": "6410b9abbc0f61c69d8352fe98b993557d0e393c948c4ebb44ba18b8c9b2a49c",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "b0157936b2c8d5ffa3bebd498a5e12be1eab84cd58077ae4c3ca24136879337a",
+              "stage": "prefix",
+              "state_available_at": 9,
+              "status": "MarginBreach"
+            },
+            {
+              "account_generation": 6,
+              "asof": 15,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 176
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "recovery",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 56.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 180.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 90.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 34.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 90.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 34.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 56.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 11,
+              "mode": "isolated",
+              "physical_scope": "ISOLATED_ACCOUNT_0",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "Gross",
+                "revision": 1
+              },
+              "root_id": "6410b9abbc0f61c69d8352fe98b993557d0e393c948c4ebb44ba18b8c9b2a49c",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "b9644f819ab9d10778561d6b4abfd3cbd5ac4dc2f25e2d67a849c5f25098c25f",
+              "stage": "suffix",
+              "state_available_at": 15,
+              "status": "MarginBreach"
+            }
+          ]
+        },
+        {
+          "missing_intermediate": "UNOBSERVED",
+          "profile": "isolated/stale",
+          "sample_count": 2,
+          "sampled_min_eligible_collateral": 114.0,
+          "samples": [
+            {
+              "account_generation": 4,
+              "asof": 9,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "stale",
+              "fields": {
+                "eligible_collateral": {
+                  "available": true,
+                  "value": 114.0
+                },
+                "gross_exposure": {
+                  "available": true,
+                  "value": 480.0
+                },
+                "initial_margin": {
+                  "available": true,
+                  "value": 240.0
+                },
+                "initial_shortfall": {
+                  "available": true,
+                  "value": 126.0
+                },
+                "maintenance_margin": {
+                  "available": true,
+                  "value": 240.0
+                },
+                "maintenance_shortfall": {
+                  "available": true,
+                  "value": 126.0
+                },
+                "nav": {
+                  "available": true,
+                  "value": 114.0
+                }
+              },
+              "issues": [],
+              "last_booked_operation_available_at": 7,
+              "mode": "isolated",
+              "physical_scope": "ISOLATED_ACCOUNT_0",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "Gross",
+                "revision": 1
+              },
+              "root_id": "6289c29045f48a16fc42d354806c767ab251ab11aba2509b9997ce202d1ed18d",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "e05eb7b9d46af93822f4ea5b1f3b70da27b9de8a75c2679639f6ca464eac5455",
+              "stage": "prefix",
+              "state_available_at": 9,
+              "status": "MarginBreach"
+            },
+            {
+              "account_generation": 4,
+              "asof": 15,
+              "cash_by_account_currency": [
+                {
+                  "account": 0,
+                  "currency": 0,
+                  "free_cash_count": 0
+                },
+                {
+                  "account": 0,
+                  "currency": 1,
+                  "free_cash_count": 217
+                },
+                {
+                  "account": 1,
+                  "currency": 0,
+                  "free_cash_count": 10
+                },
+                {
+                  "account": 1,
+                  "currency": 1,
+                  "free_cash_count": 46
+                }
+              ],
+              "condition": "stale",
+              "fields": {
+                "eligible_collateral": {
+                  "available": false,
+                  "value": null
+                },
+                "gross_exposure": {
+                  "available": false,
+                  "value": null
+                },
+                "initial_margin": {
+                  "available": false,
+                  "value": null
+                },
+                "initial_shortfall": {
+                  "available": false,
+                  "value": null
+                },
+                "maintenance_margin": {
+                  "available": false,
+                  "value": null
+                },
+                "maintenance_shortfall": {
+                  "available": false,
+                  "value": null
+                },
+                "nav": {
+                  "available": false,
+                  "value": null
+                }
+              },
+              "issues": [
+                "Valuation(StaleFx(CurrencyId(1)))"
+              ],
+              "last_booked_operation_available_at": 7,
+              "mode": "isolated",
+              "physical_scope": "ISOLATED_ACCOUNT_0",
+              "price_basis": "committed_carry_prices_v2",
+              "risk_currency_id": 0,
+              "risk_profile": {
+                "id": 1,
+                "method": "Gross",
+                "revision": 1
+              },
+              "root_id": "6289c29045f48a16fc42d354806c767ab251ab11aba2509b9997ce202d1ed18d",
+              "scenarios_status": "NO_ORIGINAL_SCENARIO_ROWS",
+              "source_sha256": "f17a8c1e7e6c3c3709a16312069421476292a5241f70fb49dc3894cfddb3e7f0",
+              "stage": "suffix",
+              "state_available_at": 15,
+              "status": "Unavailable"
+            }
+          ]
+        }
+      ],
+      "population": "FOUR_ORIGINAL_GROSS_LINEAR_LIFETIMES",
+      "schema": "quantbt.apf.ri_native_risk_witness.v1",
+      "shock_distance": {
+        "reason": "NO_REGISTERED_ORIGINAL_SHOCK_SCENARIOS",
+        "status": "UNAVAILABLE"
+      }
+    },
+    "retained_failures": [
+      {
+        "event": "END",
+        "key": "cold-source",
+        "utc": "2026-11-28T17:50:06.415000+00:00",
+        "exit_code": 1,
+        "sha256": "9aac8f2e92c9520a5a0aee660d837148d9098c31f0b8f30f6a4380aba2d4f1c3"
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/custody.json",
+    "sha256": "59105a6282283ec163d71c71030c8b5503c83d71759947a5995e4d99e7e75353",
+    "protected_paths": 67,
+    "remaining_scratch_bytes": 0,
+    "observed_free_bytes": 104017920,
+    "before": {
+      "bytes": 5475815424,
+      "inodes": 5559618
+    },
+    "after": {
+      "bytes": 5579833344,
+      "inodes": 5566658
+    }
+  },
+  "debt": [
+    {
+      "owner": "RI and Q121 risk",
+      "impact": "No event minimum or risk path between observed snapshots is inferred.",
+      "issue": "An interval timeline needs a denser capture with the same committed price and risk profile."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "Q121 account and APF study owners",
+      "issue": "No original same-capital candidate/base portfolio can bind these snapshots to the APF sizing roster.",
+      "impact": "Native risk remains unavailable for APF sizes 0, 0.1 and 0.2, and size 0.7 is blocked by the existing cap."
+    },
+    {
+      "owner": "Q121 risk profile owner",
+      "issue": "No admitted original shock scenario is present.",
+      "impact": "Shock distance is unavailable."
+    }
+  ],
+  "approvals": {
+    "verified_scope": null,
+    "next_phase": 8,
+    "next_phase_state": "ADVANCE_APPROVED"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 5444632576,
+      "inodes": 5640613
+    },
+    "before": {
+      "bytes": 5431537664,
+      "inodes": 5639711
+    },
+    "checked_host_processes": 170,
+    "phase": "package",
+    "remaining_paths": [],
+    "removed": [
+      "git-objects",
+      "source",
+      "backend-tmp"
+    ],
+    "verified_hashes": 17
+  },
+  "retained_witnesses": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/admission.json": "eff58cf1ac23c40dac85d2712d74040b1ee0cb9016418809892f9f7c42ed9cfd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/admission.md": "d3c76973f44d4c8589aaf896c72fd7c9ad87c3f465d46fa54bfb384f117fffeb",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/candidate-sdist.py": "5ec6b4e29cf05cd6a98ef0da5ce695e6c2abaa262b1e81ed85943481fc451fd1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/journal.jsonl": "16acce3f17f249c8f9b60e0c4a6b875aa19e8077ce8307048e40da027ae1c483",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/logs/build.log": "e05d2fa88ab11715c0da43ece24c616a0e499f6b28be41815e4e5b1b2f92e09a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/logs/restore.log": "56e5938324f1043d7f57951c4b3f55ddcf89972f0753de8a0d4cd592956306cf",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/retained-control/restored.json": "6d596d798833e19e20b6514a3568fa588704a07047f3b726cced94b9dc7aae9e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/retained-control/retire-package.json": "311f63517a7661a2391d60e53392d951313ba9383396e03dcda46d49b88fccf6",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/retained-control/sdist.json": "6493fb3450dc143810d0d01ef59df5736d1d94e45c6be62b1862890c895a1294",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d"
+  },
+  "runtime_checks": "PENDING",
+  "source_distribution": {
+    "added": [
+      "src/quantbt/core/financial_action_funding_clock.py"
+    ],
+    "artifact": {
+      "bytes": 2162544,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-045-sdist-imported-funding-101/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a9203564f393d0f56ed2631219c38de9884193e27950d4798df7c69559036cc4"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 824,
+    "replaced": [
+      "src/quantbt/core/financial_action_partition.py",
+      "src/quantbt/core/financial_action_receipts.py",
+      "src/quantbt/mode5/dossier/evidence.py"
+    ]
+  },
+  "status": "VERIFIED_OFFLINE_SDIST"
+}
