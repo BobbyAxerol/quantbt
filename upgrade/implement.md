@@ -70829,6 +70829,19 @@ historical source profile, ten RI-F bindings and 29 signoffs stay open.
 Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-128-direct-corrections.json)
 
+<a id="ri-full-closure-p01-handoff-direct-claim-corrections-129"></a>
+**Phase 1 /129 direct claim correction handoff.** Steps 4–5
+authenticate `a85dfe0`, exact /128 parent and 132 retained
+entries. The 230-case direct roster carries the 215 predecessor
+cases and two installed FX controls, with 13 new focused cases.
+RI checks signed receivables and payables, the foreign funding
+readback, 8 compressed members and /128 refusal.
+Cleanup verifies 123 hashes twice with zero scratch. Q121
+owns general restore, economics and producer-wide custody.
+RI owns the downstream projection and installed proof.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
