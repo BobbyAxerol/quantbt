@@ -71532,6 +71532,16 @@ preview stays clean. RI rehashes 207 inputs with zero scratch.
 [Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-136"></a>
+**Phase 2 /136 retained custody projection.** Steps 9–10 verify
+543,657 preceding paths, 196 additions and 31 changed paths in the
+producer seal, plus three changes in the tooling bridge. The index
+has 543,853 paths and zero removals. All 15,991 inherited gaps keep
+their expected hashes and custodian dispositions. RI rehashes 215
+paths and leaves zero scratch. Owner-wide custody remains with Q121.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

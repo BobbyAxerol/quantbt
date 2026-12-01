@@ -1,0 +1,1202 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "free_inodes": 10000,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 524288,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "after": {
+      "bytes": 12831825920,
+      "inodes": 5616599
+    },
+    "before": {
+      "bytes": 12833820672,
+      "inodes": 5616625
+    },
+    "scratch": 0,
+    "verified_pins": 215
+  },
+  "current_owner": "b6454b9449ce079bc05f97240fc5d8ae75cf066f",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "holdout_looks": 0,
+  "index_paths": 543853,
+  "index_sha256": "816075fabacadd80f88d3628aad99242af827eb32052f80da9da02ce80631a56",
+  "missing_paths": 15988,
+  "observed_q121": "48eab264fdb117fc57f43266c5c0c0a686f33cdd",
+  "overlay_layer": {
+    "added": 196,
+    "changed": 31,
+    "commit": "b6454b9449ce079bc05f97240fc5d8ae75cf066f",
+    "files": {
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/admission.json": {
+        "after": "e6d336b8819fc5e1399e30894761fb1fc2e8e2cc9a085bad534ec88ebcfe37f8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/architecture.log": {
+        "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline-scratch.json": {
+        "after": "a4f77503c285fe5ce1d05503e9eb74fad4836251ba2a58d074279eaf3484fc6a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.json": {
+        "after": "e8e2f01eb718081a75ec3113098cd25ce15893b56a95bc6f011e1bea0eb20434",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.log": {
+        "after": "7311760c0ffa651fd48912ad10245423a99412f3339a50ae3ef690850be03955",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.py": {
+        "after": "30518077c2186f691a788750b064a8d3d144e26663ca6e119ff5403b448c4de2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build.py": {
+        "after": "6f67400152d9e1d9862cf01080481d3200600868d19c5292c0cba1368604ec76",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build_bound.py": {
+        "after": "a43f495afdce44cdfd55f5d1d10144b6556c30edc811ccc9bb086e02b3bb97d9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build_native.py": {
+        "after": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cleanup.json": {
+        "after": "c451a57b01bb915fb997eb97623b9be7f1cb99fd0e027ba67a46ed9efa458ed7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture-scratch.json": {
+        "after": "cd7aec70783b8a13dcf009fd794aa646fae71db7ab4f88d175f8d69408462c2e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture.json": {
+        "after": "eb25d6695bf0772c16e3b5aafc57ad2ea7d2404fd348564282cf0c18679e9db8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture.log": {
+        "after": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-mixed.json": {
+        "after": "d55794761d79f92a7d0b4ea806d6dc3b6d06c6c92aaea43e619d99aed2671695",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-mixed.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore-scratch.json": {
+        "after": "ccd7abe2b3d7a3d28d0822286b21d08b5249f4842678ababa52e36861e281351",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore.json": {
+        "after": "b58296ca39561d641c0ee89d01bc418c9876c08f4da6fe0fb60359f0bda83eb1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore.log": {
+        "after": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold.py": {
+        "after": "afdebc3b3dd6e8bac8828d0f3aa0f9468af79afc066de1a64fb8cc12f1e7b79a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/compat.py": {
+        "after": "102c38debfa6ad9be2a6a29e9aa2883a20b5f8ea41cbe6de9a174edc3b12e864",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/core-build.log": {
+        "after": "b0fee93840661d08e54ecc487020bd532881f5d350d7cc3d0e58af0345b8daf0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/core-reuse.json": {
+        "after": "0ce28328c6f84c15b7e3e654abf8bd10118554fc9134d090b01101818afd1f7b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/diagnostic-freeze.json": {
+        "after": "96f7156a60c9c9855e046982a79167b985da9433c340f4a66017ce25b34ea2f6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-entry.json": {
+        "after": "8ea0e3cdfa4221920b57ff088b6bde19a51311e34d381e67640eb4b3fe337a14",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-result.json": {
+        "after": "948fbcdc02021641b5f5b3e366d06eaa3a773bfe99bdfc38d7cf3b4f1f2e581c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-scratch.json": {
+        "after": "c4b7de5a5b2aaf7944e1f1227d1894164323775b4f3caffbcaa48ac4884c9ea5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-0.log": {
+        "after": "263a5c1ab4865d65d114b621be54247d6451c8969fc5c721df9235aa3cba2dcd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-1.log": {
+        "after": "e657b7d2b124fbcd9bc3b22121018bcb9c7b7d9edbc7be0b3c4abd2d818da658",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-2.log": {
+        "after": "82041757acbf23f9a0008519e8bd206b4ed1e2faa4d6a2e2bc3e1023e32c87e1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel.log": {
+        "after": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel.xml": {
+        "after": "c2a00330883d47bf3b92a08a355f1955f536faa82bd69d75691e61dfa4f2fe96",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/document.py": {
+        "after": "d20af35d0fa956e820fb0427c8fc7c8e824ff5df8a4280d3333d4f35d27296f2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/documentation.log": {
+        "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/draft-direct-wheel-entry.json": {
+        "after": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/final-verification.log": {
+        "after": "a68db171e554958903ffb5843ec8a871f717e3bddc995f2acf9f64714e92c82d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/first-working-freeze.json": {
+        "after": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-entry.json": {
+        "after": "e965c7ac80ffafc1a853512e19d97db31c14925e9eb9d42351d93cb8f1762337",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-result.json": {
+        "after": "e379fe1001b8dba0106d07a979e6ec490cb2998e09508b8f2ff64e9ba8f0e33b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-scratch.json": {
+        "after": "d82033450cf47a6e8e6a358444bf592d3575e2c5e7892e15905279258a2b4b86",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion.log": {
+        "after": "1cd3ea515c0efa20cf910ac140b290d3f94e43e2559edc2d02d03422c51e5353",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion.xml": {
+        "after": "188dab0e89912c75bf5bf81c70edae1bfd04b7d0d50beeee9cd6d170d253f6ee",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-entry.json": {
+        "after": "25ec715c3701e3586d2705b1af3b7d19850b4a1f883f75219a6ed7b70144434f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-result.json": {
+        "after": "e61b04264fc02fb50378f9e437c5f2f6dc3ed638204450557351712e46bfdf40",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-scratch.json": {
+        "after": "2163b6f90fdd4168219a94f09a3689c7a5ce3b5cf049414cf70874a7878c0885",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic.log": {
+        "after": "a09f7ad6991858f9fd9ce8acb0bc73b025132833e9535e9eda942ed884aea3a3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic.xml": {
+        "after": "0601de58cea0155f6c15bdfbfc776a928de7d77ab982d86c5d4a05c14f20346b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-entry.json": {
+        "after": "8ea0e3cdfa4221920b57ff088b6bde19a51311e34d381e67640eb4b3fe337a14",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-result.json": {
+        "after": "948fbcdc02021641b5f5b3e366d06eaa3a773bfe99bdfc38d7cf3b4f1f2e581c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-scratch.json": {
+        "after": "1a0a5fef62922f04aac2274a48dfbf625e1fc3a1b1c57068b76b9b9173892648",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final.log": {
+        "after": "70f3de64cc2cee2cd84f4f08d6e914360063ee552cf8fe8dc6c7d3f245a07f5a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final.xml": {
+        "after": "5ce0269bede2cafd0c0e37d99208a994c32fc63c1899ba90fea4a057d1d94d19",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-entry.json": {
+        "after": "1379a9b14d85231dce200e788a3168922f2edb51c25a9be58a9da1a51b47d448",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-result.json": {
+        "after": "e61b04264fc02fb50378f9e437c5f2f6dc3ed638204450557351712e46bfdf40",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-scratch.json": {
+        "after": "6b1cd8df33ffac011536eec0bf6755829eb76d8c29a61d69b6c1909f5a66a128",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed.log": {
+        "after": "a90b965d965b305a85f31f1323438f2ddff47a058cb498bb5295a057873ade66",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed.xml": {
+        "after": "7166d22fa23578a55ebe1f2860f7dfda59957517918fe4ab5c14ce947e45ea90",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-spot-entry.json": {
+        "after": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-entry.json": {
+        "after": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-result.json": {
+        "after": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-scratch.json": {
+        "after": "9f053ef7bcda9f9d8762980257b8e98b673cca1149091e9a575c7b63df324bd4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working.log": {
+        "after": "3df0d5724bd5cf39807c2d574d638adb0fdc561c3021f34ca3e8b08708720df0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working.xml": {
+        "after": "7774bbc4e088ee3a5c8469ded3c745a8e149177886a9311555705f06b9ae42e7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/freeze.py": {
+        "after": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/green-freeze.json": {
+        "after": "aa762d0c1bd2b1c2f84138e153c7798f22ac95d49dfc6bf9ed528b9dabb8807f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed-join.json": {
+        "after": "6f8c6ea9bafaadb0f15e0e474f6c34c08ec9ae7216988bc81a0845b4c28a467c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed_join.py": {
+        "after": "f974e77585a79f2049a9423ffab5b183a62a8ee9a21596f7089f71087a2d166d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-scratch.json": {
+        "after": "f9c9adb4cbdfe0d0aae99ee986021fd0d18a08e1835ca5e96015b72d34a771d8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-0.log": {
+        "after": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-1.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-2.log": {
+        "after": "5ec1f7e700f37c3d0b2981d04855fc34b94aaa15457b05ca571817442d228f81",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel.log": {
+        "after": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/interruption.json": {
+        "after": "58eb36a08a945b71524e05cd328d129eda0cbb115eb002df9f56533297c5a5f4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/mixed-scratch.json": {
+        "after": "9a33da2a302eb5a074145e45d81bf26e877c7b333240a5b20ebf3e39d0631995",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-business.log": {
+        "after": "95d733c5415f7f34fdaacdb044e75aae331217f996685dd8d28a6ed50b58023f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-retry.log": {
+        "after": "1eaf92f3d3d16ad0f6f8be1844548084e373e3cec1ebc7cea60ecabdc1a57640",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-source-identity.log": {
+        "after": "bddb0812970489aa59a3167b16566dafd26106d0f7907adaeadeb6e28b78f51c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build.log": {
+        "after": "01bd55595ca6b9329bfbb891ae64a842a4ffd6cac1a1fcf17cc03e06d34e39ca",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-scratch.json": {
+        "after": "533e272bd159a37c5aca527e3a0d2f45eb5cf54fa609372e55fd3af687d3ab9a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77b-wheel.json": {
+        "after": "bd1e01d50ebac30ecec64b2296810542c140b848349ea594d85b24c8a6c228c6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "f6ce95996187e225e8b5d6b6a83fb65f933ec425541ec4d9e21fc12609a3031c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77r-wheel.json": {
+        "after": "3a955bae5e919e63bb217a40832d61e21fc01424c5b13e5d7e75bed5c6e711ef",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77r/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "2a04940a3ba21705fec4e50875568b451e3e9a93bc33568bde8840c946305f5a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77s-wheel.json": {
+        "after": "5c709a2674b283a6be7a5991b54c962659d951d676cd3a33f35b6f6e918fc3e4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77s/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "95f5a5bf2cd1be71e938075ca903bc023af2915b6cadd59efd622e6697ff0c3c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/owned-plan.patch": {
+        "after": "f6d3923f412fa208472e9a918a35f8193349a2f35169beca88b0e42c854c3958",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-business-freeze.json": {
+        "after": "96f7156a60c9c9855e046982a79167b985da9433c340f4a66017ce25b34ea2f6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-cancel-direct-entry.json": {
+        "after": "e965c7ac80ffafc1a853512e19d97db31c14925e9eb9d42351d93cb8f1762337",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-cancel-freeze.json": {
+        "after": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture-scratch.json": {
+        "after": "2a94fefab22be93bb386ca5850a72a0d0f3177d8e9890e2c712a315ed6905adf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture.json": {
+        "after": "87943dc15e574c14714396283ffa710bc1cecddaff7062df33a1b4013aa1a1f8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture.log": {
+        "after": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore-scratch.json": {
+        "after": "77ca6cb369e6967e57c22577da192375f9a7fd236aaf7e378ccf9d022f50525f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore.json": {
+        "after": "8a6e71e4dc4a0a8af73ac2d18d8e4bcfbc31527303d3710f302c16e06d134abe",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore.log": {
+        "after": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-entry.json": {
+        "after": "c231f131609e723209e7f3a651dd62f4be419cf56c25f26ca356006f12e0488d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-result.json": {
+        "after": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-scratch.json": {
+        "after": "62665fda38a91c1803167f694fb5dbeb7c17c3d9eadddfb91c6abc738a1d8dac",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-0.log": {
+        "after": "214a4829e670ecb045abd6b88a10193a8236a2295fcc569a94ea2fb1ac3b585d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-1.log": {
+        "after": "1a8e816b1bca528e218f59d462dcdb534c22f8ce089dcf446405afc70a9c29bc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-2.log": {
+        "after": "82cc728e92e2b5d9569270597edadbffdc7cf25ad58af1966bb6c37adaa6f64d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel.log": {
+        "after": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel.xml": {
+        "after": "e65015adc71c873e1ce3b9812b2dec13c69f92099bb5a0110f4228f07ed4b005",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-entry.json": {
+        "after": "c231f131609e723209e7f3a651dd62f4be419cf56c25f26ca356006f12e0488d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-result.json": {
+        "after": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-scratch.json": {
+        "after": "02964181986a7e5240dcee769025340de9453973bc34ad01206891ac14bbaca9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final.log": {
+        "after": "010cd315e047c6bf8a974787777195b71ea7348a78886002eafe11b3b90f664d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final.xml": {
+        "after": "faf9f0a1fe94db900e2ffb28ec9ea882596ba987d40957b71a218e1287493e94",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/green-freeze.json": {
+        "after": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/installed-join.json": {
+        "after": "4f8fa5ac7886108592e6031e2f3da74631bfe4fad05dceeb1bd70434e0bc658d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/roster.json": {
+        "after": "c8baef8e8ae4ec7a66361b98a575cffb97a2b1e029c8e2fff2689908ed14d945",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/rust.log": {
+        "after": "7563ae66fc4b3811877cc783813dbab9ccf80bde9df0a3fada59771e642d4ca8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/rust_tests.py": {
+        "after": "63a04930fd0bf19486cf6788d430a38d790dae00a6c8c2a35cc7ff6a5c50023c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-amend-cross-checkpoint.bin.gz": {
+        "after": "7da35f8f0dbf4c31f431f13ebdcfc03d9ba3ab1950185de3405d045e6b7ca2a1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-amend-cross-inputs.bin.gz": {
+        "after": "72db84aabb8604fbd87ed6156aec9efb7fe730747a26ee31a7f24a352b255ca5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-cross-foreign-checkpoint.bin.gz": {
+        "after": "cb6fd695d31ad515fa29c3edcdfdd9b16047508169922974ee01b3d4581c8050",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-cross-foreign-inputs.bin.gz": {
+        "after": "f8bbf504c311f07f167ce59526ae65acb4b9905f87e8f534b9f06d9f70842e87",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-isolated-checkpoint.bin.gz": {
+        "after": "8b94e65d11219d3beb1bc418c5910d3fe27bcc1bce950dbb04429027934e098e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-isolated-inputs.bin.gz": {
+        "after": "b61bae19ce62008c9953b0261d3d3a670ce32f53afdde7ef9682c31dc26f378a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/native_session_checkpoint.md": {
+        "after": "70dbde6a42d8dc26557aa57a5cd73bbb36631ce182126e3e3bb972b86182ff5e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "e6dc9b06c71fec51b7a4f69cce07da84164eebb0a967522d2d3e4efbfd956579",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "5483d83d226f11d7a107b62053f59dcdf220149f4b026d839c8dc0d6080d298f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "0dc0dd20ca7be8521ed25e0d3048e4eb1828f3122b90435db3ed88c24377e3e8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "08280c8c626066f3d24ec658b634285f8ae0a9ef2d257acb6ca1df2991b9445a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "dfc844953fa48d396ecd9fe4fd2bb16dc684a985e7420039cd237f88afd73702",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/migration.md": {
+        "after": "220a608f795d29e0fa488e6ec2ad7e4f6d5cf8d3a8715202fbc9f09873ed374b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "eb4d2ec357239c50b8619e644bdbf164b8394a6495fcbf38ba97e34c93031b14",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs": {
+        "after": "97e1838b6cc89fee9af72f33d20f9ae73371a463d3ef0151b87e96d2edf5e16f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": {
+        "after": "b0e1ec5aeaacfa1edf415f25ef732cedee42985852a182bcb2f377211e374b7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs": {
+        "after": "3274d71e3396cf10e33dfc278ba93616c1cabdb29232de3efe90d6644286e9fe",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": {
+        "after": "aa17618f4136525a4c7f792cd3f0be8343645f3e83b42c4a3eaeec1665dc50df",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "fae6e3874f3348ed0177f06a362acf9ccdecf53c0b8987d6a546683cb9ce7cab",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": {
+        "after": "99542af2bd1c32faccb0de59b71ec355e9833a89b8ee9b5a50d1a18d75d4d015",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/orders/execution_v1/state.rs": {
+        "after": "8dd9ce276b88e223c3aef344d4b377c515610ca639818e022a7e1ba2c1fa47b4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": {
+        "after": "2a11dacde9edd5456de0e9bb2217770e56eebbc3e6fcd12afdb7697384f58088",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/feedback_financial.rs": {
+        "after": "08b2cda1a9f8928f1c1cd992f13babd45fba9b6c6c114cd4b8a96b37ad4bb127",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "2ed7040f4dd6d5795b46c1cfb05c487e1c6a3b4ca384b164c70dcf43c0758475",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit.rs": {
+        "after": "b5d320ece6180ee59bef4d2490d7f90301d2b788889097da7d3046df6ef18c1a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_request.rs": {
+        "after": "c1cbede6b8b1e19141e2901f3e903eece3f01ea0a5d2cdb5549dda5cdaf703a8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_request_tests.rs": {
+        "after": "6699bcefefb147cca5ef986aebceea45568cc96584df28005d1fd583c4578503",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_tests.rs": {
+        "after": "117b50544f65d886cadda05816997705374e47eb939f18568096efa109a5f88b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_replay.rs": {
+        "after": "fb9a4fc175d27584d13432bc552e881618cec47293633da54bdd80feb61190e1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_stream.rs": {
+        "after": "3d043746a19c3bf0b5cd571ba21bd0f3845cc5cda9f83988607fb69d8605e9a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_transport.rs": {
+        "after": "3204d1536fefb3a14ffd8728a10e22f701795075d3ea8f640b5e99bd992c7fb6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_action_import.py": {
+        "after": "446ba4789e22ee4a33edc276bb6a3c2082055011a8b55a533632e7258a4ed252",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_action_plan.py": {
+        "after": "2ab69b0492c482aa9e70c8284e176045c6ac6960e584fe89307181444fddbed4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_imported_order_receipts.py": {
+        "after": "d6b4caa9d4c07d0e1cad50dcaf5bdce8bfefeadfcf584429981ce51bfd53aed2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_transport.py": {
+        "after": "667791d7ff57c31d7c6496e31548d3b546e1ebc074c5239033020c21ffd8e46a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/tests/q12116/test_modeled_action_fx_conversion.py": {
+        "after": "0210c02b183be5ac34b6dde7ca123484ec32da13bd531e1c2a0f0f4139c1fb94",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/upgrade/implement.md": {
+        "after": "96bd30978cd742d1f4b650520ece9a56f958651bf597f3036f2e695d0cc76929",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": {
+        "after": "a08f657f00cbe4d5461e1fbb8396bcd79d79c03c51dbdf91710733f29751b767",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-artifacts.json": {
+        "after": "9d257da0bfbae3b8b735413a98d7926722a028b4f6114a8899cd91b87810eccd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-dependencies.json": {
+        "after": "884fc2afbc9248a7544f74092c3ffa77ed472f26a652714b317508247f24193f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-intent.json": {
+        "after": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist-intent.json": {
+        "after": "886b224d038ee2a0b895a535b401b8e4d3e9af20548b37e7807495000ecd6190",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist-result.json": {
+        "after": "3ade93c619fcd3dfb5a90e99ebe70435417be7a05fc76835017b0b509aa065f0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist.stderr.log": {
+        "after": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist.stdout.log": {
+        "after": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": {
+        "after": "29a17123c7b90f5f97b0e448090eb7d81390bb70f8d1b249b7d7f1327edc2d33",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": {
+        "after": "3706fee7fad4da68b5daad51e24148bb17149231fa59b32888448ffa20c6bdfb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": {
+        "after": "364ed764aae26e15a9a4eff3d4bedf3439881527c67a84275aca618da5b23f35",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-intent.json": {
+        "after": "a4e561e2915c39dedcfb77d64e59e95c8bc93d9f7bead7723f22cd4a418016b3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-result.json": {
+        "after": "1aad0c9e40d1a75524883d9e9d799a70ea813a0cd9118b67630634b7b46794f3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel.stdout.log": {
+        "after": "240b8a59f2a62ef3958ec38b7f2270d67a883cb9fb0feae6fd59be5acd261cad",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-source-freeze.json": {
+        "after": "c9eb7f4d74ff4e0f97c4c657f1444f7ecb2cf48b0ed467b6579477ec8b619996",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/publish.py": {
+        "after": "7dfb3f1b33ee550f767c4d05a7dcab78e142f1b58a6e6653f58d006a2d711c9e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/qualified-result.json": {
+        "after": "aef3241859d35176a90556e51f930741e727051bcb2e4fb629ca7e879f38b9cf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/regressions.txt": {
+        "after": "05b45418f867cd3f3e86237041aaa119c8f0f59dc2c47d00e041ae45be8354c5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/roster.json": {
+        "after": "3127095c96baa81a0b48ada2abf4c8a6590d7c845ee6e27619999085d6100859",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/run.py": {
+        "after": "24c84d6691219afede01d3a9e7b5e0a0384c5fdbb9468dcf269dab61022e983a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust-result.json": {
+        "after": "6783246819d1a34f21f58f55bc2d03563f2369596f289fbecb39f02062af8f9a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust-scratch.json": {
+        "after": "1a06fc5d4ad1d328a735f936d128e0c76b20f36f4c0650d85774d131c391ddd9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust.log": {
+        "after": "047fb80ba461b287e273c00ea7e30f37958afe022fb772ed2c96c66db4eded1b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust_tests.py": {
+        "after": "63ec3595302ad6c4404c7d442fd55ae32e674f955e2057a86b5e8b5100762739",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro-scratch.json": {
+        "after": "bfd76b691e81dfdfc73d30b0d6c78af82eb851b8e4a3afeef0eae3491aae844f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro.json": {
+        "after": "75aab3bd75fa25bcd5536f380658d25ed273fee4c9c882eb03fd549d8f60840f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro.log": {
+        "after": "afcba7d1da15e4b51650360f645129fea3afc7ce8f5b474c06f070e34b7c8022",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source_replay_repro.py": {
+        "after": "75c4e0ee44d8f24caf22112fb3774db69a4c354918186b3263d32b8f7ec69bc9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/temporary-core-cleanup.json": {
+        "after": "14c8c75e027acb7006a69c19669d77c052ee6880c3f33436e1d07fbb6e72db52",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/verify.py": {
+        "after": "9b4a08a28be8b705f479727c35deedea7981e6a5ac88cebeab50f8d31e749473",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-amend-cross-checkpoint.bin.gz": {
+        "after": "b33f35ca0cf639c58f2c3d606365a0141f8cd6bde98423f1d7f8b4fe7dc2ffd2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-amend-cross-inputs.bin.gz": {
+        "after": "4d0599117a488121a08c569e957fe85df58bad5e7f1debffb89e45f171baee79",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-cross-foreign-checkpoint.bin.gz": {
+        "after": "e8d5fe06cbea9ad27ffa4fbb9a01aebc30dc668ef2c57c7d0e6c9d6ab43bc8e1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-cross-foreign-inputs.bin.gz": {
+        "after": "db236feb3bdc5b7455cb7d3ecf694125f9bc8a0ee808130b47960c123ea5b029",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-isolated-checkpoint.bin.gz": {
+        "after": "91984655dff19602f0e4c27981d6a71a7a4836844157498fca65d167005c919e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-isolated-inputs.bin.gz": {
+        "after": "60cedce5d1b48567d27f5f05b4ff82bf71e659a53b234d2794fe3bcd3f96f143",
+        "before": null
+      },
+      "docs/native_session_checkpoint.md": {
+        "after": "1370b697faa21833032ef57bccd9b05b239efd470652baeeb370778b1a17dd09",
+        "before": "70dbde6a42d8dc26557aa57a5cd73bbb36631ce182126e3e3bb972b86182ff5e"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "6288747c3d31d63d2a63e24533206239087085f6d2680ce580974e9aece4a8fb",
+        "before": "e6dc9b06c71fec51b7a4f69cce07da84164eebb0a967522d2d3e4efbfd956579"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "99292d1a061aa111e428e3ed75f579191ff3dfc3c2a71d8a486af3a16a905812",
+        "before": "5483d83d226f11d7a107b62053f59dcdf220149f4b026d839c8dc0d6080d298f"
+      },
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "6a76cdff87115faa7a66291de5e8528a5eda583a27184eacf8a547893f31ab9e",
+        "before": "0dc0dd20ca7be8521ed25e0d3048e4eb1828f3122b90435db3ed88c24377e3e8"
+      },
+      "docs/upgrades/q121-16/MODELED_WORKING_HANDOFF_REPORT.md": {
+        "after": "1e69f1ad4feda05c51f2f1bada0350433b76b82f14865f8f17ad6cbbea2127e5",
+        "before": null
+      },
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "7f09452390d94b4459b7f090853828a988d40b01c7fd8dc8f7d9eadb731af043",
+        "before": "08280c8c626066f3d24ec658b634285f8ae0a9ef2d257acb6ca1df2991b9445a"
+      },
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "95ff2c3c4f3bbfc1cd26f57b1b53b7e5a8e81818a0fac054616520536d7eaaf5",
+        "before": "dfc844953fa48d396ecd9fe4fd2bb16dc684a985e7420039cd237f88afd73702"
+      },
+      "docs/upgrades/q121-16/migration.md": {
+        "after": "f56698eb3b13c2254866d3e1ee1134ade8324b9e34bb173f680a79b9433d6691",
+        "before": "220a608f795d29e0fa488e6ec2ad7e4f6d5cf8d3a8715202fbc9f09873ed374b"
+      },
+      "docs/upgrades/q121-16/modeled_working_handoff_result.json": {
+        "after": "aef3241859d35176a90556e51f930741e727051bcb2e4fb629ca7e879f38b9cf",
+        "before": null
+      },
+      "rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "8b7bccb2fc14f2c0f282b64daf0c072827484f6f224651bb8c747db451f83137",
+        "before": "eb4d2ec357239c50b8619e644bdbf164b8394a6495fcbf38ba97e34c93031b14"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs": {
+        "after": "b0e3ab9e6eee99b0baa3b42ab25b20c6484d14e6ea72c1a5bd344cdd446fa1c6",
+        "before": "97e1838b6cc89fee9af72f33d20f9ae73371a463d3ef0151b87e96d2edf5e16f"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": {
+        "after": "703356c3a9cda2a8dbaa8dea52dcc25561b341ccfb95fd212dd4ab23aa965a54",
+        "before": "b0e1ec5aeaacfa1edf415f25ef732cedee42985852a182bcb2f377211e374b7f"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": {
+        "after": "316f8b323bf1b8cb74ef3e94a179de57cb21882a68c9d3a8980d02944b42d654",
+        "before": null
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs": {
+        "after": "d09549ab0acc87e75f613daee4ae1b1cb8a6de09555327aced555b978c9ed8ca",
+        "before": "3274d71e3396cf10e33dfc278ba93616c1cabdb29232de3efe90d6644286e9fe"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": {
+        "after": "6a4bc66ffa45e62f70dcf3a333af21e3e84b0b4c048450a8f5528fd3106a0ebd",
+        "before": "aa17618f4136525a4c7f792cd3f0be8343645f3e83b42c4a3eaeec1665dc50df"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "539583f3d6bcb9d02981ff1ce017ffd801bbe66499e302bb8849dce3656629d7",
+        "before": "fae6e3874f3348ed0177f06a362acf9ccdecf53c0b8987d6a546683cb9ce7cab"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": {
+        "after": "8f87e77ca3434b70a82ec2462a65297942d86107c391aa11707ac1b0c7c4d1b3",
+        "before": "99542af2bd1c32faccb0de59b71ec355e9833a89b8ee9b5a50d1a18d75d4d015"
+      },
+      "rust/crates/quantbt-engine/src/orders/execution_v1/state.rs": {
+        "after": "85b22e15579bd1de8e9ea4951fb75d700a0f1150de7c4e2ea3bd9c9fc0deccb4",
+        "before": "8dd9ce276b88e223c3aef344d4b377c515610ca639818e022a7e1ba2c1fa47b4"
+      },
+      "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": {
+        "after": "71f0c5634d6069856a2339496c0b3179c41ea8d6f8125a3d8f7c585c79c6da7d",
+        "before": "2a11dacde9edd5456de0e9bb2217770e56eebbc3e6fcd12afdb7697384f58088"
+      },
+      "rust/native_event/src/feedback_financial.rs": {
+        "after": "e9c38ba40984b3b53589fca5151ae5547bfc269f4f3474f97bce601624f51bdb",
+        "before": "08b2cda1a9f8928f1c1cd992f13babd45fba9b6c6c114cd4b8a96b37ad4bb127"
+      },
+      "rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "d3685b32168f13d20e4d64259adde0725871352b345bfb4dca643f2bbd681102",
+        "before": "2ed7040f4dd6d5795b46c1cfb05c487e1c6a3b4ca384b164c70dcf43c0758475"
+      },
+      "rust/native_event/src/financial_audit.rs": {
+        "after": "34e278830e9bf2b430f5ca1fa05da3b706a2b98b952fabb315d762a0a33ad6e2",
+        "before": "b5d320ece6180ee59bef4d2490d7f90301d2b788889097da7d3046df6ef18c1a"
+      },
+      "rust/native_event/src/financial_audit_request.rs": {
+        "after": "110c1b0b01fc5ed2c12ce2da8e4b43d781415d7501d7d50e5d3eeb8d6265cd35",
+        "before": "c1cbede6b8b1e19141e2901f3e903eece3f01ea0a5d2cdb5549dda5cdaf703a8"
+      },
+      "rust/native_event/src/financial_audit_request_tests.rs": {
+        "after": "314a11fb790b636172ebc3f673d99556ab201da4ed2e81c7d3a3a16012eba953",
+        "before": "6699bcefefb147cca5ef986aebceea45568cc96584df28005d1fd583c4578503"
+      },
+      "rust/native_event/src/financial_audit_tests.rs": {
+        "after": "dd29956bd0a6602256d48e7d49d28a9d32b9405ca3e858a82b8a880b1d953a78",
+        "before": "117b50544f65d886cadda05816997705374e47eb939f18568096efa109a5f88b"
+      },
+      "rust/native_event/src/financial_replay.rs": {
+        "after": "e9880dd03b15334a85ce25be7e1992863edad08b6ff2743d1e1b6b6f285d629d",
+        "before": "fb9a4fc175d27584d13432bc552e881618cec47293633da54bdd80feb61190e1"
+      },
+      "rust/native_event/src/financial_stream.rs": {
+        "after": "b6f4cbeb4cd8aa1f4a183f5127319019ca81ecc33bb3992fed2de0f9aedae0dc",
+        "before": "3d043746a19c3bf0b5cd571ba21bd0f3845cc5cda9f83988607fb69d8605e9a7"
+      },
+      "rust/native_event/src/financial_transport.rs": {
+        "after": "778e3a35f839b80725a047d307c51d8d80b65248843ff6210f16ecba35434873",
+        "before": "3204d1536fefb3a14ffd8728a10e22f701795075d3ea8f640b5e99bd992c7fb6"
+      },
+      "src/quantbt/core/financial_action_import.py": {
+        "after": "73ad247a0f79e0d050a2fde56270c85a7660a48ac4fdd731bd5385061b1b2f70",
+        "before": "446ba4789e22ee4a33edc276bb6a3c2082055011a8b55a533632e7258a4ed252"
+      },
+      "src/quantbt/core/financial_action_plan.py": {
+        "after": "35d89de2323139fac3d11918b0d90bd302c9144aebac556753f352f4da4f0aeb",
+        "before": "2ab69b0492c482aa9e70c8284e176045c6ac6960e584fe89307181444fddbed4"
+      },
+      "src/quantbt/core/financial_imported_order_receipts.py": {
+        "after": "281d12a8eb4d9548aa869aef8fc8f727e269bbdd05959316cbd5ceadbcfbd62b",
+        "before": "d6b4caa9d4c07d0e1cad50dcaf5bdce8bfefeadfcf584429981ce51bfd53aed2"
+      },
+      "src/quantbt/core/financial_transport.py": {
+        "after": "e371044a9ff6425aeb5f1798371f7cab9cdf112ef3f50e1d4a140c99886339f0",
+        "before": "667791d7ff57c31d7c6496e31548d3b546e1ebc074c5239033020c21ffd8e46a"
+      },
+      "tests/q12116/test_modeled_action_fx_conversion.py": {
+        "after": "b6ab85b756a03fc9b2c2f59cd46354c5272deba5676fc895d1e5524ff10a55c9",
+        "before": "0210c02b183be5ac34b6dde7ca123484ec32da13bd531e1c2a0f0f4139c1fb94"
+      },
+      "tests/q12116/test_modeled_working_handoff.py": {
+        "after": "00c6db10647850c01120bfa061647fabba59fcb041c604d72122de7359252a77",
+        "before": null
+      },
+      "upgrade/implement.md": {
+        "after": "de526a00d03771709e211f2ddf369c7c5439bd680c9737f160ee69be6d4fbeaa",
+        "before": "7e1d027c4eea2287a0578c9d11d8bd55241f93f70784cf6a9852cf03003b4a58"
+      }
+    },
+    "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+    "removed": 0
+  },
+  "owner_sealed_retained_entries": 226,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/admission.json": "e6d336b8819fc5e1399e30894761fb1fc2e8e2cc9a085bad534ec88ebcfe37f8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline-scratch.json": "a4f77503c285fe5ce1d05503e9eb74fad4836251ba2a58d074279eaf3484fc6a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.json": "e8e2f01eb718081a75ec3113098cd25ce15893b56a95bc6f011e1bea0eb20434",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.log": "7311760c0ffa651fd48912ad10245423a99412f3339a50ae3ef690850be03955",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/baseline.py": "30518077c2186f691a788750b064a8d3d144e26663ca6e119ff5403b448c4de2",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build.py": "6f67400152d9e1d9862cf01080481d3200600868d19c5292c0cba1368604ec76",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build_bound.py": "a43f495afdce44cdfd55f5d1d10144b6556c30edc811ccc9bb086e02b3bb97d9",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/build_native.py": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cleanup.json": "c451a57b01bb915fb997eb97623b9be7f1cb99fd0e027ba67a46ed9efa458ed7",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture-scratch.json": "cd7aec70783b8a13dcf009fd794aa646fae71db7ab4f88d175f8d69408462c2e",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture.json": "eb25d6695bf0772c16e3b5aafc57ad2ea7d2404fd348564282cf0c18679e9db8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-capture.log": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-mixed.json": "d55794761d79f92a7d0b4ea806d6dc3b6d06c6c92aaea43e619d99aed2671695",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-mixed.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore-scratch.json": "ccd7abe2b3d7a3d28d0822286b21d08b5249f4842678ababa52e36861e281351",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore.json": "b58296ca39561d641c0ee89d01bc418c9876c08f4da6fe0fb60359f0bda83eb1",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold-restore.log": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/cold.py": "afdebc3b3dd6e8bac8828d0f3aa0f9468af79afc066de1a64fb8cc12f1e7b79a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/compat.py": "102c38debfa6ad9be2a6a29e9aa2883a20b5f8ea41cbe6de9a174edc3b12e864",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/core-build.log": "b0fee93840661d08e54ecc487020bd532881f5d350d7cc3d0e58af0345b8daf0",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/core-reuse.json": "0ce28328c6f84c15b7e3e654abf8bd10118554fc9134d090b01101818afd1f7b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/diagnostic-freeze.json": "96f7156a60c9c9855e046982a79167b985da9433c340f4a66017ce25b34ea2f6",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-entry.json": "8ea0e3cdfa4221920b57ff088b6bde19a51311e34d381e67640eb4b3fe337a14",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-result.json": "948fbcdc02021641b5f5b3e366d06eaa3a773bfe99bdfc38d7cf3b4f1f2e581c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-scratch.json": "c4b7de5a5b2aaf7944e1f1227d1894164323775b4f3caffbcaa48ac4884c9ea5",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-0.log": "263a5c1ab4865d65d114b621be54247d6451c8969fc5c721df9235aa3cba2dcd",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-1.log": "e657b7d2b124fbcd9bc3b22121018bcb9c7b7d9edbc7be0b3c4abd2d818da658",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel-shard-2.log": "82041757acbf23f9a0008519e8bd206b4ed1e2faa4d6a2e2bc3e1023e32c87e1",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel.log": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/direct-wheel.xml": "c2a00330883d47bf3b92a08a355f1955f536faa82bd69d75691e61dfa4f2fe96",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/document.py": "d20af35d0fa956e820fb0427c8fc7c8e824ff5df8a4280d3333d4f35d27296f2",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/draft-direct-wheel-entry.json": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/exit-custody.json": "42adbaa00768f26b8a57fe93d0e5eef0277cd832b8bf1eed5c31ea267421fa11",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/final-verification.log": "a68db171e554958903ffb5843ec8a871f717e3bddc995f2acf9f64714e92c82d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/first-working-freeze.json": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-entry.json": "e965c7ac80ffafc1a853512e19d97db31c14925e9eb9d42351d93cb8f1762337",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-result.json": "e379fe1001b8dba0106d07a979e6ec490cb2998e09508b8f2ff64e9ba8f0e33b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion-scratch.json": "d82033450cf47a6e8e6a358444bf592d3575e2c5e7892e15905279258a2b4b86",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion.log": "1cd3ea515c0efa20cf910ac140b290d3f94e43e2559edc2d02d03422c51e5353",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-before-cancel-assertion.xml": "188dab0e89912c75bf5bf81c70edae1bfd04b7d0d50beeee9cd6d170d253f6ee",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-entry.json": "25ec715c3701e3586d2705b1af3b7d19850b4a1f883f75219a6ed7b70144434f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-result.json": "e61b04264fc02fb50378f9e437c5f2f6dc3ed638204450557351712e46bfdf40",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic-scratch.json": "2163b6f90fdd4168219a94f09a3689c7a5ce3b5cf049414cf70874a7878c0885",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic.log": "a09f7ad6991858f9fd9ce8acb0bc73b025132833e9535e9eda942ed884aea3a3",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-diagnostic.xml": "0601de58cea0155f6c15bdfbfc776a928de7d77ab982d86c5d4a05c14f20346b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-entry.json": "8ea0e3cdfa4221920b57ff088b6bde19a51311e34d381e67640eb4b3fe337a14",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-result.json": "948fbcdc02021641b5f5b3e366d06eaa3a773bfe99bdfc38d7cf3b4f1f2e581c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final-scratch.json": "1a0a5fef62922f04aac2274a48dfbf625e1fc3a1b1c57068b76b9b9173892648",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final.log": "70f3de64cc2cee2cd84f4f08d6e914360063ee552cf8fe8dc6c7d3f245a07f5a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-final.xml": "5ce0269bede2cafd0c0e37d99208a994c32fc63c1899ba90fea4a057d1d94d19",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-entry.json": "1379a9b14d85231dce200e788a3168922f2edb51c25a9be58a9da1a51b47d448",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-result.json": "e61b04264fc02fb50378f9e437c5f2f6dc3ed638204450557351712e46bfdf40",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed-scratch.json": "6b1cd8df33ffac011536eec0bf6755829eb76d8c29a61d69b6c1909f5a66a128",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed.log": "a90b965d965b305a85f31f1323438f2ddff47a058cb498bb5295a057873ade66",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-mixed.xml": "7166d22fa23578a55ebe1f2860f7dfda59957517918fe4ab5c14ce947e45ea90",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-spot-entry.json": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-entry.json": "d0049027ce69a6e831d45d8abc0374d721ad076ffa2b4f61e378772b29989f77",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-result.json": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working-scratch.json": "9f053ef7bcda9f9d8762980257b8e98b673cca1149091e9a575c7b63df324bd4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working.log": "3df0d5724bd5cf39807c2d574d638adb0fdc561c3021f34ca3e8b08708720df0",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/focused-working.xml": "7774bbc4e088ee3a5c8469ded3c745a8e149177886a9311555705f06b9ae42e7",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/freeze.py": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/green-freeze.json": "aa762d0c1bd2b1c2f84138e153c7798f22ac95d49dfc6bf9ed528b9dabb8807f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed-join.json": "6f8c6ea9bafaadb0f15e0e474f6c34c08ec9ae7216988bc81a0845b4c28a467c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/installed_join.py": "f974e77585a79f2049a9423ffab5b183a62a8ee9a21596f7089f71087a2d166d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-scratch.json": "f9c9adb4cbdfe0d0aae99ee986021fd0d18a08e1835ca5e96015b72d34a771d8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-0.log": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel-shard-2.log": "5ec1f7e700f37c3d0b2981d04855fc34b94aaa15457b05ca571817442d228f81",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/direct-wheel.log": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/interrupted-final-installed/interruption.json": "58eb36a08a945b71524e05cd328d129eda0cbb115eb002df9f56533297c5a5f4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/mixed-scratch.json": "9a33da2a302eb5a074145e45d81bf26e877c7b333240a5b20ebf3e39d0631995",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-business.log": "95d733c5415f7f34fdaacdb044e75aae331217f996685dd8d28a6ed50b58023f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-retry.log": "1eaf92f3d3d16ad0f6f8be1844548084e373e3cec1ebc7cea60ecabdc1a57640",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build-source-identity.log": "bddb0812970489aa59a3167b16566dafd26106d0f7907adaeadeb6e28b78f51c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-build.log": "01bd55595ca6b9329bfbb891ae64a842a4ffd6cac1a1fcf17cc03e06d34e39ca",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native-scratch.json": "533e272bd159a37c5aca527e3a0d2f45eb5cf54fa609372e55fd3af687d3ab9a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77b-wheel.json": "bd1e01d50ebac30ecec64b2296810542c140b848349ea594d85b24c8a6c228c6",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "f6ce95996187e225e8b5d6b6a83fb65f933ec425541ec4d9e21fc12609a3031c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77r-wheel.json": "3a955bae5e919e63bb217a40832d61e21fc01424c5b13e5d7e75bed5c6e711ef",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77r/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "2a04940a3ba21705fec4e50875568b451e3e9a93bc33568bde8840c946305f5a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77s-wheel.json": "5c709a2674b283a6be7a5991b54c962659d951d676cd3a33f35b6f6e918fc3e4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/native77s/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "95f5a5bf2cd1be71e938075ca903bc023af2915b6cadd59efd622e6697ff0c3c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/owned-plan.patch": "f6d3923f412fa208472e9a918a35f8193349a2f35169beca88b0e42c854c3958",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-business-freeze.json": "96f7156a60c9c9855e046982a79167b985da9433c340f4a66017ce25b34ea2f6",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-cancel-direct-entry.json": "e965c7ac80ffafc1a853512e19d97db31c14925e9eb9d42351d93cb8f1762337",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-cancel-freeze.json": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture-scratch.json": "2a94fefab22be93bb386ca5850a72a0d0f3177d8e9890e2c712a315ed6905adf",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture.json": "87943dc15e574c14714396283ffa710bc1cecddaff7062df33a1b4013aa1a1f8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-capture.log": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore-scratch.json": "77ca6cb369e6967e57c22577da192375f9a7fd236aaf7e378ccf9d022f50525f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore.json": "8a6e71e4dc4a0a8af73ac2d18d8e4bcfbc31527303d3710f302c16e06d134abe",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/cold-restore.log": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-entry.json": "c231f131609e723209e7f3a651dd62f4be419cf56c25f26ca356006f12e0488d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-result.json": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-scratch.json": "62665fda38a91c1803167f694fb5dbeb7c17c3d9eadddfb91c6abc738a1d8dac",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-0.log": "214a4829e670ecb045abd6b88a10193a8236a2295fcc569a94ea2fb1ac3b585d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-1.log": "1a8e816b1bca528e218f59d462dcdb534c22f8ce089dcf446405afc70a9c29bc",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel-shard-2.log": "82cc728e92e2b5d9569270597edadbffdc7cf25ad58af1966bb6c37adaa6f64d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel.log": "1f7bf3b12882df56c26ee10c968f485d6e813e8d7c5522db16d8e59333154c50",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/direct-wheel.xml": "e65015adc71c873e1ce3b9812b2dec13c69f92099bb5a0110f4228f07ed4b005",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-entry.json": "c231f131609e723209e7f3a651dd62f4be419cf56c25f26ca356006f12e0488d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-result.json": "249e160e9c20e13507c465c0dca92e55e1c064862afd46d3b5fac73a0e35834c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final-scratch.json": "02964181986a7e5240dcee769025340de9453973bc34ad01206891ac14bbaca9",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final.log": "010cd315e047c6bf8a974787777195b71ea7348a78886002eafe11b3b90f664d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/focused-final.xml": "faf9f0a1fe94db900e2ffb28ec9ea882596ba987d40957b71a218e1287493e94",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/green-freeze.json": "ccc52425ed6144f691d1f9188568b4381a62dbcf2b4b65d055e092e335c96b8f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/installed-join.json": "4f8fa5ac7886108592e6031e2f3da74631bfe4fad05dceeb1bd70434e0bc658d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/roster.json": "c8baef8e8ae4ec7a66361b98a575cffb97a2b1e029c8e2fff2689908ed14d945",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/rust.log": "7563ae66fc4b3811877cc783813dbab9ccf80bde9df0a3fada59771e642d4ca8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/rust_tests.py": "63a04930fd0bf19486cf6788d430a38d790dae00a6c8c2a35cc7ff6a5c50023c",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-amend-cross-checkpoint.bin.gz": "7da35f8f0dbf4c31f431f13ebdcfc03d9ba3ab1950185de3405d045e6b7ca2a1",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-amend-cross-inputs.bin.gz": "72db84aabb8604fbd87ed6156aec9efb7fe730747a26ee31a7f24a352b255ca5",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-cross-foreign-checkpoint.bin.gz": "cb6fd695d31ad515fa29c3edcdfdd9b16047508169922974ee01b3d4581c8050",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-cross-foreign-inputs.bin.gz": "f8bbf504c311f07f167ce59526ae65acb4b9905f87e8f534b9f06d9f70842e87",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-isolated-checkpoint.bin.gz": "8b94e65d11219d3beb1bc418c5910d3fe27bcc1bce950dbb04429027934e098e",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/pre-source-identity/working-spot-isolated-inputs.bin.gz": "b61bae19ce62008c9953b0261d3d3a670ce32f53afdde7ef9682c31dc26f378a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/native_session_checkpoint.md": "70dbde6a42d8dc26557aa57a5cd73bbb36631ce182126e3e3bb972b86182ff5e",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "e6dc9b06c71fec51b7a4f69cce07da84164eebb0a967522d2d3e4efbfd956579",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "5483d83d226f11d7a107b62053f59dcdf220149f4b026d839c8dc0d6080d298f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "0dc0dd20ca7be8521ed25e0d3048e4eb1828f3122b90435db3ed88c24377e3e8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "08280c8c626066f3d24ec658b634285f8ae0a9ef2d257acb6ca1df2991b9445a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "dfc844953fa48d396ecd9fe4fd2bb16dc684a985e7420039cd237f88afd73702",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/docs/upgrades/q121-16/migration.md": "220a608f795d29e0fa488e6ec2ad7e4f6d5cf8d3a8715202fbc9f09873ed374b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": "eb4d2ec357239c50b8619e644bdbf164b8394a6495fcbf38ba97e34c93031b14",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs": "97e1838b6cc89fee9af72f33d20f9ae73371a463d3ef0151b87e96d2edf5e16f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": "b0e1ec5aeaacfa1edf415f25ef732cedee42985852a182bcb2f377211e374b7f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs": "3274d71e3396cf10e33dfc278ba93616c1cabdb29232de3efe90d6644286e9fe",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": "aa17618f4136525a4c7f792cd3f0be8343645f3e83b42c4a3eaeec1665dc50df",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": "fae6e3874f3348ed0177f06a362acf9ccdecf53c0b8987d6a546683cb9ce7cab",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": "99542af2bd1c32faccb0de59b71ec355e9833a89b8ee9b5a50d1a18d75d4d015",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/orders/execution_v1/state.rs": "8dd9ce276b88e223c3aef344d4b377c515610ca639818e022a7e1ba2c1fa47b4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": "2a11dacde9edd5456de0e9bb2217770e56eebbc3e6fcd12afdb7697384f58088",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/feedback_financial.rs": "08b2cda1a9f8928f1c1cd992f13babd45fba9b6c6c114cd4b8a96b37ad4bb127",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/feedback_financial/stream.rs": "2ed7040f4dd6d5795b46c1cfb05c487e1c6a3b4ca384b164c70dcf43c0758475",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit.rs": "b5d320ece6180ee59bef4d2490d7f90301d2b788889097da7d3046df6ef18c1a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_request.rs": "c1cbede6b8b1e19141e2901f3e903eece3f01ea0a5d2cdb5549dda5cdaf703a8",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_request_tests.rs": "6699bcefefb147cca5ef986aebceea45568cc96584df28005d1fd583c4578503",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_audit_tests.rs": "117b50544f65d886cadda05816997705374e47eb939f18568096efa109a5f88b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_replay.rs": "fb9a4fc175d27584d13432bc552e881618cec47293633da54bdd80feb61190e1",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_stream.rs": "3d043746a19c3bf0b5cd571ba21bd0f3845cc5cda9f83988607fb69d8605e9a7",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/rust/native_event/src/financial_transport.rs": "3204d1536fefb3a14ffd8728a10e22f701795075d3ea8f640b5e99bd992c7fb6",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_action_import.py": "446ba4789e22ee4a33edc276bb6a3c2082055011a8b55a533632e7258a4ed252",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_action_plan.py": "2ab69b0492c482aa9e70c8284e176045c6ac6960e584fe89307181444fddbed4",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_imported_order_receipts.py": "d6b4caa9d4c07d0e1cad50dcaf5bdce8bfefeadfcf584429981ce51bfd53aed2",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/src/quantbt/core/financial_transport.py": "667791d7ff57c31d7c6496e31548d3b546e1ebc074c5239033020c21ffd8e46a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/tests/q12116/test_modeled_action_fx_conversion.py": "0210c02b183be5ac34b6dde7ca123484ec32da13bd531e1c2a0f0f4139c1fb94",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/preimages/upgrade/implement.md": "96bd30978cd742d1f4b650520ece9a56f958651bf597f3036f2e695d0cc76929",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": "a08f657f00cbe4d5461e1fbb8396bcd79d79c03c51dbdf91710733f29751b767",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-artifacts.json": "9d257da0bfbae3b8b735413a98d7926722a028b4f6114a8899cd91b87810eccd",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-dependencies.json": "884fc2afbc9248a7544f74092c3ffa77ed472f26a652714b317508247f24193f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist-intent.json": "886b224d038ee2a0b895a535b401b8e4d3e9af20548b37e7807495000ecd6190",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist-result.json": "3ade93c619fcd3dfb5a90e99ebe70435417be7a05fc76835017b0b509aa065f0",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/sdist.stdout.log": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": "29a17123c7b90f5f97b0e448090eb7d81390bb70f8d1b249b7d7f1327edc2d33",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": "3706fee7fad4da68b5daad51e24148bb17149231fa59b32888448ffa20c6bdfb",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": "364ed764aae26e15a9a4eff3d4bedf3439881527c67a84275aca618da5b23f35",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-intent.json": "a4e561e2915c39dedcfb77d64e59e95c8bc93d9f7bead7723f22cd4a418016b3",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel-result.json": "1aad0c9e40d1a75524883d9e9d799a70ea813a0cd9118b67630634b7b46794f3",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-build-logs/wheel.stdout.log": "240b8a59f2a62ef3958ec38b7f2270d67a883cb9fb0feae6fd59be5acd261cad",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/producer-final-compat/core-source-freeze.json": "c9eb7f4d74ff4e0f97c4c657f1444f7ecb2cf48b0ed467b6579477ec8b619996",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/publish.py": "7dfb3f1b33ee550f767c4d05a7dcab78e142f1b58a6e6653f58d006a2d711c9e",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/qualified-result.json": "aef3241859d35176a90556e51f930741e727051bcb2e4fb629ca7e879f38b9cf",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/regressions.txt": "05b45418f867cd3f3e86237041aaa119c8f0f59dc2c47d00e041ae45be8354c5",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/roster.json": "3127095c96baa81a0b48ada2abf4c8a6590d7c845ee6e27619999085d6100859",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/run.py": "24c84d6691219afede01d3a9e7b5e0a0384c5fdbb9468dcf269dab61022e983a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust-result.json": "6783246819d1a34f21f58f55bc2d03563f2369596f289fbecb39f02062af8f9a",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust-scratch.json": "1a06fc5d4ad1d328a735f936d128e0c76b20f36f4c0650d85774d131c391ddd9",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust.log": "047fb80ba461b287e273c00ea7e30f37958afe022fb772ed2c96c66db4eded1b",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/rust_tests.py": "63ec3595302ad6c4404c7d442fd55ae32e674f955e2057a86b5e8b5100762739",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro-scratch.json": "bfd76b691e81dfdfc73d30b0d6c78af82eb851b8e4a3afeef0eae3491aae844f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro.json": "75aab3bd75fa25bcd5536f380658d25ed273fee4c9c882eb03fd549d8f60840f",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source-replay-repro.log": "afcba7d1da15e4b51650360f645129fea3afc7ce8f5b474c06f070e34b7c8022",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/source_replay_repro.py": "75c4e0ee44d8f24caf22112fb3774db69a4c354918186b3263d32b8f7ec69bc9",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/temporary-core-cleanup.json": "14c8c75e027acb7006a69c19669d77c052ee6880c3f33436e1d07fbb6e72db52",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/verify.py": "9b4a08a28be8b705f479727c35deedea7981e6a5ac88cebeab50f8d31e749473",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-amend-cross-checkpoint.bin.gz": "b33f35ca0cf639c58f2c3d606365a0141f8cd6bde98423f1d7f8b4fe7dc2ffd2",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-amend-cross-inputs.bin.gz": "4d0599117a488121a08c569e957fe85df58bad5e7f1debffb89e45f171baee79",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-cross-foreign-checkpoint.bin.gz": "e8d5fe06cbea9ad27ffa4fbb9a01aebc30dc668ef2c57c7d0e6c9d6ab43bc8e1",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-cross-foreign-inputs.bin.gz": "db236feb3bdc5b7455cb7d3ecf694125f9bc8a0ee808130b47960c123ea5b029",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-isolated-checkpoint.bin.gz": "91984655dff19602f0e4c27981d6a71a7a4836844157498fca65d167005c919e",
+    ".maturin/q121-16-8/attempt-002/modeled-working-handoff-136/working-spot-isolated-inputs.bin.gz": "60cedce5d1b48567d27f5f05b4ff82bf71e659a53b234d2794fe3bcd3f96f143",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.json": "d44e68bc4c1ab9fa1a0c92233f902294bc46b3cc6ea743f1a4f07a0ed2e9ed17",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json": "c7bfa32fa954fd63616053173556acd8e225014d52734d802177a05c94a2d0f4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json": "3199346531cf3b9090b4d7b6aad3490d97bd09fb8b7ad40c3817bd54957790a6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json": "8b0167d1295754e4f447ffc44249496845f89a786796cbefe387c67a0dfc5173",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json": "891e0b024b08c4bbdee292aa1dec951e6e7aba531b3cdb2b08b6bc0ff018cd4e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json": "ebb66b52985c6d35dca26a0b986ea1578b32b54d6ae79d93071a561d5b6fde08",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json": "d4b9b622d4bbf336da3c66f94f2738b3a4ae071554a45b62e74bd4bc2762e9f2",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json": "1bfe0f8f0211cb06671b256476190595c180025d289c5bba7ab5e69e30b64a8b",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json": "7ed9cf399ad43b2b8052dd9ec28e204d3082fbb2cbd089ff7983c9f5d432fee5",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-136/admission.md": "9ec5edfc064845453c47d24f59f7c243e6e0a6f4d319c68836260810f8cef92e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-136/preflight.json": "4e4c032ee86fa3719902dc56665b28350adab12dea0fcda6452413553db58292",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-136/verify.py": "ca227e919067ae8d3680b6d7e93c21137fc016687f0730399e8abf472052d479"
+  },
+  "preceding_index_paths": 543657,
+  "preceding_index_sha256": "e46cd15d22806960d4a870ea45596ed26c257d9f9876b659a65a4257396133c8",
+  "previous_reader_candidate": "60efc360fb4132a7f04af8f508e29276cf226df0",
+  "previous_reader_cases": 281,
+  "producer_index_sha256": "af898bf23d8847a6ec113b21a501e340427c4a7ab777e0e2f0c3e6fbdda5d4ba",
+  "repository_metadata_aliases": 0,
+  "ri": "94303a5a39924d76a3b608e0d6a51259d8774726",
+  "starting_owner": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "tooling_overlay": {
+    "added": 0,
+    "changed": 3,
+    "commit": "48eab264fdb117fc57f43266c5c0c0a686f33cdd",
+    "files": {
+      "docs/BUILD_TEST_CLEANUP.md": {
+        "after": "861e6101c4364f8acf69b37401557f1614aeaf3902449e29a3d0d8b226de044a",
+        "before": "d379859873690af1f8f3a3f8b66114b3a26cc824f95620f3492d28a23537aec2"
+      },
+      "tests/tools/test_artifact_regression.py": {
+        "after": "ee34c3c5b144c6897eecb2d9ff4a3393ce40737caa14bd12bb754495a37ab86d",
+        "before": "557ccf5ba1168a18dcc2561dd2780547aabea50d7f252c46a22453c69b2e9581"
+      },
+      "tools/q121_runtime/artifact_regression.py": {
+        "after": "eb7144fd368b2cd9c7b2f0313100369ccf56279bde809366cc0ea37849456e8d",
+        "before": "0ae0d57b4c3a33944faad9561888d176c77181fd819557ac700cf7a2711c9e41"
+      }
+    },
+    "kind": "PRODUCER_REGRESSION_TOOLING_NO_FINANCIAL_SOURCE_DELTA",
+    "removed": 0
+  },
+  "verification_log_sha256": "54abfe523b26af3fbdca9efaedfbd730170a5a0b874446be55258c787e5a2244",
+  "verified_expected_sha256": 15991
+}
