@@ -70338,6 +70338,19 @@ custody and Phase 12 owns RI's affected reader proof.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.json)
 
+**Phase 2 custody inventory exit through /123.** Steps 9–10
+verify the authenticated `401a5ab` publication against
+/122. The projection has 542,282 paths. The layer adds
+157 paths, changes 39 and
+removes 0. None of these events touches known
+original gaps. The Git parent is the owner-attested tooling-only bridge. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 17 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-123.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
