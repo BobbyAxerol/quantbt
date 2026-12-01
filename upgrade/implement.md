@@ -70163,6 +70163,21 @@ bindings and 29 final signoffs remain open. RI-F has zero independent
 looks. CI, merge and release retain separate approval.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122.json)
 
+<a id="ri-full-closure-p12-installed-terminal-simple-domain-122"></a>
+**Phase 12 /122 installed terminal return.** Steps 56–57 qualify
+`492fab267b4a` on the same Q121 producer `fd80034`.
+Both offline wheels match. Each of three roles passes 231 tests.
+The two insolvency cases preserve the physical facts and unavailable
+return without changing the terminal clock. The redemption case
+retains the finite log. All 44 earlier fixtures and 228 cases carry.
+
+Native pairings remain on `9f66fd4436ad`. The 42 Q121 expiry
+authority failures keep their open disposition. Cleanup verifies 123
+hashes and 121,405,440 tmpfs bytes reclaimed with zero scratch.
+No fresh financial session, restore or independent look was needed.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
