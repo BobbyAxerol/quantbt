@@ -64428,6 +64428,18 @@ consumer controls. The Q121–RI plan preview remains clean.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.json)
 
+<a id="ri-full-closure-p01-a01-fee-alias-witness-135"></a>
+**Phase 1 A01 fee witness.** Step 3 joins the exact OMA ISS41
+fee-alias test to its three passing roles and separately proves
+the recorded 4 bps fees on 64 Q121 fills across 32 historical
+synthetic accounts. The OMA test uses 100 notional and 5 bps. The
+Q121 fill notionals range 108.52–119.56. The combined original
+2,000-notional prepared route is still open with Q121, WFO and
+the original custodian. Cleanup rehashes 54 paths, with zero
+scratch and no new account execution.
+[A01 report](../docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
