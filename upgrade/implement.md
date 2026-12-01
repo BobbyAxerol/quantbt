@@ -71264,6 +71264,16 @@ scratch. The earlier OMA and RI harness failures are retained.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-134"></a>
+**Phase 2 /134 retained custody projection.** Steps 9–10 reverify
+543,432 paths. The owner seal adds 88 paths and changes
+13 without removals, for 543,520 total. RI rechecks 106
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
