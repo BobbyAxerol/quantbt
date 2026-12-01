@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled business response stream frontier /130
+
+For delayed modeled business responses in a Rust V6 stream, install paired wheels with `financial_stream_business_frontier_v1` and declare the full bounded response plan at the root. Preserve the plan on append and restore. A finite one-shot request retains its response horizon rule.
+[Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).
+
 ## Imported direct expiry claim corrections /129
 
 For direct modeled expiry correction, declare the native product authorization and the original raw fill lineage. Use a paired wheel with `financial_imported_position_claim_corrections_v1` to carry a pending correction report across a sealed owner cut. Preserve the appended raw source clock and original claim/payment events.

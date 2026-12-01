@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled business response stream frontier /130
+
+The /130 paired wheels and sealed cold packets qualify modeled IOC, FOK and cancel across dispatch, effect and receipt. Generated maintenance acknowledgements and general execution, outcome and restore remain open.
+[Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).
+
 ## Imported direct expiry claim corrections /129
 
 An authorized direct correction can reprice a modeled linear expiry before or after a sealed owner cut. The pending client report carries both the native correction root and its derived signed claim restatement.

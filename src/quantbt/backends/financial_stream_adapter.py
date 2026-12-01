@@ -36,6 +36,15 @@ def _request(request):
         raise ValueError("financial stream requires an audited request and explicit CarryBundle clock budget; empty events are permitted")
     return envelope
 
+def _require_business_frontier(component, native):
+    orders = component.order_bundle
+    plan = None if orders is None else orders.business_response_plan
+    if plan is not None and any(row.received_at > component.as_of for row in plan.responses):
+        from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        from ..core.order_business import STREAM_FRONTIER_CAPABILITY
+        require_native_boundary(BoundaryHandshakeV1(required_capabilities=(STREAM_FRONTIER_CAPABILITY,)), native)
+
+
 class NativeFinancialStreamSessionV2:
     """A controller owns admission and explicit caller bytes; callbacks keep
     their existing received-only native views. This object is not a strategy
@@ -100,6 +109,7 @@ class NativeFinancialStreamSessionV2:
             action_import_identity=import_identity)
         module=native_financial_module(request);require_stream_support(module)
         component,_=_component(request)
+        _require_business_frontier(component, module)
         orders=component.order_bundle
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
@@ -141,6 +151,7 @@ class NativeFinancialStreamSessionV2:
             self._action_import.validate_order_commands(_component(request)[0])
         if native_financial_module(request) is not self._module:
             raise RuntimeError("stream cannot move to a different native module")
+        _require_business_frontier(_component(request)[0], self._module)
         owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)
         before=prepare_financial_stream_before(request,financial_clocks=financial_clocks,
             expected_generation=expected_generation,previous=previous,execution_source=self._source)

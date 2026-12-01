@@ -833,3 +833,12 @@ revised signed residual and the actual client receive order across
 detachment and restore. General execution, ownership and outcome
 qualification remain open.
 [Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).
+
+
+### Modeled business response stream frontier /130
+
+R1, R2, R4, R5, R7, R8 and R10 advance for the bounded modeled responses.
+Exchange effects and client feedback retain separate clocks across native
+stream restore with independently owned opposing books. General execution,
+ownership, outcome and restore qualification remain open.
+[Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).

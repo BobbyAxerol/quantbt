@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Modeled business response stream frontier /130
+
+Event-driven Rust V6 modeled static orders qualify declared delayed IOC, FOK and cancel responses with a bounded sealed root plan. Physical and client receipt clocks retain separate frontiers in both funded margin profiles.
+[Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).
+
 ## Imported direct expiry claim corrections /129
 
 The event-driven Rust V6 recorded profile covers direct fill correction and modeled linear expiry together. Original payments stay booked and the exchange and client views retain their own balance and claim frontiers.

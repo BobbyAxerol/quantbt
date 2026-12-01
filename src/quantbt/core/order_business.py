@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 
 __all__ = ["OrderBusinessResponse", "OrderBusinessResponsePlan"]
 
+STREAM_FRONTIER_CAPABILITY = "financial_stream_business_frontier_v1"
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class OrderBusinessResponse:

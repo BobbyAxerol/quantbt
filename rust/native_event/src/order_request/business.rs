@@ -50,14 +50,17 @@ pub(super) fn merge(
     bundle: &Bound<'_, PyAny>,
     plan: OrderBusinessResponsePlanV1,
     started_at: i64,
-    horizon: i64,
+    final_horizon: Option<i64>,
     limits: Limits,
     added: &mut Vec<CarryEventV1>,
 ) -> PyResult<()> {
     const BUSINESS_SETUP_ID: u64 = SETUP_ID + (1 << 51);
     let value = bundle.getattr("business_response_plan")?;
     for row in rows(&value, "responses", 4096)?.iter() {
-        if signed(&row, "effective_at")? < started_at || signed(&row, "received_at")? > horizon {
+        // A stream seals the whole authored plan with its root. The native
+        // clock applies effects and releases feedback only at their own frontiers.
+        let received = signed(&row, "received_at")?;
+        if signed(&row, "effective_at")? < started_at || final_horizon.is_some_and(|end| received > end) {
             return Err(error("business response outside financial horizon"));
         }
         let mut event = external(

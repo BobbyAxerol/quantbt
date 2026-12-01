@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled business response stream frontier /130
+
+Rust V6 modeled order streams preserve a sealed delayed business response across chunk and restart boundaries. The tested isolated and pooled cross profiles match exchange-time accounting and client-time reports for IOC, FOK and cancel.
+[Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).
+
 ## Imported direct expiry claim corrections /129
 
 Recorded Rust V6 accepts authorized direct corrections of modeled linear expiry claims. The successor preserves prior payments, the signed outstanding claim, and the pending correction receipt through a sealed owner change and restore.

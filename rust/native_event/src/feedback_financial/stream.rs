@@ -268,7 +268,7 @@ impl FinancialFeedbackOwner {
         let crate::financial_replay::LoweredFinancialRequestV1 {
             financial,carry,risk,committed_stream_risk,recorded_order_risk,has_orders,observations,audit,
         }=crate::financial_replay::lower_request(request,
-            stream.imported.as_ref().and_then(|boundary| boundary.working_orders.as_ref()))?;
+            stream.imported.as_ref().and_then(|boundary| boundary.working_orders.as_ref()), true)?;
         check_source(carry.as_ref(),&source)?;
         let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));

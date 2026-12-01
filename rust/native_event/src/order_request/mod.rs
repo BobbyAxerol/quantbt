@@ -143,6 +143,7 @@ pub(crate) fn merge(
     risk: Option<&RiskRequestV1>,
     carry: &mut Option<CarryBundleV1>,
     working: Option<&WorkingOrderHandoffV1>,
+    streaming: bool,
 ) -> PyResult<bool> {
     let Some(bundle) = optional_attr(request, "order_bundle")? else {
         return Ok(false);
@@ -435,7 +436,7 @@ pub(crate) fn merge(
             &bundle,
             plan,
             started_at,
-            native.valuation.as_of,
+            (!streaming).then_some(native.valuation.as_of),
             limits,
             &mut added,
         )?;
