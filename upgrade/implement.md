@@ -71118,6 +71118,20 @@ owner review and current and legacy-root controls with both flags,
 prepared append and restore, and RI cutoff readback.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-modeled-amend-business-ack.json)
 
+<a id="ri-full-closure-p12-oma-minute-and-comparator-readback-132"></a>
+**Phases 7 and 12 OMA minute and comparator readback.** Steps 34,
+56–57 reverify the prepared minute inputs and all three consumer
+roles on OMA `e1842fa`. Zero-volume and mark availability
+retain their exact outcomes. Grid mutation refuses before advancement,
+unchanged-grid append preserves the V2 chain, and fixed-fact V2
+readback remains explicitly unavailable. The independent arithmetic
+matches the two QuantBT-side IOC fills and 999.964 USDT terminal NAV.
+The end-to-end parent-signal route, INT-09, full BAR1M and comparator
+authority remain open with their owners. RI rechecks 137 pins with
+zero scratch or new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
