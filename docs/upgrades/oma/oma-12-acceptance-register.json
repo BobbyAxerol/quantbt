@@ -2067,12 +2067,12 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-pol04-definition-transition.json",
       "expected": "Same InstrumentId; order revalidated according to rule, historical fill untouched",
       "guide": "OMA:POL-04",
       "guide_line": 1579,
-      "limit_or_closing_test": "Binding expiry and rejected revisions have separate witnesses. An installed joined GTC tick/lot revision remains open.",
-      "local_status": "CLOSING_TEST_OPEN",
+      "limit_or_closing_test": "An installed synthetic GTC fills three of seven lots under revision 1; at revision 2 availability it cancels four remaining lots and releases only their reserve. The old fill retains its original ticks and revision. The new tick and minimum-lot guards and both canonical encoding refusals pass. Dated working-order policy remains with venue/data.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA-02, Q121 policy and venue/data owners",
       "scenario": "Tick/lot revision with existing GTC",
       "tests": [

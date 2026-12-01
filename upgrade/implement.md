@@ -62617,6 +62617,18 @@ fee currency and known cash, then verify RI cutoff on any separately
 approved composition.
 [Q121 terminal owner handoff](../../../../docs/upgrades/q121-16/MODELED_TERMINAL_HANDOFF_REPORT.md)
 
+**POL-04 modeled rule transition.** The same GTC fills three of seven
+lots under definition 1. Definition 2 preserves instrument identity and
+canonical units while changing its tick multiple and minimum lots. At
+availability 20 s, the modeled rule cancels the four remaining lots and
+releases their 400 quote counts. Its receipt is at 22 s. The earlier fill
+retains its original price and definition. The successor rejects the
+off-grid price and undersized order, accepts the compliant five lots and
+refuses canonical encoding changes. All three exact artifact roles match
+at eight cutoffs. Cleanup verified 35 protected paths and observed
+141,619,200 bytes freed. Dated venue authority remains in group 2.
+[Exact POL-04 model evidence](../docs/upgrades/oma/oma-12-pol04-definition-transition.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

@@ -543,3 +543,26 @@ two same-clock callbacks. Accepted cleanup verified 111 paths and observed
 141,623,296 bytes and 3,577 inodes returned.
 [Checkpoint, native report and ordinal evidence](oma-12-int06-cold-restore.json) ·
 [Prior Q121 ordinal scope](../q121-16/COMBINED_HEDGE_COLD_RECOVERY.md)
+
+## POL-04 working GTC under a definition change
+
+The source, direct wheel and sdist-built wheel agree at all eight cutoffs.
+The same GTC order fills three of seven lots at 9,999 canonical ticks under
+definition 1. The new definition has effective time 15 s, availability
+20 s and receipt 22 s. The modeled `CancelAll` transition cancels the four
+working lots at 20 s and releases their 400 quote counts. Its cancel report
+arrives at 22 s. The original fill retains its price, quantity, report ID
+and definition.
+
+Definition 2 keeps the instrument identity and canonical encodings while
+changing the tradable tick multiple to five and minimum size to five lots.
+The off-grid price and three-lot request get their respective typed
+rejections. A compliant five-lot order fills at 10,000 ticks and leaves
+99,200 quote counts and eight base counts. Changing the future grid leaves
+the prefix identical, and both attempts to change the canonical encodings
+get the stored refusal at the rule event.
+
+Cleanup verified 35 protected paths and observed 141,619,200 bytes and
+3,577 inodes returned. The proof covers the modeled `CancelAll` policy.
+Dated venue policy and independent review remain with their owners.
+[POL-04 raw traces, literal oracle and cleanup](oma-12-pol04-definition-transition.json)
