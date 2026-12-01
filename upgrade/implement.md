@@ -71367,6 +71367,18 @@ authority under their named owners.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135"></a>
+**Phase 1 /135 modeled terminal receipt handoff.** Steps 4–5
+authenticate `01851b6` and the 161-item owner seal. All 626 prior
+installed cases carry into the 638-case roster. Receipt-only detachment
+retains original booked cash, client frontiers and outcome across four
+archived restores with zero repeated fills. Both FX fee currencies
+hold their exact balances and the prior native refuses the new opt-in.
+RI rechecks 147 retained pins with zero scratch. Q121 owns modeled
+terminal authority, OMA the feedback profile and RI the cutoff readback.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
