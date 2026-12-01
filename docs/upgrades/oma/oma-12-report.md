@@ -1453,3 +1453,45 @@ test. The observed venue, Original, full BAR1M, representative WFO,
 Nautilus and signed Q121/RI/APF conclusions require their own evidence.
 [Owner groups and closing tests](oma-12-current-review-inputs.json) ·
 [Five-phase evidence audit](oma-12-current-pilot-portfolio-risk.json)
+
+## RI slot handoff on OMA /122 and Q121 /145 expiry adoption
+
+RI `ea1aded` records a new modeled owner witness on the exact reviewed
+OMA candidate `4b5be4d`. I rehashed the admitted wheel and ELF, the RI
+design and both original outputs against the cleanup receipt. The request
+diff contains only `maximum_entry_slots` changing from two to one.
+Both arms retain seven origin dispositions, the entry and reduce-only
+fills of 10 lots at 100, terminal cash and NAV of 2,000, and zero terminal
+lots. Origin 20 expires at 21 and is received at 24 with two slots. With
+one slot the native cap refuses it at 2 and the client receives the refusal
+at 5. The reduce-only fill is received at 14 in both arms.
+[RI peer scope](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.md) ·
+[Raw paths, hashes and literal readback](oma-12-ri-slot-and-q121-145-readback.json)
+
+The modeled OMA-08/RI-10 handoff passes for this tape. RI-10 production
+remains `PLAN_ONLY`. Owner groups 3 and 5 still require venue-native
+exclusivity, the same-capital Original tape and signed population.
+
+Q121 `/145` at `2a6508f` has separate recorded linear futures evidence.
+Each of its new detached restores books expiry at 17 from economic clock
+16, keeps receipts at 20 and 21 and finishes at cash 111 and 95. The two
+older funding packets also restore. The `/144` and `/145` ingress file has
+the same Git blob. AST inspection shows the retirement check is nested
+under the order bundle and risk plan conditions. On the reviewed OMA
+candidate the check runs before these branches. The six text conflicts from
+a read-only three-way comparison include native feedback. Q121 still owns
+the adoption decision, and RI/APF owns the signed cash scope and cutoff.
+[Q121 owner test report](../../../../../../docs/upgrades/q121-16/NATIVE_LIVE_PRODUCT_REPORT.md) ·
+[RI adoption register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json)
+
+RI has a separate `/145` source composition at `e76a513`. It ports the
+pre-import retirement check and adds isolated and pooled-cross omission
+tests. Its native build was active at this checkpoint. The peer branch
+gives a source-level handoff for the guard while the Q121 owner adoption
+and exact installed results remain pending.
+
+The successor tests rerun the omission refusals across bare, typed and
+mapping ingress, then successful expiry, funding and restore and RI/APF
+readback on the same approved artifacts. This evidence check was read-only.
+OMA retains the approved `/122` pin and the full exit awaits its remaining
+owner inputs.

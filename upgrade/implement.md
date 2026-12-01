@@ -63019,6 +63019,21 @@ separate release decision.
 [Reviewer findings and limits](../docs/upgrades/oma/oma-12-report.md#independent-local-review-of-the-pinned-oma-12-candidate) ·
 [Candidate-bound review receipt](../docs/upgrades/oma/oma-12-independent-review-receipt.json)
 
+**RI owner readback and Q121 `/145` expiry.** RI `ea1aded` records the
+seven-origin slot comparison on exact OMA `4b5be4d` and its reviewed ELF.
+Raw requests differ only by the native slot cap. Origin 20 expires at 21
+with two slots and is refused at 2 with one. Both arms retain the same
+fills, final cash and terminal positions. The scoped modeled handoff
+passes. The venue-native and same-capital Original gates remain open.
+Q121 `2a6508f` qualifies its recorded detached product route. Its bare
+ingress check still uses the `/144` source blob. The required pre-dispatch
+guard and signed RI/APF cash scope retain group 10 owner decisions. Review
+of the new producer was static and OMA remains on the approved `/122`.
+RI preview `e76a513` ports the pre-import check and has an active
+build in the owner lane at the source checkpoint.
+[Owner scope, literal clocks and successor tests](../docs/upgrades/oma/oma-12-report.md#ri-slot-handoff-on-oma-122-and-q121-145-expiry-adoption) ·
+[Exact readback and hashes](../docs/upgrades/oma/oma-12-ri-slot-and-q121-145-readback.json)
+
 RI handoff `c9739f8` confirms the pin and preserves the overlap across
 action authority, transport, receipt identity and restore. Q121
 `/135` and the approved `/122` share the original expiry ingress
