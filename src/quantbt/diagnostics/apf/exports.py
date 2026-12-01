@@ -30,18 +30,21 @@ def read_dossier_export(output_root, *, export_schema, dossier_schema, max_bytes
         members = manifest.get("members")
         if type(members) is not dict or set(members) != {"dossier.json", "report.md"}:
             raise EvidenceError("export must bind the dossier and report")
-        payloads = {}
         for name, member in members.items():
             if (type(member) is not dict or type(member.get("bytes")) is not int
                     or type(member.get("sha256")) is not str):
                 raise EvidenceError("export member requires exact length and SHA256")
-            payloads[name] = directory.read_bytes(name, max_bytes=max_bytes, budget=budget,
-                expected_bytes=member["bytes"], expected_sha256=member["sha256"])
-    data = strict_json(payloads["dossier.json"])
+            limits = dict(max_bytes=max_bytes, budget=budget, expected_bytes=member["bytes"],
+                          expected_sha256=member["sha256"])
+            if name == "dossier.json":
+                payload = directory.read_bytes(name, **limits)
+            else:
+                directory.verify_bytes(name, **limits)
+    data = strict_json(payload)
     if type(data) is not dict or data.get("schema") != dossier_schema:
         raise EvidenceError("versioned dossier record required")
     record = Record.of(data)
-    if (record.payload.encode() != payloads["dossier.json"] or record.identity != manifest.get("dossier_id")
+    if (record.payload.encode() != payload or record.identity != manifest.get("dossier_id")
             or (expected_id is not None and record.identity != expected_id)):
         raise EvidenceError("dossier identity differs from the committed or expected identity")
     return record, manifest, root

@@ -11,6 +11,7 @@ import pytest
 from quantbt.diagnostics import DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics, QuickDossier
 from quantbt.diagnostics.apf import ArchiveSecurityError, EvidenceError, ResourceLimit, export_evidence
 from quantbt.diagnostics.apf.__main__ import main
+from quantbt.diagnostics.apf.safe_io import SafeDirectory
 from quantbt.mode5.dossier.records import Record, pointer
 from tests.diagnostics.test_quick_preflight import account, inputs, state
 
@@ -268,10 +269,21 @@ def test_quick_categories_paginate_without_losing_values_or_support():
     assert set(series.labels) == {row.value_fragment for row in detail}
 
 
-def test_cold_dossier_rejects_budget_tampering_and_links(tmp_path):
+def test_cold_dossier_rejects_budget_tampering_and_links(tmp_path, monkeypatch):
     evidence, request = dossier_request("STATE_NET_PNL")
     dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request)
     root = dossier.export(tmp_path / "dossier")
+    read_bytes = SafeDirectory.read_bytes
+
+    def read_payload(directory, path, **kwargs):
+        assert path != "report.md", "the cold reader should only verify Markdown bytes"
+        return read_bytes(directory, path, **kwargs)
+
+    monkeypatch.setattr(SafeDirectory, "read_bytes", read_payload)
+    exact_bytes = sum(member.stat().st_size for member in root.iterdir())
+    assert QuickDossier.read_export(root, max_bytes=exact_bytes).identity == dossier.identity
+    with pytest.raises(ResourceLimit, match="total source byte budget"):
+        QuickDossier.read_export(root, max_bytes=exact_bytes - 1)
     with pytest.raises(ResourceLimit):
         QuickDossier.read_export(root, max_bytes=63)
     link = tmp_path / "linked"

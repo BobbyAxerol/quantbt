@@ -71572,6 +71572,18 @@ in the plan. Zero independent looks. Cleanup rechecked 414 paths.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json) ·
 [Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json)
 
+<a id="ri-full-closure-p09-dossier-report-stream-137"></a>
+**Phase 9 dossier Markdown verification.** Steps 41 and 45 and
+Phase 10 step 46 stream the digest for the committed Markdown
+member, keeping its byte debit and exact validation. The 20 MiB
+fixture retains identical dossier and manifest hashes. Median peak
+RSS falls by 34,612 KiB and 60 source tests pass. Q121 /137 and
+OMA `a00cc82` have no competing edits in the reader and its test.
+RI owns the installed rerun. Receipt, limit, interruption and
+cleanup evidence is preserved, with no lane scratch.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
