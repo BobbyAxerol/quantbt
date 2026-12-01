@@ -150,7 +150,7 @@ def capture_action_segment(result, *, context=None):
     working = ()
     if type(plan) is FinancialActionPlanV6:
         from .financial_imported_order_receipts import feedback_digest, read_order_feedback
-        packet = read_order_feedback(result.native)
+        packet = read_order_feedback(result, binding.executed.request)
         if packet is not None:
             digest = feedback_digest(*packet)
             working = packet[2]

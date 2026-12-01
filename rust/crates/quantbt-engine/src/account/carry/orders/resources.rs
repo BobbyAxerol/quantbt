@@ -62,14 +62,20 @@ impl CarrySessionV1 {
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
+        let inherited = if !grouped && prefix.iter().any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. })) {
+            self.correction_account()?
+        } else {
+            None
+        };
+        let account = inherited.as_ref().unwrap_or(&self.account);
+        let ordinary = |operations: &[FinancialOperationV1]| {
+            let preview = account.preview_batch(operations, FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None)?;
+            if inherited.is_some() { self.local_correction_preview(account, preview) } else { Ok(preview) }
+        };
         let preview = if grouped {
             self.prepare_order_correction_group(prefix, prior)?.preview
         } else {
-            self.account.preview_batch(
-                prefix,
-                FinancialAdmissionV1::RecordedFact,
-                FinancialFaultV1::None,
-            )?
+            ordinary(prefix)?
         };
         let before = preview.effects(&self.account)?;
         let mut spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
@@ -200,9 +206,7 @@ impl CarrySessionV1 {
             } else {
                 let mut operations = prefix.to_vec();
                 operations.push(op);
-                self.account.preview_batch(
-                    &operations, FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None,
-                )?
+                ordinary(&operations)?
             };
             let mut effects = preview.effects(&self.account)?;
             // A suffix can bring a touched balance back to its original value;

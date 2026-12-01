@@ -91,8 +91,11 @@ impl CarrySessionV1 {
             self.validate_financial_dependency(operation)?;
         }
         let mut operation_effects = Vec::new();
+        let has_correction = operations.iter().any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. }));
+        let inherited = if has_correction { self.correction_account()? } else { None };
+        let account = inherited.as_ref().unwrap_or(&self.account);
         let preview = if capture_effects || repeated_position {
-            self.account.preview_batch_observed(
+            account.preview_batch_observed(
                 operations,
                 mode,
                 FinancialFaultV1::None,
@@ -123,10 +126,10 @@ impl CarrySessionV1 {
             for operation in operations {
                 self.update_trade_basis(&mut state, operation)?;
             }
-            self.account
-                .preview_batch(operations, mode, FinancialFaultV1::None)?
+            account.preview_batch(operations, mode, FinancialFaultV1::None)?
         };
-        if operations.iter().any(|operation| matches!(operation.kind, FinancialOperationKindV1::Correction { .. })) {
+        let preview = if inherited.is_some() { self.local_correction_preview(account, preview)? } else { preview };
+        if has_correction {
             let projected = preview.effects(&self.account)?;
             self.bind_corrected_product_trade_basis(&mut state, operations, Some(&projected));
         }
@@ -161,8 +164,12 @@ impl CarrySessionV1 {
         }
         let (preview, mut state) = match self.prepare_modeled_product_correction_group_v3(corrections, reservations)? {
             Some(prepared) => prepared,
-            None => (self.account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?,
-                self.state.clone()),
+            None => {
+                let inherited = self.correction_account()?;
+                let account = inherited.as_ref().unwrap_or(&self.account);
+                let preview = account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?;
+                (self.local_correction_preview(account, preview)?, self.state.clone())
+            },
         };
         let projected = preview.effects(&self.account)?;
         self.bind_corrected_product_trade_basis(&mut state, corrections, Some(&projected));

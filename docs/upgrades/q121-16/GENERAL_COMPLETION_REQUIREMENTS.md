@@ -795,3 +795,12 @@ and cold restore follow dispatch order, with literal signed claims and
 reporting outcomes in both margin profiles. General execution, ownership
 and outcome qualification remain open.
 [Report](IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md) and [result](imported_settlement_dispatch_order_result.json).
+
+### Imported cumulative order handoff /126
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for sealed cumulative native
+linear reduction orders. Original prices and confirmation times bind
+the filled quantity, the correction and the adjusted reserve in both
+margin profiles. Pending raw opening-fill account feedback and general
+execution, ownership and outcome qualification remain open.
+[Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).

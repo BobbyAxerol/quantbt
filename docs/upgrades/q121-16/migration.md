@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported cumulative order handoff /126
+
+Use a paired core and native wheel with `financial_imported_cumulative_order_history_v1` for sealed cumulative V6 linear reductions. Keep the recorded profile, opening holds and original receipt clocks. To retain history after all cumulative orders are terminal, include the capability in the original owner request handshake. If the predecessor still owns a pending raw opening-fill account receipt, use the full-state checkpoint.
+[Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).
+
 ## Imported settlement dispatch order /125
 
 For recorded V6 imported linear expiry, keep a causal dependency, a later microstep, or the appropriate source sequence when explicit correction and payment share an availability timestamp. The boundary validates the native dispatch order before accepting the inputs. Keep the original receive times for reporting and use the current paired native wheel.

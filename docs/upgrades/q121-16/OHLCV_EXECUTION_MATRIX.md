@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported cumulative order handoff /126
+
+The event-driven Rust V6 recorded profile qualifies sealed linear cumulative reduction, correction and received reports across a working-order cut. The two margin controls match continuous accounting. Core and native artifact hashes are joined in the result.
+[Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).
+
 ## Imported settlement dispatch order /125
 
 The recorded V6 event route qualifies same-time correction then payment under isolated and pooled cross. The native clock governs the tie and the restored outcome keeps actual receipt timing. OHLC/OLHC remain declared simulation paths.

@@ -72,12 +72,21 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'py, PyBytes>>, Option<Bound<'py, PyBytes>>);
     let mut correction = None;
     let mut completed = false;
-    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if bridge.hasattr("_native_imported_owner_boundary_v8")? {
-        let result = bridge.getattr("_native_imported_owner_boundary_v8")?.call1((before, request, prefix))?;
-        let (boundary, body, complete) = result.extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool)>()?;
+    let mut cumulative = false;
+    let has_v9 = bridge.hasattr("_native_imported_owner_boundary_v9")?;
+    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if has_v9 || bridge.hasattr("_native_imported_owner_boundary_v8")? {
+        let (boundary, body, complete, cumulative_history) = if has_v9 {
+            bridge.getattr("_native_imported_owner_boundary_v9")?.call1((before, request, prefix))?
+                .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool)>()?
+        } else {
+            let (boundary, body, complete) = bridge.getattr("_native_imported_owner_boundary_v8")?
+                .call1((before, request, prefix))?.extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool)>()?;
+            (boundary, body, complete, false)
+        };
         correction = body.map(|value| quantbt_engine::account::carry::ImportedCorrectionHandoffV1::decode(value.as_bytes())
             .map_err(error)).transpose()?;
         completed = complete;
+        cumulative = cumulative_history;
         if completed && correction.is_none() { return Err(error("completed correction requires its native journal")); }
         boundary
     } else if bridge.hasattr("_native_imported_owner_boundary_v7")? {
@@ -166,6 +175,12 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let working_orders = working.map(|body|
         quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1::decode_history(body.as_bytes(), completed)
             .map_err(error)).transpose()?;
+    use quantbt_engine::orders::lifecycle_v1::ReportModeV1;
+    if cumulative != working_orders.as_ref().is_some_and(|body| body.report_mode() == Some(ReportModeV1::Cumulative))
+        || cumulative && correction.is_none()
+    {
+        return Err(error("imported cumulative order history requires its sealed native journal"));
+    }
     Ok(Some(ImportedFinancialBoundaryV1 {
         opening_at, products, fx, receipts, cash_receipts, terminal_orders, working_orders, correction,
     }))

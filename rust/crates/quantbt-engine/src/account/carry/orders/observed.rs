@@ -311,6 +311,11 @@ impl CarrySessionV1 {
         self.publish_order_report(event.event_id, public, effects)
     }
 
+    fn recorded_financial_link(&self, key: (u64, u64)) -> Option<(u64, u64)> {
+        self.order_execution.as_ref()?.execution_operations.get(&key).copied().flatten()
+            .or_else(|| self.imported_correction()?.links.get(&key).copied())
+    }
+
     fn validate_execution_retry(
         &self,
         key: (u64, u64),

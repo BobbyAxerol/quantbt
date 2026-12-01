@@ -53,13 +53,7 @@ impl CarrySessionV1 {
             | ReportAdmissionV1::AuthorizedCumulativeGroup { previous, .. } => {
                 let key = (order.place.order_id, previous.0);
                 let inherited = self.imported_correction();
-                let Some((_, root)) = self
-                    .order_execution
-                    .as_ref()
-                    .expect("order owner")
-                    .execution_operations
-                    .get(&key).and_then(Option::as_ref)
-                    .or_else(|| inherited.and_then(|handoff| handoff.links.get(&key)))
+                let Some((_, root)) = self.recorded_financial_link(key)
                 else {
                     return invalid("correction lacks financial execution identity");
                 };
@@ -70,14 +64,14 @@ impl CarrySessionV1 {
                 else {
                     return invalid("execution correction requires a financial correction");
                 };
-                if target != root {
+                if *target != root {
                     return invalid("execution and financial correction targets differ");
                 }
                 let original = self
                     .account
                     .applied
-                    .get(root)
-                    .or_else(|| inherited.and_then(|handoff| handoff.journal.operation(*root)))
+                    .get(&root)
+                    .or_else(|| inherited.and_then(|handoff| handoff.journal.operation(root)))
                     .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
                 let old = self
                     .account
@@ -88,10 +82,10 @@ impl CarrySessionV1 {
                         FinancialOperationKindV1::Correction {
                             target,
                             replacement,
-                        } if target == root => Some(replacement.as_ref()),
+                        } if *target == root => Some(replacement.as_ref()),
                         _ => None,
                     })
-                    .or_else(|| inherited.and_then(|handoff| handoff.journal.replacement(*root)))
+                    .or_else(|| inherited.and_then(|handoff| handoff.journal.replacement(root)))
                     .unwrap_or(original);
                 let old_lots = self.recorded_lots(binding, order, old)?.0;
                 let expected = old_lots
@@ -133,7 +127,7 @@ impl CarrySessionV1 {
                     let value = fees.entry(currency).or_insert(0);
                     *value = value.checked_sub(count).ok_or(FinancialErrorV1::Overflow)?;
                 }
-                (replacement.as_ref(), *root, expected, fees)
+                (replacement.as_ref(), root, expected, fees)
             }
         };
         let (lots, price_ticks) = self.recorded_lots(binding, order, fact)?;

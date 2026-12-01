@@ -6,7 +6,7 @@ use super::{
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{
-        execution_v1::{OrderActionV1, OrderReportKindV1, RECORDED_CORRECTION_GROUP_REASON},
+        execution_v1::{IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, OrderReportKindV1, RECORDED_CORRECTION_GROUP_REASON},
         lifecycle_v1::{ExecutionValueV1, ReportAdmissionV1},
     },
 };
@@ -20,17 +20,26 @@ impl CarrySessionV1 {
         let mut pending = BTreeMap::new();
         let mut restatements = BTreeMap::new();
         let mut grouped = BTreeMap::new();
+        let inherited = self.imported_working_orders();
+        let predecessor_orders: BTreeMap<_, _> = inherited.into_iter().flat_map(|handoff| &handoff.orders)
+            .map(|order| (order.place.order_id, order.lifecycle.report_history())).collect();
         for (_, order) in owner.orders.iter() {
             order.lifecycle.validate_cumulative_restatements().map_err(|_| invalid_restatement())?;
+            let history = order.lifecycle.report_history();
+            let prefix = predecessor_orders.get(&order.place.order_id).copied().unwrap_or_default();
+            if !history.starts_with(prefix) {
+                return Err(invalid_restatement());
+            }
             let mut frontier = None;
             let mut last_confirmation = None;
-            for row in order.lifecycle.report_history() {
-                if matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeGroup { .. })
+            for (index, row) in history.iter().enumerate() {
+                let local = index >= prefix.len();
+                if local && matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeGroup { .. })
                     && grouped.insert((row.report.order.0, row.report.id.0), row).is_some()
                 {
                     return Err(invalid_restatement());
                 }
-                if matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeRestatement { .. })
+                if local && matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeRestatement { .. })
                     && restatements.insert((row.report.order.0, row.report.id.0), row).is_some()
                 {
                     return Err(invalid_restatement());
@@ -48,7 +57,7 @@ impl CarrySessionV1 {
                             sequence <= prior || row.report.times.economic < economic
                                 || row.report.times.available < available
                         })
-                        || pending.insert((row.report.order.0, row.report.id.0), (&row.report, quantity)).is_some()
+                        || local && pending.insert((row.report.order.0, row.report.id.0), (&row.report, quantity)).is_some()
                     {
                         return Err(invalid());
                     }
@@ -70,9 +79,13 @@ impl CarrySessionV1 {
         if pending.is_empty() && restatements.is_empty() && grouped.is_empty() {
             return Ok(());
         }
-        let mut previous = BTreeMap::new();
+        let mut previous: BTreeMap<_, _> = inherited.into_iter().flat_map(|handoff| &handoff.feedback.rows)
+            .map(|row| (row.report.order_id, &row.report)).collect();
         let mut batch_effect_accounts = BTreeSet::new();
         for entry in owner.reports.values() {
+            if inherited.is_some() && entry.cause == IMPORTED_RECEIPT_SETUP_ID {
+                continue;
+            }
             let receipt = &entry.report;
             let prior = previous.insert(receipt.order_id, receipt);
             let Some(event) = self.economic.get(&entry.cause) else { continue; };
@@ -125,8 +138,7 @@ impl CarrySessionV1 {
                                 || self.modeled_correction_authority_v3(&operation)? != member.operation.causation_id))
                         || source != row.report
                         || owner.execution_operations.get(&key) != Some(&Some((operation.operation_id, target)))
-                        || !matches!(owner.execution_operations.get(&(source.order.0, previous.0)),
-                            Some(Some((_, root))) if *root == target)
+                        || !self.recorded_financial_link((source.order.0, previous.0)).is_some_and(|(_, root)| root == target)
                     {
                         return Err(invalid_restatement());
                     }
@@ -147,8 +159,7 @@ impl CarrySessionV1 {
                 source.economic_ordinal = row.report.economic_ordinal;
                 if *admission != row.admission || source != row.report || report.economic_ordinal.is_some()
                     || owner.execution_operations.get(&key) != Some(&Some((operation.operation_id, *target)))
-                    || !matches!(owner.execution_operations.get(&(report.order.0, previous.0)),
-                        Some(Some((_, root))) if root == target)
+                    || !self.recorded_financial_link((report.order.0, previous.0)).is_some_and(|(_, root)| root == *target)
                     || (receipt.economic_at, receipt.available_at, receipt.received_at)
                         != (report.times.economic.0, report.times.available.0, report.times.received.0)
                     || receipt.order_id != report.order.0 || receipt.kind != OrderReportKindV1::Corrected

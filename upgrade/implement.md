@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported cumulative order handoff /126.**
+Carry sealed native cumulative execution history, working quantity,
+reservations, and pending confirmation through V6 detachment and restore.
+Both margin profiles match uninterrupted native accounting. Raw opening
+account feedback and general acceptance remain open.
+[Report](../docs/upgrades/q121-16/IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_cumulative_order_handoff_result.json).
+
 **Imported settlement dispatch order /125.**
 Use committed native dispatch order for correction and payment sharing a
 timestamp on a detached V6 expiry claim. Verify order, available and received

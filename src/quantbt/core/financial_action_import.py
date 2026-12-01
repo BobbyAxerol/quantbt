@@ -116,6 +116,11 @@ class FinancialActionImportV1:
         return self.correction_history() is not None and (
             not self.working_order_ids() or any(not row[4] for row in self.product_claims()))
 
+    def requires_cumulative_order_history(self):
+        orders = self.terminal_order_receipts()
+        return orders is not None and orders.retains_order_history() and (
+            self.fx_sources[-1].component.order_bundle.profile.report_mode == 'cumulative')
+
     def validate(self):
         self._validate()
         require(self.identity == self._digest(), 'sealed imported action prefix changed')
@@ -251,11 +256,18 @@ def _native_imported_owner_boundary_v7(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v8(before, request, prefix):
+    boundary, correction, completed, cumulative = _native_imported_owner_boundary_v9(before, request, prefix)
+    if cumulative:
+        raise OutcomeUnavailable('native wheel lacks imported cumulative order history authority')
+    return boundary, correction, completed
+
+
+def _native_imported_owner_boundary_v9(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return (None, (), (), None, (), (), (), None, None), None, False
+        return (None, (), (), None, (), (), (), None, None), None, False, False
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -281,6 +293,7 @@ def _native_imported_owner_boundary_v8(before, request, prefix):
         terminal = orders.body if orders is not None and not native_history else None
         working = orders.body if native_history else None
         return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified,
-                terminal, working), prefix.correction_history(), prefix.requires_completed_correction_history()
+                terminal, working), prefix.correction_history(), prefix.requires_completed_correction_history(), (
+                    prefix.requires_cumulative_order_history())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
-            tuple(row.wire() for row in products), (), None, None), None, False
+            tuple(row.wire() for row in products), (), None, None), None, False, False

@@ -53,6 +53,10 @@ impl WorkingOrderHandoffV1 {
         self.orders.iter().filter(|row| row.lifecycle.lifecycle().is_working()).map(|row| row.place.order_id)
     }
 
+    pub fn report_mode(&self) -> Option<ReportModeV1> {
+        self.orders.first().map(|row| row.lifecycle.report_mode())
+    }
+
     pub fn matches_opening_reservations(&self, opening: &FinancialStateV1) -> bool {
         self.reservations.iter().eq(opening.reservations.values())
     }
@@ -79,7 +83,9 @@ impl WorkingOrderHandoffV1 {
         let mut actions = BTreeMap::new();
         for row in &self.orders {
             row.lifecycle.validate_checkpoint().map_err(|_| invalid())?;
+            row.lifecycle.validate_cumulative_restatements().map_err(|_| invalid())?;
             if !order_ids.insert(row.place.order_id) || row.place.order_id > i64::MAX as u64
+                || Some(row.lifecycle.report_mode()) != self.report_mode()
                 || !row.place.reduce_only || !matches!(row.place.demand, OrderDemandV1::Lots(_))
                 || row.quote_budget.is_some() || row.sequence >= self.next_priority
                 || row.lifecycle.order_id().0 != row.place.order_id || row.lifecycle.task_id().0 != row.place.task_id
@@ -125,7 +131,7 @@ impl WorkingOrderHandoffV1 {
     pub(super) fn stage(&self, account: &FinancialAccountV1, empty: &OrderExecutionStateV1)
         -> FinancialResult<OrderExecutionStateV1> {
         self.validate()?;
-        if !self.matches_opening_reservations(&account.opening) || empty.profile.report_mode != ReportModeV1::Incremental
+        if !self.matches_opening_reservations(&account.opening) || self.report_mode() != Some(empty.profile.report_mode)
             || self.orders.len() > empty.profile.maximum_orders {
             return Err(invalid());
         }
@@ -168,7 +174,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn capture_order_handoff(&self, observed_at: i64, budget: usize, terminal: bool)
         -> Option<WorkingOrderHandoffV1> {
         let owner = self.order_execution.as_ref()?;
-        if owner.profile.report_mode != ReportModeV1::Incremental || owner.liquidity.is_some() || owner.business_plan.is_some()
+        if owner.liquidity.is_some() || owner.business_plan.is_some()
             || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty()
             || terminal == owner.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()) {
             return None;

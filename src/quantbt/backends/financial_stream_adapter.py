@@ -78,6 +78,9 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.requires_completed_correction_history():
                 from ..core.financial_imported_order_receipts import COMPLETED_CORRECTION_CAPABILITY
                 import_capabilities=(*import_capabilities,COMPLETED_CORRECTION_CAPABILITY)
+            if imported_action_prefix.requires_cumulative_order_history():
+                from ..core.financial_imported_order_receipts import CUMULATIVE_CAPABILITY
+                import_capabilities=(*import_capabilities,CUMULATIVE_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
                 if any(event.kind == 'fx_invalidate' for event in fx.source_authority.values()):

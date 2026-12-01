@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported cumulative order handoff /126
+
+The cumulative recorded V6 authority now joins the lifecycle, native correction roots and held cash through detachment and durable restore. Use the paired artifact and keep the sealed request profile. Pending raw account feedback from an opening fill still needs the full-state path.
+[Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).
+
 ## Imported settlement dispatch order /125
 
 For a detached V6 claim, native clock dispatch establishes whether an equal-time recorded fill correction precedes its payment. Restore uses the committed dispatch ordinals. The current proof reuses the sealed core and sdist from /124 and has a newly compiled native artifact.

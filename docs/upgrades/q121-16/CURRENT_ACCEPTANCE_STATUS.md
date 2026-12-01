@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported cumulative order handoff /126
+
+The V6 recorded route imports sealed cumulative order history while reduces are still working. It preserves position reductions, amended reserves, the received confirmation and audit outcomes under both margin laws. A pending raw opening-fill account receipt remains outside the handoff.
+[Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).
+
 ## Imported settlement dispatch order /125
 
 A detached V6 claim can be paid at the same timestamp as its correction when native dispatch places the correction first. Payment ahead of the correction is rejected before admission. Both margin profiles match continuous accounting. General acceptance remains open.

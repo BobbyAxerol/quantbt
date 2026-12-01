@@ -9,6 +9,7 @@ from .outcome_source import OutcomeUnavailable
 CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
 WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
+CUMULATIVE_CAPABILITY = 'financial_imported_cumulative_order_history_v1'
 CORRECTION_CAPABILITY = 'financial_imported_correction_history_v1'
 COMPLETED_CORRECTION_CAPABILITY = 'financial_imported_completed_correction_v1'
 WORKING_SEED_ROLE = 'imported_working_orders'
@@ -50,13 +51,18 @@ class TerminalOrderFeedback:
         return bool(self.working) or self.correction is not None
 
 
-def read_order_feedback(native, roster=None):
+def read_order_feedback(result, request, roster=None):
+    native = result.native
     reader = getattr(native, 'financial_working_order_handoff_v1', None)
     packet = reader() if callable(reader) else None
     correction_reader = getattr(native, 'financial_imported_correction_handoff_v1', None)
     correction = None
     if packet is None:
-        if callable(correction_reader):
+        from .financial_stream_binding import FinancialStreamRequestBindingV2
+        context = request._root().context()[0] if type(request) is FinancialStreamRequestBindingV2 else result.metadata
+        terminal_history = (native.order_execution.report_mode != 'Cumulative'
+                            or CUMULATIVE_CAPABILITY in context.get('financial_transport_capabilities', ()))
+        if terminal_history and callable(correction_reader):
             reader = getattr(native, 'financial_terminal_correction_orders_v1', None)
             packet = reader() if callable(reader) else None
             correction = correction_reader() if packet is not None else None
