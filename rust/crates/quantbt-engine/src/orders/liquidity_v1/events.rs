@@ -30,6 +30,38 @@ impl LiquidityStateV1 {
         event: &LiquidityBookEventV1,
         known_at: i64,
     ) -> FinancialResult<LiquidityApplyV1> {
+        self.apply_event(event, known_at, Self::apply_new)
+    }
+
+    pub(crate) fn receive(
+        &mut self,
+        event: &LiquidityBookEventV1,
+        available_at: i64,
+    ) -> FinancialResult<()> {
+        if !matches!(event.kind, LiquidityEventKindV1::MarketHalt) {
+            return self.apply(event, available_at).map(|_| ());
+        }
+        // The exchange already validated the source frontier. A late status
+        // message cannot undo an explicit reset already received by the client.
+        let epoch = self.symbols.get(&event.symbol).map(|book| book.epoch);
+        if epoch.is_some_and(|epoch| event.epoch < epoch) {
+            return Ok(());
+        }
+        self.apply_event(event, available_at, |next, event, available_at| {
+            if epoch.is_some_and(|epoch| event.epoch > epoch) {
+                next.symbols.remove(&event.symbol);
+            }
+            next.record_halt(event, available_at)
+        })
+        .map(|_| ())
+    }
+
+    fn apply_event(
+        &mut self,
+        event: &LiquidityBookEventV1,
+        known_at: i64,
+        apply_new: impl FnOnce(&mut Self, &LiquidityBookEventV1, i64) -> FinancialResult<LiquidityApplyV1>,
+    ) -> FinancialResult<LiquidityApplyV1> {
         let key = (event.symbol, event.epoch, event.sequence);
         if let Some(previous) = self.identities.get(&key) {
             if previous.as_ref() == event {
@@ -40,7 +72,7 @@ impl LiquidityStateV1 {
         self.check_retained_capacity(event)?;
         self.validate_event(event, known_at)?;
         let mut next = self.clone();
-        let result = match next.apply_new(event, known_at) {
+        let result = match apply_new(&mut next, event, known_at) {
             Err(FinancialErrorV1::DuplicateConflict) => {
                 return self.conflict(event.symbol, known_at);
             }
@@ -134,6 +166,11 @@ impl LiquidityStateV1 {
             LiquidityEventKindV1::Absolute | LiquidityEventKindV1::Delta if bar_model => {
                 return invalid("book updates are not bar-conditional events");
             }
+            LiquidityEventKindV1::MarketHalt
+                if self.spec.fidelity != LiquidityFidelityV1::Synthetic =>
+            {
+                return invalid("market halt requires declared synthetic depth");
+            }
             LiquidityEventKindV1::Trade {
                 aggressor_side,
                 price_ticks,
@@ -170,6 +207,7 @@ impl LiquidityStateV1 {
             event.kind,
             LiquidityEventKindV1::Trade { .. }
                 | LiquidityEventKindV1::Gap
+                | LiquidityEventKindV1::MarketHalt
                 | LiquidityEventKindV1::Bar { .. }
         ) && !event.levels.is_empty()
         {
@@ -201,6 +239,20 @@ impl LiquidityStateV1 {
             u64::try_from(event.levels.len()).map_err(|_| FinancialErrorV1::Overflow)?,
         )?;
         let previous = self.symbols.get(&event.symbol).cloned();
+        if matches!(event.kind, LiquidityEventKindV1::MarketHalt) {
+            if previous.as_ref().is_some_and(|book| {
+                known_at < book.known_at
+                    || event.epoch != book.epoch
+                    || event.sequence <= book.sequence
+                    || event
+                        .previous_sequence
+                        .is_some_and(|sequence| sequence != book.sequence)
+            }) || (previous.is_none() && event.previous_sequence.is_some())
+            {
+                return invalid("market halt source frontier");
+            }
+            return self.record_halt(event, known_at);
+        }
         let reset = matches!(event.kind, LiquidityEventKindV1::Snapshot { reset: true });
         let explicit_new_epoch = reset
             && previous
@@ -355,7 +407,9 @@ impl LiquidityStateV1 {
                     self.bars.insert(key, fact);
                 }
             }
-            LiquidityEventKindV1::Gap => unreachable!("gap handled before reconstruction"),
+            LiquidityEventKindV1::Gap | LiquidityEventKindV1::MarketHalt => {
+                unreachable!("unavailable market handled before reconstruction");
+            }
         }
         self.validate_book(&book)?;
         book.epoch = event.epoch;
@@ -364,7 +418,20 @@ impl LiquidityStateV1 {
         book.valid = true;
         book.invalidated_at = None;
         self.symbols.insert(event.symbol, book);
+        if explicit_new_epoch {
+            self.halted_symbols.remove(&event.symbol);
+        }
         Ok(result)
+    }
+
+    fn record_halt(
+        &mut self,
+        event: &LiquidityBookEventV1,
+        known_at: i64,
+    ) -> FinancialResult<LiquidityApplyV1> {
+        self.record_gap(event, known_at)?;
+        self.halted_symbols.insert(event.symbol);
+        Ok(LiquidityApplyV1::Gap)
     }
 
     fn record_gap(&mut self, event: &LiquidityBookEventV1, known_at: i64) -> FinancialResult<()> {

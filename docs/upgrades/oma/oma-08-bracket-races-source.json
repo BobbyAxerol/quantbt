@@ -1,0 +1,168 @@
+{
+  "native": {
+    "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+  },
+  "observed": {
+    "late_entry": "Fill40 at 3, exit10 at 6, entry20 at 9 during cancel; effective cancel at 12 leaves actual50. Four quotas rise from 10 to 15 with anchor frozen.",
+    "retry": "At 16 one new child holds 20, TP10 stays live and no fictional close occurs.",
+    "stop": "At native rejection 14, with receipt 16, TP10 remains reserved, other20 are available and no more exit lots have matched."
+  },
+  "parallel": {
+    "Q121": {
+      "head": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "status": [
+        "M rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/audit_snapshot_tests.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/mod.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/revised_reductions.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/modeled_restatement/tests.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/transaction.rs",
+        " M rust/crates/quantbt-engine/src/account/products/modeled_restatement.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/audit_links.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_stream.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_cash.py",
+        " M src/quantbt/core/financial_action_funding.py",
+        " M src/quantbt/core/financial_action_history.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_fx_attribution.py",
+        " M src/quantbt/core/financial_fx_source.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_imported_product_claims.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? rust/crates/quantbt-engine/src/account/carry/imported_correction.rs",
+        "?? rust/crates/quantbt-engine/src/account/native_currency/transaction/correction_lineage.rs",
+        "?? src/quantbt/core/financial_correction_history.py",
+        "?? tests/q12116/test_imported_modeled_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "bda72144627c5de86e45cc8b3d6f0a73215592fb",
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "status": [
+        "M src/quantbt/metrics/financial_wfo.py",
+        " M tests/financial_wfo_q121163/test_metrics.py"
+      ]
+    }
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "qualification": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/admission.json",
+      "sha256": "0f5e16663bb13c350e75ce1ac6cec760d70a33708fc49691f5d2927581b065e9"
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/cleanup.json",
+      "sha256": "7a0bcb6d4c0da239a1a879d6fedf14f8f01174badf993432b2da3dd767b12d42"
+    },
+    "log": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/source.log",
+      "sha256": "bc684b0ea541bd5663eec8c542a8c5f199d15b6d1c50d123a15eb63c3b6ca712"
+    },
+    "observed_free_bytes_delta": 28708864,
+    "roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/nodes.json",
+      "sha256": "73535fa79c9ef8cbdfe901dc839c975184d0affacd8048c45b64ff4b814e5ee5"
+    },
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 487
+    },
+    "xml": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/source.xml",
+      "sha256": "c725c35fd16811dadd25b972ab7f9007110f47007ae3aa1b00cb25ae674d4e31"
+    }
+  },
+  "remaining": [
+    "whole OMA-08 source, package/migrate/checkpoint witnesses",
+    "scope for W3\u2013W7 stays open"
+  ],
+  "requirements": [
+    "OMA:ALG-03",
+    "OMA:ALG-08 (late entry during cancel)"
+  ],
+  "retained_first_failures": [
+    {
+      "admission": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/admission.json",
+        "sha256": "0f55b6a812d808dec65aa4ec7d9f14e38fc4b84703d91703db801a6a63e9be27"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/cleanup.json",
+        "sha256": "701d270260d90a882323ec142b1fc42b3da2bc57068525bc3751cc6b4a665a34"
+      },
+      "divergence": "Initial terminal horizon excluded the declared client receipt.",
+      "log": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/source.log",
+        "sha256": "3b5874c9fccf40720636836e6cf02a74fb6bc1f3358c7aa6bf72e511ece9e6be"
+      },
+      "observed_free_bytes_delta": 28708864,
+      "roster": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/nodes.json",
+        "sha256": "73535fa79c9ef8cbdfe901dc839c975184d0affacd8048c45b64ff4b814e5ee5"
+      },
+      "tests": {
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "tests": 487
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/source.xml",
+        "sha256": "32036e12aa1fbbcf1c63fe778c96049cb55b8de63735537aab8f85adc52d6158"
+      }
+    },
+    {
+      "admission": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/admission.json",
+        "sha256": "9df1a75f07140a2fbcfff60875ad4201923fbb3610a292deddfa872a9525571e"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/cleanup.json",
+        "sha256": "182e00174292459eab0a4541c947f3485540d86a944eeb2438f828e5200b7b1d"
+      },
+      "divergence": "Terminal cash calculation incorrectly tested prefix reserve after the already received rejection and retry.",
+      "log": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/source.log",
+        "sha256": "ecffdf04004dbb95f889e56c0fe02790a590786e6f9e7c3dd79ae739b1c87cd5"
+      },
+      "observed_free_bytes_delta": 28708864,
+      "roster": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/nodes.json",
+        "sha256": "73535fa79c9ef8cbdfe901dc839c975184d0affacd8048c45b64ff4b814e5ee5"
+      },
+      "tests": {
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "tests": 487
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/source.xml",
+        "sha256": "7871d55612b7d38ca3a18b9bf3347797e8a06a8c3560c67dbd8e2ecac5960c3d"
+      }
+    }
+  ],
+  "schema": "quantbt.oma.bracket_races.source.v1",
+  "source_parent": "4ef1d20724892b01627cdea582d799062e3b8b98",
+  "status": "PASS_SCOPED_SOURCE"
+}

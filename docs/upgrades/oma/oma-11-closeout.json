@@ -1,0 +1,196 @@
+{
+  "schema": "quantbt.oma.phase11.local_handoff.v1",
+  "phase": "OMA-11",
+  "status": "LOCAL_HANDOFF_READY_FULL_PRODUCER_AND_CROSS_OWNER_GATES_OPEN",
+  "phase_claim_closed": false,
+  "source_under_test": {
+    "git_base": "ef406408a15d884b51fc2abf7d7d3fefd10d9cf1",
+    "additional_test": {
+      "path": "tests/q12116/test_oma_sdk_atomic_valuation.py",
+      "sha256": "31b85ad62d1794164e9821a61358746ce48081bf661242aa7a13d009ae706552"
+    },
+    "runtime_changes_since_installed_role_baseline": []
+  },
+  "producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "approval": {
+    "path": "upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "027ad79467f0d0aac8671f0c9190dae49124635057fff07073f39e1158474f4b"
+  },
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "core_manifest": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json",
+    "sha256": "d04115689103e43260d0fd3494b29e7f4154c5a3bd4ae45786ca767492165499"
+  },
+  "roles": {
+    "source": {
+      "passed": 473,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/source.xml",
+        "sha256": "d4b410281e8a0277ffef960bd8cbb12866bc21e8fc26bc017c775a243e163f12"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/source.log",
+        "sha256": "d2133706531592042b4c0914b36c3cf649abf52e09b659bcd123e08b3debfc9b"
+      }
+    },
+    "direct": {
+      "passed": 472,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/direct.xml",
+        "sha256": "c9adcd0be6ec35abd9bb9c9ce1d52dfd7bd04c6f23a2aeb2a4b96721bcdc57f6"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/direct.log",
+        "sha256": "9d7d5d61a80a09151a8efc8321abf7f240d629d56c90ed0b248aafa1ffe93e4f"
+      },
+      "origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/direct-origins.json",
+        "sha256": "bbc40f7b2fffeaf4e352165847e7643ba4f0a3c12d6bb8ce5b5ef28d5bd87a98"
+      },
+      "verified_origin_members": 511
+    },
+    "rebuilt": {
+      "passed": 472,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/rebuilt.xml",
+        "sha256": "6dcbe11ab1fcedd2449dd19099d69f6dc50d5ba2c0c3acf8b9c877ccdf52af5a"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/rebuilt.log",
+        "sha256": "38eb8d84bed1a6eec18b14e6c2482e95a7cfaa23eb5f41a0b3597cb8695f7e33"
+      },
+      "origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/rebuilt-origins.json",
+        "sha256": "e61d549e6510f38eb51d737759358747a6133ced356d389fb2633b9e47e46a6c"
+      },
+      "verified_origin_members": 511
+    }
+  },
+  "tests": {
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/nodes.json",
+      "sha256": "67d4b6f418570769ba7cd1aea58d2a3292ad71d06ded261077c93e2e2a4f6e2e"
+    },
+    "installed_exclusion_source_origin_only": "tests/apf_q12113/test_archive_format_rejection.py::test_json_positive_control_uses_current_reader_and_same_public_route",
+    "installed_positive_equivalent": "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls"
+  },
+  "wp_evidence": {
+    "W1": "Frozen public SDK signatures, typed route/capability boundaries and existing sizing defaults.",
+    "W2": "Paid fees, budget rejection, original population across retention, fixed-fact valuation and scoped signed restore.",
+    "W3": "APF archive no-replay and retained same-capital distinction. Exact RI reader bound. Integrated producer/reader scope remains open.",
+    "W4": "Bounded Mode 1/4/5 schedules, sampler parity, causal mutation where applicable and inherited reset-flat/reactive and recorded review controls.",
+    "W5": "Source and clean installed current examples, legacy retained archive and predecessor controls from the sealed earlier installed lane.",
+    "W6": "Eight route dispositions and literal atomic 30/110 peak-to-trough continuing across retentions. Full minute execution/risk is producer-gated.",
+    "W7": "Bounded default workload with zero implicit BAR1M work plus zero implicit APF archive replay. Separate full workload and RI join gates."
+  },
+  "deliverables": {
+    "public_routes": {
+      "path": "docs/upgrades/oma/oma-11-evidence/public_route_matrix.json",
+      "sha256": "475ec3079664aa0ca2a0284624bec73fb9d38623e54405a05cfb4a6b86f06ea7"
+    },
+    "result_schema_and_restore": {
+      "path": "docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json",
+      "sha256": "be7b1eb9c39b824a9965523f0a974c754dccfc2c6cca09e9e6a2b0fc7932b8ae"
+    },
+    "ri_apf_reader": {
+      "path": "docs/upgrades/oma/oma-11-evidence/ri_apf_binding_receipt.json",
+      "sha256": "27fc4535b46c095ed15e0c791757cc93e934a9a4419fd4596a8951042d4322de"
+    },
+    "guide_cases": {
+      "path": "docs/upgrades/oma/oma-11-evidence/case_disposition.json",
+      "sha256": "640f4d8b3e53f91a89ba38a725749dbebce41d4476565662a6a29891dbfa04e2",
+      "total": 42,
+      "scoped_pass": 9,
+      "local_evidence_gate_open": 33
+    },
+    "wfo_default_installed": {
+      "path": "docs/upgrades/oma/oma-11-installed-sdk-112.json",
+      "sha256": "7f5b13403a479f1779ea6997046fdd0a1eb4aec7b863dab18f3efb455496e2cb"
+    },
+    "public_example": {
+      "path": "examples/oma_fixed_fact_valuation.py",
+      "sha256": "e77251fd1daa88c7bfeb1507fbfa413d208270764b83bea4b65cb7fcea46e9dc"
+    },
+    "example_migration": {
+      "path": "docs/upgrades/oma/oma-11-fixed-fact-example.md",
+      "sha256": "5c413e1c3b87a2fee98c3757839b7c19b405506f3462823e12ce25249691ad1a"
+    }
+  },
+  "atomic_control": {
+    "guide_ids": [
+      "OMA:COR-14",
+      "OMA:MET-01"
+    ],
+    "audit_postings": 2,
+    "quote_delta": -100,
+    "base_delta": 1,
+    "committed_history": [
+      100,
+      100,
+      110,
+      80,
+      95,
+      98,
+      98
+    ],
+    "physical_maximum_drawdown": "30/110",
+    "hourly_endpoints_only_drawdown": "2%",
+    "scope": "Native spot replay of supplied synthetic FX marks. No full-minute execution or chart/report egress certification."
+  },
+  "open_gates": [
+    {
+      "group": 5,
+      "owner": "RI/alpha-data and Q121",
+      "next_test": "Exact authorized Original shared vs separately funded mixture"
+    },
+    {
+      "group": 7,
+      "owner": "Endpoint/Q121,data and OMA",
+      "next_test": "Named full-minute producer with data roles, risk/working-state and feedback restore plus explicit WFO candidates"
+    },
+    {
+      "group": 8,
+      "owner": "Endpoint/WFO with RI and OMA",
+      "next_test": "Representative matched whole-study fresh/prepared and true fine workload in budget"
+    },
+    {
+      "group": 10,
+      "owner": "Q121/OMA/RI and reviewer",
+      "next_test": "Three-way integrated ABI, signed reads, restore, tested rollback and owner/reviewer decisions"
+    }
+  ],
+  "local_oma12_entry": {
+    "scope": "Candidate preparation and authorized independent synthetic lanes. Exact mandatory authority and reviewer gates remain active.",
+    "candidate_recipe": "Sealed OMA-11 source plus Q121 /122 and RI reader source from exact approved commits",
+    "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+  },
+  "run": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/admission.json",
+      "sha256": "d9a64b5660716b295141668cc9af9732b29f55f5d317b45383fc771f79f10e63"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/journal.jsonl",
+      "sha256": "21662fc03ac23be23b86df16a93f5f06349d266ce5e418ea1fca76d67ea71b06"
+    },
+    "worker_count": 1,
+    "peak_rss_bytes": 508493824,
+    "peak_incremental_scratch_bytes": 140480512,
+    "child_wall_seconds": 208.21,
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-6/cleanup.json",
+      "sha256": "5d5ba1e876ebb1f60d95ed4008130c2d32bc21c26eeb287d7684250928b8297d"
+    },
+    "protected_files": 74,
+    "observed_free_bytes_delta": 140476416
+  }
+}

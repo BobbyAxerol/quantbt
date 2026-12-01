@@ -79,7 +79,12 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_recorded_working_linear_reduction_correction_v1",
     "order_recorded_working_linear_no_hold_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
-    "package_execution_v1", "historical_funding_entitlement_v1",
+    liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY,
+    liquidity_execution.PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY,
+    liquidity_execution.PACKAGE_STP_POSITION_CLOSE_CAPABILITY,
+    liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
+    order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
+    "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
@@ -135,12 +140,17 @@ def _state(value: object, names: frozenset[str], path: str) -> None:
 
 def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
-    expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
+    if type(value) is package_execution.PackageExecutionBundleV3:
+        expected = 3
+    elif type(value) in (financial_observations.FinancialObservationPlanV2,
                                    RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
                                    order_risk_observations.OrderRiskObservationPlanV2,
                                    FinancialAuditedReplayRequestV2,
                                    OrderExecutionRecordedRestatementV2,
-                                   package_execution.PackageExecutionBundleV2) else 1
+                                   package_execution.PackageExecutionBundleV2):
+        expected = 2
+    else:
+        expected = 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
@@ -185,7 +195,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
         ("risk_request", risk.RiskRequest, "financial_risk_v1"),
-        ("order_bundle", RecordedAlgorithmOrderBundleV2 if type(financial.order_bundle) is RecordedAlgorithmOrderBundleV2
+        ("order_bundle", type(financial.order_bundle)
+         if type(financial.order_bundle) in (RecordedAlgorithmOrderBundleV2, order_execution.CampaignEntryOrderBundleV1)
          else order_execution.OrderExecutionBundle, "order_execution_v1"),
     ):
         component = getattr(financial, name)
@@ -243,23 +254,30 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(RECORDED_CORRECTION_GROUP_CAPABILITY)
             if any(type(report) is OrderExecutionRecordedCorrectionBatchV1 for report in reports):
                 required.add(RECORDED_CORRECTION_BATCH_CAPABILITY)
+        package_type = type(orders.package_bundle)
+        if package_type not in (package_execution.PackageExecutionBundleV2, package_execution.PackageExecutionBundleV3):
+            package_type = package_execution.PackageExecutionBundle
         for name, record_type, capability in (
-            ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
+            ("liquidity_bundle", liquidity_execution.SyntheticDepthStpBundleV1
+             if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1
+             else liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2
              else order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
-            ("package_bundle", package_execution.PackageExecutionBundleV2
-             if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2
-             else package_execution.PackageExecutionBundle, "package_execution_v1"),
+            ("package_bundle", package_type, "package_execution_v1"),
         ):
             component = getattr(orders, name)
             if component is not None:
                 _root(component, record_type, prefix + name)
                 required.add(capability)
+        if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1:
+            required.add(liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY)
         if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
             _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
                   prefix + "package_bundle.parent_controls")
             package_execution.PackageExecutionBundleV2.__post_init__(orders.package_bundle)
             required.add(_PARENT_CONTROL_CAPABILITY)
+        if package_type is package_execution.PackageExecutionBundleV3:
+            package_type.__post_init__(orders.package_bundle)
         if orders.package_bundle is not None and _tuple(
                 orders.package_bundle.risk_updates, prefix + "package_bundle.risk_updates"):
             required.add("financial_risk_v1")
@@ -267,6 +285,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             _root(orders.business_response_plan, order_business.OrderBusinessResponsePlan,
                   prefix + "business_response_plan")
         required.update(order_business.required_order_capabilities(orders))
+        required.update(order_execution.campaign_entry_capabilities(orders))
     return tuple(sorted(required))
 
 

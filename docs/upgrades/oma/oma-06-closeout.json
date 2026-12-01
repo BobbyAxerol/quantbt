@@ -1,0 +1,200 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "broad": {
+    "cleanup": {
+      "available_after": {
+        "bytes": 14706987008,
+        "inodes": 5640156
+      },
+      "host_pids_checked": 168,
+      "observed_free_bytes_delta": 133087232,
+      "observed_free_inodes_delta": 3310,
+      "protected_files": 1439,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "peak_scratch_bytes": 133083136,
+    "roles": {
+      "direct": {
+        "log": "fd5a61dd9b4be450209cee0418a6d00a6ce7f5752dd56b6bac16613d70791a11",
+        "module_origins": 364,
+        "origins": "fc05a6af6417c74dc8556fb7241930f6d29b8d05d48445c995fb873c8cf25f4a",
+        "passed": 868,
+        "xml": "c8a7c629f4e7a48c1fbe98247ae4bf84c2551f5cdc737ada825fe265a833e691"
+      },
+      "rebuilt": {
+        "log": "77509d4189df3a59b8fbce2ce0a41fbb94087803c5fe354e4e8b693ea0c42a3b",
+        "module_origins": 364,
+        "origins": "7455c4f90af4ebb24ea1cb346bd4ea51e349231cfd96481480423747151e6ced",
+        "passed": 868,
+        "xml": "8feae70f357f8d5e52618049ac40c5b43496d4ad67dad10eca87aa58c0466a4d"
+      },
+      "source": {
+        "log": "d790beb2ba30642f582586a1622b59eb8574e626ba7cd96c5f4a0352c3d7d472",
+        "passed": 868,
+        "xml": "e03436ea5e5e22246c2d37092794f84aba843f9799f29f891cb0e2df96faa33c"
+      }
+    },
+    "root": "upgrade/local/oma-06-08-goal/oma-06/attempt-20",
+    "roster": {
+      "expected": 868,
+      "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-20/expanded-nodes.json",
+      "sha256": "610db34626e777c296561dd3d8e016dc1acad5cb81b80c72739da6018d29d7b5"
+    },
+    "rss_bytes": 248045568,
+    "seals": {
+      "admission.json": "e14206e05b3b116925f5e549eef02b1082e6b1251da76f6ab1ce801dd64045e5",
+      "cleanup.json": "f82e672d41007226eed751193b2ffd73badee20e4e00ca1a56e47da4a7e532ac",
+      "journal.jsonl": "7303cfd47fdb18751ca69fdfe4d6348606e41d780538b64238e3026dea227318"
+    },
+    "wall_seconds": 144.48
+  },
+  "candidate_parent": "fdf713795291395cd10a480a7c7da41691d8afc6",
+  "cleanup": {
+    "all_21_scratch_absent": true,
+    "max_retained_bytes": 134217728,
+    "retained_bytes": 36675584
+  },
+  "core_artifacts": {
+    "sdist": {
+      "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-15/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "bafa696c9d753f2a28de7c80c5aab3be14760019c05fa11f731ab4a8e3cde3d0"
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-15/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "53b589dce175d279d4d9d7a67b5c2adfce732f51d2e2f6019ef9da9e68a8a72e"
+    },
+    "wheel": {
+      "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-15/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "53b589dce175d279d4d9d7a67b5c2adfce732f51d2e2f6019ef9da9e68a8a72e"
+    }
+  },
+  "cross_branch": {
+    "Q121": {
+      "companion_receipt": "de242c8f233ea8b842ceaab2ffe3d5490b531f023e55d2851b6dc7b57db9b6f2",
+      "head": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "working_status": [
+        "M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/metadata.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/reports.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/reports_tests.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/mod.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/state.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_stream.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_debt.py",
+        " M src/quantbt/core/financial_action_history.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_plan.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_actual_clock.py",
+        " M src/quantbt/core/financial_imported_cash_receipts.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs",
+        "?? tests/q12116/test_imported_working_order_handoff.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "companion_receipt": "8d97b961bc1a05f509d3b3e02f48445a66a0df3bd47bd66a8d076a6ba22a4d2c",
+      "head": "21e2e837f2c96081971ea5a6312c71a9d72b83d8",
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "working_status": [
+        "M tests/diagnostics/test_regime_provider_vintages.py"
+      ]
+    }
+  },
+  "focused": {
+    "cleanup": {
+      "available_after": {
+        "bytes": 14705553408,
+        "inodes": 5640128
+      },
+      "host_pids_checked": 171,
+      "observed_free_bytes_delta": 133087232,
+      "observed_free_inodes_delta": 3310,
+      "protected_files": 1439,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "peak_scratch_bytes": 133083136,
+    "roles": {
+      "direct": {
+        "log": "d9c03215b4c68da184c401b76df65a7c8d8a1db23540c5ca7dc2a8558b8ffffc",
+        "module_origins": 298,
+        "origins": "edc56a5db973be913397c3ba7c12ebf004b7946daf8e83694a1fd2b3dec57e05",
+        "passed": 4,
+        "xml": "e45bfe975b4cfc18f8fc578a3edc4bc14e4974c86d11b1650145120760262d07"
+      },
+      "rebuilt": {
+        "log": "d9e42402e0f408589a4abd8053a4e2f364e64e4978ccdbffe8efab8fc488b169",
+        "module_origins": 298,
+        "origins": "b7acb1e7e05f3b53ee5e5b0f44dc6f0281ba393b2ab9505549853ee872ff4936",
+        "passed": 4,
+        "xml": "2b8781bf61e9b309f9462247a888905e1c879582b21c34544f08818d339f9ebd"
+      },
+      "source": {
+        "log": "b30381f9e44704967dc56fc6b1bdbc1d80da3f347c434524d93fa0cc83462f7b",
+        "passed": 4,
+        "xml": "f6b7b197101cc4e8cd0b7db847e9f1c583f20614ef7289d8471f95b700e6a8e6"
+      }
+    },
+    "root": "upgrade/local/oma-06-08-goal/oma-06/attempt-21",
+    "roster": {
+      "expected": 4,
+      "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-21/nodes.json",
+      "sha256": "fe5aee4ee2eaae0fe04ef34f5e16f711d70b1018f0dbb08a365ad0815a53a95f"
+    },
+    "rss_bytes": 217952256,
+    "seals": {
+      "admission.json": "2dfdb538a29a36610c28ca91b83b0ca76a592adf92ab0bd7e92c15b766e70799",
+      "cleanup.json": "4defb2c5d9d9e657fd7fd24d7f7402a14a205dc31e0dfe2e0a547ced71673249",
+      "journal.jsonl": "141c10559ec947061470666b9ede73d68661da7d90941dc027e3dc5c2f3023b7"
+    },
+    "wall_seconds": 31.42
+  },
+  "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "limitations": {
+    "OMA-06/activation/venue-resize": "BLOCKED_PROFILE/DATA",
+    "OMA-06/feedback/parallel-owner": "DEFERRED_INTEGRATION",
+    "OMA-06/registration/binance-exact-service": "BLOCKED_PROFILE/DATA",
+    "OMA-06/registration/okx-exact-channel": "BLOCKED_PROFILE/DATA",
+    "OMA-06/w6/full-minute-path": "BLOCKED_SOURCE"
+  },
+  "native": {
+    "elf_sha256": "f82d23323cac54ec6f201eea0e794a988ca1b5a646f8b02a09798285cf20f4d9",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-12/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "f681ab5f5de0ff15b4c1fa6501c30dbc46a71daf26ecbfe2de72693209cd1080"
+  },
+  "phase": "OMA-06",
+  "predecessor_passed": 3,
+  "release_or_sync": false,
+  "roster_unique_per_role": 869,
+  "schema": "quantbt.oma.phase-closeout.v1",
+  "status": "COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE",
+  "test_delta_sha256": "99e5be6fd95a608e5dbecdd52a18e05b2e017ee4ae602a3ebf8370bb5591db96",
+  "timing": {
+    "median_ns": {
+      "LEGACY": 45830494,
+      "SEALED_BATCH_FEEDBACK": 44468218,
+      "SEQUENTIAL_FEEDBACK": 42058364
+    },
+    "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-20/matched-timing.json",
+    "retention": "audit",
+    "runs_per_mode": 7,
+    "sha256": "9940ad2c1cef09c70907d353992478b5baf3af8c106c491fae769c9a086dbcf8"
+  }
+}

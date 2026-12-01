@@ -8,6 +8,7 @@ pub enum OrderBusinessOutcomeV1 {
     PlaceRejected,
     CancelRejected,
     CancelAccepted,
+    PlaceRateLimited,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

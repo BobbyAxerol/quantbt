@@ -1,0 +1,431 @@
+{
+  "contention": [
+    {
+      "as_of": 4,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 0,
+          "working_count": 5000
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 0,
+          "working_count": 5000
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 5000,
+          "working_count": 0
+        }
+      ],
+      "order_refusals": {
+        "300000": "INSUFFICIENT_NATIVE_CURRENCY"
+      },
+      "package_lots": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "physical_quote_counts": [
+        0,
+        20000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "as_of": 5,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 0,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 0,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 5000,
+          "terminal_count": 5000,
+          "working_count": 0
+        }
+      ],
+      "order_refusals": {
+        "300000": "INSUFFICIENT_NATIVE_CURRENCY"
+      },
+      "package_lots": {
+        "1": 5000,
+        "2": 5000,
+        "3": 0
+      },
+      "physical_quote_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "internal_cash_cap": [
+    {
+      "as_of": 8,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 20000,
+          "terminal_count": 0,
+          "working_count": 15000
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 6000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 0,
+          "pending_count": 0,
+          "requested_count": 0,
+          "terminal_count": 0,
+          "working_count": 0
+        }
+      ],
+      "order_refusals": {
+        "200000": "PACKAGE_INTERNAL_CASH_LIMIT"
+      },
+      "package_lots": {
+        "1": 5000,
+        "2": 0,
+        "3": 0
+      },
+      "physical_quote_counts": [
+        60000,
+        30000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "as_of": 9,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 20000,
+          "terminal_count": 15000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 6000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 0,
+          "pending_count": 0,
+          "requested_count": 0,
+          "terminal_count": 0,
+          "working_count": 0
+        }
+      ],
+      "order_refusals": {
+        "200000": "PACKAGE_INTERNAL_CASH_LIMIT"
+      },
+      "package_lots": {
+        "1": 5000,
+        "2": 0,
+        "3": 0
+      },
+      "physical_quote_counts": [
+        90000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "as_of": 10,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 20000,
+          "terminal_count": 15000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 6000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 0,
+          "working_count": 6000
+        }
+      ],
+      "order_refusals": {
+        "200000": "PACKAGE_INTERNAL_CASH_LIMIT"
+      },
+      "package_lots": {
+        "1": 5000,
+        "2": 0,
+        "3": 0
+      },
+      "physical_quote_counts": [
+        78000,
+        12000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "as_of": 12,
+      "leg_ids": [
+        {
+          "node_id": 1,
+          "package_id": 1
+        },
+        {
+          "node_id": 1,
+          "package_id": 2
+        },
+        {
+          "node_id": 1,
+          "package_id": 3
+        }
+      ],
+      "leg_state": [
+        {
+          "actual_fill_lots": 5000,
+          "actual_filled_count": 5000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 20000,
+          "terminal_count": 15000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 0,
+          "actual_filled_count": 0,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 6000,
+          "working_count": 0
+        },
+        {
+          "actual_fill_lots": 6000,
+          "actual_filled_count": 6000,
+          "allocated_resource_count": 0,
+          "attempts": 1,
+          "pending_count": 0,
+          "requested_count": 6000,
+          "terminal_count": 0,
+          "working_count": 0
+        }
+      ],
+      "order_refusals": {
+        "200000": "PACKAGE_INTERNAL_CASH_LIMIT"
+      },
+      "package_lots": {
+        "1": 5000,
+        "2": 0,
+        "3": 6000
+      },
+      "physical_quote_counts": [
+        78000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "node_rosters": {
+    "command_journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/journal.jsonl",
+      "sha256": "46ede448ed82d88c54712a97350db86831d376a367954bb2b2b5c29047ea4fc2"
+    },
+    "exact_qualification": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/admission.json",
+      "sha256": "2d63ac3c95c683da075be163ee9c1d70691d3173eb8b1253c259c054cfa9b994"
+    },
+    "installed": {
+      "path": "docs/upgrades/oma/oma-09-installed-parity-112.json",
+      "sha256": "958f7a71948d697d3b4f6ef7b10c5f4dbfcea535135c41af1a47091ffcbea90d"
+    },
+    "interactions": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/terminal.json",
+      "sha256": "26666cb3fb72ccbaee8d3ed91b59519e0653579b21fc1cb5871bc3a048e60b80"
+    },
+    "native_atomic": {
+      "path": "docs/upgrades/oma/oma-09-native-atomic-112.json",
+      "sha256": "6471f9231e0838d28e3de65d4d745f74422c7938d4f5657c6e501dec81af14f5"
+    },
+    "scratch": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/cleanup.json",
+      "sha256": "5abe7ba3a3c2d1fd5f41736b66b66ee51aff34da508586bccaed9e98403f158a"
+    }
+  },
+  "same_bytes_in_all_three_roles": true,
+  "schema": "quantbt.oma.phase09.contention_atomicity.v1",
+  "source_trace_sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+}

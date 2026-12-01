@@ -1,0 +1,238 @@
+{
+  "attempts": {
+    "14": {
+      "admission_sha256": "395b3c1f35489e166ec39618b63fb5adb8ebaf3434fcdbba0e9741a0d2b1c2a4",
+      "candidate": "6ce9582d9a0febd1d80217701a9e6cb68230ff8e",
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 15193034752,
+          "inodes": 5646055
+        },
+        "available_before": {
+          "bytes": 15005122560,
+          "inodes": 5638748
+        },
+        "host_pid1": "systemd",
+        "host_pids_checked": 176,
+        "observed_free_bytes_delta": 187912192,
+        "observed_free_inodes_delta": 7307,
+        "protected_files": 78,
+        "retained_allocated_bytes": 8884224,
+        "scope": {
+          "build": {
+            "allocated_bytes": 46571520,
+            "entries": 3786
+          },
+          "cache": {
+            "allocated_bytes": 4931584,
+            "entries": 136
+          },
+          "pytest": {
+            "allocated_bytes": 3608576,
+            "entries": 104
+          },
+          "site": {
+            "allocated_bytes": 132775936,
+            "entries": 3275
+          },
+          "tmp": {
+            "allocated_bytes": 0,
+            "entries": 0
+          }
+        },
+        "scratch_absent": true,
+        "source": {
+          "rev-parse": "6ce9582d9a0febd1d80217701a9e6cb68230ff8e",
+          "status": ""
+        },
+        "status": "PASS",
+        "utc": "2026-11-30T19:13:01.607692+00:00"
+      },
+      "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-14",
+      "retained_sha256": {
+        "admission.json": "395b3c1f35489e166ec39618b63fb5adb8ebaf3434fcdbba0e9741a0d2b1c2a4",
+        "build.log": "f3b537908a669be3edf6423ef96f3372de2c2093b34c26bdd5b22a88c2f7be34",
+        "build.py": "4481279f4736be93d5bc522919ec454a4e4b8673d3a5ae378b3a5076cfc889c3",
+        "build.time": "c94b53012497a820a16a759c244c1ba414088644549b49561c0ef52d75de3a8b",
+        "cleanup.json": "05087b540f0c7951dbf7d779ce7f2014ef40535443315b46200738e8fd47db95",
+        "cleanup.py": "1179fba9babbcb8160c174c3a054bd9a1e1baf304244a4188ca1e59e4e90ae3b",
+        "direct-install.log": "778ec2c56a95f6b9c021657f38d3376b04a7f17898df6a7f5c83ad9daa6288da",
+        "direct-install.time": "ac2a1114006731a664f0690136c362956fcc2a4a6c76ec443f66290e480e44ec",
+        "direct-origins.json": "62322cf682c33c935cb504a6624e9f299a1d10da19dd69de9af7113e9561ce97",
+        "direct.log": "7c238bf2b4242f43fe65ccbf3229e9311cb3725514c519927c36cd49548feea1",
+        "direct.time": "df507d5ba1b47818e1398977ba71c84d96bc063a649e67d8ff5d354208708229",
+        "direct.xml": "352de9ec98305d7ce6161dba61eb6e6dec312ba149aa8b426b2bbfdc7b07b70f",
+        "journal.jsonl": "ef7068242da43054afa90f89afe629475fbdb7ec64133d0f9d8b2da4706a8282",
+        "producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "de9e762f486ba50b6a98d7dba37bc20dbd8697030d729783385792238c4cf604",
+        "producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "0c3cbf926d127c905e3d4ba44d040a1f08a29ddb7557b822ec590fa74465873b",
+        "producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "de9e762f486ba50b6a98d7dba37bc20dbd8697030d729783385792238c4cf604",
+        "producer/core-artifacts.json": "63ef016caaa598d764838059be2d006e506518a2734953b8d5761ebac72cf687",
+        "producer/core-build-dependencies.json": "b7e60e5b6a2938be26b743440d787c66ff591fbd3e86d229720072a500a85f78",
+        "producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+        "producer/core-build-logs/sdist-intent.json": "dc8948fd6e78c180eba00222f6ed984e787840d12a52db733efab47259c2a7ce",
+        "producer/core-build-logs/sdist-result.json": "ca302c22d080ead8ec42bb33fba33bf198834ac3150a293c9ee7b6bce18c665e",
+        "producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+        "producer/core-build-logs/sdist.stdout.log": "014ef52ab7351f73371748bb1fd961ebae0abdc545ec7240df15ad21e1b0e3b9",
+        "producer/core-build-logs/wheel-from-sdist-intent.json": "a790b969b032e5921cb155448da22f67f0ffaad9600c2d8c3218248be619679c",
+        "producer/core-build-logs/wheel-from-sdist-result.json": "786ac6d52bdd082d40d8cc3d376a4743fa90ac02ace4bfa76bb0578f6c1c24e4",
+        "producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "producer/core-build-logs/wheel-from-sdist.stdout.log": "5a85fd1fdf85d8e29416315075ca67e9f597a505c740a4457a43dd3219807a67",
+        "producer/core-build-logs/wheel-intent.json": "fc476c8cc0566633de1ea8e06ea4ac67ee74ad051d57841f8dd07641fb672ab3",
+        "producer/core-build-logs/wheel-result.json": "431525c14b696427205e0be6d41ab7cd1bd3dba5d4476dda3380393a2765ee62",
+        "producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "producer/core-build-logs/wheel.stdout.log": "d1e7d1477cf7298d9284b696b0d4000f7077598e2b016cd329fa9b90f9043ea6",
+        "producer/core-source-freeze.json": "cbdedebccd228b0292c920ec2edbcbfc83af64292b038dee7970a80ded42a1c3",
+        "qualify.py": "b21ab7cbcb425cc0b0445b4b899005c63e2232eee4b9685716f004a6d048ce95",
+        "rebuilt-install.log": "882a4784b38453eddff753b13c6a822677c9bede43f7fe130c78279f263d3ef5",
+        "rebuilt-install.time": "d3dc6f4fee5b1e0a43e646ca75028fd938bf147f78a5347738192f8a05f9371e",
+        "rebuilt-origins.json": "57c9df7d5e58a847b15e34057d6480a016bbc2aa2a6b726cdce94030cc5846c6",
+        "rebuilt.log": "d17dc1b19cbe5a49b8cde67cb56119d1a78070975a36192f4aefdbe271be1c02",
+        "rebuilt.time": "5666ddf34ed26eaa7882d5fe5665bf5f5d3a3d85b86e5ad96076c102f6c6dca9",
+        "rebuilt.xml": "a5a553f32ffae2710ae92c3982e2736f3881a0f7bf0d9e328a3c1627f9520ea1",
+        "source-install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+        "source-install.time": "2f2314296c416c41104b2a4dbbeaeeeae247764355129964a893d0993f92da08",
+        "source.log": "a53c5af85eaac718cc91893b284b832e15255a9ef1826842360058dd668e7198",
+        "source.time": "cb207b9774f45c5e1c96b223827b0fc908d8dcfde0f9a783e7347f37ec80a91a",
+        "source.xml": "94d288d076e3f4f15c3ad81251adfe13c5f066778b7e4ab728582c26ecd4adfb"
+      },
+      "roles": {
+        "direct": 778,
+        "rebuilt": 778,
+        "source": 778
+      },
+      "worktree_inputs": {
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "docs/upgrades/oma/bar1m_resolution_plan_schema.md": "ea08f0e4ce91e90ecfcaf68cb6c7cf0fde42d0b5255edb71be21c6872d64ff0e",
+        "docs/upgrades/oma/oma-02-report.md": "bd5fa6204fc1f5b5fddc0267627bc5c08dced0ed88b70c6f450202142fc59c1c",
+        "docs/upgrades/oma/venue_api_field_map.json": "c682eae5d693cdcb56d653d0518d1a9c70f8297e86a9c169519cf2d0a98487c8",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+        "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+        "src/quantbt/adapters/venue_cash_spot.py": "d6f7a5c3ce27840fa8a44f16dc1c878ca4f5488aa74595ecb7c96782b8a6fc47",
+        "src/quantbt/adapters/venue_execution.py": "63b3aa231289c32639000bf7209179734b961031d23cd1e67bcc0501892f9a5c",
+        "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+        "src/quantbt/backends/financial_order_adapter.py": "1829e71e9ee19fae0b3c5327582a9832bd74cd3ee845c42eb2f8cf3041a134c9",
+        "src/quantbt/contracts/bundle.py": "ae3ea68d7dc9b222c2f11326f74ed8e5c9b43f479527761fa5e615cba5dbf73a",
+        "src/quantbt/contracts/minute_resolution.py": "b824040788fe04ccb311f761cf20f92511c19e1b7638867193b5eb690d1ae283",
+        "src/quantbt/endpoint.py": "29b3283e835ce13b45750849058cb8e632cb268090727bb861a8a53b8dc10c0b",
+        "tests/contracts/test_oma_minute_resolution.py": "a46c4420072411626247ec13535b1ad8a2e8e3d79e5b9e72bc7d83cb5d94b3d3",
+        "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+        "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+        "tests/fixtures/q12102_data/adp_core/expected_trace.json": "8f8f9db1bcd63e052d2f8e43505eb682478068191f38f81d7a8fbd38f931f2d7",
+        "tests/fixtures/q12102_data/adp_core/manifest.json": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67",
+        "tests/fixtures/q12102_data/adp_core/request.json": "a5fff5d34d12ff361a9f0a316766eaa1be18607a0ceb4b4c03a30d78727c7d65",
+        "tests/fixtures/q12102_data/adp_core/rows.json": "cdf17620f5a7c03f9d348cee38a666f0e7f4c8be03a3be917063686320f357ad",
+        "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+        "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+        "tests/orders_q12108/test_public_recorded_reports.py": "0b0a7b8a6f239debb89b6bf3919a74ea2318b4efd74c1ecc609fa6b3e849bdd7",
+        "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+        "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+        "tests/q12116/test_oma_cash_spot_policy.py": "e3d22b27000b4e3fe197d7b65bcb3735fc11b9928f27a72ecf05e7a1ae303fb4",
+        "tests/q12116/test_oma_venue_policy.py": "a164108c74bb050859e4ff7ef00ab5921341e4c789d0af42e64eaa6cdeff8348",
+        "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+        "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+        "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+        "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+        "tools/q121_runtime/apf_package.py": "a9a092286ef86aa2a1f9f65df43b0a44ab909e8346ff372e01be6e7ef02975a7",
+        "tools/q121_runtime/night168_package.py": "2e554c435ac7628db0d0157c5a272821d36f98db1d201af4c8d00078e432c1ae",
+        "upgrade/implement.md": "0720eeda41a1c9fb285eebf6951946c9634b285a0c365b273a0d9903c8f2d290"
+      }
+    },
+    "15": {
+      "admission_sha256": "2e217cbfd9f7f068a00d754c329826fdeb9b8dd510ec72c9143af2d8b11757cd",
+      "candidate": "6ce9582d9a0febd1d80217701a9e6cb68230ff8e",
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 15190429696,
+          "inodes": 5645993
+        },
+        "available_before": {
+          "bytes": 15161896960,
+          "inodes": 5645970
+        },
+        "host_pid1": "systemd",
+        "host_pids_checked": 180,
+        "observed_free_bytes_delta": 28532736,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 37,
+        "retained_allocated_bytes": 61440,
+        "scope": {
+          "cache": {
+            "allocated_bytes": 16384,
+            "entries": 4
+          },
+          "pytest": {
+            "allocated_bytes": 0,
+            "entries": 0
+          },
+          "site": {
+            "allocated_bytes": 28495872,
+            "entries": 14
+          },
+          "tmp": {
+            "allocated_bytes": 0,
+            "entries": 0
+          }
+        },
+        "scratch_absent": true,
+        "source": {
+          "rev-parse": "6ce9582d9a0febd1d80217701a9e6cb68230ff8e",
+          "status": "M src/quantbt/adapters/venue_cash_spot.py\n M tests/q12116/test_oma_cash_spot_policy.py"
+        },
+        "status": "PASS",
+        "utc": "2026-11-30T19:14:09.134330+00:00"
+      },
+      "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-15",
+      "retained_sha256": {
+        "admission.json": "2e217cbfd9f7f068a00d754c329826fdeb9b8dd510ec72c9143af2d8b11757cd",
+        "cleanup.json": "a1dc65933401c7832b4ce8b8995c1b0a7adc9315e5534f1e196dd9aaf0377fa1",
+        "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+        "collect.log": "e3792b15dc4d8087876a13b347defffb7d2a111b9ecd153ff0fa3ef7b974799a",
+        "collect.time": "6de3fa66734f643eb7a7d53fdfeacff83aa7eb1841e3e8b2bcc9656fb44e7606",
+        "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+        "install.time": "e3f2858ccb8cd111112bfd6be4e092de6da6a189fd65d2780bb781c83521295e",
+        "journal.jsonl": "a28977cad7e881e6dccef971623ea53fe42444fa74404b65f52c342ec4bf1467",
+        "nodes.json": "051b16e01df0b37b035e5e3d45262af0dd244110230f62c71cf1ab879e2a20f3",
+        "source.log": "9b0a886d87bf4bdb8e3247b9ad5083017c9a619e9e3ba871e5a82ac4ca4a7a77",
+        "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+        "source.time": "6bf2a37b1e11e12f90e3c3920d1973c96e65a867ba2655bed8e6f308a7dc9cda",
+        "source.xml": "7f1509deb837eb1e3541759824e9dab2861706846c9887fca7a7d781abe509b5"
+      },
+      "roles": {
+        "source": 26
+      },
+      "worktree_inputs": {
+        "docs/upgrades/oma/oma-02-report.md": "bd5fa6204fc1f5b5fddc0267627bc5c08dced0ed88b70c6f450202142fc59c1c",
+        "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+        "src/quantbt/adapters/venue_cash_spot.py": "d6b4ad048013d47d623f710f0c3e578823ba672c8d97ec0bfcba15320844e589",
+        "src/quantbt/adapters/venue_execution.py": "63b3aa231289c32639000bf7209179734b961031d23cd1e67bcc0501892f9a5c",
+        "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+        "src/quantbt/backends/financial_order_adapter.py": "1829e71e9ee19fae0b3c5327582a9832bd74cd3ee845c42eb2f8cf3041a134c9",
+        "src/quantbt/contracts/bundle.py": "ae3ea68d7dc9b222c2f11326f74ed8e5c9b43f479527761fa5e615cba5dbf73a",
+        "src/quantbt/contracts/minute_resolution.py": "b824040788fe04ccb311f761cf20f92511c19e1b7638867193b5eb690d1ae283",
+        "src/quantbt/endpoint.py": "29b3283e835ce13b45750849058cb8e632cb268090727bb861a8a53b8dc10c0b",
+        "tests/contracts/test_oma_minute_resolution.py": "a46c4420072411626247ec13535b1ad8a2e8e3d79e5b9e72bc7d83cb5d94b3d3",
+        "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+        "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+        "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+        "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+        "tests/orders_q12108/test_public_recorded_reports.py": "0b0a7b8a6f239debb89b6bf3919a74ea2318b4efd74c1ecc609fa6b3e849bdd7",
+        "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+        "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+        "tests/q12116/test_oma_cash_spot_policy.py": "e50b4b7ac04b74fc7a3545d9e89ff42affd44e7a815b4de5a80ed88265a2876f",
+        "tests/q12116/test_oma_venue_policy.py": "a164108c74bb050859e4ff7ef00ab5921341e4c789d0af42e64eaa6cdeff8348",
+        "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+        "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+        "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+        "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+        "upgrade/implement.md": "0720eeda41a1c9fb285eebf6951946c9634b285a0c365b273a0d9903c8f2d290"
+      }
+    }
+  },
+  "expected_base": 300,
+  "expected_quote": 97000,
+  "schema": "quantbt.oma.cash-spot-account-width.v1",
+  "status": "PASS_SOURCE_NATIVE_ACCOUNT_WIDTH",
+  "tested_account": 4294967295
+}

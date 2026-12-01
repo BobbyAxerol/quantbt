@@ -1,0 +1,93 @@
+{
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15268048896,
+      "inodes": 5646678
+    },
+    "available_before": {
+      "bytes": 15236685824,
+      "inodes": 5646579
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 167,
+    "observed_free_bytes_delta": 31363072,
+    "observed_free_inodes_delta": 99,
+    "protected_files": 30,
+    "retained_allocated_bytes": 409600,
+    "scope": {
+      "cache": {
+        "allocated_bytes": 1646592,
+        "entries": 46
+      },
+      "pytest": {
+        "allocated_bytes": 1200128,
+        "entries": 34
+      },
+      "site": {
+        "allocated_bytes": 28495872,
+        "entries": 14
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "e8bc26f5ff7e26c65663d22eab8f9db04a6131b3",
+      "status": "M src/quantbt/adapters/venue_execution.py\n M tests/q12116/test_oma_venue_policy.py\n?? docs/upgrades/oma/account_product_order_matrix.json\n?? docs/upgrades/oma/migration_matrix.json\n?? docs/upgrades/oma/oma-02-policy-candidate.json\n?? docs/upgrades/oma/rule_provenance_manifest.json\n?? docs/upgrades/oma/venue_api_field_map.json\n?? docs/upgrades/oma/venue_profile_specs/"
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T18:51:40.968017+00:00"
+  },
+  "inputs": {
+    "docs/upgrades/oma/oma-02-report.md": "9b1d1dea91f5e6776b226101fe1448c6380b492c907cfa479774c3b86aa2154e",
+    "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+    "src/quantbt/adapters/venue_execution.py": "24aa0e9efd79026eaca52c1083945e0474e4b10e39fe4dc469dafda16c315fc1",
+    "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+    "src/quantbt/contracts/bundle.py": "0b86706d83ee99a48c15a8dc78fe193b8c0889e6a4bcfb2acd96b2d27e701d69",
+    "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+    "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+    "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+    "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+    "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+    "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+    "tests/q12116/test_oma_venue_policy.py": "13415466a39e03fee6579cd50e47c3fa6916ba14d83e1325860fcb91a56c9820",
+    "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+    "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+    "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+    "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+    "upgrade/implement.md": "5af4ca6549662044b4728eece490b85de11ee5ef1b7620e2d64a5b6fc191c37c"
+  },
+  "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-8",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "new_controls": [
+    "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]",
+    "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change1]",
+    "tests/q12116/test_oma_venue_policy.py::test_zero_and_missing_minimum_are_distinct_in_the_declared_currency"
+  ],
+  "passed": 734,
+  "retained_sha256": {
+    "admission.json": "b77fcee8cd981eb7e2f8835dc8c215eff91bd57e9b73b983e35006ada3592fb5",
+    "cleanup.json": "82ee73000dee82af94223dfe1a538142bbf72d5fe07652a45a84dc8223a80d61",
+    "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+    "collect.log": "4e1e0709a3529170d1d7feef775903533582ec623063f6471a0c8789f61c9cfe",
+    "collect.time": "13b310a0710d8dfac6ebae0e2aea87012ef7110b36f83a916c9240cf34c6e011",
+    "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "install.time": "0a97b263898aca8e9ab0c9cef23914add7a1c102722ca7d57405a23e0b7d0ce0",
+    "journal.jsonl": "695dfcde3cb8379514dd415c7ea439e8b7bacc6d3c11483b547d5eaf9884c3ac",
+    "nodes.json": "1a3d192707816b7fab0b12d9f3b8e0c2929916bdd9e4df4f2a0ed18b2d5f8a12",
+    "source.log": "3fff84715bc9fb82ddb5a630ce6350488efc882243ba5d04da4e04f30d72e6c3",
+    "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+    "source.time": "b9fee6d7430d9ef851f572d9e26db62fb91efa4353ca47d93e80a2508a53b4cb",
+    "source.xml": "8078cc3c5bafc60654adf3dd56cdf2b3252da8bddb9bf0123f52098a6187ccca"
+  },
+  "schema": "quantbt.oma.ordinary-account-scope.v1",
+  "source_parent": "e8bc26f5ff7e26c65663d22eab8f9db04a6131b3",
+  "status": "PASS_SOURCE_ORDINARY_ACCOUNT_NEGATIVE_SCOPE"
+}

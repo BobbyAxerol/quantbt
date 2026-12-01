@@ -1,12 +1,17 @@
 """Cross-policy, source frontier, exact budget and public-output controls."""
-from dataclasses import replace
+from dataclasses import asdict, replace
 import json
 import sys
 from types import SimpleNamespace
 
 import pytest
 
-from quantbt.core.financial_replay import native_financial_module, FinancialInstrument, FinancialPrice
+from quantbt.contracts._shared import ContractError
+from quantbt.contracts.compatibility import BoundaryHandshakeV1
+from quantbt.core.financial_replay import (
+    DEPTH_DEFINITION_EPOCH_CAPABILITY, DEPTH_QUOTE_FOK_CAPABILITY,
+    native_financial_module, FinancialInstrument, FinancialPrice,
+)
 from quantbt.core.order_execution_rules import OrderExecutionDefinition
 from quantbt.core.order_execution import OrderExecutionFee
 from quantbt.core.order_execution import OrderExecutionCommand
@@ -148,6 +153,12 @@ def test_missing_new_native_capability_is_a_guard_not_a_callback_fallback(monkey
         ORDER_EXECUTION_SCHEMA_VERSION=1, LIQUIDITY_EXECUTION_SCHEMA_VERSION=1)
     monkeypatch.setitem(sys.modules,"_quantbt_native",old)
     value = request(task(AlgorithmBbo(reference=reference())),books=(book(1,1),))
+    with pytest.raises(ContractError, match="SCHEMA_HANDSHAKE_REQUIRED"):
+        native_financial_module(value)
+    old.q121_boundary_descriptor = lambda: asdict(BoundaryHandshakeV1(required_capabilities=(
+        DEPTH_DEFINITION_EPOCH_CAPABILITY, DEPTH_QUOTE_FOK_CAPABILITY,
+        "order_spot_liquid_owned_reduction_v1",
+    )))
     with pytest.raises(RuntimeError,match="order-algorithms schema"):
         native_financial_module(value)
 

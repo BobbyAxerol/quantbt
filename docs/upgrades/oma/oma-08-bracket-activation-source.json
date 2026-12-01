@@ -1,0 +1,199 @@
+{
+  "entry": {
+    "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-closeout.json",
+    "sha256": "a94ef495712f20b84876ec8758b52fcb759033d1edccdb777d0bb7fceae55ccf"
+  },
+  "first_attempt": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/admission.json",
+      "sha256": "707192b04c2acf68aedf26d42b549932bd769188347386678527f803885e4000"
+    },
+    "affected_fixtures": [
+      "tests/algorithms_q12110/test_q12110_boundaries.py",
+      "tests/q12116/test_recorded_algorithm_contract.py"
+    ],
+    "cleanup": {
+      "available_bytes_delta": 28708864,
+      "checked_host_pids": 179,
+      "protected_files": 1373,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/cleanup.json",
+        "sha256": "5594e3514e68e09b7670fcd73558966abc2a63b84eced2487f0ce2074216d5a8"
+      }
+    },
+    "cleanup_preflight_fail": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/cleanup-preflight-fail.txt",
+      "sha256": "691b4f13c8fc0fd7e54fc4f81f9c0d635fdcd23a75760a718bc4f91433c8a41a"
+    },
+    "counts": {
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "tests": 485
+    },
+    "divergence": "Two inherited mock descriptors predated inherited depth and recorded cumulative guard requirements.",
+    "log": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/source.log",
+      "sha256": "135a140c472f8249aca94983727747442e5adcf195d57ec2d62265f7e8977cce"
+    },
+    "new_native_evidence": [
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[parent_terminal_with_fill-10]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_alternate_stop_closes_only_30_lots_after_the_first_actual_profit_fill",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[full_fill-40]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[first_fill-0]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[parent_terminal_with_fill-0]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_full_fill_profile_waits_for_all_100_actual_entry_lots"
+    ],
+    "node_roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/nodes.json",
+      "sha256": "800dc634a8e5c01009a371c8f334261f2f5eae45399bd5cdf9ead41c318b1fad"
+    },
+    "status": "FAIL",
+    "xml": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/source.xml",
+      "sha256": "d4d7b1a89f5eb6f8a89ba75c9bd9c8dcfcf3223474503e330f5014e6ebe77d31"
+    }
+  },
+  "literal_oracle": {
+    "activation": [
+      "first documented fill at 3",
+      "terminal with actual 40 after effective cancel",
+      "actual 100 for full-fill"
+    ],
+    "foreclosed": "insufficient full-fill or canceled with zero fills produces no protection",
+    "money": [
+      "quote 17100, base 30 after TP",
+      "quote 19800, base 0 after the later stop"
+    ],
+    "partial": "parent 100 executes 40; four targets 10 each at 110/120/130/140 with stop trigger 90",
+    "remaining": "TP executes 10 and leaves 30 lots, or subsequent alternate stop executes exactly 30 and leaves zero"
+  },
+  "native": {
+    "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+  },
+  "parallel": {
+    "Q121": {
+      "head": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "status": [
+        "M rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/audit_snapshot_tests.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/mod.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/revised_reductions.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/modeled_restatement/tests.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/transaction.rs",
+        " M rust/crates/quantbt-engine/src/account/products/modeled_restatement.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/audit_links.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_stream.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_cash.py",
+        " M src/quantbt/core/financial_action_funding.py",
+        " M src/quantbt/core/financial_action_history.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_fx_attribution.py",
+        " M src/quantbt/core/financial_fx_source.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_imported_product_claims.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? rust/crates/quantbt-engine/src/account/carry/imported_correction.rs",
+        "?? rust/crates/quantbt-engine/src/account/native_currency/transaction/correction_lineage.rs",
+        "?? src/quantbt/core/financial_correction_history.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "fc80bb2fce203c2b11e911b1e613c9e4ead41436",
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "status": [
+        "M upgrade/implement.md",
+        "?? docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.json",
+        "?? docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.md"
+      ]
+    }
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "producer_scope_receipts": {
+    "q121-10": {
+      "scope": "LOCAL_SCOPED_PHASE_PASS",
+      "sha256": "4238bd360851e45b8cd2ad7741d8f061f6c4c9f5f5ba985a78bd43e643e559bb",
+      "source": "d7b5145d7b1b7f09d8829e8d6f1b5e06ab29d3bc"
+    },
+    "q121-11": {
+      "scope": "LOCAL_SCOPED_PASS_OWNER_REVIEW_READY_NO_RELEASE_PROMOTION",
+      "sha256": "7e8a299c1ad6f29d39578ea8c0c08327fe6f57f471d1e84021d4f11b348093ea",
+      "source": "134c69e6ccdbc35dc75b463b02431cacba84b2ac"
+    }
+  },
+  "qualified": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/admission.json",
+      "sha256": "3863f9a6bfc5bae6ad9eaeb35aad150ffffe80e9d325b8c6469e6afb973b1211"
+    },
+    "cleanup": {
+      "available_bytes_delta": 28708864,
+      "checked_host_pids": 178,
+      "protected_files": 1373,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/cleanup.json",
+        "sha256": "0539f302acb01d13e486e90a4a9ea62676844c1b8c6a820777977496fddc19b5"
+      }
+    },
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 485
+    },
+    "log": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/source.log",
+      "sha256": "042b44f87598901f516e4fb5f2e057af6cea3a7b972218bcf9306d9d1b563cc4"
+    },
+    "new_native_evidence": [
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[parent_terminal_with_fill-10]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_alternate_stop_closes_only_30_lots_after_the_first_actual_profit_fill",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[full_fill-40]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[first_fill-0]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[parent_terminal_with_fill-0]",
+      "tests/q12116/test_oma_actual_fill_bracket.py::test_full_fill_profile_waits_for_all_100_actual_entry_lots"
+    ],
+    "node_roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/nodes.json",
+      "sha256": "800dc634a8e5c01009a371c8f334261f2f5eae45399bd5cdf9ead41c318b1fad"
+    },
+    "xml": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/source.xml",
+      "sha256": "598d175139dec2bcb2b1756c54f2326a587303b7bc6d9828f77e8f7e3df3f3a0"
+    }
+  },
+  "remaining": [
+    "SL rejection and pending/late parent-sibling races",
+    "hard slot actual admission",
+    "parent budget retry",
+    "Dynamic Grid controls and displacement race",
+    "installed roles and phase closeout"
+  ],
+  "requirements": [
+    "OMA:ALG-01",
+    "OMA:ALG-02"
+  ],
+  "schema": "quantbt.oma.actual_fill_bracket.source.v1",
+  "source_parent": "ce2964fed1168ee41aa31daee9f107c47fe872ee",
+  "status": "PASS_SCOPED_SOURCE"
+}

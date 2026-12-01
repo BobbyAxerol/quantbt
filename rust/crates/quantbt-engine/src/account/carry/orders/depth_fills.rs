@@ -27,7 +27,20 @@ impl CarrySessionV1 {
         role: OrderLiquidityRoleV1,
         consume_book: bool,
     ) -> FinancialResult<bool> {
-        let immediate = matches!(
+        self.fill_depth_order_with_remainder(event, handle, old, levels, role, consume_book, None)
+    }
+
+    pub(super) fn fill_depth_order_with_remainder(
+        &mut self,
+        event: &CarryEventV1,
+        handle: OrderHandle,
+        old: NativeOrderV1,
+        levels: &[BookLevelV1],
+        role: OrderLiquidityRoleV1,
+        consume_book: bool,
+        cancel_remainder: Option<&'static str>,
+    ) -> FinancialResult<bool> {
+        let immediate = cancel_remainder.is_some() || matches!(
             old.place.tif,
             OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
         );
@@ -256,11 +269,11 @@ impl CarrySessionV1 {
                 self.terminate_order(
                     event,
                     old.place.order_id,
-                    if old.place.tif == OrderTimeInForceV1::Fok {
+                    cancel_remainder.unwrap_or(if old.place.tif == OrderTimeInForceV1::Fok {
                         "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
                     } else {
                         "NO_TRADABLE_REMAINDER"
-                    },
+                    }),
                 )?;
             }
             return Ok(false);
@@ -286,11 +299,11 @@ impl CarrySessionV1 {
                 i64::try_from(q.working).map_err(|_| FinancialErrorV1::Overflow)?;
             last.report.terminal_unfilled_count =
                 i64::try_from(q.terminal_remainder).map_err(|_| FinancialErrorV1::Overflow)?;
-            last.report.reason = Some(if reduce_done {
+            last.report.reason = Some(cancel_remainder.unwrap_or(if reduce_done {
                 "REDUCE_ONLY_REMAINDER_CANCELED"
             } else {
                 "IMMEDIATE_REMAINDER_CANCELED"
-            });
+            }));
         }
         next.reservation_id = None;
         if next.lifecycle.lifecycle().is_working() {

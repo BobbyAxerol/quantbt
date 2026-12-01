@@ -1,0 +1,64 @@
+{
+  "members": [
+    {
+      "account": 0,
+      "close_at": 90,
+      "legs": [
+        {
+          "earliest_at": 0,
+          "limit_tick": 2,
+          "node": 1,
+          "order": 100000,
+          "quantity": 20000
+        }
+      ],
+      "package_id": 1,
+      "submit_at": 2
+    },
+    {
+      "account": 0,
+      "close_at": 90,
+      "legs": [
+        {
+          "earliest_at": 0,
+          "limit_tick": 2,
+          "node": 1,
+          "order": 200000,
+          "quantity": 6000
+        }
+      ],
+      "package_id": 2,
+      "submit_at": 8
+    },
+    {
+      "account": 0,
+      "close_at": 90,
+      "legs": [
+        {
+          "earliest_at": 10,
+          "limit_tick": 2,
+          "node": 1,
+          "order": 300000,
+          "quantity": 6000
+        }
+      ],
+      "package_id": 3,
+      "submit_at": 8
+    }
+  ],
+  "schema": "quantbt.oma.phase09.package_resource_graph.v1",
+  "scopes": [
+    {
+      "account": 0,
+      "currency": 0,
+      "maximum_count": 50000,
+      "packages": [
+        1,
+        2,
+        3
+      ],
+      "scope": 7
+    }
+  ],
+  "unit": "native quote counts"
+}

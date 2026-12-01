@@ -1,0 +1,63 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "2ee13cc026481f86f1f830af220115b8e9ac105a",
+  "cleanup": {
+    "host_pids_checked": 178,
+    "observed_free_bytes_delta": 28553216,
+    "observed_free_inodes_delta": 23,
+    "protected_files": 644,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-19",
+  "literals": {
+    "ack_receive": 15,
+    "active_band_ceiling": 999,
+    "arrival": 12,
+    "band_reject": "PRICE_BAND",
+    "cash_reject": "INSUFFICIENT_NATIVE_CURRENCY",
+    "control_fill": 14,
+    "definition_available": 11,
+    "initial_cash": 40000,
+    "other_order_reserve": 16000,
+    "requested_native_quote": 25000,
+    "trigger_receive": 10
+  },
+  "measured_seconds": 18.07,
+  "native": {
+    "elf_sha256": "f82d23323cac54ec6f201eea0e794a988ca1b5a646f8b02a09798285cf20f4d9",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-12/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "f681ab5f5de0ff15b4c1fa6501c30dbc46a71daf26ecbfe2de72693209cd1080"
+  },
+  "passed": 135,
+  "peak_rss_bytes": 218775552,
+  "phase": "OMA-06",
+  "preserved_failed_attempts": [
+    {
+      "cleanup": "891e5796f70d69c54b124f3bfeb12809a22a687703355ecab221c1337916f95b",
+      "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-17",
+      "log": "d8e60c8eaf99779af91c51a5f2dcc73f55ca03c0a026a129a706b6a5d0e1b146",
+      "reason": "missing tick multiple"
+    },
+    {
+      "cleanup": "28e43458526ac0c706f770ce701c08d556b4c1631dd967e33a48d9b494562a60",
+      "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-18",
+      "log": "9101e1b88479b823acb31c6a2f3395a978d1399e7d926d9f1abe6bb4e92961df",
+      "reason": "input quote exceeded new active band"
+    }
+  ],
+  "schema": "quantbt.oma.source-slice.v1",
+  "seals": {
+    "admission.json": "decb09ff4302914ba0fe9a900ebc484f75dea777aecf0fc695ec43acfb161c39",
+    "cleanup.json": "8a89bc18ec3e66e976bbfe177e73527cf6f992a26658d5ea82afcea10fe9dbfb",
+    "journal.jsonl": "97fe5904543ed28bf9c4e6b8a5074d20afe905f42951303ed71afadeefa5167c",
+    "nodes.json": "72c4c77f724fecaa2abdbd542c6c53f47ec76ed55409e6e8ae4cdcb7bfde0e2c",
+    "source.log": "3aa1fe1e788b5c99a89b663df2bd3184623ca70bce3a33e2aeb66afe5ad0de37",
+    "source.xml": "17f3cb3de9d19b3d13dc4c0929b71982eba640bcfbd2c302726697f5310dd7b5"
+  },
+  "siblings": {
+    "Q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "RI": "12325b2b2f04c0e9e8bee94083a599a314e1ea37"
+  },
+  "status": "SOURCE_PASS_CONDITIONAL_ARRIVAL_REVALIDATION"
+}

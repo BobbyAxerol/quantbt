@@ -82,7 +82,7 @@ pub(super) fn event(row: &Bound<'_, PyAny>) -> PyResult<OrderActionV1> {
                 lots: count(row, "lots", 1)?,
             }
         }
-        "gap" => {
+        "gap" | "market_halt" => {
             unused(&[
                 "trade_id",
                 "aggressor_side",
@@ -91,9 +91,13 @@ pub(super) fn event(row: &Bound<'_, PyAny>) -> PyResult<OrderActionV1> {
                 "bar_open_at",
             ])?;
             if reset || !levels.is_empty() {
-                return Err(error("gap has no levels/reset"));
+                return Err(error(format_args!("{kind} has no levels/reset")));
             }
-            LiquidityEventKindV1::Gap
+            if kind == "market_halt" {
+                LiquidityEventKindV1::MarketHalt
+            } else {
+                LiquidityEventKindV1::Gap
+            }
         }
         "bar" => {
             unused(&["trade_id", "aggressor_side"])?;

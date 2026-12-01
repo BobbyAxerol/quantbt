@@ -126,12 +126,21 @@ impl CarrySessionV1 {
         let OrderCommandKindV1::Place(place) = &command.kind else {
             return Ok(None);
         };
-        let Some(CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))) =
-            event.causes.first().and_then(|id| self.economic.get(id)).map(|row| &row.action)
-        else {
+        let Some(authority) = self.maintenance_arrival_authority(event) else {
             return Ok(None);
         };
         let actual = self.maintenance_place(authority, event.available_at)?;
         Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
+    }
+
+    pub(in crate::account::carry::orders) fn maintenance_arrival_authority(
+        &self,
+        event: &CarryEventV1,
+    ) -> Option<&OrderMaintenanceCheckV1> {
+        let cause = self.economic.get(event.causes.first()?)?;
+        match &cause.action {
+            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority)) => Some(authority),
+            _ => None,
+        }
     }
 }

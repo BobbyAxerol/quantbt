@@ -398,6 +398,10 @@ impl CausalClock {
         self.sealed_through
     }
 
+    pub(crate) fn next_ready_time(&self) -> Option<TimestampNs> {
+        self.index.ready.first().map(|key| key.0.ts)
+    }
+
     /// Exact original metadata for prefix validation; never pops or replays it.
     pub(crate) fn registered_event_v2(&self, id: EventIdV1) -> Option<&ClockEventV1> {
         self.entries.get(&id).map(|entry| &entry.event)

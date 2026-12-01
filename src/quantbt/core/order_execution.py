@@ -18,10 +18,10 @@ from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
-    from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2
+    from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2, PackageExecutionBundleV3
     from .order_algorithms import ExecutionAlgorithmBundle
     from .order_close_all import ExecutionAlgorithmBundleV2
-    from .liquidity_execution import LiquidityExecutionBundle
+    from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
     from .order_recorded import (OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
@@ -33,7 +33,10 @@ __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
     "OrderExecutionCommand", "OrderExecutionScheduledCommand",
     "OrderExecutionOpportunity", "OrderExecutionBundle",
+    "CampaignEntryOrderBundleV1",
 ]
+
+CAMPAIGN_ENTRY_SLOTS_CAPABILITY = "order_campaign_entry_slots_v1"
 
 _I64_MIN, _I64_MAX = -(1 << 63), (1 << 63) - 1
 _U16_MAX, _U32_MAX, _U64_MAX = (1 << 16) - 1, (1 << 32) - 1, (1 << 64) - 1
@@ -352,9 +355,9 @@ class OrderExecutionBundle:
     risk_observation_plan: OrderRiskObservationPlan | OrderRiskObservationPlanV2 | RecordedOrderRiskObservationPlanV1 | None = None
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
-    liquidity_bundle: LiquidityExecutionBundle | None = None
+    liquidity_bundle: LiquidityExecutionBundle | SyntheticDepthStpBundleV1 | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
-    package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | None = None
+    package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | PackageExecutionBundleV3 | None = None
     recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2
                             | OrderExecutionRecordedCorrectionGroupV1 | OrderExecutionRecordedCorrectionBatchV1, ...] = ()
     business_response_plan: OrderBusinessResponsePlan | None = None
@@ -363,7 +366,7 @@ class OrderExecutionBundle:
     def __post_init__(self) -> None:
         from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
-        from .liquidity_execution import LiquidityExecutionBundle
+        from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
         from .order_recorded import (OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1,
                                      OrderExecutionRecordedReport)
         from .order_risk_observations import risk_observation_capability
@@ -410,6 +413,11 @@ class OrderExecutionBundle:
                 raise TypeError("liquidity_bundle must be a LiquidityExecutionBundle")
             if self.opportunities:
                 raise ValueError("liquidity_bundle cannot mix with legacy opportunities")
+            if type(self.liquidity_bundle) is SyntheticDepthStpBundleV1 and self.package_bundle is not None:
+                from .package_execution import _ATOMIC_POLICIES
+
+                if any(plan.policy in _ATOMIC_POLICIES for plan in self.package_bundle.plans):
+                    raise ValueError("synthetic depth STP cannot combine with atomic package matching")
             liquidity_events = self.liquidity_bundle.events
         _tuple(self.fee_profiles, "fee_profiles", OrderExecutionFeeProfile, 16)
         _tuple(self.definition_events, "definition_events", OrderExecutionDefinition, 4096)
@@ -451,3 +459,34 @@ class OrderExecutionBundle:
             validate_algorithm_combinations(self)
         if self.business_response_plan is not None:
             self.business_response_plan.validate_bundle(self)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class CampaignEntryOrderBundleV1(OrderExecutionBundle):
+    """Exclusive modeled position route with a cap on concurrent campaigns.
+
+    Each task_id identifies one campaign on the single bound account and
+    position symbol. Its opening lots and close commitments share that key.
+    Native staging owns slot admission before scheduling an order arrival.
+    """
+
+    maximum_entry_slots: int
+    entry_side: Literal[-1, 1]
+
+    def __post_init__(self) -> None:
+        OrderExecutionBundle.__post_init__(self)
+        _integer(self.maximum_entry_slots, "maximum_entry_slots", 1, self.profile.maximum_orders)
+        _integer(self.entry_side, "entry_side", -1, 1)
+        if self.entry_side == 0:
+            raise ValueError("entry_side must be -1 or +1")
+        if len(self.instruments) != 1 or self.instruments[0].kind != "position":
+            raise ValueError("campaign slots require one position symbol")
+        if (self.recorded_reports or self.algorithm_bundle is not None or self.package_bundle is not None
+                or self.business_response_plan is not None or self.definition_events):
+            raise ValueError("campaign slots require exclusive ordinary modeled order ownership")
+
+
+def campaign_entry_capabilities(orders: OrderExecutionBundle | None) -> tuple[str, ...]:
+    if type(orders) is CampaignEntryOrderBundleV1:
+        return (CAMPAIGN_ENTRY_SLOTS_CAPABILITY,)
+    return ()

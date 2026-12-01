@@ -1,0 +1,180 @@
+{
+  "actions": {
+    "atomic-tests": {
+      "elapsed_seconds": 0.21,
+      "logs": {
+        "-result.json": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/atomic-tests-result.json",
+          "sha256": "40119438ca26b481c4c6839bd8e0d71f4f8b4f05705f887258f05ffb8a01aa5e"
+        },
+        ".log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/atomic-tests.log",
+          "sha256": "b1f28e6865aef59e2b46636b3209157f3300905b0872c5b9fe0a205a75c27062"
+        },
+        ".stderr": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/atomic-tests.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "peak_sampled_disk_bytes": 209764352,
+      "peak_sampled_rss_bytes": 507904
+    },
+    "compile": {
+      "elapsed_seconds": 116.577,
+      "logs": {
+        "-result.json": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/compile-result.json",
+          "sha256": "1fb12a1d70107d24adfe65555e83099b3c5c67e0d52f19b5cd78bfca1c1876f7"
+        },
+        ".log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/compile.log",
+          "sha256": "e2d865f2201275f1a97e0d2f9198bd1a1af75617ddc14619bbf98dac654b8d2b"
+        },
+        ".stderr": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/compile.stderr",
+          "sha256": "5f3fcdfda71b3b5ccb4ff76ec96456a1426349bc9f225fe641f51f33fce60561"
+        }
+      },
+      "peak_sampled_disk_bytes": 249942016,
+      "peak_sampled_rss_bytes": 1730236416
+    },
+    "currency-ledger": {
+      "elapsed_seconds": 0.21,
+      "logs": {
+        "-result.json": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/currency-ledger-result.json",
+          "sha256": "61dfdbe609c1614ca907e7a583651328c89312c1f347a7159de4983667db532a"
+        },
+        ".log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/currency-ledger.log",
+          "sha256": "74ad5d3d1a927e9ac2afa64486b62aae658516de8adcc5439bbcd79dfee5d5e7"
+        },
+        ".stderr": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/currency-ledger.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "peak_sampled_disk_bytes": 209764352,
+      "peak_sampled_rss_bytes": 1306624
+    },
+    "order-projection": {
+      "elapsed_seconds": 0.007,
+      "logs": {
+        "-result.json": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/order-projection-result.json",
+          "sha256": "21d9e2b8e837b2c139441fcdff8e26202c080e64a07361a64b5cde1d4ab7457e"
+        },
+        ".log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/order-projection.log",
+          "sha256": "cafd9c1dd8ea24af9cdb90e512fe4585cef14b3560aadf410c173b6f6eaff7a9"
+        },
+        ".stderr": {
+          "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/order-projection.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "peak_sampled_disk_bytes": 209764352,
+      "peak_sampled_rss_bytes": 1265664
+    }
+  },
+  "admission": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/admission.json",
+    "sha256": "a49c4c0073c6b5f39f4e8d36310a29ff99ca1e104ca8ce15f4a7708570e536ca"
+  },
+  "checkpoint": "Exact pre-commit and post-commit package controls compare independent sessions.",
+  "cleanup": {
+    "observed_free_bytes_delta": 207409152,
+    "observed_free_inodes_delta": 187,
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/cleanup.json",
+    "protected_files": 593,
+    "scratch_absent": true,
+    "sha256": "2ca8403b49976e290a1db7741101ab68a7cf1963702165bb48e8fcc8536fc71b"
+  },
+  "installed_candidate": "08bb60e4d896c909df9ce4a0f223e64b7100ba0f",
+  "native_production_wheel": {
+    "elf_sha256": "3c168f2975c5daf9a7fc8719d9bb4c35ef05030d27a0aea9430c68746badb4c8",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a1d8af7e298110d433eb6a5b6897729c190884f97aebab6910f9229c40b2e837"
+  },
+  "phase": "OMA-09",
+  "postcommit": {
+    "fixture_executions": 2,
+    "routes": [
+      "book",
+      "quote"
+    ],
+    "stage": 8,
+    "witness": "Committed fills and consumption survive output interruption. The poisoned session refuses checkpoint and resume."
+  },
+  "precommit": {
+    "fixture_executions": 14,
+    "routes": [
+      "book",
+      "quote"
+    ],
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "witness": "Complete fingerprint equality, one typed rejection receipt, preserved ID and scheduled feedback semantics and idempotence on repeated dispatch."
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "remaining_authority": [
+    "OMA-09/exact-package-finality",
+    "OMA-09/original-shared-replay"
+  ],
+  "requirements": [
+    "OMA:PAK-07",
+    "OMA:COR-06 (package atomic scope)"
+  ],
+  "retained_proof": "Installed core, sdist and production native wheel rehashed after exact scratch removal.",
+  "schema": "quantbt.oma.phase09.native_atomic.v1",
+  "scope": "Native compile and test-only book and quote fault injection on the installed candidate source.",
+  "source": "21ec3d0b1bf9dccc1ce0d31189a2c11e0f9cf18d",
+  "source_oracles": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs": "b1635f800da8d7c2cb9a2c19f1d15d3b6163cb66c425bec94322d2ed62160d58",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs": "a71b601e3a610fac8ba5aeb4548143ada4b980af757c9be9c346f24fce2043e9",
+    "rust/crates/quantbt-engine/tests/q121_currency_ledger.rs": "c62cf493a06d91dda68e9e801a879be739e521ab9df9000678dd7186c540e10a",
+    "rust/crates/quantbt-engine/tests/q121_order_projection.rs": "62ab30296fba0bca2b416b8de45fdf330d43df425cb3a291094f9ede5e30f1e0"
+  },
+  "status": "PASS_SCOPED",
+  "target_rosters": {
+    "q121_currency_ledger": {
+      "executable_sha256": "4cc60242f5a43d70d56a6bbb8dcdccbcecbee0105371d5741295ad068055c655",
+      "tests": {
+        "currency-ledger": [
+          "all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill"
+        ]
+      }
+    },
+    "q121_order_projection": {
+      "executable_sha256": "69a30e1100a637d6b0590f2b00eae46d37c4f92d6b10c8ac8e2dba8733869950",
+      "tests": {
+        "order-projection": [
+          "precommit_fault_does_not_return_observable_phantom_effects"
+        ]
+      }
+    },
+    "quantbt_engine": {
+      "executable_sha256": "5f9a807550775b2354397bfd0c9d88a0758cafb689b3a56623b1ec3b0991053b",
+      "tests": {
+        "atomic-tests": [
+          "account::carry::orders::packages::atomic_tests::checkpoints_before_and_after_atomic_commit_preserve_outcomes_without_sharing_state",
+          "account::carry::orders::packages::atomic_tests::every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection",
+          "account::carry::orders::packages::atomic_tests::out_of_order_risk_receipts_do_not_restore_an_older_packet",
+          "account::carry::orders::packages::atomic_tests::stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume",
+          "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state"
+        ]
+      }
+    }
+  },
+  "terminal": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-18/terminal.json",
+    "sha256": "a52891952e3484cd79a5c277770559a4053207bca5d39aa3bfac4aa15fbc9afa"
+  }
+}

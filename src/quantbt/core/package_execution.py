@@ -27,6 +27,7 @@ if TYPE_CHECKING:
 __all__ = [
     "PackageResource", "PackageTrade", "PackageFinancial", "PackageHedge",
     "PackagePlan", "PackageExecutionBundle", "PackageExecutionBundleV2",
+    "PackageCashBudgetV1", "PackageExecutionBundleV3",
 ]
 
 _POLICIES = (
@@ -515,3 +516,60 @@ class PackageExecutionBundleV2(PackageExecutionBundle):
                 raise ValueError("duplicate package source sequence")
             identities[event.event_id] = event
             sources[key] = event.event_id
+
+
+PACKAGE_CASH_BUDGET_CAPABILITY = "order_package_cash_budget_v1"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PackageCashBudgetV1:
+    """One internal cash ceiling over named package orders in a physical wallet.
+
+    Counts use the wallet currency quantum. Scopes may overlap, and a proposal
+    has to fit each applicable ceiling. Actual order cash flows and live
+    holds consume capacity. The ceiling itself grants no physical funds.
+    """
+
+    scope_id: int
+    account: int
+    currency: int
+    maximum_count: int
+    package_ids: tuple[int, ...]
+
+    def __post_init__(self) -> None:
+        _integer(self.scope_id, "scope_id", 1)
+        _integer(self.account, "account", high=_U32_MAX)
+        _integer(self.currency, "currency", high=_U16_MAX)
+        _integer(self.maximum_count, "maximum_count", 1, _I64_MAX)
+        _tuple(self.package_ids, "package_ids", int, 64)
+        for package_id in self.package_ids:
+            _integer(package_id, "package_id")
+        if not self.package_ids or len(set(self.package_ids)) != len(self.package_ids):
+            raise ValueError("cash budget requires distinct nonempty package_ids")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PackageExecutionBundleV3(PackageExecutionBundle):
+    """Modeled package order admission with explicit internal cash ceilings."""
+
+    cash_budgets: tuple[PackageCashBudgetV1, ...]
+    schema_version: int = field(default=3, init=False)
+
+    def __post_init__(self) -> None:
+        _integer(self.schema_version, "schema_version", 3, 3)
+        _tuple(self.cash_budgets, "cash_budgets", PackageCashBudgetV1, 64)
+        PackageExecutionBundle.__post_init__(self)
+        plans = {plan.package_id: plan for plan in self.plans}
+        scope_ids = set()
+        for budget in self.cash_budgets:
+            _record(budget, "cash_budgets", PackageCashBudgetV1)
+            PackageCashBudgetV1.__post_init__(budget)
+            if budget.scope_id in scope_ids:
+                raise ValueError("duplicate cash budget scope_id")
+            scope_ids.add(budget.scope_id)
+            for package_id in budget.package_ids:
+                plan = plans.get(package_id)
+                if plan is None or plan.account != budget.account or plan.policy in _ATOMIC_POLICIES:
+                    raise ValueError("cash budget requires a modeled non-atomic package in the same account")
+        if not scope_ids:
+            raise ValueError("cash_budgets must be nonempty")

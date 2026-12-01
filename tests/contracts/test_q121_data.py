@@ -61,6 +61,47 @@ def _fixture_bundle():
     return read_mini_bundle(FIXTURE, request)
 
 
+def test_minute_role_membership_respects_parent_and_knowledge_clocks():
+    bundle = _fixture_bundle()
+    parent = DataIntervalV1(START - STEP, START + STEP)
+    def bars(span=parent, cutoff=START + STEP, role="trade_price"):
+        return bundle.confirmed_minute_bars(instrument_id="inst-z", role=role, parent=span, known_at_ns=cutoff)
+
+    assert [row.event_ns for row in bars()] == [START, START + STEP]
+    assert [row.payload["open_ns"] for row in bars()] == [START - STEP, START]
+    with pytest.raises(ContractError, match="MINUTE_UNAVAILABLE"):
+        bars(cutoff=START + STEP - 1)
+    with pytest.raises(ContractError, match="MINUTE_ROLE_NOT_REQUESTED"):
+        bars(role="mark_price")
+    with pytest.raises(ContractError, match="UNSUPPORTED_MINUTE_GRID"):
+        bars(span=DataIntervalV1(START, START + 90_000_000_000))
+    with pytest.raises(ContractError, match="MINUTE_COVERAGE_GAP"):
+        bars(span=DataIntervalV1(START, END))
+    with pytest.raises(ContractError, match="MINUTE_COVERAGE_GAP"):
+        bars(span=DataIntervalV1(START - STEP + 15_000_000_000, START + 15_000_000_000))
+
+
+@pytest.mark.parametrize("mutation,code", [("duplicate", "ROW_ORDER"), ("unfinished", "UNCONFIRMED_BAR"), ("zero", None)])
+def test_minute_roles_preserve_zero_volume_and_reject_duplicate_or_unfinished_bars(mutation, code):
+    manifest, rows, request = _documents()
+    first, second = [row for row in rows["rows"] if row["instrument_id"] == "inst-z" and row["kind"] == "ohlcv"]
+    if mutation == "duplicate":
+        identity = second["record_id"]
+        second.update(deepcopy(first), record_id=identity)
+    elif mutation == "unfinished":
+        second["payload"]["confirm"] = False
+    else:
+        second["payload"]["volume"] = "0"
+    if code is not None:
+        with pytest.raises(ContractError, match=code):
+            _bundle(manifest, rows, request)
+    else:
+        bundle = _bundle(manifest, rows, request)
+        bars = bundle.confirmed_minute_bars(instrument_id="inst-z", role="trade_price",
+            parent=DataIntervalV1(START, START + STEP), known_at_ns=START + STEP)
+        assert len(bars) == 1 and bars[0].payload["volume"] == "0"
+
+
 def _market_context_documents(*, price_scale="1", quantity_scale="1"):
     manifest, rows, request = _documents()
     bases = {"inst-z": "opaque-base-z", "inst-a": "opaque-base-a"}

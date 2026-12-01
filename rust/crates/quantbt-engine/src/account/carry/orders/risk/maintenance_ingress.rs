@@ -62,7 +62,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 | OrderActionV1::ConfigureBarController(_)
                 | OrderActionV1::ConfigureBarControllerV2 { .. }
                 | OrderActionV1::ConfigurePackages(_)
-                | OrderActionV1::ConfigurePackagesControlled { .. }
+                | OrderActionV1::ConfigurePackagesControlled { .. } | OrderActionV1::ConfigurePackagesBudgeted { .. }
                 | OrderActionV1::Decision { .. }
                 | OrderActionV1::ObservedReport { .. }
                 | OrderActionV1::ObservedCorrectionGroup(_) | OrderActionV1::ObservedCorrectionBatch(_),

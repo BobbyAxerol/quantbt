@@ -30,16 +30,20 @@ pub(super) fn check_source(carry:Option<&CarryBundleV1>,source:&str)->PyResult<(
 pub(super) fn policy_identity(
     risk:&Option<RiskRequestV1>,audit:&Option<crate::financial_audit_request::FinancialAuditPlanV1>,
     observations:Option<[u8;32]>,orders:bool,algorithms:bool,source:&str,committed_risk:bool,
+    feedback_delivery:OrderFeedbackDeliveryV1,
 )->PyResult<[u8;32]> {
     let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
     let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
         p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
         p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
-    let base = configuration_hash(&(risk,audit,observations,orders,algorithms,source))?;
+    let mut base = configuration_hash(&(risk,audit,observations,orders,algorithms,source))?;
     if committed_risk {
-        configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))
-    } else {
-        Ok(base)
+        base = configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))?;
+    }
+    match feedback_delivery {
+        OrderFeedbackDeliveryV1::Legacy => Ok(base),
+        OrderFeedbackDeliveryV1::Sequential => configuration_hash(&(base,"financial_feedback_delivery_v1",SEQUENTIAL_FEEDBACK)),
+        OrderFeedbackDeliveryV1::SealedBatch => configuration_hash(&(base,"financial_feedback_delivery_v1",SEALED_BATCH_FEEDBACK)),
     }
 }
 fn before_data(
@@ -163,11 +167,11 @@ struct SavedDriverV2 {
 }
 impl FinancialFeedbackOwner {
     pub(crate) fn new_stream_v2(request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
-        prefix:Option<&Bound<'_,PyAny>>)->PyResult<Self> {
+        prefix:Option<&Bound<'_,PyAny>>,feedback_delivery:OrderFeedbackDeliveryV1)->PyResult<Self> {
         let clocks=PyTuple::empty(request.py());
         let (text,source,_)=before_data(request,before,clocks.as_any(),None,None,None)?;
         let imported=imported_boundary(request,before,prefix)?;
-        let mut owner=Self::new_owner(request,Some(&source),imported.as_ref())?;
+        let mut owner=Self::new_owner(request,Some(&source),imported.as_ref(),feedback_delivery)?;
         let input=owner.session.begin_financial_input_stream_v2().map_err(error)?;
         let row=AdmissionV2 {before_sha256:digest(text.as_bytes()),before_json:text,generation:0,
             input_identity:input.current_input_identity(),horizon:input.horizon(),sealed_through:None,
@@ -203,7 +207,7 @@ impl FinancialFeedbackOwner {
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
         if recorded_order_risk != self.recorded_order_risk
             || policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,
-            &source,committed_stream_risk)?!=stream.metadata.root_driver_policy {
+            &source,committed_stream_risk,self.feedback_delivery)?!=stream.metadata.root_driver_policy {
             return Err(error("changed immutable observation/risk/audit/execution policy"));
         }
         let horizon=financial.valuation.as_of;

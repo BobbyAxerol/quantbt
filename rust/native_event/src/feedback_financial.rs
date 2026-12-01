@@ -6,10 +6,22 @@ use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
 };
-use quantbt_engine::account::{carry::{CarrySessionV1, ImportedFxBoundaryV1, ImportedProductBoundaryV1}, native_currency::*, risk::*};
+use quantbt_engine::account::{carry::{CarrySessionV1, ImportedFxBoundaryV1, ImportedProductBoundaryV1, OrderFeedbackDeliveryV1}, native_currency::*, risk::*};
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 mod checkpoint;
 mod stream;
+
+pub(super) const SEQUENTIAL_FEEDBACK: &str = "SEQUENTIAL_FEEDBACK";
+pub(super) const SEALED_BATCH_FEEDBACK: &str = "SEALED_BATCH_FEEDBACK";
+
+pub(super) fn delivery_policy(mode: Option<&str>) -> PyResult<OrderFeedbackDeliveryV1> {
+    match mode {
+        None => Ok(OrderFeedbackDeliveryV1::Legacy),
+        Some(SEQUENTIAL_FEEDBACK) => Ok(OrderFeedbackDeliveryV1::Sequential),
+        Some(SEALED_BATCH_FEEDBACK) => Ok(OrderFeedbackDeliveryV1::SealedBatch),
+        Some(_) => Err(PyValueError::new_err("unknown financial feedback policy")),
+    }
+}
 
 pub(super) struct FinancialFeedbackOwner {
     stream: Option<crate::financial_stream::FinancialStreamDriverV2>,
@@ -19,6 +31,7 @@ pub(super) struct FinancialFeedbackOwner {
     callback_submissions: Option<u64>,
     callback_work_baseline: Option<u64>,
     session: CarrySessionV1,
+    feedback_delivery: OrderFeedbackDeliveryV1,
     horizon: i64,
     final_risk: Option<RiskRequestV1>,
     committed_stream_risk: bool,
@@ -30,12 +43,12 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
-    pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
-        Self::new_owner(request,None,None)
+    pub fn new(request: &Bound<'_, PyAny>, feedback_delivery: OrderFeedbackDeliveryV1) -> PyResult<Self> {
+        Self::new_owner(request,None,None,feedback_delivery)
     }
 
     fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>,
-        imported:Option<&ImportedFinancialBoundaryV1>) -> PyResult<Self> {
+        imported:Option<&ImportedFinancialBoundaryV1>, feedback_delivery: OrderFeedbackDeliveryV1) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
@@ -61,7 +74,7 @@ impl FinancialFeedbackOwner {
         if recorded_order_risk && stream_source.is_some_and(|source| source != "recorded_reports") {
             return Err(PyValueError::new_err("recorded order risk requires the recorded_reports stream source"));
         }
-        if !orders && stream_source.is_none() {
+        if !orders && (stream_source.is_none() || feedback_delivery != OrderFeedbackDeliveryV1::Legacy) {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
             ));
@@ -82,7 +95,8 @@ impl FinancialFeedbackOwner {
             Some(stream::observation_hash(&observations)?)
         } else {None};
         let root_driver_policy=stream_source.map(|source|stream::policy_identity(
-            &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source,committed_stream_risk)).transpose()?;
+            &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source,committed_stream_risk,
+            feedback_delivery)).transpose()?;
         let carry = carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
         let mut session = match imported.and_then(|boundary| boundary.fx.as_ref()) {
             Some(boundary) => CarrySessionV1::new_importing_fx(native, carry, boundary),
@@ -106,6 +120,7 @@ impl FinancialFeedbackOwner {
             callback_submissions: Some(0),
             callback_work_baseline: Some(0),
             session,
+            feedback_delivery,
             horizon,
             final_risk,
             committed_stream_risk,
@@ -124,8 +139,8 @@ impl FinancialFeedbackOwner {
             ));
         }
         let advanced=py.detach(|| match &self.stream {
-            Some(stream)=>self.session.advance_financial_input_stream_v2(&stream.input,self.horizon),
-            None=>self.session.advance_to_order_decision(self.horizon),
+            Some(stream)=>self.session.advance_financial_input_stream_with_feedback_v2(&stream.input,self.horizon,self.feedback_delivery),
+            None=>self.session.advance_to_order_decision_with_feedback(self.horizon,self.feedback_delivery),
         });
         match advanced {
             Ok(Some(view)) => Ok(Some(OrderDecisionCore::adapt(&view))),

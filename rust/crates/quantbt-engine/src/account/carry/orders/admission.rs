@@ -58,6 +58,14 @@ impl CarrySessionV1 {
         let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
             "admitted command lost order",
         ))?;
+        // A native maintenance IOC on the quote-opportunity route can attempt
+        // its actual slice when the whole-close cash bound cannot fit. The
+        // matcher previews this slice's risk, fees and spendability before commit.
+        let maintenance_quote_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
+            if place.reduce_only && place.tif == OrderTimeInForceV1::Ioc)
+            && old.reservation_id.is_none()
+            && state.liquidity.is_none()
+            && self.maintenance_arrival_authority(event).is_some();
         let mut next = old.clone();
         let resolution = CommandResolutionV1 {
             command: CommandIdV1(command.command_id),
@@ -108,7 +116,10 @@ impl CarrySessionV1 {
                         Err(error) if super::risk::risk_price_rejection(&error) => Err(error),
                         Err(error) => return Err(error),
                     };
-                    if let Err(error) = risk {
+                    if let Err(error) = risk
+                        && !(maintenance_quote_ioc
+                            && matches!(error, FinancialErrorV1::InsufficientSpendable))
+                    {
                         reason = match error {
                             FinancialErrorV1::InvalidInput(message) => Some(message),
                             error => match business_error(&error) {
@@ -123,7 +134,17 @@ impl CarrySessionV1 {
         let mut prepared = None;
         if reason.is_none() {
             match self.prepare_order_reservation(&old, &mut next, event) {
-                Ok(packet) => prepared = Some(packet),
+                Ok((packet, count)) => {
+                    reason = self.package_cash_budget_refusal(&next, &packet.preview)?;
+                    if reason.is_none() {
+                        prepared = Some((packet, count));
+                    }
+                }
+                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_quote_ioc => {
+                    next.reservation_id = None;
+                    let packet = self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
+                    prepared = Some((packet, 0));
+                }
                 Err(error) => match business_error(&error) {
                     Some(value) => reason = Some(value),
                     None => return Err(error),
@@ -264,6 +285,16 @@ impl CarrySessionV1 {
             Ok(value) => value,
             Err(_) => return Ok(Some("UNKNOWN_SYMBOL")),
         };
+        if let Some(reason) = self.synthetic_stp_admission_rejection(order, binding.kind) {
+            return Ok(Some(reason));
+        }
+        if self.order_execution
+            .as_ref()
+            .and_then(|state| state.liquidity.as_ref())
+            .is_some_and(|book| book.market_halted(order.place.symbol))
+        {
+            return Ok(Some("ORDER_MARKET_HALTED"));
+        }
         if matches!(order.place.tif, OrderTimeInForceV1::Gtd {expires_at} if expires_at <= event.economic_at)
         {
             return Ok(Some("EXPIRED_ON_ARRIVAL"));
@@ -351,6 +382,7 @@ impl CarrySessionV1 {
         }
         if order.place.post_only
             && (self.book_would_take(order, event.available_at)?
+                || self.synthetic_stp_crosses_maker(order)
                 || self
                     .order_execution
                     .as_ref()

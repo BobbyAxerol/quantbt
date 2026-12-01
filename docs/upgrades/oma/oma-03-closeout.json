@@ -1,0 +1,271 @@
+{
+  "approval": "oma-02-05-foundation",
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate": "43ca1c3a13d3f6c653cd3bb43f40339c124cd3d8",
+  "cleanup": {
+    "available_after": {
+      "bytes": 15100731392,
+      "inodes": 5644784
+    },
+    "available_before": {
+      "bytes": 14911700992,
+      "inodes": 5637449
+    },
+    "host_pids_checked": 184,
+    "observed_free_bytes_delta": 189030400,
+    "observed_free_inodes_delta": 7335,
+    "protected_files": 116,
+    "retained_allocated_bytes": 9228288,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "detailed_approval": {
+    "path": "upgrade/QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "b1736f844c515ee4868fdd7497ed71509bf0d6571f5cd054646dee4f2c1c3b2f"
+  },
+  "elapsed_seconds": 155.88,
+  "evidence_root": "upgrade/local/oma-02-05-goal/oma-03/attempt-8",
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "literals": {
+    "debt": {
+      "accrual_count": 5,
+      "economic_nav": [
+        1000,
+        1000,
+        990,
+        990
+      ],
+      "fx": 2,
+      "paid_count": 5,
+      "principal_count": 100
+    },
+    "haircut": {
+      "economic_nav": [
+        1000,
+        1000
+      ],
+      "eligible_collateral": [
+        800,
+        500
+      ]
+    },
+    "reserve_hold": {
+      "available": [
+        20000,
+        15000,
+        20000
+      ],
+      "economic_nav": [
+        20000,
+        20000,
+        20000
+      ]
+    },
+    "sizing": {
+      "equity": 20000,
+      "notionals": [
+        10000,
+        50000,
+        25000
+      ],
+      "rounded_fixed_lots": 96,
+      "rounded_fixed_notional": 24960
+    },
+    "valuation": {
+      "coarse_drawdown": 0.02,
+      "economic_drawdown": 0.46,
+      "fee": 6,
+      "fine_drawdown": 0.21153846153846154,
+      "fine_marks": [
+        10000,
+        10400,
+        8200,
+        9800
+      ],
+      "inverse_reporting_nav_at_8000": {
+        "long": 600,
+        "short": 1000
+      },
+      "unit_drawdown": 0.1,
+      "withdrawal": 40
+    }
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "next_phase": "OMA-04",
+  "peak_rss_bytes": 435990528,
+  "peak_scratch_bytes": 189026304,
+  "phase": "OMA-03",
+  "remaining": [
+    {
+      "actual": "Committed principal and accrual qualified; exact potential credit is explicitly unavailable",
+      "closing_test": "RES-03 timed quota/loan, RES-06 funding contrast",
+      "destination": "OMA-03",
+      "exit_effect": "Blocks exact venue credit profile; scoped synthetic ledger accepted",
+      "expected": "Dated quota held and released by eligible order, effective cancel and distinct actual loan",
+      "guide": [
+        "RES-03",
+        "RES-06"
+      ],
+      "id": "OMA-03/cross-spot/potential-credit",
+      "owner": "OMA venue-policy owner with Q121 liquidity owner",
+      "reopen": "Credential-free dated account and rule evidence",
+      "status": "BLOCKED_PROFILE/DATA",
+      "tuple": "Exact account, currency, auto-borrow and margin regime",
+      "why": "Pinned evidence does not prove quota schedule and account-effective state"
+    },
+    {
+      "actual": "Typed unavailable on the resource view",
+      "closing_test": "RES-06 spendable-vs-withdrawable literal",
+      "destination": "OMA-03",
+      "exit_effect": "Blocks exact venue withdrawal claim; scoped synthetic ledger accepted",
+      "expected": "Source-proven withdrawal basis on the same native snapshot",
+      "guide": [
+        "RES-06",
+        "COR-02"
+      ],
+      "id": "OMA-03/resource-snapshot/withdrawable",
+      "owner": "OMA venue-policy owner with Q121 account owner",
+      "reopen": "Dated currency-specific account-policy oracle",
+      "status": "BLOCKED_PROFILE/DATA",
+      "tuple": "Exact withdrawal currency, custody and account margin scope",
+      "why": "Pinned sources bind wallet and risk, without withdrawal policy"
+    }
+  ],
+  "resource_schema": "quantbt.financial-resource-snapshot.v1",
+  "rollback": {
+    "core": "d4072d46c241fb15cc153fcf3aa1a5d25f78b4fc",
+    "native": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8",
+    "scope": "Earlier consumers can use original account, risk and valuation readers with the exact committed native facts."
+  },
+  "roster_pin": {
+    "expected": 975,
+    "path": "upgrade/local/oma-02-05-goal/oma-03/attempt-8/nodes.json",
+    "sha256": "907fdc9219ca20bd8da2c4b9692bf97b4ab6c54d1983140955f8132e2ba8ffc6"
+  },
+  "run": {
+    "direct": {
+      "core_sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91",
+      "elapsed_seconds": 43.59,
+      "junit_sha256": "d17923db27f74dd0a3d627c18d0d17ac70312f4b730501c7316a11452aa097f0",
+      "log_sha256": "214054bca68304311a4a97ff65e76e7c381464c6633f9d06409a76a7ca794e93",
+      "node_count": 975,
+      "origins_sha256": "3dfadd10c4af85e4f4db7cb42d423911c9882bb1485db2f95da1da92e6b79652",
+      "result": "PASS",
+      "rss_bytes": 435990528,
+      "verified_module_origins": 370
+    },
+    "rebuilt": {
+      "core_sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91",
+      "elapsed_seconds": 42.33,
+      "junit_sha256": "3cb9d66ca6d6f36d137d258159e83ee1c0019b979ac2b91d57e6e7799744cbdf",
+      "log_sha256": "6b39c17d3467a249a8135688a57540a7a95cf3cd7564a6c98e1ee5fca4937989",
+      "node_count": 975,
+      "origins_sha256": "3778f8b4ee65166ca6324fec5012c780e23dd4956550ec596e17451c9169c3a3",
+      "result": "PASS",
+      "rss_bytes": 435535872,
+      "verified_module_origins": 370
+    },
+    "source": {
+      "elapsed_seconds": 46.16,
+      "junit_sha256": "b2f079a3e7ae479af6955e90cd7061cba0d7bb6e98cc7e26cea0cdd92611709e",
+      "log_sha256": "5722c2b1a52daa134bbe69247a0c9e4bf1025bc768842facc51ad4e066e0ad58",
+      "node_count": 975,
+      "result": "PASS",
+      "rss_bytes": 433614848
+    }
+  },
+  "schema": "quantbt.oma.phase-closeout.v1",
+  "scope": "QUALIFIED_LOCAL_SYNTHETIC",
+  "seals": {
+    "admission.json": "1e041ff702f7544b0ad6fac677efc6850c23ae32c2ca6fb897540d180e49dac7",
+    "cleanup.json": "8763746c1469588f377ef689d8295782d377004c087b06e4a41d6307cefb4bc6",
+    "journal.jsonl": "c02f82c449b1c5b9187396ab61d12678a5e71dfb36588135a20561c93f1f254d",
+    "producer/core-artifacts.json": "d0a4aa41f5fdde7ba3d90768ed48f3517d0710084d832fb95363a3c9ee2a04b9"
+  },
+  "siblings": {
+    "Q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "RI": "2a487813af264e4ac631a9a71d5c07081750d694"
+  },
+  "work_packages": {
+    "W1": {
+      "evidence": "Retained physical wallet and valuation views use original owner at exact observation index and clock.",
+      "guide": [
+        "RES-01",
+        "RES-06",
+        "SDK-03",
+        "SDK-11"
+      ],
+      "status": "IMPLEMENTED_VERIFIED"
+    },
+    "W2": {
+      "evidence": "Synthetic physical and gross pool controls, ownership boundaries, and native cash, base, liability and haircut tapes.",
+      "guide": [
+        "RES-04",
+        "RES-05",
+        "RES-06",
+        "COR-03",
+        "COR-15"
+      ],
+      "status": "IMPLEMENTED_VERIFIED"
+    },
+    "W3": {
+      "evidence": "Native actual principal, held cash, fee, accrued and paid interest. Exact venue potential-credit authority has a typed gap.",
+      "guide": [
+        "RES-02",
+        "RES-03",
+        "COR-14"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W4": {
+      "evidence": "Public Rust fixed notional and fraction, explicit leverage in capacity, transition and legacy target-parity literals.",
+      "guide": [
+        "RES-07",
+        "RES-08",
+        "SDK-03",
+        "SDK-10"
+      ],
+      "status": "VERIFIED_EXISTING"
+    },
+    "W5": {
+      "evidence": "Currency-exact reserve/release, two fee currencies, per-parent reserve and native cold restore scope.",
+      "guide": [
+        "RES-01",
+        "RES-06",
+        "COR-14",
+        "COR-15"
+      ],
+      "status": "VERIFIED_EXISTING"
+    },
+    "W6": {
+      "evidence": "Fixed-fact local linear and inverse MTM, retained minute marks/FX, missing price status and capital-unit reporting.",
+      "guide": [
+        "R1M-01",
+        "R1M-03",
+        "R1M-05",
+        "CLK-01"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W7": {
+      "evidence": "Terminal qualified physical gross resources, signed approval and liquidation views, unavailable ratio/withdrawal and separate pool ownership. Native premium accounting passes; option-specific maintenance remains OMA-05.",
+      "guide": [
+        "COR-02",
+        "COR-03",
+        "COR-14",
+        "COR-15",
+        "SDK-03",
+        "SDK-10",
+        "SDK-11"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    }
+  }
+}

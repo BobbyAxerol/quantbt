@@ -136,8 +136,7 @@ impl CarrySessionV1 {
             .received_liquidity
             .as_mut()
             .expect("book projection")
-            .apply(row, source.available_at)?;
-        Ok(())
+            .receive(row, source.available_at)
     }
 
     pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {
@@ -163,6 +162,7 @@ impl CarrySessionV1 {
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
         let handles = state.indexes.active_priority_handles();
+        let synthetic_stp = self.synthetic_stp_accounts().is_some();
         for handle in handles {
             let Some(order) = self
                 .order_execution
@@ -217,11 +217,16 @@ impl CarrySessionV1 {
                 .levels_for(symbol, order.place.side, limit(&order), event.available_at);
             // Invalid/unknown/stale is unavailable, not infinite liquidity. A
             // resting GTC survives, while IOC/FOK cannot wait for a future book.
-            let levels = match levels {
-                Ok(levels) => levels,
-                Err(FinancialErrorV1::InvalidInput(_)) => Vec::new(),
+            let (levels, available) = match levels {
+                Ok(levels) => (levels, true),
+                Err(FinancialErrorV1::InvalidInput(_)) => (Vec::new(), false),
                 Err(error) => return Err(error),
             };
+            if synthetic_stp && !order.place.post_only && available
+                && self.match_synthetic_stp(event, handle, &order, &levels)?
+            {
+                continue;
+            }
             let immediate = matches!(
                 order.place.tif,
                 OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
@@ -238,7 +243,7 @@ impl CarrySessionV1 {
                 }
                 continue;
             }
-            if self.would_self_trade(&order)? {
+            if !synthetic_stp && self.would_self_trade(&order)? {
                 self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
                 continue;
             }

@@ -1,6 +1,7 @@
 //! Package orchestration emits commands into the existing financial session.
 mod adverse;
 mod atomic;
+mod budgets;
 #[cfg(test)]
 mod atomic_tests;
 mod financial;
@@ -36,14 +37,6 @@ fn actor(locus: AlgorithmLocusV1) -> ActorV1 {
         AlgorithmLocusV1::Client => ActorV1::Client,
         AlgorithmLocusV1::Native => ActorV1::Native,
     }
-}
-fn atomic(policy: PackagePolicyV1) -> bool {
-    matches!(
-        policy,
-        PackagePolicyV1::SimAccountAtomic
-            | PackagePolicyV1::ModeledNativeSpread
-            | PackagePolicyV1::ModeledRfq
-    )
 }
 fn invalid<T>(reason: &'static str) -> FinancialResult<T> {
     Err(FinancialErrorV1::InvalidInput(reason))

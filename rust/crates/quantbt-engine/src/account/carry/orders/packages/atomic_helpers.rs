@@ -47,7 +47,7 @@ impl CarrySessionV1 {
         state: &PackageStateV1,
         units: i64,
     ) -> FinancialResult<CurrencyId> {
-        if !atomic(state.spec.policy)
+        if !state.spec.policy.uses_atomic_execution()
             || units <= 0
             || state.matched_units < 0
             || units > state.parent_control.as_ref().map_or(state.spec.target_units,|p|p.accepted_target_units)

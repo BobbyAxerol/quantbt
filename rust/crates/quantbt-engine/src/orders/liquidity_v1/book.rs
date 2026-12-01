@@ -92,6 +92,9 @@ pub struct LiquidityStateV1 {
     pub(super) identities: BTreeMap<(u32, u64, u64), Arc<LiquidityBookEventV1>>,
     pub(super) trades: BTreeMap<(u32, u64, u64), TradeFact>,
     pub(super) bars: BTreeMap<(u32, u64, i64), BarFact>,
+    // Derived from the source identities on restore to preserve the wire layout.
+    #[serde(skip)]
+    pub(super) halted_symbols: BTreeSet<u32>,
 }
 
 impl LiquidityStateV1 {
@@ -114,6 +117,14 @@ impl LiquidityStateV1 {
         let old = self.owner;
         self.owner = fresh.owner;
         self.generation = generation;
+        if self.spec.fidelity == LiquidityFidelityV1::Synthetic {
+            self.halted_symbols = self.symbols.iter().filter_map(|(&symbol, book)| {
+                (!book.valid && self.identities
+                    .range((symbol, book.epoch, 0)..=(symbol, book.epoch, book.sequence))
+                    .rev().any(|(_, event)| matches!(event.kind, LiquidityEventKindV1::MarketHalt)))
+                .then_some(symbol)
+            }).collect();
+        }
         Ok((old, self.owner))
     }
 
@@ -152,6 +163,7 @@ impl LiquidityStateV1 {
             identities: BTreeMap::new(),
             trades: BTreeMap::new(),
             bars: BTreeMap::new(),
+            halted_symbols: BTreeSet::new(),
         })
     }
 
@@ -261,6 +273,10 @@ impl LiquidityStateV1 {
                 })
         });
         output
+    }
+
+    pub(crate) fn market_halted(&self, symbol: u32) -> bool {
+        self.halted_symbols.contains(&symbol)
     }
 
     pub fn levels_for(

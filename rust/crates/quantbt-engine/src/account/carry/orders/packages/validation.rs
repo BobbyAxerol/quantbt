@@ -149,7 +149,7 @@ impl CarrySessionV1 {
                             return invalid("package overlaps algorithm namespace");
                         }
                     }
-                    if atomic(spec.policy)
+                    if spec.policy.uses_atomic_execution()
                         && (!matches!(p.demand, OrderDemandV1::Lots(_))
                             || n.resource.is_some()
                             || n.recovery
@@ -163,7 +163,7 @@ impl CarrySessionV1 {
                     fees,
                     reference_node,
                 } => {
-                    if atomic(spec.policy) || fees.len() > 16 {
+                    if spec.policy.uses_atomic_execution() || fees.len() > 16 {
                         return invalid("atomic financial-leg combination unsupported");
                     }
                     if let Some(reference) = reference_node {

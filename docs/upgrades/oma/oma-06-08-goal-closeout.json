@@ -1,0 +1,723 @@
+{
+  "approval": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "e3f5d17db85b1fd99188d99b7e952a8be832166b76f21c16461d6d1c719c5fbb"
+  },
+  "candidate": {
+    "build_manifest": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/core-artifacts.json",
+      "sha256": "737cb9379587dacc07d25020199243d7616502550eaa3dcc0d7584415f9c07cb"
+    },
+    "core": {
+      "sdist": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "1146bf11ae8985a0d8cd8cbf417ed2435c449a7bb63b56501f3c9fc1b2ed4b3b"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "4a2c562fc6a223e8f52b440cc912f10d1ce062612334cb356dcd1f2b791b53aa"
+      },
+      "wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "4a2c562fc6a223e8f52b440cc912f10d1ce062612334cb356dcd1f2b791b53aa"
+      }
+    },
+    "native": {
+      "elf_sha256": "0ec44ec8c790c3f274564f09e4801ea394a5191b4a3ede00550d5606f4da7781",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "c999810963af4e0a5d15aebf5edb75b762cf8730bb23ea5e29b60f5839bee72f"
+    },
+    "predecessor": {
+      "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+    },
+    "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "source": "3af20eaa7647192ec7d6b7db90874fcdd8c43937"
+  },
+  "cleanup": {
+    "existing_scratch_roots": 0,
+    "installed_lane": {
+      "available_after": {
+        "bytes": 14453727232,
+        "inodes": 5636961
+      },
+      "available_before": {
+        "bytes": 14168334336,
+        "inodes": 5626557
+      },
+      "host_pids_checked": 177,
+      "observed_free_bytes_delta": 285392896,
+      "observed_free_inodes_delta": 10404,
+      "protected_files": 2319,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/cleanup.json",
+        "sha256": "3ca1820e132df051805b67e45e135b2caf6f10ff92c1e460d41a9afebca40b45"
+      },
+      "retained_allocated_bytes": 10964992,
+      "scratch_absent": true
+    },
+    "owned_attempts": 47,
+    "receipts": [
+      [
+        "baseline",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/baseline/attempt-1/cleanup.json",
+          "sha256": "8791b0f7e4c6b86fe41f15cee209764c39f95f5f45096f4fd56d8337ab749be7"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-1/cleanup.json",
+          "sha256": "6abf9dfde85d5c3a40ff8196fdf019c2d0eb5fff1e2e2db742aa895966d55d18"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-2",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-2/cleanup.json",
+          "sha256": "8cda92c6c640bd6cff52d8d53ae6fdb5478996ace9c5b53e1f4975491d029162"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-3",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-3/cleanup.json",
+          "sha256": "d58babeea46e27ab7ccb236be0ec09d9c495e95e74fc44325fc69caa75d9f733"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-4",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-4/cleanup.json",
+          "sha256": "e74a9a5fa157cb32ce163ddbdb4338b5591d87b0914cfab0da894919281732e2"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-5",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-5/cleanup.json",
+          "sha256": "47a81e84d2bd4b658f2d0abd33a8f7268f21c006357aa448458b8441699c333a"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-6",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-6/cleanup.json",
+          "sha256": "e763b125382bfd0fddf51b0b756b8f061de55949bc04622b61945a67930e2bd9"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-7",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-7/cleanup.json",
+          "sha256": "f0a3b8d33da82a39dd30b5e09338b6e07c2b8c99a21fa07870f7762dc3fe425d"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-8",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-8/cleanup.json",
+          "sha256": "ac407f566d9ac4ca0d74d1c6bceabe0f55b6e9a9e1ed09c0e20ba418823b63b9"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-9",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-9/cleanup.json",
+          "sha256": "e56b7d29f5f0d84a3deaa1005691694735fa0583cae0ad5bb04b3e897663568f"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-10",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-10/cleanup.json",
+          "sha256": "f0fd511cec54e95a495461fd454b0cc9a349af78bf455930ebfe6b53c9f72108"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-11",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-11/cleanup.json",
+          "sha256": "9ac28466c00ec7a7d3ea83b0b203257a83c7e5547c5eea46ed38b1813461baee"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-12",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-12/cleanup.json",
+          "sha256": "73f73bcf2890b9ae817c2131929aa463cd85f7d5461f08a8d1f18d9ca20dd729"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-13",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-13/cleanup.json",
+          "sha256": "6e92af0c4b7cf704c87aa1057380429020b3d0b05fc7132508e92e9f69ca41c6"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-14",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-14/cleanup.json",
+          "sha256": "fad90ab1d6e3a51658830d2138b954a3ebdde595fdf734622ef35e1e8d6774ec"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-15",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-15/cleanup.json",
+          "sha256": "f32013dc42808ece2a88900d659b665f1c14a303682466fed977e30f3f9cbe7f"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-16",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-16/cleanup.json",
+          "sha256": "4dbc0aa024c2c47953de78f7808cd24bf185a591c5e6dc70bbbd3fe50ad8f67c"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-17",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-17/cleanup.json",
+          "sha256": "891e5796f70d69c54b124f3bfeb12809a22a687703355ecab221c1337916f95b"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-18",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-18/cleanup.json",
+          "sha256": "28e43458526ac0c706f770ce701c08d556b4c1631dd967e33a48d9b494562a60"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-19",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-19/cleanup.json",
+          "sha256": "8a89bc18ec3e66e976bbfe177e73527cf6f992a26658d5ea82afcea10fe9dbfb"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-20",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-20/cleanup.json",
+          "sha256": "f82e672d41007226eed751193b2ffd73badee20e4e00ca1a56e47da4a7e532ac"
+        }
+      ],
+      [
+        "oma-06",
+        "attempt-21",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-21/cleanup.json",
+          "sha256": "4defb2c5d9d9e657fd7fd24d7f7402a14a205dc31e0dfe2e0a547ced71673249"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-1/cleanup.json",
+          "sha256": "3e82c3b9c647b22b42db2c0b8ee5a26d0ba5ae09cbc81b1438d4c117ca15a564"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-2",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-2/cleanup.json",
+          "sha256": "e6fd4e4ddaf9be04347306d6f24d33838c4d3e727882bc8b70359354ecc4eeb1"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-3",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-3/cleanup.json",
+          "sha256": "d512f8ba6f28dea3fb4cb767f952221cc412ec46cddff2f574a264b30e7333bb"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-4",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-4/cleanup.json",
+          "sha256": "cc0b346b571af717a03adc25a1ea92ae30baedd3047afe167d47fc2f50c6a4b3"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-5",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-5/cleanup.json",
+          "sha256": "ef416398fdf51815316f7d9961d37d6694acd6b05df22fc753edc7211e4267ff"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-6",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-6/cleanup.json",
+          "sha256": "4268c2e778282621ea1d39775c2e6aabf3208dec8913c822bcf0d365782592a8"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-7",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-7/cleanup.json",
+          "sha256": "c4da730a45a7cb8f6b14cdb680885edf515cab1155037b1e7e1fdf2d28154f1c"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-8",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-8/cleanup.json",
+          "sha256": "821ad1cffd28107d658b5898875fddbd3919645e5751b8df451760586b7d91f9"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-9",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-9/cleanup.json",
+          "sha256": "81a4a055045c436c44616c257df34e69f54e12feb5da72a470b6dd068d887ab8"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-10",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-10/cleanup.json",
+          "sha256": "bc225b0255f8047a2ddbea2e03cb35bb9d72e50755377c67a8e932c388e17679"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-11",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/cleanup.json",
+          "sha256": "140c6bbc26c07decfd9e180c55a03a701343eaa3fa773fb5e4a5a90925637b1c"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-12",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-12/cleanup.json",
+          "sha256": "427efab068d05fd4263fd10ffa2a2274c202f3b68d316a5f92364e26233d5cbb"
+        }
+      ],
+      [
+        "oma-07",
+        "attempt-13",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/cleanup.json",
+          "sha256": "136567be9e591bb415e791401c65f2077643289dbacf111c2d8ff711c8e91e03"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/cleanup.json",
+          "sha256": "5594e3514e68e09b7670fcd73558966abc2a63b84eced2487f0ce2074216d5a8"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-2",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/cleanup.json",
+          "sha256": "0539f302acb01d13e486e90a4a9ea62676844c1b8c6a820777977496fddc19b5"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-3",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/cleanup.json",
+          "sha256": "701d270260d90a882323ec142b1fc42b3da2bc57068525bc3751cc6b4a665a34"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-4",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/cleanup.json",
+          "sha256": "182e00174292459eab0a4541c947f3485540d86a944eeb2438f828e5200b7b1d"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-5",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/cleanup.json",
+          "sha256": "7a0bcb6d4c0da239a1a879d6fedf14f8f01174badf993432b2da3dd767b12d42"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-6",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/cleanup.json",
+          "sha256": "234f38f8634a8b37defd59c1da3f063034a270d3b12781ab42e5594203c679e6"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-7",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/cleanup.json",
+          "sha256": "71f5bb6d421ffb97586892cb025548984fd20d9a08dd68c29a6bccc8fdd94a5e"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-8",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-8/cleanup.json",
+          "sha256": "158e39ee81cf38e1d7587df82784058e6b8bf9206280400ec046761129433226"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-9",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-9/cleanup.json",
+          "sha256": "ea410b9403feb83fc27712de94c082d070a71febcf11382aa30facfe3e2fe492"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-10",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/cleanup.json",
+          "sha256": "2d45b8966b3f1b584c2294befde763965d6704d7ebe7c9025f42e2104750911f"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-11",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/cleanup.json",
+          "sha256": "8d57c176ad6ff8370d1cb76ceed5bb0a0c1999a7d8ef5afbd0d47004aa3c9b4f"
+        }
+      ],
+      [
+        "closeout",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/cleanup.json",
+          "sha256": "3ca1820e132df051805b67e45e135b2caf6f10ff92c1e460d41a9afebca40b45"
+        }
+      ]
+    ],
+    "retained_allocated_bytes": {
+      "baseline": 819200,
+      "closeout": 11329536,
+      "oma-06": 36794368,
+      "oma-07": 43364352,
+      "oma-08": 16068608
+    }
+  },
+  "cross_phase": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/admission.json",
+      "sha256": "09dc684a748878c0e54ccd53775b54c64ec43b2a562c5b181b4c2526b6bd22b2"
+    },
+    "cohorts": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/cohorts.json",
+      "sha256": "4e2d5eadf0b6ba0b3dcc8fb7739a5fee28305c05923707209934dc064aab0bda"
+    },
+    "cold_restore": "immutable feedback, halt, STP, and campaign-cancel continuation use the current exact native",
+    "counts": {
+      "OMA-06": 869,
+      "OMA-07": 492,
+      "OMA-08": 687,
+      "baseline": 69,
+      "unique_each_role": 1550
+    },
+    "installed_predecessor": {
+      "behavior": "typed and raw opt-in refused; existing three-campaign tape still fills three",
+      "controls_each_role": 2
+    },
+    "node_roster": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/nodes.json",
+      "sha256": "f892f16e42033c65311f2a198add8ad6e240c06d1ada9fb57651691ebe80de4f"
+    },
+    "run": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/journal.jsonl",
+      "sha256": "c4ac68e283ee49ccd8e3cb68b2304c2adfaf904bb7934d7a0c33d07f9d6ed17c"
+    },
+    "same_native_abi_and_producer": true,
+    "test_roles": {
+      "direct": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1550
+        },
+        "origin": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-origins.json",
+          "sha256": "0a1edd4d4b76c82e17a657ea78592ab563a3657655cb9b349019d4cf26898d79"
+        },
+        "predecessor": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 2
+          },
+          "xml": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-predecessor.xml",
+            "sha256": "c537430949228e3075b29d9648c6764c7343f6d3da9fde8c940239917c8400ea"
+          }
+        },
+        "verified_module_count": 368,
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct.xml",
+          "sha256": "f1f68d5170c7b15f7f2e0207b16527a8d42fbe25fa712c8c3d6f2c23a35e88ed"
+        }
+      },
+      "rebuilt": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1550
+        },
+        "origin": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-origins.json",
+          "sha256": "5e98d989c5d3bc01fee3f8dfbeea8ea4460c8c881e0555fb787c1bb6fcec77c7"
+        },
+        "predecessor": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 2
+          },
+          "xml": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-predecessor.xml",
+            "sha256": "845bffcc044a6c24428c37d5e5bb315b1d16594a3e1e3f36f6fc441ed33c10ff"
+          }
+        },
+        "verified_module_count": 368,
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt.xml",
+          "sha256": "d15afb03b9d38c7dc717b0c6e12862e91f70ad45e8990f470074a16c01f40c40"
+        }
+      },
+      "source": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1550
+        },
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/source.xml",
+          "sha256": "65b2068e7e51c5855990f074a1de5a6c53fe8038c48aa47bc71bfc405c57b51a"
+        }
+      }
+    }
+  },
+  "deferred_authority": {
+    "exact_native_slots": "BLOCKED_SOURCE",
+    "full_lower_bar_producer": "BLOCKED_SOURCE/DATA",
+    "original_grid": "BLOCKED_SOURCE/DATA",
+    "venue_and_differential": "independent profile/capture authority at designated exact venue/Nautilus gates"
+  },
+  "goal": "oma-06-08-conditional-execution",
+  "guide": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "handoff": {
+    "authority": "PROPOSED / AWAITING_OWNER_APPROVAL",
+    "next_goal": "oma-09-11-portfolio-risk-sdk"
+  },
+  "parallel": {
+    "Q121": {
+      "head": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+      "producer_receipt": {
+        "path": "docs/upgrades/q121-16/imported_modeled_correction_result.json",
+        "sha256": "82bb67e3476a7987adf3993cac5695d7610b8f9358b9fade3df48df1ae29f89a"
+      },
+      "sealed_123": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+      "status": [
+        "M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/transaction/correction_lineage.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_imported_product_claims.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? tests/q12116/test_imported_completed_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "custody_review": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json",
+        "sha256": "f9590ba7d8f6d1cab8d7c8d4544cac81c7124bb59190abcb58d95f4d840d27ac"
+      },
+      "head": "fd822e34e1b3f8d5d310ac6015530f7089015bf0",
+      "status": [
+        "M upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md"
+      ]
+    },
+    "disposition": "Impact reference only. The approved producer remains /112. Potential integration must rerun owned native /123 import, campaign admission, parent and receipt replay on an independently approved candidate.",
+    "reviewed_overlap": {
+      "Q121_OMA_conflicts": [
+        "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        "src/quantbt/core/order_execution.py"
+      ],
+      "Q121_OMA_shared_paths": 17,
+      "RI_OMA_conflicts": [
+        ".gitattributes",
+        "upgrade/implement.md"
+      ],
+      "RI_OMA_shared_paths": 3,
+      "includes_working_tree": true,
+      "snapshot": {
+        "OMA": "3af20eaa7647192ec7d6b7db90874fcdd8c43937",
+        "Q121": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+        "RI": "fd822e34e1b3f8d5d310ac6015530f7089015bf0"
+      }
+    }
+  },
+  "performance": {
+    "clock_and_outcome_matched_default": true,
+    "descriptive_timings": {
+      "direct": {
+        "current": {
+          "matched_fill_count": {
+            "campaign_slots": 2,
+            "ordinary": 3
+          },
+          "median_ns": {
+            "campaign_slots": {
+              "new_request": 90870259.0,
+              "same_immutable_request": 71755122.0
+            },
+            "ordinary": {
+              "new_request": 184504112.0,
+              "same_immutable_request": 178574625.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-current-benchmark.json",
+            "sha256": "285d63980d33af0efc9375f44c2f891b1fe0bc6423b8a83e6dabcc1c5b962046"
+          },
+          "rss_bytes": 195219456
+        },
+        "previous": {
+          "matched_fill_count": {
+            "ordinary": 3
+          },
+          "median_ns": {
+            "ordinary": {
+              "new_request": 173697616.5,
+              "same_immutable_request": 157326742.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-previous-benchmark.json",
+            "sha256": "9679328ba97c50374f772c5c4be031c26c95484d5aa32e61c0ef9c39de30dee8"
+          },
+          "rss_bytes": 192520192
+        }
+      },
+      "rebuilt": {
+        "current": {
+          "matched_fill_count": {
+            "campaign_slots": 2,
+            "ordinary": 3
+          },
+          "median_ns": {
+            "campaign_slots": {
+              "new_request": 89029183.5,
+              "same_immutable_request": 73794614.0
+            },
+            "ordinary": {
+              "new_request": 175905236.5,
+              "same_immutable_request": 163039516.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-current-benchmark.json",
+            "sha256": "22dac6a5f610917e399c78b5a41e4e30f8e0fee363e1a6b96be09a8cf7a92051"
+          },
+          "rss_bytes": 195682304
+        },
+        "previous": {
+          "matched_fill_count": {
+            "ordinary": 3
+          },
+          "median_ns": {
+            "ordinary": {
+              "new_request": 169247773.5,
+              "same_immutable_request": 153070318.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-previous-benchmark.json",
+            "sha256": "7baf6ac7ffbbdffc10b455b6acb5e8feaa4c7d101433346602aa33b5e885aad7"
+          },
+          "rss_bytes": 194879488
+        }
+      }
+    }
+  },
+  "phase_exits": {
+    "OMA-06": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-06-closeout.json",
+      "sha256": "75a5bf4cd5767f0664ac3596f7916d3fe76c987493acfd0df8eb61a3073751ff"
+    },
+    "OMA-07": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-closeout.json",
+      "sha256": "a94ef495712f20b84876ec8758b52fcb759033d1edccdb777d0bb7fceae55ccf"
+    },
+    "OMA-08": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-08-closeout.json",
+      "sha256": "0cd89e6a31eb38491592117609f3a47b409fdaf734338c40450fc11b3d76895b"
+    }
+  },
+  "schema": "quantbt.oma.conditional_execution.goal_closeout.v1",
+  "status": "COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE"
+}

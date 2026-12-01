@@ -19,6 +19,12 @@ pub enum PackagePolicyV1 {
     ModeledRfq,
 }
 
+impl PackagePolicyV1 {
+    pub fn uses_atomic_execution(self) -> bool {
+        matches!(self, Self::SimAccountAtomic | Self::ModeledNativeSpread | Self::ModeledRfq)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub enum PackageRecoveryV1 {

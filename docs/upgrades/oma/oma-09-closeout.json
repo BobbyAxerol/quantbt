@@ -1,0 +1,92 @@
+{
+  "authority_register": {
+    "path": "upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "027ad79467f0d0aac8671f0c9190dae49124635057fff07073f39e1158474f4b"
+  },
+  "checked_source": "08bb60e4d896c909df9ce4a0f223e64b7100ba0f",
+  "documentary_head_at_run": "7564e3ba12b8cc426acc86a031142d4988e4e069",
+  "exported_artifacts": {
+    "graph": {
+      "path": "docs/upgrades/oma/oma-09-evidence/package_resource_graphs/scoped_cash_cap.json",
+      "sha256": "191eeeef6f216d4f854b0e8e1fd6bea06dde3fa9f7ad894fad3c5c9d1356d6ba"
+    },
+    "policies": {
+      "path": "docs/upgrades/oma/oma-09-evidence/shared_resource_policy_matrix.json",
+      "sha256": "2598308ddb5bb46b0a1e185dade35963aee0c8e6b7a1511937d1a818e65e0204"
+    },
+    "reconciliation": {
+      "path": "docs/upgrades/oma/oma-09-evidence/portfolio_scope_reconciliation.json",
+      "sha256": "54905804dea9d29a1eda4a8793326daf0a350e04d3f72303f7d664e6f5f6f746"
+    },
+    "traces": {
+      "path": "docs/upgrades/oma/oma-09-evidence/contention_and_atomicity_traces/bounded_public_owner.json",
+      "sha256": "a3950ff1cdacd2195a173a4d933bdd1dec0f1f21508ae6cb0d12ba69904357b2"
+    }
+  },
+  "external_gates": [
+    {
+      "id": "OMA-08/venue/native-hard-slots",
+      "next": "Native concurrent activation, rate-limit and actual denied/working outcome on exact profile.",
+      "owner": "Q121/venue and OMA",
+      "register_group": 3
+    },
+    {
+      "id": "OMA-09/exact-package-finality",
+      "next": "Firm account-bound quote, correct size/expiry and settlement receipts.",
+      "owner": "Q121 and venue authority",
+      "register_group": 4
+    },
+    {
+      "id": "OMA-09/original-shared-replay",
+      "next": "Original and common-capital authority, displaced/denied roster and signed readback.",
+      "owner": "RI, alpha/data and Q121",
+      "register_group": 5
+    },
+    {
+      "id": "OMA-01/venue-reference",
+      "next": "Exact account transition and PM tuple evidence and registered closing controls.",
+      "owner": "Q121/venue data, OMA",
+      "register_group": 2
+    }
+  ],
+  "next_independent_scope": "OMA-10 synthetic ordinary lifecycle, maintenance, carry and terminal accounting on /112.",
+  "phase": "OMA-09",
+  "phase_claim_closed": false,
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "receipts": {
+    "command_journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/journal.jsonl",
+      "sha256": "46ede448ed82d88c54712a97350db86831d376a367954bb2b2b5c29047ea4fc2"
+    },
+    "exact_qualification": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/admission.json",
+      "sha256": "2d63ac3c95c683da075be163ee9c1d70691d3173eb8b1253c259c054cfa9b994"
+    },
+    "installed": {
+      "path": "docs/upgrades/oma/oma-09-installed-parity-112.json",
+      "sha256": "958f7a71948d697d3b4f6ef7b10c5f4dbfcea535135c41af1a47091ffcbea90d"
+    },
+    "interactions": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/terminal.json",
+      "sha256": "26666cb3fb72ccbaee8d3ed91b59519e0653579b21fc1cb5871bc3a048e60b80"
+    },
+    "native_atomic": {
+      "path": "docs/upgrades/oma/oma-09-native-atomic-112.json",
+      "sha256": "6471f9231e0838d28e3de65d4d745f74422c7938d4f5657c6e501dec81af14f5"
+    },
+    "scratch": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-19/cleanup.json",
+      "sha256": "5abe7ba3a3c2d1fd5f41736b66b66ee51aff34da508586bccaed9e98403f158a"
+    }
+  },
+  "schema": "quantbt.oma.phase09.local_handoff.v1",
+  "status": "LOCAL_HANDOFF_READY_EXACT_AND_CROSS_TRACK_GATES_OPEN",
+  "witness_counts": {
+    "additional_interactions_per_role": 69,
+    "installed_apf_cases_per_wheel": 22,
+    "installed_core_cases_per_role": 1080,
+    "installed_custody_cases_per_wheel": 17,
+    "native_precommit_stages_executed": 14,
+    "native_test_cases": 7
+  }
+}

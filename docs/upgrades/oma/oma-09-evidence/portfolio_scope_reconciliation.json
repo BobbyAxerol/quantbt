@@ -1,0 +1,43 @@
+{
+  "cancellation": {
+    "effective_cancel_at": 9,
+    "held_at_checkpoint": 30000,
+    "opening_free": 100000,
+    "scope_cap": 50000,
+    "spent_at_checkpoint": 10000,
+    "terminal_free": 78000,
+    "terminal_held": 0,
+    "terminal_package_filled_lots": [
+      5000,
+      0,
+      6000
+    ]
+  },
+  "class": "MODELED_SHARED_SINGLE_ACCOUNT",
+  "evidence": {
+    "graph": {
+      "path": "docs/upgrades/oma/oma-09-evidence/package_resource_graphs/scoped_cash_cap.json",
+      "sha256": "191eeeef6f216d4f854b0e8e1fd6bea06dde3fa9f7ad894fad3c5c9d1356d6ba"
+    },
+    "policies": {
+      "path": "docs/upgrades/oma/oma-09-evidence/shared_resource_policy_matrix.json",
+      "sha256": "2598308ddb5bb46b0a1e185dade35963aee0c8e6b7a1511937d1a818e65e0204"
+    },
+    "traces": {
+      "path": "docs/upgrades/oma/oma-09-evidence/contention_and_atomicity_traces/bounded_public_owner.json",
+      "sha256": "a3950ff1cdacd2195a173a4d933bdd1dec0f1f21508ae6cb0d12ba69904357b2"
+    }
+  },
+  "grouped_stp_scope": "Separate STP group and physical custody",
+  "readback_scope": "Signed native public route and APF compatibility. RI Original replay keeps its owner gate.",
+  "schema": "quantbt.oma.phase09.portfolio_scope.v1",
+  "simultaneous": {
+    "denied": 1,
+    "ending_held": 0,
+    "matched": 2,
+    "opening_free": 20000,
+    "pre_match_held": 20000,
+    "total_base_lots": 10000
+  },
+  "money_unit": "native currency counts"
+}
