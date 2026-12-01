@@ -11,6 +11,7 @@ import pytest
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.compatibility import BoundaryHandshakeV1
 from quantbt.core.financial_replay import (
+    RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY, RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
     RECORDED_FILLED_TERMINAL_CAPABILITY, RECORDED_REVISION_FRONTIER_CAPABILITY, FinancialOperation,
     native_financial_module,
 )
@@ -185,6 +186,12 @@ def test_base_order_abi_stays_one_for_capability_gated_v2(monkeypatch):
     with pytest.raises(ContractError, match=RECORDED_FILLED_TERMINAL_CAPABILITY):
         native_financial_module(envelope)
     descriptor['required_capabilities'] += (RECORDED_FILLED_TERMINAL_CAPABILITY,)
+    with pytest.raises(ContractError, match=RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY):
+        native_financial_module(envelope)
+    descriptor['required_capabilities'] += (RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,)
+    with pytest.raises(ContractError, match=RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY):
+        native_financial_module(envelope)
+    descriptor['required_capabilities'] += (RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,)
     assert native_financial_module(envelope) is native
 
 

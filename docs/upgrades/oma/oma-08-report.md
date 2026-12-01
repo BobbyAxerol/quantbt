@@ -38,3 +38,27 @@ Owner is Q121 with the venue/profile authority. Closure needs an authorized
 concurrent-activation source, a before-send cap witness, accepted working
 commitments, cancel reconciliation and original fill counts. The voluntary
 synthetic slot case has a separate mandatory exit within this phase.
+
+## Actual-fill activation and four-target source evidence
+
+The existing public native bracket activates on the first actual fill,
+effective parent termination with a fill, or full actual entry according
+to the selected policy. With demand 100 and actual entry 40 at 100, the
+native resolved tape contains TP levels 110/120/130/140 with ten lots
+each and an alternate stop threshold of 90. The first-fill policy exits
+ten lots at clock 6. The terminal-with-fill policy waits beyond the
+effective cancel and exits the same ten at clock 10. Both retain 30 open
+lots and 17,100 quote after the TP. The alternate stop closes exactly
+those 30 at 90, leaving zero base and 19,800 quote. A canceled parent
+with zero fills produces zero protection. A full-fill policy waits for
+all 100 actual entry lots and resolves four 25-lot quotas.
+
+All seven new scenarios passed on the exact OMA-07 native. The first
+source attempt kept two inherited mock failures. The liquidity mock
+needed the existing depth descriptor before exercising missing
+algorithm schema. The recorded-order mock needed the inherited
+cumulative-confirmation and working-correction checks in addition to its
+existing revision and terminal guards. The updated tests assert each
+refusal and final compatible admission. The rerun passed all 485 source
+nodes. Both scratch inventories are discharged with source, native, core,
+failure XML and logs intact. [Source receipt](oma-08-bracket-activation-source.json)
