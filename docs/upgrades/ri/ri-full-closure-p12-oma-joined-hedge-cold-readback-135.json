@@ -1,0 +1,691 @@
+{
+  "archives": {
+    "direct": {
+      "base_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "base_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      }
+    },
+    "rebuilt": {
+      "base_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "base_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      }
+    },
+    "source": {
+      "base_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "base_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-23": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": []
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      },
+      "quote_fee-24": {
+        "booked_funding_clock": [
+          23,
+          23,
+          26
+        ],
+        "cancel_clock": [
+          24,
+          24,
+          26
+        ],
+        "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+        "ordinal_differences": {
+          "final": [
+            {
+              "one_shot": 164,
+              "order_id": 100000,
+              "segmented": 200
+            },
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            },
+            {
+              "one_shot": 144,
+              "order_id": 200001,
+              "segmented": 172
+            }
+          ],
+          "prefix": [
+            {
+              "one_shot": 100,
+              "order_id": 200000,
+              "segmented": 116
+            }
+          ]
+        },
+        "prefix_fills": 3,
+        "quote_cash_change": 20000,
+        "retained_refusal": [
+          "ValueError",
+          "financial stream: InvalidInput(\"financial stream removed or changed a prior external event\")"
+        ],
+        "suffix_fills": 1
+      }
+    }
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "case_count_per_role": 4,
+  "checkout": {
+    "oma": "15fe0cc7f62c7f17012bf47fabc8a6c4e815f811",
+    "q121": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+    "ri": "90d72b00c8d1035d2f65492237ae4d051ccae029"
+  },
+  "checkpoint_packets": 12,
+  "cleanup": {
+    "after": {
+      "available_bytes": 12968521728,
+      "free_inodes": 5615994
+    },
+    "before": {
+      "available_bytes": 12968853504,
+      "free_inodes": 5615996
+    },
+    "rehashed": 119,
+    "scratch": 0
+  },
+  "cross_route_absolute_ordinals_open": true,
+  "detached_distinct_owner_adoption_open": true,
+  "each_inherited_fills": 3,
+  "each_suffix_fills": 1,
+  "external_venue_originals_open": true,
+  "holdout_looks": 0,
+  "independent_review_open": true,
+  "known_quote_delta": 20000,
+  "matched_same_owner_restore_verified": true,
+  "new_financial_executions": 0,
+  "nonpasses": [
+    "FAIL_CROSS_ROUTE_BYTE_PARITY",
+    "FAIL_HARNESS_REFUSAL_TAXONOMY",
+    "FAIL_HARNESS_SAME_CLOCK_CARDINALITY"
+  ],
+  "pins": {
+    "upgrade/local/oma-v1.2/docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-inherited-regression.json": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-int06-cold-restore.json": "d64877db0718f19c36c6428688d2d631ae66411b2ca5c0fb6dc8aad36a22e68c",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-int06-joined-hedge.json": "532d9f9f1c1c152d5d00e7aa71c4143da9d7592b58e0147d1bbf5dbe6f66fd73",
+    "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/docs/upgrades/q121-16/COMBINED_HEDGE_COLD_RECOVERY.md": "e38c714e879586136a55b20e2ab7ad7b566c0bbbb18a320a5150d20f600867af",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/src/quantbt/core/carry.py": "df21aa214d875675cd51b79df857894f7f8a3532cc68175e87ae2f4d498c556c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/src/quantbt/core/financial_audit.py": "7fba195c0f21d55daa8128c911e98475059d033174aa6415c95b5c8267cbea1e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_financial_packages.py": "e9398506ecaed15122e3c854001fb2fa133028eff7413d70a34936c48cc01693",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/admission.json": "a1630c0702816a1254001520c090bd0a3b977dc84385a15d971e4cad54ce8391",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/cleanup.json": "14188c3ff52a000efda5b778e1ad2c3174d9361b87b602f394470aa295a34100",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/direct-install.time": "7d3622d065bbe3640f808b15398ca9ace2219ddb18691b23db085cb74531c756",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/int06-direct.log": "ac8371473c04ba85811ccca4815ed81c6f1fa23b369929f0a66aa324e536052f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/int06-direct.time": "6a33b9ab7b5e334e33c40395c8bad0d4658e651fc3cb18395f0d167cf9cf3807",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/journal.jsonl": "8ed1c5efc1ce2d4db5d8cb45d96794aaf7765c4f4b52c5c18517195ae0d80d6d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/probe.py": "027867f3ed72a153bc2d5b96f2bc9fb9f5032d2e2e7e96a72f33ddb86819f691",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/rebuilt-install.time": "0101c81bbbf2de04b1b5921318b1d248c6af867c2043022e651e848c58b14fc7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/run.py": "d478aaebaa654b17e03702e7f1cfd80cd7b9a70c64614a8c339a1c4bb27c8608",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-38/source-install.time": "108999f73a13c8332886014ec81102e872bf2fd1055fd26a4790493808c350f8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-39/admission.json": "69af5d8b0e0767f9c898ef82f914d4d2d28d4d44abbeea3e60ec83afa5c7c123",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-39/cleanup.json": "61723c8b9e2fb974d50eb29d2b10a8a8e9ef66051e295b2d3a3e7e605c11fb41",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-39/direct.json": "ef0124a56b90e536e24c39f08b05d7ff0988b3ea8bc61caa1af83320c6738769",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-39/source.json": "3f29e3623599cb4be6afa606d5bf1c72e5054d8943d69d1585334dab84f47161",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-39/verified.json": "f3819a2f3b6e97fbe0aeaeee8f066736f433b755293f66a2a1e94fea9f79f950",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/admission.json": "149bea79c21c14674fc043af1391a58557007efe213c2dc0f5fafe817c01981f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/cleanup.json": "8af161153f970c0ab3184147ec1d46d7a2cdd5b60cb692f5e4b12519ff9ad98d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/direct-install.time": "cbed7d552f99a8efca1b0b0a25c773e96be1cdee7e2827f81ae7751a492993f0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/int06-direct.log": "39fed4779d1a16c20ca9298b92049f7b80ea6568b9ce751d9fc6ca6a944f346a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/int06-direct.time": "6788aefdecfc02fd777be99021bb81c13f18d35f939f44eba2fabb8bc2bf0398",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/journal.jsonl": "94a9c30e8c0a89d54c09ec061e45df332449a8f3f4ff3fe5bc9a9bdb08d9a64e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/packets/direct-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/probe.py": "a569236e977b2ee33bc6a1b45b3ace4d29a1f2a62ce2655500da14a8a092a124",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/rebuilt-install.time": "31b606c3ba34d9141e532a3bd6b54183aa1f01ffa496d6bb62cf59f656c3d652",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/run.py": "1946b70d32fcbb660c2685a1eb78c721f0bf7f6cb6924e92df379d9d14745625",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-40/source-install.time": "348bd21e52126a0459b8236390e4795318a37ee9d3e363cb17b93b9bb3c6e55c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/admission.json": "199bf3278827f845941b91d88ddc9acf7735284ce8b46574debe8e16fa2c1345",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/cleanup.json": "e7c94a8cfdc690458e79a751dff589c24ab3c895deeb82df9552e79f49f63690",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/direct-install.time": "5505ff25aa4dfad17466b2c8c6d3df208560a1352b8efc61006e0b3b1c13991c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/int06-direct.log": "fc86cf2a2d884c3efe54a822f433a5d170e8b9d75757fe72bcd5538312d8c4dd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/int06-direct.time": "1d01ba7a2c95ac7fc33ea3977ba97c7f15ea98da61b88b4d0b41fdab925dc4f2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/journal.jsonl": "25f2984cb5622a08086c32ace449b30a1b144a7bcc98dcd1aefcac6346f57bc4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/packets/direct-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/probe.py": "649fcc73664688d233cf5064e926c86f2d4bfcbbbe6100d621b4473af8222398",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/rebuilt-install.time": "da706c7cd159814b6759d1c4f2a605f57788940b2e3575f3dbf7b311c832d7b7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/run.py": "1946b70d32fcbb660c2685a1eb78c721f0bf7f6cb6924e92df379d9d14745625",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-41/source-install.time": "b0196e6916d26e72d2960005af2024c68ed6a4408f45c71ef5bb944dcb207077",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/admission.json": "a1d0f2cf12abe9d56626c16ee8c69db5825323b531416eea3f67424c597549a5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/cleanup.json": "aeace1b76788592d85e1e29d73e5d890f9bc95efb7832c4f20fac1fcb34c40e6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/direct-install.time": "2dda17b9f0e02bb7fe369db57d20f211a008ed78683e0257072f8d7f84993e1e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/int06-direct.log": "89f3f948c222195e649818e9e28a547d406e03a2aaf0b4a650cc5b6ddb8e2881",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/int06-direct.time": "ddbbf894c68e5de94304cdc252a6fea3da138584f629a8ea54dc63cbca80ff02",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/journal.jsonl": "67732d3fff6d2ee66870865514b555b864ad1492eb13404aafe0a77e026ce6ba",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/packets/direct-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/probe.py": "8b1ea04418970ac30c7530172d59a2347b68582f0c0273357991f1b69ad02b91",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/rebuilt-install.time": "215fd7bfeaf064d159eda7fc41c22ef8efd5444329857ae50459e6a53b2ff6b9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/run.py": "1946b70d32fcbb660c2685a1eb78c721f0bf7f6cb6924e92df379d9d14745625",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-42/source-install.time": "6f987aaf50eedabc4d2b6b18a28c3fed9a29fb862c29927c2ea297eace993587",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/admission.json": "3955f274ec14108f5fd70d48c8d59b7236e8aff3d751f67d485bab48b6d2b115",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/cleanup.json": "06fb432c9f7c3a529f902b41cf2da15daf0651762dcfbc8c20e41b3b221f012b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/direct-install.time": "a30e0abffee7da2dfdfcc6a070bceda60f9f08c528d5b09f642eb45a46844475",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/direct.json": "49241c83ea464d071807a08bfd12a4a0fc52f52550e1501b93f09f8c9bc301b5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-direct.log": "e0a56614ce87290a3bc84e02c2547b78439865fbf2972551885cbf0ac1501bb3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-direct.time": "b2bdb9c130da9c8bf4fb77e1321e391bc12ae4f4dece5b5dc8cbe31e897a6add",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-rebuilt.log": "2c0f7aab98f0adbbcac863790ea46ba394a0a18be6c8d6a413d48eb8436881af",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-rebuilt.time": "2e5e245b40e7a0c1de44eb13cc8ce4d733de46fa21ddd4bd48a22bdcc8ed7713",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-source.log": "39e2f672f6038388ccad13b99e8a0ec5dc9b41c2c0a3d45342d73ffbcf59ca35",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/int06-source.time": "04aea6b56893c7d9a9fbf9669227febe170f355389a86fcb20d8f7a05ffb1db8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/journal.jsonl": "e5342ec70648efe1b034d9e1fa19341b06966aa58a7218dced5df3b529b855e5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/direct-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/direct-base_fee-24.bin": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/direct-quote_fee-23.bin": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/direct-quote_fee-24.bin": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/rebuilt-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/rebuilt-base_fee-24.bin": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/rebuilt-quote_fee-23.bin": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/rebuilt-quote_fee-24.bin": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/source-base_fee-23.bin": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/source-base_fee-24.bin": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/source-quote_fee-23.bin": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/packets/source-quote_fee-24.bin": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/probe.py": "c8106fa6e8bc3e4ae5893baa15a7f0e56b68c0257c1640c15395452bfc1ca1b5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/rebuilt-install.time": "2ab98ca31962d490bf87751c0199ff4d6973124aa315a9c5dcbe69a37bbb4ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/rebuilt.json": "8148d344297b102ea265a04badc0ed92cab401a2f5a5b8afbcf83aa263f4929e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/run.py": "1946b70d32fcbb660c2685a1eb78c721f0bf7f6cb6924e92df379d9d14745625",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/source-install.log": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/source-install.time": "fbbf3bc30d467047713da30c0316a398e923587cba7585775944550657a47913",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-43/source.json": "f292bd8817c9d0d07f59c881b22e53cad91d8bc856c2aee0cde37c3be1a2b6c9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.json": "3d9592105cbcbe7a79b0dfae2f3ef965b19e1f5cf57bb4e81cda6471eb20f604",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-joined-hedge-cold-readback-135/admission.md": "2890f09844ff1425fdadf5a91a44f9f534ad1b043fb0eb5ce54e7343233c8e77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-joined-hedge-cold-readback-135/verify-first.log": "c236d53f3e6c5d80e08868daab434ac90363eb637415497248540dafd6c9fb93",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-joined-hedge-cold-readback-135/verify-first.py": "a31e7256be723615b09e170b210811bc38967119ee3d1f541811dca6c94c0a8a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-joined-hedge-cold-readback-135/verify.py": "48d0cc690df15e111c9f7f36630ad558d924e1b50d94b04334872adfdd6d8ef5"
+  },
+  "publication": "62c44d8b83fe8499450f9d1d6d4c5f354ac6eb49",
+  "ri_verifier_failure": {
+    "kind": "PREFIX_ORDINAL_AT_CANCEL_EFFECT",
+    "log_sha256": "c236d53f3e6c5d80e08868daab434ac90363eb637415497248540dafd6c9fb93"
+  },
+  "same_clock_distinct_receipts": true,
+  "status": "SCOPED_OMA_JOINED_HEDGE_COLD_CONTINUATION_READBACK",
+  "three_roles_match": true,
+  "verification_log_sha256": "465791a96dd61d8dd56ab6f9b65c8f475a5d625ae4b438950c35592115c749f5"
+}

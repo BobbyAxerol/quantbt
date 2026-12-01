@@ -71404,6 +71404,20 @@ scratch or new executions.
 [Capture lineage report](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.json)
 
+<a id="ri-full-closure-p12-oma-joined-hedge-cold-readback-135"></a>
+**Phase 5/12 OMA cold hedge and client receipt readback.** Steps
+21, 24 and 56–58 verify OMA `62c44d8` on its
+approved tuple. Four restored cases per role preserve three
+inherited fills and one replacement fill. Funding and cancellation
+share receipt clock 26 and keep distinct report IDs. Client-known
+quote changes once by 20,000. The matched same-owner scope retains
+exact replay. Absolute cross-route terminal ordinals differ for
+three orders and relative order agrees. Distinct-owner and venue
+scope, original RI-05 evidence and independent review stay open.
+RI rechecks 119 pins with zero scratch and no new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
