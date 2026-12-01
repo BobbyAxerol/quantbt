@@ -62512,6 +62512,32 @@ at `6dd6816`. The paired producer adoption and signed reader decision
 remain with their owners.
 [RI cash cutoff and expiry readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
 
+**Group 8 fixed reactive WFO.** The 180-bar synthetic Phase 76 fixture
+matches across the exact `/112` and OMA-12 installed pairs for the public
+scalar and fixed two-candidate batch routes in Modes 1, 4 and 5. Four
+one-CPU processes in interleaved order verify six original trace hashes,
+reset-flat accounts, fresh and reused preparation, equal callback and score
+counts, and zero Optuna or lower-bar work. Mode 5 is full-sample calibration.
+Median process CPU for the first Mode 4 batch is 3.240 s on the predecessor
+and 3.401 s on the candidate. The prepared repeat uses 0.261 s and 0.258 s.
+Keep the three nonpassing harness attempts, original outputs and cleanup
+receipts. The accepted host cleanup preserved 74 hashed paths and observed
+108,433,408 bytes freed. Group 8 retains representative cost, service budget
+review and the explicit fine-route workload with Endpoint/WFO, RI and OMA.
+[Scoped reactive WFO receipt](../docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json)
+
+Read-only overlap review at Q121 `a081c8a` and RI `2e7e2b6` finds ten
+source conflict hunks across eight Q121 files and two RI conflict hunks
+in the plan and guide attributes. Q121's modeled spot FX receipt intersects
+cash action admission, posting and cutoffs. Q121 owns authority and booking.
+OMA owns the cash package witness, and RI owns the signed cutoff projection.
+A future approved composition also needs the affected transport, maintenance,
+checkpoint and receipt tests in the parallel handoff. The producer's
+`financial_replay.py` ingress blob still matches `/122`, so the separate
+producer adoption gate for bare expiry remains open.
+[Parallel handoff and affected tests](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[Q121 modeled spot FX](../../../../docs/upgrades/q121-16/MODELED_ACTION_FX_CONVERSION_REPORT.md)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

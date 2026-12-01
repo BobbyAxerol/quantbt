@@ -364,3 +364,41 @@ reject and wrong-source controls for a typed native cash reader. The
 concurrent Q121 modeled receipt work describes a linear position scope.
 The cash-spot population keeps its own typed producer and reviewer gates.
 [Expiry, cutoff, owner and cleanup receipt](oma-12-ingress-and-cash-cutoff-witness.json)
+
+## Group 8 fixed reactive WFO cost
+
+The 180-bar Phase 76 fixture exercised the public Rust reactive endpoint for
+Modes 1, 4 and 5 with a fixed scalar strategy and with the existing
+two-candidate batch schedule. The predecessor and the candidate each ran in
+two fresh processes on CPU 0 in interleaved order. Each process prepared a
+market per mode and route, ran one full study and repeated it on that market
+with fresh segmented accounts. Mode 5 uses one full-sample calibration
+fold. Each process verified 262 imported core module hashes and the pinned
+native ELF.
+
+All six configurations preserve the retained trial order, selected
+parameters, fold and callback traces, fills, fees, funding and equity
+byte-for-byte. Prepared-market allocation and score/callback counters match.
+Each preparation reports one market allocation with zero per-score market
+copies. The batch route reports zero per-candidate market copies and IPC
+bytes. Neither role invoked Optuna or read or prepared lower-bar data. The
+first three harness attempts and their cleanup receipts are retained. The
+corrections use per-study score deltas, apply the documented Mode 5 fold
+cardinality and measure scalar callback duration separately from callback
+counts.
+
+Median process CPU, in seconds, from two samples per artifact pair.
+
+| Stage | OMA on `/112` | OMA-12 candidate |
+| --- | ---: | ---: |
+| Import and fixture setup | 4.032 | 3.978 |
+| Mode 4 batch, first study | 3.240 | 3.401 |
+| Mode 4 batch, prepared repeat | 0.261 | 0.258 |
+| Whole harness, including retained trace and origin checks | 9.200 | 9.317 |
+
+Peak sampled probe RSS was about 274 MiB on either pair. Cleanup for the
+accepted run preserved 74 hashed paths and observed 108,433,408 free bytes
+and 3,442 inodes returned. Group 8 remains open for the Endpoint/WFO, RI and
+OMA owners to bind a representative workload, service thresholds and the
+explicit fine route when its producer and feedback qualify.
+[Reactive timings, exact outputs and cleanup receipts](oma-12-reactive-wfo-fixed-cost.json)

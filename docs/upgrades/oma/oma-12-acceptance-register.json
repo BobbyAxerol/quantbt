@@ -148,9 +148,10 @@
       "expected": "host budgets, retention, cold/warm and first divergence; no skip on timeout",
       "guide": "OMA:VAL-07",
       "guide_line": 1672,
-      "limit_or_closing_test": "The 32-cycle public account soak and 100-cycle prepared score control pass on each exact role. Gap 8 retains representative whole-WFO cost and the admitted fine-route benchmark.",
+      "limit_or_closing_test": "The 32-cycle public account soak and 100-cycle prepared score control pass on each exact role. Six fixed public reactive WFO cases preserve exact outputs and work counters on the two compared installed artifact pairs. Gap 8 retains representative whole-WFO cost, service budgets and the admitted fine-route benchmark.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
+      "performance_receipt": "oma-12-reactive-wfo-fixed-cost.json",
       "scenario": "Same-semantics benchmark and bounded soak",
       "tests": [
         {
@@ -1894,6 +1895,7 @@
       "evidence": "oma-12-reader-and-bounded-cost.json",
       "group": 8,
       "owner": "Endpoint/WFO with RI and OMA",
+      "reactive_supplement": "oma-12-reactive-wfo-fixed-cost.json",
       "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN",
       "supplement": "oma-12-mode4-cold-cost.json"
     },
