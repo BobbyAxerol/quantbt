@@ -70970,6 +70970,19 @@ RI verifies 221 pins and leaves zero scratch or new execution.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.json)
 
+<a id="ri-full-closure-p01-handoff-maintenance-business-ack-131"></a>
+**Phase 1 /131 maintenance acknowledgement handoff.** Steps 4–5
+authenticate `cb51755` and the 126-item owner seal. The 430-case
+installed roster carries 413 prior cases and 17 new controls.
+Cold readback retains the acknowledgement/receipt clock and
+risk-recovery refusal. Twenty installed depth cases and five
+historical depth packets keep their distinct outcomes. Fresh
+Rust and FFI evidence and 129 RI hashes are verified with
+zero scratch.
+Q121 owns the producer and RI owns the downstream proofs.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
