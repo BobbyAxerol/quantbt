@@ -10140,6 +10140,67 @@
         "current_and_predecessor_invalid_expiry_component_admissions": 12,
         "native_reused": false
       }
+    },
+    "q121-142-joint-atomic-receipt-cutoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json",
+      "receipt_sha256": "29d68a1f3673ee8381ee8d325b550e5d403e515c2e4e59b1a56ac159543eec86",
+      "receipt_commit": "2a49d33634600831a30bc9c08e38e59d8f5825a4",
+      "source_artifact_pins": {
+        "candidate": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+        "producer": "b0c5b4183799d1c71a5d42b225ac4e113075f920",
+        "oma_source": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "native": "802c580c9ecdabfbf38692911fc5ecd2646697c2473bea84792625c507a8a8c3"
+      },
+      "path": "Native recorded financial handoff and RI/APF installed evidence readback",
+      "contract_profile": "Q121 /142 group/member restore and compatible /141 producer packets",
+      "data_role": "Sealed synthetic development fixture",
+      "oracle": "Booked-state parity, continuous clocks and one-tick-early evidence refusal across both distributions",
+      "observed": "Both exact wheels pass anchored receipt, restore and cutoff controls",
+      "exact_receipt_pointers": {
+        "status": "PASS_LOCAL_MODELED_ONLY",
+        "candidate": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+        "q121": "b0c5b4183799d1c71a5d42b225ac4e113075f920",
+        "owner_readback.q121_retained": 120,
+        "artifacts.exact_core_wheels": true,
+        "exact_restore_cases_per_installed_role": 4,
+        "atomic_receipt_cutoff_cases_per_installed_role": 6,
+        "python.direct.tests": 390,
+        "python.rebuilt.tests": 390,
+        "cleanup.scratch_roots_remaining": 0,
+        "ri_f_looks": 0,
+        "release_ready": false
+      },
+      "level": "SCOPED"
+    },
+    "q121-142-joint-oma-corrected-policy": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json",
+      "receipt_sha256": "29d68a1f3673ee8381ee8d325b550e5d403e515c2e4e59b1a56ac159543eec86",
+      "receipt_commit": "2a49d33634600831a30bc9c08e38e59d8f5825a4",
+      "source_artifact_pins": {
+        "candidate": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+        "producer": "b0c5b4183799d1c71a5d42b225ac4e113075f920",
+        "oma_source": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "native": "802c580c9ecdabfbf38692911fc5ecd2646697c2473bea84792625c507a8a8c3"
+      },
+      "path": "Native OMA tier and quota on the same Q121 financial artifact",
+      "contract_profile": "Modeled spot quota, order components and separate maintenance tier account",
+      "data_role": "Sealed synthetic development fixture",
+      "oracle": "Exact decimal cap oracle, projected debt/discriminating predecessor, post-fee admission and cutoff",
+      "observed": "MAR-07 and RES-03 predecessor failures reproduce and both corrected slices qualify",
+      "exact_receipt_pointers": {
+        "oma_margin": "d1d58647669e9f0355010cf0a87fb837ab3f0c88",
+        "oma_quota": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "binance_top_cap": 1800000000,
+        "quota_cap": 20,
+        "predecessor_capability_refusals": 4,
+        "expiry_bare_omissions_by_role.direct": 3,
+        "expiry_bare_omissions_by_role.rebuilt": 3,
+        "python.source.tests": 38,
+        "rust.passed": 1095,
+        "rust.ignored": 12,
+        "open_signoffs": 29
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -12852,7 +12913,8 @@
         "q121-140-predeclared-market-reports",
         "q121-140-installed-predeclared-market-reports",
         "q121-141-predeclared-report-lineage",
-        "q121-141-installed-predeclared-report-lineage"
+        "q121-141-installed-predeclared-report-lineage",
+        "q121-142-joint-atomic-receipt-cutoff"
       ],
       "open_items": {
         "owners": [
@@ -13419,7 +13481,8 @@
         "q121-140-predeclared-market-reports",
         "q121-140-installed-predeclared-market-reports",
         "q121-141-predeclared-report-lineage",
-        "q121-141-installed-predeclared-report-lineage"
+        "q121-141-installed-predeclared-report-lineage",
+        "q121-142-joint-atomic-receipt-cutoff"
       ],
       "open_items": {
         "owners": [
@@ -14601,7 +14664,9 @@
         "oma-ri-140-venue-policy-installed-readback",
         "q121-141-predeclared-report-lineage",
         "q121-141-retained-custody",
-        "q121-141-installed-predeclared-report-lineage"
+        "q121-141-installed-predeclared-report-lineage",
+        "q121-142-joint-atomic-receipt-cutoff",
+        "q121-142-joint-oma-corrected-policy"
       ],
       "open_items": {
         "owners": [
@@ -16617,7 +16682,8 @@
         "q121-139-installed-predeclared-submissions",
         "ri-139-catalog-deep-snapshot-installed",
         "q121-140-installed-predeclared-market-reports",
-        "q121-141-installed-predeclared-report-lineage"
+        "q121-141-installed-predeclared-report-lineage",
+        "q121-142-joint-atomic-receipt-cutoff"
       ],
       "open_items": {
         "owners": [
@@ -17040,7 +17106,8 @@
         "q121-137-ri-custody-projection",
         "q121-138-ri-custody-projection",
         "q121-139-retained-custody",
-        "oma-ri-140-venue-policy-installed-readback"
+        "oma-ri-140-venue-policy-installed-readback",
+        "q121-142-joint-oma-corrected-policy"
       ],
       "open_items": {
         "owners": [
@@ -17168,7 +17235,9 @@
         "q121-139-predeclared-submissions",
         "q121-139-installed-predeclared-submissions",
         "q121-140-installed-predeclared-market-reports",
-        "q121-141-installed-predeclared-report-lineage"
+        "q121-141-installed-predeclared-report-lineage",
+        "q121-142-joint-atomic-receipt-cutoff",
+        "q121-142-joint-oma-corrected-policy"
       ],
       "open_items": {
         "owners": [

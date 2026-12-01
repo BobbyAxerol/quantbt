@@ -72071,6 +72071,21 @@ custody, expiry authority, independent RI-F and final delivery stay open.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json) ·
 [Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-review-register-142-joint-oma-policy"></a>
+**Phase 12 /142 joint delivery register.** Step 58 binds Q121
+`b0c5b41`, the composed policy `fdec274` and both
+installed roles. Added two scoped receipts for atomic/cutoff and venue
+policy checks. Verified 216 requirement rows, 306 evidence entries and
+2,960 literal assertions. All 216 guide verdicts and 29 final
+signoffs retain their dispositions. Inherited custody and ten RI-F
+bindings remain open. Zero independent looks. OMA `e061ec8` verifies
+its expiry and native cash reader controls on /122 and independently
+notes the /142 overlap at the risk-plan ingress. Q121 owns adoption on
+/142 and RI/APF owns the signed native cash population readback.
+[OMA owner comparison](../../oma-v1.2/docs/upgrades/oma/oma-12-current-reader-cutoffs.json) ·
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
