@@ -116,19 +116,19 @@ impl CarrySessionV1 {
             false
         };
         let quota = self.order_quota_base(&old)?;
-        let quota_owned_left = if let Some(base) = quota {
+        let (quota_owned_left, quota_draw) = if let Some(base) = quota {
             let owned = self.order_quota_owned(&old, base)?;
-            let spent = match self.append_order_quota_draw(&mut operations, &old, base, event, &fill, owned) {
-                Ok(spent) => spent,
+            let (spent, draw) = match self.append_order_quota_draw(&mut operations, &old, base, event, &fill, owned) {
+                Ok(counts) => counts,
                 Err(error) => match business_error(&error) {
                     Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
                     None => return Err(error),
                 },
             };
             self.reindex_quota_fill(&mut fill, operations.len(), event)?;
-            owned.saturating_sub(spent)
+            (owned.saturating_sub(spent), draw)
         } else {
-            0
+            (0, 0)
         };
         let financial_operation_id = fill.operation_id;
         let actual_fees = fill.fees.clone();
@@ -147,7 +147,7 @@ impl CarrySessionV1 {
         let resources = if next.lifecycle.lifecycle().is_working() {
             let required = self.order_required_resources_after(&next, event, &operations)?;
             if let Some(base) = quota {
-                match self.order_quota_reservation(&next, base, required, quota_owned_left, event.available_at) {
+                match self.order_quota_reservation(&next, base, required, quota_owned_left, quota_draw, event.available_at) {
                     Ok(resources) => resources,
                     Err(error) => match business_error(&error) {
                         Some(reason) => return self.terminate_order(event, old.place.order_id, reason),

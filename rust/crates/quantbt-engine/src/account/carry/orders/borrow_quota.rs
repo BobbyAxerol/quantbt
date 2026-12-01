@@ -204,6 +204,7 @@ impl CarrySessionV1 {
         base: CurrencyId,
         resources: Vec<ResourceAmountV1>,
         owned_limit: i64,
+        projected_draw: i64,
         at: i64,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         let required = Self::order_quota_leaves(order)?;
@@ -218,7 +219,9 @@ impl CarrySessionV1 {
             ));
         }
         let owned = required.min(owned_limit.max(0));
-        self.order_quota_capacity(order, base, required - owned, at)?;
+        // The live book still has the pre-fill principal. Count any draw in
+        // this packet with the quota held by the working remainder.
+        self.order_quota_capacity(order, base, add(required - owned, projected_draw)?, at)?;
         Ok((owned > 0)
             .then_some(ResourceAmountV1 {
                 currency: base,
@@ -281,7 +284,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         fill: &FinancialOperationV1,
         owned: i64,
-    ) -> FinancialResult<i64> {
+    ) -> FinancialResult<(i64, i64)> {
         let account = order.place.account;
         let ((owner, currency), spent) =
             fill.spot_reduction_debit()
@@ -313,6 +316,6 @@ impl CarrySessionV1 {
                 operations.push(operation);
             }
         }
-        Ok(spent)
+        Ok((spent, draw))
     }
 }

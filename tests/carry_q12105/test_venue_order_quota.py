@@ -156,3 +156,31 @@ def test_checkpoint_keeps_remaining_quota_and_does_not_replay_the_prior_fill():
         assert reports(actual, 3) == reports(witness, 3)
         assert restored.continuation_work()["physical_suffix"].original_nonzero_fills == 1
         assert actual.financial_audit_page("carry.borrow", 0)["rows"] == witness.financial_audit_page("carry.borrow", 0)["rows"]
+
+
+@pytest.mark.parametrize("capitalize", [False, True])
+def test_partial_draw_and_its_working_remainder_share_one_quota_check(capitalize):
+    commands = (at(3, 10, 10, size=10), at(12, 11, 11, size=10))
+    interest_at = 8 + DAY
+    accrual = CarryEvent(301, "accrue", (0, 1, int(capitalize)), interest_at, interest_at, 1010, 1)
+    events = [terms(), accrual]
+    quotes = (opportunity(8, 30, 10), opportunity(interest_at + 2, 31, 1))
+
+    prefix = run(request(interest_at, commands, quotes, events, owned=0), audit=True)
+    # After the first fill, a second order holds the unused ten of twenty.
+    # Only capitalization can turn the accrued count into quota-consuming principal.
+    assert balances(prefix)[(0, 1)][3:5] == ((11, 0) if capitalize else (10, 1))
+    assert prefix.financial_audit_page("carry.borrow", 0)["rows"][0]["pending_order_quota_count"] == 10
+
+    result = run(request(interest_at + 13, commands, quotes, events, owned=0), audit=True)
+    loan, = result.financial_audit_page("carry.borrow", 0)["rows"]
+    ledger = result.financial_audit_page("account.operations", 0)["rows"]
+    kinds = [row["kind"] for row in ledger]
+    assert balances(result)[(0, 1)][3:5] == ((11, 0) if capitalize else (11, 1))
+    assert loan["pending_order_quota_count"] == (0 if capitalize else 9)
+    assert kinds.count("AccrueInterest") == 1
+    assert kinds.count("CapitalizeInterest") == int(capitalize)
+    assert kinds.count("Borrow") == (1 if capitalize else 2)
+    assert ("BORROW_CAPACITY" in result.native.order_execution.report_reasons) == capitalize
+    expected = [(10, 8)] if capitalize else [(10, 8), (11, interest_at + 2)]
+    assert reports(result, 3) == expected
