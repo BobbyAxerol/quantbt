@@ -71312,6 +71312,34 @@ endpoint and independent review gates remain.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.json)
 
+<a id="ri-full-closure-p12-review-register-134-modeled-action-fx-conversion"></a>
+**Phase 12 /134 delivery register.** Step 58 verifies 216 guide
+requirements, 268 receipts and 2,477 literal assertions. The scoped
+installed reader and ingress candidate is `5f0384eb8e11`.
+Six added bindings retain Q121 native spot FX and original
+receipt/restore, the 543,520-path custody projection, the
+two installed RI wheels and OMA's separate scoped reactive,
+APF archive and legacy SDK proofs. All 210 scoped and six
+unestablished dispositions, including INT-09, retain their prior
+status. The /127 opening closure retains its exact scope.
+
+The adopted wheels retain 108 bare expiry-component findings.
+The original and profile gates, ten RI-F bindings and 29 signoffs
+remain open. Independent looks remain at zero. Q121 owns guard and
+FX admission, OMA and Endpoint/WFO own representative matched
+routes, and RI/APF owns typed cutoff and output readback.
+
+**Parallel checkpoint /134.** Q121 `a081c8a` owns the sealed
+producer used for this candidate. RI `95a342e` records its signed
+ingress scope. At OMA `0e496de`, ten committed Q121–OMA source hunks
+remain across eight paths. Q121's working modeled terminal import
+crosses transport, policy identity and action authority. Keep the
+Q121 producer-first order and rerun affected runtime on an approved
+combined tuple. The working successor and the newly published OMA
+inherited-registration matrix retain their own review scopes.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-134-modeled-action-fx-conversion.json) ·
+[Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71341,7 +71369,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-133-modeled-physical-action-receipts.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-134-modeled-action-fx-conversion.json)
 
 ##### Approval and evidence checkpoint
 

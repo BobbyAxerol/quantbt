@@ -8518,6 +8518,254 @@
         "new_financial_executions": 0,
         "cleanup.scratch": 0
       }
+    },
+    "q121-134-ri-modeled-spot-fx-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.json",
+      "receipt_sha256": "98b875697d497334aa3aecccb8ccc0c6ba475527b48b0099fe74cec22ca3b4ed",
+      "receipt_commit": "07b2f1d20b0496cb67513d681f44bed22272d5bb",
+      "source_artifact_pins": {
+        "q121": "a081c8ac038fd241c8968995da47e1322d12e54a",
+        "native_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+        "owner_result": "b918df4298b8e1ecd4a6d4cf00d216dd65906d2c5f4aaccd53141192ad42591d"
+      },
+      "path": "Modeled V6 physical action closure after native spot FX and actual receipts",
+      "contract_profile": "Original isolated and pooled cross linear/spot accounts with two fee currencies",
+      "data_role": "Q121 sealed original data, native receipt and checkpoint readback",
+      "oracle": "Match original spot lots and prices, cash and fees, receipt closure, predecessor and resumed suffix.",
+      "observed": "Physically cleared Alpha becomes reportable at receipt 28. Four cold restores repeat zero fills.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 100,
+        "tests.focused-final.passed": 52,
+        "tests.direct-wheel.passed": 626,
+        "roster.prior_carried": 597,
+        "roster.new_installed": 29,
+        "stored_packets": 8,
+        "native_ffi_reused": true,
+        "rust_engine.unchanged_rust_sources": 569,
+        "rust_engine.fresh_engine_run": false,
+        "restored.isolated-two-conversion-receipts.terminal": {
+          "alpha": 28,
+          "beta": 23
+        },
+        "restored.isolated-two-conversion-receipts.net_pnl": -183,
+        "restored.pooled-foreign-fee-cash.net_pnl": -192,
+        "restored.pooled-foreign-fee-cash.allocated_fee": 25,
+        "restored.pooled-last-conversion-receipt.pending_at_checkpoint": [
+          [
+            0,
+            28
+          ]
+        ],
+        "restored.predecessor.suffix_fills": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-134-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json",
+      "receipt_sha256": "d4b9b622d4bbf336da3c66f94f2738b3a4ae071554a45b62e74bd4bc2762e9f2",
+      "receipt_commit": "54c890e158a2f907ee0fe3853e423cc97b2f4c4c",
+      "source_artifact_pins": {
+        "q121": "a081c8ac038fd241c8968995da47e1322d12e54a",
+        "projected_sha256": "3cd589ba69e59756c1e31a0b1e149ebee1560e47c574fab51865565af891283c",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI custody projection through the Q121 /134 retained seal",
+      "contract_profile": "Authoritative /124 producer-wide index with authenticated RI overlays",
+      "data_role": "Read-only path digests and historical Git preimages",
+      "oracle": "Rebuild the exact predecessor and validate newly retained bytes.",
+      "observed": "The /134 layer adds 88 paths, changes 13 and removes none. Original gap dispositions remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 543520,
+        "preceding_index_paths": 543432,
+        "overlay_layer.added": 88,
+        "overlay_layer.changed": 13,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 100,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-134-ri-installed-modeled-spot-fx": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.json",
+      "receipt_sha256": "4101829ee2b8737abd093cf0b7e83b031ca226e009e9ab1c10dd30feb8a98ee7",
+      "receipt_commit": "95a342e1b8a4cf39198a0ca9c3427d205f6c8126",
+      "source_artifact_pins": {
+        "q121": "a081c8ac038fd241c8968995da47e1322d12e54a",
+        "candidate": "5f0384eb8e1158fcb34e91d57d145003810890bf",
+        "native_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+        "core_wheel_sha256": "ecda167e1d75b489720442c88a9bce43cfe90e19541071d580d98cf74ee61ac0"
+      },
+      "path": "Exact /134 RI reader and mixed linear/spot modeled FX admission",
+      "contract_profile": "Same eighteen native generations, both new wheel roles and synchronized source",
+      "data_role": "Installed pre-dispatch and archived audit scope",
+      "oracle": "Source/wheel exact parity, predecessor refusal, defaults and original scope.",
+      "observed": "All 36 pairs preserve prior ingress. New mixed-asset scope refuses detached owner and wrong source before dispatch.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_MODELED_ACTION_FX_CONVERSION_134_INSTALLED_OPEN_GATES",
+        "native_reused": true,
+        "reader_cases_per_role": 281,
+        "inherited_cases": 281,
+        "fixture_files": 50,
+        "inherited_fixture_payloads": 50,
+        "owner_rust_changes": [],
+        "owner_wide_custody_open": true,
+        "authority_preflight_open": true,
+        "historical_source_profile_open": true,
+        "fx_ingress_decisions": {
+          "ADMITTED_BEFORE_OWNER": 48,
+          "MISSING_NATIVE_CAPABILITY": 48,
+          "REFUSED_RECEIPT_SCOPE": 8
+        },
+        "receipt_boundary_decisions": {
+          "ACCEPTED": 38,
+          "MISSING_NATIVE_CAPABILITY": 34
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 108,
+          "component.REFUSED": 36,
+          "mapping.REFUSED": 144,
+          "product.REFUSED": 144,
+          "typed.REFUSED": 144
+        },
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
+    },
+    "oma-ri-fixed-reactive-wfo-134": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.json",
+      "receipt_sha256": "85948311ec7b1484e729d6fd9dd82b410403f34cc9b47314d226043d680bdd47",
+      "receipt_commit": "0e68ee567e0c102dae782b751bb75173ff7b744f",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "2f036cd6f3e786bea27d5053b6186f5c71698d80"
+      },
+      "path": "Exact synthetic public reactive WFO scope across Modes 1, 4 and 5",
+      "contract_profile": "Separate OMA /122 candidate and /112 owner baseline",
+      "data_role": "Four observed installed processes and six retained synthetic traces",
+      "oracle": "Match output, counter deltas, fold dates, origins and measured CPU.",
+      "observed": "Named scalar and two-candidate batch controls carry both fresh and prepared output. Representative workload gates remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_FIXED_REACTIVE_WFO_READBACK",
+        "fixture_bars": 180,
+        "process_order": [
+          "oma112",
+          "direct",
+          "direct",
+          "oma112"
+        ],
+        "checked_core_members_per_process": 262,
+        "control_counts": {
+          "minute_prepare_calls": 0,
+          "minute_reads": 0,
+          "optimizer_calls": 0
+        },
+        "mode5_full_sample_calibration": true,
+        "continuous_equity_available": false,
+        "comparative_mode4_batch_cpu_ns.first": {
+          "direct": 3400798126,
+          "oma112": 3239891176
+        },
+        "comparative_mode4_batch_cpu_ns.reused": {
+          "direct": 257814421,
+          "oma112": 260924634
+        },
+        "representative_cost_open": true,
+        "lower_bar_workload_open": true,
+        "independent_review_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "oma-ri-installed-apf-archive-134": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.json",
+      "receipt_sha256": "78ff87edc3caa6279172319aa0e89c0b5da881a3a06a7da16c3df07be36af3e5",
+      "receipt_commit": "daf34b1d3c605986c5b29d7baea4e31b93bf7296",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "f8f445902e910e259fb12adf98b4b070b378a653",
+        "report": "bdfadf7dd360753080f5074b149477988f78e557a16aef59d7eddbd7457448f0"
+      },
+      "path": "APF predecessor archive and public installed Quick compatibility",
+      "contract_profile": "One synthetic APF V1 archive and two separate OMA candidate wheels",
+      "data_role": "Original archived paths, authorized report reproduction and exact installed outputs",
+      "oracle": "Verify original bytes, observed cash flow math and cutoff refusal.",
+      "observed": "Original CLI exports match. Ten Quick outputs match each other. Other legacy schemas and native cash authority remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_INSTALLED_PREDECESSOR_APF_ARCHIVE_READBACK",
+        "original_files": 8,
+        "twr": "1/10",
+        "physical_funds_growth": "13/20",
+        "early_cutoff_table_reads": 0,
+        "installed_origins_by_role": {
+          "direct": 435,
+          "rebuilt": 435,
+          "predecessor": 404
+        },
+        "typed_error": [
+          "EvidenceError",
+          "exact apf_directory.v1 envelope required"
+        ],
+        "native_cash_authority_open": true,
+        "broad_schema_open": true,
+        "independent_review_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "oma-ri-installed-legacy-sdk-134": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.json",
+      "receipt_sha256": "f2d3a115a28ca1e4b59a1c5af3246116d68cb04742fcbe5013224a995866fe9a",
+      "receipt_commit": "6f8c0e3c9acdbf6e579916544d12e6aeb211f397",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "10b28fae0fd947545338a45d2bd64f3f81cd4c27"
+      },
+      "path": "Installed SDK signatures and the named legacy default routes",
+      "contract_profile": "OMA /112 predecessor and two exact /122 candidate wheels",
+      "data_role": "Retained installed snapshots and synthetic five-bar account calls",
+      "oracle": "Compare export order, native fence, BAR1M inactivity and default/funded route outputs.",
+      "observed": "Both sizing routes preserve positional, keyword, simulate and explicit None calls on these artifacts.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_INSTALLED_LEGACY_SDK_READBACK",
+        "methods": 50,
+        "root_exports": 571,
+        "selected_imports": 9,
+        "calls_per_role": 16,
+        "roles": {
+          "direct": 244,
+          "predecessor": 244,
+          "rebuilt": 244
+        },
+        "controls": {
+          "lower_bar_preparations": 0,
+          "lower_bar_reads": 0,
+          "native_imports": 0,
+          "network": 0
+        },
+        "representative_routes_open": true,
+        "independent_review_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -9395,7 +9643,8 @@
         "transition",
         "prior-opportunity-transition-and-partial",
         "oma-130-ri-modeled-reader-capture-and-cost",
-        "oma-ri-native-cash-cutoff-and-expiry-132"
+        "oma-ri-native-cash-cutoff-and-expiry-132",
+        "q121-134-ri-modeled-spot-fx-handoff"
       ],
       "open_items": {
         "owners": [
@@ -11545,7 +11794,9 @@
         "q121-132-ri-modeled-amend-ack-handoff",
         "q121-132-ri-retained-custody-overlay",
         "q121-133-ri-modeled-physical-receipt-handoff",
-        "q121-133-ri-retained-custody-overlay"
+        "q121-133-ri-retained-custody-overlay",
+        "q121-134-ri-modeled-spot-fx-handoff",
+        "q121-134-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -12902,7 +13153,11 @@
         "oma-ri-minute-consumer-and-comparator-132",
         "q121-133-ri-modeled-physical-receipt-handoff",
         "q121-133-ri-installed-modeled-physical-receipts",
-        "oma-ri-native-cash-cutoff-and-expiry-132"
+        "oma-ri-native-cash-cutoff-and-expiry-132",
+        "q121-134-ri-modeled-spot-fx-handoff",
+        "q121-134-ri-installed-modeled-spot-fx",
+        "oma-ri-installed-apf-archive-134",
+        "oma-ri-installed-legacy-sdk-134"
       ],
       "open_items": {
         "owners": [
@@ -14769,7 +15024,10 @@
         "oma-ri-minute-consumer-and-comparator-132",
         "q121-133-ri-modeled-physical-receipt-handoff",
         "q121-133-ri-installed-modeled-physical-receipts",
-        "oma-ri-native-cash-cutoff-and-expiry-132"
+        "oma-ri-native-cash-cutoff-and-expiry-132",
+        "q121-134-ri-modeled-spot-fx-handoff",
+        "q121-134-ri-installed-modeled-spot-fx",
+        "oma-ri-installed-apf-archive-134"
       ],
       "open_items": {
         "owners": [
@@ -15044,7 +15302,8 @@
         "mode5-inventory",
         "follow-on-frozen-mode5-runtime",
         "q121-82-imported-product-native-preflight",
-        "oma-ri-native-lifecycle-and-cost-132"
+        "oma-ri-native-lifecycle-and-cost-132",
+        "oma-ri-fixed-reactive-wfo-134"
       ],
       "open_items": {
         "owners": [
@@ -15118,7 +15377,8 @@
         "ri-126-response-gather-bound-installed",
         "ri-127-confirmation-checkpoint-bound-source",
         "ri-127-confirmation-checkpoint-bound-installed",
-        "oma-ri-native-lifecycle-and-cost-132"
+        "oma-ri-native-lifecycle-and-cost-132",
+        "oma-ri-fixed-reactive-wfo-134"
       ],
       "open_items": {
         "owners": [
@@ -15301,7 +15561,8 @@
         "next-local-six-family-usability",
         "oma-ri-native-lifecycle-and-cost-132",
         "oma-ri-minute-consumer-and-comparator-132",
-        "oma-ri-native-cash-cutoff-and-expiry-132"
+        "oma-ri-native-cash-cutoff-and-expiry-132",
+        "oma-ri-fixed-reactive-wfo-134"
       ],
       "open_items": {
         "owners": [
@@ -15414,7 +15675,10 @@
         "oma-130-ri-scoped-checkpoint-rollback",
         "oma-130-ri-modeled-reader-capture-and-cost",
         "q121-132-ri-installed-modeled-amend-ack",
-        "q121-133-ri-installed-modeled-physical-receipts"
+        "q121-133-ri-installed-modeled-physical-receipts",
+        "q121-134-ri-installed-modeled-spot-fx",
+        "oma-ri-installed-apf-archive-134",
+        "oma-ri-installed-legacy-sdk-134"
       ],
       "open_items": {
         "owners": [
