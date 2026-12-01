@@ -70400,6 +70400,19 @@ RI rechecks 16 local pins with zero scratch, original
 payload reads or independent looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json)
 
+<a id="ri-full-closure-p12-installed-completed-correction-124"></a>
+**Phase 12 /124 installed completed correction.** Steps 56–57 qualify
+e4fbbf4345a9 on authenticated producer 0019d3d. Each source
+and both installed wheel roles passes 238 readers. The wheels match,
+and all 47 fixture and calibration identities carry. Eighteen native
+pairings verify current and predecessor admission. The installed adapter
+refuses the two settled-correction profiles on /123 before the factory,
+while its working-only compatibility controls remain admitted.
+The expiry component guard retains 54 failures. Cleanup rechecks
+173 hashes and leaves zero scratch. No new finance, restore or holdout.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
