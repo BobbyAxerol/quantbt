@@ -71636,6 +71636,18 @@ review as the next producer checkpoint. The scoped RI tuple is /137.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-137-modeled-placement.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p04-ordered-physical-depth-numeric-mode-137"></a>
+**Phase 4 shared ordered drawdown debt.** The existing deficit fixture
+returns `NUMERIC_OVERFLOW` for physical drawdown with standard NumPy
+policy. Setting `over="raise"` aborts the public Quick read at
+`scan_ordered_mark_depth`. The ordinary 20% depth control is unchanged.
+Q121 owns shared reducer coordination and RI owns readback, including
+the finite terminal NAV and the typed unavailable metric. Source proof
+is complete with zero scratch. Correction and affected installed reruns
+are open.
+[Numeric policy report](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.

@@ -1,0 +1,51 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 13077704704,
+      "inodes": 5616969
+    },
+    "before": {
+      "bytes": 13077704704,
+      "inodes": 5616969
+    },
+    "scratch_paths": []
+  },
+  "closing_scope": "Canonical ordered depth and public physical metric agree under normal and raising overflow policy. Preserve representable arithmetic, terminal NAV, typed unavailable output and caller policy.",
+  "control_depth": 0.19999999999999996,
+  "default_metric": {
+    "reason": "NUMERIC_OVERFLOW",
+    "status": "UNAVAILABLE",
+    "unit": "ratio",
+    "value": null
+  },
+  "default_read_digest": "04276d6a73e2477c216e508567a9fa7be7b132d5fb7bbe760fe8700273f19a4f",
+  "financial_executions": 0,
+  "funded_mark": -1e+100,
+  "holdout_looks": 0,
+  "opening": 1e-300,
+  "owner": "Q121 canonical depth and RI readback",
+  "pins": {
+    "src/quantbt/diagnostics/apf/normalization.py": "e26827d1293ad742374dea561f37897567f18e0fe04320e6eb04c70ad265283f",
+    "src/quantbt/metrics/reporting/drawdown.py": "c9971eae467f05ee0155f859b8b3e7a19383bbcd8aa8aa9d89e39e0ddf957b7a",
+    "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+    "tests/diagnostics/test_quick_flow_fx.py": "d27af6f9bb697227156e000272082f3c4ab8e65529d1a65b5f0a9be2fb33b8bb"
+  },
+  "source_checkpoint": "ccf9395d051c5162762f30b907b3782e5e9cfa5b",
+  "status": "SCOPED_PUBLIC_NUMERIC_MODE_FAILURE_REPRODUCED",
+  "strict": {
+    "exception": "overflow encountered in divide",
+    "site": "scan_ordered_mark_depth",
+    "status": "PUBLIC_READ_ABORTS"
+  },
+  "technical_debt_open": true,
+  "verification_hashes": {
+    "upgrade/private/ri/RI-12/full-closure-p04/ordered-physical-depth-numeric-mode-137/admission.md": "5e089289793a52c3fae4ef681056c9307e9985ad4aa5897478df445ec6bc0157",
+    "upgrade/private/ri/RI-12/full-closure-p04/ordered-physical-depth-numeric-mode-137/probe.log": "96a8516c50ecb439466811f00fc5ca67db556eb2ccb6bbc27a5738340c965365",
+    "upgrade/private/ri/RI-12/full-closure-p04/ordered-physical-depth-numeric-mode-137/probe.py": "a1555f5e716359e0fcb9387019af85adb08637c7148e0c839dbeaa6e387c8a2c",
+    "upgrade/private/ri/RI-12/full-closure-p04/ordered-physical-depth-numeric-mode-137/verified.json": "157057c45f6566149bf07bee1cb9b6bd319a0d73095fd22e4d9e4a0e84736068"
+  },
+  "verified_installed_predecessor": "7133be9e321d0286e748a99521ddcf27635c193f",
+  "warnings": [
+    "overflow encountered in divide"
+  ]
+}
