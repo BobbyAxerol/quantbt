@@ -76081,3 +76081,13 @@ tracks each for RI and OMA. Freeze the combined tree and installed
 artifacts, then run owner-bound regression and the shared native-to-reader
 flow. Keep mandatory evidence, signoffs, and protected delivery in their
 recorded gates. See the [joint scope, tests, and budget](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md).
+
+**Local exit evidence.** That candidate is `9550a02` with two exact core
+installs. The validated rosters contain 1,105 direct, 540 rebuilt, 179
+source and 1,096 Rust passes. The combined tape, `/148` restores and
+`/147` rollback passed. Retain the original RI mixed-process nonpass and
+its isolated rerun with matching case IDs. Cleanup is sealed. The full
+release scope and remote CI remain gated by Rustfmt, strict Clippy and
+mandatory owner evidence.
+[Exact result and remaining gates](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-local-trên-9550a02) ·
+[Machine receipt](../docs/upgrades/convergence-148-receipt.json)

@@ -65,3 +65,34 @@ sdist, raw packet, JUnit, log, source và các công cụ offline. Kiểm PID,
 
 [Runbook cleanup](../BUILD_TEST_CLEANUP.md#before-a-run) ·
 [Quy trình CI và release](../release_packaging.md#release-preparation-checklist)
+
+## Nghiệm thu local trên `9550a02`
+
+Đợt này có SHA source `9550a02fc4fada6be89c16929c16e93c268072bd`, tree
+`133b0c0b8784c06c0651fc502168839dd338a02b`. Hai core wheel giống từng
+byte và cài trong hai target độc lập. Native ELF là
+`47ce72e792da6992cb20da5092cd1f75daae4c68292ac05ab998ea58149b48e0`.
+Ba subagent rà phần giao Q121/RI/OMA. Lượt rà artifact đối chiếu 842
+thành phần Python với source, wheel, sdist và cả hai nơi cài.
+
+| Chặng | Kết quả trên tuple ghép |
+| --- | --- |
+| Source và cặp installed | 179 ID đạt từ source, 1.105 trên direct, 540 trên rebuilt. Nhóm producer direct đạt 179 ca gồm 12 ca guard trước native import. Các role có roster đã ghi trong receipt. |
+| Native Rust | 1.096 đạt và 12 ignored qua engine, product lifecycle và recorded orders. |
+| Q121 → OMA → RI/APF | Cả hai vai trò xác nhận 16 ca từ chối authority, zero bare bypass và zero native dispatch trong probe. Cutoff 17/18/23/24/35 trả về 0/1/1/2/3 event. Quota theo clock và bốn ca margin sau phí khớp. |
+| Restore và rollback | Hai ca paid-expiry `/148`, bốn ca `/146–147` và checkpoint seeded OMA khôi phục trên mỗi role. Checkpoint slot mới khôi phục, root slot thử nghiệm OMA `/122` bị từ chối theo danh tính. Rollback cài lại cặp hội tụ `/147` và khôi phục bốn checkpoint tương thích. |
+| RI rerun | Lượt hỗn hợp đầu giữ 17 lỗi do fixture archive thay package namespace trong lúc collection. Rerun giữ đủ 631 ID, gồm 501 đạt trên mỗi installed role và 130 đạt trong tiến trình archive source riêng. |
+| Cleanup | 175 PID host được rà, chênh lệch free `+880148480` byte và `+11056` inodes. Scratch đã thu hồi. Giữ cặp wheel, sdist, FAILED logs và bằng chứng nguồn. |
+
+Native build kết thúc với exit 0. Lượt giữ wheel đầu thiếu thư mục cha
+của artifact. Lượt giữ lại dùng chính wheel từ lần build đó và niêm
+phong biên nhận lỗi ban đầu. [Biên nhận chạy chung](convergence-148-receipt.json)
+
+Tiền CI trên `9550a02` đạt canonical layout, native/product inventory,
+kiến trúc, governance, Phase78 promotion inventory và Native A5. Public
+API inventory và đường dẫn tài liệu cần đồng bộ. Rustfmt báo 284 file;
+Clippy strict dừng ở 133 lỗi của `quantbt-engine`. CI từ xa là 0 lượt.
+Chứng nhận đầy đủ còn cần Q121-16.7/16.8, RI 29 signoff và OMA 23 mục
+authority đã đăng ký. Test mô phỏng cash và membership đã chạy. Receipt
+signed account thực, Original, BAR1M đủ producer và scope định danh vẫn
+theo cổng từng owner.
