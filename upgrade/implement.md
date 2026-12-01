@@ -71169,6 +71169,16 @@ The native cash-spot reader authority remains open.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-133"></a>
+**Phase 2 /133 retained custody projection.** Steps 9–10 reverify
+543,319 paths. The owner seal adds 113 paths and changes
+20 without removals, for 543,432 total. RI rechecks 130
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
