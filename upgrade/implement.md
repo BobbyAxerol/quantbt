@@ -71927,6 +71927,21 @@ supports actual fills and restore. Broader gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.json)
 
+<a id="ri-full-closure-p12-review-register-140-native-predeclared-market-reports"></a>
+**Phase 12 /140 delivery register.** Step 58 links producer,
+custody and installed evidence at candidate `096be902`. The 216
+guide requirements retain their verdicts. There are 299 evidence
+entries and 2,881 exact receipt assertions. Eight source definitions
+link scheduled quotes and recorded fills, native receipt carrier
+order and original monetary authority. The catalog-depth and
+legacy state witnesses carry forward. The check rehashes 237 paths
+with zero scratch. Twelve bare expiry omissions, 29 final signoffs
+and ten missing RI-F bindings retain their gates. There are zero
+independent looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-native-predeclared-market-reports.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Parallel handoff and prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71956,7 +71971,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-catalog-deep-snapshot.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-native-predeclared-market-reports.json)
 
 ##### Approval and evidence checkpoint
 
