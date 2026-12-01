@@ -71740,6 +71740,19 @@ zero scratch. Q121 `fac95c0` and OMA `e91b131` retain their own pins.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p01-handoff-native-predeclared-submissions-139"></a>
+**Phase 1 /139 predeclared submissions handoff.** Steps 1–5 verify
+Q121 `2d4b436` on /138. The 136-entry seal binds two Python and six
+Rust changes, new core and native, 677 installed cases, two fresh
+cold packets, two compatible /138 restores and six retained intermediate
+failures. RI verifies the two opaque literals, original client times and
+the signed settlement summaries. Q121 owns scheduler, pending submission
+and receipt authority. RI owns custody and offline qualification. Plan
+hunks are disjoint. OMA keeps its pins and shared transport tests. RI
+rehashes 129 inputs with zero scratch, executions or independent looks.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
