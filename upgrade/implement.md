@@ -71803,6 +71803,35 @@ resumes under its branch and its separately pinned candidate `e1842fa`.
 A distinct producer-based upgrade may propose `/137` with owner approval.
 [Parallel handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-parallel-oma-handoff-139"></a>
+**Phase 1 worktree and OMA session handoff on /139 (1 December 2026 UTC).**
+Compared commit messages, committed plans, working changes and guide
+bindings at Q121 `2d4b436`, RI `b386b8d` and OMA `e91b131`, with
+the separate OMA-12 candidate `e1842fa`. /139 is the terminal producer
+pin. The pending Q121 /140 market-input and report work remains with
+Q121. RI has local exits across the approved 12-phase, 60-step plan and
+keeps the external evidence and release gates open below.
+
+The read-only three-way preview finds no textual conflict for Q121–RI
+across three shared paths, ten source conflict hunks across eight
+files for Q121–OMA reporting (eight across six files against the OMA
+candidate), and one plan and one guide attribute conflict for
+RI–OMA reporting. The in-memory section preview verifies unique
+explicit plan anchors. Q121 owns matching, FFI, native account and
+canonical metrics, OMA owns venue-policy and BAR1M opt-in bindings and
+acceptance oracles, and RI owns cutoff, consumer lineage and readback.
+The handoff records shared symbols, resolution order, affected source
+and installed tests, and the checkpoint acknowledgement due from the
+Q121 and OMA owners. Runtime verification of a newly integrated
+source composition belongs to its approved lane.
+
+A new session for the same Document ID takes over the existing OMA
+worktree after an owner handoff and retains the qualified /112 and /122
+pins. For independently approved producer work the proposed base is
+Q121 /139 `2d4b436098eea48e48d3bdaf49b02c6c2c3acf48`.
+[Worktree inventory, ownership and conflict map](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[Session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#oma-session-prompt)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
