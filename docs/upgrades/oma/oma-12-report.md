@@ -334,3 +334,33 @@ across stream generations and the OMA, metrics and RI decision on
 consuming the complete V2 observation lineage. The full execution/risk
 route still needs its market roles, feedback and installed qualification.
 [Minute roles, stream boundaries and cleanup receipt](oma-12-bar1m-route-boundary.json)
+
+## Group 10 custody at expiry entry and cash settlement cutoff
+
+The candidate rejected 48 malformed product-expiry inputs on each of the
+three exact roles. The roster covers dispatch, native stream, public order
+and public fact entry points, two margin profiles, two missing authorities
+and bare, typed and mapping forms. Typed construction stops 16 cases. The
+other 32 stop at dispatch. An import fence verifies zero native import
+attempts for the entire negative roster, and the harness checks the exact
+ELF after the fence. Q121 `130087e` still carries the same
+`financial_replay.py` blob as `/122`. Producer adoption of the isolated
+preflight change remains with Q121.
+
+For the native cash fixture, packages 91 and 92 remain registered members at
+all five cutoffs. Package 91 becomes closed with +18 at receipt 18. Package
+92 physically sells at 21 and remains open at cutoffs 21 and 23. It becomes
+closed with −22 at receipt 24, with four fee counts allocated across both
+actions. Substituting the cutoff-24 action binding onto the cutoff-21 result
+returns `invalid` with no metrics. A future sale at 95 changes package 92
+PnL to −12 and preserves the first three fills. The cash-cap arm keeps the
+rejected sibling in membership and allocates two fee counts to the one
+closed action.
+
+The three roles retain identical original audit pages and signed native
+count results. Both RI close-ingress and Quick population export refuse the
+native cash type. The owner handoff includes the prepared cutoff, pending,
+reject and wrong-source controls for a typed native cash reader. The
+concurrent Q121 modeled receipt work describes a linear position scope.
+The cash-spot population keeps its own typed producer and reviewer gates.
+[Expiry, cutoff, owner and cleanup receipt](oma-12-ingress-and-cash-cutoff-witness.json)

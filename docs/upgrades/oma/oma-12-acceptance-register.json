@@ -161,11 +161,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-ingress-and-cash-cutoff-witness.json",
       "expected": "artifact/ABI/import proof, affected Q121/RI tests rerun, approval separate",
       "guide": "OMA:VAL-08",
       "guide_line": 1673,
-      "limit_or_closing_test": "Offline integration, exact origins and reader scopes verified. General profile rollout and independent review are separate gates.",
+      "limit_or_closing_test": "Offline integration, exact origins and the 48-case pre-native-import expiry matrix verified per role. Q121 adoption, general profile rollout and independent review remain open.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "Clean package install outside checkout plus three-branch integration",
@@ -1609,11 +1609,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-ingress-and-cash-cutoff-witness.json",
       "expected": "Engine replay calls=0, no hidden loader; output unavailable+reason, useful partial report; explicit replay request separate",
       "guide": "OMA:SDK-06",
       "guide_line": 1837,
-      "limit_or_closing_test": "Scope-bound retained readers; cash-native RI export and additional reports require group 10.",
+      "limit_or_closing_test": "The existing RI Close and Quick routes give typed refusal for the native cash result. Scope-bound retained readers qualify separately. An authorized cash-native reader remains group 10.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, Q121 capability and RI/APF reader owners",
       "scenario": "Default RI quick/research/full report and APF archive read; fine telemetry absent",
@@ -1808,11 +1808,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-ingress-and-cash-cutoff-witness.json",
       "expected": "Source/wheel hashes, source-bound rules, actual inherited Q121/RI and OMA gates, default resource tests; no silent scope reduction, release permission separate",
       "guide": "OMA:SDK-16",
       "guide_line": 1847,
-      "limit_or_closing_test": "Composed local source/artifacts, affected scoped tests and rollback pass. Remaining profile/reviewer and broader native currency RI handoff in group 10.",
+      "limit_or_closing_test": "Composed local source/artifacts, scoped rollback and original native cash cutoffs pass. Group 10 retains producer adoption, typed RI/APF cash reader and independent review.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, Q121 capability and RI/APF reader owners",
       "scenario": "All three branches integrated; changed shared resolution/ledger contract, re-run dependency graph",
@@ -1907,11 +1907,12 @@
     },
     {
       "area": "Three-owner signed handoff and review",
-      "closing_test": "Bind exact cash-native RI reader and broader tuple gates. Review producer adoption and independent signoff.",
+      "closing_test": "Review the expiry admission guard with Q121. Bind the exact native cash RI/APF reader to original cutoff and membership, pending/rejected controls and signed integer economics. Seal independent signoff on the qualified tuple.",
       "evidence": "oma-12-checkpoint-and-rollback.json",
       "group": 10,
       "owner": "Q121, OMA, RI/APF and independent reviewer",
-      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN",
+      "supplement": "oma-12-ingress-and-cash-cutoff-witness.json"
     }
   ],
   "guide_path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",

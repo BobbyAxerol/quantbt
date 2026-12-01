@@ -60483,6 +60483,10 @@ The subsequent inventory verifies 55 named cleanup receipts. It includes
 the comparison baseline and all four minute-boundary lanes, with both
 nonpassing harness logs preserved. [Minute cleanup receipts](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
 
+The group-10 follow-up verifies 57 named cleanup receipts and retains both
+the expiry guard and native cash cutoff lane outputs.
+[Group-10 cleanup](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62471,7 +62475,20 @@ dense one-shot stream preserve their matched static observation sets.
 The fixed-fact reader's static execution-binding gate refuses finalized V2
 streams. Group 7 records the producer grid and reader provenance decisions
 and the full route's remaining exit tests.
-[Minute, native stream and reader evidence](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
+RI rehashed the minute and comparator-side evidence at `70ceeac` and
+confirmed the same group-7 and comparator owner gates.
+[Minute, native stream and reader evidence](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json) ·
+[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md)
+
+**Group 10 preflight and native cash cutoffs.** Source and both installed
+roles each reject 48 malformed expiry requests before any native import.
+Q121's read-only `130087e` ingress blob matches `/122`; the isolated
+remedy still has a producer adoption gate. The cash producer retains both
+package members at each cutoff. The physical exit at 21 joins its receipt
+and signed −22 at 24; the cutoff-21 result rejects borrowed completion
+provenance. Both RI readers give their typed scope refusals. The reader
+owner's closing test now has retained per-cutoff inputs, including pending
+and cash-cap controls. [Group-10 witness](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)

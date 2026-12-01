@@ -1,0 +1,489 @@
+{
+  "authentication_note": "Source identities bind original request and native-result content. An owner authorization and independent signoff are separate gates.",
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cash_cutoff": {
+    "cap": {
+      "allocated_fee": 2.0,
+      "fills": [
+        {
+          "economic_at": 5,
+          "lots": 2,
+          "order_id": 11000,
+          "price_ticks": 100,
+          "received_at": 8
+        },
+        {
+          "economic_at": 15,
+          "lots": 2,
+          "order_id": 12000,
+          "price_ticks": 110,
+          "received_at": 18
+        }
+      ],
+      "known_nets": [
+        18,
+        null
+      ],
+      "physical_result_identity": "24154c57e61857917824a93c6580a207bb03a726333cbaa1857823da05ff3e5c",
+      "request_identity": "3834464add55248699efbe42031907d21a936d3e23516e322b967dd1d068e6f0",
+      "snapshot_cutoff": 24,
+      "source_identity": "767bebe0eb53cba8c62c148406481a127d407f455af715b5d778d9402733690f",
+      "terminal_cash": 2018,
+      "terminals": [
+        18,
+        null
+      ]
+    },
+    "current_RI_boundary": {
+      "close_ingress": "original V2 result and reviewed manifest required",
+      "quick_population": "typed completed result, APF bundle and ReportingRequest required"
+    },
+    "cutoffs": {
+      "17": {
+        "allocated_fee": 0.0,
+        "fills": [
+          {
+            "economic_at": 5,
+            "lots": 2,
+            "order_id": 11000,
+            "price_ticks": 100,
+            "received_at": 8
+          },
+          {
+            "economic_at": 6,
+            "lots": 2,
+            "order_id": 21000,
+            "price_ticks": 100,
+            "received_at": 9
+          },
+          {
+            "economic_at": 15,
+            "lots": 2,
+            "order_id": 12000,
+            "price_ticks": 110,
+            "received_at": 18
+          }
+        ],
+        "known_nets": [
+          null,
+          null
+        ],
+        "physical_result_identity": "e5f6c37307c6c4e91e0ff5f391800501fbcba31a0597dd80b1bc11312117d8f0",
+        "request_identity": "b361fb4529193871169b5100c8fc3e1d6e0b1f6e9ec670eddaba918646415e15",
+        "snapshot_cutoff": 17,
+        "source_identity": "53e1a3c4909f7559ea48f6039a642aab98f8a57b15c3644385cf981139a76a66",
+        "terminal_cash": 1817,
+        "terminals": [
+          null,
+          null
+        ]
+      },
+      "18": {
+        "allocated_fee": 2.0,
+        "fills": [
+          {
+            "economic_at": 5,
+            "lots": 2,
+            "order_id": 11000,
+            "price_ticks": 100,
+            "received_at": 8
+          },
+          {
+            "economic_at": 6,
+            "lots": 2,
+            "order_id": 21000,
+            "price_ticks": 100,
+            "received_at": 9
+          },
+          {
+            "economic_at": 15,
+            "lots": 2,
+            "order_id": 12000,
+            "price_ticks": 110,
+            "received_at": 18
+          }
+        ],
+        "known_nets": [
+          18,
+          null
+        ],
+        "physical_result_identity": "f75602faa13f3eddd10dd45a37ac94a45af2d43b4976e04b6fb7a6a422bd4fbb",
+        "request_identity": "d29d27f015a06242df5e7080294cedd1dd8bfc374df05bd60f2abccbd3e843d6",
+        "snapshot_cutoff": 18,
+        "source_identity": "aac6a3908ecfa12657f0e2839603192eae1a282a1fd663e5f5f5368114122a2e",
+        "terminal_cash": 1817,
+        "terminals": [
+          18,
+          null
+        ]
+      },
+      "21": {
+        "allocated_fee": 2.0,
+        "fills": [
+          {
+            "economic_at": 5,
+            "lots": 2,
+            "order_id": 11000,
+            "price_ticks": 100,
+            "received_at": 8
+          },
+          {
+            "economic_at": 6,
+            "lots": 2,
+            "order_id": 21000,
+            "price_ticks": 100,
+            "received_at": 9
+          },
+          {
+            "economic_at": 15,
+            "lots": 2,
+            "order_id": 12000,
+            "price_ticks": 110,
+            "received_at": 18
+          },
+          {
+            "economic_at": 21,
+            "lots": 2,
+            "order_id": 22000,
+            "price_ticks": 90,
+            "received_at": 24
+          }
+        ],
+        "known_nets": [
+          18,
+          null
+        ],
+        "physical_result_identity": "0d923708ec38aa91b75d7475c23f08db86e221597e494d2d13359ba0b0555f83",
+        "request_identity": "5c1cc508dcf940f2046dc2a1a02a449d28ca0059f18ee0ad445ce4c651226b8c",
+        "snapshot_cutoff": 21,
+        "source_identity": "64176cb51c9b99fdb40c418bee3d4a4aefffa89227092a749ab499be7eb14ab5",
+        "terminal_cash": 1996,
+        "terminals": [
+          18,
+          null
+        ]
+      },
+      "23": {
+        "allocated_fee": 2.0,
+        "fills": [
+          {
+            "economic_at": 5,
+            "lots": 2,
+            "order_id": 11000,
+            "price_ticks": 100,
+            "received_at": 8
+          },
+          {
+            "economic_at": 6,
+            "lots": 2,
+            "order_id": 21000,
+            "price_ticks": 100,
+            "received_at": 9
+          },
+          {
+            "economic_at": 15,
+            "lots": 2,
+            "order_id": 12000,
+            "price_ticks": 110,
+            "received_at": 18
+          },
+          {
+            "economic_at": 21,
+            "lots": 2,
+            "order_id": 22000,
+            "price_ticks": 90,
+            "received_at": 24
+          }
+        ],
+        "known_nets": [
+          18,
+          null
+        ],
+        "physical_result_identity": "698584d552bbe763df27a6b302e8d28b49c0c532aaf0801c635ef378c0fb61e2",
+        "request_identity": "860246a632b553564ff3f160685e7c1f978ac2181079db61b7b53c766486e880",
+        "snapshot_cutoff": 23,
+        "source_identity": "5c23957f4b5db40815a0007311c8c6d8bed554bf785cccdd71b107e43aad34ef",
+        "terminal_cash": 1996,
+        "terminals": [
+          18,
+          null
+        ]
+      },
+      "24": {
+        "allocated_fee": 4.0,
+        "fills": [
+          {
+            "economic_at": 5,
+            "lots": 2,
+            "order_id": 11000,
+            "price_ticks": 100,
+            "received_at": 8
+          },
+          {
+            "economic_at": 6,
+            "lots": 2,
+            "order_id": 21000,
+            "price_ticks": 100,
+            "received_at": 9
+          },
+          {
+            "economic_at": 15,
+            "lots": 2,
+            "order_id": 12000,
+            "price_ticks": 110,
+            "received_at": 18
+          },
+          {
+            "economic_at": 21,
+            "lots": 2,
+            "order_id": 22000,
+            "price_ticks": 90,
+            "received_at": 24
+          }
+        ],
+        "known_nets": [
+          18,
+          -22
+        ],
+        "physical_result_identity": "70943eef533692bebae0541d540d5b3a4e3b66f6e1ab21f4265168f4346aacae",
+        "request_identity": "195506e180d3941e66ba5336dbf6fb4c3766c05d5431f84909d4160b4f4288e4",
+        "snapshot_cutoff": 24,
+        "source_identity": "7c193dd20eac0e3bc11bf58b48881abe908140776bd86d5ae9e7198fcc650a3d",
+        "terminal_cash": 1996,
+        "terminals": [
+          18,
+          24
+        ]
+      }
+    },
+    "fixture": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/cases.json",
+      "sha256": "d23afbbc86a3a2f374195930e8d8db96224566eb7cc5eb39ada542b001aef027"
+    },
+    "future_completion_binding_rejection": {
+      "reason": "action execution binding mismatch",
+      "status": "invalid"
+    },
+    "future_sale": {
+      "allocated_fee": 4.0,
+      "fills": [
+        {
+          "economic_at": 5,
+          "lots": 2,
+          "order_id": 11000,
+          "price_ticks": 100,
+          "received_at": 8
+        },
+        {
+          "economic_at": 6,
+          "lots": 2,
+          "order_id": 21000,
+          "price_ticks": 100,
+          "received_at": 9
+        },
+        {
+          "economic_at": 15,
+          "lots": 2,
+          "order_id": 12000,
+          "price_ticks": 110,
+          "received_at": 18
+        },
+        {
+          "economic_at": 21,
+          "lots": 2,
+          "order_id": 22000,
+          "price_ticks": 95,
+          "received_at": 24
+        }
+      ],
+      "known_nets": [
+        18,
+        -12
+      ],
+      "physical_result_identity": "402e115a764c3a0dce3071b7efeca905ad6163a5cfdacc62855b51898cb358ee",
+      "request_identity": "f2db1d6a026a2e83e96acf7bdabdbea06e64604e785a5a78154edc275aea3ad4",
+      "snapshot_cutoff": 24,
+      "source_identity": "3b1dda799cbb55128085f7db690f225d01fb23deda73672e8527fdd83b04c078",
+      "terminal_cash": 2006,
+      "terminals": [
+        18,
+        24
+      ]
+    },
+    "scenario": "One actual shared account, two modeled owned cash-spot packages"
+  },
+  "expiry_guards": {
+    "cases_each_exact_role": 48,
+    "clocks": "Audited recorded product expiry, isolated and pooled-cross",
+    "created_accounts": 0,
+    "expected_rejection": "Missing recorded product-retirement authority, cross-risk plan, or endpoint-specific route shape.",
+    "historical_source_blob_comparison": {
+      "file": "src/quantbt/core/financial_replay.py",
+      "isolated_oma_candidate_blob": "4bbe9ff0939f141ddbbd2151a746079efab76288",
+      "q121_owner_adoption_status": "OWNER_DECISION_REQUIRED",
+      "read_only_q121_head": "130087e76c53e982961832c9b7590c7a3ac7714b",
+      "shared_q121_blob": "52549339b4bcea9d33aa58ea185cabd34dc1c6e4",
+      "tested_q121_base": "fd80034017df2cdc9c6a6cc721689429118810aa"
+    },
+    "native_load_attempts": 0,
+    "stages_per_route": {
+      "dispatch": {
+        "dispatch": 8,
+        "form-construction": 4
+      },
+      "facts": {
+        "dispatch": 8,
+        "form-construction": 4
+      },
+      "orders": {
+        "dispatch": 8,
+        "form-construction": 4
+      },
+      "stream": {
+        "dispatch": 8,
+        "form-construction": 4
+      }
+    }
+  },
+  "group": 10,
+  "guide_cases": [
+    "OMA:VAL-08",
+    "OMA:SDK-06",
+    "OMA:SDK-16"
+  ],
+  "handoff": {
+    "producer": "Q121 reviews isolated preflight and 48-case harness on the intended successor.",
+    "reader": "RI/APF admits a native-currency typed population route with exact source identities, cutoff, signed fees, retained pending/reject members and no report-triggered execution.",
+    "review": "Independent reviewer signs the named producer, artifact, population and rollback tuple."
+  },
+  "lanes": {
+    "cash_cutoff": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/admission.json",
+        "sha256": "534e99d2d996b540df8fcc90fd6782f208bf25b68212480a020c4a003676d3ed"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/cleanup.json",
+        "sha256": "aa23096e7c30a429878e42ebb5d005ce91ad2f5928a40901df83aa582e3405e1"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/journal.jsonl",
+        "sha256": "0a163a501d89c633fb52ba4822328b2f299082271043d97d2cd193fbf3fca598"
+      },
+      "log_files": [
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/source-install.log",
+          "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/source-cash-cutoff.log",
+          "sha256": "e2ef8872906968b945f44c916e1e2bbe9a3b8a65086d5465e5023eb790236d3f"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/direct-install.log",
+          "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/direct-cash-cutoff.log",
+          "sha256": "44ffb3e7523f98e591c8441892745de69bcf69dd1f7d73b0a81dbb2b79769172"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/rebuilt-install.log",
+          "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/rebuilt-cash-cutoff.log",
+          "sha256": "dde69b4eec75f3bde39f705efc2db2902fedecaa12cf273edbdb50ea49d6a123"
+        }
+      ],
+      "max_rss_bytes": 219783168,
+      "max_scratch_bytes": 141647872,
+      "observed_free_bytes_delta": 137117696,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 35
+    },
+    "expiry": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/admission.json",
+        "sha256": "47dd06ad3176ddb739ad97f7ae10ebba7b99415adcfd7d1a5762d17dc12b1646"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/cleanup.json",
+        "sha256": "723eaa6b0cb2321113bfd73e0a3cc8c404ce71b572a892dcbfb9a23c67837b4e"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/journal.jsonl",
+        "sha256": "033d7a48069871e857064de271948964da2937c6fd79d98e5afdd2385438e56d"
+      },
+      "log_files": [
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/source-install.log",
+          "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/source-expiry.log",
+          "sha256": "388a64209b17b8ecd6dc396782265b3f0c585db326363f8bed19c1980f481016"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/direct-install.log",
+          "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/direct-expiry.log",
+          "sha256": "e137c934405b06d62e3104fb0b9ca31e0ed5c1c14ffbfd75c4bda25fca7ff3d2"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/rebuilt-install.log",
+          "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/rebuilt-expiry.log",
+          "sha256": "9e05818f721768f158cb7d795a997d64b082c3ddec854706fd769466800bb8e2"
+        }
+      ],
+      "max_rss_bytes": 215732224,
+      "max_scratch_bytes": 141647872,
+      "observed_free_bytes_delta": 141651968,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 34
+    }
+  },
+  "observed_RI_head": "70ceeac4adc9db737228724962a01b4d886e7eb3",
+  "q121_actions_scope_note": "Other Q121 worktree advances require a new approval before any successor use.",
+  "role_raw_result_pins": {
+    "direct": {
+      "cash_cutoff": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/direct-result.json",
+        "sha256": "2885a8198ccaa5cc808b0b18c648db29c4d18267eb25c4ee9e816e58b67b785c"
+      },
+      "expiry": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/direct-result.json",
+        "sha256": "958c7666d551a501c4ac2990b5d6fffb4486729a169d5b503429d9410913c665"
+      }
+    },
+    "rebuilt": {
+      "cash_cutoff": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/rebuilt-result.json",
+        "sha256": "8b547ff462d0eea65d66b4da1078eb3a93ced9982afeca1e860ca45c994707da"
+      },
+      "expiry": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/rebuilt-result.json",
+        "sha256": "b1cd5609dac22bf5645067aff6817e6c18f3633fc00b331b35f4f399688501ad"
+      }
+    },
+    "source": {
+      "cash_cutoff": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-27/source-result.json",
+        "sha256": "21a96970ba77a599c9d30f27528acd83bdb9755f0bbbf731384253d05f07fc17"
+      },
+      "expiry": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-26/source-result.json",
+        "sha256": "3a79109fe601f717d3027d241b7c4714884af482e80d1ed5ddfa55ef11a203f0"
+      }
+    }
+  },
+  "schema": "quantbt.oma.phase12.ingress-and-cash-cutoff-witness.v1",
+  "status": "SCOPED_NATIVE_GUARDS_AND_CASH_CUTOFF_PASS_OWNER_HANDOFF_OPEN",
+  "utc": "2026-12-01T04:50:48.145484+00:00",
+  "verified_goal_cleanup_count": 57
+}
