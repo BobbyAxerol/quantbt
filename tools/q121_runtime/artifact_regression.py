@@ -109,8 +109,7 @@ def installed_regression_receipt(before, after, junit, *, exit_code, expected_ca
     return dict(inputs=before, junit_sha256=sha256(payload).hexdigest(), cases=len(cases))
 
 
-def join_rebuilt_wheel(core, native, direct_receipt, test_inputs, *, direct_junit, uv, scratch_parent):
-    """Fresh offline install and import of the rebuilt wheel, sharing only exact regression evidence."""
+def _checked_join(core, native, direct_receipt, test_inputs, direct_junit):
     current = regression_inputs(core, native, 'sdist-wheel', test_inputs)
     direct = regression_inputs(core, native, 'wheel', test_inputs)
     require(current == direct == direct_receipt['inputs'] and direct_receipt['cases'] > 0,
@@ -118,6 +117,28 @@ def join_rebuilt_wheel(core, native, direct_receipt, test_inputs, *, direct_juni
     require(artifacts.digest(direct_junit) == direct_receipt['junit_sha256'], 'direct regression report changed')
     sdist = core['artifacts']['sdist']
     require(artifacts.digest(sdist['path']) == sdist['sha256'], 'sdist hash changed')
+    return current, sdist
+
+
+def reusable_installed_join(core, native, join_path, test_inputs, *, receipt_sha256, direct_junit, expected_cases):
+    """Read a sealed prior installation and regression receipt with no reinstall."""
+    body = Path(join_path).read_bytes()
+    require(sha256(body).hexdigest() == receipt_sha256, 'installed join receipt changed')
+    proof = json.loads(body)
+    require(proof['status'] == 'PASS_IDENTICAL_WHEEL_REGRESSION_JOIN'
+            and proof['installed_smoke'] == 'PASS', 'successful installed join required')
+    shared = proof['shared_regression']
+    current, sdist = _checked_join(core, native, shared, test_inputs, direct_junit)
+    require(proof['sdist_sha256'] == sdist['sha256'], 'installed join sdist changed')
+    require(installed_regression_receipt(current, current, direct_junit, exit_code=0,
+                                         expected_cases=expected_cases) == shared,
+            'installed regression receipt changed')
+    return proof
+
+
+def join_rebuilt_wheel(core, native, direct_receipt, test_inputs, *, direct_junit, uv, scratch_parent):
+    """Fresh offline install and import of the rebuilt wheel, sharing only exact regression evidence."""
+    current, sdist = _checked_join(core, native, direct_receipt, test_inputs, direct_junit)
     rebuilt, packages = _sealed_archive(core['artifacts']['sdist-wheel'], core['member_seals']['sdist-wheel'],
                                        'quantbt-engine', '1.2.1')
     native_path, extension = _sealed_archive({'path': native['wheel'], 'sha256': native['wheel_sha256']},

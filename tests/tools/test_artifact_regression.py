@@ -77,3 +77,55 @@ def test_join_rejects_changed_junit_before_install(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match='direct regression report changed'):
         reuse.join_rebuilt_wheel({}, {}, {'inputs': key, 'cases': 1, 'junit_sha256': 'old report'}, {},
                                 direct_junit=junit, uv=None, scratch_parent=None)
+
+
+@pytest.mark.parametrize('changed', ('receipt', 'wheel', 'native', 'inputs', 'sdist', 'junit', 'roster', 'smoke', None))
+def test_reuse_installed_join_checks_current_inputs_without_installing(tmp_path, monkeypatch, changed):
+    core = {'records_verified': True, 'metadata_parity': True, 'privacy_allowlist': True, 'artifacts': {}}
+    for role in ('wheel', 'sdist-wheel', 'sdist'):
+        archive = tmp_path / role
+        archive.write_bytes(b'sdist' if role == 'sdist' else b'wheel')
+        core['artifacts'][role] = {'path': str(archive), 'sha256': reuse.artifacts.digest(archive)}
+    extension = tmp_path / 'native'
+    extension.write_bytes(b'native')
+    native = {'wheel': str(extension), 'wheel_sha256': reuse.artifacts.digest(extension)}
+    fixture = tmp_path / 'fixture'
+    fixture.write_bytes(b'fixture')
+    test_inputs = {str(fixture): reuse.artifacts.digest(fixture)}
+    junit = tmp_path / 'direct.xml'
+    junit.write_text('<testsuite><testcase classname="account" name="partial"/></testsuite>')
+    cases = [('account', 'partial')]
+    inputs = reuse.regression_inputs(core, native, 'wheel', test_inputs)
+    shared = reuse.installed_regression_receipt(inputs, inputs, junit, exit_code=0, expected_cases=cases)
+    proof = dict(status='PASS_IDENTICAL_WHEEL_REGRESSION_JOIN', installed_smoke='PASS',
+                 sdist_sha256=core['artifacts']['sdist']['sha256'], shared_regression=shared)
+    if changed == 'smoke':
+        proof['installed_smoke'] = 'FAIL'
+    receipt = tmp_path / 'join.json'
+    receipt.write_text(json.dumps(proof))
+    receipt_sha256 = reuse.artifacts.digest(receipt)
+
+    edits = {'receipt': receipt, 'wheel': tmp_path / 'sdist-wheel', 'native': extension,
+             'inputs': fixture, 'sdist': tmp_path / 'sdist', 'junit': junit}
+    if changed in edits:
+        edits[changed].write_bytes(b'changed')
+    if changed == 'roster':
+        cases = [('account', 'cancel')]
+
+    def unexpected_install(*args, **kwargs):
+        pytest.fail('a prior join readback attempted an install')
+
+    monkeypatch.setattr(reuse.subprocess, 'run', unexpected_install)
+
+    def readback():
+        return reuse.reusable_installed_join(core, native, receipt, test_inputs, receipt_sha256=receipt_sha256,
+                                             direct_junit=junit, expected_cases=cases)
+
+    if changed is None:
+        assert readback() == proof
+    else:
+        messages = {'receipt': 'installed join receipt changed', 'wheel': 'installed wheel bytes changed',
+                    'native': 'installed wheel bytes changed', 'inputs': 'test input changed', 'sdist': 'sdist hash changed',
+                    'junit': 'direct regression report changed', 'roster': 'roster changed', 'smoke': 'successful installed join'}
+        with pytest.raises(ValueError, match=messages[changed]):
+            readback()

@@ -29,10 +29,21 @@ full direct-wheel regression and records the rebuilt-wheel smoke separately.
 Run the full rebuilt-wheel regression when the exact inputs differ. Keep
 the source, cold checkpoint and scoped Rust gates for the affected change.
 
-With the Q121 `/124` package and financial test inputs unchanged, the core,
-native and prior 161-case regression checks took about 2.5 seconds total.
-This readback used the retained installed evidence and needed no build or
-install. The prior `/123` wheel was refused because its Rust inputs differ.
+For subsequent review with the same pair, call `reusable_installed_join()`
+after validating the core and native artifacts above. Take the join receipt
+hash from the qualified result's `installed.join_sha256`. Pass the current
+test input manifest, expected case IDs and the retained direct JUnit. The
+helper checks the prior independent smoke, its sdist and its full regression
+against the current package, native, interpreter, fixture and test roster
+seals. Reuse a matching receipt without rebuilding, installing or rerunning
+the suite. When a seal changes, rerun the affected build or installed gate
+and record fresh evidence for it.
+
+On the Q121 `/136` pair, the artifact and 647-case regression readback took
+2.6 seconds with zero builds, installations or test reruns. The original
+direct-wheel regression took about 7 minutes 49 seconds and the independent
+sdist-wheel installation and import check took 6.4 seconds.
+[Local qualification](upgrades/q121-16/MODELED_WORKING_HANDOFF_REPORT.md).
 
 On the Q121 `/122` artifacts, the original full rebuilt-wheel run took
 about 7 minutes 14 seconds. The reuse check took about 2 seconds, and the
