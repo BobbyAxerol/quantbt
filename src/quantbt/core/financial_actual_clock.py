@@ -12,6 +12,18 @@ _ROOT={'operation_id':'u','kind':'t','event_id':'u?','dispatch_ordinal':'u?','bi
 _PHASES={'Observation','Scheduled','FundingBoundary','ExpiryBoundary','CancelEffective','CommandArrival','Execution','Feedback','Decision','Auction'}
 _RECEIPT_ROLES = {'imported_product_receipts', 'imported_cash_receipts', 'imported_terminal_order_receipts', 'imported_working_orders'}
 _ROLES = _RECEIPT_ROLES | {'raw_financial', 'funding_entitlement', 'recorded_report', 'order', 'other'}
+
+
+def generated_spot_dispatch(root, order_id, events):
+    """Find the actual exchange match for an original modeled spot fill."""
+    if (root['revision'] != 0 or root['source_event_id'] != root['operation_id']
+            or root['correlation_id'] != order_id):
+        return None
+    cause = events.get(root['causation_id'])
+    if (cause is not None and cause['role'] == 'order' and cause['actor'] == 'Exchange'
+            and cause['phase'] == 'Execution'
+            and all(cause[name] == root[name] for name in ('economic_at', 'available_at'))):
+        return cause
 def require(value,message):
     if not value:raise OutcomeInvalid(message)
 def expected_descriptor():

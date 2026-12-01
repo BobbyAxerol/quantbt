@@ -220,12 +220,12 @@ class FinancialActionPlanV6:
         _require(type(bundle) is OrderExecutionBundle
                  and type(bundle.risk_observation_plan) is OrderRiskObservationPlanV2
                  and bundle.profile.report_mode == 'incremental'
-                 and all(binding.kind == 'position' for binding in bundle.instruments)
+                 and any(binding.kind == 'position' for binding in bundle.instruments)
                  and not (bundle.recorded_reports or bundle.decision_times or bundle.algorithm_bundle
                           or bundle.package_bundle)
                  and all(row.command.action == 'cancel' or row.command.demand_unit == 'lots'
                          for row in bundle.scheduled_commands),
-                 'modeled receipt actions require static incremental linear orders with live V2 risk')
+                 'modeled receipt actions require static incremental orders with a linear book and live V2 risk')
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

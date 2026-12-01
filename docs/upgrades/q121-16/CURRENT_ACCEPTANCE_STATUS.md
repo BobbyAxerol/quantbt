@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled action FX conversion /134
+
+Rust V6 modeled linear physical actions can now close after native spot conversion. The tested isolated and pooled-cross cases require reconciled cash and actual client receipts.
+[Report](MODELED_ACTION_FX_CONVERSION_REPORT.md) and [result](modeled_action_fx_conversion_result.json).
+
 ## Modeled physical action receipts /133
 
 Rust V6 modeled linear actions use actual client receipts to close each physical owner independently. The tested margin profiles retain fills, fees and funding, and an unconverted foreign balance stays open.

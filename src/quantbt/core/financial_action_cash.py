@@ -1,10 +1,13 @@
 """Reconcile actual native cash vectors; never value foreign cash by assumption."""
 from fractions import Fraction
 
+from ..contracts._shared import ContractError
+from ..contracts.numeric import RoundingMode, _rounded
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
 
 SIGNS = dict(Available=1, Reserved=1, Locked=1, Principal=-1,
              Interest=-1, Receivable=1, Payable=-1)
+NATIVE_ROUNDING = {mode.name.title().replace('_', ''): mode for mode in RoundingMode}
 
 
 def require(condition, message):
@@ -16,6 +19,52 @@ def _unique(rows, key, label):
     result = {key(row): row for row in rows}
     require(len(result) == len(rows), 'duplicate native ' + label)
     return result
+
+
+def spot_quote_cash_count(operation, quantum, rounding):
+    try:
+        price = Fraction(operation['price'])
+        amount = -operation['base_count'] * price * quantum[operation['base']] / quantum[operation['quote']]
+        gross = _rounded(amount.numerator, amount.denominator, rounding)
+    except (ContractError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
+        raise OutcomeInvalid('invalid exact math in original native spot fill') from error
+    require(price > 0 and gross != 0, 'native spot fill must have a positive price and nonzero gross cash')
+    return gross
+
+
+def validate_spot_fill_cash(pages, fills):
+    """Reconcile the two currency legs and each native fee of every spot fill."""
+    currencies = pages.rows('account.plan_currencies')
+    quantum = {row['currency']: Fraction(row['quantum']) for row in currencies}
+    rounding = {row['currency']: NATIVE_ROUNDING.get(row['rounding']) for row in currencies}
+    require(all(mode is not None for mode in rounding.values()), 'original native currency rounding is unknown')
+    expected = {}
+    by_row = {}
+    for operation, fill in fills.items():
+        base, quote = fill['base'], fill['quote']
+        require(base != quote and base in quantum and quote in quantum and fill['base_count'],
+                'modeled spot fill has invalid native currencies or quantity')
+        expected[operation] = {base: fill['base_count'], quote: spot_quote_cash_count(fill, quantum, rounding[quote])}
+        by_row[fill['row']] = operation
+    for fee in pages.rows('account.fees'):
+        operation = by_row.get(fee['operation_row'])
+        if operation is not None:
+            currency, amounts = fee['currency'], expected[operation]
+            require(currency in quantum, 'modeled spot fee has an unknown native currency')
+            amounts[currency] = amounts.get(currency, 0) - fee['count']
+    actual = {operation: {} for operation in fills}
+    for row in pages.rows('account.cash_postings'):
+        operation = row['operation_id']
+        if operation not in fills:
+            continue
+        require(row['account'] == fills[operation]['account'] and row['bucket'] in ('Available', 'Reserved'),
+                'modeled spot fill has unsupported cash ownership or bucket')
+        currency, amounts = row['currency'], actual[operation]
+        amounts[currency] = amounts.get(currency, 0) + row['after_count'] - row['before_count']
+    require(all({currency: count for currency, count in actual[operation].items() if count}
+                == {currency: count for currency, count in amounts.items() if count}
+                for operation, amounts in expected.items()),
+            'modeled spot fill disagrees with native base, quote or fee postings')
 
 
 def _effective_operations(pages, detached=None):

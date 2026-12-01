@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled action FX conversion /134
+
+Use the qualified /134 core and /133 native wheel pair with the existing V6 modeled receipt capabilities. For this FX profile, include the original typed request sequence and attach its FX observations with `with_action_fx_basis`. Use native spot fills to settle the foreign balance, then finalize at the cutoff when the client receipts are available.
+[Report](MODELED_ACTION_FX_CONVERSION_REPORT.md) and [result](modeled_action_fx_conversion_result.json).
+
 ## Modeled physical action receipts /133
 
 Pass a V6 action plan and audited typed modeled request with `financial_modeled_action_receipts_v1`, `financial_actual_clock_v2` and `financial_action_receipt_frontier_v1`. Use paired artifacts. Finalize at the desired evaluation cutoff and continue from the original stream checkpoint.

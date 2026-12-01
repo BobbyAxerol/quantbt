@@ -1,16 +1,13 @@
 """Attribute original reporting-currency spot cash by native package membership."""
 from collections import defaultdict
 from dataclasses import dataclass
-from fractions import Fraction
 import hashlib
 
-from ..contracts._shared import ContractError
-from ..contracts.numeric import RoundingMode, _rounded
-from .financial_action_cash import reconcile_action_cash, require
+from .financial_action_cash import NATIVE_ROUNDING, reconcile_action_cash, require, spot_quote_cash_count
 from .financial_action_orders import _array_rows, order_obligations
 from .financial_action_plan import FinancialActionPlanV5
 from .financial_outcome_pages import _encode
-from .outcome_source import OutcomeInvalid, OutcomeUnavailable
+from .outcome_source import OutcomeUnavailable
 
 
 @dataclass(slots=True)
@@ -23,8 +20,6 @@ class OwnedSpotPackageCash:
     receipts: dict
     order_identity: str
 
-
-_ROUNDING = {mode.name.title().replace('_', ''): mode for mode in RoundingMode}
 
 _REPORT_FIELDS = (
     'report_ids', 'report_ids_valid', 'report_times', 'report_codes',
@@ -124,17 +119,6 @@ def _fill_links(pages, roots, reports):
     return links
 
 
-def _quote_notional(operation, quantum, rounding):
-    try:
-        price = Fraction(operation['price'])
-        amount = -operation['base_count'] * price * quantum[operation['base']] / quantum[operation['quote']]
-        gross = _rounded(amount.numerator, amount.denominator, rounding)
-    except (ContractError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
-        raise OutcomeInvalid('invalid exact math in original native spot fill') from error
-    require(price > 0 and gross != 0, 'native spot fill must have a positive price and nonzero gross cash')
-    return gross
-
-
 def owned_spot_package_cash(result, plan, pages):
     """Read one actual journal without valuing open inventory or replaying it."""
     opening, terminal, changes, capital, fee_totals, quantums = reconcile_action_cash(pages, plan)
@@ -160,7 +144,7 @@ def owned_spot_package_cash(result, plan, pages):
     postings = _operation_cash(pages, roots)
     reporting = plan.reporting_currency
     intermediate = type(plan) is FinancialActionPlanV5
-    rounding = {row['currency']: _ROUNDING.get(row['rounding'])
+    rounding = {row['currency']: NATIVE_ROUNDING.get(row['rounding'])
                 for row in pages.rows('account.plan_currencies')}
     require(all(mode is not None for mode in rounding.values()), 'original native currency rounding is unknown')
     by_row = {r['row']: r for r in operations}
@@ -188,7 +172,7 @@ def owned_spot_package_cash(result, plan, pages):
         require(operation['account'] == account and base != quote and base in quantums and quote in quantums
                 and (intermediate or quote == reporting),
                 'owned package spot root has another owner or unsupported currencies')
-        gross = _quote_notional(operation, quantums, rounding[quote])
+        gross = spot_quote_cash_count(operation, quantums, rounding[quote])
         expected = {(account, base): operation['base_count'], (account, quote): gross}
         fee_key = account, reporting
         expected[fee_key] = expected.get(fee_key, 0) - fee_by_root[identity]

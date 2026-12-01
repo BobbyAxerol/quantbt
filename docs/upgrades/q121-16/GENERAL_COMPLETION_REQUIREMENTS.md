@@ -866,3 +866,11 @@ R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for modeled linear physical 
 Original fills, receipt clocks and per-owner funding and fees determine completion after restore.
 General qualification remains open.
 [Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).
+
+
+### Modeled action FX conversion /134
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for modeled linear physical actions with one foreign currency.
+Native spot settlement reconciles actual cash, fees and receipts before action outcome completion.
+General qualification remains open.
+[Report](MODELED_ACTION_FX_CONVERSION_REPORT.md) and [result](modeled_action_fx_conversion_result.json).

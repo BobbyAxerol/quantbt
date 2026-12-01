@@ -2,7 +2,8 @@
 from dataclasses import dataclass, field, fields, replace
 from hashlib import sha256
 
-from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, require
+from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, generated_spot_dispatch, require
+from .financial_action_cash import validate_spot_fill_cash
 from .financial_action_funding_clock import (
     funding_discharge_clocks, funding_payment_owners, terminal_with_funding_discharges,
 )
@@ -266,38 +267,50 @@ def _recorded_roots(pages, clock, detached=None):
 
 
 def _modeled_roots(pages, clock):
-    """Bind each generated linear fill to its own native report, even on a shared match."""
+    """Bind each generated fill to its own native report, even on a shared match."""
     roots = {row['operation_id']: row for row in clock.roots()}
     events = {row['event_id']: row for row in clock.events()}
     fills = {row['operation_id']: row for row in pages.rows('account.operations')
-             if row['parent_row'] is None and row['kind'] == 'PositionFill'}
-    require(roots.keys() == fills.keys(), 'modeled action requires native linear fill roots')
+             if row['parent_row'] is None and row['kind'] in ('PositionFill', 'SpotFill')}
+    positions = {operation for operation, row in fills.items() if row['kind'] == 'PositionFill'}
+    require(roots.keys() == positions, 'modeled action requires native linear fill roots')
+    spot_fills = {operation: row for operation, row in fills.items() if row['kind'] == 'SpotFill'}
+    if spot_fills:
+        validate_spot_fill_cash(pages, spot_fills)
     postings = {}
     for row in pages.rows('account.position_postings'):
-        if row['operation_id'] in fills:
+        if row['operation_id'] in positions:
             require(row['operation_id'] not in postings, 'modeled fill has duplicate position postings')
             postings[row['operation_id']] = row
-    require(postings.keys() == fills.keys(), 'modeled fill has no exact position posting')
+    require(postings.keys() == positions, 'modeled fill has no exact position posting')
     linked = set()
     receipts = {}
     for row in pages.rows('carry.execution_links'):
         operation = row['operation_id']
         require(operation in fills and operation not in linked,
                 'modeled order fills require a unique native execution link')
-        link, fill, posting = roots[operation], fills[operation], postings[operation]
-        cause = events.get(link['event_id'])
-        key = link['event_id'], row['order_id'], row['report_id']
-        require(link['binding'] == 'GENERATED_CAUSE' and cause is not None
-                and cause['role'] == 'order' and cause['phase'] == 'Execution'
-                and cause['economic_at'] == fill['economic_at']
-                and row['source_id'] == fill['source_event_id'] == operation
-                and fill['causation_id'] == link['event_id'] and fill['correlation_id'] == row['order_id']
-                and key not in receipts and fill['lots']
-                and posting['after_lots'] - posting['before_lots'] == fill['lots']
-                and all(posting[name] == fill[name] for name in
-                        ('account', 'instrument', 'source_event_id', 'economic_at', 'available_at')),
-                'modeled fill, position, native order and actual dispatch differ')
-        receipts[key] = fill['account'], closes_lots(posting['before_lots'], posting['after_lots'])
+        fill = fills[operation]
+        order = row['order_id']
+        require(row['source_id'] == fill['source_event_id'] == operation and fill['correlation_id'] == order,
+                'modeled fill disagrees with its original order link')
+        if operation in positions:
+            root, posting = roots[operation], postings[operation]
+            cause = events.get(root['event_id'])
+            require(root['binding'] == 'GENERATED_CAUSE' and cause is not None
+                    and cause['role'] == 'order' and cause['phase'] == 'Execution'
+                    and cause['economic_at'] == fill['economic_at'] and fill['causation_id'] == root['event_id']
+                    and fill['lots'] and posting['after_lots'] - posting['before_lots'] == fill['lots']
+                    and all(posting[name] == fill[name] for name in
+                            ('account', 'instrument', 'source_event_id', 'economic_at', 'available_at')),
+                    'modeled fill, position, native order and actual dispatch differ')
+            closes = closes_lots(posting['before_lots'], posting['after_lots'])
+        else:
+            cause = generated_spot_dispatch(fill, order, events)
+            require(cause is not None, 'modeled spot fill lacks its actual exchange match')
+            closes = False
+        key = cause['event_id'], order, row['report_id']
+        require(key not in receipts, 'modeled fills need distinct original native receipts')
+        receipts[key] = fill['account'], closes
         linked.add(operation)
     require(linked == fills.keys(), 'modeled fills lack complete original report links')
     return receipts

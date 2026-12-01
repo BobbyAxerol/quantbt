@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled action FX conversion /134
+
+The /134 pair qualifies native spot conversion and delayed fill receipts for modeled physical actions. It reuses the /133 native wheel with the updated core wheel. General outcome and restore remain open.
+[Report](MODELED_ACTION_FX_CONVERSION_REPORT.md) and [result](modeled_action_fx_conversion_result.json).
+
 ## Modeled physical action receipts /133
 
 The /133 paired wheels qualify modeled physical action outcomes, real report receipt clocks and cold restore. General execution, detached modeled owner history and outcome remain open.

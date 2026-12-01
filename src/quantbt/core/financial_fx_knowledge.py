@@ -6,6 +6,7 @@ import math
 from .financial_fx_fixing import FinancialFxQuoteV1
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
+from .financial_actual_clock import generated_spot_dispatch
 from .financial_action_plan import FinancialActionPlanV3
 from .financial_replay import FinancialPrice
 from .order_recorded import recorded_fill_rows
@@ -235,13 +236,8 @@ class FinancialFxKnowledgeV1:
                         binding='RECORDED_REPORT')
 
     def _generated_spot_dispatch(self, root, order_id, binding):
-        if (root['revision'] != 0 or root['source_event_id'] != root['operation_id']
-                or root['correlation_id'] != order_id):
-            return None
-        cause = self.events.get(root['causation_id'])
-        if (cause is not None and cause['role'] == 'order' and cause['actor'] == 'Exchange'
-                and cause['phase'] == 'Execution'
-                and all(cause[name] == root[name] for name in ('economic_at', 'available_at'))):
+        cause = generated_spot_dispatch(root, order_id, self.events)
+        if cause is not None:
             return dict(cause, binding=binding)
 
     def root_dispatch(self,operation_id):

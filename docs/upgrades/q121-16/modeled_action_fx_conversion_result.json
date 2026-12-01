@@ -1,0 +1,489 @@
+{
+  "architecture": "PASS",
+  "base_commit": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+  "baseline": {
+    "exact_core": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+    "exact_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+    "rows": {
+      "False": {
+        "False": {
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "fills": [
+            [
+              1,
+              20,
+              -95,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -16,
+              "5"
+            ]
+          ],
+          "refusal": "modeled receipt actions require static incremental linear orders with live V2 risk"
+        },
+        "True": {
+          "cash": [
+            [
+              0,
+              0,
+              150,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              198,
+              0,
+              0,
+              0
+            ]
+          ],
+          "fills": [
+            [
+              1,
+              20,
+              -94,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -14,
+              "5"
+            ]
+          ],
+          "refusal": "modeled receipt actions require static incremental linear orders with live V2 risk"
+        }
+      },
+      "True": {
+        "False": {
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "fills": [
+            [
+              1,
+              20,
+              -95,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -16,
+              "5"
+            ]
+          ],
+          "refusal": "modeled receipt actions require static incremental linear orders with live V2 risk"
+        },
+        "True": {
+          "cash": [
+            [
+              0,
+              0,
+              150,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              198,
+              0,
+              0,
+              0
+            ]
+          ],
+          "fills": [
+            [
+              1,
+              20,
+              -94,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -14,
+              "5"
+            ]
+          ],
+          "refusal": "modeled receipt actions require static incremental linear orders with live V2 risk"
+        }
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "b8122bc5da5cece6f0db7a1ab9164e50560862b5d6f16aa9a28d166a7807afd5",
+      "passed": 626
+    },
+    "focused-final": {
+      "junit_sha256": "490dc6a148ad4117ace8ab465344e34b82c81bdbdd195998390260ac936c104e",
+      "passed": 52
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "7c835e8ea63c6028a7ebdbbd36094d8f11afaaf0a0d821a42ac74dcbf7c47ab5",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "53cc012a43c0372d3e6ec936cf9b48a59d63d6d5975a84a78308a2db8af3a43a",
+      "native_elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+      "pid": 14,
+      "rows": {
+        "isolated-two-conversion-receipts-checkpoint.bin.gz": {
+          "archive": "dd4c02a0cdeab2772293b9cee6cbfbdcf826762467f13ecd1f4f5c15ccc15da0",
+          "content": "53c21604b477c42224660e8db8f350bfc48360a19913eac4e0bafa252f88ea20"
+        },
+        "isolated-two-conversion-receipts-inputs.bin.gz": {
+          "archive": "f6b36217530cc24273e79192a141b10cd031622fc279df50e1e227809fcf1cf6",
+          "content": "4ebfd3ec456a9c6711e07d13cd91c7b7c65a0591ca51cdb3c3718df1e7350632"
+        },
+        "pooled-foreign-fee-cash-checkpoint.bin.gz": {
+          "archive": "cfe2502479da1f4a4e6d7abf3546772a21204cb7ac60cc8d8f80b7f92bcda420",
+          "content": "e49d7b4e1152fda2e6794386555c1fade206f536123b16573880e4643fae9ac1"
+        },
+        "pooled-foreign-fee-cash-inputs.bin.gz": {
+          "archive": "8cb67cccac54b1724fb42e2a47fd13ab9e6bfe4bf28e1385ef8bd03b8a146cce",
+          "content": "fd3610a007c1d0f1a2851075311a98f2a8f7095c356cb1fdc628b30127cea858"
+        },
+        "pooled-last-conversion-receipt-checkpoint.bin.gz": {
+          "archive": "f80c69c99dc8afce76f3aa732f94119bebe2fa1adfc0174cd6a5b70772b23e87",
+          "content": "c9b62a98064b8689c0e70e60da78a52fb38d13d92fc18e288093adc89596dbdc"
+        },
+        "pooled-last-conversion-receipt-inputs.bin.gz": {
+          "archive": "b24333d7682b126721dd5317d630dfd9c2527b9559b5ea7aad907ffa347da20b",
+          "content": "653bae36d2c8c53d51c4a13bcd59275553d3a5db092f293018f936738c25d498"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "53cc012a43c0372d3e6ec936cf9b48a59d63d6d5975a84a78308a2db8af3a43a",
+      "native_elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+      "pid": 18,
+      "rows": {
+        "isolated-two-conversion-receipts": {
+          "allocated_fee": 19.0,
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "closed_count": 2.0,
+          "cutoff": 25,
+          "net_pnl": -183.0,
+          "pending_at_checkpoint": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "spot": [
+            [
+              1,
+              20,
+              -95,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -16,
+              "5"
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          },
+          "win_rate": 0.5
+        },
+        "pooled-foreign-fee-cash": {
+          "allocated_fee": 25.0,
+          "cash": [
+            [
+              0,
+              0,
+              150,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              198,
+              0,
+              0,
+              0
+            ]
+          ],
+          "closed_count": 2.0,
+          "cutoff": 25,
+          "net_pnl": -192.0,
+          "pending_at_checkpoint": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "spot": [
+            [
+              1,
+              20,
+              -94,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -14,
+              "5"
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          },
+          "win_rate": 0.5
+        },
+        "pooled-last-conversion-receipt": {
+          "allocated_fee": 19.0,
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "closed_count": 2.0,
+          "cutoff": 27,
+          "net_pnl": -183.0,
+          "pending_at_checkpoint": [
+            [
+              0,
+              28
+            ]
+          ],
+          "spot": [
+            [
+              1,
+              20,
+              -95,
+              "2"
+            ],
+            [
+              0,
+              23,
+              -20,
+              "4"
+            ],
+            [
+              0,
+              25,
+              -16,
+              "5"
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          },
+          "win_rate": 0.5
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "597934ab02c378023e3bddaed5ecca75ea13540bee667ecbb9e3c15ce0b5ad99",
+            "content": "96bac7cc5dc99262429f56708dcd0a1a1091eb3d2479bf6d71b9caa0fb107180"
+          },
+          "closed_count": 2.0,
+          "inputs": {
+            "archive": "79217818378cb69f74e9953b3060a0fc89405f093bc25cf56f9b91a2d124f45e",
+            "content": "9ada3d08098304ac3306fad001c6f7c79f9e242725d2750376d1f316c0ab7a70"
+          },
+          "net_pnl": -134.0,
+          "suffix_fills": 0,
+          "win_rate": 0.5
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "a4b70bd55770d125bd471ed45d015eb3be0ffdbb1412607bf56a3dcddf6e6609",
+      "sdist-wheel": "53cc012a43c0372d3e6ec936cf9b48a59d63d6d5975a84a78308a2db8af3a43a",
+      "wheel": "53cc012a43c0372d3e6ec936cf9b48a59d63d6d5975a84a78308a2db8af3a43a"
+    },
+    "build_manifest_sha256": "6e8231e54eba2b2cbc4e54a17b6186aa5dd88c998f6270155600b274d069135b"
+  },
+  "depth_profile_readback": {
+    "cases": 20
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/modeled-action-fx-conversion-134",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "634bd0329225d28c0ec8c76d41f64f4f014916d8238c5afa64cc2eba8c3e63bb",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.287881836295128
+  },
+  "native": {
+    "build_receipt_sha256": "b6d40a9fbb3bcbbb3aa302a81922e2da69f812fc20f3130f22fa0ed0298179c9",
+    "elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+    "wheel_sha256": "8b343ccb7a0f8635f3c6b145e4649271b142d1ef7325727480227da57a388fc9"
+  },
+  "native_build_reused": {
+    "elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "reused_rust_test_log_sha256": "85d22175e6fe2ddfadb91356e1ebc83250af770bd32cf4a9b90f88191f70287a",
+    "rust_source_count": 569,
+    "source_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75-wheel.json",
+    "source_receipt_sha256": "b6d40a9fbb3bcbbb3aa302a81922e2da69f812fc20f3130f22fa0ed0298179c9",
+    "wall_seconds": 0.8356309472583234,
+    "wheel_sha256": "8b343ccb7a0f8635f3c6b145e4649271b142d1ef7325727480227da57a388fc9"
+  },
+  "rust_engine": {
+    "fresh_engine_run": false,
+    "ignored": 12,
+    "log_sha256": "85d22175e6fe2ddfadb91356e1ebc83250af770bd32cf4a9b90f88191f70287a",
+    "passed": 1095,
+    "reused_from": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+    "unchanged_rust_sources": 569
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_MODELED_ACTION_FX_CONVERSION_PASS",
+  "whole_requested_program_complete": false
+}
