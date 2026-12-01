@@ -71662,6 +71662,16 @@ on integration. The shared Q121/RI plan preview is clean. RI rehashes
 [Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-138"></a>
+**Phase 2 /138 retained custody projection.** Steps 9–10 preserve
+543,915 preceding paths and verify 79 additions and 11 updates with
+zero removals. The index contains 543,994 paths. All 15,991 inherited
+gap digests match. RI rehashes 101 inputs and leaves zero scratch.
+Q121 retains the producer-wide seal gate and original custodians own
+gap dispositions. RI proceeds to installed qualification on /138.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
