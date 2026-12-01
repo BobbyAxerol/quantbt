@@ -62538,6 +62538,20 @@ producer adoption gate for bare expiry remains open.
 [Parallel handoff and affected tests](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
 [Q121 modeled spot FX](../../../../docs/upgrades/q121-16/MODELED_ACTION_FX_CONVERSION_REPORT.md)
 
+**W4/W7 installed examples and SDK-15 predecessor archive.** Both exact
+candidate installs run the existing fixed-fact, APF and RI Quick examples
+outside the checkout. The APF API and CLI consume the archived result and
+plan written by the exact OMA-11 wheel pair on `/112`. Eight original files
+retain their hashes, and CLI exports match the original report byte-for-byte.
+The deposit fixture gives 10% TWR and 65% physical-funds growth. The catalog
+reads zero tables before availability. Report readers make zero replay and
+lower-bar preparation calls and return the typed error on an unknown
+directory envelope. Preserve the initial plan-conversion failure and the
+original export. Accepted cleanup verified 105 protected paths and observed
+164,249,600 bytes freed. Broader schema and signed native cash consumer
+scope and independent reviewer acceptance remain open.
+[Installed predecessor archive and example receipt](../docs/upgrades/oma/oma-12-installed-archive-migration.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

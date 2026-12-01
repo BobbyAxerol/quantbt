@@ -163,6 +163,7 @@
     },
     {
       "additional_receipt": "oma-12-ingress-and-cash-cutoff-witness.json",
+      "archive_migration_receipt": "oma-12-installed-archive-migration.json",
       "expected": "artifact/ABI/import proof, affected Q121/RI tests rerun, approval separate",
       "guide": "OMA:VAL-08",
       "guide_line": 1673,
@@ -1611,6 +1612,7 @@
     },
     {
       "additional_receipt": "oma-12-ingress-and-cash-cutoff-witness.json",
+      "archive_migration_receipt": "oma-12-installed-archive-migration.json",
       "expected": "Engine replay calls=0, no hidden loader; output unavailable+reason, useful partial report; explicit replay request separate",
       "guide": "OMA:SDK-06",
       "guide_line": 1837,
@@ -1787,11 +1789,11 @@
       "tests": []
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-installed-archive-migration.json",
       "expected": "Docs signature/units/defaults and code agree, correct native pair, no mirror/private import, migration evidence and limitations",
       "guide": "OMA:SDK-15",
       "guide_line": 1846,
-      "limit_or_closing_test": "Installed example and legacy-compatible APF directory on both wheels.",
+      "limit_or_closing_test": "Both clean candidate installs execute the fixed-fact, APF and RI Quick examples. They read the original APF V1 archive and plan exported by the exact OMA-11 predecessor, retain the same API and CLI report, and refuse an unknown envelope. Other archive versions and independent review remain open.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, Q121 capability and RI/APF reader owners",
       "scenario": "Clean installed package executes all changed docs snippets and existing smoke; known old result/config archive",

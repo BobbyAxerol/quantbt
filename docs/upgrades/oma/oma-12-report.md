@@ -402,3 +402,30 @@ and 3,442 inodes returned. Group 8 remains open for the Endpoint/WFO, RI and
 OMA owners to bind a representative workload, service thresholds and the
 explicit fine route when its producer and feedback qualify.
 [Reactive timings, exact outputs and cleanup receipts](oma-12-reactive-wfo-fixed-cost.json)
+
+## Installed SDK examples and predecessor archive
+
+The exact OMA-11 artifact pair on Q121 `/112` wrote the public synthetic APF
+archive, saved plan and reference report. Separate OMA-12 direct and
+sdist-built core installs opened those same predecessor bytes from outside
+the source checkout. The APF API kept the run, manifest, archive and report
+identities. The public CLI read the unchanged plan JSON and exported the
+same report files byte-for-byte. The retained deposit of 50 reconciles to
+10% TWR and 65% physical-funds growth.
+
+One nanosecond before the manifest became available, the catalog withheld
+the run and read zero data tables. All three roles report zero execution
+and lower-bar preparation during archive and diagnostic reads. An unknown
+directory schema returns the existing typed error. Both candidate installs
+also run the documented fixed-fact, APF and RI Quick examples with matching
+outputs. Import verification checked 404 core files on the predecessor
+and 435 on each candidate, with the correct native ELF on all three.
+
+The original export and first harness failure are retained. That harness
+passed the JSON list for `allowed_stages` directly to the tuple-typed
+constructor. The accepted lane verifies the public CLI's plan loading as
+well as the explicit constructor mapping. Cleanup verified 105 hashed
+paths and observed 164,249,600 free bytes and 5,221 inodes returned. The
+compatibility evidence applies to the named APF V1 archive and saved plan.
+The native cash reader and independent review retain their own gates.
+[Exact artifact, archive, CLI and cleanup receipt](oma-12-installed-archive-migration.json)
