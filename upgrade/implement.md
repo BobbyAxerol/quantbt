@@ -60448,10 +60448,11 @@ Fresh native execution and cold restore retain their admission gates.
 <a id="oma-resource-cleanup"></a>
 ### OMA operational phase — Resource cleanup and recovery
 
-**Status.** Initial inventory and scoped artifact verification complete.
+**Status.** `APPROVED / IN_PROGRESS`. Initial inventory and scoped artifact
+verification complete.
 The OMA-06–08 closeout audited 47 owned lanes with no scratch roots remaining.
 The broader operational phase remains open and is included in the
-[five-phase goal proposal](#oma-09-12-completion-goal). OMA owns its scratch.
+[approved five-phase goal](#oma-09-12-completion-goal). OMA owns its scratch.
 Q121 and RI retain ownership of their active lanes, shared resources and evidence.
 [Prior cleanup receipts](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 
@@ -61882,7 +61883,7 @@ pins source `3af20ea`, producer `/112`, exact core/native artifacts and
 1,550 matching cases per role. The approved entry completed fresh offline checks
 on each exact installed role plus the predecessor and verified cleanup.
 [Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json). OMA-09–11 keep that producer on the main
-worktree. For OMA-12 only, the proposal pins Q121 `/122`
+worktree. For OMA-12 only, the approved goal pins Q121 `/122`
 `fd80034017df2cdc9c6a6cc721689429118810aa` and RI source
 `4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5` for local isolated composition.
 Those inputs are the recorded parents of an RI receipt. The new integrated
@@ -61912,7 +61913,7 @@ history and all original receipts. [Budget and approval text](QUANTBT_OMA_09_12_
 #### OMA-09 through OMA-11 — Shared portfolio, risk and SDK goal approval
 
 **Status and goal.** Earlier proposal `oma-09-11-portfolio-risk-sdk`.
-The [five-phase goal proposal](#oma-09-12-completion-goal) inherits
+The [approved five-phase goal](#oma-09-12-completion-goal) inherits
 the W1–W7, fixtures, owners and limits for these three phases from the
 [original approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md).
 The [OMA-06–08 closeout](#oma-06-08-goal) supplies three scoped exits and the
@@ -61960,7 +61961,7 @@ phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
 completed. [Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json) ·
 [Source binding and phase journal](../docs/upgrades/oma/oma-09-report.md).
 
-**Execution Admission.** Before execution, obtain the maintainer's approval for the
+**Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-09).
 Bind the exact closeout candidate, profiles, input rights, test roster and budget.
 Record the approval and scratch inventory in the phase journal.
@@ -62052,10 +62053,10 @@ signed ledgers. Already-committed fills and obligations retain their provenance.
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and
-the OMA-09 exit.
+**Status.** `APPROVED / WAITING_DEPENDENCIES`. Start after the OMA-09 exit and the
+applicable producer and profile gates pass.
 
-**Execution Admission.** Before execution, obtain the maintainer's approval for the
+**Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10).
 Bind the exact OMA-09 exit candidate, profiles, input rights, test roster and budget.
 Record the approval and scratch inventory in the phase journal.
@@ -62130,10 +62131,10 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-12-completion-goal) and
-the OMA-09/10 exits.
+**Status.** `APPROVED / WAITING_DEPENDENCIES`. Start after the OMA-09/10 exits and
+the applicable producer and route gates pass.
 
-**Execution Admission.** Before execution, obtain the maintainer's approval for the
+**Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11).
 Bind the exact OMA-10 exit candidate, profiles, input rights, test roster and budget.
 Record the approval and scratch inventory in the phase journal.
@@ -62213,13 +62214,13 @@ result provenance.
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Status.** PLANNED / NOT_STARTED. Await the
-[five-phase goal approval](#oma-09-12-completion-goal) and the listed dependency gates.
+**Status.** `APPROVED / WAITING_DEPENDENCIES`. Apply the listed source, profile
+and independent-review gates to each qualifying lane.
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
-requests the exact, local isolated integration recipe, deliverables and budget.
-Before execution, record approval, sealed OMA-11 input, producer and RI source
+authorizes the exact, local isolated integration recipe, deliverables and budget.
+Before execution, record the sealed OMA-11 input, producer and RI source
 pins, reviewer and input rights, selected profiles, exact roster and scratch
 inventory. Validate the composed source tree and new artifacts before reusing
 any prior receipt as evidence on the integrated candidate.
