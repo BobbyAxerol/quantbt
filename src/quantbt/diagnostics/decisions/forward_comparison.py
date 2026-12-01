@@ -6,6 +6,7 @@ from itertools import islice
 from math import isfinite
 from statistics import mean
 
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.evidence import EvidenceCatalog
 from quantbt.mode5.dossier.records import Record, require_text
 
@@ -184,10 +185,15 @@ def compare_forward_origins(owner, origins, *, access, roster_catalog, roster_re
         raise ValueError("distinct original archives within the frozen comparison roster required")
     excluded = _excluded_groups(roster, groups)
     rows = []
+    origin_array_bytes = 2  # The brackets around the canonical JSON array.
     for entry in roster["origins"]:
         reason = excluded.get(entry["group_id"])
         row = dict(entry, status="EXCLUDED_GROUP", reason=reason, qualified_origin=None, labels=None) if reason else (
             _read_origin(owner, entry, by_id.get(entry["fold_id"]), roster, access, cutoff_order, max_report_bytes))
+        separator_bytes = 1 if rows else 0
+        origin_array_bytes += separator_bytes + len(canonical(row).encode("utf-8"))
+        if origin_array_bytes > max_report_bytes:
+            raise ValueError("forward comparison report budget exceeded")
         rows.append(row)
     differences = [row["labels"]["challenger_minus_anchor"] for row in rows if row["labels"] is not None]
     summary = dict(planned_origins=len(rows), matched_origins=len(differences),
@@ -197,12 +203,12 @@ def compare_forward_origins(owner, origins, *, access, roster_catalog, roster_re
                    positive=sum(value > 0 for value in differences), ties=sum(value == 0 for value in differences),
                    negative=sum(value < 0 for value in differences))
     coverage = "COMPLETE" if len(differences) == len(rows) else "PARTIAL" if differences else "UNAVAILABLE"
-    result = Record.of(dict(schema=_SCHEMA, scope="MATCHED_RETAINED_DEVELOPMENT_LABELS", coverage=coverage,
+    payload = canonical(dict(schema=_SCHEMA, scope="MATCHED_RETAINED_DEVELOPMENT_LABELS", coverage=coverage,
                            cohort_id=Record.of(roster).identity, roster_ref=roster_ref,
                            access_id=access.identity, cutoff_ns=access.cutoff_ns, cutoff_order=cutoff_order,
                            contract={name: roster[name] for name in ("mode", "family_id", "role", "economics_id",
                                      "metric_contract_id", "horizon_ns", "challenger", "embargo_ns", "protected_windows")},
                            summary=summary, origins=rows, blockers=list(_BLOCKERS)))
-    if len(result.payload.encode("utf-8")) > max_report_bytes:
+    if len(payload.encode("utf-8")) > max_report_bytes:
         raise ValueError("forward comparison report budget exceeded")
-    return result
+    return Record(payload)

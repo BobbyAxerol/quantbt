@@ -6,6 +6,7 @@ import pytest
 
 from examples.ri_research_forward import forward_example, forward_inputs, seal_forward
 from quantbt.diagnostics import ResearchDecisionReport
+from quantbt.mode5.diagnostics.identity import canonical
 
 
 def _compare(archives, request, **changes):
@@ -35,6 +36,31 @@ def test_literal_paired_summary_retains_every_registered_origin(tmp_path):
     assert (summary["positive"], summary["ties"], summary["negative"]) == (3, 1, 0)
     assert summary["mean_difference"] == pytest.approx(.725 / 4)
     assert "NATIVE_EXECUTION_EVIDENCE_REQUIRED" in result.data["blockers"]
+
+
+def test_aggregate_budget_stops_before_qualifying_later_origins(tmp_path, monkeypatch):
+    roster, folds = forward_inputs()
+    archives, request = seal_forward(tmp_path / "budget", roster, folds)
+    baseline = _compare(archives, request)
+    exact_bytes = len(baseline.payload.encode("utf-8"))
+    assert _compare(archives, request, max_report_bytes=exact_bytes) == baseline
+    with pytest.raises(ValueError, match="forward comparison report budget exceeded"):
+        _compare(archives, request, max_report_bytes=exact_bytes - 1)
+
+    first_rows = baseline.data["origins"][:2]
+    cap = len(canonical(first_rows).encode("utf-8")) - 1
+    assert all(len(canonical(row["qualified_origin"]).encode("utf-8")) < cap for row in first_rows)
+    visited = []
+    qualify = ResearchDecisionReport.qualify_forward_origin
+
+    def trace(evidence, **kwargs):
+        visited.append(evidence.fold_id)
+        return qualify(evidence, **kwargs)
+
+    monkeypatch.setattr(ResearchDecisionReport, "qualify_forward_origin", staticmethod(trace))
+    with pytest.raises(ValueError, match="forward comparison report budget exceeded"):
+        _compare(archives, request, max_report_bytes=cap)
+    assert visited == ["positive", "null"]
 
 
 def test_only_null_pairs_remain_zero_without_claiming_missing_origins(tmp_path):

@@ -65967,6 +65967,29 @@ score and chunk materialization limits and the cleanup receipt.
 [Source report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.json)
 
+<a id="ri-full-closure-p09-forward-origin-budget-125"></a>
+**Phase 9 retained Forward output budget on /125.** Steps 41 and
+45 apply the existing cap to the canonical contribution of each origin
+before retaining it and check the full payload before validating the
+immutable record. A matched 128-origin retained control preserves the
+363,937-byte report. At 32 KiB, both runs refuse the report. The source
+qualifies 12 origins before refusal, down from 128. Traced Python peak
+allocation during comparison falls from 3,026,993 to 264,055 bytes.
+The exact-cap and one-byte-short regression passes.
+
+The source roster has 182 passes. Its separate historical Q121 source
+sentinel still expects the sealed `952c0dd` endpoint bytes. Its failure
+and the unchanged parent hashes are retained. Q121 owns that
+disposition. RI owns the exact installed rerun and the broader workload
+gates. Cleanup rehashes 37 protected paths and observes 22,843,392
+free bytes recovered. No additional authorization is needed for the
+approved offline qualification. New financial workloads and independent
+confirmation retain their own gates.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-forward-origin-budget-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-forward-origin-budget-125.json) ·
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Budget guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
