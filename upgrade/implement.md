@@ -70539,6 +70539,25 @@ proposed producer base for independent new scope or for impact review.
 Any changed integration pin requires its own approval and regression.
 [Three-way comparison, guide mapping and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-installed-forward-origin-budget-125"></a>
+**Phase 12 /125 installed Forward origin budget.** Steps 56–57
+qualify `f65fd48a38a1` on the authenticated /125 producer
+`557fcfb` and RI `d79822c`. The one Forward module change
+keeps all 242 prior reader cases and 47 fixtures. The source,
+direct wheel and wheel rebuilt from sdist each pass 276 cases,
+with 34 added Forward cases and two added fixtures. Both wheels
+match byte for byte. The exact native wheel is unchanged. The
+20 earlier pairings and expiry authority failure remain registered
+on their prior exact candidate. This receipt adds Step 58 evidence
+for `V12-59` within the supported retained-reader scope. The full
+workload, historical Q121 profile, custody and delivery gates
+remain open. Cleanup verifies 54 pins and observes 115,453,952
+tmpfs bytes recovered with zero scratch remaining. No new financial
+execution or independent look was booked.
+[Installed evidence](../docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.json) ·
+[Prior review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-125-settlement-dispatch-crossfit.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
