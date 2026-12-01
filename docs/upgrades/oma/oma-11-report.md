@@ -122,3 +122,31 @@ full BAR1M producer remain open under group 7. The restore plus three package
 retention cases passed for each role, and cleanup rehashed 43 protected files
 with 133,926,912 observed bytes recovered.
 [MET-02 scoped restore and cleanup](oma-11-evidence/result_evidence_schema_delta.json)
+
+## Sealed local handoff to OMA-12
+
+The consolidated `/112` suite passed 473 source cases and 472 on each clean
+installed core role paired with the same native ELF. The one source-origin
+case has an installed public archive counterpart. The roster includes
+actual recorded corrections and cold continuation, literal ordinary margin,
+reactive Mode 1/4 reset-flat controls, APF supplied-path and access controls,
+the bounded Mode 1/4/5 regression and every earlier OMA-11 runtime case.
+The installed example and bounded default workload remain in the earlier
+measured receipt. No runtime implementation changed in this checkpoint.
+[Exact source, artifacts and role receipts](oma-11-closeout.json) ·
+[Installed example and measurement](oma-11-installed-sdk-112.json)
+
+The atomic trade uses one actual 100-count quote debit and one base credit
+worth 100 at its execution time. All three retention levels see the same
+committed value through that exchange. Later marks 110/80/95/98 yield
+canonical drawdown 30/110, while the hourly endpoints 100/98 show 2%.
+This qualifies the supplied-fact valuation and atomic posting scopes. Full
+BAR1M execution and risk, report/chart egress on that producer, representative
+whole-WFO cost and the signed RI join retain their separate gates.
+[ECOA, END, INT, MET, SDK and COR dispositions](oma-11-evidence/case_disposition.json)
+
+The closing run used at most 508,493,824 bytes RSS and 140,480,512 bytes of
+scratch. Cleanup rehashed 74 protected files and observed 140,476,416 bytes
+returned. The sealed local artifacts are the OMA-11 comparator for independent
+candidate preparation under OMA-12. The full OMA-11 phase claim remains open.
+[Cleanup and exact OMA-12 entry pins](oma-11-closeout.json)

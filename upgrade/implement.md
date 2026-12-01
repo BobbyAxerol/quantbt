@@ -62182,11 +62182,14 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** `APPROVED / IN_PROGRESS` for the independent `/112` SDK and
-retained-result lanes. The OMA-09/10 local handoffs bind their applicable
-dependencies. Cross-track and exact producer/profile claims retain their
-applicable gates. [OMA-09](../docs/upgrades/oma/oma-09-closeout.json) ·
-[OMA-10](../docs/upgrades/oma/oma-10-closeout.json) · [Source binding and phase journal](../docs/upgrades/oma/oma-11-report.md)
+**Status.** `LOCAL_HANDOFF_READY / FULL_PHASE_OPEN` on exact `/112`. The
+OMA-09/10 local handoffs bind their applicable dependencies and OMA-11's
+consolidated installed and source comparator is sealed for OMA-12. Cross-track
+and full producer/profile claims retain their applicable gates.
+[OMA-11 local closeout](../docs/upgrades/oma/oma-11-closeout.json) ·
+[OMA-09](../docs/upgrades/oma/oma-09-closeout.json) ·
+[OMA-10](../docs/upgrades/oma/oma-10-closeout.json) ·
+[Source binding and phase journal](../docs/upgrades/oma/oma-11-report.md)
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11).
@@ -62272,6 +62275,16 @@ static fixed-fact API refused the distinct stream binding as expected.
 The full execution/risk producer, working-state and private-phase resume
 gate remains with Q121, data and OMA under group 7.
 [Restore and cleanup](../docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json)
+
+**Sealed local handoff.** The consolidated roster passed 473 source cases and
+472 per installed role with the exact pinned native ELF. All three retention
+levels preserve the atomic cash exchange and committed extrema. The canonical
+drawdown is 30/110 versus 2% from hourly endpoints. Seal the exact artifacts,
+roster, 42 guide dispositions and cleanup as the comparator for independent
+OMA-12 candidate work. Full producer, signed reader and representative
+whole-WFO gates stay open.
+[Closeout](../docs/upgrades/oma/oma-11-closeout.json) ·
+[Guide case dispositions](../docs/upgrades/oma/oma-11-evidence/case_disposition.json)
 
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss
