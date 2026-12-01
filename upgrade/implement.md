@@ -62554,6 +62554,9 @@ original export. Accepted cleanup verified 105 protected paths and observed
 164,249,600 bytes freed. Broader schema and signed native cash consumer
 scope and independent reviewer acceptance remain open.
 [Installed predecessor archive and example receipt](../docs/upgrades/oma/oma-12-installed-archive-migration.json)
+RI readback `daf34b1` verifies the predecessor archive, APF report parity and
+the scoped Quick outputs from the original retained files.
+[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md)
 
 **SDK-02 and SDK-14 live compatibility.** The exact predecessor and both
 installed candidate wheels match 50 public endpoint signatures and defaults,
@@ -62565,6 +62568,18 @@ Preserve the two nonpassing harness logs and the three installed snapshots.
 Cleanup preserved 63 hashed paths and observed 165,851,136 bytes freed.
 The broader release and independent review gates stay open.
 [Live SDK compatibility receipt](../docs/upgrades/oma/oma-12-installed-sdk-compatibility.json)
+
+**W7 inherited regression roster.** Eleven Q121 order, package and transfer
+test modules pass 159 cases each on exact source, direct and rebuilt wheel
+roles, with zero skips. The acceptance register maps all 188 guide IDs
+and keeps the original ten owner gap groups. The 100 added dispositions
+include 70 scoped runtime witnesses, three source witnesses, 22 authority
+gates and five open closing tests. Twenty-two dispositions use named nodes
+from this run, joined to passing XML for all roles. Individual controls
+retain their scope wherever a combined synthetic or dated venue case is due.
+Cleanup verified 45 protected paths and observed 141,623,296 bytes freed.
+[Inherited exact regression receipt](../docs/upgrades/oma/oma-12-inherited-regression.json) ·
+[Complete guide disposition register](../docs/upgrades/oma/oma-12-acceptance-register.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)

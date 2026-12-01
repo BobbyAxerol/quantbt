@@ -457,3 +457,29 @@ and observed 165,851,136 free bytes returned. The evidence covers the named
 routes and public signatures. Independent review and venue-specific SDK
 behavior retain their own gates.
 [Installed compatibility and cleanup receipt](oma-12-installed-sdk-compatibility.json)
+
+## Inherited regression roster and guide coverage
+
+The exact OMA-12 candidate passed 159 inherited cases from 11 Q121 test
+modules in each of the source, direct wheel and sdist-built wheel roles,
+with zero skips. The roster exercises modeled order and parent lifecycles,
+actual-fill child sizing, package quote eligibility, delayed resource
+receipts, FOK and precommit rollback, pending hedge exposure, transfers and
+native fee custody. The installed runs each verified 341 imported core files
+and the exact native ELF.
+
+The acceptance register now covers all 188 guide IDs. The 100 appended
+dispositions retain the original owner and expected result. Seventy link
+scoped runtime evidence, three link static evidence, 22 retain authority
+gates and five retain open closing tests. Of these, 22 link 50 distinct
+nodes from the new run. For each named case, the register joins the collected
+node IDs to passing XML on all three roles. The earlier 88 dispositions and
+ten owner gap groups remain in the register.
+
+The modeled controls cover their declared books and accounts. Dated venue
+authority, original replay, the comparator and combined scenarios such as
+a pending hedge with partial execution, cross-currency fees and funding
+retain their closing tests. Cleanup verified 45 protected paths and
+observed 141,623,296 bytes and 3,578 inodes returned.
+[188 requirement dispositions](oma-12-acceptance-register.json) ·
+[Inherited roster, exact node IDs and cleanup receipt](oma-12-inherited-regression.json)
