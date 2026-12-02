@@ -1,6 +1,7 @@
 # Gói duyệt lượt nghiệm thu kế tiếp của Q121, RI và OMA
 
-**Chờ duyệt ngân sách local và đầu vào của owner.** Gói tiếp tục
+**Đã duyệt ngân sách và lượt local.** Các đầu vào có thẩm
+quyền của owner tiếp tục theo mục B–C. Gói tiếp tục
 Goal hội tụ hiện hành. Checkpoint đối chiếu là 820e3c6, tree
 d5ab758f. Hai vai trò cài dùng runtime A090
 74afa05ca5ad7bd96c17b9cc5771244d7180d842, tree aad608a và cùng
@@ -11,7 +12,7 @@ Pin xin duyệt CI được xuất sau khi đạt B–D của Goal.
 
 ## A · Một lần duyệt cho lượt local
 
-**Đề xuất trần 640 MiB.** Kho đang giữ 512 MiB. Dùng tối đa
+**Trần được duyệt là 640 MiB.** Kho giữ 512 MiB khi đề xuất. Dùng tối đa
 16 MiB tăng thêm cho lượt local, còn tối đa 112 MiB cho
 archive và log CI khi E được duyệt riêng. Sáu bộ artifact
 cùng cỡ A090 ước tính 76.988.520 byte trước log. Kiểm kích
@@ -49,6 +50,10 @@ mỗi vai trò ở lượt cũ. LEG-09 giữ khoảng 16 KiB mỗi vai
 trò. Đây là số liệu dự báo, ghi số thực ở từng lane.
 [Bảng 19 follow-up](../docs/upgrades/q121-16/convergence-19-behavioral-followups-status.json) ·
 [ATM-10 và clock nguồn](../docs/upgrades/q121-16/convergence-parent-and-source-clock-attachments.json)
+
+A118 đã đạt lượt 1 trên cả hai vai trò. Giữ hai scope đã
+chạy và các exit rộng còn mở trong sổ nghiệm thu.
+[Biên nhận A118](../docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json)
 
 ## B · Hồ sơ owner cần bàn giao
 

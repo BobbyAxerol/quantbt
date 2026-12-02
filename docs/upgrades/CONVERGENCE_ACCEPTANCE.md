@@ -1245,6 +1245,20 @@ guard đối với schedule chưa hỗ trợ. Từng hàng có pointer
 gốc, phạm vi và exit còn lại. ACC-09/12 vẫn mở.
 [Bảng 19 follow-up](q121-16/convergence-19-behavioral-followups-status.json)
 
+### A118 · Phần còn thiếu của LEG-05 và LEG-09 đã qua hai wheel
+
+LEG-05 giữ 495.000 count A có thể chi và 2.880.600 count C,
+cả hai cờ lifecycle/sweep đều false. LEG-09 giữ hai fill
+ở đối chứng funded. Ca thiếu vốn có một reject ở partition
+thiếu currency, giữ fill order 100000 tại 5 và NAV 998.
+Kết quả cash/fill/receipt khớp giữa direct và sdist-built.
+
+Lượt 19,48 giây dùng một worker. Cleanup rà 187 tiến trình
+và kiểm 45 hash, thu hồi 12.288 byte và ba inode. Lưu 126.976
+byte cho lane. Unwind và các compound venue rộng hơn tiếp
+tục theo scope riêng.
+[Biên nhận A118](q121-16/convergence-a118-leg05-leg09-installed.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,
@@ -1396,8 +1410,8 @@ maintainer duyệt, kèm lỗi đã ghi và hướng xử lý tương thích.
 [Danh sách đầu vào theo owner](convergence-owner-evidence-join.json) ·
 [RI-F protocol](ri/ri-confirmation-protocol.json)
 
-Gói duyệt lượt kế tiếp ghim các ca local còn thiếu và
-đề xuất 16 MiB lưu thêm trong trần 640 MiB. Hồ sơ nêu
+Gói duyệt lượt kế tiếp ghim các ca local còn thiếu với
+16 MiB lưu thêm trong trần 640 MiB đã duyệt. Hồ sơ nêu
 oracle và nguồn runner cho từng lane, đầu vào RI tối
 thiểu, và hai quyết định riêng về BAR1M và Nautilus.
 [Gói duyệt lượt kế tiếp](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md)

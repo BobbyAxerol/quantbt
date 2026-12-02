@@ -77556,3 +77556,16 @@ Trạng thái chờ duyệt. Lượt này đọc metadata và fixture
 đã niêm phong, không chạy test, mở Original hay dispatch.
 E giữ phê duyệt riêng trên đúng pin sau exit B–D.
 [Gói duyệt](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md)
+
+#### D · A118 LEG-05 và LEG-09 trên hai bản cài A090
+
+Maintainer duyệt lượt local với trần 640 MiB và tối đa
+16 MiB lưu thêm cho phần A. A118 giữ exact public LEG-05
+không sweep tiền C, cùng LEG-09 funded/unfunded giữ đúng
+partition và cash/fill/receipt. Cả hai vai trò đạt.
+
+Một worker, 19,48 giây, đỉnh RSS theo cây tiến trình
+215.453.696 byte. Cleanup kiểm 45 hash, rà 187 tiến trình
+và thu hồi thực đo 12.288 byte. Giữ 126.976 byte cho lane.
+Exit mới thuộc fixture đã ghim, giữ scope rộng và owner.
+[Biên nhận A118](../docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json)
