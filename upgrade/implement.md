@@ -77345,3 +77345,19 @@ mới. Owner Q121 giữ giới hạn nghiên cứu theo từng row và
 phạm vi plateau tổng thể. R04 thiếu hồ sơ shadow đầu;
 R05 cần matched workload và bộ đếm ghi ở lượt gốc.
 [Biên nhận R07](../docs/upgrades/q121-16/convergence-r07-resource-dispositions.json)
+
+#### D · Phân kỳ trước CI, sau CI và release
+
+Xác minh retirement guard Q121 `f6b0151` là ancestor của
+runtime và A110 đạt 12 ca mỗi wheel. Nhóm OMA 10 còn signed
+cash, membership/cutoff và review có thẩm quyền. RI-10 giữ
+`PLAN_ONLY` ở tuple thiếu authority. RI-F giữ zero looks.
+ALC-05 và các claim bắt buộc đã đưa vào scope giữ exit gốc.
+
+Cổng E đợi phần bắt buộc trước CI và phê duyệt exact SHA/tree.
+Bảy signoff RI phụ thuộc run đính kết quả sau dispatch.
+Profile guard hoặc thu hẹp scope cần disposition theo guide,
+với lỗi và migration được giữ. Hành động release giữ gate riêng.
+Đọc lại tĩnh, giữ nguyên số 29 signoff và 23 dòng authority.
+[Cổng E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) ·
+[Biên nhận RI/OMA](../docs/upgrades/convergence-ri-oma-technical-attachments.json)

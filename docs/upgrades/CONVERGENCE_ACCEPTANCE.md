@@ -1241,9 +1241,10 @@ Các tuple rộng của INT-09 cần producer và profile được duyệt.
 
 A113 đính vào nhóm OMA 10 vết order, campaign, fill và posting
 của năm cutoff tổng hợp. Ba cutoff đủ điều kiện quan sát
-margin IM/MM. Nhóm 10 vẫn cần signed cash, membership, cutoff
-và quyết định của owner. Sổ giữ 29 signoff RI và 23 dòng
-authority OMA mở. Đọc lại này dùng bằng chứng đã ghim.
+margin IM/MM. Retirement guard của Q121 `f6b0151` đã vào
+ancestry A090 và A110 đạt 12 ca trên mỗi wheel. Nhóm 10
+vẫn cần signed cash, membership, cutoff và quyết định của
+owner. Sổ giữ 29 signoff RI và 23 dòng authority OMA mở.
 [Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json)
 
 ### Quyết định của owner trước CI
@@ -1254,19 +1255,26 @@ authority OMA mở. Đọc lại này dùng bằng chứng đã ghim.
 | RI và custodian | Chốt các phạm vi owner của `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. V11-01 đã có bản đồ source, artifact và các ID local trên 74afa05; còn adoption và migration theo sổ. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
 | OMA và owner profile | OKX/Binance snapshot đã đủ để kiểm bậc margin và quota mô phỏng. POL-03/POL-08 có bằng chứng hành vi từ chối khi thiếu giờ kích hoạt hoặc kênh được xác minh. Phạm vi exact venue/account, Original, WFO đại diện, Nautilus và signed RI/APF cash giữ cổng theo 10 nhóm trong sổ. Full BAR1M còn cần producer công khai nối cadence, dữ liệu theo vai trò, path nội phút và continuation với hồ sơ dữ liệu đã cấp quyền. |
 
-Chỉ chấp nhận disposition có thẩm quyền và đúng guide trên từng
-phạm vi. Nếu một claim bắt buộc tiếp tục thuộc phạm vi chứng nhận,
-owner cần bàn giao artifact, hash, quyền đọc và oracle theo sổ.
-RI sẽ đính kết quả CI ở signoff 1, 11, 12, 19, 27, 28 và 29 khi áp
-dụng. Các hạng mục release giữ quyết định phát hành riêng.
+Owner bàn giao artifact, hash, quyền đọc và oracle cho claim
+bắt buộc. Guard của profile có thể chứng minh hành vi từ chối,
+cùng disposition được ký theo guide. RI-10 production giữ
+`PLAN_ONLY` ở tuple joint chưa đủ điều kiện. RI-F giữ zero
+looks và outcomes theo gate riêng. ALC-05 và các claim
+execution được đưa vào scope chứng nhận giữ exit tương ứng.
+OMA 7, 8 và 10 vẫn cần quyết định owner theo scope ghi trong
+sổ dù không góp hàng vào số đếm 23. Scope thu hẹp cần
+maintainer duyệt, kèm lỗi đã ghi và hướng xử lý tương thích.
 [Danh sách đầu vào theo owner](convergence-owner-evidence-join.json) ·
 [RI-F protocol](ri/ri-confirmation-protocol.json)
 
 ### Điều kiện gửi CI
 
-Hoàn tất phạm vi kỹ thuật local và ghi disposition hợp lệ cho các
-điều kiện bắt buộc của owner. Sau đó xin người dùng duyệt riêng commit,
-tree, scope và hai workflow. Cổng gồm `CI` và
+Trước dispatch, hoàn tất cổng kỹ thuật local và ghi disposition
+có thẩm quyền cho các điều kiện bắt buộc của owner. Xin người
+dùng duyệt riêng commit, tree, scope và hai workflow. Kết quả CI
+được đính vào các phần phụ thuộc run của RI signoff 1, 11, 12,
+19, 27, 28 và 29 sau dispatch. Release giữ quyền quyết định
+riêng. Cổng gồm `CI` và
 `Native Event API 0.4 Gate` trên CPython 3.11, 3.12 và 3.13.
 Ref được đề xuất là `integration/q121-ri-oma-convergence`.
 Hai workflow dùng chung bước giữ bằng chứng khi dispatch.
@@ -1275,7 +1283,9 @@ checkout, Python và kết quả kiểm source/installed. Bước local
 đã qua hai layout và bốn đối chứng thiếu hoặc sai vết nguồn.
 Workflow CI chính tách hai suite capture chronology và giữ capture
 tổng hợp theo matrix. Chứng nhận dùng lượt dispatch có archive
-đúng SHA và tree. Nếu không dispatch được, ghi tình trạng và
+đúng SHA và tree. So SHA/tree của từng job với pin được duyệt.
+Original, Nautilus và hai roster W04/W03/P3 cài đặt giữ biên nhận
+riêng của lane tương ứng. Nếu không dispatch được, ghi tình trạng và
 giải quyết đường giữ artifact trước khi đóng cổng. Release và
 publish cần các đường dẫn capture riêng khi tới gate phát hành.
 Chỉ push ref, mở draft PR hoặc khởi chạy CI sau phê duyệt riêng

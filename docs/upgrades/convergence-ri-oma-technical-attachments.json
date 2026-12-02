@@ -129,7 +129,13 @@
       }
     },
     "technical_scope": "Five registered synthetic cutoffs link order, campaign, native fill and ledger postings. Three cutoffs qualify for observed native IM/MM; continuous extrema are UNAVAILABLE.",
-    "remaining": "Dated native currency postings, signed registered membership and cutoff, Q121 adoption and scoped independent owner review."
+    "retirement_guard_source_adopted": "f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d",
+    "retirement_guard_qualification": {
+      "attachment": "docs/upgrades/oma/convergence-current-owner-component-bindings.json",
+      "pointer": "/attachments/10/current_guard_roles",
+      "passed_per_role": 12
+    },
+    "remaining": "Dated native currency postings, signed registered membership and cutoff, and scoped independent owner review."
   },
   "authority": {
     "RI_signoffs_open": 29,
