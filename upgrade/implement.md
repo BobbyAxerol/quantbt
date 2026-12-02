@@ -77927,3 +77927,17 @@ Giữ 10 tệp SVG/PDF với hash, kết quả APF, log parser
 và cleanup. Trả kết quả theo phạm vi APF tổng hợp.
 M07 financial/WFO và Q121 16.7–16.8 còn các exit riêng.
 [Biên nhận A135](../docs/upgrades/q121-16/convergence-a135-apf-vector-exports.json)
+
+#### D · A136 Quick/Research archive transport trên hai wheel
+
+Mỗi bản cài A090 đạt sáu ca đúng roster. Gồm số liệu,
+refs và partial coverage của Quick; gắn generation
+cho Quick và Research; guard hash, symlink, budget,
+ghi đè và trường request lạ trước render. Đính RI
+signoff 20/28 theo phạm vi archive tổng hợp.
+
+Một worker, 18,10 giây, RSS cao nhất 188.563.456 byte.
+Giữ hai JUnit và log origin. Cleanup xác minh 626 hash,
+thu hồi 2.166.784 byte và 429 inode. Các ca publication
+retry/Research CLI và hồ sơ quyền đọc thật còn mở.
+[Biên nhận A136](../docs/upgrades/ri/convergence-a136-archive-transport.json)

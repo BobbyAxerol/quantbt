@@ -1851,3 +1851,20 @@ financial/WFO vẫn cần biên nhận theo scope cuối.
 Một worker, 28,07 giây, RSS cao nhất 275.939.328 byte.
 Cleanup chỉ thu hồi scratch A135.
 [Biên nhận A135](q121-16/convergence-a135-apf-vector-exports.json)
+
+### A136 · Archive và generation Quick/Research trên A090
+
+Mỗi bản cài đạt sáu case từ roster RI lịch sử. Quick
+giữ số liệu, refs và partial coverage khi đọc archive
+directory. Cold reopen kiểm budget, hash, symlink và
+từ chối ghi đè. Hai ca Quick/Research kiểm export
+gắn đúng generation khi thư mục cha bị dời. Research
+từ chối request sai hash hoặc trường lạ trước render.
+
+Một worker, 18,10 giây, RSS cao nhất 188.563.456 byte.
+Cleanup rà 173 tiến trình, kiểm 626 hash và thu hồi
+2.166.784 byte cùng 429 inode. Giữ hai JUnit, role
+origin, log và receipt. Đính signoff 20/28 theo scope
+tổng hợp. Publication retry qua CLI, Research CLI và
+quyền đọc production giữ phạm vi nghiệm thu riêng.
+[Biên nhận A136](ri/convergence-a136-archive-transport.json)
