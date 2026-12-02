@@ -1,0 +1,285 @@
+{
+  "status": "PASS_SCOPED_A090_EXACT_IMPORTED_FOREIGN_DEBT_DETACHED_COMPATIBILITY",
+  "checkout": "22e5ad5a6336b99e200e25ef84689ca7a1208835",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-145/entry.json",
+    "sha256": "fd663cd5b270843dbfaca5bfa688d5f9cab12a688fc4e02800c768d5ddc7ebd2",
+    "bytes": 118155
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-145/run/execution-receipt.json",
+    "sha256": "085fa283fdac05217c79ab51a96246499a8908901495b20674d7e945b3ae0397",
+    "bytes": 10471
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-145/run/cleanup-receipt.json",
+    "sha256": "0990554980c6c9db12478b06163399de99f755dbf530d71f9be755203de2e730",
+    "bytes": 464
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 32768,
+    "actual_free_inodes_delta": 8,
+    "execution_status": "PASS_SCOPED_A090_EXACT_IMPORTED_FOREIGN_DEBT_DETACHED_COMPATIBILITY",
+    "global_retained_bytes": 551112704,
+    "processes_reviewed": 173,
+    "protected_hash_count": 662,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-145/scratch",
+    "retained_bytes": 360448,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 66.42955320701003,
+  "peak_observed_tree_rss_bytes": 221384704,
+  "command_terminals": {
+    "direct-cross-middle": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/direct-cross-middle/receipt.json",
+      "sha256": "eb37aba4858c5ab94014173b91b25f9ee2c6b504d6e0811f4901fb19271c8fd8",
+      "bytes": 497
+    },
+    "direct-cross-terminal": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/direct-cross-terminal/receipt.json",
+      "sha256": "57f7ee93c6f4d6cf734285600d21f05653e2299e1149d8284e7fc94a9c9eb265",
+      "bytes": 498
+    },
+    "direct-isolated-middle": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/direct-isolated-middle/receipt.json",
+      "sha256": "61bc461a1915d70bd5166ad92d7c41d3f3da7d5dd493ca4f51e269fda3571e80",
+      "bytes": 497
+    },
+    "direct-isolated-terminal": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/direct-isolated-terminal/receipt.json",
+      "sha256": "d2103cce77a31138ba1f11b8876d153b2d24fb3cdf852aa3387f46f793a63954",
+      "bytes": 498
+    },
+    "rebuilt-cross-middle": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/rebuilt-cross-middle/receipt.json",
+      "sha256": "513031499772b8c59072793efee9b449d0aa278ac1681ba00937c16c1992031e",
+      "bytes": 498
+    },
+    "rebuilt-cross-terminal": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/rebuilt-cross-terminal/receipt.json",
+      "sha256": "aca53da109c230b44eb42c0133e35b8cd368db3b93c7db763bdc1d8e2669e549",
+      "bytes": 499
+    },
+    "rebuilt-isolated-middle": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/rebuilt-isolated-middle/receipt.json",
+      "sha256": "a9338e7fb8915a3829ce633d6d56f81506f1819540f048fc9eef3a8d57d8c9c3",
+      "bytes": 498
+    },
+    "rebuilt-isolated-terminal": {
+      "path": ".maturin/convergence-acceptance/attempt-145/run/commands/rebuilt-isolated-terminal/receipt.json",
+      "sha256": "93c96985a74f21f84fa684d2d5ac988c1ffe9f5c661e08cd12263ee73297c3c4",
+      "bytes": 499
+    }
+  },
+  "schema": "quantbt.convergence.q121-a145-foreign-debt-detached-compatibility.v1",
+  "historical_pin": {
+    "path": "docs/upgrades/q121-16/imported_v6_foreign_debt_restore_result.json",
+    "sha256": "19743a1759269b8a14e953a2e39a8571b633cbf64d7a14154aa7bed60c719715",
+    "bytes": 2698
+  },
+  "records": {
+    "direct-cross-middle": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/direct-cross-middle.json",
+        "sha256": "8545c8d2c9110422f9fedbf8d6e2fa57be2c3805aa3ceaa20bc5de2c168bb958",
+        "bytes": 6073
+      },
+      "packet_sha256": "c5b4babba675f953f6830900c89504c3b693bcc3afe17c266e653dd1af5c5842",
+      "sidecar_sha256": "3c2ea5760bea920e55ea114f607991ca6f00125fb3387c4f11f3905694a1b3b5",
+      "receipt_clocks": [
+        29,
+        30,
+        31,
+        33
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 2,
+      "new_fills": 2
+    },
+    "direct-cross-terminal": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/direct-cross-terminal.json",
+        "sha256": "89a8db2bdc8bdf4a5627462eaded32eb5d10d94ecf54a98b9a8fea6845aa670c",
+        "bytes": 6784
+      },
+      "packet_sha256": "c1303847d3f6063f2abcaf2bebaa8f533e7e19b5108c0c31968b0e2ecf6f04a7",
+      "sidecar_sha256": "3c2ea5760bea920e55ea114f607991ca6f00125fb3387c4f11f3905694a1b3b5",
+      "receipt_clocks": [
+        36
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 4,
+      "new_fills": 0
+    },
+    "direct-isolated-middle": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/direct-isolated-middle.json",
+        "sha256": "94f4cc74b6a0c0bb32b8b50207609ecd95e08bf13235b1e901a1678e36b713ba",
+        "bytes": 6076
+      },
+      "packet_sha256": "0fee440e2fce849e1b52c24a97c6522f56ca576848fe7ec44100273f658dc52f",
+      "sidecar_sha256": "abef6298b0ce9f3aadfd874ed4301755fe588d455f3eb890338dd7cf3041caf3",
+      "receipt_clocks": [
+        29,
+        30,
+        31,
+        33
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 2,
+      "new_fills": 2
+    },
+    "direct-isolated-terminal": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/direct-isolated-terminal.json",
+        "sha256": "af6a943895e77ac065e2b2e7b2db2ee0541ef39db595490e20cabad25cfe3f08",
+        "bytes": 6787
+      },
+      "packet_sha256": "fc271839d7a7512624f19e0a2a35a2a3e232d909ee2648e2670fba312198b153",
+      "sidecar_sha256": "abef6298b0ce9f3aadfd874ed4301755fe588d455f3eb890338dd7cf3041caf3",
+      "receipt_clocks": [
+        36
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 4,
+      "new_fills": 0
+    },
+    "rebuilt-cross-middle": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/rebuilt-cross-middle.json",
+        "sha256": "5cde1eba769a5ef0340f99e25e316d17abe4d080232b78c152fbee3b2ac31720",
+        "bytes": 6075
+      },
+      "packet_sha256": "c5b4babba675f953f6830900c89504c3b693bcc3afe17c266e653dd1af5c5842",
+      "sidecar_sha256": "3c2ea5760bea920e55ea114f607991ca6f00125fb3387c4f11f3905694a1b3b5",
+      "receipt_clocks": [
+        29,
+        30,
+        31,
+        33
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 2,
+      "new_fills": 2
+    },
+    "rebuilt-cross-terminal": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/rebuilt-cross-terminal.json",
+        "sha256": "f477cae47d8091bad9480f1735448bc1a239b27de097789333de375fe681b6e7",
+        "bytes": 6786
+      },
+      "packet_sha256": "c1303847d3f6063f2abcaf2bebaa8f533e7e19b5108c0c31968b0e2ecf6f04a7",
+      "sidecar_sha256": "3c2ea5760bea920e55ea114f607991ca6f00125fb3387c4f11f3905694a1b3b5",
+      "receipt_clocks": [
+        36
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 4,
+      "new_fills": 0
+    },
+    "rebuilt-isolated-middle": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/rebuilt-isolated-middle.json",
+        "sha256": "f9481bd3df0a81ad02fc5ec46ea66388a701e1c2844b6361242bd6ff8f69a360",
+        "bytes": 6078
+      },
+      "packet_sha256": "0fee440e2fce849e1b52c24a97c6522f56ca576848fe7ec44100273f658dc52f",
+      "sidecar_sha256": "abef6298b0ce9f3aadfd874ed4301755fe588d455f3eb890338dd7cf3041caf3",
+      "receipt_clocks": [
+        29,
+        30,
+        31,
+        33
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 2,
+      "new_fills": 2
+    },
+    "rebuilt-isolated-terminal": {
+      "receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-145/run/rebuilt-isolated-terminal.json",
+        "sha256": "5bd4168272bc7e393455af224c95c03556c4f26fb9ee92d64c89f4f39a026b23",
+        "bytes": 6789
+      },
+      "packet_sha256": "fc271839d7a7512624f19e0a2a35a2a3e232d909ee2648e2670fba312198b153",
+      "sidecar_sha256": "abef6298b0ce9f3aadfd874ed4301755fe588d455f3eb890338dd7cf3041caf3",
+      "receipt_clocks": [
+        36
+      ],
+      "fresh_root_advances": 0,
+      "inherited_fills": 4,
+      "new_fills": 0
+    }
+  },
+  "terminal": {
+    "actions": [
+      [
+        111,
+        36
+      ],
+      [
+        -99,
+        33
+      ]
+    ],
+    "baseline_before_repayment": 818.0,
+    "debt": {
+      "accrued_interest_count": 4,
+      "borrowed_principal_count": 20,
+      "paid_interest_count": 4,
+      "repaid_principal_count": 20
+    },
+    "full": [
+      2.0,
+      12.0,
+      12.0,
+      0.5
+    ],
+    "interest_fixings": [
+      [
+        "NATIVE_ACCRUED_INTEREST",
+        702,
+        2,
+        0,
+        8
+      ],
+      [
+        "NATIVE_PAID_INTEREST",
+        704,
+        30,
+        26,
+        4
+      ]
+    ],
+    "scope_opening_available": 890,
+    "scope_opening_debt": 72,
+    "scoped": [
+      1.0,
+      111.0,
+      5.0,
+      1.0
+    ]
+  },
+  "counts": {
+    "fresh_root_advances": 0,
+    "restore_attempts_with_receipts": 8,
+    "suffix_dispatches_with_receipts": 8,
+    "physical_suffix_fills_with_receipts": 8
+  },
+  "scope": {
+    "route": "audited recorded V6, imported foreign debt checkpoints /79",
+    "margin_laws": [
+      "isolated",
+      "pooled cross"
+    ],
+    "remaining": [
+      "restore generalization for other lineage/profile/async routes",
+      "same-account signed RI/APF receipt and producer authority",
+      "final CI artifact"
+    ]
+  }
+}

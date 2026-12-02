@@ -2038,3 +2038,24 @@ với A141. Đây là cùng tape và receipt của lượt rà RI
 lịch sử. Reader RI/APF hiện hành giữ cổng riêng.
 [RI /135](ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json)
 [Biên nhận A141](oma/convergence-a141-hedge-funding-and-restore.json)
+
+### A145 · Restore nguyên checkpoint /79 có nợ ngoại tệ
+
+Hai wheel A090 cùng đạt isolated và pooled cross.
+Tám tiến trình độc lập dùng packet và imported prefix
+nguyên byte. Cut giữa giữ hai fill kế thừa và thêm
+hai fill. Cut cuối giữ bốn fill kế thừa, nhận receipt
+tại 36 và zero fill mới. Tổng tám lần restore và tám
+lần append, zero chạy lại tiền tố.
+
+Scope-23 giữ available 890, nợ quy đổi 72 và baseline
+818. Lãi bốn đơn vị ngoại tệ có FX 8 lúc accrual
+và 4 lúc payment. Hai action giữ +111 tại receipt 36
+và −99 tại 33. Kết quả và clock khớp hai luật margin
+của route recorded V6. Đối chiếu RI/APF signed cùng
+account và các profile khác vẫn cần hồ sơ owner.
+
+66,43 giây, một worker, peak RSS 221.384.704 byte.
+Cleanup rà 173 PID, kiểm 662 hash, thu hồi 32.768 byte
+và tám inode. Biên nhận giữ nguyên packet và receipt.
+[Biên nhận A145](q121-16/convergence-a145-foreign-debt-detached-compatibility.json)

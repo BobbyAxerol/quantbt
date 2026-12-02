@@ -78061,3 +78061,17 @@ Gắn signoff 19 theo phạm vi review receipt lịch sử.
 Không phát sinh execution. Signed reader, debt và FX
 giữ exit owner theo bảng signoff.
 [Biên nhận A141 và RI /135](../docs/upgrades/oma/convergence-a141-hedge-funding-and-restore.json)
+
+#### D · A145 restore checkpoint nợ ngoại tệ /79 trên A090
+
+Tám tiến trình qua isolated và pooled cross, dùng
+đúng packet và imported prefix đã ghim, zero replay
+tiền tố. Cut giữa 2 inherited + 2 suffix fills. Cut
+cuối 4 inherited, 0 suffix và nhận payment tại 36.
+Scope-23 giữ 890 − 72 = 818, accrued FX8 và paid FX4.
+
+66,43 giây, peak RSS 221.384.704 byte, một worker.
+Cleanup kiểm 662 hash, thu hồi 32.768 byte và tám
+inode. Scope recorded V6 đạt khả năng đọc packet /79.
+Signed RI/APF và các profile khác giữ exit riêng.
+[Biên nhận A145](../docs/upgrades/q121-16/convergence-a145-foreign-debt-detached-compatibility.json)
