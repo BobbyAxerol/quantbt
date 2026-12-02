@@ -76977,3 +76977,17 @@ theo phần RI ở mục B. Cả hai phép đọc dùng một worker để đố
 metadata. Inventory scratch rỗng.
 [Biên nhận RI](../docs/upgrades/ri/convergence-v11-01-readback-receipt.json) ·
 [Guide và điều kiện chủ phạm vi](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b--checklist-từng-phase-và-track-theo-owner)
+
+
+#### D · RC07 và RC12 audit hữu hạn trên artifact hiện tại
+
+A094 đo đúng 78 lượt intrabar audit trên A090 direct với mốc tài
+nguyên và oracle đã đăng ký. Cặp sdist-built được xác minh nguồn,
+ABI và exact ELF. Cold reader đối chiếu 78 packet và 234 mutation.
+Ba lỗi chủ động, plateau hữu hạn, kết quả release và cleanup giữ
+hash. R07 vẫn mở cho scope khác và R05 giữ `INCONCLUSIVE`. Budget
+một worker, 180 giây mỗi lệnh, 360 giây tổng, 2 GiB RSS, 128 MiB
+scratch, 24 MiB retained và 5 GiB dự phòng. Cleanup chỉ xóa scratch
+A094 sau kiểm PID/FD/maps.
+[Receipt RC07/RC12](../docs/upgrades/q121-16/convergence_current_resource_receipt.json) ·
+[Giới hạn R07 gốc](../docs/upgrades/q121-16/CURRENT_INTRABAR_AUDIT_RESOURCE_ADMISSION.md)

@@ -805,6 +805,25 @@ cùng bytes cho các module. Cả ba vai trò A088 có chín ID V11-01 và
 adoption và 29 signoff tiếp tục theo bảng dưới.
 [Biên nhận V11-01](ri/convergence-v11-01-readback-receipt.json)
 
+### RC07 và RC12 audit hữu hạn trên 74afa05
+
+A094 chạy 78 lượt audit intrabar qua wheel direct trên ELF A090.
+Gồm ba đối chứng fresh, 72 lượt trên cùng owner/cache, ba lượt
+phục hồi sau release. Cặp sdist-built được đối chiếu wheel, ABI,
+ELF và từng thành phần cài đặt. Giữ ba lỗi chủ động sau native
+dispatch và mọi packet gốc. Cold readback đối chiếu 390 bước
+scorer gồm mốc mở đầu, 130 lệnh và 156 fill. Oracle bắt 234
+mutation và đọc lại với 0 lần gọi tài chính mới.
+
+RSS tại lượt audit 32, 48 và 64 cùng 186.736.640 byte. FD giữ 6,
+một thread, 0 tiến trình con, và 24 tham chiếu input được giải
+phóng khi release. Cleanup kiểm 3.190 hash và thu hồi 24.576 byte,
+6 inode. Một agent độc lập đối chiếu raw receipts theo exact tuple.
+RC07 và nhánh RC12 tương ứng đạt phạm vi owner audit hữu hạn.
+R07 còn các scope khác. R05 giữ `INCONCLUSIVE` và cần comparator
+cùng work có bộ đếm gốc hoặc disposition hợp lệ.
+[Biên nhận tài nguyên hiện hành](q121-16/convergence_current_resource_receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

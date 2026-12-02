@@ -1,0 +1,103 @@
+{
+  "caught_mutations": 234,
+  "cleanup": {
+    "actual_free_bytes": 24576,
+    "actual_free_inodes": 6,
+    "protected_files": 3190,
+    "status": "PASS"
+  },
+  "described_outer_failures": 3,
+  "disposition": {
+    "R05": "INCONCLUSIVE",
+    "R07": "OPEN_FOR_OTHER_SCOPES",
+    "RC07": "PASS_SCOPED_DIRECT_INTRABAR_78_ACCOUNT_AUDIT",
+    "RC12": "PASS_SCOPED_DEPENDENT_DIRECT_INTRABAR_AUDIT_RESOURCE_EDGE"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 376603,
+      "path": ".maturin/convergence-acceptance/attempt-094/admission.json",
+      "sha256": "dc80b8f8a053f48da8630910dfad5d28326c69b2cecc62d8b4d7a6be34eb9093"
+    },
+    "cleanup": {
+      "bytes": 725030,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/cleanup-receipt.json",
+      "sha256": "8bd414a849d82822f34f15c584dd5425926ee4968ee3d90eaa91c51d311fc177"
+    },
+    "cold": {
+      "bytes": 70561,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/cold-result.json",
+      "sha256": "e841bc4b33e8e7fc628865977d19c22da68cb5ab0ff7c6297b680eff8a432b4a"
+    },
+    "command_body": {
+      "bytes": 615,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/commands/body/receipt.json",
+      "sha256": "2375a07d59db7e1d8aed171037f2ef212f24b2cfd17c5cbdb79cc1abf5e28bf4"
+    },
+    "command_cold": {
+      "bytes": 615,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/commands/cold/receipt.json",
+      "sha256": "474e05cad95a6c8b717839912392b3354d1e31fba4318222b15207c9dfadac9b"
+    },
+    "command_identity": {
+      "bytes": 618,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/commands/identity/receipt.json",
+      "sha256": "bd1ab13723411ffd62ffbae84e9d62f8165141082e89f076cb6493bb34ab43b7"
+    },
+    "command_pilot": {
+      "bytes": 616,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/commands/pilot/receipt.json",
+      "sha256": "823c6aa0ae7182fb30ab1542667d42bdc3097c9a03f241fcc2e0402b08a0fdaa"
+    },
+    "execution": {
+      "bytes": 125941,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/execution-receipt.json",
+      "sha256": "c43ca0d1bea1e66e5d67d23a66c736383d38d4105ebdfc8176f946c0a4bcea60"
+    },
+    "historical_application": {
+      "bytes": 84102,
+      "path": "docs/upgrades/q121-16/required_work_certificate_reviewed.json",
+      "sha256": "86a6db08b97bdbb7c1f56b54a908f7fa0a479e3395ff6bc529badf3e6d2748d5"
+    },
+    "installed_identity": {
+      "bytes": 457,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/identity.json",
+      "sha256": "4ef8ea963fef6f1c6e112be9eaa978c2b2636abbaf27f8d8a6ffd6562e72b8fd"
+    },
+    "package": {
+      "bytes": 2253,
+      "path": ".maturin/convergence-acceptance/attempt-090/package-qualification.json",
+      "sha256": "ec439a3d67dbb29c976381417a002a27306b6b2ba2e884afc4581526b0c32483"
+    },
+    "runtime": {
+      "bytes": 7773,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/runtime-result.json",
+      "sha256": "ae7b5c78ccbd8b5aabc582fe1356b6764b6dccc95f432b7574a806d0df6c7281"
+    },
+    "samples": {
+      "bytes": 3132,
+      "path": ".maturin/convergence-acceptance/attempt-094/run/samples.json",
+      "sha256": "df869cd77bd305ac0f2bb8a62deee346842d06a21175bd342347a3aa6ad189f5"
+    }
+  },
+  "fiscal_runtime_role": "direct",
+  "literal_cold_totals": {
+    "commands": 130,
+    "fills": 156,
+    "native_account_starts": 78,
+    "scored_bars": 390
+  },
+  "rebuilt_role": "SAME_CORE_BYTES_ELF_ABI_AND_MEMBERS_REHASHED",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "sampled_rss_bytes": {
+    "32": 186736640,
+    "48": 186736640,
+    "64": 186736640,
+    "before_acquisition": 182587392,
+    "released": 186736640
+  },
+  "schema": "quantbt.convergence.q121_r07_resource_witness.v1",
+  "status": "PASS_SCOPED_CURRENT_FINITE_RC07_RC12"
+}
