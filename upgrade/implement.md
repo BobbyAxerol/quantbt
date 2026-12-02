@@ -76592,3 +76592,60 @@ Hồi quy mới và ABI ở `.maturin/convergence-acceptance/attempt-015/`.
 fixture đã giữ. Sau khi kiểm 174 tiến trình host, thu hồi
 147.632.128 byte và 6.592 inodes. Cần cài sạch role cho lượt
 sau. [Biên nhận mới](../docs/upgrades/convergence-local-followup-receipt.json)
+
+#### D · Native Event đầy đủ, valuation V2 và các điều khoản hội tụ
+
+**PASS_SCOPED · CPython 3.12 Linux.** Chạy đủ 1.173 ID Native
+Event theo 33 shard. Lượt đầu có 1.160 PASS, hai lỗi setup thư mục
+cha của pytest, chín lỗi fixture và hai ID skip từ trước. Giữ toàn
+bộ kết quả đầu. Hai ca setup chạy lại đạt. Fixture dùng cấu hình
+account và execution hợp lệ cùng window reactive đúng kiểu. Hai ca
+từng skip được kích hoạt để kiểm parity Rust với replay trên tape
+có 15 fill và việc chọn Python khi probe API 0.2. So lifecycle theo
+dòng audit và dùng dung sai số học tuyệt đối 10⁻¹² của hợp đồng
+parity. Commit `0422ea3` chốt ba fixture. Sổ theo từng NodeID có
+1.173 PASS sau khi ghép các lượt chạy lại. Ứng viên `7ff1891`
+chạy lại cả 33 shard và đạt 1.173/1.173 trực tiếp.
+
+**PASS_SCOPED · Valuation V2.** Nguồn `7ff1891` đối chiếu toàn
+bộ tuple request gốc theo thứ tự admission và audit của native owner.
+Reader chỉ giảm observations đã giữ sau finalize, gồm đọc trực tiếp,
+cold restore, bản sao và mark đến muộn. Fixture giữ NAV
+`[100, 120, 108, 90, 110, 110]` và drawdown 25%. Thiếu binding,
+horizon, grid hoặc posting marks trả mã lỗi. V2 còn yêu cầu zero
+native capital-flow rows. Q121 giữ hợp đồng cash và checkpoint,
+OMA giữ valuation và RI đọc nguồn native đã xác minh. Rà overlap
+theo hai module thay đổi và binding V2 tại ba tip `95d4679`,
+`3000958` và `26aaa56`. Kiểm V1, V2, membership, late receipt và
+feedback trên cùng danh sách 1.634 ID source, wheel direct và wheel
+dựng lại từ sdist. Hai wheel trùng byte. Xác minh lại 843 member và
+ELF/ABI 0.4 từ hai thư mục cài độc lập.
+
+| Owner | Bằng chứng local mới | Điều kiện còn mở |
+| --- | --- | --- |
+| Q121/APF | `Q121:T20` đi qua public fill replay. Một account xử lý tám event khi lịch chuyển từ 8h sang 1h. Bốn posting đúng oracle và NAV public 1.000,9. `Q121:API-04` kiểm 16 ca archive, gồm đường dẫn, symlink, định dạng và positive control. | 16.7–16.8 giữ các clause ngoài witness đã ghim. R05 giữ `INCONCLUSIVE` đến khi có comparator cùng work và counters gốc hoặc disposition đúng guide. |
+| RI/custodian | Hai đường A01 synthetic cho fill 2.000 và phí 0,80. A06 static và prepared có cùng notional 250, funding 2,50 và native request. Đối chứng 30m tách chữ ký. Trên `7ff1891` đạt thêm 510 ca wheel direct, gồm 11 imported cash, và 130 ca archive source riêng. | INT-02 Original cần nguồn đúng hash và lineage A01/A04/A06 từ custodian hoặc disposition đúng guide. 29 signoff, signed cash gốc, RI-F và RI-10 production giữ gate riêng. |
+| OMA/profile owners | Fixed facts V2 ở phạm vi trên và fixture WFO 180 bar giữ 84 đối chiếu trace của Modes 1/4/5. Work counters khớp lần gốc. | Full BAR1M cần producer, clock, feedback và dòng vốn có authority. WFO đại diện, Nautilus, Original, exact venue và signed RI/APF cash theo sổ 23 ID của 10 nhóm. |
+
+**Restore và rollback.** Hai role của `7ff1891` mỗi role khôi
+phục 16 packet Q121 và một OMA seeded. Rebuilt thêm slot mới và
+đối chứng từ chối legacy root. Cặp `/147` khôi phục bốn packet
+khi rollback. Cả 14 lệnh trả exit 0. Rà độc lập xác nhận chi tiết
+fixture, source binding, parity và phạm vi V1/V2. Tài liệu nêu thứ
+tự kiểm posting mark trước gate capital của V2.
+
+[Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide RI V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Bàn giao RI V1.2](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md) ·
+[Biên nhận và trạng thái tiền CI](../docs/upgrades/convergence-v2-pre-ci-receipt.json)
+
+**Cổng local và cleanup.** Chín source gate, 30 ca P0, 17 ca
+closure, score/RSS và hai phép Rust smoke đã đạt. Mỗi build và
+runtime dùng một worker theo admission, với ít nhất 5 GiB và
+10.000 inode dự phòng. Ba subagent chia scope theo owner và rà
+độc lập trước khi dùng chung lượt runtime. Các biên nhận ghi nguồn,
+test, wheel, log, fixture và checkpoint đã giữ. Scratch core/cài
+đặt thu hồi 149.807.104 byte và 6.652 inode. Cổng E chờ disposition
+có thẩm quyền và phê duyệt riêng cho SHA/tree của hai workflow.
+[Owner trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)

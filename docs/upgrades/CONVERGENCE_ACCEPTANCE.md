@@ -320,6 +320,36 @@ adapter V1. Full BAR1M producer, stream fixed-fact V2, representative
 WFO, signed Original và scope ATM-10 rộng giữ đúng cổng.
 [Biên nhận từng tuple và cleanup](convergence-local-followup-receipt.json)
 
+### Checkpoint local trên `7ff1891`
+
+Core direct và core dựng lại từ sdist có cùng SHA-256 `71c2d442`.
+Cả hai bộ cài sạch kiểm 843 thành phần source, API 0.4 và ELF
+`86c16a4`. Ba vai trò source, direct và rebuilt đạt cùng 1.634
+ID. Lượt Native Event riêng đạt 1.173 ID theo 33 shard trên source
+cùng native đã cài. P0 đạt 30 ca, closure với backend Rust đạt
+17 ca, chín source gate đạt, cả score RSS và hai ca Rust smoke
+25.000 bar đạt. Tập 1.000 bar × 25 có final equity giống nhau.
+Score đạt 2,21 giây và 222,4 MiB RSS, audit đạt 3,25 giây và
+226,4 MiB RSS. [Biên nhận artifact và Native Gate local](convergence-v2-pre-ci-receipt.json)
+
+Q121 T20 trên public fill replay khớp bốn posting funding và NAV
+1.000,9. API-04 đạt 16 ca trên wheel direct cuối, gồm định dạng,
+symlink, đường dẫn và positive control. RI có A01/A06 synthetic
+với oracle literal trên source và wheel trước, đúng phạm vi kỹ
+thuật. Lượt RI trên ứng viên cuối đạt 510 ca installed và 130 ca
+archive source riêng. Lượt installed gồm 11 ca imported cash.
+Mỗi wheel hiện tại qua 16 packet Q121 và một ca OMA seeded từ
+cold restore. Rebuilt qua slot mới và từ chối legacy root.
+Rollback `/147` khôi phục bốn packet. [Biên nhận theo từng owner](convergence-v2-pre-ci-receipt.json)
+
+OMA đọc valuation sau finalize từ chính tuple request native đã
+admit. Ca cold restore giữ drawdown 25%, ca mark đến muộn giữ null
+trên grid cũ. WFO 180 bar giữ 84 trace và work counters trên
+Modes 1/4/5. Đây là workload synthetic đã đăng ký cho SDK-05/13
+và VAL-07. Full BAR1M, dòng vốn V2, dữ liệu đại diện và comparator
+Nautilus tiếp tục theo authority trong sổ. [Hợp đồng fixed facts](oma/bar1m_resolution_plan_schema.md) ·
+[Biên nhận WFO và cleanup](convergence-v2-pre-ci-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

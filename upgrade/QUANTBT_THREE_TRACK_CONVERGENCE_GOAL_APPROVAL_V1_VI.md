@@ -138,6 +138,15 @@ ca trên mỗi role, thêm phép so trace V3 10.000 bar source.
 trên cặp predecessor. Lượt Native Event đầy đủ sau sửa và
 các owner exit vẫn theo checklist. [Biên nhận mới](../docs/upgrades/convergence-local-followup-receipt.json)
 
+`7ff1891` có hai wheel trùng byte, 1.634 ca trên mỗi role và
+1.173 ID Native Event trên source với native đã cài. P0, closure,
+API-04, hai smoke và cổng score/RSS đều đạt ở local CPython 3.12.
+Restore/rollback đạt 14 lệnh. Q121 T20 và OMA fixed-fact V2 cùng
+workload Modes 1/4/5 có chứng cứ phạm vi chính xác. Các điều kiện
+Original, R05, signed owner và đường chạy đầy đủ giữ gate trước E theo sổ.
+[Biên nhận ứng viên local](../docs/upgrades/convergence-v2-pre-ci-receipt.json) ·
+[Quyết định còn mở theo owner](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.

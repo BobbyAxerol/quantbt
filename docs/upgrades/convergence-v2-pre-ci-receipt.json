@@ -1,0 +1,283 @@
+{
+  "artifact": {
+    "core": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "71c2d44215ce356846ae81f0d10516b466fd3999e1c6438d8028db0ea72e62ca",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "e0b2b2a97a7ab9373882dc06fca6f9a6062a4e1896a62fc8a1fb2129c513b06b",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "71c2d44215ce356846ae81f0d10516b466fd3999e1c6438d8028db0ea72e62ca"
+    },
+    "members": 843,
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "86c16a4a0a1fa79d5f016e15217c4756a2530d0f5ef1eca021de2998f388f05f",
+      "sha256": "3c775daee5b2489064e524c1282c943a5bfefe03db4ed1b56c15f56eea30a04b",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    },
+    "roles": {
+      "direct": {
+        "bytes": 8230,
+        "path": ".maturin/convergence-acceptance/attempt-020/abi-direct.json",
+        "sha256": "cb8ca900dc9ce9e415734a377d0ea53ce4dcb37c0455695cfdc4e3cc84e385ca"
+      },
+      "rebuilt": {
+        "bytes": 8233,
+        "path": ".maturin/convergence-acceptance/attempt-020/abi-rebuilt.json",
+        "sha256": "20ee72ac4b52acbd476a7d6aaaee08b2a9e63dd4e2b6ee01633ee68c0a66da23"
+      }
+    },
+    "unchanged_rust_and_contracts_from": "ab8a40c34cd91bc8094f852ff51d604d777a0efb"
+  },
+  "candidate": {
+    "platform": "Linux CPython 3.12.13",
+    "refs": {
+      "oma": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "q121": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "ri": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4"
+    },
+    "sha": "7ff18910bd37dd7d34353a461f3a3d627f86c057",
+    "tree": "f071abb5093c4ad458da49e9d53dfc2f36f60c63"
+  },
+  "ci": {
+    "hosted_runs": 0,
+    "python_matrix": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "status": "PENDING_REQUIRED_OWNER_DISPOSITIONS_AND_SEPARATE_USER_APPROVAL",
+    "workflows": [
+      "CI",
+      "Native Event API 0.4 Gate"
+    ]
+  },
+  "cleanup": {
+    "attempt_016": {
+      "bytes": 25679,
+      "path": ".maturin/convergence-acceptance/attempt-016/cleanup-receipt.json",
+      "sha256": "6a66dbdc17bb6b327f60ac860b6ff7cc0fb2544075c883511bc61f0d91fd914c"
+    },
+    "attempt_020": {
+      "bytes": 245985,
+      "path": ".maturin/convergence-acceptance/attempt-020/cleanup-receipt.json",
+      "sha256": "7ee4a01a5510357b0ff93ca80385e5be649a045e4b992bfa65050a11fcb52f48"
+    },
+    "attempt_023": {
+      "bytes": 22161,
+      "path": ".maturin/convergence-acceptance/attempt-023/cleanup-receipt.json",
+      "sha256": "2475802ab71820bbd2f5f6578e6ea3b714de9f52fbcd595ab838399dfecbe372"
+    },
+    "attempt_024": {
+      "bytes": 20726,
+      "path": ".maturin/convergence-acceptance/attempt-024/cleanup-receipt.json",
+      "sha256": "3c3db96a57af1f263d7b5628a61f86ad48d0ea9343e589b5f1a455eded4eac81"
+    },
+    "oma_wfo": {
+      "bytes": 188082,
+      "path": ".maturin/convergence-acceptance/attempt-018/wfo-7ff18910bd37/retained/cleanup-receipt.json",
+      "sha256": "332a04e5e24acf72d0ee89a6fbc516ae93a4b62e917e25abfa601406dbba78c9"
+    },
+    "q121_T20": {
+      "bytes": 660,
+      "path": ".maturin/convergence-acceptance/attempt-022/t20-cleanup-receipt.json",
+      "sha256": "76960fa53d6c35564ba84111b89d665ce220e85e1a6355080c2ac9ddc3e9b96f"
+    },
+    "q121_api04": {
+      "bytes": 675,
+      "path": ".maturin/convergence-acceptance/attempt-017/api04-cleanup-receipt.json",
+      "sha256": "105e5694c24a8cc90b82266fc3e27a9b53f73cf3fca59ba6b39427e43c0223fa"
+    },
+    "ri_int02_and_restore": "Cleanup is in the pinned RI technical and restore receipts."
+  },
+  "oma": {
+    "fixed_fact_valuation": "PASS_SCOPED_FINALIZED_ZERO_MOVEMENT_V2",
+    "frozen_wfo": {
+      "bytes": 9640,
+      "path": ".maturin/convergence-acceptance/attempt-018/wfo-7ff18910bd37/retained/execution-seal.json",
+      "sha256": "9459810466e45ed9b42885d4d704aeafe32467023dbfcb4e8ad92fd0e1a031eb"
+    },
+    "open_authority_ids": 23,
+    "open_owner_groups": 10
+  },
+  "q121": {
+    "API_04": {
+      "cases": 16,
+      "evidence": [
+        {
+          "bytes": 2546,
+          "path": ".maturin/convergence-acceptance/attempt-023/api04.xml",
+          "sha256": "066523a1060580f572aca332610f4ee3ca753ffba18ade75cb0b84f57a9fff0b"
+        },
+        {
+          "bytes": 99,
+          "path": ".maturin/convergence-acceptance/attempt-023/api04.log",
+          "sha256": "fe7d42fa4595ec28138d47b584be346fb0d7ce12eef6744104232a5c89ef0f4b"
+        },
+        {
+          "bytes": 751,
+          "path": ".maturin/convergence-acceptance/attempt-023/api04.exit.json",
+          "sha256": "82f078abcd7b9d71d07dba77f44697151a87076d0c554678269dcd99976846cb"
+        }
+      ]
+    },
+    "T20": {
+      "bytes": 1874,
+      "path": ".maturin/convergence-acceptance/attempt-022/t20-qualification.json",
+      "sha256": "9eadb901762af0dccbe76a3aaae93e8ea6539d65e4931af0053f482a6e727c31"
+    },
+    "r05": "INCONCLUSIVE_ORIGINAL_MATCHED_ACTUAL_WORK_COUNTERS_OR_SIGNED_DISPOSITION_REQUIRED",
+    "remaining": "Phase 16.7–16.8 by clause and profile per owner ledger."
+  },
+  "ri": {
+    "affected_rerun": {
+      "archive": {
+        "case_ids": {
+          "bytes": 15751,
+          "path": ".maturin/convergence-acceptance/attempt-025/archive-case-ids.json",
+          "sha256": "beb70d8f0b2cf869d351248b3cc1be91b9e9ae1a8811e1618144a17eb7f9b5e9"
+        },
+        "cases": 130,
+        "junit": {
+          "bytes": 20934,
+          "path": ".maturin/convergence-acceptance/attempt-025/archive.xml",
+          "sha256": "c59d6a61262f6ba2beb9cfaa8ba88d4546120f94b5e6ac246ea696e801f8ea8f"
+        },
+        "report": {
+          "bytes": 2233,
+          "path": ".maturin/convergence-acceptance/attempt-025/archive.exit.json",
+          "sha256": "97a21126cbd89df0b89d00ed9c15969a93b5bbf55406c974b791159738d5b631"
+        }
+      },
+      "installed": {
+        "case_ids": {
+          "bytes": 64047,
+          "path": ".maturin/convergence-acceptance/attempt-025/installed-case-ids.json",
+          "sha256": "0f6b00cd88ddacf62cbd4b2d35d12ea2a7aeaa89b051797c38f762190bfe93ff"
+        },
+        "cases": 510,
+        "junit": {
+          "bytes": 83961,
+          "path": ".maturin/convergence-acceptance/attempt-025/installed.xml",
+          "sha256": "d5a99e70822aa079cdcb90d22f3137235ebba908bf22ac3adc2e213868909ab6"
+        },
+        "report": {
+          "bytes": 2252,
+          "path": ".maturin/convergence-acceptance/attempt-025/installed.exit.json",
+          "sha256": "008690117511a0d4643428390144f22a99ac86443f4062203e3ecd7cbef4f8b4"
+        }
+      }
+    },
+    "affected_rerun_seal": {
+      "bytes": 4521,
+      "path": ".maturin/convergence-acceptance/attempt-025/ri-narrow-completion.json",
+      "sha256": "e0de0cda136f19210121fe6222249c581250f5a34332104d86962ad0847d0068"
+    },
+    "exact_ci_result_signoffs": [
+      1,
+      11,
+      12,
+      19,
+      27,
+      28,
+      29
+    ],
+    "final_signoffs_open": 29,
+    "original_int02": "OPEN_ORIGINAL_AUTHORITY",
+    "ri_f_looks": 0,
+    "ri_f_outcomes": 0,
+    "synthetic_int02": {
+      "bytes": 6637,
+      "path": ".maturin/convergence-acceptance/attempt-019/ri-int02-runtime-summary.json",
+      "sha256": "d2fd39a115391ac0c075e45719dcb2483a5ba17ee537be32a0347f3947796a52"
+    }
+  },
+  "schema": "quantbt.convergence.pre-ci-current-artifact.v1",
+  "source_of_owner_conditions": {
+    "bytes": 488656,
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+  },
+  "status": "PASS_SCOPED_LOCAL_TECHNICAL_OWNER_EXITS_OPEN",
+  "test_outcomes": {
+    "native_closure": {
+      "cases": 17,
+      "evidence": [
+        {
+          "bytes": 2920,
+          "path": ".maturin/convergence-acceptance/attempt-023/closure.xml",
+          "sha256": "2eead1c5e96281529a223f8da5f91ba91f00a69ac78015d96fc9cf6b2ebefba8"
+        },
+        {
+          "bytes": 700,
+          "path": ".maturin/convergence-acceptance/attempt-023/closure.log",
+          "sha256": "0c5f196fa1d496edc21d8a29bde4382627f30857afca620ef8fd349778496a98"
+        },
+        {
+          "bytes": 1127,
+          "path": ".maturin/convergence-acceptance/attempt-023/closure.exit.json",
+          "sha256": "067c5e1c2e785506c72f523ea09c3e6bfbe70748c3746c7b045f02ef1abadb6b"
+        }
+      ]
+    },
+    "native_fixture_progress": {
+      "bytes": 21998,
+      "path": ".maturin/convergence-acceptance/attempt-016/qualification.json",
+      "sha256": "670fb8d7246ee2684cc240f08a9d5dc3ecea501caf311c53c49073d8b7f020a7"
+    },
+    "native_full": {
+      "bytes": 8002,
+      "path": ".maturin/convergence-acceptance/attempt-024/qualification.json",
+      "sha256": "5f9943555b3ac7390008978a24bb8e472499ed06e398f381261ea3fe67135a1f"
+    },
+    "native_p0": {
+      "cases": 30,
+      "evidence": [
+        {
+          "bytes": 5194,
+          "path": ".maturin/convergence-acceptance/attempt-023/p0.xml",
+          "sha256": "29ce7d4306ed240754672bcba5282e1c41c1b1f159a5ddf886a1f4bc6e50dda7"
+        },
+        {
+          "bytes": 651,
+          "path": ".maturin/convergence-acceptance/attempt-023/p0.log",
+          "sha256": "3877df260edd41238eff9eaea303809bb5bb5800d10b1bdb2d49010b903a7b28"
+        },
+        {
+          "bytes": 1283,
+          "path": ".maturin/convergence-acceptance/attempt-023/p0.exit.json",
+          "sha256": "4f485ef62c97d71b81438be585b6a1e54172edde844c226ebd6c20db6e424f44"
+        }
+      ]
+    },
+    "restore_rollback": {
+      "bytes": 2772,
+      "path": ".maturin/convergence-acceptance/attempt-021/restore-completion.json",
+      "sha256": "e713aca24ca07f9d3de1cc36407177c5eec4d9d776d4a4a6bb21edc37092c319"
+    },
+    "rust_reactive_smoke": {
+      "bytes": 963,
+      "path": ".maturin/convergence-acceptance/attempt-023/reactive_session_r1_rust.json",
+      "sha256": "fa88a5e7f3e4c09fc14541183853e4b1c676318d099b9614cbc869526d7d9287"
+    },
+    "score_rss": {
+      "gate": {
+        "bytes": 91,
+        "path": ".maturin/convergence-acceptance/attempt-023/phase45b-gate.json",
+        "sha256": "94eea0ec9d0ea67a7ca468581c6bfc2b95fa9f8626327723337226bb7b4b96a7"
+      },
+      "result": {
+        "bytes": 573,
+        "path": ".maturin/convergence-acceptance/attempt-023/phase45b-score-rss.json",
+        "sha256": "7ea7841cbaaddb907ee467545749847957cddecf3ded74c2c2b2ca40eaf35ed3"
+      }
+    },
+    "selected": {
+      "bytes": 1823,
+      "path": ".maturin/convergence-acceptance/attempt-020/selected-regression-receipt.json",
+      "sha256": "670b7fc3896023555ff8e568c334f9ba6597d59564f6d775bd8ad57759526a53"
+    },
+    "source_gates": {
+      "bytes": 351,
+      "path": ".maturin/convergence-acceptance/attempt-023/source-gates.log",
+      "sha256": "4ce9f4396167bb56dd6b7bdff823c63fc9c1458f2612e75c4a121cddac5c0597"
+    }
+  }
+}
