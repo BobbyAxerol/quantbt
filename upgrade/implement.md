@@ -77121,3 +77121,16 @@ Budget một worker, 250 giây, 512 MiB RSS, 32 MiB scratch,
 Đo cuối toàn gói 535.638.016 byte dưới trần 536.870.912 byte.
 Cleanup kiểm 560 hash và thu hồi 6.582.272 byte, 859 inode.
 [Biên nhận A106](../docs/upgrades/ri/convergence-exact-installed-partition-receipt.json)
+
+
+#### D · Q121 đối chiếu tĩnh FS-A01/02 và R05
+
+Ghim biên nhận lịch sử của hai lượt Mode 4 off/active,
+7.168 đề xuất và 462 observer task tăng thêm ở active.
+Thời gian thân chương trình 319,662/366,730 giây chỉ mô
+tả hai workload đã đo. Off giữ FAIL post-return và hồ sơ
+cold đã đạt trên reader lịch sử. 119/640 input Python và
+259/463 input Rust khác hash so với A090. Phạm vi chứng cứ
+giữ artifact của lượt gốc. R05 giữ `INCONCLUSIVE`.
+Đối chiếu tĩnh, 0 lượt account/optimizer và scratch rỗng.
+[Receipt FS-A01/02](../docs/upgrades/q121-16/convergence-historical-mode4-pair-receipt.json)

@@ -984,6 +984,24 @@ CPython 3.12, fixture tổng hợp và đúng ELF. Original,
 signed cash/FX thực và 29 signoff vẫn theo hồ sơ owner.
 [Biên nhận phân vùng RI](ri/convergence-exact-installed-partition-receipt.json)
 
+### Q121 FS-A01/02 · Đối chiếu cặp Mode 4 lịch sử
+
+Đã ghim biên nhận đầy đủ của hai lượt public Mode 4, mỗi
+lượt 28 fold và 128 đề xuất một fold. Có 7.168 đề xuất
+trong hai lượt. Thời gian thân chương trình ghi 319,662
+giây off và 366,730 giây active. Active thực thi thêm 462
+observer task. Nhánh off giữ `FAIL_RETAINED` sau khi trả
+kết quả. Dữ liệu đã lưu qua đọc lạnh trên cặp artifact
+lịch sử, với core reader `8eeb1d3f`.
+
+Ghi FS-A01 về sự tồn tại của cặp và số work đã đo. Ghi
+FS-A02 ở phạm vi chi phí mô tả của hai workload khác
+nhau. Source hiện hành có 119/640 file Python và 259/463
+file Rust khác hash, gồm endpoint, walkforward, telemetry
+và meta runtime. Chứng cứ giữ đúng artifact của lượt đo.
+R05 `INCONCLUSIVE` vì thiếu bộ đếm comparator cùng work.
+[Biên nhận áp dụng lịch sử](q121-16/convergence-historical-mode4-pair-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
