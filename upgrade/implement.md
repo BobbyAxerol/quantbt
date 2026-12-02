@@ -77147,3 +77147,17 @@ thu hồi 12.288 byte và 3 inode. Helper cũ ghi kích thước
 thư mục A104 ở một trường; đo trực tiếp lane A107 90.112
 byte, tổng gói 535.728.128 byte. Biên nhận gốc được giữ.
 [Biên nhận A107](../docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json)
+
+
+#### D · A108 đọc lại artifact và đường lưu bằng chứng CI
+
+A108 đối chiếu 843 file lõi ở source, direct wheel, sdist-built
+wheel và hai site đã cài. Kiểm RECORD, ELF, 14 pin Rust thay đổi
+và đủ nội dung sdist. Ghim `74afa05` runtime và `1d91f89`
+tree tài liệu đã kiểm. Hai workflow có tổng sáu job Python.
+Action lưu archive artifact chạy ở `workflow_dispatch`.
+Pin workflow và hai snapshot remote-tracking chỉ được đọc
+tại local. E vẫn cần đủ disposition và phê duyệt riêng.
+Kiểm tĩnh, inventory scratch rỗng. Hai lần dừng do giả định
+kiểu trường trong verifier được giữ cùng receipt đã sửa.
+[Receipt A108](../docs/upgrades/convergence-ci-input-binding-receipt.json)

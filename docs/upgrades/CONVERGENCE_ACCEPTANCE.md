@@ -1016,6 +1016,26 @@ A104 do tái sử dụng helper. Đo trực tiếp A107 là 90.112
 byte, tổng gói 535.728.128 byte dưới trần 512 MiB.
 [Receipt R121-07](q121-16/convergence-r12107-liquidation-reset-receipt.json)
 
+### A108 · Xác minh lại đầu vào artifact và workflow
+
+A108 đọc lại từng RECORD của ba wheel, 843 file lõi trong
+mỗi bản cài, hai file native runtime mỗi bản và ELF.
+Sdist có 848 file đầu vào trùng byte nguồn và bảy file
+metadata sinh lúc build. So `74afa05` với `1d91f89` chỉ thấy
+thay đổi tài liệu. Bản đọc lại ghim artifact A090, tree runtime
+và tree đã kiểm. Hai lượt đầu của trình kiểm đọc sai kiểu
+trường `native_members` trong receipt. Bản sửa so đủ map
+path → hash của cả hai vai trò và cho kết quả đọc lại trùng byte.
+
+Hai workflow khai báo tổng cộng sáu job theo matrix
+CPython 3.11–3.13. Cả hai kiểm SHA checkout và dùng action
+lưu đúng artifact khi chạy `workflow_dispatch`. Hai snapshot
+`origin/main` và `origin/dev` cục bộ đều có khai báo dispatch.
+Lượt PR thông thường có thể dùng cho review và test bổ sung.
+Biên nhận artifact chứng nhận hiện được tạo ở lượt dispatch.
+Kiểm tĩnh, 0 build, 0 chạy runtime, 0 thao tác remote.
+[Receipt A108](convergence-ci-input-binding-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
@@ -1044,7 +1064,10 @@ Mỗi job giữ đúng core wheel, sdist, native wheel, SHA/tree đã
 checkout, Python và kết quả kiểm source/installed. Bước local
 đã qua hai layout và bốn đối chứng thiếu hoặc sai vết nguồn.
 Workflow CI chính tách hai suite capture chronology và giữ capture
-tổng hợp theo matrix. Release và publish cần các đường dẫn capture
-riêng khi tới gate phát hành. Chỉ push ref, mở draft PR hoặc khởi
-chạy CI sau phê duyệt riêng của người dùng.
+tổng hợp theo matrix. Chứng nhận dùng lượt dispatch có archive
+đúng SHA và tree. Nếu không dispatch được, ghi tình trạng và
+giải quyết đường giữ artifact trước khi đóng cổng. Release và
+publish cần các đường dẫn capture riêng khi tới gate phát hành.
+Chỉ push ref, mở draft PR hoặc khởi chạy CI sau phê duyệt riêng
+của người dùng.
 [Điều kiện và hồ sơ cần giữ](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

@@ -1,0 +1,188 @@
+{
+  "artifacts": {
+    "changed_native_build_input_count": 14,
+    "core_build_receipt": {
+      "bytes": 99246,
+      "path": ".maturin/convergence-acceptance/attempt-090/core-artifacts.json",
+      "sha256": "f0573ec25b8102bbacf98de763a6499e733e130d5575261bf5aa6d00701d74b8"
+    },
+    "local_python": "CPython 3.12",
+    "native_build_admission": {
+      "bytes": 1272,
+      "path": ".maturin/convergence-acceptance/attempt-090/native-build-admission.json",
+      "sha256": "d61c01b0085f32674bf1737b641c2ee5d93959cf50bcad8a4cf3d9d40748ee7c"
+    },
+    "native_build_result": {
+      "bytes": 932,
+      "path": ".maturin/convergence-acceptance/attempt-090/native-build.exit.json",
+      "sha256": "efa3686f2a87016171b331642b50b33044877ec40276c0ffc722c7829b0d0717"
+    },
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "native_wheel": {
+      "bytes": 7962315,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+    },
+    "native_wheel_record_payload": 6,
+    "package_qualification": {
+      "bytes": 2253,
+      "path": ".maturin/convergence-acceptance/attempt-090/package-qualification.json",
+      "sha256": "ec439a3d67dbb29c976381417a002a27306b6b2ba2e884afc4581526b0c32483"
+    },
+    "roles": {
+      "direct": {
+        "abi_receipt": {
+          "bytes": 8230,
+          "path": ".maturin/convergence-acceptance/attempt-090/abi-direct.json",
+          "sha256": "c63b6bb3d89627bc086c69357883518a4c24b4da44114c93fc92c85e21e0fa14"
+        },
+        "install_receipt": {
+          "bytes": 673,
+          "path": ".maturin/convergence-acceptance/attempt-090/install-direct.json",
+          "sha256": "c4538b82b5ec126287e94ea95c8476b16e02d4e6ecf695eb6e18e6c7b201cbfe"
+        },
+        "installed_core_sources": 843,
+        "installed_native_members": 2,
+        "wheel": {
+          "bytes": 2643624,
+          "path": ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+        },
+        "wheel_record_payload": 848
+      },
+      "rebuilt": {
+        "abi_receipt": {
+          "bytes": 8233,
+          "path": ".maturin/convergence-acceptance/attempt-090/abi-rebuilt.json",
+          "sha256": "2ccc7ea5db917f993751bf9a3ee9ef49655769b9c5f09b640e4f27fcad7a01a2"
+        },
+        "install_receipt": {
+          "bytes": 675,
+          "path": ".maturin/convergence-acceptance/attempt-090/install-rebuilt.json",
+          "sha256": "3e8df07575ab4f8195c389faeae6b23e04b7e407988373113972b7fcfeeb07a2"
+        },
+        "installed_core_sources": 843,
+        "installed_native_members": 2,
+        "wheel": {
+          "bytes": 2643624,
+          "path": ".maturin/convergence-acceptance/attempt-090/retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+        },
+        "wheel_record_payload": 848
+      }
+    },
+    "sdist": {
+      "bytes": 2225481,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156"
+    },
+    "sdist_payload": {
+      "files": 855,
+      "generated_metadata_files": 7,
+      "verified_repo_input_files": 848
+    }
+  },
+  "checked_repository_head": "1d91f890f866e533ab2decfd96e969e65905731b",
+  "checked_repository_tree": "aa9be5977cf16c3f324cf2e0c195ba2d2b78551a",
+  "docs_only_paths": [
+    "docs/upgrades/CONVERGENCE_ACCEPTANCE.md",
+    "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+    "docs/upgrades/oma/convergence-empty-carry-episode-boundary.json",
+    "docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json",
+    "docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json",
+    "docs/upgrades/q121-16/convergence-current-rc10-composition-receipt.json",
+    "docs/upgrades/q121-16/convergence-historical-mode4-pair-receipt.json",
+    "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json",
+    "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "docs/upgrades/q121-16/convergence_current_resource_receipt.json",
+    "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+    "docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json",
+    "docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json",
+    "docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json",
+    "docs/upgrades/ri/convergence-v11-01-readback-receipt.json",
+    "upgrade/implement.md"
+  ],
+  "runtime_candidate": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.local_ci_input_binding.v1",
+  "status": "VERIFIED_LOCAL_INPUT_IDENTITY_HOSTED_GATES_OPEN",
+  "verification": {
+    "new_builds": 0,
+    "new_runtime_executions": 0,
+    "preserved_handling_errors": [
+      {
+        "bytes": 12318,
+        "path": ".maturin/convergence-acceptance/attempt-108/verify_candidate_failed.py",
+        "sha256": "bec40407376340717197e0911073cb57afea449197beb7ef40bca2064c082e94"
+      },
+      {
+        "bytes": 12556,
+        "path": ".maturin/convergence-acceptance/attempt-108/verify_candidate_v2.py",
+        "sha256": "aff4e90b406ec9d4fd3b505203d0548e12958eddad4998f65b9d251f9e73c77b"
+      },
+      {
+        "bytes": 457,
+        "path": ".maturin/convergence-acceptance/attempt-108/first-check-note.txt",
+        "sha256": "2a793749d28f09b860cb7926d1d926fbb9f422f8041b42a6ce81583361093e1d"
+      }
+    ],
+    "remote_operations": 0,
+    "repeat_output_byte_equal": true,
+    "scratch": [],
+    "verifier": {
+      "bytes": 12474,
+      "path": ".maturin/convergence-acceptance/attempt-108/verify_candidate.py",
+      "sha256": "a45a3862825f4d1c59492434376d9c4a7f76204ff2c3215772b2b873cf9d1b99"
+    }
+  },
+  "workflows": {
+    "cached_local_ref_snapshots": {
+      "refs/remotes/origin/dev": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "refs/remotes/origin/main": "d0e6bf8b0290993fcdd0ab1ef2e4c7aa003457a8"
+    },
+    "definitions": {
+      "ci.yml": {
+        "certification_custody_event": "workflow_dispatch",
+        "definition": {
+          "bytes": 6466,
+          "path": ".github/workflows/ci.yml",
+          "sha256": "269a6f1c7df91c16d3c6eaff92cd95668def1479da43965a2dc8a54136f36028"
+        },
+        "job_id": "package",
+        "name": "CI",
+        "python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "retained_archive_template": "quantbt-ci-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}",
+        "staged_native": "separate"
+      },
+      "native.yml": {
+        "certification_custody_event": "workflow_dispatch",
+        "definition": {
+          "bytes": 7950,
+          "path": ".github/workflows/native.yml",
+          "sha256": "2141c192296a2b8d537a32aba62f1bdfb4ba2a080363a5532c215c31488650b8"
+        },
+        "job_id": "native-event-api-04",
+        "name": "Native Event API 0.4 Gate",
+        "python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "retained_archive_template": "quantbt-native-event-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}",
+        "staged_native": "included"
+      }
+    },
+    "expected_matrix_jobs": 6,
+    "hosted_run_ids": [],
+    "open_remote_approval": true,
+    "retention_action": {
+      "bytes": 3106,
+      "path": ".github/actions/retain-ci-gate-evidence/action.yml",
+      "sha256": "347ee1108518af013f5ad3c1fe5384987c0ba4a3c00481e57e4f12d691e889ca"
+    }
+  }
+}
