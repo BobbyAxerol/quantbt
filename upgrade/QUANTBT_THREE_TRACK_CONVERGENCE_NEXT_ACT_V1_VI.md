@@ -865,6 +865,25 @@ cần tối thiểu 762.545.091 byte trước dependencies và log. Headroom
 trên dự phòng 5 GiB của workspace lúc rà khoảng 470 MB. C2 cần
 thêm dung lượng hoặc một cặp wheel/site đúng pin và có quyền sử dụng.
 
+A187 đo thêm danh mục sáu dependency còn thiếu theo `uv.lock`.
+Tổng archive chính xác là 237.699.207 byte. Danh mục ZIP dự báo
+758.992.896 byte file block khi cài, gộp thành tối thiểu 996.692.103
+byte trước staging, log và thư mục.
+Số trống lúc chốt C1.3 là 5.721.239.552 byte, dư 352.530.432 byte
+trên sàn 5 GiB. Danh mục đang xem xét gồm 26 Cargo test executable
+có thể relink của A043 và bốn consumer site cũ A060/A070, tổng
+585.396.224 byte theo hardlink. Ngay cả khi toàn bộ danh mục này
+đủ điều kiện dọn, forecast vẫn thiếu 58.765.447 byte trước staging.
+Các đường dẫn vẫn được giữ theo custody hiện hành.
+
+Runner đối chứng IOC đã qua kiểm cú pháp và ghim tape,
+wheel SHA, RECORD, import origin, lifecycle, thời điểm, phí và cash.
+Lượt này chỉ đọc danh mục từ URL đã ghim, chưa tải wheel hay chạy
+Nautilus. Ghim forecast `22e36fd650c5c8446e451e4a4db506946242c2c3736643025ae8502aaf523463`
+và runner `2042b6402f10a0b2a15637a4b31dcf8976051043e06afa907c08e2b08cf15266`.
+[Wheel PyPI](https://pypi.org/project/nautilus_trader/1.230.0/#files) ·
+[Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
 ## Câu duyệt phần local
 
 > Tôi duyệt phần A của gói này, trần 640 MiB và tối đa
