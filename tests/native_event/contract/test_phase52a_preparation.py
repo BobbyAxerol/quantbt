@@ -37,7 +37,7 @@ def _inputs(*, funding=0.0, volume_scale=1.0):
         endpoint_mode="orders",
         input_mode="orders",
         requested_backend="python",
-        execution_contract_id="event_lifecycle_v3_next_open",
+        execution_contract_id="event_lifecycle_v2_next_bar_close",
         strategy_mode=StrategyMode.STATIC_COMMANDS,
         workload=WorkloadClass.STATIC_COMMAND_TAPE,
         profile=RunProfile.AUDIT,

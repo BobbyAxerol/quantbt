@@ -78205,3 +78205,22 @@ mỗi vai trò. Cleanup thu hồi 133.668.864 byte, giữ pin
 old/new và FAIL A150. Gate E cần phân loại selector
 V3-only và kiểm trên exact candidate theo release scope.
 [Biên nhận A150/A151](../docs/upgrades/q121-16/convergence-a150-a151-v3-retirement.json)
+
+#### D · A152 hồi quy theo phần thay đổi và hồ sơ trước CI
+
+Đã đối chiếu Q121 `95d4679`, RI `3000958`, OMA
+`26aaa56` với nhánh hội tụ. Chỉ Q121 chuyển clock fixture
+trong bốn module P0/52a, giữ oracle. Chạy với A151 core
+`06aa0eb` và A090 ELF, hai bản cài mới cùng artifact.
+37 ID mỗi vai trò (25/4/8), zero fail hoặc skip. Giữ
+Rust và đóng gói theo pin A151 vì inputs không đổi.
+Cleanup thu hồi 57.442.304 byte và giữ 206 file fixture.
+[Biên nhận A152](../docs/upgrades/convergence-a152-retirement-delta.json)
+
+Scope local đã kiểm gồm V4 Open/OCO mô phỏng, V2 theo
+invariant P0, RI V5/native target synthetic, OMA fixed
+facts và feedback. Chưa đưa C1.1 producer hoặc claim
+hiệu năng rộng vào đề xuất. V3-only còn phải phân loại
+cho CI, cùng disposition của Q121 performance, RI/data
+custodian và OMA/Endpoint. Không suy từ PASS scoped
+thành nghiệm thu toàn bộ ba guide. [Hồ sơ trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b1--phạm-vi-đề-xuất-trước-ci-sau-retire-v3)

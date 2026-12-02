@@ -2191,3 +2191,27 @@ raw, FAIL và dependency. Hosted CI và release còn gate
 riêng. Các selector V3 lịch sử sẽ được phân loại theo
 migration hoặc artifact gốc khi chốt CI.
 [Biên nhận A150/A151](q121-16/convergence-a150-a151-v3-retirement.json)
+
+### A152 · Hồi quy theo phần thay đổi sau retire V3
+
+Dùng lại core A151 `06aa0eb` và A090 ELF. Mỗi wheel đạt
+37 ID giống nhau, gồm 25 Q121, bốn RI và tám OMA.
+Chuyển bốn module P0/Phase 52a sang clock hiện hành
+cho các invariant accounting, trace, preparation và
+planning. Giữ assertion, clock lịch sử và các oracle
+đặc thù V3. RI chạy native event V5 và native target
+với fixture tổng hợp. OMA chạy retained valuation,
+late mark, feedback và checkpoint. A149B giữ cold
+evidence A134 trên tuple trước.
+
+Direct 14,16 giây, rebuilt 9,72 giây, RSS cao nhất
+242.324 KiB. JIT tắt cho oracle local, native Rust
+thực chạy. Giữ 103 file fixture mỗi vai trò trong
+archive giống từng byte. Reviewer RI đối chiếu riêng
+ID, nguồn tổng hợp, artifact và file hash. Cleanup thu
+hồi 57.442.304 byte
+và 2.200 inode. Phase 78 và architecture source đạt.
+Lượt này không dựng lại artifact và không tiêu ngân
+sách benchmark hoặc optimizer. Hai workflow và các
+chữ ký mandatory trước E giữ điều kiện theo plan.
+[Biên nhận A152](convergence-a152-retirement-delta.json)

@@ -1,0 +1,124 @@
+{
+  "architecture_check": "PASS",
+  "core_artifacts": {
+    ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1.tar.gz": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+    ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+  },
+  "core_builds": 0,
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-152/ADMISSION.md",
+      "sha256": "e569446a34f4a5c5276d94f4f902c1b5ba28b8f029232fc7e78f9f9a77247d39"
+    },
+    "architecture-check.log": {
+      "path": ".maturin/convergence-acceptance/attempt-152/architecture-check.log",
+      "sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344"
+    },
+    "artifacts.sha256": {
+      "path": ".maturin/convergence-acceptance/attempt-152/artifacts.sha256",
+      "sha256": "8d97ea2a06d5534948fd757f17d5b6e6c729e846045dca88d2ba1fec6d1b9f6f"
+    },
+    "census.json": {
+      "path": ".maturin/convergence-acceptance/attempt-152/census.json",
+      "sha256": "e08c56dc9b809ef4e669c2e24bbed6ab7d713f7af116cfaa2f8a6a2c6b93df0f"
+    },
+    "cleanup.json": {
+      "path": ".maturin/convergence-acceptance/attempt-152/cleanup.json",
+      "sha256": "d60a12428a6ae561049799ef156d186a33b71b233598d6bd4e64ca0f351510d2"
+    },
+    "direct-fixtures.zip": {
+      "path": ".maturin/convergence-acceptance/attempt-152/direct-fixtures.zip",
+      "sha256": "f53fa848e2ac71396c14c359cbe86c25793ba36f8b11967b576804dec87f6ebb"
+    },
+    "direct-origins.json": {
+      "path": ".maturin/convergence-acceptance/attempt-152/direct-origins.json",
+      "sha256": "472648749cdbb516beceaa3123d9c1d0291aa5f302c55b0baa933ace2c36107e"
+    },
+    "direct.time": {
+      "path": ".maturin/convergence-acceptance/attempt-152/direct.time",
+      "sha256": "b8eb3666053e3c79e0fb803277c25c26e9a4b1c301d36ef5ccdd8b81ea6d8b1c"
+    },
+    "direct.xml": {
+      "path": ".maturin/convergence-acceptance/attempt-152/direct.xml",
+      "sha256": "96d909a52c6678d2d8151557fcacbfa4824a2a1d123bf5ce9de60bc050319f0a"
+    },
+    "inputs.sha256": {
+      "path": ".maturin/convergence-acceptance/attempt-152/inputs.sha256",
+      "sha256": "cc4291fa746e1205938effb1646776cde21712771094ef2172fb2d5a9fe4c256"
+    },
+    "phase78-check.log": {
+      "path": ".maturin/convergence-acceptance/attempt-152/phase78-check.log",
+      "sha256": "1f772b957404d4cc6dc73faf1d2ea6125100dbe69590ef274ea9e62624e2d892"
+    },
+    "rebuilt-fixtures.zip": {
+      "path": ".maturin/convergence-acceptance/attempt-152/rebuilt-fixtures.zip",
+      "sha256": "f53fa848e2ac71396c14c359cbe86c25793ba36f8b11967b576804dec87f6ebb"
+    },
+    "rebuilt-origins.json": {
+      "path": ".maturin/convergence-acceptance/attempt-152/rebuilt-origins.json",
+      "sha256": "6e585d1a1fe7ddd272c262f04cdf4bdb2b1571b95df3b8ceea1c15c025b4d1b6"
+    },
+    "rebuilt.time": {
+      "path": ".maturin/convergence-acceptance/attempt-152/rebuilt.time",
+      "sha256": "22ed295e1278aed8777eaa2350c10a991fa188ce580b7af60d34209e5485d895"
+    },
+    "rebuilt.xml": {
+      "path": ".maturin/convergence-acceptance/attempt-152/rebuilt.xml",
+      "sha256": "14bd3cd047e0df71efaa6cc44358afbb05b931abd5b23774d330cc330d70d52a"
+    },
+    "run_delta.py": {
+      "path": ".maturin/convergence-acceptance/attempt-152/run_delta.py",
+      "sha256": "9983ac9faa0d9a601f1ef66de8b0a145c7bc41d87393fa8b1c5c9b35405e2927"
+    },
+    "selectors.txt": {
+      "path": ".maturin/convergence-acceptance/attempt-152/selectors.txt",
+      "sha256": "d6c8464673f5356470bd06d55047da8326c640354b53493af858278b17e9c20b"
+    }
+  },
+  "independent_review": {
+    "distinct_ids_per_role": 37,
+    "new_runs": 0,
+    "protected_lane_files": 27,
+    "raw_zip_bytes_each_uncompressed": 408270,
+    "raw_zip_sha256": "f53fa848e2ac71396c14c359cbe86c25793ba36f8b11967b576804dec87f6ebb",
+    "reviewed_host_processes": 173,
+    "reviewer_role": "RI acceptance subagent",
+    "ri_ids_per_role": 4,
+    "source_members_per_installed_role": 843,
+    "status": "PASS_SCOPED_READBACK"
+  },
+  "limits": {
+    "benchmark_runs": 0,
+    "c11_producer": false,
+    "hosted_ci": false,
+    "numba_jit_disabled_for_local_oracle": true,
+    "optuna_proposals": 0,
+    "original_data_reads": 0,
+    "release": false,
+    "ri_f_looks": 0
+  },
+  "native_builds": 0,
+  "native_elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "native_wheel": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "observed_cleanup": {
+    "free_bytes": 57442304,
+    "free_inodes": 2200
+  },
+  "phase78_check": "PASS",
+  "raw_files_per_role": {
+    "direct": 103,
+    "rebuilt": 103
+  },
+  "remaining_gate": "Current CI still selects positive V3 cases; review historical vs active roster and required signed dispositions before E.",
+  "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+  "same_test_ids": true,
+  "status": "PASS_SCOPED_RELEASE_DELTA",
+  "test_counts_per_role": {
+    "oma": 8,
+    "q121": 25,
+    "ri": 4
+  },
+  "tests_only_source_delta": true,
+  "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+}

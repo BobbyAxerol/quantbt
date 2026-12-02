@@ -17,7 +17,7 @@ from quantbt import (
     canonical_trace_fingerprint,
     compare_canonical_traces,
 )
-from quantbt.core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 
 
 def _market(periods: int = 12):
@@ -38,7 +38,7 @@ def _run(backend: str, commands):
             fee_rate=0.0005,
             report_level="audit",
             native_backend=backend,
-            execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN,
+            execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         )
     )
     return engine.run_order_commands(

@@ -94,6 +94,35 @@ hiện hành có cả archive, cleanup và phần owner còn mở.
 [Sổ owner của cả ba nhánh](../docs/upgrades/convergence-owner-evidence-join.json) ·
 [Đối chứng R05 có actual work](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md)
 
+### B1 · Phạm vi đề xuất trước CI sau retire V3
+
+**Trạng thái `LOCAL_DELTA_PASS / PRE_CI_OPEN`.** Dùng A151 gồm
+core `06aa0eb` / tree `89d2948` và A090 ELF. Các commit sau
+chỉ đổi fixture và hồ sơ. A152 thử 37 ID giống nhau mỗi
+wheel, gồm P0/52a, RI V5/native target synthetic và OMA valuation/
+feedback/checkpoint. A151 giữ riêng 4 refusal V3 và 10 ca V4.
+A149B còn đúng pin của cold reader gốc. Sổ nguồn và signoff giữ
+nguyên trạng thái. [A151](../docs/upgrades/q121-16/convergence-a150-a151-v3-retirement.json) ·
+[A152](../docs/upgrades/convergence-a152-retirement-delta.json)
+
+| Owner | Việc cần chốt trong cùng một gói |
+| --- | --- |
+| Maintainer và Q121 performance | Đề xuất claim mô phỏng/hồi quy trong phạm vi đủ bằng chứng, để R05 `INCONCLUSIVE` và bỏ claim tốc độ khỏi đợt này nếu guide cho phép. Ghi quyết định có chữ ký, lý do, ảnh hưởng, hai đối chứng lịch sử và đúng tuple. Nếu claim hiệu năng bắt buộc, làm một lượt đủ điều kiện mỗi arm trước timing. |
+| Q121 execution, APF và đại diện test | Gắn A151/A152 và receipt khớp dependency vào ACC-09/12 và 16.8, giữ conformance, observed integration và calibration đúng phạm vi. R04 gốc và R07 toàn workload giữ giới hạn theo sổ. Chốt các hàng bắt buộc còn thiếu bằng witness hoặc disposition đúng guide. |
+| RI-01/12, Q121, RI-01/02 và custodian | Trình scope adoption V11-01 trên exact tuple. RI #02 cần A01/A04/A06 và Regime Lab kèm quyền đọc hoặc quyết định theo từng path có chữ ký đúng guide. V11-16/ALC-05, signed cash/FX/membership và archive nguồn giữ exit từng claim. Giữ 29 signoff mở, trong đó #01/11/12/19/27/28/29 cần receipt E khi áp dụng. |
+| OMA, Endpoint/Q121 và RI/data | Đề xuất chỉ giữ fixed facts và feedback đã có bằng chứng cùng risk/profile mô phỏng đã ghim. C1.1 chưa có producer public nên để ngoài claim đợt này. Full BAR1M, actual venue, Original, Nautilus và WFO đại diện giữ điều kiện tương ứng trong sổ 23 ID/10 nhóm. Xác nhận capability, blocker và điều kiện nhận lại từng nhóm theo guide §19.4–19.5. |
+| Q121/CI owner | Chốt danh sách test lịch sử V3 theo case. Cả hai workflow vẫn chọn ca chạy V3 dương, ví dụ `test_phase51a_v3_next_open.py`, `test_matching_frontier.py` và `tests/mode5/test_continuous_event_producer.py`. Ca kiểm invariant không phụ thuộc timing dùng route hiện hành, như bốn module A152. Ca kiểm kinh tế V3 dùng artifact lịch sử đã ghim sau khi owner đồng ý cách kiểm. Luồng causal hiện hành cần witness V4 phù hợp. Giữ danh sách selector bắt buộc trên ứng viên trước dispatch. |
+
+**Gói duyệt E chỉ lập khi các điều kiện A–D bắt buộc đã đạt hoặc
+có quyết định có chữ ký được guide chấp nhận.** Ghim checkout
+SHA/tree và runtime artifact, danh sách test thực chạy, scope review
+và rollback. CI và Native Event API 0.4 Gate cùng chạy trên CPython
+3.11–3.13. Review riêng trước release.
+[Q121 16.8](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
+[RI Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) ·
+[OMA §19.4](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M
