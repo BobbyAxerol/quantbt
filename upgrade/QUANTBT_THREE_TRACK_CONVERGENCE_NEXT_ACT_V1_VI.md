@@ -613,6 +613,20 @@ artifact/rollback, roster thực chạy và các ô Step 58 chờ CI. Đến lú
 > quyền, nghiệm thu, cleanup và commit local. Khi A–D đạt, trình
 > gói xin duyệt CI riêng trên đúng SHA/tree.
 
+#### Tiến độ Goal B6 · A177
+
+A177 đạt đúng một selector CAU-05 trên mỗi wheel A151, dùng ELF A090.
+Đường `event_driven(...).simulate(financial_request=...)` đi qua ingress
+hiện hành. Callback lúc 39 thấy `[0]`, symbol 1 nhận ở 40 và callback lúc
+41 thấy `[0, 1]`. Hai JUnit mới cùng với A088 được ghim theo runtime thực
+chạy. Gắn kết quả phạm vi này vào ACC-09/W01, field `/rows/274/fields/0`.
+[Biên nhận A177](../docs/upgrades/q121-16/convergence-a177-cau05-received-quotes-a151.json)
+
+Một worker, hai role được cài tuần tự trong 12,781 giây. Đã kiểm lại
+21 đầu vào niêm phong. Cleanup thu hồi 87.351.296 byte và 1.828 inode.
+Sổ ứng dụng giữ exit ACC-09 toàn cục, các profile khác và owner còn mở.
+[Sổ Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

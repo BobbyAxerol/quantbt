@@ -31,7 +31,7 @@ thái payload và điều kiện owner được giữ theo đúng thời điểm
 | Cổng | Pointer và trạng thái |
 | --- | --- |
 | ACC-01 | `/rows/298/fields/0`. Metadata của năm manifest đã xác nhận và giữ nguyên. Artifact A151 và các output delta là successor về phạm vi, theo đúng tuple của từng receipt. |
-| ACC-09 | `/rows/306/fields/0`. Gắn named witness của A097/A156, bổ sung A160B restore `/148` đúng hai packet. Whole-clause vẫn cần đối chiếu theo route, oracle độc lập và đối chứng cho mọi field bắt buộc. |
+| ACC-09 | `/rows/306/fields/0`. Gắn named witness của A097/A156, bổ sung A160B restore `/148` đúng hai packet. CAU-05 `/rows/274/fields/0` có A177 đạt ca hai symbol trên mỗi wheel A151, thấy symbol 1 sau receipt 40. Whole-clause vẫn cần đối chiếu theo route, oracle độc lập và đối chứng cho mọi field bắt buộc. [Biên nhận A177](convergence-a177-cau05-received-quotes-a151.json) |
 | ACC-12 | `/rows/309/fields/0`. A158 hoàn tất phần review owner theo scope đã duyệt. Conformance hẹp có bằng chứng. Observed và calibration vẫn theo grant, profile và literal oracle khi claim đòi hỏi. Giữ ledger signed/shared-sleeve và các FAIL đã ghi. |
 
 ## Exit theo phase

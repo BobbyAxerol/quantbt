@@ -78649,3 +78649,13 @@ chốt theo scope và điều kiện của từng owner. Exit là trạng thái 
 hàng, evidence hoặc disposition, technical debt, cleanup và checkout
 sạch đã commit. Khi exit A–D đạt, trình Gate E riêng theo SHA/tree cuối.
 [Gói duyệt và exit theo owner](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#gói-chốt-phần-còn-lại-của-b6-trước-ci)
+
+#### D · A177 · CAU-05 trên public ingress A151
+
+Source `54aa85f`, tree `45f2ee0`, core A151 và ELF A090. Đúng một ca
+tổng hợp qua `event_driven().simulate(financial_request=...)` đạt trên
+mỗi wheel. Callback chỉ thấy symbol 0 ở 39, nhận quote symbol 1 ở 40
+và thấy cả hai ở 41. A177 gắn witness hiện hành vào CAU-05/ACC-09/W01,
+còn các clause ACC-09 khác theo sổ áp dụng. Hai cleanup thu hồi
+87.351.296 byte và 1.828 inode, giữ raw, A088 và exact artifact.
+[Biên nhận A177](../docs/upgrades/q121-16/convergence-a177-cau05-received-quotes-a151.json)
