@@ -1667,7 +1667,7 @@ All ten groups stay open for full OMA acceptance.
 | 4 | PAK-06, PAK-08 | Q121, venue and OMA need the firm quote/validity, filled legs, signed fees and settlement/finality chain. Simulated RFQ/settlement controls retain their scope. |
 | 5 | ECOA-07 | RI, alpha/data, Q121 and APF need group 1 plus comparable original cohorts, matched capital/cutoff/horizon, excluded membership and replay rights. |
 | 6 | LIQ-06, LIQ-07 | Q121, venue/data and OMA need the registered special-settlement product/channel, bills and timing/revisions, actual takeover/FX/repayment and residual liabilities. |
-| 7 | Group exit | The maintainer excluded C1.1 and full BAR1M from this certification scope. OMA, Endpoint/Q121 and RI technical reviews concur with keeping the public capability unavailable. RI/data custody decisions remain with each source owner. To reopen C1.1, bind a public typed parent BAR-close fact through the existing actor, a typed fine plan before financial preparation, and same-owner warm/cold proof under both feedback policies. |
+| 7 | Group exit | The earlier B7 scope excluded C1.1 and full BAR1M. The successor OMA goal reopened this group. A182C and A183 close the local C1.1 exit for one modeled cash-spot minute. A184 qualifies the consecutive-close extension at source with the A090 ELF. Full BAR1M stays default-off. Its intraminute path, ambiguity, full route coverage and remaining §10.7 gates stay open. RI/data custody decisions remain with each source owner. |
 | 8 | Group exit | Endpoint/WFO, RI and OMA need the representative workload, modes, schedules, retention, data rights, seeds, metrics and resource envelope. The bounded existing run cannot supply that claim. |
 | 9 | SRC-07, VAL-02 | The local QuantBT common-contract tape is pinned. The comparator/license custodian, Q121 and independent reviewer need the exact Nautilus 1.230.0 wheel, provenance and allowed scope before the differential. |
 | 10 | Group exit | The Q121 guard is adopted and modeled local readback exists. Q121, RI/APF and OMA must bind authority for signed cash/membership/cutoff if claimed, and the reviewer must bind the exact integrated tuple and selected scope. |
@@ -1681,7 +1681,9 @@ have their own approval gates.
 [Independent original-candidate review](oma-12-independent-review-receipt.json) ·
 [C1.1 source binding](convergence-a125-c11-source-input.json) ·
 [Manual native C3 and continuation](convergence-a128-c3-manual-native.json) ·
-[Warm/cold receipt](convergence-a130-c3-stream-continuation.json)
+[Warm/cold receipt](convergence-a130-c3-stream-continuation.json) ·
+[C1.1 exact fixtures](convergence-a183-c11-retained-fixtures.json) ·
+[C1.2 source](convergence-a184-multi-close-source.json)
 
 
 ### A156 · SDK-15 installed example and predecessor archive

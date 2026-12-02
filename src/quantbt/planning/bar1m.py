@@ -34,7 +34,7 @@ def _layer(manifest, row, inputs, *, allow_legacy_assets):
                  if (candidate.instrument_id, candidate.kind, candidate.role) == row.key)
     assets = (layer.base_asset_id, layer.quote_asset_id)
     _check(row.observation == "synthetic" and layer.observation == "synthetic",
-           "UNSUPPORTED_BAR1M_SOURCE", "observation", "C1.1 requires a declared synthetic bar source")
+           "UNSUPPORTED_BAR1M_SOURCE", "observation", "BAR1M close requires a declared synthetic bar source")
     _check(layer.unit == "quote_per_base;volume=base" and layer.settlement_asset_id is None,
            "BAR1M_UNIT_MISMATCH", "unit", "expected cash-spot quote/base price and base-unit volume")
     _check(assets == (inputs.base_asset_id, inputs.quote_asset_id)
@@ -123,11 +123,16 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     prior = resolution.execution_rows[-1]
     prior_basis = _layer(prior_manifest, prior, inputs, allow_legacy_assets=True)
     market_manifest, rows, market_identity = _verified(inputs.execution_minutes)
-    following_minute = DataIntervalV1(parent_end, parent_end + MINUTE_NS)
-    close, = _confirmed_minute_bars(rows, inputs.execution_minutes.request, instrument_id=inputs.instrument_id,
-        role="trade_price", parent=following_minute, known_at_ns=following_minute.end_ns)
-    market_basis = _layer(market_manifest, close, inputs, allow_legacy_assets=False)
-    events = (_event(prior, prior_basis, instrument, inputs, 1), _event(close, market_basis, instrument, inputs, 2))
+    explicit_interval = getattr(inputs, "execution_interval", None)
+    execution = explicit_interval or DataIntervalV1(parent_end, parent_end + MINUTE_NS)
+    closes = _confirmed_minute_bars(rows, inputs.execution_minutes.request, instrument_id=inputs.instrument_id,
+        role="trade_price", parent=execution, known_at_ns=execution.end_ns)
+    market_basis = _layer(market_manifest, closes[0], inputs, allow_legacy_assets=False)
+    # The contiguous UTC grid fixes the source sequence of every admitted prefix.
+    events = (_event(prior, prior_basis, instrument, inputs, 1), *(
+        _event(close, market_basis, instrument, inputs, sequence)
+        for sequence, close in enumerate(closes, start=2)
+    ))
 
     received = parent.received_ns if inputs.parent_receipt_ns is None else inputs.parent_receipt_ns
     _check(received is not None and parent.available_ns <= received < parent.effective_to_ns
@@ -135,9 +140,10 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            "BAR1M_PARENT_RECEIPT", "parent_receipt_ns", "declare a receipt matching the source and still effective at receipt")
     origin = inputs.clock_origin_ns
     parent_clock = received-origin
+    last = events[-1]
     _check(orders.started_at <= events[0].bar_open_at and events[1].economic_at > parent_clock
-           and component.as_of >= max(events[1].received_at, events[1].available_at + orders.profile.feedback_latency_ns),
-           "BAR1M_REQUEST_HORIZON", "financial_request", "cover the parent, next minute and the modeled feedback frontier")
+           and component.as_of >= max(last.received_at, last.available_at + orders.profile.feedback_latency_ns),
+           "BAR1M_REQUEST_HORIZON", "financial_request", "cover the parent, execution interval and the modeled feedback frontier")
     _check(not orders.scheduled_commands and not orders.definition_events,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "the close cell uses the existing strategy and a fixed instrument grid")
 
@@ -167,13 +173,16 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     provenance = dict(resolution=CONTRACT, scope="EXECUTION_AND_RISK_CASH_SPOT_CLOSE", backend="rust",
         parent_source=resolution.parent_source_sha256, parent_minute_source=resolution.minute_source_sha256,
         execution_minute_source=market_identity, parent_receipt_utc_ns=received,
-        parent_close_utc_ns=parent.event_ns, execution_close_utc_ns=close.event_ns,
+        parent_close_utc_ns=parent.event_ns, execution_close_utc_ns=execution.end_ns,
         market_receipt_delay_ns=inputs.market_receipt_delay_ns, origin_utc_ns=origin,
         instrument_id=inputs.instrument_id, base_asset_id=inputs.base_asset_id, quote_asset_id=inputs.quote_asset_id,
         native_symbol=instrument.symbol, native_base_currency=instrument.base, native_quote_currency=instrument.quote,
         parent_price_basis=parent_basis_ref, parent_information_fingerprint=view.fingerprint,
         participation_ppm=inputs.participation_ppm, feedback_policy=feedback_policy,
         price_kind="TRADE_CLOSE", ancillary_market_roles="UNUSED_IN_CASH_SPOT_CLOSE_CELL")
+    if explicit_interval is not None:
+        provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
+                          clock_model="TRADE_CLOSE_ONLY")
     plan = ExecutionPlan(CONTRACT, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,

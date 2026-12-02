@@ -78801,3 +78801,29 @@ profile ở exit riêng của guide §10.7. Tuỳ chọn vẫn mặc định t�
 Nautilus, venue/account, Original, WFO đại diện và signed cash cần
 bằng chứng áp dụng của sổ 23 ID/10 nhóm trước claim tương ứng.
 [Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) · [Nhóm authority](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
+
+#### C1.2 · Các phút close-only liên tiếp trong cùng account
+
+Goal OMA tiếp tục trên `8f3cdbe`. Dùng typed execution interval trên
+public C1.1, native order/ledger/feedback của Q121 và resolver RI/data.
+Exit kiểm từng phút đúng grid và cutoff, thứ tự GTC cùng giá, một
+capacity chia sẻ mỗi phút, phần dư chuyển tiếp, causal prefix và
+append/restore. C1.1 không truyền interval tiếp tục định danh cũ.
+Các đường OHLC/OLHC nội phút, ambiguity, risk và các account family
+khác giữ điều kiện của §10.7. Không suy thứ tự touch từ một close.
+
+Lượt source một worker, 180 giây, 768 MiB RSS, 64 MiB scratch và
+1 MiB evidence, có 5 GiB/10.000 inode dự phòng. Inventory chỉ site native
+copy và cache tạm trong lane C1.2. Giữ wheel gốc, JUnit, source pin,
+log, các nonpass và cleanup hash. [Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1)
+
+A184 đạt 292 ca source với ELF A090, gồm 11 ca C1.2. Hai lệnh GTC
+cùng giá chia capacity 3 và 4 ở C3/C4, cho ba fill 3/1/3.
+Cuối lượt giữ base 7, quote khả dụng 19.192, reserve 101, debt 0
+và NAV 19.993. Hai feedback policy giữ prefix trước receipt.
+Ca warm và phục hồi từ packet tại C3+19 giữ ledger, hai fill suffix
+và lịch callback. Đã kiểm sáu refusal trước native và một ca giữ
+request/provenance mặc định. Cleanup thu hồi 32.206.848 byte và 21
+inode. Trạng thái `SOURCE_PASS_WITH_A090 / INSTALLED_OPEN`; hai vai
+trò wheel và cold tách tiến trình của C1.2 cần lượt tiếp theo.
+[Biên nhận A184](../docs/upgrades/oma/convergence-a184-multi-close-source.json)

@@ -13,9 +13,10 @@ class Bar1MCloseInputsV1:
 
     The clock origin maps UTC nanoseconds to the existing financial request's
     clocks by subtraction. Receipt assumptions are explicit for synthetic data.
-    This capability uses one cash-spot instrument, one parent close and one
-    subsequent trade minute. Account, latency and size limits stay in their
-    existing native request owners.
+    This capability uses one cash-spot instrument and one parent close.
+    The default uses the next trade minute. An explicit execution interval
+    declares consecutive trade minutes beginning at the parent close.
+    Account, latency and size limits stay in their existing native owners.
     """
 
     parent_source: QualifiedMiniBundle
@@ -29,6 +30,7 @@ class Bar1MCloseInputsV1:
     participation_ppm: int
     market_receipt_delay_ns: int
     parent_receipt_ns: int | None = None
+    execution_interval: DataIntervalV1 | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -36,6 +38,11 @@ class Bar1MCloseInputsV1:
                    "expected an exact byte-owned qualified mini bundle")
         _check(type(self.parent_interval) is DataIntervalV1, "INVALID_SCHEMA", "parent_interval",
                "expected an explicit UTC parent interval")
+        if self.execution_interval is not None:
+            _check(type(self.execution_interval) is DataIntervalV1, "INVALID_SCHEMA", "execution_interval",
+                   "expected an explicit UTC execution interval")
+            _check(self.execution_interval.start_ns == self.parent_interval.end_ns,
+                   "BAR1M_EXECUTION_INTERVAL", "execution_interval", "must begin at the UTC parent close")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

@@ -278,11 +278,14 @@ See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 ## Modeled BAR1M cash-spot close
 
 `Bar1MCloseInputsV1` from `quantbt.contracts.bar1m` selects the modeled
-cash-spot C1.1 route. It accepts the qualified parent signal, the minute
-coverage of that parent and the separate trade minute immediately after
-the parent closes. Declare the UTC clock origin, asset basis, participation
-and receipt assumptions. The audited financial request supplies the spot
-account, integer tick/lot grid, order policy and clock horizon.
+cash-spot close route. It accepts the qualified parent signal, the minute
+coverage of that parent and a separate trade-minute source. By default the
+trade source supplies the minute immediately after the parent closes.
+Set `execution_interval=DataIntervalV1(start_ns, end_ns)` to opt in to
+consecutive execution minutes. Start at the UTC parent close and provide
+each whole minute in that interval. Declare the UTC clock origin, asset
+basis, participation and receipt assumptions. The audited financial request
+supplies the spot account, integer tick/lot grid, order policy and clock horizon.
 
 ```python
 endpoint = QuantBTEndpoint.event_driven(
@@ -310,6 +313,9 @@ horizons through the stream, and persist `checkpoint.manifest()` alongside
 `checkpoint.packet` and its expected seal. Restore checks the plan, native
 progress and caller bytes before the next callback.
 
-This opt-in covers one modeled cash-spot instrument and one trade minute.
-Leaving `market_inputs` unset skips minute preparation. See the
-[C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json).
+For this one-instrument route, orders share each minute's participation
+capacity. GTC orders retain unfilled size across consecutive minutes. The
+interval models execution at trade closes. Leaving `market_inputs` unset
+skips minute preparation. See the
+[C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json)
+and the [C1.2 source receipt](upgrades/oma/convergence-a184-multi-close-source.json).
