@@ -957,6 +957,17 @@ byte, một inode.
 [Biên nhận R04](q121-16/convergence-current-r04-report-provenance-receipt.json) ·
 [Hợp đồng Q121 report provenance](q121-16/FINANCIAL_ORIGINAL_REPORT_SOURCE_REPORT.md)
 
+### RI source-only archive và 130 ID kế thừa
+
+130 ID archive source-only của A080 khớp nguyên roster A002.
+Ba cây `src/quantbt`, `tests/q12116` và `tools/q121_runtime`
+giữ nguyên giữa lượt thực thi đã ghi và candidate A090.
+Process A080 nạp audit từ checkout với 0 native import.
+Kiểm lại JUnit và 525 hash bảo toàn của cleanup. Ghi trạng
+thái kế thừa theo source, 0 lượt chạy mới. Partition này
+giữ riêng khỏi hai vai trò installed và hồ sơ Original.
+[Biên nhận kế thừa](ri/convergence-source-archive-carry-forward-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

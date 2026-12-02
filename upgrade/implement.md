@@ -77093,3 +77093,15 @@ retained. A105 một worker, 30 giây, 512 MiB RSS, 256 KiB
 retained mới. Giữ A104 nguyên trạng `FAIL_RETAINED`
 cùng dữ liệu, và xác minh 712 hash khi cleanup A105.
 [Biên nhận A104 và A105](../docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json)
+
+
+#### D · RI 130 source archive ID readback và kế thừa
+
+A080 chạy 130 ID cùng roster A002 trong process source-only,
+audit từ checkout và 0 native import. Đối chiếu toàn bộ cây
+`src/quantbt`, `tests/q12116` và `tools/q121_runtime` giữa
+source execution và A090. Đã xác minh JUnit, raw output và
+525 hash được bảo toàn. Phạm vi kế thừa là source archive;
+partition installed, Original và signoff giữ bằng chứng riêng.
+Đối chiếu tĩnh, 0 lượt thực thi mới, inventory scratch rỗng.
+[Receipt source-only](../docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json)
