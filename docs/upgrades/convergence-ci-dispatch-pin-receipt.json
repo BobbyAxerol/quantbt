@@ -79,6 +79,19 @@
     "whole_retained_bytes": 536870912,
     "retained_cap_bytes": 536870912
   },
+  "independent_review": {
+    "status": "PASS_SCOPED_LOCAL_READBACK",
+    "reviewer": "oma_acceptance",
+    "checkout": "c34830e9ddde3866c74bfd934a35b2b7cf7d056c",
+    "tree": "3cb70107629d197227118f8c49a0ea80228acf77",
+    "junit_cases_verified": 11,
+    "protected_hashes_verified": 13,
+    "archive_members_verified": 6,
+    "push_and_pr_workflow_steps_preserved": true,
+    "a090_core_members_verified_per_role": 843,
+    "a090_native_members_verified_per_role": 2,
+    "hosted_run_not_executed": true
+  },
   "hosted_dispatch_validation": "PENDING_SEPARATE_EXACT_APPROVAL",
   "remote_writes": 0,
   "external_data_reads": 0,
