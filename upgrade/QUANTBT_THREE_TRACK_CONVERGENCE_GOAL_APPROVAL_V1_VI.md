@@ -132,6 +132,12 @@ hữu hạn ghim cùng artifact. Các cổng scope bắt buộc tiếp tục the
 bảng owner trước E. [Biên nhận fixture, artifact và cleanup](../docs/upgrades/convergence-65e120f-receipt.json) ·
 [Quyết định theo owner trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
 
+`ab8a40c` giữ native build inputs đã ghim và qua 1.373
+ca trên mỗi role, thêm phép so trace V3 10.000 bar source.
+Đã có chứng cứ exact scoped ATM-10 và RI ALC-05/V11-16
+trên cặp predecessor. Lượt Native Event đầy đủ sau sửa và
+các owner exit vẫn theo checklist. [Biên nhận mới](../docs/upgrades/convergence-local-followup-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.

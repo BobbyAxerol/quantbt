@@ -76587,3 +76587,8 @@ Suite Native Event đầy đủ vẫn cần chạy lại theo shard trên
 ứng viên sau sửa. Giữ các lần chạy dừng, logs và cấu hình
 đo ở `.maturin/convergence-acceptance/attempt-013/`.
 Hồi quy mới và ABI ở `.maturin/convergence-acceptance/attempt-015/`.
+
+**Cleanup cuối.** Lượt 015 rehash artifact, nguồn, log và 579
+fixture đã giữ. Sau khi kiểm 174 tiến trình host, thu hồi
+147.632.128 byte và 6.592 inodes. Cần cài sạch role cho lượt
+sau. [Biên nhận mới](../docs/upgrades/convergence-local-followup-receipt.json)

@@ -290,6 +290,36 @@ root cũ. Cặp predecessor /147 khôi phục bốn packet trong môi trường
 cài mới. Giữ biên nhận các vòng source, review, fixture và cleanup
 riêng. [Biên nhận ứng viên và từng role](convergence-65e120f-receipt.json)
 
+### Bằng chứng local trên artifact kế tiếp
+
+Ứng viên code `ab8a40c` có core direct và sdist-rebuilt cùng SHA-256
+`f6c3020e4668623dc49c18623a5082823a1924b56bf966a1fc4ae81ebe5c946f`.
+Cả source và hai bộ cài độc lập đạt cùng 1.373 ID. Confirmed close
+từ chối clock trước lúc nến đóng. Valuation V1 đối chiếu stamp do
+adapter tạo từ native. Wrapper sao chép và dữ liệu lịch sử kiểm lại
+native owner. Đối chứng thay cùng lúc history và metadata bị từ chối.
+
+Ca V3 multisymbol 10.000 bar đạt trong 47,014 giây, giữ nguyên
+execution tape, first divergence và fingerprint. Native P0 đạt 30 ca
+và nhóm fixture closure/v3 đạt 40 ca trong lượt trước. Lượt toàn bộ
+1.173 ID đã dừng ở budget local trước khi sửa đường so trace.
+Phải chạy lại toàn bộ theo shard trên ứng viên sau sửa. Phép đo này
+giữ phạm vi kiểm trace và vị trí riêng với R05.
+
+Trên `6c7ccd3`, RI ALC-05 tái hiện cặp cùng vốn có bảy origin và
+ranh giới physical/receipt. V11-16 nối order đến vị thế 10 lots,
+PnL thực hiện −100, margin 200/50 và xác nhận mark stale làm mẫu
+không đủ điều kiện. V11-01 pin 29 module source/wheel/sdist của
+tuple đó. ATM-10 qua đúng ba request gốc C02/C04/C07. C02 có
+đối chiếu cold từ lần chạy duy nhất. Ownership live ở C04/C07
+đã đạt. Evidence các ca này giữ đúng artifact đã chạy.
+
+Codec và Rust V2 khớp bytes, giữ được chứng cứ chính xác của
+các packet restore đã chạy. Dấu provenance mới chỉ thuộc
+adapter V1. Full BAR1M producer, stream fixed-fact V2, representative
+WFO, signed Original và scope ATM-10 rộng giữ đúng cổng.
+[Biên nhận từng tuple và cleanup](convergence-local-followup-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
