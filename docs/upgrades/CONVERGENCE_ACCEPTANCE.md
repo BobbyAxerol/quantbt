@@ -1818,3 +1818,13 @@ lỗi reader A134B, lỗi biến cục bộ A134C sau khi đã thu raw
 dương, và đối chứng zero A134D. Cleanup kiểm và thu hồi
 scratch của cả bốn lần. W6/END-08 hiện có lỗi sản phẩm
 được tái hiện. [Biên nhận A134–D](oma/convergence-a134-fixed-fact-clock-refusal.json) · [Quy tắc owner](../../upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+
+### RI · Bảng điều kiện cho 29 signoff
+
+Đối chiếu từng dòng với Step 58 và guide V1.2 §13.3.
+Bảng ghi điều kiện và bằng chứng trước CI, phần phụ thuộc
+kết quả của bảy signoff, cùng owner cần ký cho phạm vi phát
+hành. A129/A133 được đính theo đúng scope local. Tất cả 29
+signoff giữ trạng thái OPEN. RI-10 production giữ PLAN_ONLY.
+RI-F giữ zero looks theo hồ sơ riêng.
+[Bảng điều kiện RI](ri/CONVERGENCE_SIGNOFF_GATES.md)

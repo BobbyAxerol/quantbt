@@ -77901,3 +77901,13 @@ checkpoint và control thời điểm availability, hồi quy
 WFO/SDK/RI/APF. Giữ status lỗi sản phẩm và các lượt
 harness lỗi theo từng receipt. Cleanup chỉ xóa scratch.
 [Biên nhận A134–D](../docs/upgrades/oma/convergence-a134-fixed-fact-clock-refusal.json)
+
+#### D/E · Đối chiếu điều kiện RI theo từng signoff
+
+Khớp 29 dòng với Step 58 và guide §13.3. Ghi trạng thái
+và đầu vào trước CI, bảy mục cần gắn kết quả run trên pin,
+22 mục không có phụ thuộc CI riêng, và người ký theo scope
+phát hành. A129/A133 được gắn đúng phạm vi. Cả 29 signoff
+vẫn OPEN. RI-10 production PLAN_ONLY và RI-F zero looks
+giữ gate tương ứng.
+[Bảng điều kiện RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
