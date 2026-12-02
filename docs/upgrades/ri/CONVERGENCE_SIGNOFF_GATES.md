@@ -93,3 +93,18 @@ profile continuation/rollback A173/A175/A176 và clock A177.
 Các quyết định đối với từng claim, 29 signoff và bảy phần chờ CI giữ
 theo Step 58. Hàng 02 còn 0/4 hồ sơ thẩm quyền. RI-F giữ zero looks.
 [Hồ sơ INT-02](convergence-int02-source-intake.json)
+
+### A179 · Quyết định phạm vi kỹ thuật cho INT-02
+
+Bobby chốt dùng kết quả kiểm thực tế trong phạm vi kỹ thuật trước CI.
+A179 đạt đủ A01, A04, A06 trên mỗi vai trò A151. A01 dùng prepared
+orders V2 next-close với cả hai cấu hình phí và fill 2.000 × 4 bps.
+A04 kiểm cancel, receipt, correction và prefix qua public native
+endpoint. A06 kiểm direct/prepared Rust, funding và dấu vân tay cadence.
+[Biên nhận A179](../convergence-a179-modeled-technical-pre-ci.json)
+
+Step 58 #02 giữ mười phân loại RFC theo §13.3. Original A01/A04/A06
+giữ `NEEDS_REPRO`, Original Regime Lab chưa xác minh và zero lượt
+đọc. Hồ sơ custody chuyển thành điều kiện mở lại các claim đó. 29
+signoff phát hành giữ `OPEN` và bảy phần phụ thuộc CI giữ theo sổ.
+[Quyết định B7](../../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)

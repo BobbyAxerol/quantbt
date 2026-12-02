@@ -78677,3 +78677,20 @@ Guide Q121 cho phép owner ghi disposition phù hợp cho R04 khi ledger
 shadow gốc không có. Step 58 giữ 29 signoff mở và bảy hàng có phần
 chờ CI khi áp dụng. Mốc kiểm A178 chưa phải pin duyệt Gate E.
 [Sổ Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) · [Điều kiện R04](../docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json)
+
+#### D · A179 · Nghiệm thu kỹ thuật và trình Gate E theo B7
+
+Bobby chốt dùng ca thực chạy và oracle trong scope kỹ thuật. A179
+đạt ba nhóm A01/A04/A06 trên từng wheel A151 tại checkout `2bd9689`
+và tree `c5bbc3c`, dùng A090 ELF. A01 V2 prepared xác nhận hai alias
+phí cùng 0,80 trên notional 2.000 và NAV 9.999,2. A04 kiểm thứ tự
+cancel và correction, số dư và prefix. A06 cùng native request, notional
+250, funding 2,50 và NAV 997,50 ở direct/prepared. Cleanup thu hồi
+87.351.296 byte và 1.828 inode, 22 đầu vào giữ nguyên hash.
+[Biên nhận A179](../docs/upgrades/convergence-a179-modeled-technical-pre-ci.json)
+
+Original INT-02 và first-shadow R04 giữ tình trạng theo hồ sơ lịch
+sử, với điều kiện mở lại theo từng claim. A–D đạt trong phạm vi kỹ
+thuật B7 trên các bằng chứng đã ghi. Trình một gói E với pin chính
+xác đọc sau commit, hai workflow, sáu job và scope giới hạn. Gate E
+chờ duyệt riêng. [Phạm vi và yêu cầu duyệt Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)

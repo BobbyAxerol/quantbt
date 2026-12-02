@@ -637,6 +637,36 @@ workload, và R04 `UNKNOWN` chờ ledger gốc hoặc quyết định bằng vă
 chờ các exit A–D áp dụng và pin cuối.
 [Biên nhận A178](../docs/upgrades/convergence-a178-b6-local-proof-successor.json)
 
+### B7 · Quyết định của Bobby và gói trình Gate E
+
+Bobby chốt dùng kết quả thực thi và oracle trong phạm vi kỹ thuật B4/B6
+để trình CI. Các yêu cầu tìm hồ sơ Original của RI INT-02 và ledger
+shadow đầu của Q121 R04 chuyển về điều kiện mở lại claim lịch sử.
+Quyết định này cập nhật điều kiện trước Gate E nêu ở B4/B6. Các verdict
+Original, quyền nguồn và signoff phát hành giữ theo sổ của từng track.
+[Quyết định và biên nhận A179](../docs/upgrades/convergence-a179-modeled-technical-pre-ci.json)
+
+| Hàng nghiệm thu trước CI | Bằng chứng và giới hạn |
+| --- | --- |
+| **A · Phạm vi, source và artifact** | A172 đối soát 714 ID, A178 gắn từng biên nhận và giữ đúng tuple thực chạy. Khóa source/A151 direct, sdist, rebuilt và A090 native theo hash. Chứng cứ lịch sử giữ artifact và phạm vi ban đầu. 714 là số ID đã đối soát. [A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) · [A178](../docs/upgrades/convergence-a178-b6-local-proof-successor.json) |
+| **B–D · Q121** | Phạm vi kỹ thuật gồm các clause đã kiểm, với 119 ID A166 trên mỗi role, oracle lattice/parent reserve A170, receipt CAU-05 A177 và continuation/rollback A173/A175/A176 theo profile. R04 giữ các control đo thực tế và cold readback đã ghim. Lần shadow đầu giữ `UNKNOWN`. R05 `INCONCLUSIVE_BENCHMARK`, R06/R07 chỉ giữ các kết quả thành phần. Whole-phase 16.7–16.8, observed/calibration và claim hiệu năng rộng giữ điều kiện riêng. [Sổ Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) · [R04](../docs/upgrades/q121-16/FINAL_WORK_AND_OWNER_RECONCILIATION.md) |
+| **B–D · RI** | V11-01 readback 9/9 mỗi wheel. A171 có 130 ca source-only, 4 ca chịu tác động thực chạy trên A151 mỗi role và 497 ca cùng route A090 kế thừa. A179 chạy A01/A04/A06 trên cả hai wheel A151, với oracle phí, cutoff/correction và sizing/funding theo đúng đường công khai đã kiểm. Step 58 #02 giữ phân loại RFC theo §13.3. A01/A04/A06 Original giữ `NEEDS_REPRO`, Regime Lab Original chưa xác minh. Các claim Original, signed cash/FX, population và quyền archive thực ở ngoài gói kỹ thuật này. 29 signoff phát hành vẫn `OPEN`, RI-10 `PLAN_ONLY` và RI-F zero looks. [Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) · [A179](../docs/upgrades/convergence-a179-modeled-technical-pre-ci.json) |
+| **B–D · OMA** | Review A172 giữ hiệu lực cho tới checkout có đầu vào kỹ thuật trùng khớp. Cùng A161/A162C, bằng chứng bao phủ fixed-fact, sealed feedback, restore và rollback của đúng profile mô phỏng. C1.1 `PUBLIC_PRODUCER_OPEN`, full BAR1M ngoài scope và mặc định tắt. Claim cần nguồn venue hoặc authority bên ngoài theo sổ 23 ID/10 nhóm. [Review OMA](../docs/upgrades/oma/convergence-b6-final-scope-review.json) |
+| **C–D · Joint route, cleanup, pin** | Chốt dependency, ABI và import origin theo A172/A178/A179. Chứng cứ joint giữ từng fixture intent, admission, fill/phí/cash/debt, receipt và RI/APF. A179 giữ fail/skip theo raw, hai vai trò pass ba nhóm kiểm và cleanup thu hồi 87.351.296 byte, 1.828 inode. Exact commit/tree của ứng viên được đọc sau commit gói tài liệu và đưa trực tiếp trong yêu cầu duyệt E. [Hồ sơ A179](../docs/upgrades/convergence-a179-modeled-technical-pre-ci.json) |
+
+**Phạm vi xin duyệt E.** Push đúng ứng viên lên ref hội tụ, rồi
+dispatch workflow **CI** (`ci.yml`) và **Native Event API 0.4 Gate**
+(`native.yml`) với `expected_commit` và `expected_tree` đã duyệt.
+Cả hai dùng matrix CPython 3.11–3.13. Thu run ID, attempt, job/matrix,
+checkout, raw logs, archive hash, artifact/RECORD/ELF/ABI và clean
+install theo workflow. Gắn Step 58 #01/11/12/19/27/28/29 theo phép
+kiểm thực chạy. Nếu hosted từ chối hai input hoặc checkout lệch pin,
+dừng và đối chiếu đường chạy exact trước khi dùng kết quả. Commit và
+tree thay đổi sau sửa cần trình lại pin. Merge, release và publish
+giữ phê duyệt riêng.
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) ·
+[CI](../.github/workflows/ci.yml) · [Native Gate](../.github/workflows/native.yml)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

@@ -190,6 +190,12 @@ gói duyệt E.
 
 ## E · CI thực trên ứng viên đạt exit
 
+Phạm vi kỹ thuật theo quyết định mới của Bobby ở B7 dùng các kết quả
+local đã xác minh. Original RI và first-shadow R04 giữ điều kiện
+nghiên cứu/phát hành tương ứng. Pin SHA/tree dùng giá trị trong lần
+trình duyệt E của B7, cùng sổ giới hạn claim và biên nhận A179.
+[Gói trình Gate E B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
 - [ ] Sau khi đạt các điều kiện trước CI của A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Ghi owner và điều kiện chốt sau CI cho phần phụ thuộc kết quả run, gồm RI signoff 1, 11, 12, 19, 27, 28 và 29 khi áp dụng. Giữ gate release riêng. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.
 - [ ] Sau phê duyệt, push exact ứng viên **chỉ** lên ref `integration/q121-ri-oma-convergence` của `origin` (`BobbyAxerol/quantbt`). Ghi expected SHA/tree, upstream, workflow và target trước push. Dùng `workflow_dispatch` trên ref đã duyệt và truyền `expected_commit`, `expected_tree` vào cả hai workflow. Đối chiếu metadata run và `checkout.txt` có hash của từng job với pin. Draft PR sang `dev` phục vụ review và test bổ sung. Với lượt PR, ghi SHA/tree job thực sự checkout và đối chiếu lại phần chịu ảnh hưởng nếu tree khác. Nếu dispatch không nhận input trên ref được duyệt, cần chốt đường giữ artifact và receipt của đúng checkout trước khi dùng kết quả cho E.
 - [ ] Chạy [CI](../.github/workflows/ci.yml) và [Native Event API 0.4 Gate](../.github/workflows/native.yml) trên đủ matrix CPython 3.11/3.12/3.13, giữ cổng workspace Rust, manylinux artifact và clean install của workflow. Theo dõi đến terminal; lưu run ID, attempt, SHA/tree, job/matrix, hash artifact và raw gate logs. Kiểm thất bại, sửa trong scope, niêm phong nguyên nhân và rerun workflow bị ảnh hưởng trên pin mới.
