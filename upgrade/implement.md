@@ -77499,3 +77499,16 @@ A108 giữ bằng chứng artifact với định nghĩa workflow cũ.
 Custodian vẫn giữ Original, signed cash và RI-F. Kiểm
 hash và JUnit đã lưu, không chạy test hoặc gọi GitHub.
 [Biên nhận RI trước CI](../docs/upgrades/ri/convergence-pre-ci-signoff-evidence-successor.json)
+
+#### D · Gắn policy, RFQ và recovery OMA vào phạm vi đang chạy
+
+Chín ID Rust A090 gắn vào nhóm 2, 4, 6. Quote mô phỏng
+và book giữ riêng nguồn thanh khoản, có rollback/checkpoint.
+A102 giữ ba exact ID LIQ-06 mỗi wheel, với khoản nợ pending
+và close thiếu vốn. Source kiểm policy `synthetic` và
+`PackageQuote` luôn ghi fidelity `modeled`.
+
+Owner venue/Q121/OMA giữ activation và profile, firm quote,
+settlement/PM đúng kênh và đường nhận có thẩm quyền.
+Đọc lại log, JUnit và source pin có sẵn, không chạy thêm.
+[Biên nhận](../docs/upgrades/oma/convergence-policy-rfq-settlement-current-scope.json)

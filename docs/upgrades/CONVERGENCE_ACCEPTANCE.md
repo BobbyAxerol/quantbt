@@ -1317,6 +1317,22 @@ xác thực exclusivity của DG-E7. Cả 23 mục authority OMA
 giữ theo sổ. Full BAR1M giữ exit riêng theo từng route.
 [Biên nhận Dynamic Grid](oma/convergence-dynamic-grid-installed-parity.json)
 
+### OMA · Policy, RFQ và recovery theo phạm vi mô phỏng
+
+Đã ghim chín ca Rust A090 cho nhóm 2, 4 và 6. Các ca
+xác nhận tier và hai clock của policy, quote giữ riêng
+public depth qua rollback/restore, và planner từ chối bỏ
+hedge khi shortfall dự kiến là 45. A102 có đủ ba ca
+LIQ-06 trên từng wheel, gồm khoản nợ còn lại khi restore
+và close thiếu vốn giữ cash, vị thế và phí.
+
+Đường policy hiện chỉ chấp nhận scope `synthetic`.
+`PackageQuote` giữ fidelity `modeled`. Venue và Q121 cần
+chốt đường nhận profile, firm quote, settlement và PM có
+authority nếu đưa các tuple đó vào chứng nhận. Số 23 mục
+authority mở giữ theo sổ.
+[Biên nhận policy, RFQ và recovery](oma/convergence-policy-rfq-settlement-current-scope.json)
+
 ### Review độc lập của bằng chứng kỹ thuật local
 
 Hai reviewer kiểm trên checkout `bb16131`, tree `b47af2f`,
