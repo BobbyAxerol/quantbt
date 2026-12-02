@@ -1447,6 +1447,21 @@ artifact cuối. R04 cần hồ sơ gốc cho lượt shadow đầu.
 R05 tiếp tục ở `INCONCLUSIVE` với điều kiện cùng workload.
 [Đối chiếu 12 hàng R07](q121-16/convergence-r07-resource-dispositions.json)
 
+### A132 · Vòng đời APF, StudySink và Native Event score
+
+Mỗi wheel A090 đạt năm ca APF/StudySink và bốn ca Native
+Event. APF kiểm giải phóng panel, giới hạn cache và giữ
+snapshot. StudySink kiểm release sau finalize hoặc COMMIT
+lỗi cùng phần bằng chứng cần giữ. Roster Native Event
+chạy 42 lượt score theo fixture, gồm guard giữ queue và
+hai ngưỡng allocation Python qua `tracemalloc`.
+
+Lượt chạy 30,09 giây, RSS theo cây cao nhất 199.335.936 byte.
+Đây là số đo peak của worker. R07 toàn phạm vi vẫn cần
+plateau trên các owner đã đăng ký. Cleanup rà 171 tiến
+trình, kiểm 55 hash và thu hồi 782.336 byte cùng 239 inode.
+[Biên nhận A132](q121-16/convergence-a132-resource-lifetime.json)
+
 ### R05 · Điều kiện nhận comparator cùng workload
 
 Đã nối đúng hai ELF gốc B0 và ENTRY/B1 với 84 lượt Mode 1

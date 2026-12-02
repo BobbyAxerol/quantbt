@@ -1,0 +1,125 @@
+{
+  "schema": "quantbt.convergence.q121-a132-resource-lifetime.v1",
+  "status": "PASS_SCOPED_A090_R07_FINITE_APF_STUDY_OWNER_AND_NATIVE_SCORE",
+  "checkout": "7fc80f3ac3d43bcf4138da13157e7ed4598369b6",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-132/entry.json",
+    "bytes": 8343,
+    "sha256": "19a63428a680f6efdc93f455a5d873b8c17b9da4ce2666eef90627c07883beb6"
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-132/run/execution-receipt.json",
+    "bytes": 8111,
+    "sha256": "a0be5ca64b12c5b0d4edf242cb0bd9ec36cecec8f88e2fbf170a21ed26f4f094"
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-132/run/cleanup-receipt.json",
+    "bytes": 459,
+    "sha256": "9b584118e246eb59241b612373535fa121083f1101d790dbf47674ecf1124454"
+  },
+  "disposed": {
+    "actual_free_bytes_delta": 782336,
+    "actual_free_inodes_delta": 239,
+    "execution_status": "PASS_SCOPED_A090_R07_FINITE_APF_STUDY_OWNER_AND_NATIVE_SCORE",
+    "global_retained_bytes": 545681408,
+    "processes_reviewed": 171,
+    "protected_hash_count": 55,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-132/scratch",
+    "retained_bytes": 143360,
+    "status": "PASS_CUSTODY"
+  },
+  "roles": {
+    "direct": {
+      "apf_study_owner": {
+        "xunit": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/direct-apf_study_owner.xml",
+          "bytes": 1018,
+          "sha256": "6e3197a44bc016c5ca222acca98355bf5668a00fa9a81ade746db9a880bb87be"
+        },
+        "ids": [
+          "tests.q12116.test_apf_owner_lifetime_final::test_changing_apf_inputs_bound_live_panels_and_clear_preserves_snapshots",
+          "tests.q12116.test_apf_owner_lifetime_final::test_oversize_apf_panels_are_not_owned_across_changed_plans",
+          "tests.q12116.test_apf_owner_lifetime_final::test_study_finalize_releases_chunk_arrays_and_snapshots_survive_gc",
+          "tests.q12116.test_apf_owner_lifetime_final::test_failed_study_commit_preserves_prefix_then_releases_owner_not_evidence",
+          "tests.q12116.test_apf_owner_lifetime_final::test_study_record_budget_keeps_one_explicit_unjournaled_descriptor"
+        ],
+        "command": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/commands/direct-apf_study_owner/receipt.json",
+          "bytes": 499,
+          "sha256": "e22100d36f782f13330b2e7a14891954eb54d98edb25a76a9321acce30df0a89"
+        }
+      },
+      "native_event_score": {
+        "xunit": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/direct-native_event_score.xml",
+          "bytes": 812,
+          "sha256": "50f22724e9160d57889694a112619e341ddd123446c5ce37dd28a324aad141e3"
+        },
+        "ids": [
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_score_no_pandas_materialization",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_score_does_not_retain_terminal_orders",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_consumed_queues_are_released",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_repeated_score_rss_plateaus"
+        ],
+        "command": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/commands/direct-native_event_score/receipt.json",
+          "bytes": 498,
+          "sha256": "8995400ca0c076ac77ae701b8f3744d51de78740e6e1bb3ff98bdb887bd08ffc"
+        }
+      }
+    },
+    "rebuilt": {
+      "apf_study_owner": {
+        "xunit": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/rebuilt-apf_study_owner.xml",
+          "bytes": 1018,
+          "sha256": "1f13cd797529a0d7345d64b83341e2821f1a35c154d9a28d3c15dcfb7c82092f"
+        },
+        "ids": [
+          "tests.q12116.test_apf_owner_lifetime_final::test_changing_apf_inputs_bound_live_panels_and_clear_preserves_snapshots",
+          "tests.q12116.test_apf_owner_lifetime_final::test_oversize_apf_panels_are_not_owned_across_changed_plans",
+          "tests.q12116.test_apf_owner_lifetime_final::test_study_finalize_releases_chunk_arrays_and_snapshots_survive_gc",
+          "tests.q12116.test_apf_owner_lifetime_final::test_failed_study_commit_preserves_prefix_then_releases_owner_not_evidence",
+          "tests.q12116.test_apf_owner_lifetime_final::test_study_record_budget_keeps_one_explicit_unjournaled_descriptor"
+        ],
+        "command": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/commands/rebuilt-apf_study_owner/receipt.json",
+          "bytes": 498,
+          "sha256": "16578c39326f2ede65547c14b77acdec702508d045e32ccb59eae49bdaad3937"
+        }
+      },
+      "native_event_score": {
+        "xunit": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/rebuilt-native_event_score.xml",
+          "bytes": 812,
+          "sha256": "b3987d9b1c98953fa15bd5b9eebc37f43d3728bccafe2550d34b93cf6acd3791"
+        },
+        "ids": [
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_score_no_pandas_materialization",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_score_does_not_retain_terminal_orders",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_consumed_queues_are_released",
+          "tests.native_event.test_reactive_memory_lifetime::test_native_event_repeated_score_rss_plateaus"
+        ],
+        "command": {
+          "path": ".maturin/convergence-acceptance/attempt-132/run/commands/rebuilt-native_event_score/receipt.json",
+          "bytes": 498,
+          "sha256": "39ef2c4bf79364cba84d7d227dc852e5fe11c2fb16b91d6c0eb45000f1a5d7ba"
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 30.0910531016998,
+  "peak_tree_rss_bytes": 199335936,
+  "coverage": {
+    "apf_study_cases_per_role": 5,
+    "native_event_score_cases_per_role": 4,
+    "registered_score_invocations_per_role": 42,
+    "tracemalloc_test_current_bound": 2000000,
+    "tracemalloc_test_peak_bound": 8000000
+  },
+  "remaining": "Finite cache and study owner, queue retention and traced allocation controls. Process RSS reported as observed peak, not an all-R07 plateau or WFO/performance claim.",
+  "hosted_ci_runs": 0
+}

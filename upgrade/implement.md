@@ -77856,3 +77856,16 @@ A130B 21,98 giây, đỉnh RSS 206.180.352 byte. Cleanup rà
 173 tiến trình, 188 hash, thu hồi 16.384 byte và bốn inode.
 Scope adapter thủ công đạt. Producer/plan và full BAR1M mở.
 [Biên nhận A130/A130B](../docs/upgrades/oma/convergence-a130-c3-stream-continuation.json)
+
+#### D · A132 R07 vòng đời hữu hạn trên hai wheel
+
+Mỗi wheel A090 đạt năm APF/StudySink và bốn Native
+Event score theo fixture đã ghim. Roster dùng 42
+lượt score mỗi wheel. Hai ngưỡng traced current/peak
+2.000.000/8.000.000 byte thuộc allocation Python.
+Đính scope lifetime/retention, giữ plateau R07 rộng mở.
+
+Một worker, 30,09 giây, peak RSS theo cây 199.335.936
+byte. Cleanup rà 171 tiến trình, 55 hash, thu hồi
+782.336 byte và 239 inode. Kho giữ 545.681.408 byte.
+[Biên nhận A132](../docs/upgrades/q121-16/convergence-a132-resource-lifetime.json)
