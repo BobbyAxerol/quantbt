@@ -741,11 +741,44 @@ các scratch đã xét quyền và giữ hai site A070. Tất cả lượt đo c
 tuần tự, còn xác minh nguồn, case ID và biên nhận triển khai song song.
 [Biên nhận 18 hash](convergence-current-restore-ri-roster-receipt.json)
 
+### Khép A069 trên 74afa05 theo phạm vi modeled BAR
+
+Q121 giữ failure native tại hiệu lực `+4 ns` khi khai báo hủy
+mâu thuẫn với fill đã commit của đúng order và revision. OMA giữ
+cùng tiền tố client đến `+19 ns` rồi trả `InvalidInput` tại
+`+20 ns` với partial ledger và cấm retry. Nhánh lệnh còn sống
+hoàn đúng 1.000 quote tại `+4 ns`; client nhận `Canceled` tại
+`+20 ns`. A071 khớp cả bốn cặp warm/cold trên hai chính sách.
+
+| Phép kiểm | Kết quả trên artifact A090 |
+| --- | --- |
+| A083 · Dừng ledger | Nhánh đối chứng ghi khoản nạp thử 17 quote tại `+10 ns`. Nhánh terminal giữ 19.000 quote và 10 base đến công bố, không ghi khoản nạp. Timer `+19 ns` giữ đúng clock. Hai ca đã nhận BAR trước effect trả lỗi ngay tại `+4 ns`. |
+| A086 · Hai BAR | Giữ receipt đủ điều kiện của fill và local reject tại `+20 ns`, timer `+39 ns`, lỗi tại `+40 ns`. Nhánh lệnh còn sống nhận `Canceled` tại `+40 ns`. Bốn packet warm/cold khớp. |
+| A089 · Finalization và RI | Hai nhánh cùng từ chối finalize ở `+4/+19 ns` theo lịch công bố. Stream vẫn append, warm/cold và một lần chạy qua endpoint giữ clock đúng. Hai bản cài đều đạt 12 ID native receipt và RI cash/archive. |
+| A091 · Tiền nhiệm | A060 đọc packet khỏe trước effect và trả lỗi typed về owner/input lineage cho packet pending mới. Root và generation giữ nguyên, 0 advance/callback. A087 ghi đúng lỗi native và dừng vì harness đòi chuỗi khác. |
+| A084 · Decoder | Từ chối tám packet đã tính lại checksum với failure ID, frontier, trạng thái poison/uncertain hoặc node feedback sai. Packet gốc giữ ledger và trả lỗi đúng tại công bố. |
+| A093 · Checkpoint đóng băng | Chạy lại 13 lệnh trên đúng ELF A090. Mỗi bản cài đọc đủ 16 packet Q121 `/141–148` và một packet OMA seeded. Sdist-built đọc thêm packet slot mới và từ chối root cũ theo lỗi đã ghim. Bốn ca rollback `/147` giữ bằng chứng đúng cặp tiền nhiệm. |
+| A088 · Hồi quy | 2.264 ID khớp trên source, direct và sdist-built, cùng ELF CPython 3.12. Mỗi vai trò chạy lại đủ 68 ID từ roster durable trước đó. |
+| A090 · Rust và package | Rustfmt và Clippy strict đạt. Rust có 1.858 ca đạt, 12 ignored. Native build offline; hai vai trò core cài cùng ELF và xác minh ABI 0.4. A092 đạt chín kiểm tra source/API tại local. |
+
+A069 đạt ở modeled BAR với hai policy đã khai báo. Riêng full BAR1M,
+producer/intraminute, venue exact, Original, representative WFO,
+Nautilus và signed cash theo 23 ID và 10 nhóm owner vẫn mở.
+RI Quick giữ admission dựa trên finalize và scope account của
+fixture. Đường episode tổng quát trên profile một currency còn
+cần witness riêng nếu đưa vào chứng nhận. Các điều kiện Q121
+16.7–16.8, R05 và 29 signoff tiếp tục theo bảng dưới đây.
+
+Các lượt đo dùng một worker. Raw log, JUnit, packet gốc, fixture
+và hai bản cài giữ theo hash. Scratch đã qua review được dọn
+theo từng lane. Đợt này dùng hồ sơ local CPython 3.12. Ba agent đối chiếu độc lập chéo bằng chứng OMA, RI và Q121 theo exact ELF và JUnit.
+[Biên nhận A069 và hồi quy](convergence-declared-terminal-finalization-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
 | --- | --- |
-| Q121 và APF | 16.7–16.8 còn các điều khoản được liệt kê trong sổ. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
+| Q121 và APF | 16.7–16.8 còn các điều khoản được liệt kê trong sổ, gồm `ACC-01/09/12` theo exact artifact, phần thiếu của R04 và các join R07. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
 | RI và custodian | Chốt bốn conformance bắt buộc `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
 | OMA và owner profile | OKX/Binance snapshot đã đủ để kiểm bậc margin và quota mô phỏng. POL-03/POL-08 có bằng chứng hành vi từ chối khi thiếu giờ kích hoạt hoặc kênh được xác minh. Phạm vi exact venue/account, Original, BAR1M producer, WFO đại diện, Nautilus và signed RI/APF cash giữ cổng theo 10 nhóm trong sổ. |
 

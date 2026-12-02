@@ -76924,3 +76924,37 @@ và 10.000 inode dự phòng. Ghim input/ELF, lưu log kể cả FAIL và
 cleanup trước exit. Cổng CI ở mục E.
 [Guide OMA về clock và feedback](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Phạm vi hội tụ và CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)
+
+
+#### D · Exit modeled BAR A069 trên 74afa05
+
+A071 giữ cause và lỗi terminal của native, kết quả ledger trước lỗi
+và prefix actor đến công bố. A083 dùng khoản nạp literal 17 quote
+để chứng minh dừng ghi sổ sau effect. A086 chứng minh receipt
+đã commit và timer độc lập vẫn đi qua trước mốc muộn hơn khi có
+hai BAR. A089 từ chối finalize sớm theo lịch chung của cả hai
+nhánh, bảo toàn admission generation và vẫn cho warm/cold qua
+mốc công bố. A091 kiểm predecessor từ chối packet pending
+trước khi nạp state và mở được packet lành trước effect. A084 kiểm tám packet sửa trường với checksum hợp lệ.
+
+- **Q121 và native owner.** Rustfmt, 1.858 ca Rust và strict
+  Clippy đạt. Hai core role dùng cùng ELF. A093 chạy lại 16 packet
+  Q121 mỗi vai trò và các ca OMA seeded/slot. A087 sai kỳ vọng chuỗi
+  trong harness; giữ FAIL và chạy đúng literal trên A091.
+- **OMA.** A069 đạt trong scope mô phỏng đã duyệt. Các profile
+  ngoài scope, full producer và 23 ID giữ owner và closing test
+  ở sổ OMA.
+- **RI/APF.** 12 ca signed modeled receipt, typed cash, archive
+  và authority control trên mỗi bản cài. Cả 12 ID nằm trong roster
+  A088. Bằng chứng 501 mỗi
+  role và 130 source của 202c0b6 giữ theo tuple trước. Original,
+  signed cash/FX thực và 29 signoff tiếp tục theo sổ.
+- **Hội tụ.** 2.264 ID cùng roster chạy lại trên source, direct,
+  sdist-built. A092 đạt chín kiểm tra source/API local. Budget một worker, một Cargo job, 5 GiB và 10.000
+  inode dự phòng. Giữ fixture, log, wheel và cleanup theo hash.
+
+Hosted `CI` và `Native Event API 0.4 Gate` giữ phê duyệt riêng
+trên exact SHA và CPython 3.11–3.13.
+[Guide OMA và giới hạn BAR](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Biên nhận local hiện tại](../docs/upgrades/convergence-declared-terminal-finalization-receipt.json) ·
+[Scope trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
