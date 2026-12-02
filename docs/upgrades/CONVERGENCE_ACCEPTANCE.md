@@ -1230,6 +1230,22 @@ artifact cuối. R04 cần hồ sơ gốc cho lượt shadow đầu.
 R05 tiếp tục ở `INCONCLUSIVE` với điều kiện cùng workload.
 [Đối chiếu 12 hàng R07](q121-16/convergence-r07-resource-dispositions.json)
 
+### R05 · Điều kiện nhận comparator cùng workload
+
+Đã nối đúng hai ELF gốc B0 và ENTRY/B1 với 84 lượt Mode 1
+trong hồ sơ lịch sử. Cả hai ELF thiếu export WorkCapture
+và `execute_typed` chỉ nhận `self`. 84 lượt giữ đầu ra tài
+chính và lineage khớp, đạt các ngưỡng warm đã đo. Số lần
+khởi tạo account và bước chấm điểm thực tế của hai arm
+vẫn thiếu. R05 giữ `INCONCLUSIVE`.
+
+Q121 và custodian cần biên nhận từng lần gọi, gồm work
+đã thực hiện và phần lỗi/dở, trên đúng roster gốc.
+Nếu bộ đếm gốc không tồn tại, cần đăng ký phép đo mới
+với comparator có WorkCapture hoặc disposition có chữ
+ký theo guide. Ngoại lệ local hiện có giữ điều kiện.
+[Biên nhận intake R05](q121-16/convergence-r05-comparator-admission.json)
+
 ### Bằng chứng kỹ thuật dùng chung giữa RI và OMA
 
 A115 đính hai ca cap và restore slot cho `RI:ALC-05` cùng

@@ -77399,3 +77399,18 @@ Debt còn xác minh hành vi GitHub sau duyệt cổng E. Không chạy
 CI, build hoặc đọc dữ liệu mới.
 [Biên nhận A117](../docs/upgrades/convergence-ci-dispatch-pin-receipt.json) ·
 [Cổng E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+#### D · R05 đối chiếu intake B0 và ENTRY/B1
+
+Ghim loaded surface của hai ELF lịch sử cùng receipt
+84 lượt Mode 1. Hai arm đều có `execute_typed($self)`
+và thiếu class WorkCapture. Output/lineage và warm
+latency có bằng chứng theo nguồn đo gốc. Khối lượng
+thực thi toàn bộ vẫn chưa xác minh, giữ `INCONCLUSIVE`.
+
+Owner Q121 và custodian cần receipt cùng workload có
+counters theo lần gọi, kể cả work dở/lỗi, hoặc đăng ký
+comparator mới có capture và budget. Disposition theo
+guide cần chữ ký riêng. Đọc lại metadata có sẵn, không
+chạy benchmark, optimizer, build hoặc CI.
+[Biên nhận intake R05](../docs/upgrades/q121-16/convergence-r05-comparator-admission.json)
