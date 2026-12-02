@@ -76468,3 +76468,16 @@ mỗi lượt, 5 GiB và 10.000 inodes dự phòng, giữ ≤96 MiB bằng chứ
 Ghim core source/RECORD, native reuse chỉ khi build inputs và ELF
 khớp. Ghi inventory exact paths trước lệnh đầu tiên và verify
 cleanup sau khi các consumer dừng.
+
+**PASS_SCOPED ở kiểm thử local.** Cặp predecessor `214cd901`
+tái hiện việc đọc confirmed close sớm 1 ns và chấp nhận lịch sử
+valuation cùng shape, cùng NAV cuối nhưng thay NAV giữa kỳ từ
+8.200 thành 9.500. Candidate từ chối confirmed OHLCV trước close,
+ghi digest observation cùng execution identity V1 và đối chiếu
+lại với native owner cho kết quả đã lưu từ trước. Cả source,
+direct wheel và rebuilt wheel qua cùng 860 ID, gồm 5 ca mới.
+Lỗi gọi sai constructor keyword-only của fixture ở lượt đầu
+được sửa và giữ nguyên các log FAIL. Runtime bytes hai lượt giống
+nhau. Giữ hai consumer để chạy tiếp các ca RI/Q121 đã đăng ký.
+Đối chứng, source gate và JUnit ở
+`.maturin/convergence-acceptance/attempt-013/`.

@@ -247,6 +247,8 @@ def _payload_values(row, layer):
         closing = _instant(payload["close_ns"], "close_ns")
         _check(opening < closing == row.event_ns and payload["label_convention"] == "close" and payload["confirm"] is True,
                "UNCONFIRMED_BAR", "ohlcv.payload", "mini adapter supports confirmed close-labelled bars only")
+        _check(row.known_ns >= closing, "BAR_KNOWN_BEFORE_CLOSE", "known_ns",
+               "confirmed OHLCV cannot be known before its close")
         _check(row.representation == "bar", "REPRESENTATION_MISMATCH", "ohlcv.representation", "expected bar")
     elif row.kind != "book_l2":
         required = ("value", "rate_basis") if layer.rate_basis is not None else ("value",)

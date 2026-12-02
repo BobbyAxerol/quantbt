@@ -1,8 +1,10 @@
 from dataclasses import replace
+from types import MappingProxyType
 
 import pytest
 
 from quantbt import QuantBTEndpoint
+from quantbt.backends.financial_replay_adapter import OBSERVATION_IDENTITY_KEY
 from quantbt.contracts._shared import ContractError
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_audit import FinancialAuditedReplayRequestV2, FinancialAuditPlanV1
@@ -57,6 +59,43 @@ def test_fixed_fact_nested_grid_reuses_the_same_executed_owner(monkeypatch):
         result.fixed_fact_valuation(request, sample_times_ns=(MINUTE + 1,), reporting=BASIS)
     with pytest.raises(OutcomeInvalid, match="request"):
         result.fixed_fact_valuation(audited(marks_request(MINUTE)), sample_times_ns=(), reporting=BASIS)
+
+
+def test_fixed_fact_binds_retained_history_for_current_and_legacy_execution():
+    raw = marks_request()
+    request = audited(raw)
+    result = execute(request)
+    first, middle, last = raw.carry_bundle.events
+    foreign_request = audited(replace(raw, carry_bundle=CarryBundle((first, replace(middle, reference="9500"), last))))
+    foreign = execute(foreign_request)
+    history = result.observation_history
+    other = foreign.observation_history
+    assert history.buffers["nav"].shape == other.buffers["nav"].shape
+    assert (result.nav, foreign.nav) == (9800, 9800)
+    assert foreign.fixed_fact_valuation(foreign_request, sample_times_ns=(MINUTE, 2 * MINUTE),
+                                        reporting=BASIS).economic_nav[2] == 9500
+
+    copied = type(history)(buffers=dict(history.buffers), header=dict(history.header))
+    legacy_metadata = dict(result.metadata)
+    del legacy_metadata[OBSERVATION_IDENTITY_KEY]
+    legacy = replace(result, metadata=MappingProxyType(legacy_metadata))
+    args = dict(sample_times_ns=(MINUTE, 2 * MINUTE), reporting=BASIS)
+    for current in (result, legacy):
+        valuation = replace(current, observation_history=copied).fixed_fact_valuation(request, **args)
+        assert valuation.economic_nav == (10000., 10400., 8200., 9800.)
+        with pytest.raises(ContractError, match="VALUATION_OBSERVATION_SOURCE_MISMATCH"):
+            replace(current, observation_history=other).fixed_fact_valuation(request, **args)
+
+    class NativeWithoutObservationHistory:
+        observation_history = None
+
+        def __getattr__(self, name):
+            return getattr(result.native, name)
+
+    without_history = NativeWithoutObservationHistory()
+    assert replace(result, native=without_history).fixed_fact_valuation(request, **args).status == "VALID"
+    with pytest.raises(ContractError, match="VALUATION_OBSERVATION_SOURCE_REQUIRED"):
+        replace(legacy, native=without_history).fixed_fact_valuation(request, **args)
 
 
 def test_withdrawal_and_atomic_fee_use_native_flow_reconciliation_once():

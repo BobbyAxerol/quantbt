@@ -11,6 +11,9 @@ if TYPE_CHECKING:
     from .financial_observations import FinancialObservationHistory
 
 
+OBSERVATION_IDENTITY_KEY = "financial_observation_identity_v1"
+
+
 @dataclass(frozen=True, slots=True)
 class NativeFinancialReplayResult:
     native: Any
@@ -261,7 +264,9 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     from ..core.financial_execution_binding import METADATA_KEYS
     from ..core.financial_actual_clock import METADATA_KEY as CLOCK_METADATA_KEY
-    if extra_metadata and any(key in METADATA_KEYS or key in (CLOCK_METADATA_KEY, "financial_actual_clock_status_v2") for key in extra_metadata):
+    if extra_metadata and any(key in METADATA_KEYS
+                              or key in (CLOCK_METADATA_KEY, "financial_actual_clock_status_v2", OBSERVATION_IDENTITY_KEY)
+                              for key in extra_metadata):
         error = ValueError("extra_metadata cannot inject reserved financial execution binding")
         error.quantbt_financial_partial = native
         raise error
@@ -319,10 +324,12 @@ def _adapt_native_financial_context(native, metadata, *, bound=None, observation
             }
     history = None
     if observation_requested:
-        from .financial_observations import FinancialObservationHistory
+        from .financial_observations import FinancialObservationHistory, financial_observation_identity
         raw = native.observation_history
         if raw is None:
             raise RuntimeError("requested native observation history is missing; no replay fallback")
         history = FinancialObservationHistory.from_native(raw)
         metadata["financial_observation_schema"] = history.schema_version
+        if type(bound) is FinancialExecutedBindingV1:
+            metadata[OBSERVATION_IDENTITY_KEY] = financial_observation_identity(history, bound.result_identity)
     return NativeFinancialReplayResult(native, MappingProxyType(metadata), history)

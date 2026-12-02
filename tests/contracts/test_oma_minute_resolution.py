@@ -127,6 +127,42 @@ def test_explicit_market_windows_preserve_zero_and_reject_bad_scope():
         resolve(signal, market, DataIntervalV1(START + MINUTE, span.end_ns))
 
 
+@pytest.mark.parametrize("early_source", ("parent", "minute"))
+def test_confirmed_bar_cannot_be_known_before_its_close(early_source):
+    parent, trades, span = tapes(2)
+    early = span.end_ns - 1
+    row_group = [parent] if early_source == "parent" else trades
+    row_group[-1].update(known_ns=early, available_ns=early)
+    with pytest.raises(ContractError, match="BAR_KNOWN_BEFORE_CLOSE"):
+        bundle(early_source, (row_group,))
+
+
+@pytest.mark.parametrize("delayed_source, code", [("parent", "PARENT_SIGNAL_UNAVAILABLE"),
+                                                  ("minute", "MINUTE_UNAVAILABLE")])
+def test_confirmed_bar_can_be_used_at_close_or_at_later_availability(delayed_source, code):
+    parent, trades, span = tapes(2)
+    at_close = resolve(bundle("parent", ([parent],)), bundle("minutes", (trades,)), span)
+    assert at_close.parent_signal.known_ns == at_close.execution_rows[-1].known_ns == span.end_ns
+
+    later = span.end_ns + 1
+    parent_rows = [parent]
+    if delayed_source == "parent":
+        parent_rows.insert(0, row("previous", START - 2 * MINUTE, START, later,
+                                  clock_role="strategy_information"))
+        delayed = parent
+    else:
+        trades[-2]["effective_to_ns"] = later
+        delayed = trades[-1]
+    delayed.update(effective_from_ns=later, effective_to_ns=later + 1, known_ns=later, available_ns=later)
+    signal = bundle("parent", (parent_rows,))
+    market = bundle("minutes", (trades,))
+    with pytest.raises(ContractError, match=code):
+        resolve(signal, market, span)
+    resolved = resolve(signal, market, span, known_at_ns=later)
+    observed = resolved.parent_signal if delayed_source == "parent" else resolved.execution_rows[-1]
+    assert (observed.event_ns, observed.known_ns, observed.available_ns) == (span.end_ns, later, later)
+
+
 def test_revision_identity_changes_while_known_prefix_and_parent_are_stable():
     parent, old, span = tapes(2, different=False)
     _, revised, _ = tapes(2, different=False, change_last=True)

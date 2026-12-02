@@ -7,11 +7,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from hashlib import sha256
 from types import MappingProxyType, SimpleNamespace
 from typing import cast
 
 import numpy as np
 
+from ..contracts._shared import canonical_json
 from ..core.financial_observations import FinancialObservationPlan, FinancialObservationPlanV2
 
 __all__ = ["FinancialObservationHistory", "lower_financial_observation_plan"]
@@ -315,3 +317,20 @@ class FinancialObservationHistory:
 
 def _restore_history(buffers, header):
     return FinancialObservationHistory(buffers=buffers, header=header)
+
+
+def financial_observation_identity(history, execution_identity):
+    """Bind the immutable history to its originating execution without copying arrays."""
+    if type(history) is not FinancialObservationHistory:
+        raise TypeError("exact immutable financial observation history required")
+    buffers = sorted(history.buffers.items())
+    descriptor = {
+        "schema": "quantbt.financial.observation_binding.v1",
+        "execution": execution_identity,
+        "header": dict(history.header),
+        "buffers": [(name, value.dtype.str, value.shape) for name, value in buffers],
+    }
+    digest = sha256(canonical_json(descriptor).encode("utf-8"))
+    for _, value in buffers:
+        digest.update(memoryview(value.reshape(-1).view(np.uint8)))
+    return digest.hexdigest()
