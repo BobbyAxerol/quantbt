@@ -77779,3 +77779,20 @@ close của BAR, giữ GTC cho BAR sau và chặn IOC/FOK
 dùng BAR đã đóng. Đây là ràng buộc source cho oracle
 producer. Phần chạy public vẫn chờ shared owner.
 [Chi tiết C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)
+
+#### D · A127 A121-17 ngưỡng materiality và weights
+
+Hai wheel A090 đạt một ca public ngưỡng 0,00005→0,0001,
+tám helper kiểm các interval khai báo, một ca public mới
+đổi weights với ngưỡng 0,00005 cố định. Public compound
+giữ canonical dossier và nhãn exploratory, zero fit/replay.
+Plan đó chưa yêu cầu contribution. Khoảng tin cậy qua ngưỡng
+được kiểm bằng helper theo scope này.
+
+Một worker, 10,92 giây, đỉnh RSS theo cây 200.753.152 byte.
+Cleanup kiểm 57 hash, rà 174 tiến trình, thu hồi 12.288
+byte và ba inode. Giữ report, raw JSON, JUnit và nguồn.
+Sổ A118–A124 giữ 60 mục kiểm, A127 ghim riêng bổ trợ
+field /rows/222/fields/2. Public contribution scope còn
+cần witness nếu đưa vào chứng nhận kết hợp.
+[Biên nhận A127](../docs/upgrades/q121-16/convergence-a127-materiality-audit.json)

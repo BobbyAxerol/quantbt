@@ -1376,6 +1376,23 @@ bắt buộc. ACC-12 giữ scope review, observed integration
 và calibration có thẩm quyền riêng.
 [Bảng 16 field và pointer](q121-16/convergence-a118-a124-field-attachments.json)
 
+### A127 · Ngưỡng materiality và trọng số sau khi xem kết quả
+
+Mỗi wheel A090 đạt một ca public đổi ngưỡng từ 0,00005
+sang 0,0001, tám đối chứng dùng khoảng cố định, và một
+ca public mới giữ ngưỡng 0,00005 rồi đổi trọng số.
+Hai wheel giữ canonical dossier cùng hash và phân loại
+revision là exploratory. Lưu đủ JSON và Markdown. Lượt
+public mới thuộc plan chưa yêu cầu contribution. Tám
+helper kiểm logic khoảng tin cậy vượt ngưỡng.
+
+A127 chạy 10,92 giây, đỉnh RSS theo cây 200.753.152 byte.
+Cleanup kiểm 57 hash, rà 174 tiến trình, thu hồi 12.288
+byte và ba inode. Giữ riêng 10 ca A127 và 60 mục kiểm
+A118–A124. A121-17 còn phạm vi contribution public nếu
+yêu cầu chứng nhận kết hợp cả crossing và revision.
+[Biên nhận A127](q121-16/convergence-a127-materiality-audit.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,
