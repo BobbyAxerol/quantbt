@@ -2082,3 +2082,19 @@ tiếp tục theo hồ sơ owner.
 Cleanup A144B kiểm 87 hash, thu hồi 4.096 byte và
 một inode. Giữ JUnit, origin, log và các receipt lỗi.
 [Biên nhận A144/A144B](q121-16/convergence-a144b-foreign-debt-causal-fx.json)
+
+### D · Rà độc lập biên nhận nợ ngoại tệ
+
+Reviewer RI đối chiếu đủ 863 thành phần mỗi bản cài
+A090, core ABI 0.5, Native API 0.4 và ELF đã ghim.
+Đã so bảy tệp fixture với /79 và khớp 12 đường dẫn
+packet/sidecar. A144 giữ cả hai timeout. Hai JUnit
+A144B xác nhận bốn ID đạt mỗi vai trò. A145 xác
+nhận tám tiến trình detached và receipt payment tại 36.
+
+Ba cleanup giữ trạng thái custody với 72/87/662 hash
+theo lane. Phạm vi review là fixture recorded V6 trên
+hai luật margin. A144B giữ số lần gọi thực tế ở
+NOT_CAPTURED. Signed readback cùng tài khoản, các
+profile restore khác và chứng nhận CI còn exit riêng.
+[Biên nhận rà độc lập A144B/A145](q121-16/convergence-foreign-debt-independent-review.json)

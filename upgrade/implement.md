@@ -78090,3 +78090,14 @@ net rounding 436 − 24 = 412 đều đạt.
 đo lại trong A144B. A145 giữ đo detached riêng.
 Signed RI/APF và profile rộng còn gate owner.
 [Biên nhận A144/A144B](../docs/upgrades/q121-16/convergence-a144b-foreign-debt-causal-fx.json)
+
+#### D · Review độc lập A144B/A145 trên artifact đã ghim
+
+Reviewer RI kiểm 863 thành phần mỗi bản cài, ELF,
+bảy fixture khớp /79 và 12 path packet/sidecar. A144
+giữ hai timeout. A144B có tám ca PASS với actual call
+NOT_CAPTURED. A145 có tám PID detached và giữ receipt
+payment tại 36. Ba cleanup xác nhận 72/87/662 hash.
+Review scoped đạt. Cổng ký RI/APF, restore tổng quát,
+auth owner và CI giữ exit theo báo cáo hội tụ.
+[Biên nhận review](../docs/upgrades/q121-16/convergence-foreign-debt-independent-review.json)

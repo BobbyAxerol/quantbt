@@ -1,0 +1,76 @@
+{
+  "schema": "quantbt.convergence.q121-a144b-a145-independent-readback.v1",
+  "status": "PASS_SCOPED_INDEPENDENT_EVIDENCE_REVIEW",
+  "audit": {
+    "checkout": "08cd3f5fda1641af10482dfdc2f542f805a61d51",
+    "tree": "5206f2f158fdecd309a362389930540d7fc72fb0",
+    "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+    "package_and_abi_hashes": 6,
+    "installed_members": {
+      "direct": 863,
+      "rebuilt": 863
+    },
+    "protected_hash_checks": {
+      "144": [
+        62,
+        8,
+        72
+      ],
+      "145": [
+        620,
+        40,
+        662
+      ],
+      "144b": [
+        73,
+        12,
+        87
+      ]
+    },
+    "xml_passes": 8,
+    "distinct_detached_processes": 8,
+    "additional_financial_runs": 0
+  },
+  "evidence": {
+    "tests_and_failed_harness": {
+      "path": "docs/upgrades/q121-16/convergence-a144b-foreign-debt-causal-fx.json",
+      "sha256": "80bb39813a78bd0ab60b58160b7b54b162f184718a21e39eeca3f2dbf9251b1a",
+      "bytes": 6189
+    },
+    "archived_checkpoint_compatibility": {
+      "path": "docs/upgrades/q121-16/convergence-a145-foreign-debt-detached-compatibility.json",
+      "sha256": "d9950d870563836d834eb3f280a3a76cba80f670f8a86222cbdab1e6ed175501",
+      "bytes": 9960
+    },
+    "artifact_review": {
+      "path": "docs/upgrades/convergence-independent-local-review.json",
+      "sha256": "c64c8b807f433c9d11acad5203beae38224eea2275a2d3b43d04e84415dd6600",
+      "bytes": 7584
+    }
+  },
+  "artifact": {
+    "native_api": "0.4",
+    "core_abi": "0.5",
+    "exact_installed_roles": [
+      "direct",
+      "rebuilt"
+    ],
+    "installed_members_per_role": 863
+  },
+  "independent_reviewer": {
+    "role": "RI acceptance subagent, separate from the two runner authors",
+    "verified": [
+      "entry, execution, cleanup and 72/87/662 protected hashes by lane",
+      "exact installed wheel inventories, RECORD/ELF and ABI role bindings",
+      "same four authored selectors per role and both preserved 65-second A144 timeouts",
+      "12 historical paths with 4 unique packet digests and 2 unique sidecar digests",
+      "7 fixture files byte-identical between /79 and A090",
+      "8 distinct detached processes, 8 restore attempts and 8 appends with zero root advancement"
+    ]
+  },
+  "limits": {
+    "A144B": "JUnit/assertion and exact origin; measured operation counts are NOT_CAPTURED",
+    "A145": "Historical authenticated /79 packets and two recorded V6 margin modes; scoped compatibility",
+    "remaining": "Same-account signed RI/APF, general restore, authority and exact hosted CI remain open."
+  }
+}
