@@ -1291,6 +1291,20 @@ Cleanup rà 174 tiến trình, kiểm 1.192 hash và thu hồi
 28.672 byte. Giữ 4.259.840 byte cho lane.
 [Biên nhận A120](q121-16/convergence-a120-native-compound.json)
 
+### A123 · Cache rủi ro và reset sau lỗi callback
+
+Hai wheel cùng đạt 10 ca R121-09 và một ca R121-05.
+Tám biến đổi đầu vào, scenario giữ ID nhưng đổi nội dung
+và ngân sách planner được đối chiếu với owner mới cùng
+oracle. Ca callback giữ lệnh pending đã có, vô hiệu
+handle cũ, từ chối owner lỗi trước reset và khớp owner
+mới sau reset. Ca compound A114 giữ biên nhận riêng.
+
+Lượt 8,59 giây, đỉnh RSS theo cây 205.172.736 byte.
+Cleanup kiểm 13 tệp, rà 176 tiến trình và thu hồi
+106.496 byte. Đo soak và retention dài theo sổ R07.
+[Biên nhận A123](q121-16/convergence-a123-risk-callback.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,

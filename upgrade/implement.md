@@ -77614,3 +77614,17 @@ rà 179 tiến trình, kiểm 165 hash, thu hồi 16.384 byte và
 bốn inode. Lượt lỗi A121 giữ log và cleanup riêng. Venue
 calibration và full ATM-10 giữ exit theo owner.
 [Biên nhận A121/A121B](../docs/upgrades/oma/convergence-a121-atm10-installed.json)
+
+#### D · A123 cache rủi ro và reset sau callback
+
+Hai wheel đạt cùng 11 ID. R121-09 giữ 10 đối chứng
+đầu vào, nội dung scenario và ngân sách planner với
+owner mới. R121-05 giữ pending order qua lỗi, vô
+hiệu handle cũ và xác minh reset khớp owner mới.
+Ca A114 vẫn giữ biên nhận riêng. Scope workload,
+soak và retention rộng hơn theo sổ R07.
+
+Một worker, 8,59 giây, đỉnh RSS 205.172.736 byte.
+Cleanup kiểm 13 tệp raw, rà 176 tiến trình và thu
+hồi 106.496 byte cùng 21 inode. Giữ archive và receipt.
+[Biên nhận A123](../docs/upgrades/q121-16/convergence-a123-risk-callback.json)
