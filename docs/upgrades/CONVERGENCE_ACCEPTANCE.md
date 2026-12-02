@@ -2253,3 +2253,33 @@ ghi Q121 R05, OMA C1.1 và RI V11-01/INT-02 chờ chữ ký hoặc
 đầu vào nguồn đủ quyền. Gate E và review release giữ bước
 riêng. [Biên nhận A153](convergence-a153-v3-roster.json) ·
 [Hồ sơ ký trước CI](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)
+
+
+### A154 · Xác minh hồ sơ owner trước CI
+
+A154 kiểm hai lần 160 file và đối chiếu register 714
+requirement trên checkpoint `754156f`. Core, sdist,
+native và ELF khớp các pin A151. Đầu vào runtime và
+packaging giữ nguyên. Review đọc lại 36 đầu vào lưu của
+A096 và xác minh A152/A153. Sổ giữ 29 signoff RI, bảy
+hàng cần kết quả E khi áp dụng và 23 ID OMA ở 10 nhóm
+authority. Không có scratch phải dọn. [Biên nhận A154](convergence-a154-owner-evidence-readback.json)
+
+A154 hoàn tất readback kỹ thuật. Quyết định R05, phạm vi
+OMA và V11-01 cùng custody INT-02 còn theo B2–B3.
+[Hồ sơ xác nhận](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b3--kiểm-hồ-sơ-b2-trên-ứng-viên-hội-tụ)
+
+
+### A155–A157 · Kiểm theo scope trên A151
+
+RI đạt 9 ID mỗi vai trò A151, nối đúng cửa sổ V11-01
+và cold controls từ A096. Giữ fail budget cài đặt đầu
+và đạt rebuilt khi dùng lại bản cài đã xác minh.
+[Biên nhận RI](ri/convergence-a155-v11-01-installed-readback.json)
+
+Q121 đạt hai ID ACC-09 mỗi vai trò. OMA đạt ví dụ V4
+Rust/OLHC và archive APF V1 mỗi vai trò. Ca reset raw
+A157 đạt hai biến thể với clock V2 trên ELF đã ghim.
+Tất cả cleanup đã kiểm hash và giữ raw. Hồ sơ scope
+và authority bắt buộc tiếp tục theo gói B2–B3.
+[A156/A157](convergence-a156-acc09-sdk15-installed.json)

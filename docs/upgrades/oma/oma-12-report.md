@@ -1567,3 +1567,136 @@ new artifacts for integrated qualification.
 
 [Goal and scope gates](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md) ·
 [Protected release procedure](../../release_packaging.md)
+
+## Pre-CI disposition for the proposed limited modeled scope
+
+Reviewed test and workflow commit `754156f` against the A151 runtime
+`06aa0eb23d85fda9578c0e6fdb418e108851fb10`, tree
+`89d2948481e15eda2f84eb3f663e66e11e8a6198`. Core wheel SHA-256
+`e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117`
+is identical for the direct and rebuilt roles. The A090 native ELF stays at
+`911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c`.
+There is no runtime, build or contract-input delta between A151 and this
+checkout. A152's eight OMA IDs passed on each installed role. A153's 557
+OMA-focused source IDs, 20 chronology owner IDs and four chronology public
+IDs retain their source evidence. The exact eight A134 cold restores in A149B
+retain their `076a486` runtime pin.
+[A151 installed retirement](../q121-16/convergence-a150-a151-v3-retirement.json) ·
+[A152 installed delta](../convergence-a152-retirement-delta.json) ·
+[A153 current source and historical roster](../convergence-a153-v3-roster.json) ·
+[A149B cold restore](convergence-a149-a134-installed-reader.json)
+
+Guide §19.4 permits a limited deliverable when a missing mandatory
+certification belongs to another claim. Guide §19.5 still requires all
+32 COR/SDK dispositions, affected integrated-artifact regressions and
+independent review for the selected scope. The original register has
+31 scoped runtime dispositions and one static disposition (SDK-01) among
+these 32 IDs. The table joins their original oracles to the integration
+delta and identifies what the proposed scope would require. Scope
+exclusions await approval in B2.
+[Guide §§19.4–19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) ·
+[Original 188-row case register and test pointers](oma-12-acceptance-register.json) ·
+[Proposed owner dispositions](../../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)
+
+| ID | Evidence and remaining scope |
+|---|---|
+| COR-01 | The registered policy and debt examples cover modeled scheduled/effective/cleanup transitions. The exact futures-mode account and timeline require group 2. |
+| COR-02 | Native premium and signed headroom controls cover the modeled options tuple. Venue risk-numerator and takeover claims require groups 2 and 6. |
+| COR-03 | Registered account-cash isolation is finite. Exact migration with live orders, positions and debt requires group 2. |
+| COR-04 | The dated OKX/Binance snapshot supplies policy provenance. Activation and applicable account rules for observed tiers require group 2. |
+| COR-05 | The registered STP and wallet fixtures cover synthetic identity and collateral segregation. Actual master/subaccount membership requires group 2. |
+| COR-06 | A115 reran the finite FOK precommit hold/fill oracle on both A090 roles. That Rust matcher and its wire are unchanged. |
+| COR-07 | The priced partial and residual-liability controls qualify their modeled recovery path. Venue takeover and forced settlement require group 6. |
+| COR-08 | Existing fee reserve and charge/revision controls keep modeled cash attribution. Signed bills and insurance evidence require group 6. |
+| COR-09 | A115 keeps the declared data role, arrival capacity and IOC/FOK/GTC limits on A090. An observed or full-minute route requires its own inputs and proof. |
+| COR-10 | A115 covers the modeled shared opportunity budget and same-clock contention. The exact observed-liquidity scope remains on the owner register. |
+| COR-11 | The inherited finite bid/ask, fees and post-only controls bind the modeled book. Observed top-of-book authority requires the applicable venue scope. |
+| COR-12 | A152 reran same-clock sequential, sealed and default feedback on both installs, plus pending-receipt checkpoint restore. The public lower-minute producer and its synchronous receipt path require group 7. |
+| COR-13 | Native mark and entitlement controls retain their clocks. A152 joins late mark and fixed-fact controls on both installs. Dynamic minute risk and the full producer require group 7. |
+| COR-14 | A152 reran the audit spot exchange and its atomic native postings on both roles. The nominal drawdown oracle is 30/110 and remains tied to the committed observations. |
+| COR-15 | A090's registered package and grid controls cover modeled shared capacity. Same-capital Original and authorized membership require group 5. |
+| COR-16 | The fixed-fact result/request identity is covered by A152. Fine candidate ranking and adverse fine winner audit require groups 7 and 8. |
+| SDK-01 | A151 binds source, rules and wheel inventory. A153 binds the changed test and workflow inputs. Independent exact-scope review remains required. |
+| SDK-02 | A140 checks 50 signatures, 571 exports, nine imports and 16 coarse calls on A090. A151/A152 cover the changed V3 refusal, V4 execution and prepared/default routes. The V3-to-V2 prepared default is an explicit semantic change. |
+| SDK-03 | Installed typed-unit oracles retain fee, slippage, lot, multiplier and sizing scope. The native accounting/unit implementation is unchanged from A090. |
+| SDK-04 | A152 reran the actual default, sequential and sealed feedback plans and their reports. These controls bind the named policies on the fixed economic tape. |
+| SDK-05 | The original bounded Mode 1/4/5 receipt records zero lower-bar preparation calls. A140 checks the default-off legacy routes on A090. A151/A152 establish a scoped ingress delta. A broader default or workload claim needs the applicable installed equivalence and group 8 authority. |
+| SDK-06 | A152 local RI V5/native-target and OMA reader controls respect the retained-route scope. Signed native cash, membership and cutoff still require group 10. |
+| SDK-07 | A115 and A125B bind the eligible minute-source boundary. A128/A130B use the explicit manual adapter. A public typed resolution opt-in requires group 7. |
+| SDK-08 | The fine public shortlist, its metric lineage and prepared/fresh workload exit remain with groups 7 and 8. |
+| SDK-09 | The original register binds the missing-mark control. A115 reran the backend and bracket override guard on A090. A151/A152 verify the new SDK V3 refusal and retained exact V4 route. |
+| SDK-10 | A152 rechecks audit retention, literal native quote/base postings, fixed-fact gap status and observation identity. The report claims stay limited to the retained result paths. |
+| SDK-11 | Existing typed business rejection and incompatible-ABI controls keep their scope. A151/A152 bind the new stable ingress refusal separately from financial outcomes. |
+| SDK-12 | A153 verifies source cache and plan identities. A152 reruns the cold fixed-fact peak and retained-chain controls on both wheels. Public fine plan and signed archive coverage retain groups 7 and 10. |
+| SDK-13 | The original bounded cold/warm costs and zero lower-bar preparation are retained. Representative same-work and fine workload evidence require group 8. No performance claim is proposed for this slice. |
+| SDK-14 | A140 anchors the predecessor SDK comparison. A151 and A153 bind the retirement and migration delta. Explicit release-scope and rollback review remain required. |
+| SDK-15 | Prior installs cover fixed-fact and RI Quick examples. A156 runs the published V4/OLHC HTF example and reads the sealed APF V1 predecessor archive on both A151 roles. See the checked scope below. |
+| SDK-16 | A152 and A153 cover the tested SDK/RI/OMA dependency delta. A149B keeps the exact original A134 cold reader proof, and A110 binds producer adoption of the ingress guard. Exact technical review and signed RI/APF authority remain separate. |
+
+Predecessor evidence supports only the named routes and input tuples in its
+receipt. Core/native unaffectedness does not turn those rows into fresh
+installed runs. The material SDK ingress/refusal, V4 opening/OCO,
+fixed-fact/late-mark and feedback/checkpoint changes above have local
+exact-artifact evidence. Before a limited certification, review which
+changed examples and retained profile cells the claim actually lists.
+Bind the applicable installed smoke, semantic-change and rollback evidence
+to those cells. Keep any uncovered affected cell open. A small existing
+example or archive readback can be qualified on the pinned wheels if its
+claim requires it. This audit ran no runtime or benchmark.
+[A090 guard/adoption](convergence-current-owner-component-bindings.json) ·
+[A090 policy, quote and recovery](convergence-policy-rfq-settlement-current-scope.json) ·
+[A090 EX1, SDK-09 and W6](convergence-ex1-sdk09-w6-current-receipt.json) ·
+[A090 SDK-02/14](convergence-a140-sdk-compatibility.json) ·
+[Scoped default-path costs](oma-12-reader-and-bounded-cost.json)
+
+### Authority and release claim boundaries
+
+The owner join retains 23 distinct authority IDs across seven groups.
+Groups 7, 8 and 10 have additional group-level exit gates associated with
+existing scoped rows. They contribute no extra IDs to the 23.
+All ten groups stay open for full OMA acceptance.
+
+| Group | Authority IDs | Open input and disposition |
+|---|---|---|
+| 1 | SRC-03 | Original grid needs an exact strategy/config, data/calendar and rights, opening account and original trace. Keeper is the alpha/data owner with OMA. |
+| 2 | INT-05, INT-09, MAR-03, PMR-02, PMR-04, PMR-05, POL-02, POL-03, POL-05, POL-08, RES-06, TRG-02, TRG-03 | Venue/data, OMA and Q121 must bind actual account/product, applicable dates and clocks, tiers/quota and channel receipts. The public specification snapshot supports simulations. Account-effective activation and Binance live-account brackets are unverified. |
+| 3 | ALG-05, INT-03 | Venue producer, Q121 and OMA must bind exclusive concurrent trigger/admission, effective cancel and late receipt evidence. The modeled slot tape remains scoped. |
+| 4 | PAK-06, PAK-08 | Q121, venue and OMA need the firm quote/validity, filled legs, signed fees and settlement/finality chain. Simulated RFQ/settlement controls retain their scope. |
+| 5 | ECOA-07 | RI, alpha/data, Q121 and APF need group 1 plus comparable original cohorts, matched capital/cutoff/horizon, excluded membership and replay rights. |
+| 6 | LIQ-06, LIQ-07 | Q121, venue/data and OMA need the registered special-settlement product/channel, bills and timing/revisions, actual takeover/FX/repayment and residual liabilities. |
+| 7 | Group exit | C1.1 and full BAR1M are outside the proposed claim. Endpoint/Q121, OMA and RI/data must confirm the scope before final acceptance. To reopen C1.1, bind a public typed parent BAR-close fact through the existing actor, a typed fine plan before financial preparation, and same-owner warm/cold proof under both feedback policies. |
+| 8 | Group exit | Endpoint/WFO, RI and OMA need the representative workload, modes, schedules, retention, data rights, seeds, metrics and resource envelope. The bounded existing run cannot supply that claim. |
+| 9 | SRC-07, VAL-02 | The local QuantBT common-contract tape is pinned. The comparator/license custodian, Q121 and independent reviewer need the exact Nautilus 1.230.0 wheel, provenance and allowed scope before the differential. |
+| 10 | Group exit | The Q121 guard is adopted and modeled local readback exists. Q121, RI/APF and OMA must bind authority for signed cash/membership/cutoff if claimed, and the reviewer must bind the exact integrated tuple and selected scope. |
+
+The independent review on `4b5be4d` under Q121 /122 and the A152 reviewer
+readback are recorded technical evidence. Source-team adoption for A134
+and the proposed B2 C1.1 scope signatures remain pending. Record the
+maintainer's limited claim decision and the affected owners' confirmations
+against exact SHA/tree/artifacts. Include the supported profile and
+applicable rows, the omitted capabilities, the default-off behavior, the
+retained evidence and each reopen oracle. The inherited 23 IDs and three
+additional group gates keep their recorded status. CI and release have
+their own approval gates.
+[Exact owner ledger](../convergence-owner-evidence-join.json) ·
+[Independent original-candidate review](oma-12-independent-review-receipt.json) ·
+[C1.1 source binding](convergence-a125-c11-source-input.json) ·
+[Manual native C3 and continuation](convergence-a128-c3-manual-native.json) ·
+[Warm/cold receipt](convergence-a130-c3-stream-continuation.json)
+
+
+### A156 · SDK-15 installed example and predecessor archive
+
+Both installed A151 roles passed two scoped checks. The published
+`examples/q121_closed_htf.py` used 24 UTC candles, explicit V4/OLHC
+and native Rust. One buy filled at the open for 108.5, with fee 0.0434,
+terminal NAV 20,015.4566 and zero oracle runs or static replays.
+
+The APF V1 predecessor archive kept its registered manifest, archive
+and report identities, deposit 50, TWR 0.10 and physical funds growth
+0.65. One nanosecond before the cutoff, the reader opened zero table
+files. The archive and report used zero engine, replay or minute
+calls. All eight sealed fixture files verified before and after.
+The tested scope covers this example and archive. The overall SDK
+authority and any other examples in the final claim follow the
+applicability table above. [A156 exact installed receipt](../convergence-a156-acc09-sdk15-installed.json)

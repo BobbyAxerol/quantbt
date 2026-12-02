@@ -78262,3 +78262,60 @@ Debt pre-CI giữ Q121 R05 `INCONCLUSIVE`, C1.1
 theo B2. Mỗi hàng giữ owner, lý do, bằng chứng và điều kiện
 mở lại. Hồ sơ pending không thay signoff. Gate E chờ đủ điều
 kiện A–D và quyết định đúng SHA/tree. [Gói xác nhận B2](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)
+
+
+#### D · A154 đối chiếu authority và bằng chứng trước CI
+
+Ghim checkout `754156f` / tree `106f1c3`, Q121
+`95d4679`, RI `3000958`, OMA `26aaa56`. Ba guide
+khớp hash đã bàn giao. Đọc lại hai lần 160 file đã giữ gồm
+A151–A153 và 36 đầu vào của A096. Các đầu vào runtime và
+packaging khớp A151. 714 requirement đã đối chiếu sổ
+gồm 310 Q121, 216 RI và 188 OMA. [Biên nhận A154](../docs/upgrades/convergence-a154-owner-evidence-readback.json) ·
+[Gói xác nhận B2–B3](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b3--kiểm-hồ-sơ-b2-trên-ứng-viên-hội-tụ)
+
+Q121, RI và OMA rà độc lập theo owner. Q121 đọc R05 cùng
+ACC-09/12 và 16.7–16.8. RI đọc A096/V11-01, bốn đầu vào
+INT-02 và 29 hàng Step 58. OMA giữ proposed slice, rà chính
+xác 32 COR/SDK và 23 ID của 10 nhóm authority theo
+[guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist).
+Phần giao là endpoint, A151 package và A090 ELF. Mỗi track
+ghi bằng chứng trên tuple gốc, điều kiện kế thừa và phần
+bị ảnh hưởng. Tích hợp tài liệu sau review trên nhánh hội tụ.
+
+A154 readback đạt, giữ lỗi harness đọc bộ đếm sai kiểu ở
+lượt đầu. Một verifier, 90 giây, 512 MiB RSS, 2 MiB giữ
+thêm, dự phòng 5 GiB/10.000 inode. Không tạo scratch.
+Cleanup kiểm lại input/source và ghi zero path dọn.
+Các mục có dữ liệu, owner signature hoặc exit E còn thiếu
+giữ blocker, owner và phép chốt trong B2–B3. Gate E
+tiếp tục cần quyết định riêng theo đúng SHA và tree.
+
+
+#### D · A155–A157 chốt các kiểm installed chịu ảnh hưởng
+
+RI nối A096 với A151 bằng source binding 31 module và
+9 test ID mỗi vai trò, gồm năm từ chối pre-import và bốn
+ca native. Giữ hai checkpoint trùng hash. Lượt đầu dùng
+128 MiB scratch và dừng sau khi site rebuilt đã cài xong,
+trước pytest rebuilt. A155B kiểm đúng bytes và dùng lại
+site với trần 192 MiB, rồi đạt phần thiếu. Giữ biên nhận
+dừng và thu hồi 142.598.144 byte cùng 3.643 inode sau
+khi các consumer dùng xong. [RI A155](../docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json)
+
+Q121 và OMA dùng hai site đó ở A156. Mỗi vai trò đạt hai
+ca ACC-09 public về causal callback/BAR close và hai ca
+SDK-15 về ví dụ V4 Rust cùng archive APF V1. V4 khớp giá
+mở 108,5 và NAV 20.015,4566, giữ zero static replay.
+Archive giữ identity, TWR 0,10, deposit 50, zero engine
+và zero minute calls. A157 chuyển raw reset fixture sang
+V2 open bằng close và đạt cả dict/typed trên ELF đã ghim.
+Hai lượt giữ 5 GiB dự phòng, thu hồi 16.384 byte và bốn
+inode mỗi lượt sau kiểm hash và PID/FD. Runtime và ABI
+khớp A151. [A156/A157](../docs/upgrades/convergence-a156-acc09-sdk15-installed.json)
+
+Exit kỹ thuật của các phép thử trên đã đạt. Giữ technical
+debt theo B2–B3 gồm scope R05, adoption V11-01, quyền và
+hồ sơ Original INT-02, cùng scope C1.1/OMA và 16.7–16.8.
+Gate E tiếp tục theo quyết định riêng trên ứng viên có đủ
+hồ sơ mandatory. [Hồ sơ trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b3--kiểm-hồ-sơ-b2-trên-ứng-viên-hội-tụ)

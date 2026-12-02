@@ -32,7 +32,8 @@ def test_liquidation_reset_then_tiny_run_equals_fresh(method):
     def new():
         session = native.FullReactiveSessionCore.from_prepared(market,
             np.array([1.]), np.array([5.]), np.array([.001]), 1000., .005, 0., False)
-        session.set_event_contract(3)
+        # The reset witness uses identical open and close prices.
+        session.set_event_contract(2)
         return session
 
     session = new()

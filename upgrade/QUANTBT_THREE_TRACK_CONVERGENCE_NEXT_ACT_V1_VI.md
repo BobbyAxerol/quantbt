@@ -155,6 +155,43 @@ cùng hai workflow. Ghi technical debt vào cùng hàng owner với blocker,
 evidence hiện có, claim bị ảnh hưởng và phép thử mở lại. [Sổ owner](../docs/upgrades/convergence-owner-evidence-join.json) ·
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
 
+### B3 · Kiểm hồ sơ B2 trên ứng viên hội tụ
+
+A154 xác minh hai lần hash của 160 đầu vào, gồm ba guide,
+core/sdist/native của A151, bằng chứng A152/A153 và 36 file
+lưu của A096. Pin review `754156f` / tree `106f1c3` có cùng
+đầu vào runtime và packaging với A151. Sổ giữ 310 Q121, 216 RI
+và 188 OMA. Các con số là số requirement đã đối chiếu sổ.
+Có 29 signoff RI đang mở, bảy hàng đợi kết quả E khi áp dụng
+và 23 ID OMA ở 10 nhóm authority. [Biên nhận A154](../docs/upgrades/convergence-a154-owner-evidence-readback.json)
+
+`CODEOWNERS` ghi một maintainer giữ các vai trò review code liệt kê,
+gồm benchmarks, runtime và docs. Có thể ghi chung ba quyết định
+B2 nếu người xác nhận nêu rõ vai trò áp dụng cho từng scope.
+Quyền đọc và disposition của custodian đi theo đúng nguồn. Đính
+chữ ký, ngày, phạm vi và path vào từng hàng B2.
+[Phân công review](../.github/CODEOWNERS)
+
+Regime Lab đã có digest đăng ký của báo cáo audit
+`REGIME_LAB_ACTUAL_SOURCE_AUDIT_VI.md`,
+`6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373`.
+Custodian cần cấp vị trí và grant hiện hành cho đúng nguồn mà claim dùng,
+hoặc một disposition được guide cho phép. A01, A04 và A06 cần quyền
+và manifest theo từng nguồn. A154 giữ zero lượt đọc Original
+và RI-F zero looks. [RI §13.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#134-source-inventory-and-use) ·
+[Sổ RI #02](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+| Track | Bằng chứng kỹ thuật đã chốt tại chặng B3 | Quyết định còn mở |
+| --- | --- | --- |
+| **Q121** | A156 đạt hai ca ACC-09 public trên cả hai wheel A151. A157 chuyển fixture raw reset sang V2 với open bằng close và đạt hai biến thể dict/typed. [R05, ACC-09/12 và 16.7–16.8](../docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) | Theo B2, scope R05 chờ maintainer/performance owner. Claim hiệu năng, global clauses và signoff 16.7–16.8 tiếp tục theo từng exit. |
+| **RI** | A155/A155B đối chiếu artifact và source của 31 module A096, chạy đúng 9 ca mỗi wheel. Hai checkpoint khớp byte. [Biên nhận A155](../docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json) | V11-01 chờ xác nhận adoption. #02 vẫn cần bốn đầu vào custody hoặc quyết định đúng từng path. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| **OMA** | Đối chiếu 32 COR/SDK và 23 ID authority. A156 đạt ví dụ V4 Rust/OLHC và readback archive APF V1 trên hai wheel, giữ đúng NAV và zero execution/minute reads khi đọc archive. [Phạm vi OMA-12](../docs/upgrades/oma/oma-12-report.md#pre-ci-disposition-for-the-proposed-limited-modeled-scope) | Endpoint/Q121, OMA và RI/data chờ xác nhận phạm vi B2. C1.1 giữ `PUBLIC_PRODUCER_OPEN`. |
+
+A155 giữ biên nhận dừng do scratch cài đặt vượt giới hạn ban đầu.
+A155B kiểm bản cài từ wheel rebuilt, dùng lại đúng bytes rồi chạy phần
+còn thiếu. Cả hai lane giữ raw, checkpoint, lỗi và cleanup. A156 và A157
+chạy một worker mỗi lượt dưới lock chung. [Biên nhận A156/A157](../docs/upgrades/convergence-a156-acc09-sdk15-installed.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M
