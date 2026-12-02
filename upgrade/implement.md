@@ -77330,3 +77330,18 @@ Cleanup kiểm 65 hash, 36 pin và 167 tiến trình. Thu hồi
 byte trong trần 512 MiB, dư 4.096 byte.
 [Guide Q121 Phase 16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
 [Biên nhận A116](../docs/upgrades/q121-16/convergence-w04-w03-p3-a116-receipt.json)
+
+#### D · R07 đối chiếu RC01–RC12 trên sổ A090
+
+Ghim status, scope, uncertainty và pointer của từng hàng gốc.
+RC07 và nhánh audit RC12 nối A094 direct. RC10 nối A103
+10 ca Rust qua sáu mốc và A093 16 packet mỗi wheel. RC11
+nối đúng một ca APF A106 mỗi vai trò với default-off và
+attribution dùng lại cache, không chạy tài chính. RC05
+và RC09 ghi riêng bằng chứng hữu hạn hỗ trợ từng phần.
+
+Đọc hash và JUnit có sẵn, không tạo scratch hoặc lượt đo
+mới. Owner Q121 giữ giới hạn nghiên cứu theo từng row và
+phạm vi plateau tổng thể. R04 thiếu hồ sơ shadow đầu;
+R05 cần matched workload và bộ đếm ghi ở lượt gốc.
+[Biên nhận R07](../docs/upgrades/q121-16/convergence-r07-resource-dispositions.json)
