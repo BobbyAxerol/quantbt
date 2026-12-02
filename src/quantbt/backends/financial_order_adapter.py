@@ -6,13 +6,10 @@ import functools
 from typing import Any
 
 from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
-from ..core.order_execution import OrderExecutionCommand
+from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionCommand
 from .financial_replay_adapter import adapt_native_financial_result
 from ._financial_callback import dispatch_callback
 from ..optimization.work_capture import _safe_note
-
-FEEDBACK_POLICIES = ("SEQUENTIAL_FEEDBACK", "SEALED_BATCH_FEEDBACK")
-
 
 def require_feedback_delivery(factory, policy):
     if policy is None:
@@ -51,6 +48,12 @@ class FinancialOrderContext:
         if self._information is None:
             raise ValueError("information_view was not supplied for this callback")
         return self._information.information(key)
+
+    def parent_bar_close(self, instrument_id):
+        """Return the visible parent information selection, if one exists."""
+        if self._information is None:
+            return None
+        return self._information.parent_bar_close(instrument_id)
 
     def known_balance_count(self, account: int, currency: int, bucket: int = 0):
         """Received native counts (bucket0 is available), or None if unrepresentable."""

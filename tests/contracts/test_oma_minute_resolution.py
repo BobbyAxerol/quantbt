@@ -26,11 +26,13 @@ def row(key, opening, closing, effective_end, *, index=0, price="10", volume="2"
         payload=bar if kind == "ohlcv" else {"value": price})
 
 
-def bundle(dataset_id, groups, *, requested=None, raw_edit=None):
+def bundle(dataset_id, groups, *, requested=None, raw_edit=None, assets=None):
     layers, needs, rows = [], [], []
     for group in groups:
         first, last = group[0], group[-1]
         common = {k: first[k] for k in ("instrument_id", "kind", "role", "unit", "representation", "clock_role")}
+        if assets is not None:
+            common.update(base_asset_id=assets[0], quote_asset_id=assets[1])
         limit = max(value["effective_to_ns"] - value["event_ns"] - 1 for value in group)
         layers.append(DataLayerV1(**common, intervals=(DataIntervalV1(first["effective_from_ns"], last["effective_to_ns"]),),
             record_count=len(group), max_staleness_ns=limit, observation="synthetic"))

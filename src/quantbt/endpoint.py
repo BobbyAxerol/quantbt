@@ -2596,6 +2596,7 @@ class QuantBTEndpoint:
         information_view=None,
         strategy_margin_plan=None,
         feedback_policy=None,
+        market_inputs=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2640,6 +2641,10 @@ class QuantBTEndpoint:
             isolated native-currency strategy callbacks. Sequential delivers
             each eligible order or account report. Sealed delivery publishes
             the eligible same-clock view before consuming the next timestamp.
+        market_inputs:
+            Optional ``Bar1MCloseInputsV1`` on the native-currency strategy
+            audit route. Supplies the parent information and separate trade
+            minute for the explicit synthetic cash-spot close model.
         """
         mode = self.config.mode.lower().strip()
         reject_retired_event_contract(self.config.execution_contract)
@@ -2652,7 +2657,7 @@ class QuantBTEndpoint:
                     funding_event_timestamps, funding_event_rates, fill_replay, funding_replay,
                     underlying, hedge_policy, net_option_delta, settlement_events, conversion_rates,
                     prepared_cache, prepared_market, prepared_instruments, meta_history, financial_request,
-                    outcome_plan, venue_binding, information_view, feedback_policy)) or calendar_contract != 'legacy_v1':
+                    outcome_plan, venue_binding, information_view, feedback_policy, market_inputs)) or calendar_contract != 'legacy_v1':
                 raise ValueError('strategy margin accepts only data, symbols, explicit order_commands and its typed plan')
             if any(self.config.metadata.get(key) is not None for key in
                    ('financial_contract', 'event_accounting_backend', 'fill_replay_accounting_backend')):
@@ -2682,17 +2687,29 @@ class QuantBTEndpoint:
                 or self.config.metadata.get("financial_family_spec") is not None
                 or self.config.metadata.get("financial_order_input_mode") != "strategy"):
             raise ValueError("feedback_policy requires isolated native-currency strategy callbacks")
+        if market_inputs is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None
+                or self.config.metadata.get("financial_order_input_mode") != "strategy"
+                or self.config.report_level != "audit"):
+            raise ValueError("market_inputs requires isolated native-currency strategy audit execution")
         if financial_orders:
             if outcome_plan is not None and self.config.metadata.get("financial_family_spec") is not None:
                 raise ValueError("outcome_plan requires a single explicit native request")
             from .core.financial_action import prepare_financial_action, bind_financial_action
-            action_before = prepare_financial_action(outcome_plan, financial_request)
             if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
                     basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
                     instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
                     funding_event_rates, fill_replay, funding_replay, underlying, hedge_policy, net_option_delta,
                     settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
                 raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
+            resolution = None
+            if market_inputs is not None:
+                if information_view is not None or venue_binding is not None:
+                    raise ValueError("market_inputs owns the parent information and execution data for the modeled route")
+                from .planning.bar1m import prepare_bar1m_close
+                resolution = prepare_bar1m_close(financial_request, market_inputs, feedback_policy=feedback_policy)
+                financial_request, information_view = resolution.request, resolution.information
+            action_before = prepare_financial_action(outcome_plan, financial_request)
             from .backends.financial_order_adapter import run_native_financial_orders
             self.result = None
             family_spec = self.config.metadata.get("financial_family_spec")
@@ -2708,6 +2725,9 @@ class QuantBTEndpoint:
                     **({"information_view": information_view} if information_view is not None else {}),
                     **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
             self.result = bind_financial_action(self.result, action_before)
+            if resolution is not None:
+                from types import MappingProxyType
+                self.result = replace(self.result, metadata=MappingProxyType({**self.result.metadata, **resolution.metadata()}))
             return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:

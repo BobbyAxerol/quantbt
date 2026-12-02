@@ -60,6 +60,7 @@ class MarketLayout(str, Enum):
 
 class AccountModelRef(str, Enum):
     LINEAR_QUOTE_SETTLED_GROSS_CROSS = "linear_quote_settled_gross_cross"
+    NATIVE_CURRENCY_CASH_SPOT = "native_currency_cash_spot"
 
 
 class MetricMask(IntFlag):

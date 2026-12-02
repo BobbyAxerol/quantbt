@@ -78694,3 +78694,45 @@ sử, với điều kiện mở lại theo từng claim. A–D đạt trong ph�
 thuật B7 trên các bằng chứng đã ghi. Trình một gói E với pin chính
 xác đọc sau commit, hai workflow, sáu job và scope giới hạn. Gate E
 chờ duyệt riêng. [Phạm vi và yêu cầu duyệt Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+#### C1.1 · Public BAR1M cash-spot close theo Goal OMA
+
+Maintainer mở lại C1.1 và full BAR1M để nghiệm thu OMA trước CI.
+Nhánh thực thi là `integration/q121-ri-oma-convergence`, nền `53c3b32`.
+Các tip bàn giao Q121 `95d4679`, RI `3000958`, OMA `26aaa56` là mốc
+đối chiếu phần giao. Endpoint/Q121 giữ order input và ledger native.
+RI/data giữ dữ liệu đã xác minh theo role và cutoff. OMA sở hữu oracle
+mô phỏng và phép kiểm public route. Scope trước mắt là cell tiền mặt
+spot C1.1 qua tùy chọn typed trên `event_driven().simulate()` với cùng
+matcher, feedback và plan. Mốc Gate E cũ là receipt lịch sử khi source
+thay đổi. Full BAR1M mặc định tắt trong guide §19.5.
+[Kế hoạch C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai) · [Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#146-v12--public-sdk-contract-optional-resolution-stable-endpoint)
+
+Exit cho source producer gồm parent close chỉ thấy ở receipt, arrival
+C2+1, fill tối đa theo ppm tại C3 và report C3+20. Kiểm hai feedback
+policy, zero volume, lot/tick/role, IOC/FOK và default-off. Chặng kế
+tiếp dùng cùng plan để kiểm prefix bất biến, warm/cold, checkpoint sai
+plan, sau đó build hai core wheel cùng ELF đã ghim. Full BAR1M và các
+nhóm evidence ngoài cell tiếp tục có exit riêng.
+
+Lượt source đầu một worker, 180 giây, 768 MiB RSS, 64 MiB scratch,
+1 MiB evidence và dự phòng 5 GiB/10.000 inode. Chỉ dọn chính xác
+site native và cache tạm ở `attempt-180*/scratch` sau kiểm PID/FD/maps.
+Giữ raw log, manifest, source và wheel nguyên hash.
+
+A180B đạt 269 ca trên source với native ELF A090, gồm 17 ca C1.1
+qua public endpoint. Parent 110 đến C2, lệnh đến C2+1 và 3 lot tại
+101 chỉ khớp ở C3. Client nhận tại C3+20 trên cả hai policy. Thay
+đổi trade minute tương lai giữ nguyên prefix client, còn kết quả cuối
+phản ánh dữ liệu mới. Zero volume, 100.000 ppm, IOC/FOK, thiếu hoặc
+muộn phút, sai asset/role/grid và lối gọi default-off có đối chứng.
+Hai cleanup thu hồi quan sát 64.417.792 byte và 42 inode. Kiểm lại
+source, ABI A090 và các log đã ghim.
+[Biên nhận source A180/A180B](../docs/upgrades/oma/convergence-a180-public-close-source.json)
+
+Phần public source đạt. C1.1 còn exit warm/cold và chạy trên wheel
+direct/rebuilt. Technical debt của full BAR1M gồm nhiều phút và
+nhiều nguồn, đường giá nội phút, ambiguity, shared capacity,
+risk/valuation, EX1/END và reader trên public route. Venue/account,
+Original, comparator, WFO đại diện và signed cash giữ đúng các hàng
+authority của OMA. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)

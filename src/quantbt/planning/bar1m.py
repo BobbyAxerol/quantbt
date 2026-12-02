@@ -1,0 +1,176 @@
+"""Lower the bounded BAR1M cash-spot plan to the existing native order inputs."""
+
+from dataclasses import dataclass, replace
+from decimal import Decimal, localcontext
+from fractions import Fraction
+
+from ..contracts._shared import content_digest
+from ..contracts.bar1m import Bar1MCloseInputsV1
+from ..contracts.bundle import _confirmed_minute_bars, _verified_content
+from ..contracts.data import DataIntervalV1, _check
+from ..contracts.information import InformationKeyV1, InformationRevisionV1, InformationViewV1
+from ..contracts.minute_resolution import resolve_minute_data
+from ..core.financial_transport import FinancialExecutionRequestV1
+from ..core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionProfile
+from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
+from ..metrics._financial_wfo_identity import request_identity
+from .models import (AccountModelRef, BackendDecisionReason, BackendKind, ExecutionPlan, MarketLayout,
+                     NumericPolicy, OutputRequirements, RunProfile, StrategyMode, TraceRequirements, WorkloadClass)
+
+CONTRACT = "bar1m_spot_close_v1"
+MINUTE_NS = 60_000_000_000
+MAX_CLOCK = (1 << 63) - 1
+
+
+def _verified(bundle):
+    manifest, rows, _, witness = _verified_content(bundle.manifest_bytes, bundle.rows_bytes, bundle.request)
+    return manifest, rows, content_digest(witness)
+
+
+def _layer(manifest, row, inputs, *, allow_legacy_assets):
+    layer = next(candidate for candidate in manifest.layers
+                 if (candidate.instrument_id, candidate.kind, candidate.role) == row.key)
+    assets = (layer.base_asset_id, layer.quote_asset_id)
+    _check(row.observation == "synthetic" and layer.observation == "synthetic",
+           "UNSUPPORTED_BAR1M_SOURCE", "observation", "C1.1 requires a declared synthetic bar source")
+    _check(layer.unit == "quote_per_base;volume=base" and layer.settlement_asset_id is None,
+           "BAR1M_UNIT_MISMATCH", "unit", "expected cash-spot quote/base price and base-unit volume")
+    _check(assets == (inputs.base_asset_id, inputs.quote_asset_id)
+           or (allow_legacy_assets and assets == (None, None)),
+           "MARKET_ASSET_MISMATCH", "layer", "bars must match the declared synthetic cash-spot basis")
+    return layer
+
+
+def _grid_count(value, scale, quantum, name, *, minimum):
+    count = Fraction(Decimal(value)) * Fraction(scale) / Fraction(Decimal(quantum))
+    _check(count.denominator == 1 and minimum <= count <= MAX_CLOCK,
+           "BAR1M_OFF_GRID", name, "value must map exactly to the native price or lot grid")
+    return count.numerator
+
+
+def _event(row, layer, instrument, inputs, sequence):
+    _check(row.clock_role == "execution_observation" and row.event_ns == row.known_ns == row.available_ns,
+           "UNSUPPORTED_BAR_CLOSE_AVAILABILITY", "execution_minutes", "native matching requires an on-time trade close")
+    received = row.event_ns + inputs.market_receipt_delay_ns
+    _check(row.received_ns is None or row.received_ns == received,
+           "BAR1M_RECEIPT_MISMATCH", "market_receipt_delay_ns", "declared delay differs from the source receipt")
+    origin = inputs.clock_origin_ns
+    return LiquidityExecutionEvent(
+        event_id=sequence, source_id=1, source_sequence=sequence, kind="bar", symbol=instrument.symbol,
+        epoch=1, sequence=sequence, previous_sequence=sequence-1 if sequence > 1 else None,
+        economic_at=row.event_ns-origin, available_at=row.available_ns-origin, received_at=received-origin,
+        bar_open_at=row.payload["open_ns"]-origin,
+        price_ticks=_grid_count(row.payload["close"], layer.price_scale, instrument.price_quantum, "close", minimum=1),
+        lots=_grid_count(row.payload["volume"], layer.quantity_scale, instrument.quantity_quantum, "volume", minimum=0),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class PreparedBar1MCloseV1:
+    request: FinancialExecutionRequestV1
+    information: InformationViewV1
+    plan: ExecutionPlan
+    # Immutable projection facts retained on the resulting public execution.
+    provenance: tuple[tuple[str, str | int], ...]
+    feedback_policy: str
+
+    def metadata(self):
+        return {"execution_plan": self.plan.to_dict(), "bar1m_close_v1": dict(self.provenance)}
+
+
+def prepare_bar1m_close(request, inputs, *, feedback_policy):
+    """Validate byte ownership and clock roles before loading the native owner."""
+    if type(inputs) is not Bar1MCloseInputsV1 or type(request) is not FinancialExecutionRequestV1:
+        raise TypeError("BAR1M close requires exact Bar1MCloseInputsV1 and FinancialExecutionRequestV1")
+    _check(type(feedback_policy) is str and feedback_policy in FEEDBACK_POLICIES,
+           "BAR1M_FEEDBACK_POLICY", "feedback_policy",
+           "select explicit sequential or sealed feedback")
+    request.validate_components()
+    component = request.financial
+    orders = component.order_bundle
+    _check(type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
+           and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
+           and component.admission == "model_proposal" and component.retention == "audit",
+           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected one modeled cash-spot account and audit retention")
+    _check(orders.liquidity_bundle is None and not orders.opportunities and not orders.recorded_reports,
+           "BAR1M_MIXED_LIQUIDITY", "financial_request", "minute data is the sole execution observation source")
+    instrument, = orders.instruments
+    _check(len(component.currencies) == 2 and {instrument.base, instrument.quote} == {0, 1}
+           and component.reporting_currency == instrument.quote and component.risk_request is None
+           and component.product_bundle is None and not component.instruments and not component.opening_positions
+           and not component.operations and not component.opening_reservations and not component.opening_transfer_claims
+           and (component.carry_bundle is None or not component.carry_bundle.events)
+           and orders.initial_risk is None and orders.risk_observation_plan is None
+           and orders.package_bundle is None and orders.algorithm_bundle is None and orders.business_response_plan is None,
+           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
+    _check(all(account == component.accounts[0] and currency == instrument.quote
+               and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
+               for account, currency, amounts in component.opening_balances),
+           "UNSUPPORTED_BAR1M_SCOPE", "opening_balances", "this synthetic cell starts flat with available quote cash")
+
+    parent_end = inputs.parent_interval.end_ns
+    resolution = resolve_minute_data(inputs.parent_source, inputs.parent_minutes,
+        instrument_id=inputs.instrument_id, parent=inputs.parent_interval, signal_role="trade_price",
+        known_at_ns=parent_end)
+    parent = resolution.parent_signal
+    signal_manifest, _, _ = _verified(inputs.parent_source)
+    parent_basis = _layer(signal_manifest, parent, inputs, allow_legacy_assets=True)
+    prior_manifest, _, _ = _verified(inputs.parent_minutes)
+    prior = resolution.execution_rows[-1]
+    prior_basis = _layer(prior_manifest, prior, inputs, allow_legacy_assets=True)
+    market_manifest, rows, market_identity = _verified(inputs.execution_minutes)
+    following_minute = DataIntervalV1(parent_end, parent_end + MINUTE_NS)
+    close, = _confirmed_minute_bars(rows, inputs.execution_minutes.request, instrument_id=inputs.instrument_id,
+        role="trade_price", parent=following_minute, known_at_ns=following_minute.end_ns)
+    market_basis = _layer(market_manifest, close, inputs, allow_legacy_assets=False)
+    events = (_event(prior, prior_basis, instrument, inputs, 1), _event(close, market_basis, instrument, inputs, 2))
+
+    received = parent.received_ns if inputs.parent_receipt_ns is None else inputs.parent_receipt_ns
+    _check(received is not None and parent.available_ns <= received < parent.effective_to_ns
+           and (parent.received_ns is None or received == parent.received_ns),
+           "BAR1M_PARENT_RECEIPT", "parent_receipt_ns", "declare a receipt matching the source and still effective at receipt")
+    origin = inputs.clock_origin_ns
+    parent_clock = received-origin
+    _check(orders.started_at <= events[0].bar_open_at and events[1].economic_at > parent_clock
+           and component.as_of >= max(events[1].received_at, events[1].available_at + orders.profile.feedback_latency_ns),
+           "BAR1M_REQUEST_HORIZON", "financial_request", "cover the parent, next minute and the modeled feedback frontier")
+    _check(not orders.scheduled_commands and not orders.definition_events,
+           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "the close cell uses the existing strategy and a fixed instrument grid")
+
+    parent_identity = content_digest((resolution.parent_source_sha256, inputs.base_asset_id, inputs.quote_asset_id,
+                                      str(parent_basis.price_scale), origin, received))
+    key = InformationKeyV1(inputs.instrument_id, "bar_close", "close", "parent_signal", "quote_per_base",
+        signal_manifest.dataset_id, parent_identity, parent.effective_to_ns-parent.event_ns-1, actors=("client",))
+    # Decimal precision is bounded by the mini-bundle contract; integer-ratio
+    # validation above stays independent of the process decimal context.
+    with localcontext() as ctx:
+        ctx.prec = 160
+        signal_price = Decimal(parent.payload["close"]) * parent_basis.price_scale
+    view = InformationViewV1((key,), (InformationRevisionV1(key, parent.record_id, parent.record_id, 0, signal_price,
+        parent.event_ns-origin, parent.effective_from_ns-origin, parent.effective_to_ns-origin,
+        parent.known_ns-origin, parent.available_ns-origin, parent_clock, observation=parent.observation),), parent_identity)
+
+    liquidity = LiquidityExecutionBundle(profile=LiquidityExecutionProfile(revision=1, model_id=1,
+        fidelity="bar_conditional", maximum_age_ns=MINUTE_NS, participation_ppm=inputs.participation_ppm),
+        events=events)
+    lowered = replace(component, order_bundle=replace(orders, liquidity_bundle=liquidity,
+        decision_times=tuple(sorted(set(orders.decision_times) | {parent_clock}))))
+    required = FinancialExecutionRequestV1(financial=lowered).handshake.required_capabilities
+    handshake = replace(request.handshake, required_capabilities=tuple(set(required) | set(request.handshake.required_capabilities)))
+    envelope = FinancialExecutionRequestV1(financial=lowered, handshake=handshake)
+    provenance = dict(resolution=CONTRACT, scope="EXECUTION_AND_RISK_CASH_SPOT_CLOSE", backend="rust",
+        parent_source=resolution.parent_source_sha256, parent_minute_source=resolution.minute_source_sha256,
+        execution_minute_source=market_identity, parent_receipt_utc_ns=received,
+        parent_close_utc_ns=parent.event_ns, execution_close_utc_ns=close.event_ns,
+        market_receipt_delay_ns=inputs.market_receipt_delay_ns, origin_utc_ns=origin,
+        instrument_id=inputs.instrument_id, base_asset_id=inputs.base_asset_id, quote_asset_id=inputs.quote_asset_id,
+        native_symbol=instrument.symbol, native_base_currency=instrument.base, native_quote_currency=instrument.quote,
+        parent_price_basis=parent_identity, parent_information_fingerprint=view.fingerprint,
+        participation_ppm=inputs.participation_ppm, feedback_policy=feedback_policy,
+        price_kind="TRADE_CLOSE", ancillary_market_roles="UNUSED_IN_CASH_SPOT_CLOSE_CELL")
+    plan = ExecutionPlan(CONTRACT, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
+        BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
+        OutputRequirements(), TraceRequirements(), NumericPolicy(), MarketLayout.ALIGNED_OHLCV,
+        AccountModelRef.NATIVE_CURRENCY_CASH_SPOT, handshake.fingerprint,
+        request_identity(lowered), content_digest(provenance)).with_fingerprint()
+    return PreparedBar1MCloseV1(envelope, view, plan, tuple(provenance.items()), feedback_policy)

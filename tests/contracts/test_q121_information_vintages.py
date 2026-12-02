@@ -30,6 +30,7 @@ _KEY_SEMANTICS = {
     "borrow_capacity": ("borrow", "capacity", "base_qty", "available_capacity"),
     "haircut": ("collateral", "haircut", "fraction", "gross_collateral"),
     "ratio": ("signal", "feature", "ratio", "model_ratio"),
+    "bar_close": ("close", "parent_signal", "quote_per_base", "eth-synthetic-quote"),
 }
 
 
@@ -189,6 +190,54 @@ def test_absent_receipt_is_never_inferred_from_exchange_or_query_clock():
     _assert_unavailable(_select(view, key, effective=500))
     assert _select(view, key, effective=500, actor="exchange_native").selected == row
     _assert_unavailable(view.bind_client(received_at_ns=500, decision_id=1, event_id=2).information(key))
+
+
+def test_bar_close_uses_own_basis_and_is_visible_from_the_client_receipt():
+    key = _key("bar_close", actors=("client",))
+    row = _row(key, value="110.000000000000001")
+    view = _view(key, row)
+    expected = Decimal("110.000000000000001")
+
+    _assert_unavailable(_select(view, key, effective=9, knowledge=40))
+    _assert_unavailable(view.bind_client(received_at_ns=39, decision_id=7, event_id=8).information(key))
+    received = view.bind_client(received_at_ns=40, decision_id=9, event_id=10).information(key)
+    assert received.value == expected
+    assert received.selected == row
+    assert (received.effective_at_ns, received.decision_id, received.event_id) == (40, 9, 10)
+
+    _assert_unavailable(_select(view, key, actor="exchange_native"), "NOT_AUTHORIZED")
+    _assert_unavailable(_select(view, replace(key, basis_ref="eth-other-quote")), "NOT_AUTHORIZED")
+    trigger = replace(key, kind="trigger_price", component="price", role="last", unit="price_ticks")
+    _assert_unavailable(_select(view, trigger), "NOT_AUTHORIZED")
+    _assert_unavailable(_select(_view(key, replace(row, received_ns=None)), key))
+
+
+@pytest.mark.parametrize("field,value,code", [
+    ("component", "open", "INVALID_INFORMATION_ROLE"),
+    ("role", "mark", "INVALID_INFORMATION_ROLE"),
+    ("unit", "price_ticks", "INVALID_INFORMATION_UNIT"),
+    ("clock_role", "financial_assessment", "INVALID_CLOCK_ROLE"),
+    ("actors", ("exchange_native",), "INVALID_INFORMATION_ACTOR"),
+    ("actors", ("client", "exchange_native"), "INVALID_INFORMATION_ACTOR"),
+])
+def test_bar_close_rejects_other_roles_units_and_audiences(field, value, code):
+    key = _key("bar_close", actors=("client",))
+    with pytest.raises(ContractError) as error:
+        replace(key, **{field: value})
+    assert (error.value.code, error.value.field) == (code, field)
+
+
+@pytest.mark.parametrize("field,value,code", [
+    ("value", "0", "INVALID_NUMBER"),
+    ("value", "-1", "INVALID_NUMBER"),
+    ("value", 110.0, "INVALID_NUMBER"),
+    ("effective_from_ns", 9, "INVALID_INFORMATION_CLOCK"),
+])
+def test_bar_close_rejects_invalid_price_and_pre_close_effective_clock(field, value, code):
+    key = _key("bar_close", actors=("client",))
+    with pytest.raises(ContractError) as error:
+        _row(key, **{field: value})
+    assert (error.value.code, error.value.field) == (code, field)
 
 
 @pytest.mark.parametrize("authorized,denied", [

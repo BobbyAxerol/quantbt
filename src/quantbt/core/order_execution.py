@@ -37,6 +37,7 @@ __all__ = [
 ]
 
 CAMPAIGN_ENTRY_SLOTS_CAPABILITY = "order_campaign_entry_slots_v1"
+FEEDBACK_POLICIES = ("SEQUENTIAL_FEEDBACK", "SEALED_BATCH_FEEDBACK")
 
 _I64_MIN, _I64_MAX = -(1 << 63), (1 << 63) - 1
 _U16_MAX, _U32_MAX, _U64_MAX = (1 << 16) - 1, (1 << 32) - 1, (1 << 64) - 1

@@ -9,7 +9,10 @@ from ._shared import canonical_json, content_digest, require_identifier, timesta
 from .data import MAX_DATA_LAYERS, MAX_MINI_BYTES, MAX_MINI_ROWS, _Spec, _check, _decimal, _integer, _items
 
 
-INFORMATION_KINDS = ("funding_rate", "fx", "greek", "borrow_rate", "borrow_capacity", "haircut", "ratio", "trigger_price")
+INFORMATION_KINDS = (
+    "funding_rate", "fx", "greek", "borrow_rate", "borrow_capacity", "haircut", "ratio", "trigger_price",
+    "bar_close",
+)
 INFORMATION_ACTORS = ("client", "exchange_native")
 
 
@@ -43,10 +46,21 @@ class InformationKeyV1(_Spec):
         if self.kind == "trigger_price":
             _check(self.role in ("last", "mark", "index") and self.unit == "price_ticks",
                    "INVALID_INFORMATION_ROLE", "role", "trigger price requires last, mark or index in price ticks")
+        if self.kind == "bar_close":
+            _check(self.component == "close", "INVALID_INFORMATION_ROLE", "component",
+                   "bar close requires the close component")
+            _check(self.role == "parent_signal", "INVALID_INFORMATION_ROLE", "role",
+                   "bar close requires a parent signal")
+            _check(self.unit == "quote_per_base", "INVALID_INFORMATION_UNIT", "unit",
+                   "bar close requires quote currency per base unit on the declared basis")
+            _check(self.clock_role == "strategy_information", "INVALID_CLOCK_ROLE", "clock_role",
+                   "bar close is strategy information")
         _integer(self.max_staleness_ns, "max_staleness_ns")
         actors = _items(self.actors, "actors", 2)
         _check(bool(actors) and len(set(actors)) == len(actors) and all(a in INFORMATION_ACTORS for a in actors),
                "INVALID_INFORMATION_ACTOR", "actors", "declare distinct supported audiences")
+        _check(self.kind != "bar_close" or actors == ("client",),
+               "INVALID_INFORMATION_ACTOR", "actors", "bar close requires the client audience")
         object.__setattr__(self, "actors", tuple(sorted(actors)))
         _check(type(self.allow_negative_borrow_rate) is bool and
                (not self.allow_negative_borrow_rate or self.kind == "borrow_rate"),
@@ -84,6 +98,8 @@ class InformationRevisionV1(_Spec):
         if self.key.kind == "trigger_price":
             _check(0 < value <= (1 << 63) - 1 and value == value.to_integral_value(),
                    "INVALID_NUMBER", "value", "trigger price requires positive int64 price ticks")
+        _check(self.key.kind != "bar_close" or value > 0,
+               "INVALID_NUMBER", "value", "bar close requires a positive exact quote price")
         _check(self.key.kind != "borrow_capacity" or value >= 0, "INVALID_NUMBER", "value", "capacity cannot be negative")
         _check(self.key.kind != "haircut" or 0 <= value <= 1, "INVALID_NUMBER", "value", "haircut must be in [0,1]")
         _check(self.key.kind != "borrow_rate" or value >= 0 or self.key.allow_negative_borrow_rate,
@@ -96,6 +112,8 @@ class InformationRevisionV1(_Spec):
                 _time(getattr(self, name), name)
         _check(self.effective_from_ns < self.effective_to_ns and self.economic_ns <= self.known_ns <= self.available_ns,
                "INVALID_INFORMATION_CLOCK", "revision", "require effective interval and economic <= known <= available")
+        _check(self.key.kind != "bar_close" or self.economic_ns <= self.effective_from_ns,
+               "INVALID_INFORMATION_CLOCK", "effective_from_ns", "bar close cannot be effective before the close")
         _check(self.received_ns is None or self.available_ns <= self.received_ns,
                "INVALID_INFORMATION_CLOCK", "received_ns", "receipt cannot precede availability")
         _check((self.fit_cutoff_ns is None) == (self.fit_ready_ns is None) and
@@ -242,6 +260,15 @@ class BoundInformationViewV1:
     received_at_ns: int
     decision_id: int
     event_id: int
+
+    def parent_bar_close(self, instrument_id):
+        """Return the visible, qualified parent close at this client clock."""
+        require_identifier(instrument_id, "instrument_id")
+        visible = tuple(s for s in self._selections if s.key.kind == "bar_close"
+                        and s.key.instrument_id == instrument_id and s.status == "VALID")
+        _check(len(visible) <= 1, "AMBIGUOUS_OBSERVATION", "instrument_id",
+               "multiple parent close bases are visible; select an explicit key")
+        return visible[0] if visible else None
 
     def __post_init__(self):
         _time(self.received_at_ns, "received_at_ns")

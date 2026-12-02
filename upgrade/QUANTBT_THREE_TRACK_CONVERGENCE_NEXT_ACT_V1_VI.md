@@ -796,6 +796,17 @@ hội tụ trước shared producer edit. Chạy public, warm/cold, default-off 
 reader gates của C1.1 trên hai core wheel đã ghim. C1.1 chưa cấp quyền với
 full BAR1M, actual venue, signed RI/APF và Original.
 
+##### C1.1 · Public producer source A180B
+
+`QuantBTEndpoint.event_driven(...).simulate()` nhận opt-in
+`market_inputs=Bar1MCloseInputsV1(...)` trên route native cash spot audit.
+Producer chuẩn bị parent 110 từ nguồn đã đóng, ánh xạ UTC sang native
+clock, rồi hạ phút trade sau parent vào matcher hiện có. Callback dùng
+`context.parent_bar_close("ETH")` tại clock nhận. A180B đạt 17 ca
+public và 269 ca tổng cộng với ELF A090. Kết quả source đã đạt,
+còn phép kiểm cùng plan qua warm/cold và hai core wheel cài độc lập.
+[Biên nhận A180B](../docs/upgrades/oma/convergence-a180-public-close-source.json)
+
 ### C2 · Nautilus SRC-07 và VAL-02
 
 Đề xuất runner fixture-only dùng public BacktestEngine
