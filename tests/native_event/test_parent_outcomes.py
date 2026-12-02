@@ -198,6 +198,7 @@ def test_old_wheel_parent_guard_precedes_tape_or_schedule_mutation():
     from quantbt.backends._native_event_rust import (
         NativeEventRustBackendError, RustFullRunner, RustReactiveSessionAdapter,
     )
+    from quantbt.backends.native_reactive_window import ReactiveWindowV1
     full = object.__new__(RustFullRunner)
     full._parent_outcomes_capable = False
     with pytest.raises(NativeEventRustBackendError, match='native_event_parent_outcomes_v1'):
@@ -205,6 +206,8 @@ def test_old_wheel_parent_guard_precedes_tape_or_schedule_mutation():
     reactive = object.__new__(RustReactiveSessionAdapter)
     reactive._parent_outcomes_capable = False
     frame, schedule = fixture('late_full')
+    reactive.window = ReactiveWindowV1.resolve(len(frame))
+    reactive.chronology = None
     with pytest.raises(NativeEventRustBackendError, match='native_event_parent_outcomes_v1'):
         reactive.schedule(3, schedule[3])
     assert not hasattr(reactive, 'scheduled')

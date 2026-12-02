@@ -1,16 +1,23 @@
 from __future__ import annotations
 
 import importlib.util
+from types import ModuleType
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from quantbt import OrderCommand, OrderSide, OrderType, TimeInForce
+from quantbt.backends._native_event_rust import (
+    probe_native_event_rust_extension,
+    resolve_native_event_backend,
+)
+from quantbt.core.native_event_parity import assert_native_event_full_parity as certify_backend_parity
 
 from .conftest import SEED, ScheduledCommandStrategy, assert_native_event_full_parity, bars, run_reactive
 
 
-def test_native_event_python_vs_replay_randomized():
+def _randomized_commands():
     rng = np.random.default_rng(SEED)
     df = bars(64)
     schedule = {}
@@ -51,7 +58,11 @@ def test_native_event_python_vs_replay_randomized():
             long = False
         if commands:
             schedule[bar] = commands
+    return df, schedule
 
+
+def test_native_event_python_vs_replay_randomized():
+    df, schedule = _randomized_commands()
     strategy = ScheduledCommandStrategy(schedule)
     oracle = run_reactive("replay_certified", strategy, data=df)
     candidate = run_reactive("single_pass", ScheduledCommandStrategy(schedule), data=df)
@@ -61,10 +72,31 @@ def test_native_event_python_vs_replay_randomized():
         raise AssertionError(f"seed={SEED}") from exc
 
 
+@pytest.mark.skipif(
+    importlib.util.find_spec("_quantbt_native") is None,
+    reason="quantbt-native wheel is required for reactive Rust parity",
+)
 def test_native_event_rust_vs_replay_randomized():
-    if importlib.util.find_spec("quantbt_native") is None and importlib.util.find_spec("_quantbt_native") is None:
-        pytest.skip("quantbt-native extension is Phase 44; rust parity activates when the wheel exists")
-    pytest.skip("rust native-event routing is not exposed until Phase 44")
+    df, schedule = _randomized_commands()
+    oracle = run_reactive("replay_certified", ScheduledCommandStrategy(schedule), data=df)
+    candidate = run_reactive(
+        "single_pass", ScheduledCommandStrategy(schedule), data=df, native_backend="rust",
+    )
+    assert candidate.metadata["native_event_backend_resolved"] == "rust"
+    assert oracle.fills
+    # Compare the public lifecycle audit rows directly.
+    certificate = certify_backend_parity(candidate, oracle, require_full=False)
+    assert certificate["passed"] is True
+    assert "fills" in certificate["compared_fields"]
+    pd.testing.assert_series_equal(candidate.returns, oracle.returns, check_exact=True)
+    for key in ("command_report", "order_events"):
+        assert not oracle.metadata[key].empty
+        pd.testing.assert_frame_equal(
+            candidate.metadata[key].reset_index(drop=True),
+            oracle.metadata[key].reset_index(drop=True),
+            check_exact=True,
+            check_like=True,
+        )
 
 
 def test_native_event_backend_fallback_without_extension():
@@ -91,6 +123,12 @@ def test_native_event_backend_fallback_without_extension():
 
 
 def test_native_event_backend_version_mismatch_falls_back():
-    if importlib.util.find_spec("quantbt_native") is None and importlib.util.find_spec("_quantbt_native") is None:
-        pytest.skip("native extension version negotiation is Phase 44; Python fallback is current baseline")
-    pytest.skip("version mismatch fallback requires a native wheel test fixture")
+    module = ModuleType("_quantbt_native")
+    module.api_version = lambda: "0.2"
+    module.capabilities = lambda: {"reactive_session": True}
+    status = probe_native_event_rust_extension(module=module)
+    selection = resolve_native_event_backend("auto", extension_status=status, environment={})
+    assert selection.resolved == "python"
+    assert selection.extension.available
+    assert not selection.extension.compatible
+    assert "version mismatch" in selection.extension.reason

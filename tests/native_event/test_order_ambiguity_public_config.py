@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt import AccountConfig, ExecutionConfig
 from quantbt.api import event_driven as event_api
 from quantbt.backends import reactive_wfo_work
 from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
@@ -43,7 +44,8 @@ def config(**changes):
 def api_kwargs(**changes):
     values = dict(
         datetime_index=(0,), commands=(), closes=None, highs=None, lows=None,
-        opens=None, volumes=None, symbols=("asset",), account=object(), execution=object(),
+        opens=None, volumes=None, symbols=("asset",),
+        account=AccountConfig(initial_capital=10_000.0), execution=ExecutionConfig(),
         native_backend="rust", backend_policy=None, execution_contract=None,
         report_level="score", audit_sink="none", audit_sink_path=None,
         funding_rate=0.0, use_funding=False, contract_size=1.0, leverage=1.0,
@@ -60,7 +62,8 @@ def test_exact_optional_limit_on_endpoint_and_engine_config(limit):
     assert value.native_order_ambiguity_capture_limit is limit
     engine = BacktestEngineV2(
         backend="native_event", native_backend="rust", order_commands=[],
-        account=object(), execution=object(), auto_run=False, **{OPTION: limit},
+        account=AccountConfig(initial_capital=10_000.0), execution=ExecutionConfig(),
+        auto_run=False, **{OPTION: limit},
     )
     assert engine.native_order_ambiguity_capture_limit is limit
     assert engine._explicit_order_commands is True
