@@ -1,0 +1,292 @@
+{
+  "checkout": "7971248f9b51259b64c7194e426b317d212a4781",
+  "cleanup": {
+    "observed_free_bytes": 43765760,
+    "observed_free_inodes": 935,
+    "sealed_pytest_fixtures": 6
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "bytes": 1100,
+      "path": ".maturin/convergence-acceptance/attempt-164/ADMISSION.md",
+      "sha256": "481e0045a3fad7f461b8504499a564ac94aa607916dd6b29f6c0036645a990bb"
+    },
+    "cleanup.json": {
+      "bytes": 3386,
+      "path": ".maturin/convergence-acceptance/attempt-164/cleanup.json",
+      "sha256": "d0aacf301dfba38bf7dec179a6371a363df398ceaeb86e197c9ac90165243416"
+    },
+    "cleanup.py": {
+      "bytes": 3004,
+      "path": ".maturin/convergence-acceptance/attempt-164/cleanup.py",
+      "sha256": "96a1b56db392b698a80666596009615c0830c92985e0cc7e73b81c7b79b371fe"
+    },
+    "direct-execution.json": {
+      "bytes": 2258,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct-execution.json",
+      "sha256": "ad14e047f4a6e6ed729fceb9c36ac4d526d00faaca0f06788cc51a44bced07d2"
+    },
+    "direct-install.log": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct-install.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "direct-install.time": {
+      "bytes": 35,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct-install.time",
+      "sha256": "7324bfce5e530b2b1bd54a9fddd185d10b0e049c3b093f8927bc3df97ed83033"
+    },
+    "direct-runtime.log": {
+      "bytes": 98,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct-runtime.log",
+      "sha256": "1dade95db4c9300a5956b02adbea7f381e217ab8cddaa58237451bb2b6786b26"
+    },
+    "direct-runtime.time": {
+      "bytes": 37,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct-runtime.time",
+      "sha256": "0842b3d54c13b8653129071ba6ef2ec9e260a581c7396e6a08fdf91283b982b2"
+    },
+    "direct.json": {
+      "bytes": 1712,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct.json",
+      "sha256": "805fad098a942be6b36b22fd213708cc51489ff4af0cd70759588e58cef25a65"
+    },
+    "direct.xml": {
+      "bytes": 1339,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct.xml",
+      "sha256": "0cfff57ca6d60464701c427e6798a1ecc843365a05bbfaccf593f5bc0fb23a61"
+    },
+    "inputs.sha256": {
+      "bytes": 1438,
+      "path": ".maturin/convergence-acceptance/attempt-164/inputs.sha256",
+      "sha256": "280e1e87ae48b7877968ab57ba8f4ab412998da0e463eab47f5e830b887e0f91"
+    },
+    "pytest-fixtures.zip": {
+      "bytes": 1474,
+      "path": ".maturin/convergence-acceptance/attempt-164/pytest-fixtures.zip",
+      "sha256": "4aeed32b82dd3c693d1387d59e8e9a653cd9543dcdb7a7c242bcb50970b0f857"
+    },
+    "rebuilt-execution.json": {
+      "bytes": 948,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt-execution.json",
+      "sha256": "6ad716aa3df0a6ccf635a9f2911f593cce732bff7e19f206609451d7cdd6631e"
+    },
+    "rebuilt-runtime.log": {
+      "bytes": 98,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt-runtime.log",
+      "sha256": "c0383ad1db55dae26894b3311f1215a49c08143d47b90de5a41f0889795ba863"
+    },
+    "rebuilt-runtime.time": {
+      "bytes": 37,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt-runtime.time",
+      "sha256": "14e9ed4b06e9793cdf9a88c0582a8ba988eb4091f01818f691d50cf1ea98f3e4"
+    },
+    "rebuilt.json": {
+      "bytes": 1717,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt.json",
+      "sha256": "f4aae320b9700b10e44e4d82b6a9fb50fbd3b00b2745b807dd581124833229b1"
+    },
+    "rebuilt.xml": {
+      "bytes": 1339,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt.xml",
+      "sha256": "403f1b56feb5729151e406691da43fcc80838781aad6f43782605dc50aab7366"
+    },
+    "run.py": {
+      "bytes": 3636,
+      "path": ".maturin/convergence-acceptance/attempt-164/run.py",
+      "sha256": "81c2ffc011b77c9401b207ef6e755a1e3fd3195b02c9e5bcd823191946a27e60"
+    },
+    "selectors.txt": {
+      "bytes": 818,
+      "path": ".maturin/convergence-acceptance/attempt-164/selectors.txt",
+      "sha256": "5246dd58c2d832d15dc9941ab0a4ae66df3b25f65f5e0b54a4fcd8aa54c734b9"
+    },
+    "worker.py": {
+      "bytes": 3309,
+      "path": ".maturin/convergence-acceptance/attempt-164/worker.py",
+      "sha256": "b7b3e9789e98ada7a30fdf2a6717c9f4e86368f5958c5185a1cf5b0a4fa41f30"
+    }
+  },
+  "execution": {
+    "fresh_direct_installs": 1,
+    "holdout_looks": 0,
+    "hosted_dispatches": 0,
+    "rebuilt_reused_from_A163B": 1,
+    "representative_wfo_runs": 0,
+    "total_optuna_proposals": 16
+  },
+  "goal": "q121-ri-oma-pre-ci-a-d",
+  "limits": {
+    "minimum_free_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "retained_mib": 2,
+    "rss_mib": 1024,
+    "scratch_mib": 128,
+    "seconds_per_role": 180,
+    "workers": 1
+  },
+  "roles": {
+    "direct": {
+      "result": {
+        "actual_proposals": {
+          "mode_1_decay-global": 2,
+          "mode_4_is_only_robust-per_fold_causal": 4,
+          "mode_5_full_robust-global": 2
+        },
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/scratch/direct/site/quantbt/__init__.py",
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 7
+        },
+        "limits": {
+          "mode_1_decay-global": 2,
+          "mode_4_is_only_robust-per_fold_causal": 4,
+          "mode_5_full_robust-global": 2
+        },
+        "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/scratch/direct/site/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "pytest_exit": 0,
+        "role": "direct",
+        "selectors": [
+          "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[False]",
+          "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[True]",
+          "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[5000000-250]",
+          "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[7000000-450]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_4_is_only_robust-per_fold_causal]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_5_full_robust-global]"
+        ],
+        "status": "PASS_SCOPED"
+      },
+      "run": {
+        "checkout": "7971248f9b51259b64c7194e426b317d212a4781",
+        "commands": [
+          {
+            "command": [
+              "/usr/bin/time",
+              "-o",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/direct-install.time",
+              "-f",
+              "elapsed=%e peak_kib=%M exit=%x",
+              "timeout",
+              "20s",
+              "/root/bobby/pool_alpha/quantbt/.venv/bin/uv",
+              "--quiet",
+              "--no-cache",
+              "--no-config",
+              "pip",
+              "install",
+              "--offline",
+              "--no-index",
+              "--no-deps",
+              "--link-mode",
+              "copy",
+              "--python",
+              "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+              "--target",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/scratch/direct/site",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+            ],
+            "elapsed": 0.31,
+            "exit": 0,
+            "label": "direct-install",
+            "peak_rss_kib": 34440,
+            "sampled_scratch": 43470848
+          },
+          {
+            "command": [
+              "/usr/bin/time",
+              "-o",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/direct-runtime.time",
+              "-f",
+              "elapsed=%e peak_kib=%M exit=%x",
+              "timeout",
+              "140s",
+              "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+              "-I",
+              "-B",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/worker.py",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/scratch/direct/site",
+              "direct"
+            ],
+            "elapsed": 10.96,
+            "exit": 0,
+            "label": "direct-runtime",
+            "peak_rss_kib": 355084,
+            "sampled_scratch": 43483136
+          }
+        ],
+        "status": "PASS_SCOPED"
+      }
+    },
+    "rebuilt": {
+      "result": {
+        "actual_proposals": {
+          "mode_1_decay-global": 2,
+          "mode_4_is_only_robust-per_fold_causal": 4,
+          "mode_5_full_robust-global": 2
+        },
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-163b/scratch/rebuilt/site/quantbt/__init__.py",
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 7
+        },
+        "limits": {
+          "mode_1_decay-global": 2,
+          "mode_4_is_only_robust-per_fold_causal": 4,
+          "mode_5_full_robust-global": 2
+        },
+        "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-163b/scratch/rebuilt/site/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "pytest_exit": 0,
+        "role": "rebuilt",
+        "selectors": [
+          "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[False]",
+          "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[True]",
+          "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[5000000-250]",
+          "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[7000000-450]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_4_is_only_robust-per_fold_causal]",
+          "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_5_full_robust-global]"
+        ],
+        "status": "PASS_SCOPED"
+      },
+      "run": {
+        "checkout": "7971248f9b51259b64c7194e426b317d212a4781",
+        "commands": [
+          {
+            "command": [
+              "/usr/bin/time",
+              "-o",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/rebuilt-runtime.time",
+              "-f",
+              "elapsed=%e peak_kib=%M exit=%x",
+              "timeout",
+              "140s",
+              "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+              "-I",
+              "-B",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-164/worker.py",
+              "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-163b/scratch/rebuilt/site",
+              "rebuilt"
+            ],
+            "elapsed": 12.25,
+            "exit": 0,
+            "label": "rebuilt-runtime",
+            "peak_rss_kib": 355596,
+            "sampled_scratch": 43507712
+          }
+        ],
+        "status": "PASS_SCOPED"
+      }
+    }
+  },
+  "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+  "schema": "quantbt.convergence.a164-modeled-policy-coarse-sdk.v1",
+  "scope": "Two registered RES-03 quota cases, two MAR-07 literal deduction cases, and three coarse SDK-05 checks per A151 wheel. All modeled and synthetic. SDK-05 fixture uses 366 bars and seed 71. Each named coarse route guards lower-minute preparation. No claim about representative WFO, venue activation, timing or R05.",
+  "status": "PASS_SCOPED_A151_BOTH_ROLES_MODELED_POLICY_AND_SDK05",
+  "tree": "f5b74c54f426766c2d6a3e75b6947879e4753413"
+}

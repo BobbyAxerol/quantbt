@@ -78410,7 +78410,7 @@ và release chưa có.
 
 #### D · Gói B6 · Goal nghiệm thu còn lại trước CI
 
-**Đề nghị duyệt.** Goal `q121-ri-oma-pre-ci-a-d` hoàn tất
+**Đã duyệt.** Goal `q121-ri-oma-pre-ci-a-d` hoàn tất
 các exit A–D áp dụng trên nhánh hội tụ, từ checkpoint
 `1ecd230` / tree `249f6e2` và A151/A090. Giữ phạm vi
 B4 và kế thừa biên nhận A159–A161 đúng tuple. Q121 ghép
@@ -78425,6 +78425,43 @@ Exit gồm exact checkout, artifact/ABI, roster và evidence
 áp dụng, từng owner disposition, rollback, cleanup và
 gói E riêng. Hàng chưa có dữ liệu hay quyền giữ blocker,
 oracle, owner và điều kiện mở lại. Phần cần CI ở Step 58
-giữ trạng thái chờ. Chặng này trình duyệt thôi, các lượt
-thực thi theo quyền của B6 sau khi duyệt.
+giữ trạng thái chờ. Lượt thực thi dùng ngân sách B6 và
+ghi biên nhận Gate E riêng khi đủ điều kiện.
 [Checklist A–D và Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)
+
+
+#### D · A162–A164 · Lượt thực thi đầu của Goal B6
+
+Đã chạy từ `7971248` / tree `f5b74c5`, với core A151,
+ELF A090 và ba bàn giao đã ghim ở B6. Phần giao gồm
+P1/P2 native, checkpoint fixed-fact và nguồn readback
+RI/Quick. Ba agent đối chiếu scope theo owner. Runtime
+và cleanup theo thứ tự dùng chung và tái dùng site A151.
+
+A162C qua hai packet fixed-fact A151→A090 trong các
+tiến trình restore-only. Giữ kết quả full payload giống
+nhau. Hai lần lỗi harness đã được giữ và xử lý trên cùng
+fixture. Qua A162/A162B/A162C dùng 24,76 giây worker đã
+đo. Cleanup thu hồi 43.716.608 byte và 923 inode.
+[Biên nhận A162](../docs/upgrades/oma/convergence-a162-fixed-fact-rollback.json)
+
+A163B đạt chín ID mỗi wheel A151 gồm sáu Q121 P1 và ba
+RI Quick. Archive hợp lệ trước thay đổi và đối chứng payload
+đã thay đổi giữ riêng, khớp byte giữa hai vai trò. Lượt đầu
+selector lỗi dừng trước collection. Cleanup thu hồi
+43.851.776 byte và 941 inode.
+[Biên nhận A163B](../docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json)
+
+A164 đạt bảy ID mỗi wheel A151 gồm bốn quota/margin và ba
+SDK-05 coarse default-off. Giữ đúng tám đề xuất mỗi role
+theo Mode 1/4/5 và zero lượt chuẩn bị dữ liệu phút trong
+fixture. Cleanup thu hồi 43.765.760 byte, 935 inode. Tổng
+scratch, RSS và retained giữ trong B6, kiểm đủ dấu niêm phong
+trước/sau. Scope giới hạn ở workload đã đăng ký.
+[Biên nhận A164](../docs/upgrades/oma/convergence-a164-modeled-policy-coarse-sdk.json)
+
+B6 đang thực hiện. Exit còn lại gồm các field/manifest Q121
+áp dụng, các cổng Step 58 và bốn hồ sơ quyền RI #02. Giữ
+đúng claim, owner, bằng chứng và phép mở lại ở ba sổ track.
+Gate E tiếp tục chờ exit và phê duyệt riêng.
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a162a164)

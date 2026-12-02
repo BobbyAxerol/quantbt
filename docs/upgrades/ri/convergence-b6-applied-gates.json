@@ -1,0 +1,1011 @@
+{
+  "schema": "quantbt.ri.convergence-b6-applied-gates.v1",
+  "status": "B6_RI_APPLICABILITY_AND_REMAINING_ACTIONS_RECORDED",
+  "reviewed_checkout": {
+    "commit": "7971248f9b51259b64c7194e426b317d212a4781",
+    "tree": "f5b74c54f426766c2d6a3e75b6947879e4753413"
+  },
+  "runtime": {
+    "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "runtime_artifacts": {
+    "core_direct_and_rebuilt_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+  },
+  "source_indexes": {
+    "b6": {
+      "path": "upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md",
+      "sha256": "b5a1d3784c05395c170e486a15edf8aa8b870a2173079d91cdf3549b74efa5e1",
+      "git_commit": "7971248f9b51259b64c7194e426b317d212a4781"
+    },
+    "guide": {
+      "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "step58": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+      "sha256": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d"
+    },
+    "historical_matrix": {
+      "path": "docs/upgrades/ri/ri_coverage_matrix.json",
+      "sha256": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4"
+    }
+  },
+  "scope_rules": [
+    "A–D statuses separate scoped technical evidence already run, actual authority, and final candidate duties.",
+    "PROFILE_CONDITIONAL denotes a claim-dependent application, not a change to the original Step 58 requirement or a waiver.",
+    "Models, access purposes, source rights and package/symbol applicability follow the original receipt and approved B4 decisions. Older wheel receipts remain historical unless the required current dependency is proved.",
+    "Rows with an E attachment keep an independent A–D action. Remote CI, protected merge and release approvals are separate.",
+    "Original authority is checked before data I/O. Production RI-10 is PLAN_ONLY and RI-F first look is protected."
+  ],
+  "authority_readback": {
+    "int02_status": "PENDING_AUTHORITY",
+    "new_admitted_originals": 0,
+    "new_accepted_dispositions": 0,
+    "original_reads": 0,
+    "independent_looks": 0,
+    "independent_outcomes_read": 0,
+    "int02_sources": {
+      "A01": "ORIGINAL_PREPARED_FEE_ALIAS_AND_SAME_FILL_NOT_ADMITTED",
+      "A04": "ORIGINAL_CORRECTIVE_EXIT_AND_MATCHED_CLIENT_FEEDBACK_NOT_ADMITTED",
+      "A06": "ORIGINAL_SHARED_DIRECT_PREPARED_ROUTE_AND_EXECUTION_FACTS_NOT_ADMITTED",
+      "Regime Lab": "REGISTERED_ARCHIVE_DIGESTS_WITHOUT_ADMITTED_LOCATOR_OR_GRANT"
+    }
+  },
+  "evidence": {
+    "a129": {
+      "path": "docs/upgrades/ri/convergence-a129-opportunity-purpose.json",
+      "sha256": "193cccb6dfd5b7b1743cddcff43a5abc0594c1455999f27438755aba7461eb83"
+    },
+    "a133": {
+      "path": "docs/upgrades/convergence-a133-render-and-opportunity.json",
+      "sha256": "b7fc6777761250ce18c1d3767677e504c02c17ccb6c042b13c66c25792756d09"
+    },
+    "a136": {
+      "path": "docs/upgrades/ri/convergence-a136-archive-transport.json",
+      "sha256": "89f75f92bcc1e68c678e4f0a5d27fbd9f2e3b3b4149488f83b34109eb467d396"
+    },
+    "a137": {
+      "path": "docs/upgrades/ri/convergence-a137-installed-cli-transport.json",
+      "sha256": "2a07cfcb2b3f1c6e3aeb56d2f961fed1f5fadef341246fabe2f16f506eaa26fe"
+    },
+    "a139": {
+      "path": "docs/upgrades/ri/convergence-a139-native-cents-and-ri-cohort.json",
+      "sha256": "e73342b15a220efd5a37df51cdc6b4fa328097bd72627c3d99929b3258fde7e0"
+    },
+    "a089_join": {
+      "path": "docs/upgrades/ri/convergence-typed-cash-membership-cross-owner-attachments.json",
+      "sha256": "c7e7694e1930d2b91663916066e03b06c7a67716f32bfc73f0d6a8280e69dd19"
+    },
+    "five_cutoffs": {
+      "path": "docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json",
+      "sha256": "d4ac5748ee56831761d2e8e7e0b8c5ec536f1d9fe16a4c959209544c2c127007"
+    },
+    "historical_partition": {
+      "path": "docs/upgrades/ri/convergence-pre-ci-signoff-evidence-successor.json",
+      "sha256": "b28eb717de78e2c9d1479d4399ef21132e8f5065bc3bb47cc05361e20dd3b7ba"
+    },
+    "rif_protocol": {
+      "path": "docs/upgrades/ri/ri-confirmation-protocol.json",
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+    },
+    "a151": {
+      "path": "docs/upgrades/q121-16/convergence-a150-a151-v3-retirement.json",
+      "sha256": "514133748e5678244ad891c54527e9e46235b4dff0d5f469dc827adcad5fd92b"
+    },
+    "a152": {
+      "path": "docs/upgrades/convergence-a152-retirement-delta.json",
+      "sha256": "7daf1ea538891f8d807a4416f724b381a15329079e3b1b033e0640dfa77e611b"
+    },
+    "a153": {
+      "path": "docs/upgrades/convergence-a153-v3-roster.json",
+      "sha256": "ccb673a7889db242d963f62257228a3e6122e2b86754bceca09106ea05dbbd9c"
+    },
+    "a154": {
+      "path": "docs/upgrades/convergence-a154-owner-evidence-readback.json",
+      "sha256": "073ce250f48ba6f8dad483b9808466ef4ec43b2fa52f49d6f509745866a0952c"
+    },
+    "a155": {
+      "path": "docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json",
+      "sha256": "7476bc7d0293b0dfabe6deb6132a7708a9524265f8080443e864fff62028b6d4"
+    },
+    "a156_a157": {
+      "path": "docs/upgrades/convergence-a156-acc09-sdk15-installed.json",
+      "sha256": "b72d96d92c6771cefe36a36f59685ee9b692930cdd6891fc3a4b9d06e2885fec"
+    },
+    "a158": {
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3"
+    },
+    "a159": {
+      "path": "docs/upgrades/convergence-a159-offline-checkout-guard.json",
+      "sha256": "33f4632acb1b6e0405d3e0658e009f575bce3af983054de6176bd1baa2c7e475"
+    },
+    "a160b": {
+      "path": "docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json",
+      "sha256": "d6f7de65a950f9528d4b720f70221f07fa201c1827cd17d655091067c2838899"
+    },
+    "a161": {
+      "path": "docs/upgrades/oma/convergence-a161-sealed-feedback-rollback.json",
+      "sha256": "cd699415e3ac02361ef48d0b76124796b9fd574d121f745a0c6b8d284a6a87b0"
+    },
+    "int02": {
+      "path": "docs/upgrades/ri/convergence-int02-source-intake.json",
+      "sha256": "1b2bed6563625a2f10859ba4b5e4537fac1229b45ab71b4b25f685f3c2474902"
+    },
+    "historical_row_index": {
+      "path": "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+      "sha256": "c265ea5627e55e4d03ea3bba6c9967a7119e05a556c942728c66fe79987ad446"
+    }
+  },
+  "historically_unestablished_requirements": {
+    "TAG-08": {
+      "rows": [
+        "03"
+      ],
+      "b4": "GUARDED_DISABLED",
+      "condition": "Explicit admitted HMM/filter capability/profile before extension.",
+      "historical_matrix_pointer": "/requirements/15"
+    },
+    "ALC-05": {
+      "rows": [
+        "09",
+        "17",
+        "26"
+      ],
+      "b4": "MANDATORY_ACTUAL_WITNESS_OPEN",
+      "condition": "Same-capital Original opportunity/slot pair and all documented clocks and origins.",
+      "historical_matrix_pointer": "/requirements/86"
+    },
+    "INT-02": {
+      "rows": [
+        "02"
+      ],
+      "b4": "MANDATORY_SOURCE_AUTHORITY_OPEN",
+      "condition": "All four pathways in intake accepted by the applicable owners.",
+      "historical_matrix_pointer": "/requirements/97"
+    },
+    "INT-09": {
+      "rows": [
+        "03",
+        "08",
+        "19",
+        "27"
+      ],
+      "b4": "PROFILE_GATED",
+      "condition": "Only where admitted actual mixed-cadence producer and eligible profile join.",
+      "historical_matrix_pointer": "/requirements/104"
+    },
+    "V11-01": {
+      "rows": [
+        "01",
+        "12",
+        "29"
+      ],
+      "b4": "ADOPTED_READBACK_ONLY",
+      "condition": "Active migration V11-31 when claimed.",
+      "historical_matrix_pointer": "/requirements/112"
+    },
+    "V11-16": {
+      "rows": [
+        "05",
+        "09"
+      ],
+      "b4": "MANDATORY_ACTUAL_WITNESS_OPEN",
+      "condition": "Same native owner original account/campaign/grid/fill/margin plus registered exact inputs.",
+      "historical_matrix_pointer": "/requirements/127"
+    }
+  },
+  "current_distinct_local_work": {
+    "status": "PASS_SCOPED_A151_QUICK_CAPPED_ARCHIVE_AND_FOREIGN_BINDING",
+    "rows": [
+      "04",
+      "19",
+      "20",
+      "28"
+    ],
+    "historical_register": "a089_join",
+    "fixture": {
+      "path": "tests/diagnostics/test_quick_native_cash.py",
+      "sha256": "26fcbda4d8364b83f4e2134fa3f94eab811c438442f26452718c674ad7bafc38"
+    },
+    "candidate_selectors": [
+      "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]",
+      "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_refuses_other_results_manifests_and_account_routes"
+    ],
+    "bounded_claim": "Synthetic same-account native cash, retained denied member, cutoff and archive integrity. No Original, signed actual owner grant, FX, debt or venue confirmation in the fixture.",
+    "expected_archive_custody": "Retain the first accepted archive and subsequent intentional tamper independently for each branch. A final pytest temporary archive is a tamper witness.",
+    "actual_passed_per_role": 3,
+    "reviewed_roles": [
+      "direct",
+      "rebuilt"
+    ],
+    "observed_custody": "Two authentic and two adverse versions per role, byte-equal across roles. Initial collection exit 4 retained. No Original data or external signature.",
+    "receipt": {
+      "path": "docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json",
+      "sha256": "dfdf4aba85c43fad03ea8252feca4632f9d5221486834d3302c07fe732a0f4e7"
+    }
+  },
+  "counts": {
+    "step58_rows": 29,
+    "final_signoffs_open": 29,
+    "rows_with_e_artifact_dependency": 7,
+    "ad_classifications": {
+      "MANDATORY_B6": 5,
+      "MANDATORY_B6_ALC05_V11_16": 1,
+      "MANDATORY_B6_V11_16": 1,
+      "PROFILE_CONDITIONAL": 9,
+      "PROFILE_CONDITIONAL_ALC05_LINK": 2,
+      "PROFILE_CONDITIONAL_SCIENTIFIC_USABILITY": 1,
+      "PROTECTED_RI_F": 1,
+      "RETAINED_PROFILE_CONTROLS": 9
+    }
+  },
+  "rows": [
+    {
+      "id": "RI:SIGNOFF-01",
+      "guide_line": 3247,
+      "step58_pointer": "/delivery_checks/0",
+      "recorded_step58_disposition": "QUALIFIED_LOCAL",
+      "ad": {
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_FINAL_TUPLE_OPEN",
+        "claim": "V11-01 current readback, source/alias and one optimizer/score.",
+        "resolved_local_or_retained_evidence": "V11-01 adoption and exact direct/rebuilt 9/9; checkout guard local control.",
+        "evidence_keys": [
+          "a151",
+          "a153",
+          "a155",
+          "a158",
+          "a159"
+        ],
+        "remaining_action": "Freeze final eligible producer/runtime/core/native tuple and bind affected package/ABI to the chosen checkout; any active migration needs V11-31."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Checkout SHA/tree, package source parity and installed native/core consumer logs."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/12 and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-02",
+      "guide_line": 3248,
+      "step58_pointer": "/delivery_checks/1",
+      "recorded_step58_disposition": "ORIGINAL_REPRODUCERS_OPEN",
+      "ad": {
+        "classification": "MANDATORY_B6",
+        "status": "BLOCKED_SOURCE_AUTHORITY",
+        "claim": "All 10 RFC findings and Original custody dispositions; no Original recreation claim was adopted in B4.",
+        "resolved_local_or_retained_evidence": "Four path-specific intake rows and retained narrow controls.",
+        "evidence_keys": [
+          "int02",
+          "a154",
+          "a158"
+        ],
+        "remaining_action": "Receive approved A01, A04, A06 and Regime Lab manifest/current grant or guide-permitted signed per-path disposition, then run only admitted same-source oracle and obtain RI-01/02 and Q121 acceptance."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/02, Q121 and archive custodians"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-03",
+      "guide_line": 3249,
+      "step58_pointer": "/delivery_checks/2",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_EXACT_JOIN_OPEN",
+        "claim": "Causal observed/carried, UNKNOWN, expiry and provider availability; TAG-08 disabled.",
+        "resolved_local_or_retained_evidence": "Historical provider-vintage and current Quick/cutoff witnesses.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a152",
+          "a155"
+        ],
+        "remaining_action": "Bind declared provider/clock/role and recheck affected causal prefixes. Expanded providers and data rights go to their source owners."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03 and market data owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-04",
+      "guide_line": 3250,
+      "step58_pointer": "/delivery_checks/3",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "claim": "Quick native cash/attribution and comparisons within modeled scope.",
+        "resolved_local_or_retained_evidence": "Synthetic signed cents, independent cohort control, Quick readback and matched historical source hashes.",
+        "evidence_keys": [
+          "a139",
+          "a089_join",
+          "a155"
+        ],
+        "remaining_action": "Join modeled membership/native cash through current A151 package where exercised; for the actual monetary scope require owner-signed amount, currency, quantum, flows, FX vintage and grant."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04 and Q121 account/valuation"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-05",
+      "guide_line": 3251,
+      "step58_pointer": "/delivery_checks/4",
+      "recorded_step58_disposition": "ORIGINAL_PILOTS_OPEN",
+      "ad": {
+        "classification": "MANDATORY_B6_V11_16",
+        "status": "BLOCKED_ORIGINAL_WITNESS",
+        "claim": "V11-16 guard and scope; five-cutoff synthetic proof retained.",
+        "resolved_local_or_retained_evidence": "Exact same-owner five-cutoff linked synthetic account/campaign route.",
+        "evidence_keys": [
+          "five_cutoffs"
+        ],
+        "remaining_action": "Bind physical original account, venue, campaign/layer/order/fill and native IM/MM. Owner supplies actual 250 USD fill and cutoff 24 actor frontier."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05 and strategy/account owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-06",
+      "guide_line": 3252,
+      "step58_pointer": "/delivery_checks/5",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+        "claim": "Typed capture/trial identity and feasible-geometry controls, with no new optimizer campaign.",
+        "resolved_local_or_retained_evidence": "Registered native capture and panel controls on their prior artifact.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a153"
+        ],
+        "remaining_action": "For expanded selection claims obtain authorized capture/request/trial/fold/result lineage, exact uint64 bank, support, units and labels."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06 and WFO/Mode 5"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-07",
+      "guide_line": 3253,
+      "step58_pointer": "/delivery_checks/6",
+      "recorded_step58_disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+        "claim": "Provider/callback cutoff, maturity contract and preserved policy comparison semantics.",
+        "resolved_local_or_retained_evidence": "Historical policy/forward controls and current affected chronology sentinels.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a155",
+          "a156_a157"
+        ],
+        "remaining_action": "Require real matched policy arms, role/cutoff, labels, maturity/activation and failure dispositions for widened policy claims."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07/08, QMS and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-08",
+      "guide_line": 3254,
+      "step58_pointer": "/delivery_checks/7",
+      "recorded_step58_disposition": "SCOPED_LIVE_WFO_OPEN",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ROUTE_AND_WORKLOAD_OPEN",
+        "claim": "Readback keeps single optimizer/score, default and opt-in capability scope; current V3 routed historical.",
+        "resolved_local_or_retained_evidence": "V3 partition controls and A155 installed hold/readback scope; A157 linked reset sentinel.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a153",
+          "a155",
+          "a156_a157"
+        ],
+        "remaining_action": "Bind each active route, reset/continuous semantics, trial audit and continuation to its estimand; run admitted exact affected selector only. V11-31 governs any active migration claim."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-08/12, WFO and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-09",
+      "guide_line": 3255,
+      "step58_pointer": "/delivery_checks/8",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "MANDATORY_B6_ALC05_V11_16",
+        "status": "BLOCKED_ORIGINAL_AND_SIGNED_AUTHORITY",
+        "claim": "Canonical APF and slot/mechanism controls; production RI-10 PLAN_ONLY.",
+        "resolved_local_or_retained_evidence": "Modeled slot, grid and cash/member readback within registered scopes.",
+        "evidence_keys": [
+          "historical_row_index",
+          "five_cutoffs",
+          "a089_join",
+          "a155"
+        ],
+        "remaining_action": "Supply matched Original arms plus full opportunity census and exact signed cash/native risk on applicable account. Preserve slot expiry and no mid-trade boarding; retain production disabled."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10, portfolio and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-10",
+      "guide_line": 3256,
+      "step58_pointer": "/delivery_checks/9",
+      "recorded_step58_disposition": "SCOPED_OTHER_SURFACES_OPEN",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_TRANSPORT_DELTA_OPEN",
+        "claim": "Fixture-backed headless chart and declared dossier transport.",
+        "resolved_local_or_retained_evidence": "Prior chart pair and API/CLI byte-identical evidence within its archive transport.",
+        "evidence_keys": [
+          "a133",
+          "a136",
+          "a137",
+          "a156_a157"
+        ],
+        "remaining_action": "Attach chart numeric parity and transport actually claimed. Notebook/portal/other surfaces require exact scope and review."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11 and presentation owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-11",
+      "guide_line": 3257,
+      "step58_pointer": "/delivery_checks/10",
+      "recorded_step58_disposition": "LOCAL_PROOFS_CURRENT_LIVE_GAP",
+      "ad": {
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_APPLICABLE_EXIT_OPEN",
+        "claim": "Package/reference, required Q121 regression and rollback, performance only as adopted.",
+        "resolved_local_or_retained_evidence": "A151 offline artifacts, A152/A155/A156, A160B paid-expiry and A161 modeled sealed feedback predecessor checks.",
+        "evidence_keys": [
+          "a151",
+          "a152",
+          "a155",
+          "a156_a157",
+          "a158",
+          "a160b",
+          "a161"
+        ],
+        "remaining_action": "Review final exact dependencies, retained failure and rollback, Q121 regression and applicable performance or approved disposition. R05 stays INCONCLUSIVE and excluded claims stay excluded."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Native/Rust/ABI and clean-consumer artifacts; attach only executed restore/performance cases."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12, Q121 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-12",
+      "guide_line": 3258,
+      "step58_pointer": "/delivery_checks/11",
+      "recorded_step58_disposition": "MANDATORY_GATES_OPEN",
+      "ad": {
+        "classification": "MANDATORY_B6",
+        "status": "BLOCKED_ON_APPLIED_AD_AND_AUTHORITY",
+        "claim": "Mandatory-scope evidence plus guards for unavailable optional profiles.",
+        "resolved_local_or_retained_evidence": "V11-01 adopted, historical partition intact, local checkout guard rechecked.",
+        "evidence_keys": [
+          "historical_partition",
+          "a153",
+          "a154",
+          "a155",
+          "a158",
+          "a159"
+        ],
+        "remaining_action": "Finalize requirements and owner reviews, resolve current mandatory blockers including #02, document limits and submit separate E approval."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Both approved workflow runs, six job/CPython receipts and artifact review for exact SHA/tree."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12 and release owner"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-13",
+      "guide_line": 3262,
+      "step58_pointer": "/delivery_checks/12",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "claim": "Start and exposure-time diagnostics when source/population is declared.",
+        "resolved_local_or_retained_evidence": "Campaign/authoritative net controls and modeled closed-action provenance.",
+        "evidence_keys": [
+          "a089_join",
+          "a139",
+          "a155"
+        ],
+        "remaining_action": "Require actual timestamp and comparable net/gross campaign or portfolio grouping with authority for the claimed cohort."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04/05 and original account owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-14",
+      "guide_line": 3263,
+      "step58_pointer": "/delivery_checks/13",
+      "recorded_step58_disposition": "ORIGINAL_PILOTS_OPEN",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ORIGINAL_PILOT_IF_CLAIMED",
+        "claim": "Bounded mechanism controls; actual family and inventory claims need original pilot.",
+        "resolved_local_or_retained_evidence": "Exact synthetic grid and opportunity lifecycle controls.",
+        "evidence_keys": [
+          "five_cutoffs",
+          "a133"
+        ],
+        "remaining_action": "Strategy owner hands off real pilot recipe, inputs, complete inventory/campaign and competing risks or guide-approved abstention/disposition."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05/11 and strategy owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-15",
+      "guide_line": 3264,
+      "step58_pointer": "/delivery_checks/14",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ELIGIBLE_BANK_IF_CLAIMED",
+        "claim": "Common-bank and transfer behavior in registered research scope.",
+        "resolved_local_or_retained_evidence": "Historical decision/geometry controls indexed by Step 58.",
+        "evidence_keys": [
+          "historical_row_index"
+        ],
+        "remaining_action": "WFO binds usable common bank and exact units, causal roles, response histories and eligibility for applicable adaptive comparison."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06/07 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-16",
+      "guide_line": 3265,
+      "step58_pointer": "/delivery_checks/15",
+      "recorded_step58_disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_MATCHED_ACTUAL_POLICY_IF_CLAIMED",
+        "claim": "Matched clocks and origin/maturity/eligibility controls; actual policy value needs real matched evidence.",
+        "resolved_local_or_retained_evidence": "Historical policy migration/provider controls retain exact scope.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a153"
+        ],
+        "remaining_action": "Admit original matched pair with shared observed horizon/clocks and each planned, failed, purged and matured origin."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07/08 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-17",
+      "guide_line": 3266,
+      "step58_pointer": "/delivery_checks/16",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "status": "BLOCKED_ACTUAL_COHORT_IF_CLAIMED",
+        "claim": "Modeled covariance/allocation controls; ALC-05 authority stays mandatory in #09.",
+        "resolved_local_or_retained_evidence": "Historical shared-cost/membership and synthetic fixed-fact controls.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a089_join"
+        ],
+        "remaining_action": "Obtain exact same-capital resource/cost cohort, signed netting/membership, tail and covariance scope; join to #09 for ALC-05."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10 and portfolio owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-18",
+      "guide_line": 3267,
+      "step58_pointer": "/delivery_checks/17",
+      "recorded_step58_disposition": "INDEPENDENT_REVIEW_OPEN",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL_SCIENTIFIC_USABILITY",
+        "status": "BLOCKED_AUTHENTICATED_REVIEW_IF_CLAIMED",
+        "claim": "Scientific-usability signoff applies only to the declared V1.1 claim; readback is narrower.",
+        "resolved_local_or_retained_evidence": "Named pilot plans and guarded outputs keep source instruments separate.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a158"
+        ],
+        "remaining_action": "RI-11, strategy owners and independent reviewer verify six actual pilot categories, appropriate abstentions/dispositions and exact evidence."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11, strategy owners and independent reviewer"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-19",
+      "guide_line": 3273,
+      "step58_pointer": "/delivery_checks/18",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "claim": "Canonical producer/output population, TWR, typed closure and refused invalid inputs.",
+        "resolved_local_or_retained_evidence": "Prior signed-cent and membership controls and current native Quick receipt readback.",
+        "evidence_keys": [
+          "a089_join",
+          "a139",
+          "a152",
+          "a155"
+        ],
+        "remaining_action": "Exercise current synthetic same-account archive seam if admitted; attach source-signed cash/FX, exact meaningful TWR/membership and producer capability for actual scope."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Canonical producer, typed consumer/case roster and clean installed artifact receipt."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/02/04/12 and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-20",
+      "guide_line": 3274,
+      "step58_pointer": "/delivery_checks/19",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_ARCHIVE_AUTHORITY_OPEN",
+        "claim": "Cold/warm archive access, source digest, point-in-time cutoff and transport in evidence scope.",
+        "resolved_local_or_retained_evidence": "A129 grant-purpose test and archive/CLI bytes retained; current A156 fixed APF archive readback.",
+        "evidence_keys": [
+          "a129",
+          "a133",
+          "a136",
+          "a137",
+          "a156_a157"
+        ],
+        "remaining_action": "Bind whichever archive is claimed to exact owner/path/digest, current purpose/grant and cutoff. Extend current modeled native-to-Quick archive only within its existing fixtures."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03/09/12 and dossier owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-21",
+      "guide_line": 3275,
+      "step58_pointer": "/delivery_checks/20",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ACCOUNT_PROFILE_OPEN",
+        "claim": "Terminal loss, eligibility and post-terminal handling lifetime for declared accounting profile.",
+        "resolved_local_or_retained_evidence": "Historical outcomes/attribution guards and scoped package/cash receipt tests.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a089_join",
+          "a155"
+        ],
+        "remaining_action": "For the applicable account profile bind canonical flows, valuation, terminal deficit/recapitalization and simple/log eligibility, or owner-recorded unsupported limit."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04 and Q121 account owner"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-22",
+      "guide_line": 3276,
+      "step58_pointer": "/delivery_checks/21",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ESTIMATOR_SCOPE_IF_CLAIMED",
+        "claim": "Model/feature/cross-fit scope anchored to exact data and effective bank.",
+        "resolved_local_or_retained_evidence": "Historical scoping by row, preserving earlier cross-fit boundaries.",
+        "evidence_keys": [
+          "historical_row_index"
+        ],
+        "remaining_action": "Supply admitted source/bank/history, oracle partitions, estimator assumptions and matched feature/uncertainty review for claimed paths."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06/07 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-23",
+      "guide_line": 3277,
+      "step58_pointer": "/delivery_checks/22",
+      "recorded_step58_disposition": "BLOCKED_ZERO_LOOKS",
+      "ad": {
+        "classification": "PROTECTED_RI_F",
+        "status": "ZERO_LOOKS_ZERO_OUTCOMES",
+        "claim": "RI-F protected first look; provenance and guard coverage in local scope.",
+        "resolved_local_or_retained_evidence": "Frozen protocol and access/role controls.",
+        "evidence_keys": [
+          "rif_protocol",
+          "a129",
+          "a158"
+        ],
+        "remaining_action": "For any future actual confirmatory claim obtain all ten protocol bindings, grant window, reviewer/operator ledger and separate first-look approval."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11, access and data owners, operator and independent reviewer"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-24",
+      "guide_line": 3278,
+      "step58_pointer": "/delivery_checks/23",
+      "recorded_step58_disposition": "ORIGINAL_LIFECYCLE_OPEN",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ORIGINAL_LIFECYCLE_OPEN",
+        "claim": "Retain all opportunity origins, protective unwind, late receipt and recognition controls.",
+        "resolved_local_or_retained_evidence": "A133 synthetic 18 per role, A129 access controls and native receipt sentinels.",
+        "evidence_keys": [
+          "a129",
+          "a133",
+          "a155"
+        ],
+        "remaining_action": "Bind applicable historical/production lifecycle, recognition/settlement and entire origin ledger to authenticated source if claimed."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05/11 and Q121 evidence owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-25",
+      "guide_line": 3279,
+      "step58_pointer": "/delivery_checks/24",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ACTUAL_SCENARIO_IF_CLAIMED",
+        "claim": "Declared sensitivity and stress coverage with missing-stress boundaries.",
+        "resolved_local_or_retained_evidence": "Historical risk/cache controls retain modeled-only scope.",
+        "evidence_keys": [
+          "historical_row_index",
+          "five_cutoffs"
+        ],
+        "remaining_action": "Obtain matched stress source, portfolio scenario/risk authority and explicit missingness. Separate model sensitivity and sampling uncertainty."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07 and portfolio risk owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-26",
+      "guide_line": 3280,
+      "step58_pointer": "/delivery_checks/25",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "status": "BLOCKED_ORIGINAL_DISPLACEMENT_IF_CLAIMED",
+        "claim": "Existing resource/slot research; production RI-10 stays PLAN_ONLY.",
+        "resolved_local_or_retained_evidence": "Historical slot/outcome projections and bounded fixtures.",
+        "evidence_keys": [
+          "historical_row_index",
+          "five_cutoffs"
+        ],
+        "remaining_action": "For ALC-05 join mandatory #09 original with eligible same-capital/horizon, qualified market vintage and all producer origins."
+      },
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10, portfolio and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-27",
+      "guide_line": 3281,
+      "step58_pointer": "/delivery_checks/26",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_PROVIDER_SCOPE_OPEN",
+        "claim": "Provider batch/chunk/resume, age/availability and concurrency for supported tuples.",
+        "resolved_local_or_retained_evidence": "Provider vintage historical roster and A152/A155 current cutoff/lifecycle subset.",
+        "evidence_keys": [
+          "historical_row_index",
+          "a152",
+          "a155"
+        ],
+        "remaining_action": "Admit required provider tuple, portability, cache, lifecycle/concurrency and boundary evidence for the scope retained."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Provider test jobs/raw roster, archive, and exact checkout/artifact hashes."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03/12 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-28",
+      "guide_line": 3282,
+      "step58_pointer": "/delivery_checks/27",
+      "recorded_step58_disposition": "SCOPED",
+      "ad": {
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_SLICE_AND_TRANSPORT_OPEN",
+        "claim": "Quick/Research/Forward/APF on declared surfaces; no wider production dossier or pilot inferred.",
+        "resolved_local_or_retained_evidence": "Prior chart and CLI archives; A155 Quick and A156 APF archive readback.",
+        "evidence_keys": [
+          "a133",
+          "a136",
+          "a137",
+          "a155",
+          "a156_a157"
+        ],
+        "remaining_action": "Align all four slices to producer dependencies and final supported transports. Attach modeled native-to-Quick archive scope if requalified; collect source grants/review for actual transports."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Exact package/smoke and the slice/dossier cases actually included, with artifact hashes."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11/12 and strategy owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-29",
+      "guide_line": 3283,
+      "step58_pointer": "/delivery_checks/28",
+      "recorded_step58_disposition": "ORIGINAL_AND_RELEASE_GATES_OPEN",
+      "ad": {
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_FINAL_TRACEABILITY_OPEN",
+        "claim": "Mandatory 64 V1.2 dispositions, applicable Q121 pilot pairs and candidate evidence.",
+        "resolved_local_or_retained_evidence": "Historical exact 501+130 partition, special V3 retirement roster, A155 rebind and checkout guard.",
+        "evidence_keys": [
+          "historical_partition",
+          "a153",
+          "a154",
+          "a155",
+          "a158",
+          "a159"
+        ],
+        "remaining_action": "Join coverage for all 216 RI requirements and 64 V1.2 rows by source/wheel/producer identity, actual custody or authorized dispositions, final packaging and rollback. Record outstanding authority separately."
+      },
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Both workflows and six jobs, per-job archive/hash and final review, rollback and release-dossier references."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12, Q121, WFO and release owner"
+      }
+    }
+  ]
+}

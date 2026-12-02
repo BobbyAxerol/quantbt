@@ -238,7 +238,7 @@ trên nhánh hội tụ. [Scope A158](../docs/upgrades/convergence-a158-owner-sc
 
 ### B6 · Gói duyệt một lần cho toàn bộ phần còn lại trước CI
 
-**Chờ duyệt. Goal đề xuất `q121-ri-oma-pre-ci-a-d`.** Hoàn tất
+**Đã duyệt. Goal `q121-ri-oma-pre-ci-a-d` đang thực hiện.** Hoàn tất
 mọi exit A–D áp dụng cho phạm vi đã chốt ở B4. Sửa gap thuộc
 scope, chạy lại phần chịu ảnh hưởng, chốt hồ sơ có thẩm quyền và
 nộp đúng một gói duyệt E khi ứng viên đủ điều kiện. B6 tiếp nối
@@ -323,6 +323,29 @@ chạy, các signoff còn chờ CI, hai workflow và đủ matrix CPython
 > lại các gap thuộc phạm vi, nhận hồ sơ đúng thẩm quyền, nghiệm thu,
 > cleanup và commit local. Hoàn tất Goal khi đủ hồ sơ để trình một
 > gói duyệt riêng cho CI trên đúng ứng viên.
+
+#### Tiến độ Goal B6 · A162–A164
+
+Lượt chạy trên `7971248` / tree `f5b74c5` đã đối chiếu
+các mục áp dụng theo track và đưa ba nhóm bằng chứng mới
+vào sổ. Hai vai trò A151/A090 giữ đúng artifact và scope.
+Các phép thử dùng fixture có sẵn, một runtime worker lần
+lượt. CI hosted và release vẫn chờ Gate E.
+
+| Lượt | Kết quả và giới hạn |
+| --- | --- |
+| **A162C · OMA rollback** | Hai packet fixed-fact từ A151 đều đọc được trên A090. Cả hai tiến trình restore-only có nguyên bằng chứng admission, audit header, identity và sáu buffer giống nhau. Giữ NAV hiện thiếu ở mốc mark tới muộn, drawdown 25% ở ca còn lại và từ chối đổi grid trước mutation. A162 lỗi import và A162B lỗi đối chiếu identity giữa chuỗi tạo owner khác nhau vẫn giữ raw. [A162](../docs/upgrades/oma/convergence-a162-fixed-fact-rollback.json) |
+| **A163B · Q121/RI joint** | Sáu ca partial protection, cancel/late fill và split-TP cùng ba ca Quick đạt trên mỗi role A151. Hai archive hợp lệ và hai bản đã thay đổi để kiểm refusal khớp byte qua hai role. Giữ đúng phạm vi signed native count tổng hợp, cutoff và membership; các nguồn signed thực theo đúng owner. [A163B](../docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json) |
+| **A164 · Q121 P2/OMA SDK-05** | Hai ca RES-03, hai ca MAR-07 và ba coarse WFO default-off đạt mỗi role. Tám đề xuất/role ở ba mode và zero lower-minute preparation trong fixture. Giữ phạm vi tổng hợp, các claim venue/đại diện/performance đi theo sổ riêng. [A164](../docs/upgrades/oma/convergence-a164-modeled-policy-coarse-sdk.json) |
+
+B6 vẫn hoạt động. RI #02 chưa có hồ sơ được chấp nhận
+cho A01/A04/A06/Regime Lab. Các điều kiện Original và
+signoff ở RI giữ trạng thái theo từng hàng. Các clause
+16.7–16.8, ACC-09/12 và review khả năng áp dụng phần còn
+lại theo sổ Q121/OMA. Các mục A–D độc lập tiếp tục.
+[Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) ·
+[OMA](../docs/upgrades/oma/CONVERGENCE_B6_APPLICABILITY.md) ·
+[RI Step 58](../docs/upgrades/ri/convergence-b6-applied-gates.json)
 
 ## C · Hai quyết định thiết kế và comparator OMA
 

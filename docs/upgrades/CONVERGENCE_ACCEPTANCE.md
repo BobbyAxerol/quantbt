@@ -2321,3 +2321,25 @@ remains open. [OMA review](oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md) ·
 [A161 rollback](oma/convergence-a161-sealed-feedback-rollback.json) ·
 [RI intake](ri/convergence-int02-source-intake.json) ·
 [B5](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b5--hồ-sơ-original-review-độc-lập-và-kiểm-cổng-trước-ci)
+
+
+### A162–A164 · First installed checks of the approved B6 scope
+
+A162C verified both fixed-fact checkpoints from A151 on A090. The
+complete readbacks agree on retained observations, clocks, admission,
+audit header and result identity. Both earlier failed attempts remain
+sealed. [A162 and cleanup](oma/convergence-a162-fixed-fact-rollback.json)
+
+A163B passed six public P1 and three native-to-Quick checks per A151
+role. Both authentic and both adverse archive payloads match across
+roles. A164 passed four modeled venue policy controls and three coarse
+SDK-05 checks per role, with exactly eight Optuna proposals and zero
+minute preparation per role. The fixtures and raw failure evidence are
+retained. [A163B](q121-16/convergence-a163-p1-quick-installed.json) ·
+[A164](oma/convergence-a164-modeled-policy-coarse-sdk.json)
+
+The B6 worklists retain applicability and explicit missing-input
+status. RI #02 remains pending source authority. Hosted gate E remains
+separate. [Q121](q121-16/CONVERGENCE_B6_APPLICABILITY.md) ·
+[OMA](oma/CONVERGENCE_B6_APPLICABILITY.md) ·
+[RI](ri/convergence-b6-applied-gates.json)
