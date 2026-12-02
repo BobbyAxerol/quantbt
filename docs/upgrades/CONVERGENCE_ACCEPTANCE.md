@@ -1286,6 +1286,24 @@ fill, native margin và observer có custody.
 [Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json) ·
 [Đối chứng valuation và committed risk](ri/convergence-v11-16-fixed-fact-and-risk-attachments.json)
 
+### RI/APF · Cash, membership và archive trên A090
+
+Đã nối A089/A100/A101 vào RI signoff 09/19 và nhóm OMA 10.
+A100 đối chiếu sale có hiệu lực tại 21, receipt tại 24 và
+archive sẵn sàng tại 25. Hai package có net `+18/−22` và phí
+`2/2`. Cold reader giữ bốn fill kế thừa với zero suffix fill
+và zero replay. Dùng mẫu A100 nguyên vẹn cho số liệu dương.
+Mẫu A089 bị sửa có chủ đích chỉ chứng minh reader từ chối.
+
+A106 nối RI signoff 17 với signed funding và shared cost
+mô phỏng. Tổng leg 37, điều chỉnh −5, net 32. A112 bổ trợ
+signoff 04/17 bằng 18 ca APF về thời điểm dòng vốn, missing,
+listing và cohort. Cùng một ca dùng lại ở nhiều signoff
+được giữ một lần trong roster. Owner vẫn cần audit page
+Original, cash theo quantum, census và cutoff đã ký, FX
+vintage, grant và phân bổ shared sleeve từ ledger producer.
+[Biên nhận cash và membership](ri/convergence-typed-cash-membership-cross-owner-attachments.json)
+
 ### OMA · Dynamic Grid mô phỏng trên hai wheel
 
 Khớp đủ 23 ID đã đăng ký ở cả direct và sdist-built A090.

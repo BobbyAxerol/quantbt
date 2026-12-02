@@ -77454,3 +77454,19 @@ DG-E7 cần authority của venue cho exclusivity. Scope
 Full BAR1M và 23 hàng authority giữ exit riêng. Đọc lại
 hồ sơ đã lưu, không chạy test và không phát sinh scratch.
 [Biên nhận Dynamic Grid](../docs/upgrades/oma/convergence-dynamic-grid-installed-parity.json)
+
+#### D · Gắn cash, membership và archive vào sổ RI/APF/OMA
+
+Nối A089/A100/A101 với RI 09/19 và OMA nhóm 10, A106 vào RI
+17 và A112 vào RI 04/17. Ghim JUnit từng vai trò và vết
+A100 nguyên vẹn. Receipt 24, archive ready 25, package
+91/92 net +18/−22 và fee 2/2. Parent giữ bốn fill gốc,
+consumer không replay hay ghi fill suffix. Giữ chứng cứ
+tamper A089 trong scope đối chứng từ chối.
+
+Owner Q121 và custodian vẫn cần cấp audit page Original,
+account/currency/quantum, census và cutoff đúng clock,
+FX/vintage, grant và phân bổ thật cho shared sleeve.
+Authority của cả 29 signoff và 23 hàng OMA giữ nguyên.
+Đọc lại metadata và raw fixture mô phỏng, không chạy test.
+[Biên nhận cash và membership](../docs/upgrades/ri/convergence-typed-cash-membership-cross-owner-attachments.json)
