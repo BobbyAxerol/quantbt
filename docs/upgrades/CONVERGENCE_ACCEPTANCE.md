@@ -1002,6 +1002,20 @@ và meta runtime. Chứng cứ giữ đúng artifact của lượt đo.
 R05 `INCONCLUSIVE` vì thiếu bộ đếm comparator cùng work.
 [Biên nhận áp dụng lịch sử](q121-16/convergence-historical-mode4-pair-receipt.json)
 
+### R121-07 · Liquidation, reset và đối chứng owner mới
+
+A107 đạt `step` và `step_typed` trên cả hai bản cài A090.
+Thanh lý ghi equity 0. Reset đưa vị thế và pending về 0.
+Lượt nhẹ sau reset khớp owner mới với equity 999,9, initial
+margin 20 và vị thế một lot. Kết quả thanh lý giữ giá trị
+gốc sau reset. Phạm vi đạt là fixture FFI tổng hợp này.
+
+Cleanup ghi thu hồi 12.288 byte và 3 inode. Trường
+`retained_bytes` trong biên nhận cleanup gốc lấy thư mục
+A104 do tái sử dụng helper. Đo trực tiếp A107 là 90.112
+byte, tổng gói 535.728.128 byte dưới trần 512 MiB.
+[Receipt R121-07](q121-16/convergence-r12107-liquidation-reset-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

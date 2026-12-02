@@ -77134,3 +77134,16 @@ cold đã đạt trên reader lịch sử. 119/640 input Python và
 giữ artifact của lượt gốc. R05 giữ `INCONCLUSIVE`.
 Đối chiếu tĩnh, 0 lượt account/optimizer và scratch rỗng.
 [Receipt FS-A01/02](../docs/upgrades/q121-16/convergence-historical-mode4-pair-receipt.json)
+
+
+#### D · R121-07 liquidation, reset và fresh parity
+
+A107 đạt hai ID `step` và `step_typed` trên mỗi bản cài.
+Giữ ledger thanh lý gốc, reset pending và position về 0,
+so trực tiếp với owner mới qua equity 999,9 và margin 20.
+Budget một worker, 59 giây, 2 GiB RSS, 31 MiB scratch,
+256 KiB retained và 5 GiB dự phòng. Cleanup kiểm 34 hash,
+thu hồi 12.288 byte và 3 inode. Helper cũ ghi kích thước
+thư mục A104 ở một trường; đo trực tiếp lane A107 90.112
+byte, tổng gói 535.728.128 byte. Biên nhận gốc được giữ.
+[Biên nhận A107](../docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json)

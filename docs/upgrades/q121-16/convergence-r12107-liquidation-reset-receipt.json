@@ -1,0 +1,86 @@
+{
+  "cleanup": {
+    "collective_retained_bytes_after_receipt": 535728128,
+    "lane_retained_bytes_observed": 90112,
+    "legacy_retained_bytes_field": {
+      "path_scope": "A104 directory via reused helper",
+      "value": 327680
+    },
+    "observed_free_bytes_delta": 12288,
+    "observed_free_inodes_delta": 3,
+    "protected_hash_count": 34,
+    "receipt": {
+      "bytes": 449,
+      "path": ".maturin/convergence-acceptance/attempt-107/run/cleanup-receipt.json",
+      "sha256": "47c6c9c7b70fac0aeb49b05458e64962658b5d25ecafa9c026cef817038d8432"
+    },
+    "status": "PASS_CUSTODY"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "entry": {
+      "bytes": 5231,
+      "path": ".maturin/convergence-acceptance/attempt-107/entry.json",
+      "sha256": "ccc04b50f0a5ddd012c0a699c5ef18fc1d139c41aafdbd2a0443dbef24949c96"
+    },
+    "execution": {
+      "bytes": 3377,
+      "path": ".maturin/convergence-acceptance/attempt-107/run/execution-receipt.json",
+      "sha256": "53d212ed82b3d50097d508378f0632b9cd580a8c1b618b1177ff85effc6aa373"
+    }
+  },
+  "resources": {
+    "peak_rss_bytes": 200724480,
+    "seconds": 8.641078608110547
+  },
+  "roles": {
+    "direct": {
+      "command_receipt": {
+        "bytes": 506,
+        "path": ".maturin/convergence-acceptance/attempt-107/run/commands/direct/receipt.json",
+        "sha256": "93765afe56d5a123af0cc4214723afa4767096cc592de2726c428ea34d1aced1"
+      },
+      "junit": {
+        "bytes": 529,
+        "path": ".maturin/convergence-acceptance/attempt-107/run/direct.xml",
+        "sha256": "ade150af48b7b2be7e124e46de798131aa8762ae16160678c8b9dda60e95894e"
+      },
+      "testcases": [
+        "test_liquidation_reset_then_tiny_run_equals_fresh[step]",
+        "test_liquidation_reset_then_tiny_run_equals_fresh[step_typed]"
+      ]
+    },
+    "rebuilt": {
+      "command_receipt": {
+        "bytes": 506,
+        "path": ".maturin/convergence-acceptance/attempt-107/run/commands/rebuilt/receipt.json",
+        "sha256": "f604e9bc8526dcdb59aa61ca3a31d957af0162b2cbd11e1ecd92836d7afc8f04"
+      },
+      "junit": {
+        "bytes": 529,
+        "path": ".maturin/convergence-acceptance/attempt-107/run/rebuilt.xml",
+        "sha256": "c9664086b4b5a7e3f4a57865e054c2a721e750da3f44c0f1a7f8f546ef1da9b8"
+      },
+      "testcases": [
+        "test_liquidation_reset_then_tiny_run_equals_fresh[step]",
+        "test_liquidation_reset_then_tiny_run_equals_fresh[step_typed]"
+      ]
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.q121_r12107_liquidation_reset.v1",
+  "scope": {
+    "liquidated_equity": 0,
+    "paths": [
+      "step",
+      "step_typed"
+    ],
+    "reset_position": 0,
+    "tiny_fresh_equity": 999.9,
+    "tiny_initial_margin": 20,
+    "tiny_position": 1,
+    "whole_r12107_certified": false
+  },
+  "status": "PASS_A107_BOTH_A090_ROLES_R12107_DICTIONARY_AND_TYPED"
+}
