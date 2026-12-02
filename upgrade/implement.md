@@ -76812,3 +76812,30 @@ công cụ CI thu hồi 170.823.680 byte. Các scratch kinh tế có cleanup
 receipt riêng. CI và các quyền dữ liệu giữ gate tương ứng.
 [Biên nhận exact scope](../docs/upgrades/convergence-ci-custody-archive-receipt.json) ·
 [Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+#### D · Công bố BAR1M và hồi quy sau ghép
+
+Mục tiêu là đóng witness về rò rỉ feedback A047, kiểm các đường
+chịu ảnh hưởng trên đúng ELF và quay lui về cặp A043 với checkpoint
+cùng phạm vi. Checkpoint runtime `2826fca` và bản test `832945a`
+tách riêng trong biên nhận. Diff giữa hai mốc chỉ sửa literal
+quote của phép thử. Các owner nguồn vẫn ghim theo ba handoff.
+[Guide OMA, §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md)
+
+| Owner và gate | Exit có bằng chứng | Debt cần đóng và người phụ trách |
+| --- | --- | --- |
+| OMA/Q121 · Publish ACK, reject, reserve | `PASS_SCOPED` A055. Tám biến thể endpoint, bốn cặp warm/cold và paused tại receipt. Lệnh có cùng account giữ ACK/reject tới close + 20 ns ở cả hai chế độ, cả khi khác symbol. Account độc lập nhận tại close + 3 ns. Hai ca order ID trùng qua account khác nằm trong hồi quy của mỗi vai trò. | Owner OMA và native order tiếp tục ca declared business response, account feedback ngoài order và phần producer/path của full BAR1M. Signed cash, venue, WFO, Nautilus và Original theo 23 ID/10 nhóm. |
+| Q121/APF · R121-11 | `PASS_SCOPED` A052. Hai request theo lịch venue khác nhau giữ literal NAV, fill, posting lãi và prefix đến 28. | Owner Q121 đối chiếu phần 16.7–16.8 còn lại theo năm manifest. Owner hiệu năng xử lý R05 `INCONCLUSIVE` bằng comparator cùng work hoặc disposition đúng guide. |
+| RI allocation/custody · ALC-05 | `PASS_SCOPED` A053 trên cả hai vai trò. Giữ cutoff 25, pending receipt 26, bảy origin và không lặp fill sau restore. | Owner RI và custodian giữ 29 signoff, Original, signed cash/FX và phạm vi transport/archive theo sổ. RI-10 production ở `PLAN_ONLY`, RI-F có 0 first look. |
+| Hội tụ · Source, installed, rollback | Rustfmt, 1.857 Rust, Clippy strict, 2.163 ca từng vai trò CPython 3.12, exact descriptor 0.4 và rollback A056 dùng cặp/packet đã ghim. Bảo toàn receipt FAIL, packet và log. | Owner hội tụ kiểm phần kỹ thuật còn mở, gom disposition hợp lệ rồi trình một SHA/tree và hai workflow tại cổng E. |
+
+Exit của lane BAR thông thường là cặp source/core/native đã ghim,
+accounting và clock đạt oracle, restore/rollback đạt phạm vi đã đăng
+ký, có đối chiếu độc lập và cleanup receipt. Một worker, ngân sách
+2 GiB scratch và 96 MiB retained cho lane build, dự phòng 5 GiB và
+10.000 inode. Fixture output và cả ba lần tiền nghiệm thu lỗi hoặc
+được thay thế giữ riêng theo biên nhận.
+[Biên nhận scope và tương thích checkpoint](../docs/upgrades/convergence-bar-publication-receipt.json) ·
+[Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

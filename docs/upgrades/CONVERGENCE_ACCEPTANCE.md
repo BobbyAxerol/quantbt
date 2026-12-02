@@ -627,6 +627,52 @@ harness lỗi và trace nguyên gốc. Lượt công cụ CI thu hồi 170.823.6
 byte. CI từ xa có 0 lượt trong vòng này.
 [Biên nhận CI, archive và trace OMA](convergence-ci-custody-archive-receipt.json)
 
+### Công bố feedback BAR1M, kiểm hồi quy ba nhánh và quay lui
+
+Mục tiêu của lượt này là đóng lỗi A047 cho lệnh mô phỏng thông thường
+trên BAR đã đóng. A047 đã ghi nhận cùng lệnh tại close + 2 ns trả ACK
+hoặc reject tại close + 3 ns, trong khi receipt của bar và fill đến
+close + 20 ns. A051 ghim các tài khoản có khả năng chịu tác động trước
+khi đọc kết quả khớp, kể cả ca khối lượng 0. Mốc theo từng tài khoản
+và symbol được dựng lại từ biên nhận native trong checkpoint. Fill,
+lệnh đến và giữ tiền vẫn được ghi theo clock kinh tế và availability
+của từng sự kiện.
+
+A055 kiểm tám đường endpoint, bốn cặp warm append/cold restore và
+checkpoint tại callback đầu tiên của cả hai chính sách. Với
+`SEQUENTIAL_FEEDBACK`, client đọc fill +10 trước, rồi đọc 5 khả dụng
+và 5 giữ cho ACK phụ thuộc ở cùng timestamp. `SEALED_BATCH_FEEDBACK`
+trả hai kết quả và số dư cuối batch cùng một lượt. Reject ở ca
+khối lượng 0 cũng đến close + 20 ns. Tài khoản độc lập giữ ACK tại
+close + 3 ns. Các ca đặt trùng ID qua tài khoản khác dùng phạm vi
+của lệnh gốc. Việc đối chiếu quote kiểm riêng 19.000 khả dụng và
+500 giữ cho phần lệnh mua còn lại sau fill 5 lot.
+
+ELF mới khôi phục packet lịch sử trước bar. Nó từ chối tám packet
+tiền nhiệm tại close + 2/+3 ns và packet lịch sử `same-close` đã có
+ACK tại 14 trước receipt 17. Các bản checkpoint cũ đã dispatch bar
+receipt muộn cần provenance mới để được khôi phục trên ứng viên.
+A056 đã cài lại cặp A043 và chạy tiếp packet `prefix-only` đúng phiên
+bản. Hai callback 14/17, fill một lot, số dư 19.700 khả dụng và 200
+giữ, danh sách posting và input identity khớp biên nhận đã ghim.
+
+| Phạm vi | Kết quả trên ELF A051 | Điều kiện còn mở |
+| --- | --- | --- |
+| Q121 R121-11 | Hai account dùng lịch khác nhau cho NAV 1.085/1.175, số fill 1/0 và khoản lãi phải trả 5 tại clock 25. 17 snapshot và bốn quyết định đến cutoff 28 trùng nhau. | 16.7–16.8 giữ các điều khoản ngoài tuple này. R05 giữ `INCONCLUSIVE` đến comparator có counters cùng work hoặc disposition đúng guide. |
+| RI ALC-05 | Direct và sdist-built khớp bảy origin của cặp cùng vốn cap 2/1. Warm và cold từ 23 đến 25 giữ hai fill gốc và 0 fill suffix. Origin 32 đã expiry ở native tại 23, actor còn chờ receipt 26. | Original, signed cash/FX, membership có thẩm quyền và 29 signoff giữ theo sổ. RI-F giữ 0 first look. |
+| OMA CLK-03/CLK-07/INT-10 | `PASS_SCOPED` cho witness A047 của lệnh thông thường, hai symbol dùng chung tài nguyên và tài khoản độc lập. | Full BAR1M còn producer intraminute, declared business response, dòng vốn signed, WFO đại diện, Nautilus, Original và provenance venue/account theo 23 ID. |
+| Hội tụ | Rustfmt và Clippy strict đạt. Rust chạy 1.857 ca, 12 ca ignored. Hai vai trò CORE đi cùng native ELF mới, mỗi vai trò đạt 2.163 ca và khớp descriptor ABI 0.4 của A043. | Hai workflow được giữ ở cổng E với đúng SHA và CPython 3.11–3.13. |
+
+A050 giữ biên nhận harness đọc sai trường audit. A054 giữ trace
+cho oracle quote sai bucket. A055 dùng cùng tape với literal giữ tiền
+đã sửa. Lượt Clippy đầu và lượt Rust dừng khi phát hiện lệch warm/cold
+được lưu riêng. Lượt cuối xác minh diff tài chính theo ba handoff
+`95d4679`, `3000958`, `26aaa56`. Cleanup giữ wheel, checkpoint, log,
+oracle và một Cargo target hiện hành.
+A051 thu hồi 98.000.896 byte quan sát được từ staging của hai vai trò. A057 dừng ở handshake trước khi tạo account cho ca declared cancel. Bốn lỗi thiếu capability được giữ riêng và chưa có kết luận runtime cho ca đó.
+
+[Biên nhận theo SHA và cleanup](convergence-bar-publication-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
