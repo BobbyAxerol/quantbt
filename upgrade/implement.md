@@ -77428,3 +77428,16 @@ account, campaign, layer, fill, native margin và observer.
 Đọc lại hồ sơ lưu, không chạy thêm test, không đọc Original
 và không đổi disposition của 29 signoff hay 23 hàng OMA.
 [Biên nhận V11-16](../docs/upgrades/ri/convergence-v11-16-fixed-fact-and-risk-attachments.json)
+
+#### D · Nối A107 và A114 vào hai follow-up hành vi Q121
+
+Field 2 R121-05 đóng phần thiếu về cùng fixture callback
+giữ reject per-command, prefix đã commit và exception.
+Field 2 R121-07 đóng phần thiếu liquidated→reset→tiny run
+so với owner mới qua hai ingress đã chạy. Đọc lại exact ID
+và hash JUnit hai bản cài A090, giữ nguyên sổ lịch sử.
+
+Owner Q121-03/08/09/10/15 giữ các scope rộng hơn theo từng
+row, gồm RNG, eligibility và cashflow cursor. Không phát
+sinh scratch, test hoặc input mới. ACC-09/12 giữ exit riêng.
+[Biên nhận hai field](../docs/upgrades/q121-16/convergence-r121-behavioral-field-successor.json)

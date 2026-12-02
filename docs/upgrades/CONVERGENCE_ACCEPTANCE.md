@@ -1214,6 +1214,21 @@ trình và thu hồi 7.475.200 byte quan sát được. Gói giữ
 536.866.816 byte dưới trần 512 MiB.
 [Biên nhận chạy lại A116](q121-16/convergence-w04-w03-p3-a116-receipt.json)
 
+### Q121 · Hai ca còn thiếu trong sổ hành vi
+
+A114 gắn vào field 2 của R121-05. Cùng một fixture kiểm
+reject theo từng lệnh, fill đã commit, exception gốc và một
+lệnh mới bị bỏ khỏi batch khi callback lỗi. A107 gắn vào
+field 2 của R121-07. Cùng owner sau thanh lý và reset trả
+kết quả tiny run khớp owner mới qua `step` và `step_typed`.
+Hai vai trò A090 đều khớp exact ID và hash của JUnit.
+
+Hai follow-up cụ thể trong sổ đã có chứng cứ theo scope
+đã chạy. Các route công khai rộng hơn của R121-05 và
+phạm vi RNG, eligibility, funding/cursor của R121-07
+tiếp tục theo owner. Phạm vi toàn bộ ACC-09/12 còn mở.
+[Đối chiếu hai field Q121](q121-16/convergence-r121-behavioral-field-successor.json)
+
 ### R07 · Đối chiếu 12 phạm vi tài nguyên
 
 Đã nối 12 hàng RC01–RC12 với thẻ gốc và biên nhận hiện
