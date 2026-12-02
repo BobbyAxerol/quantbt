@@ -77701,3 +77701,18 @@ kiện Q121/RI/OMA về dữ liệu, hợp đồng, owner và hiệu năng
 giữ exit riêng. E chỉ nhận exact pin sau khi đạt tiền CI.
 [Biên nhận A124](../docs/upgrades/q121-16/convergence-a124-leg07-installed.json) ·
 [Tổng hợp trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#trạng-thái-nghiệm-thu-trước-ci)
+
+#### D · Đính archive APF/RI vào signoff 20 trên A090
+
+Đối chiếu hash và JUnit của 15 APF directory control
+A122B mỗi wheel, sáu ca RI reader A106 mỗi wheel và
+13 ca liên quan trong phân vùng riêng A080. Giữ A122
+FAIL và scope A100. A119 đính đường APF API/CLI vào
+#10/#28 ở đúng một fixture. Lượt này đọc chứng cứ cũ,
+giữ nguyên roster RI 501 installed và 130 source-only.
+
+Scope kỹ thuật archive đã có bằng chứng. Owner RI/APF
+và custodian còn phải đối chiếu signed inventory,
+grant/cutoff và production transport theo hồ sơ thật.
+Giữ 29 signoff, bảy CI attachment và RI-F zero looks.
+[Biên nhận archive](../docs/upgrades/ri/convergence-apf-archive-signoff-attachment.json)

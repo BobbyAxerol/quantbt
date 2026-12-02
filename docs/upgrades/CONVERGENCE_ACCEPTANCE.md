@@ -1459,6 +1459,22 @@ Original, cash theo quantum, census và cutoff đã ký, FX
 vintage, grant và phân bổ shared sleeve từ ledger producer.
 [Biên nhận cash và membership](ri/convergence-typed-cash-membership-cross-owner-attachments.json)
 
+### RI signoff 20 · Đọc archive trên đúng phạm vi
+
+Đối chiếu A122B với 15 ID APF directory trên mỗi wheel,
+gồm JSON, format, đường dẫn và decoder. Sáu ID RI reader
+A106 cung cấp quyền/cutoff, tamper, CLI/export và giới
+hạn catalog qua route RI riêng. A080 có 13 ID liên quan
+trong phân vùng 130 ca source-only cho dialect, binding,
+nguồn bắt buộc và census. A100 giữ phạm vi readback gốc.
+
+Các ID A106/A080 đã nằm trong roster RI. Lượt đối chiếu
+giữ 501 installed mỗi wheel và 130 source-only. Đường
+APF API/CLI của A119 hỗ trợ #10 và #28 theo đúng fixture.
+29 signoff còn mở. #20 cần signed inventory, grant,
+cutoff và readback production đúng scope.
+[Biên nhận đính archive](ri/convergence-apf-archive-signoff-attachment.json)
+
 ### OMA · Dynamic Grid mô phỏng trên hai wheel
 
 Khớp đủ 23 ID đã đăng ký ở cả direct và sdist-built A090.
