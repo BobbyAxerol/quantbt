@@ -235,6 +235,7 @@ impl CarrySessionV1 {
         // The existing in-process fork owns all authority rotation. No money
         // history is applied again and no cursor is reconstructed by replay.
         let mut restored = self.checkpoint()?;
+        restored.bar_publication = self.checkpoint_bar_publication()?;
         if let Some(order) = &mut restored.order_execution {
             order.rotate_durable_liquidity_authority()?;
         }
@@ -334,6 +335,7 @@ impl CarrySessionV1 {
             history.validate_checkpoint_cells(&self.account.plan)?;
         }
         if let Some(order) = &self.order_execution {
+            self.checkpoint_bar_publication()?;
             order.validate_durable_checkpoint(&self.account)?;
             self.validate_recorded_confirmations()?;
             self.validate_modeled_price_grid_checkpoint()?;

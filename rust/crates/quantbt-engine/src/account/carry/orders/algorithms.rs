@@ -344,7 +344,10 @@ impl CarrySessionV1 {
                 (AlgorithmLocusV1::Client, reports, false)
             }
             OrderActionV1::Liquidity(_) => (AlgorithmLocusV1::Native, Vec::new(), true),
-            OrderActionV1::LiquidityFeedback { .. } => (AlgorithmLocusV1::Client, Vec::new(), true),
+            OrderActionV1::LiquidityFeedback { .. }
+            | OrderActionV1::BarLiquidityFeedback { .. } => {
+                (AlgorithmLocusV1::Client, Vec::new(), true)
+            }
             _ => return Ok(()),
         };
         let at = if locus == AlgorithmLocusV1::Client {

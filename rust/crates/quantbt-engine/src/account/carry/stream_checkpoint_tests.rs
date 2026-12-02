@@ -104,6 +104,47 @@ fn native_bar_clock_rejects_delayed_source_on_root_and_append() {
 }
 
 #[test]
+fn native_bar_publication_witness_cannot_enter_as_source_input() {
+    let source = close_bar(1, 4, 10, 14);
+    let mut witness = event(
+        24,
+        10,
+        CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback {
+            source_event_id: source.event_id,
+            exposed_accounts: vec![AccountId(0)],
+        }),
+    );
+    witness.received_at = source.received_at;
+    witness.causes = vec![source.event_id];
+    let error =
+        FinancialErrorV1::InvalidInput("modeled bar publication witness is owner-generated");
+    assert_eq!(
+        CarrySessionV1::new(
+            request(vec![], 30),
+            bundle(vec![source.clone(), witness.clone()]),
+        )
+        .err(),
+        Some(error.clone())
+    );
+    let (mut session, mut stream) = start(vec![source.clone()], vec![]);
+    let witness_id = witness.event_id;
+    assert_eq!(
+        session
+            .append_financial_inputs_v2(
+                &mut stream,
+                request(vec![], 30),
+                bundle(vec![source, witness]),
+                &[],
+                0,
+            )
+            .err(),
+        Some(error)
+    );
+    assert_eq!(stream.generation(), 0);
+    assert!(!session.economic.contains_key(&witness_id));
+}
+
+#[test]
 fn durable_validation_uses_retained_bar_source_clocks() {
     let valid = close_bar(1, 10, 20, 25);
     let mut session =

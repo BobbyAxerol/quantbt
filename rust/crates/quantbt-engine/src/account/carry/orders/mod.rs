@@ -6,6 +6,7 @@ mod admission;
 mod algorithm_guards;
 mod algorithm_reports;
 mod algorithms;
+pub(super) mod bar_publication;
 mod borrow_quota;
 mod business;
 pub(in crate::account::carry) mod close_all;

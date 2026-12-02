@@ -1,4 +1,5 @@
 use super::{
+    emission::empty_effects,
     metadata::*,
     quantities::{business_error, price_eligible},
 };
@@ -177,8 +178,10 @@ impl CarrySessionV1 {
                     ..resolution
                 })
                 .map_err(order_error)?;
-            self.install_order(handle, next.clone())?;
-            return self.emit_command_rejection(event, command, Some(&next), reason);
+            let report = self.command_rejection_report(event, command, Some(&next), reason)?;
+            self.preflight_order_report(event.event_id, &report)?;
+            self.install_order(handle, next)?;
+            return self.publish_order_report(event.event_id, report, empty_effects());
         }
         if self.defer_business_response(event, command)? {
             return Ok(());
@@ -220,7 +223,7 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?;
         }
         self.install_order(handle, next.clone())?;
-        self.emit_command_acceptance(event, command, &next, effects)?;
+        self.publish_order_report(event.event_id, acceptance, effects)?;
         if let Some(queue) = queue {
             let state = self.order_execution.as_mut().expect("orders");
             state.liquidity_queue = queue;

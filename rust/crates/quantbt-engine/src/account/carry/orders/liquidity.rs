@@ -83,16 +83,29 @@ impl CarrySessionV1 {
         };
         let mut times = event_times(event);
         times.economic = times.available;
+        let publication = if self.modeled_delayed_bar(event) {
+            Some((
+                self.nominal_model_receipt(event)?,
+                self.bar_exposed_accounts(row.symbol, event.available_at),
+            ))
+        } else {
+            None
+        };
+        let feedback = if let Some((_, accounts)) = &publication {
+            OrderActionV1::BarLiquidityFeedback {
+                source_event_id: event.event_id,
+                exposed_accounts: accounts.clone(),
+            }
+        } else {
+            OrderActionV1::LiquidityFeedback {
+                source_event_id: event.event_id,
+            }
+        };
         self.schedule_order_actions(
             ActorV1::Exchange,
             event.event_id,
             vec![
-                (
-                    OrderActionV1::LiquidityFeedback {
-                        source_event_id: event.event_id,
-                    },
-                    event_times(event),
-                ),
+                (feedback, event_times(event)),
                 (
                     if print.is_some() {
                         OrderActionV1::LiquidityPrint {
@@ -105,6 +118,10 @@ impl CarrySessionV1 {
                 ),
             ],
         )?;
+        if let Some((until, accounts)) = publication {
+            self.bar_publication
+                .hold_bar(event.available_at, until, row.symbol, &accounts);
+        }
         let state = self.order_execution.as_mut().expect("orders");
         state.liquidity = Some(book);
         state.liquidity_queue = queue;

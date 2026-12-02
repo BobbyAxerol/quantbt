@@ -4,7 +4,10 @@ use super::policy::{check_native_liquidity_transition, position_transition, tole
 use crate::account::{native_currency::FinancialResult, risk::*};
 use quantbt_domain::ids::AccountId;
 
-pub(super) fn pool_id(request: &RiskRequestV1, account: AccountId) -> Option<u64> {
+pub(in crate::account::carry::orders) fn pool_id(
+    request: &RiskRequestV1,
+    account: AccountId,
+) -> Option<u64> {
     request.profiles.iter().find_map(|profile| {
         if profile.account != account {
             return None;

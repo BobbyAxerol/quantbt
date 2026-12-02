@@ -13,22 +13,15 @@ impl CarrySessionV1 {
         kind: OrderReportKindV1,
         reason: Option<&'static str>,
     ) -> FinancialResult<OrderReportV1> {
-        let state = self
-            .order_execution
-            .as_ref()
-            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
         let received_at = if matches!(
             event.action,
             CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })
         ) {
             event.received_at
         } else {
-            event
-                .available_at
-                .checked_add(state.profile.feedback_latency_ns)
-                .ok_or(FinancialErrorV1::Overflow)?
-                // A modeled child cannot reach the client before its cause.
-                .max(event.received_at)
+            // A modeled child cannot reach the client before its cause or
+            // before publication of a bar it depends on.
+            self.bar_response_receipt(event, order, self.nominal_model_receipt(event)?)
         };
         let quantities = order
             .map(|row| row.lifecycle.quantities())
@@ -68,20 +61,30 @@ impl CarrySessionV1 {
         order: Option<&NativeOrderV1>,
         reason: &'static str,
     ) -> FinancialResult<()> {
+        let report = self.command_rejection_report(event, command, order, reason)?;
+        self.publish_order_report(event.event_id, report, empty_effects())
+    }
+
+    pub(super) fn command_rejection_report(
+        &self,
+        event: &CarryEventV1,
+        command: &OrderCommandV1,
+        order: Option<&NativeOrderV1>,
+        reason: &'static str,
+    ) -> FinancialResult<OrderReportV1> {
         let id = match command.kind {
             OrderCommandKindV1::Place(ref place) => place.order_id,
             OrderCommandKindV1::Cancel { order_id }
             | OrderCommandKindV1::Amend { order_id, .. } => order_id,
         };
-        let report = self.base_order_report(
+        self.base_order_report(
             event,
             order,
             id,
             command.command_id,
             OrderReportKindV1::Rejected,
             Some(reason),
-        )?;
-        self.publish_order_report(event.event_id, report, empty_effects())
+        )
     }
 
     pub(super) fn command_acceptance_report(
@@ -103,17 +106,6 @@ impl CarrySessionV1 {
             kind,
             None,
         )
-    }
-
-    pub(super) fn emit_command_acceptance(
-        &mut self,
-        event: &CarryEventV1,
-        command: &OrderCommandV1,
-        order: &NativeOrderV1,
-        effects: FinancialEffectsV1,
-    ) -> FinancialResult<()> {
-        let report = self.command_acceptance_report(event, command, order)?;
-        self.publish_order_report(event.event_id, report, effects)
     }
 
     pub(super) fn fill_report(

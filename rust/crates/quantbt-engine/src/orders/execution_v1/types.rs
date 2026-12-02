@@ -325,6 +325,12 @@ pub enum OrderActionV1 {
         specs: Vec<crate::orders::packages_v1::PackageSpecV1>,
         budgets: Vec<crate::orders::packages_v1::PackageCashBudgetV1>,
     },
+    /// Generated from a modeled bar before dispatching any of its matches.
+    /// Appended to preserve the action indices of previous packets.
+    BarLiquidityFeedback {
+        source_event_id: u64,
+        exposed_accounts: Vec<AccountId>,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -509,7 +515,8 @@ impl OrderActionV1 {
             ),
             Self::Feedback { .. }
             | Self::AccountFeedback { .. }
-            | Self::LiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
+            | Self::LiquidityFeedback { .. }
+            | Self::BarLiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::AlgorithmObservationFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::PackageFinancialFeedback { .. }
             | Self::PackageValuationFeedback { .. }

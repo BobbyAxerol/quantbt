@@ -4,6 +4,7 @@ use crate::{
     account::{carry::CarrySessionV1, native_currency::*, risk::*},
     orders::execution_v1::{financial::fill_operation, *},
 };
+pub(super) use pool_admission::pool_id;
 use std::collections::BTreeSet;
 
 impl CarrySessionV1 {

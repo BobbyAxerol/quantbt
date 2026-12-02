@@ -132,6 +132,14 @@ pub(super) fn prepare_carry_inputs_v1(
     }
     for event in bundle.events {
         validate_liquidity_clock(&event)?;
+        if matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback { .. })
+        ) {
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled bar publication witness is owner-generated",
+            ));
+        }
         if let CarryActionV1::FxInvalidation { asset, .. } = event.action
             && (asset.0 as usize >= request.plan.currencies.len()
                 || asset == request.valuation.reporting_currency

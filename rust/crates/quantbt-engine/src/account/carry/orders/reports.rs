@@ -141,6 +141,7 @@ impl CarrySessionV1 {
                 report_times(&report),
             )],
         )?;
+        self.retain_bar_response_scope(cause, &report)?;
         let order = self
             .order_execution
             .as_mut()
