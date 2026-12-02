@@ -76182,3 +76182,32 @@ và RSS 1.441.552 KiB.
 artifact mới, kiểm restore và rollback, rồi ghi receipt cleanup.
 Yêu cầu bằng chứng từng owner trong mục B và review runtime tiếp tục
 theo checklist đến CI.
+
+#### C · Rust workspace tests và liên kết PyO3
+
+**PASS_SCOPED.** Toàn bộ Rust workspace trên CPython 3.12.13 đạt
+1.853 ca, 0 lỗi và 12 ca đã đánh dấu ignored. Strict Clippy và
+Rustfmt đạt lại. Lượt đầu thiếu symbol Python do `extension-module`
+được bật khi chạy Cargo test. Lượt sau bắt được Python hệ thống không
+có thư viện phát triển tương ứng. Workflow ghim PyO3 vào Python của
+`.venv` và cung cấp NumPy đã khóa cho interpreter nhúng. Wheel build
+dùng Maturin từ 1.9.4 để giữ chế độ extension theo đúng bước đóng gói.
+[Hướng dẫn liên kết PyO3](https://pyo3.rs/v0.29.3/faq)
+
+Hai kiểm tra overflow xác nhận bước cuối đã commit của V4 vẫn đọc
+được sau khi batch vượt giới hạn đầu ra. Snapshot chỉ gọi bộ quan sát
+capacity closeout khi profile bật V2. Cổng readiness của bộ quan sát
+V2 được giữ. Test Signal WFO kiểm capability duy nhất, các tên và thứ
+tự quy định mà không ghim số lượng capability của hợp đồng tài chính.
+Cả ba ca đã đạt lại trong lượt workspace cuối.
+
+Giữ các log `rust-workspace-tests-001.log` đến `-004.log` trong
+`.maturin/convergence-acceptance/attempt-001/`. SHA-256 của lượt đạt
+là `f9e9cb1f4ad6bb1c6a5949d332afe46f29021f8cd94a67a403a48df7a38ab486`.
+Lượt đạt dùng một Cargo job và một test thread, đỉnh scratch
+865.509.376 byte và RSS 1.046.548 KiB. Phiên bản package, Cargo.lock
+và uv.lock giữ nguyên.
+
+**Debt và exit tiếp.** Owner hội tụ seal cleanup rồi build cặp mới,
+xác minh ELF wheel, thêm các test chronology và capacity chịu ảnh
+hưởng trên hai bản cài. Các điều kiện owner và CI giữ trong mục B–E.

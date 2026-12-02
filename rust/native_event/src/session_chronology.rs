@@ -942,6 +942,17 @@ pub(crate) fn snapshot(
                 "chronology snapshot is not at its committed owner boundary",
             ));
         }
+        // A stopped V4 batch can still expose its last committed step. Only
+        // configured capacity closeout uses the ready-owner observation.
+        let capacity_fee = owner.inner.capacity_closeout_fee_v2();
+        let capacity_progress = if capacity_fee.is_some() {
+            owner
+                .inner
+                .capacity_closeout_progress_v2()
+                .map_err(PyValueError::new_err)?
+        } else {
+            None
+        };
         emit_extended(
             py,
             base,
@@ -957,12 +968,8 @@ pub(crate) fn snapshot(
             max_reject(owner),
             owner.inner.forced_closeout_fee_v1(),
             owner.inner.forced_closeout_witness_v1(),
-            owner.inner.capacity_closeout_fee_v2(),
-            owner
-                .inner
-                .capacity_closeout_progress_v2()
-                .map_err(PyValueError::new_err)?
-                .as_ref(),
+            capacity_fee,
+            capacity_progress.as_ref(),
         )
     })();
     result.map_err(|error| output_error(owner, py, error))

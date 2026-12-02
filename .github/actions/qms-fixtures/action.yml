@@ -5,7 +5,7 @@ runs:
   steps:
     - shell: bash
       run: |
-        uv pip install --python .venv/bin/python 'maturin>=1.9,<2'
+        uv pip install --python .venv/bin/python 'maturin>=1.9.4,<2'
         cargo fetch --manifest-path rust/native_event/Cargo.toml --locked
         .venv/bin/python -m tools.build_qms04_candidate
         .venv/bin/python -m tools.build_qms06_candidate

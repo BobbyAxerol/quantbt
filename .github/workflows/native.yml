@@ -59,10 +59,14 @@ jobs:
 
       - name: Rust format, lint, and tests
         working-directory: rust
+        env:
+          PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
-          cargo test --workspace --locked
+          # The embedded interpreter needs the locked NumPy used by the native tests.
+          PYTHONPATH="$("$PYO3_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')" \
+            cargo test --workspace --locked
 
       - name: Build core wheel from this ref
         run: uv build --out-dir dist/core

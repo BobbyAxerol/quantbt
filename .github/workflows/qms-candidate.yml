@@ -59,7 +59,7 @@ jobs:
       - name: Install pinned tooling and populate Cargo cache
         run: |
           uv sync --locked --extra optimization --dev
-          uv pip install --python .venv/bin/python 'maturin>=1.9,<2' 'PyYAML==6.0.3'
+          uv pip install --python .venv/bin/python 'maturin>=1.9.4,<2' 'PyYAML==6.0.3'
           cargo fetch --manifest-path rust/native_event/Cargo.toml --locked
       - name: Validate release identities and fail-closed proof gates
         run: |
