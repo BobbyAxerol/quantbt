@@ -820,6 +820,13 @@ quả không đạt của A182/A182B và dọn hết staging của lượt này.
 đối chiếu replay bằng đúng bytes A047/A125 đã lưu, trên cùng plan.
 [Biên nhận A182C](../docs/upgrades/oma/convergence-a182c-close-stream-installed.json)
 
+A183 hoàn tất replay trên đúng bytes A047/A125. Mỗi wheel đạt sáu
+ca public, sáu ca warm và 12 restore cold. Cùng 12 packet đối ứng
+trùng byte giữa hai role. C1.1 đạt exit local theo oracle của cell
+spot một phút. Full BAR1M tiếp tục qua scope nhiều phút, path nội
+phút, ambiguity, shared capacity, risk và các route đã ghi trong guide.
+[Biên nhận A183](../docs/upgrades/oma/convergence-a183-c11-retained-fixtures.json)
+
 ### C2 · Nautilus SRC-07 và VAL-02
 
 Đề xuất runner fixture-only dùng public BacktestEngine

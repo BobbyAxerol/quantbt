@@ -78783,3 +78783,21 @@ Public execution và warm/cold đạt trên các fixture cùng clock và
 oracle C1.1 đã đăng ký. Lượt cuối kiểm thêm đúng bytes A047/A125 cũ
 để khóa lineage và đối chiếu với A128/A130B. Full BAR1M tiếp tục
 default-off. [Tài liệu API](../docs/ohlcv_execution.md#modeled-bar1m-cash-spot-close)
+
+#### C1.1 · Exit trên fixture niêm phong A183
+
+Trên hai wheel của `4d79c7e`, A183 xác minh lại 12 tệp manifest/rows
+A047/A125 rồi chạy sáu ca public, sáu ca warm và 12 restore cold mỗi
+vai trò. Ledger, receipt và caller từ đối chứng A128/A130B khớp ở
+hai policy và ba mức capacity. 12 packet đối ứng trùng byte giữa
+direct/rebuilt. Hai consumer đã dọn sau khi xác minh file và owner.
+C1.1 đạt exit local trong cell spot một phút đã đăng ký.
+[Biên nhận A183](../docs/upgrades/oma/convergence-a183-c11-retained-fixtures.json)
+
+Chặng kế tiếp của full BAR1M mở rộng các phút trade liên tục trong
+scope close-only và kiểm hạn mức dùng chung, GTC còn dư, cutoff và
+continuation. Giữ scope trong phút, path OHLC/OLHC, ambiguity và risk
+profile ở exit riêng của guide §10.7. Tuỳ chọn vẫn mặc định tắt.
+Nautilus, venue/account, Original, WFO đại diện và signed cash cần
+bằng chứng áp dụng của sổ 23 ID/10 nhóm trước claim tương ứng.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) · [Nhóm authority](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
