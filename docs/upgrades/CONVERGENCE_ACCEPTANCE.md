@@ -1205,6 +1205,22 @@ giữ điều kiện xét riêng theo sổ nghiệm thu.
 [Biên nhận W04 và W03/P3](q121-16/convergence-w04-w03-p3-final-applicability.json) ·
 [Sổ issue](q121-16/issue_resolution_register.json)
 
+### Bằng chứng kỹ thuật dùng chung giữa RI và OMA
+
+A115 đính hai ca cap và restore slot cho `RI:ALC-05` cùng
+hai ca conditional giờ→phút cho `RI:INT-09` trên từng wheel.
+Cặp cùng vốn A053 vẫn thuộc artifact lịch sử. Tại cutoff 25,
+native đã hết hiệu lực ở 23 và actor còn đợi receipt 26.
+RI-10 giữ gate cho cặp hiện hành và resource feedback gốc.
+Các tuple rộng của INT-09 cần producer và profile được duyệt.
+
+A113 đính vào nhóm OMA 10 vết order, campaign, fill và posting
+của năm cutoff tổng hợp. Ba cutoff đủ điều kiện quan sát
+margin IM/MM. Nhóm 10 vẫn cần signed cash, membership, cutoff
+và quyết định của owner. Sổ giữ 29 signoff RI và 23 dòng
+authority OMA mở. Đọc lại này dùng bằng chứng đã ghim.
+[Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

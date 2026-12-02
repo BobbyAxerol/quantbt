@@ -77295,3 +77295,20 @@ scratch, chạy test hoặc đụng đầu vào ngoài. Cần chốt budget
 lưu trước lượt mới. R05 và ACC-09/12 theo các gate đã ghim.
 [Guide Q121 Phase 16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
 [Biên nhận W04 và W03/P3](../docs/upgrades/q121-16/convergence-w04-w03-p3-final-applicability.json)
+
+#### D · Nối A113 và A115 vào phạm vi nghiệm thu RI/OMA
+
+Đính ID cap và restore slot của A115 cho RI:ALC-05, và hai
+ID conditional giờ→phút cho RI:INT-09. Cặp cùng vốn A053
+giữ đúng pin trước A090, expiry 23, cutoff actor 25 và
+receipt theo lịch ở 26. RI-10 còn cặp cùng vốn trên artifact
+hiện hành, Original và resource feedback. INT-09 giữ gate
+theo profile và producer cho các tuple rộng.
+
+A113 hỗ trợ vết order, campaign, fill và native postings
+cho nhóm OMA 10, có IM/MM quan sát được tại ba trong năm
+cutoff tổng hợp. Signed cash, membership, cutoff và quyết
+định của owner còn mở. Đọc lại tĩnh trên hai vai trò A090,
+không có scratch, runtime, Original hay first look. 29
+signoff RI và 23 dòng OMA giữ nguyên disposition.
+[Biên nhận RI/OMA](../docs/upgrades/convergence-ri-oma-technical-attachments.json)
