@@ -78989,3 +78989,16 @@ Exit đã đạt source. Hai core wheel, tách tiến trình và tương thích
 packet tiền nhiệm còn lượt chốt. Bảo vệ native, amend/cancel,
 ambiguity/risk và route full BAR1M tiếp tục theo bảng C1.4.
 [Biên nhận A192](../docs/upgrades/oma/convergence-a192-modeled-suffix-source.json)
+
+##### A193B · Thu hồi scratch có thể dựng lại cho C2
+
+Đã ghi inventory, kiểm PID/FD trên host, khóa chung và ghim nguồn
+trước khi dọn. Thu hồi đúng 26 executable test Rust cũ, sáu site
+cài offline và một staging fixture pytest. Kết quả quan sát
+687.214.592 byte và 6.236 inode. Đọc lại 1.848 file bảo quản,
+không lệch hash. Source và kho wheel/sdist, log, JUnit, ELF A192,
+cache build đang dùng và dependency offline còn đủ theo receipt.
+Sáu consumer phải cài lại từ đúng wheel nếu chạy lại. Lượt kiểm kê
+đầu lỗi import parser JUnit và chưa xóa file. A193B đạt custody.
+Nautilus cần đạt dự báo và cổng dung lượng riêng ngay trước tải.
+[Biên nhận A193B](../docs/upgrades/oma/convergence-a193b-scratch-custody.json)
