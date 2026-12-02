@@ -489,6 +489,29 @@ và quyết định release giữ nguyên quyền duyệt.
 [Hồ sơ INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json) ·
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
 
+#### Tiến độ Goal B6 · A173–A174
+
+**Checkpoint rà** `cb0d69560edff5a11f1ba0f94ea68a745a146746`,
+tree `adf6df891b63c7c785cffd9613cb0ac0bba31ff2`. Bổ sung
+hai thành phần cho Q121 16.7 P2/P3, W05 và luồng joint D.
+
+| Phần | Kết quả và scope |
+| --- | --- |
+| **A173 · Cold restore nợ ngoại tệ** | Tám ca đạt trong tám tiến trình, bốn ca trên mỗi wheel A151 và cùng ELF A090. Dùng packet `/79` đã niêm phong, kiểm cả isolated và pooled-cross tại hai mốc. Middle giữ hai fill thừa kế, append hai fill vật lý và có report 29/30/31/33. Terminal giữ bốn fill thừa kế, report 36 và zero fill mới. Alpha 111, Beta −99, net 12. Nợ native 20 principal và 4 interest giữ hai FX fixing đã đăng ký. Toàn bộ payload nghiệp vụ khớp A145. [Biên nhận A173](../docs/upgrades/q121-16/convergence-a173-foreign-debt-detached-a151.json) |
+| **A174 · Mode 4, R06** | A164 xác minh producer hiện tại trên cả hai wheel ở đúng case per-fold causal, bốn đề xuất lịch sử mỗi role, tài khoản stitched và audit giữ đúng fixture. A143B/C khớp bảng fold, native work, số lần thử, sampler digest và cấu trúc artist theo archive tiền nhiệm. A174 xác minh từ raw có hash, zero proposal/rerun. Archive direct A143 vẫn thiếu audit đầy đủ. Exact full-result parity và render trên hai live object, nếu đưa vào claim, cần hai bản ghi live cùng workload được duyệt. [Biên nhận A174](../docs/upgrades/q121-16/convergence-a174-r06-component-join.json) |
+
+A173 chạy một worker, cài từng role và thu hồi quan sát 87.384.064
+byte, 1.834 inode qua hai lần cleanup. Đỉnh RSS 241.364 KiB,
+scratch 75.898.880 byte. A174 chạy 0,16 giây, zero scratch.
+Giữ lần lỗi chỉ mục A174 về dạng trường proposal và bản kiểm đã sửa.
+
+A173 chốt chiều `/79 → A151` cho đúng mô hình V6. Rollback từ
+export A151, hồ sơ venue và signed RI/APF giữ exit riêng. Ref bàn giao
+và metadata đăng ký vẫn ghi RI INT-02 có 0/4 hồ sơ hợp lệ. A172
+tiếp tục là bản chuẩn bị trước CI với SHA/tree phê duyệt còn trống.
+[Hồ sơ A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
+[Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

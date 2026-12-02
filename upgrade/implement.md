@@ -78567,3 +78567,31 @@ INT-02 còn 0/4 hồ sơ hợp lệ. Các exit A–D còn áp dụng và
 phê duyệt exact SHA/tree vẫn là điều kiện trước CI.
 [A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a170a172)
+
+#### D · A173–A174 · Cold restore V6 và bằng chứng thành phần R06
+
+A173 kiểm trên checkpoint `cb0d695` / tree `adf6df8`.
+Tám ca đạt, bốn ca trên mỗi wheel A151. Cùng ELF A090, 843
+core member và hai RECORD kiểm trước/sau mỗi cài đặt. Dùng
+packet `/79` niêm phong trong đúng tám cold process, zero replay
+prefix và root advance. Tám fill mới xuất hiện ở middle, zero ở
+terminal. Report tới 29/30/31/33 và 36 theo oracle, debt giữ đúng
+principal, interest và FX fixing. Reviewer đối chiếu lại tám
+payload với A145. Hai cleanup thu hồi 87.384.064 byte và
+1.834 inode. Ghi phạm vi `/79 → A151` cho W05 và joint D.
+[A173](../docs/upgrades/q121-16/convergence-a173-foreign-debt-detached-a151.json)
+
+A174 nối producer Mode 4 per-fold causal A164 trên A151
+với hồ sơ cold A143B/C theo đúng provenance từng nguồn.
+Xác minh cả hai role A164 đã qua ca có bốn đề xuất lịch sử
+và kiểm tài khoản/audit trong fixture. Đối chiếu năm trục
+của cold archive tiền nhiệm. R06 giữ trạng thái thành phần.
+Direct audit toàn graph và bản render trên hai live object đi
+theo claim và workload được duyệt. Giữ lần lỗi chỉ mục
+proposal count, zero optimizer mới và zero scratch.
+[A174](../docs/upgrades/q121-16/convergence-a174-r06-component-join.json)
+
+INT-02 còn 0/4 hồ sơ đủ thẩm quyền. Các nguồn RI Original,
+signed cash/FX và review theo từng scope vẫn theo B6.
+Gate E chờ chốt A–D để trình exact SHA/tree riêng.
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a173a174)

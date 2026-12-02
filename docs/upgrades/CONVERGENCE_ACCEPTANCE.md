@@ -2439,3 +2439,28 @@ RI INT-02 has zero of four admitted source dispositions and other
 applicable owner requirements remain tracked. Gate E and release
 require their respective decisions.
 [A172 dossier](convergence-a172-pre-ci-dossier.json)
+
+
+### A173–A174 · Recorded cold continuation and Mode 4 evidence
+
+A173 qualified the archived Q121 /79 packets on both A151 wheels using
+the A090 ELF. The eight independent cold processes matched the A145
+records excluding process identity and installed location. The four
+middle cases add two physical fills each. The terminal cases have four
+inherited fills and zero new fills. Receipt clocks, net reporting,
+principal, interest and original FX fixings match the exact modeled
+isolated and pooled-cross oracles. Both cleanups recovered 87,384,064
+bytes and 1,834 inodes. The scope is /79 → A151 cold continuation.
+[A173](q121-16/convergence-a173-foreign-debt-detached-a151.json)
+
+A174 verified the current A164 fixed Mode 4 producer assertions and
+the retained A143B/C cold fold, work, proposal, sampler and artist
+parity. The retained A143 direct audit is incomplete. Whole live
+public-result and renderer parity remain conditional on claim scope
+and admitted workload. The A174 indexer kept its original failure
+record and used zero new proposals or renders.
+[A174](q121-16/convergence-a174-r06-component-join.json)
+
+The A172 dossier retains Gate E conditions. RI INT-02 still has
+zero of four accepted source authority records.
+[A172](convergence-a172-pre-ci-dossier.json)
