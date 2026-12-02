@@ -858,7 +858,9 @@ nhận đúng receipt tại 24 ns. Hai vai trò giữ bốn fill kế thừa,
 đọc được từ 25 ns. Hai nhóm
 owned-spot giữ net `+18/−22` và phí `2/2`.
 
-Process mới dùng core-only đọc cả hai archive. Đối chứng
+Process mới dùng core-only đọc population closed-action của
+cả hai archive. Account-period và closed-trade giữ trạng thái
+thiếu evidence trong cùng preflight. Đối chứng
 từ chối grant thiếu, cutoff sớm, digest sai và sửa byte cùng
 kích thước. Reader ghi 0 replay, 0 chuẩn hóa và 0 lần import
 native. Lượt gọi wrapper đầu bị chặn trước runtime do truyền
@@ -927,6 +929,33 @@ kiểm 1.851 hash, thu hồi 106.496 byte và 27 inode. Bằng chứng
 Firm quote, finality, settlement và các quyền ngoài profile vẫn
 theo 23 ID của sổ OMA.
 [Biên nhận OMA A102](oma/convergence-modeled-package-risk-recovery-receipt.json)
+
+### R04 · Nguồn gốc báo cáo của một lượt static financial window
+
+A104 gọi đúng một lượt native từ cặp financial window và
+`execute_window` trên direct. Request khớp từng byte với ca
+tổng hợp đã đăng ký. Dữ liệu gốc lưu ba NAV ngày
+`1.001, 999, 1.003`, không có fill. Tiền mặt giữ ở 1.000
+USD. Khoản phải thu 5 và lãi phải trả 2 giải thích NAV cuối.
+Sdist-built qua kiểm
+thành phần cài đặt theo hash của A090.
+
+Oracle lịch sử dừng ở bản ghi metric thứ tư sau khi dữ liệu
+được lưu. Hợp đồng từ `9a918e6` gắn báo cáo đọc sau khi
+task đóng vào nguồn vật lý đã tạo kết quả. A105 kiểm lại
+cả bốn bản ghi, hash request, task, native dispatch và hai
+bản báo cáo bằng packet đã lưu. Báo cáo thứ tư giữ đúng
+nguồn gốc tài khoản đã đo, nội dung bằng báo cáo đọc trong task. Reader
+không import native và ghi 0 native crossing. A104 giữ
+`FAIL_RETAINED` và A105 có verdict riêng.
+
+Phạm vi đạt là một static window và liên kết metric/report.
+Đo lại metric trong controller A104 dừng trước khi thực
+hiện. R04 toàn bộ và comparator hiệu năng R05 còn mở.
+Cleanup A105 rehash 712 đầu vào và kết quả, thu hồi 4.096
+byte, một inode.
+[Biên nhận R04](q121-16/convergence-current-r04-report-provenance-receipt.json) ·
+[Hợp đồng Q121 report provenance](q121-16/FINANCIAL_ORIGINAL_REPORT_SOURCE_REPORT.md)
 
 ### Quyết định của owner trước CI
 

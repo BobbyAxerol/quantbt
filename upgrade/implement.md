@@ -77076,3 +77076,20 @@ Budget một worker, 120 giây mỗi lệnh, 480 giây tổng,
 2 GiB RSS, 96 MiB scratch và 5 GiB dự phòng. Cleanup
 kiểm 1.851 hash và thu hồi 106.496 byte, 27 inode.
 [Biên nhận A102](../docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json)
+
+
+#### D · R04 nguyên trạng nguồn báo cáo của static financial window
+
+A104 giữ một lượt native static trên direct và literal
+NAV ngày `1.001, 999, 1.003`. Oracle cũ dừng ở nguồn metric
+thứ tư. A105 kiểm lại packet với hợp đồng `9a918e6`. Báo
+cáo ngoài task nhận lại lineage tài khoản gốc và giữ nội
+dung báo cáo trong task. Đọc lạnh ghi 0 native crossing,
+0 optimizer. Cặp sdist-built đối chiếu hash thành phần.
+R04 toàn bộ và R05 tiếp tục theo sổ Q121.
+
+Budget A104 một worker, 60 giây, 2 GiB RSS, 1 MiB
+retained. A105 một worker, 30 giây, 512 MiB RSS, 256 KiB
+retained mới. Giữ A104 nguyên trạng `FAIL_RETAINED`
+cùng dữ liệu, và xác minh 712 hash khi cleanup A105.
+[Biên nhận A104 và A105](../docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json)
