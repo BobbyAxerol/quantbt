@@ -76958,3 +76958,22 @@ trên exact SHA và CPython 3.11–3.13.
 [Guide OMA và giới hạn BAR](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Biên nhận local hiện tại](../docs/upgrades/convergence-declared-terminal-finalization-receipt.json) ·
 [Scope trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+
+#### D · Đối chiếu Phase 16.7–16.8 và RI:V11-01 trên 74afa05
+
+A097 giữ 310 ID, 734 trường, 96 work package và 179 nhóm join.
+Năm manifest và chín tham chiếu sau được xác minh theo hash. Các
+hàng được cập nhật giữ chính xác artifact, JUnit, route, oracle,
+giới hạn và verdict gốc. ACC-01 được nối theo phạm vi đã kiểm.
+ACC-09 còn hàng mandatory chưa có đủ witness và ACC-12 còn scope
+review. R05 giữ `INCONCLUSIVE` với điều kiện cùng work ghi rõ.
+[Q121 field join](../docs/upgrades/q121-16/convergence_current_field_join.json)
+
+A096 xác minh 31 thao tác V11-01 và 40 alias. Ghim 29 module/47
+định nghĩa gốc và 2 module/5 định nghĩa Quick bổ sung vào đúng
+source, wheel và sdist. Adoption, migration, Original và signoff
+theo phần RI ở mục B. Cả hai phép đọc dùng một worker để đối chiếu
+metadata. Inventory scratch rỗng.
+[Biên nhận RI](../docs/upgrades/ri/convergence-v11-01-readback-receipt.json) ·
+[Guide và điều kiện chủ phạm vi](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b--checklist-từng-phase-và-track-theo-owner)

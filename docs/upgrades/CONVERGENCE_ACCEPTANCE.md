@@ -774,12 +774,43 @@ và hai bản cài giữ theo hash. Scratch đã qua review được dọn
 theo từng lane. Đợt này dùng hồ sơ local CPython 3.12. Ba agent đối chiếu độc lập chéo bằng chứng OMA, RI và Q121 theo exact ELF và JUnit.
 [Biên nhận A069 và hồi quy](convergence-declared-terminal-finalization-receipt.json)
 
+### Đối chiếu điều khoản Q121 và V11-01 RI trên 74afa05
+
+A097 buộc năm manifest gốc và chín tham chiếu kế tiếp vào source,
+core wheel, sdist, wheel dựng lại và native ELF. Giữ nguyên 310 ID,
+734 trường, 96 work package và 179 nhóm cần đối chiếu. Mỗi trường
+có pointer và trạng thái gốc. Chứng cứ mới được ghi theo phạm vi
+quan sát, với JUnit của từng vai trò và oracle hoặc điều kiện áp dụng.
+
+| Điều khoản | Bằng chứng hiện hành và giới hạn |
+| --- | --- |
+| ACC-01 | Đã kiểm xong hash, ID, scope và liên kết artifact của năm manifest. Các trạng thái template và phạm vi cần authority được giữ theo sổ gốc. |
+| ACC-02, ACC-03, ECO-08 | Bộ Mini L2 từ chối đủ 10 mutation, thiếu depth và suy đoán queue. Loader từ chối hai chế độ non-flat khi chưa có quyền thực thi. Những ca này chỉ bao phủ data admission. |
+| T03, T40, CAU-03, CAU-04 | Ghim các ca 0,06/0,10, multiplier, TWAP thiếu ở deadline, BAR đóng và callback thấy fill tại receipt. Các liên kết giữ giới hạn fixture, gồm phần native algorithm và lịch HTF rộng hơn. |
+| ACC-05, ACC-09 | Ghim 16 packet Q121 mỗi wheel và warm/cold A071 theo đúng artifact. Các witness công khai có oracle cụ thể. ACC-09 tổng thể vẫn cần per-clause cho các hàng mandatory còn lại. |
+| ACC-12, R05 và R07 | Ma trận giữ riêng conformance, observed integration và calibration. Chữ ký scope, R05 same-work và phần áp dụng RC01–RC12 vẫn theo sổ owner. |
+
+Năm hàm test khớp AST gốc qua hai diff chỉ thêm test. Mười tám ID
+trong từng vai trò là các ID đã chạy trong A088 và được nối lại
+với từng phạm vi. Lượt đầu của trình đọc A097 dùng khóa path tương
+đối với danh sách đã ghim path tuyệt đối. Giữ log dừng và đọc lại
+hai lượt trên đúng khóa với JSON trùng byte.
+[Field register và manifest receipts](q121-16/convergence_current_field_join.json)
+
+A096 xác minh RI:V11-01 theo đúng guide, gồm 31 operations ứng với
+40 alias, 29 module và 47 định nghĩa gốc. Hai module Quick bổ sung
+có năm định nghĩa riêng. Source, direct, sdist-built và sdist giữ
+cùng bytes cho các module. Cả ba vai trò A088 có chín ID V11-01 và
+12 ID Dynamic Grid đã chạy. Chứng nhận migration/Original, owner
+adoption và 29 signoff tiếp tục theo bảng dưới.
+[Biên nhận V11-01](ri/convergence-v11-01-readback-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
 | --- | --- |
 | Q121 và APF | 16.7–16.8 còn các điều khoản được liệt kê trong sổ, gồm `ACC-01/09/12` theo exact artifact, phần thiếu của R04 và các join R07. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
-| RI và custodian | Chốt bốn conformance bắt buộc `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
+| RI và custodian | Chốt các phạm vi owner của `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. V11-01 đã có bản đồ source, artifact và các ID local trên 74afa05; còn adoption và migration theo sổ. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
 | OMA và owner profile | OKX/Binance snapshot đã đủ để kiểm bậc margin và quota mô phỏng. POL-03/POL-08 có bằng chứng hành vi từ chối khi thiếu giờ kích hoạt hoặc kênh được xác minh. Phạm vi exact venue/account, Original, BAR1M producer, WFO đại diện, Nautilus và signed RI/APF cash giữ cổng theo 10 nhóm trong sổ. |
 
 Chỉ chấp nhận disposition có thẩm quyền và đúng guide trên từng
