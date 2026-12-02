@@ -114,10 +114,130 @@ theo cổng từng owner.
   `c9f1ce6f099d0c86c48fa09b9bb311685af5075f76f54962149d481623c50437`
   và `37dc0a36cd109fff1979149c302c265c51f81c38de83314444e067fb924fc16c`.
 
-Hai cổng kỹ thuật còn chặn CI là workspace Rustfmt và strict Clippy.
+Ở mốc tiền CI `2a061f8`, workspace Rustfmt và strict Clippy còn chặn CI.
 Q121/native sở hữu phạm vi formatter và lint của producer. Q121, OMA
 và owner của generator cần xác nhận các sửa đổi động tới visibility,
 enum/layout, codec hay generated output trước khi đóng cổng. Chạy lại
 đúng workflow và kiểm equivalence của artifact sau các sửa đổi này.
 Các biên nhận authority của owner tiếp tục quyết định phạm vi chứng
 nhận theo mục nghiệm thu ở trên.
+
+## Nghiệm thu kỹ thuật chung và điều kiện CI
+
+Ứng viên kỹ thuật `409cb22e1c6288b42e6d12a07590b0671c4750db` có tree
+`d7e948dc3719e231d61db7f7d1a7d6525cd4e1c4`. Cả ba handoff đều nằm
+trong lịch sử tích hợp. Mã runtime và đầu vào đóng gói trùng
+`75f1fba3c26241e45dbee4f2b6ffb66825fac58e`, tree
+`d85d3a0e92c6a928bd72bbdea75cd3db119194e9`, nơi build cặp artifact mới.
+Hai bản cài độc lập dùng CPython 3.12.13 trên Linux x86-64. Core wheel
+direct và rebuilt trùng byte. Đã rà source, RECORD, origin, ABI và ELF.
+[Biên nhận ứng viên](convergence-75f1-receipt.json)
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| Rust và source trước CI | Rustfmt, Clippy strict và chín kiểm tra source đạt. Workspace Rust có 1.853 ca đạt, 0 lỗi và 12 ignored. |
+| Producer và OMA | Mỗi bản cài đạt 179 producer, 178 response, 122 resource, 116 public, 9 market và 24 portfolio. Bản source có 186 ca theo các roster đã ghim. |
+| RI và archive | 501 ID trên mỗi wheel và 130 ID archive chạy trong tiến trình source riêng. Hợp đúng 631 ID lịch sử. |
+| Chronology | Lượt đầu mỗi role có 158 ca đạt, 182 setup error và năm assertion lỗi. Rerun khớp từng ID của 95 lỗi fixture với kết quả source và 92 case public với kết quả ở mỗi wheel. 210 ca source/sharder và 62 ca owner chronology đạt. |
+| Q121 literal oracles | Hai wheel cùng đạt 11 public clause và 14 ca bổ sung theo owner mỗi vai trò. Hai role đạt HDA-03/05, LEG-09 và 11 oracle kink/smooth, fee, minimum và rounding đã niêm phong. |
+| Restore và rollback | 16 packet `/141–148` trên mỗi role, seeded OMA, slot mới và sai root cũ, rollback `/147` với bốn packet. Wrapper gộp stderr báo lỗi đọc JSON sau khi lệnh rollback exit 0. Giữ log gốc và biên nhận chuẩn hóa theo hash. |
+| Cleanup | Bốn lượt thu hồi 1.387.855.872 byte theo chênh lệch free thực đo. Các file raw, kết quả lỗi, source evidence, wheel và sdist được bảo toàn. |
+
+
+Sổ nhập giữ 714 ID theo namespace. Ba lượt rà song song sau build dùng
+cùng pin và cùng biên nhận runtime, với một worker chạy test. Mỗi hàng
+dưới đây mô tả phạm vi kỹ thuật áp dụng và phần cần chốt theo owner.
+[Biên nhận sổ nguồn](convergence-acceptance-intake.json) ·
+[Checklist Goal A–E](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)
+
+### Q121 · 16 phase
+
+| Phase | Bằng chứng và phần còn mở |
+| --- | --- |
+| 01 | Kế thừa hồ sơ baseline và issue theo hash. Còn nối ACC-01/09/12, năm manifest và kết quả đúng scope trên ứng viên cuối. |
+| 02 | T03/E121-03 có phép kiểm preflight 0,40 và hai ca public C01Q/E về multiplier. Claim từ chối ở một tầng sâu hơn cần ca riêng đúng tầng. |
+| 03 | Workspace Rust, chronology, ABI, callback custody và foreign-owner refusal. R121-05/07 và CAU-11 giữ phạm vi được chứng minh ở receipt gốc. |
+| 04 | C01 cash/posting, fixed valuation và outcome readback. HDA-03 giữ cash, claim và NAV qua ba payout. LEG-06 đạt trong các fee, minimum và rounding fixture đã ghim. |
+| 05 | Quota theo clock, funding, imported cash và oracle quantum 120 ngày. Nguồn FX, borrowing và profile rộng cần owner. |
+| 06 | Retirement preflight, paid-expiry, corrected claim và checkpoint theo producer. HDA-05/06 có oracle inverse trước/sau settlement, bump và kink trên trạng thái ghim. |
+| 07 | Tier, after-fee maintenance, capacity closeout, partial và portfolio fixture. Native hedge, margin tổng quát và profile dùng thật theo owner. |
+| 08 | Business response, feedback, CAU-04 client và native-local. Receipt và profile async rộng giữ điều kiện của chủ hợp đồng. |
+| 09 | Matching, depth, opportunity và STP trên fixture đã cấp. Queue quan sát và R02 có gate market data. |
+| 10 | T40 có C02 về hạn chót TWAP và roster actual-fill bracket. Campaign và adaptive rộng theo profile riêng. |
+| 11 | Package contention và C01 trên cặp cài. LEG-06/09 có chứng cứ fee/resource và reject riêng trên modeled accounts. Firm quote và finality cần authority tương ứng. |
+| 12 | Kế thừa receipt theo từng family, kiểm lại đường triangle dùng owner chung. Còn scope inverse/settlement, kink và phân tách venue. |
+| 13 | Archive chạy riêng và reader kiểm cutoff/custody. Nguồn gốc còn cần chứng từ từ custodian. |
+| 14 | Attribution/dossier và public endpoint weights A121-17. A121-21 cần native ledger, membership và cutoff có thẩm quyền. |
+| 15 | Signal WFO và chronology kiểm hợp đồng telemetry. R05 giữ `INCONCLUSIVE` với ngoại lệ local có điều kiện. Workload matched và counter của comparator vẫn cần chứng cứ theo owner. |
+| 16 | 16.1–16.6 giữ các exit đã chốt theo phạm vi. 16.7–16.8 cần joins theo điều khoản, năm manifest, scope/review đã ký và các ca thiếu trên exact tuple. |
+
+[Q121 Guide V1.4](../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Q121 handoff](q121-16/Q121_CONVERGENCE_HANDOFF.md) ·
+[R05 và disposition](q121-16/TYPED_OWNER_REPLACEMENT_REPORT.md#r05-performance-owner-decision)
+
+### RI · 12 track
+
+| Track | Bằng chứng và phần còn mở |
+| --- | --- |
+| 01 | Exact package và readback. Q121/custodian giữ Original A01/A04/A06 và Regime Lab. |
+| 02 | Expiry/correction qua năm cutoff và fixture quyền đọc. Mixed cadence production `RI:INT-09` cần producer đủ điều kiện. |
+| 03 | Quick provider/tape và nguồn cached. TAG-08 vẫn disable theo guide, scope observed/carried rộng cần bằng chứng. |
+| 04 | Attribution và flow literals. Còn signed original cash/FX, deficit và recap đúng scope. |
+| 05 | Mechanism và lifecycle budget. Còn account/observer gốc, fill 250 USD và phép ghép V11-16. |
+| 06 | Capture → trial/fold/result với uint64 trong fixture. Còn WFO feasible bank, capture IDs và actual labels. |
+| 07 | Mode 4 development C0/C1. Cần Original hai arm cùng vốn, horizon, chi phí và đủ origins. |
+| 08 | Reactive opt-in và wait-flat theo scope model. Còn pending orders, debt và tất cả Mode 1/4/5 đủ điều kiện. |
+| 09 | RI/APF expiry, cutoff, quota và margin. Còn signed native cash và census member, FX/valuation và grant từ owner. |
+| 10 | Production `PLAN_ONLY`. ALC-05 cần same-capital Original với cohort, constraints và resource thực. |
+| 11 | Archive, Quick, CLI và dossier fixtures. Còn các slice, sáu hồ sơ Original và review khoa học. |
+| 12 | Exact paired artifact, rollback và evidence theo 216 ID. Còn signoff theo authority và kết quả CI rồi bàn giao release riêng. |
+
+RI giữ 210 hàng đã có bằng chứng theo scope và sáu hàng conformance
+chưa thiết lập. Cả 29 signoff cuối vẫn mở. Signoff 1 đã có phần danh tính gói local và signoff 11 có phần restore/rollback theo scope. Trước CI cần phần authority
+bắt buộc và scope kỹ thuật theo từng hàng. Bằng chứng kết quả CI gắn
+sau vào các mục 1, 11, 12, 19, 27, 28 và 29 khi áp dụng. Các chữ ký
+cho merge và release theo gate riêng. Custodian còn 15.988 path thiếu
+và ba path đổi hash. RI-F vẫn zero looks, zero outcomes và chờ đủ mười
+binding cùng phê duyệt first look riêng.
+[RI Guide V1.2](../../upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) ·
+[RI handoff và 29 signoff](ri/RI_CONVERGENCE_HANDOFF.md)
+
+### OMA · 12 track
+
+| Track | Bằng chứng và phần còn mở |
+| --- | --- |
+| 01 | Exact source, sdist, hai core wheel và native ABI. Original D0/R0 và Nautilus cần dữ liệu và manifest theo quyền. |
+| 02 | Policy provenance, effective/known clocks và fixture transition. Profile venue/account xác thực theo scope. |
+| 03 | Quota, hold, principal/interest và release theo clock mô phỏng. RES-06 cần policy authority phù hợp. |
+| 04 | Tier, admission và margin sau phí. Oracles venue/profile rộng vẫn mở. |
+| 05 | Scenario, risk-unit, FX, mark và pending risk theo fixture. Exact PM cần profile và oracle. |
+| 06 | Conditional/trigger/feedback có fixture modeled. Đăng ký và resize theo kênh venue còn gate. |
+| 07 | Matching và market-state fixtures cho STP/FOK, depth và opportunity. Dữ liệu venue thực có gate riêng. |
+| 08 | Bracket, slot, late fill và restore cùng sai root refusal. Native exclusivity cần receipt producer. |
+| 09 | Package contention và readback theo fixture. Firm quote/finality, same-capital Original và settlement còn mở. |
+| 10 | Restriction, partial capacity, recovery và residual liabilities trên ca đã cấp. Venue takeover, forced conversion và async FX có authority riêng. |
+| 11 | SDK, archive, metadata và các đường BAR1M hữu hạn đã khai báo. Full BAR1M, WFO đại diện và signed cross-owner readback cần nguồn đúng quyền. |
+| 12 | Installed evidence, checkpoint, rollback và cleanup theo ứng viên. 23 ID authority theo 10 nhóm cần binding hoặc disposition hợp lệ. |
+
+OMA giữ 161 witness runtime theo phạm vi và bốn witness static trong
+sổ 188 ID. Q121 đã nhận retirement guard vào producer. Signed RI/APF
+cash, membership/cutoff và các phạm vi có Original tiếp tục theo
+giới hạn của từng biên nhận. Các nhóm còn đầu vào gồm Original grid,
+profile venue/account, exclusive slots, firm quote và finality,
+same-capital Original, special settlement, full BAR1M, representative
+WFO, Nautilus và signed RI/APF cash.
+[OMA Guide V1.2](../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[OMA owner gates](oma/oma-12-current-review-inputs.json)
+
+### Điều kiện gửi CI
+
+Hoàn tất phạm vi kỹ thuật local và ghi disposition hợp lệ cho các
+điều kiện bắt buộc của owner. Sau đó xin người dùng duyệt riêng commit,
+tree, scope và hai workflow. Cổng gồm `CI` và
+`Native Event API 0.4 Gate` trên CPython 3.11, 3.12 và 3.13.
+Ref được đề xuất là `integration/q121-ri-oma-convergence`.
+Workflow CI chính tách hai suite capture chronology và giữ capture
+tổng hợp theo matrix. Release và publish cần các đường dẫn capture
+riêng khi tới gate phát hành. Chỉ push ref, mở draft PR hoặc khởi
+chạy CI sau phê duyệt riêng của người dùng.
+[Điều kiện và hồ sơ cần giữ](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

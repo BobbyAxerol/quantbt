@@ -1,7 +1,7 @@
 # Gói Goal nghiệm thu hội tụ Q121, RI và OMA đến CI
 
 - **Goal đề xuất** `q121-ri-oma-convergence-full-acceptance-ci`
-- **Trạng thái** `LOCAL_APPROVED_CI_REQUIRES_EXPLICIT_APPROVAL`
+- **Trạng thái** `LOCAL_TECHNICAL_PASS_SCOPED_OWNER_GATES_OPEN`
 - **Worktree** `upgrade/local/q121-ri-oma-convergence` trên `integration/q121-ri-oma-convergence`
 
 Mục tiêu là chốt từng yêu cầu áp dụng của ba guide, sửa gap thuộc quyền, nghiệm thu một cặp artifact hội tụ và chạy CI chung đến kết quả terminal. Q121 giữ 16 phase, RI giữ 12 track, OMA giữ 12 track và phase thu hồi tài nguyên. Gói kết thúc ở CI và hồ sơ chứng nhận. Quyết định release, tag, xuất bản và merge vào nhánh được bảo vệ giữ gate riêng.
@@ -105,17 +105,17 @@ Mỗi hàng dưới đây cần disposition cho từng ID áp dụng và receipt
 
 ## C · Sửa tiền CI và xử lý drift
 
-- [ ] Tái hiện trên source ghim. Baseline báo 284 file Rustfmt và 133 lỗi strict Clippy ở `quantbt-engine`. Chạy đúng workflow trên toàn workspace sau sửa, kể cả diagnostics mới xuất hiện khi compiler đi qua target tiếp theo.
-- [ ] Gom format-only theo nhóm có owner và giữ diff dễ rà. Sửa format của Rust sinh từ generator tại generator nếu cần. Xử lý lint đơn giản theo từng module, rà độc lập thay đổi ảnh hưởng enum/layout, Rust/Python ABI, default, allocation, serialized bytes hay rolling performance. Khi cần quyết định semantics/compatibility từ owner, ghi ID, dự kiến và ca hồi quy trước khi tích hợp.
-- [ ] Kiểm canonical source, native/product/public API inventories, Phase78, Native A5, module architecture, benchmark governance, docs links và kiểm bộ chia test. Giữ đủ inventory test, 14 source namespace fixture chạy riêng, cùng các gate lint và generated parity hiện hành.
-- [ ] Seal pre-CI receipt gồm toolchain, command, raw logs, lỗi đã khắc phục, diff và budget. Yêu cầu `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings` và `cargo test --workspace --locked` đạt. Ghim lại SHA qua từng sửa đổi và rerun hết dependency bị ảnh hưởng.
+- [x] Tái hiện baseline 284 file Rustfmt và 133 lỗi strict Clippy. Sửa cả diagnostics ở các target tiếp theo, thêm kiểm chứng native test và trạng thái snapshot sau overflow.
+- [x] Chốt riêng format và generator. Rà độc lập layout, ABI, defaults, allocation, clock và byte checkpoint. Giữ các fixture và phép thử chốt theo đúng scope.
+- [x] Canonical source, native/product/public API inventories, Phase78, Native A5, module architecture, benchmark governance và docs links đã đạt. Sharder giữ inventory, 14 source-namespace fixture riêng và tách hai suite capture chronology.
+- [x] Seal Rustfmt, Clippy strict và workspace tests trong biên nhận có raw logs và budget. Workspace có 1.853 ca đạt, 0 lỗi và 12 ignored. [Biên nhận kỹ thuật](../docs/upgrades/convergence-75f1-receipt.json)
 
 ## D · Nghiệm thu chung trên đúng SHA và artifact cuối
 
-- [ ] Build offline source sạch, core wheel direct, sdist, wheel dựng lại từ sdist và native. Ghim dependency lock, toolchain, ABI/semantic/capability, RECORD/ELF, module origin, measured resources và artifact allowlist. Tách consumer cài độc lập cùng native.
+- [x] Build offline core direct, sdist, rebuilt và native trên `75f1fba`. Ghim inputs, ABI/semantic/capability, RECORD/ELF, origin và budgets. Hai consumer độc lập kiểm cùng native. Runtime và đầu vào build của `409cb22` khớp artifact.
 - [ ] Rerun roster bị ảnh hưởng trên source và cặp installed theo ma trận A–B. Dùng 54 file của lượt hội tụ, các witness và roster Q121/RI/OMA đã niêm phong làm điểm so. Xác minh test ID và source deps. Ghi đúng trạng thái của ca mới, skipped/ignored, lỗi harness và artifact khác tuple. Giữ đối chứng theo các biên nhận tương đương cho hợp đồng giữ nguyên.
 - [ ] Chạy luồng chung intent → admission → actual fill/fees/debt → ledger → receipt → RI/APF readback. Kiểm bao gồm thiếu authority/capability, không mutation trước lỗi, priority guard, isolated/cross, partial, paid-expiry revision, funding, duplicate/delayed/missing event, membership, signed cash, FX vintage và cutoff. Cùng tape đối chiếu uninterrupted, chunked và detached. Giữ scoped synthetic và observed/Original provenance.
-- [ ] Cold restore và rollback đủ phạm vi. Giữ Q121 `/141–/148` theo các family bị ảnh hưởng, compatibility packet và wrong-root/old ABI refusal; OMA seeded, fresh opt-in slot và old experimental slot refusal; RI archive/cutoff tách process. Chứng minh rollback về cặp trước bằng checkpoint đúng thế hệ, bảo toàn output/operation/receipt đã hạch toán.
+- [x] Cold restore và rollback trên checkpoint đã ghim. Cả hai role đạt 16 packet Q121 `/141–148`, OMA seeded và slot khác root. RI archive và cutoff có tiến trình riêng. Rollback `/147` đạt bốn packet trên cặp predecessor. [Phạm vi restore đã thực thi](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-kỹ-thuật-chung-và-điều-kiện-ci)
 - [ ] Hoàn tất hiệu năng/retention theo workload thật sự đã được duyệt. Đo fresh/prepared, wall, RSS, callback/copy/actual work và đồ thị state/retention, có đối chứng đúng lịch và exit gate trong guide. Dùng fixed synthetic cho scoped control và dùng bộ representative đủ quyền cho claim tương ứng.
 - [ ] Review độc lập chính xác từng artifact, source và disposition, rồi cleanup. Xuất ứng viên, tests/matrix, residuals, owner confirmations và nhánh/pin rollback. Mọi điều kiện bắt buộc trước CI phải đạt hoặc có disposition có chữ ký mà guide chấp nhận. Các phần của signoff phụ thuộc kết quả CI vẫn mở, với owner và điều kiện chốt ở E. Các điều kiện dành cho merge/release được ghi riêng theo gate của chúng.
 

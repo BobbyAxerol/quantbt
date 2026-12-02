@@ -76237,3 +76237,32 @@ owner hội tụ gửi một gói xin duyệt riêng cho SHA/tree và hai workfl
 CI trên CPython 3.11–3.13. Điều kiện này áp dụng trước push, draft PR
 hoặc dispatch. Release caller cần cấp các capture root theo gate
 phát hành của mình. [Mục E của Goal](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+#### D · Nghiệm thu hội tụ theo 40 phase và track
+
+**PASS_SCOPED.** Ba handoff Q121, RI và OMA đã nằm trong lịch sử nhánh
+`integration/q121-ri-oma-convergence`. Ứng viên kỹ thuật `409cb22`
+giữ cùng source runtime và đầu vào build với cặp đã build sạch trên
+`75f1fba`. Hai core wheel giống từng byte. Cả hai consumer xác minh
+ABI 0.4, core ABI 0.5, provenance và ELF đã ghim.
+
+Q121 đã có các đối chứng T03/E121-03, T40, CAU-04, ACC-04, A121-17,
+HDA-03/05/06 và LEG-05/06/09 trong phạm vi fixture. RI khớp đúng 501
+ID trên mỗi wheel và 130 ID archive source. OMA có kiểm resource,
+portfolio, lifecycle, seeded và slot trên hai wheel. Mỗi role khôi
+phục 16 packet Q121 từ `/141–148`. Rollback `/147` đạt bốn packet.
+Giữ các lỗi harness và các kết quả chuẩn hóa theo exact ID/hash.
+
+**Cleanup.** Bốn lượt thu hồi 1.387.855.872 byte theo số free thực đo.
+Giữ wheel, sdist, logs, captures và mọi biên nhận lỗi. Lượt sau cần
+cài mới hai consumer từ artifact đã giữ.
+
+**Debt, owner và exit.** Q121 giữ 16.7–16.8 mở ở điều khoản còn thiếu,
+five manifests, authoritative allocation và R05 `INCONCLUSIVE`.
+RI giữ 29 signoff, hồ sơ Original/archive và signed native cash với
+membership/cutoff. RI-F giữ zero looks. OMA giữ 23 ID theo 10 nhóm
+authority, gồm các profile, Original, full BAR1M, representative WFO,
+Nautilus và signed RI/APF cash. Các cổng bắt buộc cần chứng từ hoặc
+disposition hợp lệ trước gói xin duyệt CI.
+[Bảng nghiệm thu đủ 40 phase và track](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-kỹ-thuật-chung-và-điều-kiện-ci) ·
+[Biên nhận máy](../docs/upgrades/convergence-75f1-receipt.json)
