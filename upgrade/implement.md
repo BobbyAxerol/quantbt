@@ -78004,3 +78004,18 @@ signed cash và FX cần đúng owner và custody.
 Giữ JUnit, batch call count và origin, cleanup kiểm
 635 hash và thu hồi 20.480 byte.
 [Biên nhận A139](../docs/upgrades/ri/convergence-a139-native-cents-and-ri-cohort.json)
+
+#### D · A140 OMA SDK-02/14 legacy ABI và defaults
+
+Hai role A090 khớp A058 predecessor qua 32 lượt
+backtest legacy, 50 chữ ký, 571 export và 9 import
+public. Giữ dạng gọi positional/keyword/simulate/
+explicit None, default và funded. Live ABI đúng ELF,
+zero native account, zero lower-bar prep. Hai module
+đổi byte có đối chứng before-close và trace độc lập.
+
+Giữ lỗi guard trước freeze do hai path CI-only. Lượt
+đạt 23,20 giây, peak RSS 308.248.576 byte. Cleanup kiểm
+610 hash và thu hồi 1.368.064 byte. SDK-02/14 ghi witness
+legacy giới hạn, migration và review cuối còn cổng riêng.
+[Biên nhận A140](../docs/upgrades/oma/convergence-a140-sdk-compatibility.json)

@@ -1961,3 +1961,27 @@ hồ sơ của ledger owner và custodian.
 206.733.312 byte. Giữ JUnit và origin/call receipts.
 Cleanup kiểm 635 hash, thu hồi 20.480 byte và năm inode.
 [Biên nhận A139](ri/convergence-a139-native-cents-and-ri-cohort.json)
+
+### A140 · SDK legacy và ABI trên cặp cài đặt A090
+
+Probe A058 trên mỗi wheel xác nhận 50 chữ ký, 571 export,
+9 public import và 16 lượt backtest coarse qua bốn kiểu
+gọi. Kết quả default/funded và report khớp predecessor.
+Trong các phép gọi legacy, không phát sinh lower-bar
+read hoặc preparation. Mỗi role đọc live ABI một lần
+sau probe, khớp descriptor và ELF đã ghim. Zero native
+account và zero dữ liệu thị trường mới.
+
+Trong 244 module đã đối chiếu, bundle và execution_trace
+có delta. Đối chứng parent và minute được khai báo biết
+trước close trả BAR_KNOWN_BEFORE_CLOSE. Trace giữ 38 hàng ở đối chứng bằng nhau và bắt sai khác
+NAV cùng biến thể thiếu một hàng. Scope đóng witness local của SDK-02/14
+cho các route legacy đã đo. Review migration và artifact
+cuối vẫn theo cổng owner.
+
+Lượt preflight đầu lưu lỗi guard do hai fixture CI ngoài
+scope A140 đã đổi. Sau khi xác minh đúng hai path, lượt
+chính đạt trong 23,20 giây với peak RSS 308.248.576 byte.
+Cleanup rà 172 PID, kiểm 610 hash và thu hồi 1.368.064 byte
+cùng 51 inode. Giữ raw probe, kết quả trace và descriptor.
+[Biên nhận A140](oma/convergence-a140-sdk-compatibility.json)
