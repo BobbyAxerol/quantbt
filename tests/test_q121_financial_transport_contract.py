@@ -2,6 +2,7 @@
 import copy
 from dataclasses import FrozenInstanceError, dataclass, fields, replace
 import pickle
+import sys
 from types import MappingProxyType, SimpleNamespace
 
 import pytest
@@ -13,10 +14,13 @@ from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_observations import FinancialObservationPlan
 from quantbt.core.financial_replay import (
     FinancialCurrency, FinancialInstrument, FinancialOperation, FinancialPrice,
-    FinancialReplayRequest,
+    FinancialReplayRequest, native_financial_module,
 )
 from quantbt.core.financial_transport import FinancialExecutionRequestV1, financial_component
-from quantbt.core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionProfile
+from quantbt.core.liquidity_execution import (
+    MODELED_BAR_PATH_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
+    LiquidityExecutionProfile, ModeledBarPathEventV1,
+)
 from quantbt.core.order_algorithms import (
     AlgorithmBbo, BboReference, ExecutionAlgorithmBundle, ExecutionAlgorithmTask,
 )
@@ -205,6 +209,45 @@ def test_default_handshake_infers_only_used_order_components(changes, capability
     value = FinancialExecutionRequestV1(financial=financial(order_bundle=orders(**changes())))
     assert value.handshake.required_capabilities == tuple(sorted((*BASE_CAPS, "order_execution_v1", capability)))
     value.validate_components()
+
+
+@pytest.mark.parametrize("include_event", (False, True), ids=("stream-root", "full-path"))
+def test_modeled_bar_path_capability_survives_strict_mapping_and_checks_reader(include_event, monkeypatch):
+    clocks = dict(event_id=1, source_id=1, source_sequence=1, symbol=0, epoch=1, sequence=1,
+                  bar_open_at=0, economic_at=5, available_at=5, received_at=6)
+    path = ModeledBarPathEventV1(**clocks, path="OHLC", open_ticks=100, high_ticks=110, low_ticks=90,
+                                close_ticks=100, volume_lots=3)
+    profile = LiquidityExecutionProfile(revision=1, model_id=1, fidelity=MODELED_BAR_PATH_CAPABILITY,
+                                        maximum_age_ns=10, participation_ppm=1_000_000)
+    bundle = LiquidityExecutionBundle(profile=profile, events=(path,) if include_event else ())
+    bare = financial(order_bundle=orders(liquidity_bundle=bundle), admission="model_proposal",
+                     instruments=(), opening_positions=(), retention="audit")
+    request = FinancialExecutionRequestV1(financial=bare)
+    assert request.handshake.required_capabilities == tuple(sorted(
+        (*BASE_CAPS, "order_execution_v1", "liquidity_execution_v1", MODELED_BAR_PATH_CAPABILITY)))
+    mapped = {**mapping(request), "handshake": handshake_mapping(request.handshake)}
+    assert FinancialExecutionRequestV1.from_mapping(mapped) == request
+    request.validate_components()
+
+    old = replace(request.handshake, required_capabilities=tuple(
+        cap for cap in request.handshake.required_capabilities if cap != MODELED_BAR_PATH_CAPABILITY))
+    with pytest.raises(ContractError, match="MISSING_REQUIRED_CAPABILITY.*modeled_bar_path_v1"):
+        FinancialExecutionRequestV1.from_mapping({**mapped, "handshake": handshake_mapping(old)})
+    monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(
+        q121_boundary_descriptor=lambda: handshake_mapping(old)))
+    for candidate in (bare, request, mapped):
+        with pytest.raises(ContractError, match="MISSING_NATIVE_CAPABILITY.*modeled_bar_path_v1"):
+            native_financial_module(candidate)
+
+    old_bar = LiquidityExecutionEvent(**clocks, kind="bar", price_ticks=100, lots=3)
+    assert tuple(field.name for field in fields(old_bar)) == (
+        "event_id", "source_id", "source_sequence", "economic_at", "available_at", "received_at",
+        "kind", "symbol", "epoch", "sequence", "microstep", "previous_sequence", "levels", "reset",
+        "trade_id", "aggressor_side", "price_ticks", "lots", "bar_open_at")
+    old_bundle = LiquidityExecutionBundle(profile=replace(profile, fidelity="bar_conditional"), events=(old_bar,))
+    old_request = FinancialExecutionRequestV1(financial=replace(bare, order_bundle=orders(liquidity_bundle=old_bundle)))
+    assert old_request.handshake == old
+    old_request.validate_components()
 
 
 @pytest.mark.parametrize("kind,economic,available,historical", [

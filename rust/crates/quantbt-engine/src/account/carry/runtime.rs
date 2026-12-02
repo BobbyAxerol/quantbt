@@ -182,8 +182,9 @@ impl CarrySessionV1 {
         if let Err(error) = result {
             self.failed_event = Some(node.id.0);
             if delivery != OrderFeedbackDeliveryV1::Legacy
-                && error == super::orders::bar_terminal::BUSINESS_PENDING_REQUIRED
-                && self.bar_terminal_publication(node.id.0).is_some()
+                && ((error == super::orders::bar_terminal::BUSINESS_PENDING_REQUIRED
+                    && self.bar_terminal_publication(node.id.0).is_some())
+                    || self.retain_modeled_path_terminal(node.id.0))
             {
                 // Keep the actual failed cause, without running the success path.
                 self.frontier = Some(node.at.ts.0);

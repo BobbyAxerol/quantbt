@@ -131,6 +131,12 @@ impl CarrySessionV1 {
             .last_decision
             .ok_or(FinancialErrorV1::InvalidInput("missing decision frontier"))?;
         if self.failed_event.is_some() {
+            if self.modeled_bar_path_enabled() {
+                self.guard_modeled_path_commands(commands)?;
+                // IDs and shape can still be validated without making new
+                // orders or inspecting hidden account effects.
+                order.prepare_submissions(commands, at)?;
+            }
             // The adapter has validated the shape. Keep the callback boundary
             // without admitting work against a terminal economic owner.
             self.order_execution
@@ -206,6 +212,7 @@ impl CarrySessionV1 {
             known_liquidity: order
                 .received_liquidity
                 .as_ref()
+                .filter(|_| !self.modeled_bar_path_enabled())
                 .map_or_else(Vec::new, |book| book.snapshots_at(received_at)),
             known_balances: order
                 .received

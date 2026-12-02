@@ -268,6 +268,11 @@ impl CarrySessionV1 {
             }
             OrderActionV1::Liquidity(book) => self.process_liquidity(event, book)?,
             OrderActionV1::LiquidityMatch { symbol } => self.match_liquidity(event, *symbol)?,
+            OrderActionV1::ModeledBarPathFailedV1 { .. } => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "modeled BAR terminal witness cannot dispatch",
+                ));
+            }
             OrderActionV1::LiquidityPrint { source_event_id } => {
                 self.execute_liquidity_print(event, *source_event_id)?
             }

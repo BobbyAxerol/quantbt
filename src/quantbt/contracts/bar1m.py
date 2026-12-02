@@ -1,6 +1,7 @@
 """Inputs for a modeled, explicitly requested cash-spot minute close."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from ._shared import require_identifier
 from .bundle import QualifiedMiniBundle, _instant
@@ -16,6 +17,7 @@ class Bar1MCloseInputsV1:
     This capability uses one cash-spot instrument and one parent close.
     The default uses the next trade minute. An explicit execution interval
     declares consecutive trade minutes beginning at the parent close.
+    An explicit modeled path selects the private order of OHLC price touches.
     Account, latency and size limits stay in their existing native owners.
     """
 
@@ -31,6 +33,7 @@ class Bar1MCloseInputsV1:
     market_receipt_delay_ns: int
     parent_receipt_ns: int | None = None
     execution_interval: DataIntervalV1 | None = None
+    modeled_path: Literal["OHLC", "OLHC"] | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -43,6 +46,9 @@ class Bar1MCloseInputsV1:
                    "expected an explicit UTC execution interval")
             _check(self.execution_interval.start_ns == self.parent_interval.end_ns,
                    "BAR1M_EXECUTION_INTERVAL", "execution_interval", "must begin at the UTC parent close")
+        if self.modeled_path is not None:
+            _check(type(self.modeled_path) is str and self.modeled_path in ("OHLC", "OLHC"),
+                   "BAR1M_MODELED_PATH", "modeled_path", "select an explicit OHLC or OLHC path")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

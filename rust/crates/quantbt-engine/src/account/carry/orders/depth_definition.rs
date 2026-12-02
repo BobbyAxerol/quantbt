@@ -33,6 +33,15 @@ impl DepthPriceRules {
         let event_price_invalid = match row.kind {
             LiquidityEventKindV1::Trade { price_ticks, .. }
             | LiquidityEventKindV1::Bar { price_ticks, .. } => !self.permits(price_ticks),
+            LiquidityEventKindV1::ModeledBarPathV1 {
+                open_ticks,
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                ..
+            } => [open_ticks, high_ticks, low_ticks, close_ticks]
+                .into_iter()
+                .any(|price| !self.permits(price)),
             _ => false,
         };
         if event_price_invalid

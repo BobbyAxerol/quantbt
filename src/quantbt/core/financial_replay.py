@@ -129,6 +129,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     """Check one shared native boundary without executing a financial run."""
     from .financial_transport import FinancialExecutionRequestV1, financial_component
     from .fx_invalidation import CAPABILITY, validate_fx_invalidation
+    from .liquidity_execution import modeled_bar_path_capabilities
     from .order_business import OrderBusinessResponsePlan, required_order_capabilities
     from .order_execution import campaign_entry_capabilities
     from .order_bar_controller import required_capabilities as controller_capabilities
@@ -189,6 +190,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             plan.validate_bundle(request.order_bundle)
         order_capabilities = (required_order_capabilities(request.order_bundle) + product_order_capabilities
                               + campaign_entry_capabilities(request.order_bundle))
+        if type(envelope) is not FinancialExecutionRequestV1:
+            order_capabilities += modeled_bar_path_capabilities(liquidity)
         risk_capability = risk_observation_capability(request.order_bundle.risk_observation_plan)
         if risk_capability is not None:
             order_capabilities += (risk_capability,)

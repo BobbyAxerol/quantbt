@@ -108,3 +108,14 @@ giữ `NEEDS_REPRO`, Original Regime Lab chưa xác minh và zero lượt
 đọc. Hồ sơ custody chuyển thành điều kiện mở lại các claim đó. 29
 signoff phát hành giữ `OPEN` và bảy phần phụ thuộc CI giữ theo sổ.
 [Quyết định B7](../../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+### A186C · Kiểm source chịu ảnh hưởng bởi native BAR path
+
+Bảy ca source trên ELF A186C kiểm A04 cancel/correction, late BAR
+receipt của route cũ, Quick archive/cash/membership ở static và
+stream, cùng APF funding. Hai archive tổng hợp và một packet spot
+được giữ theo hash. A01/A06 B7 giữ kết quả trên route gốc. Khi chốt
+core wheel và ELF hội tụ, chạy lại các ca chịu ảnh hưởng đã ghi,
+bổ sung V6 paid history/restore và đối chiếu packet A183 trước promotion.
+29 signoff vẫn theo từng hàng ở trên, với bảy phần đính hosted CI
+khi áp dụng. [Biên nhận A186C](../oma/convergence-a186c-modeled-path-source.json)

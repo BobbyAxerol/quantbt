@@ -336,6 +336,11 @@ pub enum OrderActionV1 {
         source_event_id: u64,
         exposed_accounts: Vec<AccountId>,
     },
+    /// Retained in place of a dispatched modeled match after a terminal fault.
+    /// This witness is owner-generated and must never be dispatched again.
+    ModeledBarPathFailedV1 {
+        symbol: u32,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -546,6 +551,7 @@ impl OrderActionV1 {
             Self::CommandArrival(_) => (Actor::Exchange, Phase::CommandArrival),
             Self::Match { .. }
             | Self::LiquidityMatch { .. }
+            | Self::ModeledBarPathFailedV1 { .. }
             | Self::LiquidityPrint { .. }
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)

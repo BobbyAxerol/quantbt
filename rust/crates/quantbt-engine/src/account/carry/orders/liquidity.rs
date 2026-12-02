@@ -9,6 +9,11 @@ use crate::{
 
 impl CarrySessionV1 {
     pub(super) fn configure_liquidity(&mut self, spec: &LiquiditySpecV1) -> FinancialResult<()> {
+        if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 && !self.order_callbacks {
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled BAR path requires the feedback order owner",
+            ));
+        }
         let state = self
             .order_execution
             .as_mut()
@@ -83,10 +88,16 @@ impl CarrySessionV1 {
         };
         let mut times = event_times(event);
         times.economic = times.available;
+        let modeled_path = matches!(row.kind, LiquidityEventKindV1::ModeledBarPathV1 { .. });
+        let apply_match = !modeled_path || applied == LiquidityApplyV1::Applied;
         let publication = if self.modeled_delayed_bar(event) {
             Some((
                 self.nominal_model_receipt(event)?,
-                self.bar_exposed_accounts(row.symbol, event.available_at),
+                if apply_match {
+                    self.bar_exposed_accounts(row.symbol, event.available_at)
+                } else {
+                    Vec::new()
+                },
             ))
         } else {
             None
@@ -101,23 +112,21 @@ impl CarrySessionV1 {
                 source_event_id: event.event_id,
             }
         };
-        self.schedule_order_actions(
-            ActorV1::Exchange,
-            event.event_id,
-            vec![
-                (feedback, event_times(event)),
-                (
-                    if print.is_some() {
-                        OrderActionV1::LiquidityPrint {
-                            source_event_id: event.event_id,
-                        }
-                    } else {
-                        OrderActionV1::LiquidityMatch { symbol: row.symbol }
-                    },
-                    times,
-                ),
-            ],
-        )?;
+        if modeled_path && let Some((until, _)) = &publication {
+            times.received.0 = *until;
+        }
+        let mut actions = vec![(feedback, event_times(event))];
+        if apply_match {
+            let action = if print.is_some() {
+                OrderActionV1::LiquidityPrint {
+                    source_event_id: event.event_id,
+                }
+            } else {
+                OrderActionV1::LiquidityMatch { symbol: row.symbol }
+            };
+            actions.push((action, times));
+        }
+        self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         if let Some((until, accounts)) = publication {
             self.bar_publication
                 .hold_bar(event.available_at, until, row.symbol, &accounts);
@@ -177,6 +186,9 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         symbol: u32,
     ) -> FinancialResult<()> {
+        if self.modeled_bar_path_enabled() {
+            return self.match_modeled_bar_path(event, symbol);
+        }
         let state = self
             .order_execution
             .as_ref()

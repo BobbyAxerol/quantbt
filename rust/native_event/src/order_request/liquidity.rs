@@ -2,6 +2,7 @@
 use super::parse::*;
 use pyo3::prelude::*;
 use quantbt_engine::orders::{execution_v1::OrderActionV1, liquidity_v1::*};
+use quantbt_engine::session::ModeledPathV1;
 
 pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
     let fidelity = match text(row, "fidelity")?.as_str() {
@@ -9,11 +10,12 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
         "observed_l1" => LiquidityFidelityV1::ObservedL1,
         "observed_l2" => LiquidityFidelityV1::ObservedL2,
         "bar_conditional" => LiquidityFidelityV1::BarConditional,
+        "modeled_bar_path_v1" => LiquidityFidelityV1::ModeledBarPathV1,
         _ => return Err(error("liquidity fidelity")),
     };
     let participation = optional_count(row, "participation_ppm", 0)?;
     if participation.is_some_and(|value| value > 1_000_000)
-        || (fidelity == LiquidityFidelityV1::BarConditional) != participation.is_some()
+        || fidelity.is_bar_model() != participation.is_some()
     {
         return Err(error(
             "bar participation must be explicit, in [0, 1000000], and bar-only",
@@ -111,6 +113,40 @@ pub(super) fn event(row: &Bound<'_, PyAny>) -> PyResult<OrderActionV1> {
             LiquidityEventKindV1::Bar {
                 price_ticks: count(row, "price_ticks", 1)?,
                 volume_lots: count(row, "lots", 0)?,
+                open_at,
+            }
+        }
+        "modeled_bar_path" => {
+            unused(&["trade_id", "aggressor_side", "price_ticks", "lots"])?;
+            if reset || !levels.is_empty() {
+                return Err(error("modeled bar path has no levels/reset"));
+            }
+            let path = match text(row, "path")?.as_str() {
+                "OHLC" => ModeledPathV1::OHLC,
+                "OLHC" => ModeledPathV1::OLHC,
+                _ => return Err(error("modeled bar path must be exactly OHLC or OLHC")),
+            };
+            let open_at = signed(row, "bar_open_at")?;
+            let close_at = signed(row, "economic_at")?;
+            if open_at >= close_at || signed(row, "available_at")? != close_at {
+                return Err(error(
+                    "modeled bar path requires availability at the economic close after open",
+                ));
+            }
+            let open_ticks = count(row, "open_ticks", 1)?;
+            let high_ticks = count(row, "high_ticks", 1)?;
+            let low_ticks = count(row, "low_ticks", 1)?;
+            let close_ticks = count(row, "close_ticks", 1)?;
+            if low_ticks > open_ticks.min(close_ticks) || high_ticks < open_ticks.max(close_ticks) {
+                return Err(error("modeled bar path OHLC envelope"));
+            }
+            LiquidityEventKindV1::ModeledBarPathV1 {
+                path,
+                open_ticks,
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                volume_lots: count(row, "volume_lots", 0)?,
                 open_at,
             }
         }

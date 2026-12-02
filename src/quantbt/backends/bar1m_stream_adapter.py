@@ -87,6 +87,8 @@ def _validate_plan(prepared):
     provenance = dict(prepared.provenance)
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
+    expected_fidelity = ("modeled_bar_path_v1" if provenance.get("intraminute_path") in ("OHLC", "OLHC")
+                         else "bar_conditional")
     if (plan.contract_id != CONTRACT or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
             or plan.capability_fingerprint != binding.transport_identity
@@ -95,7 +97,7 @@ def _validate_plan(prepared):
             or prepared.feedback_policy not in FEEDBACK_POLICIES
             or provenance.get("feedback_policy") != prepared.feedback_policy
             or orders is None or type(orders.liquidity_bundle) is not LiquidityExecutionBundle
-            or orders.liquidity_bundle.profile.fidelity != "bar_conditional"):
+            or orders.liquidity_bundle.profile.fidelity != expected_fidelity):
         raise ValueError("BAR1M continuation plan identity mismatch")
 
 

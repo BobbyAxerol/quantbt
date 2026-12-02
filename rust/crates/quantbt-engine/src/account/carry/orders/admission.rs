@@ -224,20 +224,24 @@ impl CarrySessionV1 {
         }
         self.install_order(handle, next.clone())?;
         self.publish_order_report(event.event_id, acceptance, effects)?;
+        let modeled_path = self.modeled_bar_path_enabled();
         if let Some(queue) = queue {
             let state = self.order_execution.as_mut().expect("orders");
             state.liquidity_queue = queue;
             if new_priority && next.lifecycle.lifecycle().is_working() {
-                state.liquidity_arrivals.insert(id);
+                if !modeled_path {
+                    state.liquidity_arrivals.insert(id);
+                }
                 state.liquidity_arrived_at.insert(id, event.available_at);
             }
         }
         if next.lifecycle.lifecycle().is_working() {
             let mut actions = Vec::new();
-            if self
-                .order_execution
-                .as_ref()
-                .is_some_and(|state| state.liquidity.is_some())
+            if !modeled_path
+                && self
+                    .order_execution
+                    .as_ref()
+                    .is_some_and(|state| state.liquidity.is_some())
             {
                 actions.push((
                     OrderActionV1::LiquidityMatch {

@@ -182,6 +182,7 @@ impl CarrySessionV1 {
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
         let SubmissionActor { by, local } = actor;
+        self.guard_modeled_path_commands(commands)?;
         if !self.imported_working_orders().is_some_and(|book| {
             book.pending_submissions()
                 .any(|event| event.event_id == cause)

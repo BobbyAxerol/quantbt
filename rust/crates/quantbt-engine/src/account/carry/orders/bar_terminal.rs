@@ -9,6 +9,8 @@ use quantbt_domain::ids::TimestampNs;
 
 pub(in crate::account::carry) const BUSINESS_PENDING_REQUIRED: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("business response requires locally admitted pending command");
+const MODELED_PATH_TERMINAL: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_PATH_EXECUTION_TERMINAL");
 
 impl CarrySessionV1 {
     // The existing failure ID is durable. While unpoisoned it must name this
@@ -18,6 +20,18 @@ impl CarrySessionV1 {
             || !self.order_callbacks
             || self.mode != FinancialAdmissionV1::ModelProposal
         {
+            return None;
+        }
+        if self.modeled_bar_path_enabled() {
+            let failed = self.economic.get(&id)?;
+            if matches!(
+                failed.action,
+                CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { .. })
+            ) {
+                return self
+                    .modeled_path_terminal_bound(id)
+                    .map(|(_, publication)| publication);
+            }
             return None;
         }
         let order = self.order_execution.as_ref()?;
@@ -169,7 +183,73 @@ impl CarrySessionV1 {
         .ok()
     }
 
+    fn modeled_path_terminal_bound(&self, id: u64) -> Option<(u32, i64)> {
+        if self.poisoned
+            || !self.order_callbacks
+            || self.failed_event != Some(id)
+            || !self.modeled_bar_path_enabled()
+        {
+            return None;
+        }
+        let failed = self.economic.get(&id)?;
+        let symbol = match failed.action {
+            CarryActionV1::Order(
+                OrderActionV1::LiquidityMatch { symbol }
+                | OrderActionV1::ModeledBarPathFailedV1 { symbol },
+            ) => symbol,
+            _ => return None,
+        };
+        let [source_id] = failed.causes.as_slice() else {
+            return None;
+        };
+        let (failed_node, Some(failed_serial)) = self.clock.registered_dispatch_v1(id)? else {
+            return None;
+        };
+        let source = self.economic.get(source_id)?;
+        let CarryActionV1::Order(OrderActionV1::Liquidity(row)) = &source.action else {
+            return None;
+        };
+        let publication = self.nominal_model_receipt(source).ok()?;
+        if !matches!(row.kind, LiquidityEventKindV1::ModeledBarPathV1 { .. })
+            || row.symbol != symbol
+            || failed.available_at != source.available_at
+            || failed.available_at >= publication
+            || failed.received_at != publication
+            || failed.source_id != ((1 << 63) | id)
+            || failed_node.actor != ActorV1::Exchange
+            || failed_node.phase != ClockPhaseV1::Execution
+            || failed_node.causes.as_slice() != [EventIdV1(*source_id)]
+            || failed_node.times != event_times(failed)
+            || self
+                .clock
+                .registered_dispatch_v1(*source_id)
+                .is_none_or(|(_, prior)| prior.is_none_or(|serial| serial >= failed_serial))
+        {
+            return None;
+        }
+        Some((symbol, publication))
+    }
+
+    pub(in crate::account::carry) fn retain_modeled_path_terminal(&mut self, id: u64) -> bool {
+        let Some((symbol, _)) = self.modeled_path_terminal_bound(id) else {
+            return false;
+        };
+        self.economic
+            .get_mut(&id)
+            .expect("existing dispatched match")
+            .action = CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { symbol });
+        true
+    }
+
     pub(in crate::account::carry) fn validate_bar_terminal_history(&self) -> bool {
+        if self.economic.values().any(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { .. })
+            ) && self.failed_event != Some(event.event_id)
+        }) {
+            return false;
+        }
         let Some(id) = self.failed_event else {
             // Clearing the failure stamp in a rehashed packet must not turn
             // an already-dispatched contradiction into a runnable session.
@@ -204,6 +284,20 @@ impl CarrySessionV1 {
         horizon: i64,
     ) -> FinancialResult<()> {
         if !self.order_callbacks || self.mode != FinancialAdmissionV1::ModelProposal {
+            return Ok(());
+        }
+        if self.modeled_bar_path_enabled() {
+            for source in self
+                .economic
+                .values()
+                .filter(|source| self.modeled_delayed_bar(source))
+            {
+                if source.available_at <= horizon && self.nominal_model_receipt(source)? > horizon {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "finalization requires the modeled BAR path publication",
+                    ));
+                }
+            }
             return Ok(());
         }
         let Some(order) = &self.order_execution else {
@@ -313,8 +407,13 @@ impl CarrySessionV1 {
             }
         }
         if horizon >= publication {
+            let terminal = if self.modeled_bar_path_enabled() {
+                MODELED_PATH_TERMINAL
+            } else {
+                BUSINESS_PENDING_REQUIRED
+            };
             self.poisoned = true;
-            return Err(BUSINESS_PENDING_REQUIRED);
+            return Err(terminal);
         }
         self.frontier = Some(horizon);
         self.frame.as_of = horizon;

@@ -1,0 +1,265 @@
+//! Ordered integer geometry for a completed, modeled BAR price path.
+
+use crate::session::ModeledPathV1;
+
+pub(super) struct BarPath {
+    vertices: [i64; 4],
+}
+
+/// A point on one source bar's path. The cursor has no wall-clock meaning.
+/// Its ordering is meaningful within that path.
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub(super) struct BarPathCursor {
+    pub(super) segment: u8,
+    pub(super) distance_ticks: u64,
+}
+
+#[derive(Clone, Copy)]
+pub(super) struct BarPathBoundary {
+    pub(super) start: BarPathCursor,
+    pub(super) include_start: bool,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum BarPathCondition {
+    AtOrBelow(i64),
+    AtOrAbove(i64),
+}
+
+impl BarPathCondition {
+    fn threshold(self) -> i64 {
+        match self {
+            Self::AtOrBelow(ticks) | Self::AtOrAbove(ticks) => ticks,
+        }
+    }
+
+    fn contains(self, ticks: i64) -> bool {
+        match self {
+            Self::AtOrBelow(threshold) => ticks <= threshold,
+            Self::AtOrAbove(threshold) => ticks >= threshold,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) struct BarPathCrossing {
+    pub(super) cursor: BarPathCursor,
+    pub(super) price_ticks: i64,
+}
+
+impl BarPath {
+    pub(super) fn new(
+        path: ModeledPathV1,
+        open_ticks: i64,
+        high_ticks: i64,
+        low_ticks: i64,
+        close_ticks: i64,
+    ) -> Option<Self> {
+        if low_ticks <= 0
+            || low_ticks > open_ticks.min(close_ticks)
+            || high_ticks < open_ticks.max(close_ticks)
+        {
+            return None;
+        }
+        let vertices = match path {
+            ModeledPathV1::OHLC => [open_ticks, high_ticks, low_ticks, close_ticks],
+            ModeledPathV1::OLHC => [open_ticks, low_ticks, high_ticks, close_ticks],
+        };
+        Some(Self { vertices })
+    }
+
+    pub(super) const fn open() -> BarPathCursor {
+        BarPathCursor {
+            segment: 0,
+            distance_ticks: 0,
+        }
+    }
+
+    /// Scan at most three monotone segments. Each segment contributes its
+    /// later integer ticks. Its starting point belongs to the prior segment,
+    /// except at open. A flat segment contributes no additional touch.
+    /// The caller can order ties by its accepted native rank after the cursor.
+    pub(super) fn first_crossing(
+        &self,
+        boundary: BarPathBoundary,
+        condition: BarPathCondition,
+    ) -> Option<BarPathCrossing> {
+        let threshold = condition.threshold();
+        if threshold <= 0 {
+            return None;
+        }
+        let BarPathBoundary {
+            start: cursor,
+            include_start,
+        } = boundary;
+        let first_segment = usize::from(cursor.segment);
+        for (segment, pair) in self.vertices.windows(2).enumerate().skip(first_segment) {
+            let start = pair[0];
+            let end = pair[1];
+            let distance = if segment == first_segment {
+                cursor
+                    .distance_ticks
+                    .checked_add(u64::from(!include_start))?
+            } else {
+                1
+            };
+            if distance > start.abs_diff(end) {
+                continue;
+            }
+            // Distance between positive i64 prices fits i64.
+            let first_ticks = if start <= end {
+                start + distance as i64
+            } else {
+                start - distance as i64
+            };
+            let price_ticks = if condition.contains(first_ticks) {
+                first_ticks
+            } else if condition.contains(end) {
+                threshold
+            } else {
+                continue;
+            };
+            return Some(BarPathCrossing {
+                cursor: BarPathCursor {
+                    segment: segment as u8,
+                    distance_ticks: start.abs_diff(price_ticks),
+                },
+                price_ticks,
+            });
+        }
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use BarPathCondition::{AtOrAbove, AtOrBelow};
+    use ModeledPathV1::{OHLC, OLHC};
+
+    fn at_or_after(start: BarPathCursor) -> BarPathBoundary {
+        BarPathBoundary {
+            start,
+            include_start: true,
+        }
+    }
+
+    fn after(start: BarPathCursor) -> BarPathBoundary {
+        BarPathBoundary {
+            start,
+            include_start: false,
+        }
+    }
+
+    fn path(model: ModeledPathV1) -> BarPath {
+        BarPath::new(model, 100, 110, 90, 100).unwrap()
+    }
+
+    #[test]
+    fn modeled_paths_choose_different_first_limit_crossings() {
+        for (model, expected) in [(OHLC, (105, 95)), (OLHC, (95, 105))] {
+            let path = path(model);
+            let boundary = at_or_after(BarPath::open());
+            let buy = path.first_crossing(boundary, AtOrBelow(95)).unwrap();
+            let sell = path.first_crossing(boundary, AtOrAbove(105)).unwrap();
+            let mut hits = [buy, sell];
+            hits.sort_by_key(|hit| hit.cursor);
+            assert_eq!((hits[0].price_ticks, hits[1].price_ticks), expected);
+            assert_eq!(hits[0].cursor.segment, 0);
+            assert_eq!(hits[0].cursor.distance_ticks, 5);
+            assert_eq!(hits[1].cursor.segment, 1);
+            assert_eq!(hits[1].cursor.distance_ticks, 15);
+        }
+    }
+
+    #[test]
+    fn crossing_within_a_segment_precedes_native_rank_tie_breaks() {
+        let path = path(OLHC);
+        let boundary = at_or_after(BarPath::open());
+        let mut hits = [(95, 1), (97, 3), (97, 2)].map(|(ticks, rank)| {
+            (
+                path.first_crossing(boundary, AtOrBelow(ticks)).unwrap(),
+                rank,
+            )
+        });
+        hits.sort_by_key(|(hit, rank)| (hit.cursor, *rank));
+        assert_eq!(
+            hits.map(|(hit, rank)| (hit.price_ticks, rank)),
+            [(97, 2), (97, 3), (95, 1)]
+        );
+    }
+
+    #[test]
+    fn marketable_limit_uses_the_open_gapped_price() {
+        let path = path(OHLC);
+        let hit = path
+            .first_crossing(at_or_after(BarPath::open()), AtOrBelow(105))
+            .unwrap();
+        assert_eq!(hit.cursor, BarPath::open());
+        assert_eq!(hit.price_ticks, 100);
+    }
+
+    #[test]
+    fn strict_suffix_excludes_the_current_touch_and_previous_extreme() {
+        let path = path(OHLC);
+        let entry = path
+            .first_crossing(at_or_after(BarPath::open()), AtOrBelow(95))
+            .unwrap();
+        assert_eq!(
+            path.first_crossing(at_or_after(entry.cursor), AtOrBelow(95)),
+            Some(entry)
+        );
+        let next = path
+            .first_crossing(after(entry.cursor), AtOrBelow(95))
+            .unwrap();
+        assert_eq!(next.price_ticks, 94);
+        assert!(next.cursor > entry.cursor);
+        assert_eq!(
+            path.first_crossing(after(entry.cursor), AtOrAbove(105)),
+            None
+        );
+    }
+
+    #[test]
+    fn a_shared_waypoint_is_one_touch_but_a_price_revisit_is_distinct() {
+        let path = BarPath::new(OHLC, 100, 110, 90, 110).unwrap();
+        let first = path
+            .first_crossing(at_or_after(BarPath::open()), AtOrAbove(110))
+            .unwrap();
+        let revisit = path
+            .first_crossing(after(first.cursor), AtOrAbove(110))
+            .unwrap();
+        assert_eq!((first.cursor.segment, revisit.cursor.segment), (0, 2));
+        assert_eq!((first.price_ticks, revisit.price_ticks), (110, 110));
+        assert_eq!(
+            path.first_crossing(after(revisit.cursor), AtOrAbove(110)),
+            None
+        );
+    }
+
+    #[test]
+    fn flat_segments_do_not_make_fresh_touches() {
+        let path = BarPath::new(OHLC, 100, 100, 100, 100).unwrap();
+        assert!(
+            path.first_crossing(at_or_after(BarPath::open()), AtOrBelow(100))
+                .is_some()
+        );
+        assert_eq!(
+            path.first_crossing(after(BarPath::open()), AtOrBelow(100)),
+            None
+        );
+    }
+
+    #[test]
+    fn exact_extreme_ticks_and_invalid_envelopes() {
+        let path = BarPath::new(OHLC, i64::MAX, i64::MAX, 1, 2).unwrap();
+        let boundary = at_or_after(BarPath::open());
+        let low = path.first_crossing(boundary, AtOrBelow(1)).unwrap();
+        assert_eq!(low.cursor.distance_ticks, i64::MAX as u64 - 1);
+        assert_eq!(low.price_ticks, 1);
+        assert_eq!(path.first_crossing(boundary, AtOrAbove(0)), None);
+        assert!(BarPath::new(OHLC, 100, 110, 0, 100).is_none());
+        assert!(BarPath::new(OHLC, 100, 110, 101, 100).is_none());
+        assert!(BarPath::new(OLHC, 100, 110, 90, 111).is_none());
+    }
+}

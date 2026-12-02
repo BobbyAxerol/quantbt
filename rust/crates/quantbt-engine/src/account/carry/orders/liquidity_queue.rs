@@ -30,7 +30,7 @@ impl CarrySessionV1 {
         if state
             .liquidity
             .as_ref()
-            .is_some_and(|book| book.spec().fidelity == LiquidityFidelityV1::BarConditional)
+            .is_some_and(|book| book.spec().fidelity.is_bar_model())
         {
             return Ok(queue);
         }

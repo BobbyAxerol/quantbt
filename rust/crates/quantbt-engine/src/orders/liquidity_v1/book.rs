@@ -145,7 +145,7 @@ impl LiquidityStateV1 {
             return invalid("liquidity level/age bounds");
         }
         match spec.fidelity {
-            LiquidityFidelityV1::BarConditional => {
+            fidelity if fidelity.is_bar_model() => {
                 if !matches!(spec.participation_ppm, Some(0..=1_000_000)) {
                     return invalid("bar requires explicit finite participation ppm");
                 }
@@ -155,8 +155,7 @@ impl LiquidityStateV1 {
             }
             _ => {}
         }
-        if spec.fidelity != LiquidityFidelityV1::BarConditional && spec.participation_ppm.is_some()
-        {
+        if !spec.fidelity.is_bar_model() && spec.participation_ppm.is_some() {
             return invalid("participation ppm is only implemented for BarConditional");
         }
         Ok(Self {
@@ -232,7 +231,8 @@ impl LiquidityStateV1 {
                         available_lots: bar.capacity - bar.consumed,
                         epoch: book.epoch,
                         sequence: book.sequence,
-                        valid: book.valid
+                        valid: self.spec.fidelity != LiquidityFidelityV1::ModeledBarPathV1
+                            && book.valid
                             && cutoff
                                 .is_none_or(|at| self.fresh(bar.close_at, at).unwrap_or(false)),
                         known_at: bar.close_at,
@@ -308,6 +308,10 @@ impl LiquidityStateV1 {
         }
         if known_at < book.known_at {
             return invalid("liquidity query precedes current source frontier");
+        }
+        if self.spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 {
+            // Modeled path capacity is usable only by the sealed path matcher.
+            return Ok(Vec::new());
         }
         let permitted = |price| {
             limit.is_none_or(|bound| {
@@ -393,11 +397,7 @@ impl LiquidityStateV1 {
         debit: LiquidityConsumptionV1,
         at: i64,
     ) -> FinancialResult<()> {
-        check_side(debit.book_side)?;
-        check_price(debit.price_ticks)?;
-        if debit.lots <= 0 {
-            return invalid("liquidity consumption must be positive");
-        }
+        check_debit(debit)?;
         let available = self
             .levels_for(debit.symbol, -debit.book_side, Some(debit.price_ticks), at)?
             .into_iter()
@@ -423,11 +423,70 @@ impl LiquidityStateV1 {
         *consumed = consumed
             .checked_add(debit.lots)
             .ok_or(FinancialErrorV1::Overflow)?;
+        self.record_consumption(debit.lots)
+    }
+
+    /// Retained source aliases for the current minute share the same cap.
+    /// No generic quote or later matching clock can consume this minute.
+    pub(crate) fn modeled_bar_path_available(
+        &self,
+        symbol: u32,
+        epoch: u64,
+        sequence: u64,
+        at: i64,
+    ) -> FinancialResult<i64> {
+        let (bar, _, _) = self.modeled_bar_path(symbol, epoch, sequence, at)?;
+        bar.capacity
+            .checked_sub(bar.consumed)
+            .ok_or(FinancialErrorV1::Overflow)
+    }
+
+    pub(super) fn modeled_bar_path(
+        &self,
+        symbol: u32,
+        epoch: u64,
+        sequence: u64,
+        at: i64,
+    ) -> FinancialResult<(&Bar, i64, i64)> {
+        let Some(book) = self.symbols.get(&symbol).filter(|book| {
+            self.spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1
+                && book.valid
+                && book.epoch == epoch
+                && sequence <= book.sequence
+                && book.known_at == at
+        }) else {
+            return invalid("modeled bar path consumption requires the active source at close");
+        };
+        let Some(bar) = book.bar.as_ref().filter(|bar| bar.close_at == at) else {
+            return invalid("modeled bar path consumption requires the active source at close");
+        };
+        if let Some(event) = self.identities.get(&(symbol, epoch, sequence))
+            && let LiquidityEventKindV1::ModeledBarPathV1 {
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                volume_lots,
+                open_at,
+                ..
+            } = event.kind
+            && event.symbol == symbol
+            && event.epoch == epoch
+            && event.sequence == sequence
+            && open_at == bar.open_at
+            && close_ticks == bar.price
+            && volume_lots == bar.volume
+        {
+            return Ok((bar, low_ticks, high_ticks));
+        }
+        invalid("modeled bar path consumption requires the active source at close")
+    }
+
+    pub(super) fn record_consumption(&mut self, lots: i64) -> FinancialResult<()> {
         increment(&mut self.generation, 1)?;
         increment(&mut self.counters.consumptions, 1)?;
         increment(
             &mut self.counters.lots_consumed,
-            u64::try_from(debit.lots).map_err(|_| FinancialErrorV1::Overflow)?,
+            u64::try_from(lots).map_err(|_| FinancialErrorV1::Overflow)?,
         )?;
         Ok(())
     }
@@ -452,4 +511,13 @@ impl LiquidityStateV1 {
         levels.sort_by(|(a, _), (b, _)| if side == 1 { b.cmp(a) } else { a.cmp(b) });
         levels
     }
+}
+
+pub(super) fn check_debit(debit: LiquidityConsumptionV1) -> FinancialResult<()> {
+    check_side(debit.book_side)?;
+    check_price(debit.price_ticks)?;
+    if debit.lots <= 0 {
+        return invalid("liquidity consumption must be positive");
+    }
+    Ok(())
 }

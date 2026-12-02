@@ -78838,3 +78838,50 @@ Build và hai consumer đã dọn, thu hồi 138.129.408 byte và 5.920 inode.
 C1.2 đạt exit local cho trade-close liên tiếp, một symbol cash spot
 và hai feedback policy. Các exit full BAR1M tiếp tục theo guide.
 [Biên nhận A185](../docs/upgrades/oma/convergence-a185-multi-close-installed.json)
+
+#### C1.3 · Đường giá nội phút dùng matcher và ledger native
+
+Goal OMA tiếp tục trên `1b58041`. Lát đầu kiểm cash spot GTC limit
+đã có revision được nhận trước open, lệnh mới đến trong phút đợi
+phút đủ điều kiện tiếp theo. Báo lỗi rõ khi dạng lệnh, amend/cancel
+hoặc profile cần một hợp đồng eligibility chưa hỗ trợ. Mô hình chỉ
+chạy khi caller chọn OHLC hoặc OLHC. Giữ mặc định và checkpoint
+close-only đã kiểm ở A182C/A185.
+
+| Phần giao | Hợp đồng và exit |
+| --- | --- |
+| RI/data → Endpoint/OMA | Resolver ghim OHLCV nguồn completed, source/interval, lưới base/quote và clock. Thêm path explicit vào fine plan. Từ chối thiếu phút, sai grid, không có path hợp lệ hoặc profile khác trước session. |
+| Endpoint/OMA → Q121 | Wire capability riêng yêu cầu được native hỗ trợ. Dùng một bar identity và một cap cho hai phía và toàn path. Sắp touch theo tick distance rồi theo native priority; commit debit, reserve, phí và fill cùng nguồn ghi sổ hiện có. |
+| Q121 → client/RI | Ghim source, path và thứ tự touch tách khỏi timestamp thực tế. Giữ economic commit tại close, publish receipts qua frontier hiện tại ở cả hai feedback policy. Kiểm mutation tương lai, nguồn trùng, checkpoint trước close và sau close trước receipt. |
+| Oracle độc lập | Với O=100/H=110/L=90/C=100, buy limit 95, sell limit 105 và cap 1, OHLC chỉ sell 1@105 và OLHC chỉ buy 1@95. Lệnh đến sau open và warm/cold cần đối chứng riêng. Chạy C1.1/C1.2, A069/A071 và V4 causality chịu ảnh hưởng. |
+
+Build offline một worker, chốt Rust cache theo A090 trước khi dùng.
+Giới hạn gộp phần tăng mới 300 MiB và 24 MiB evidence/artifact, 2 GiB
+RSS, 300 giây cho lượt native đầu, dự phòng 5 GiB/10.000 inode. Chỉ
+review cleanup tại scratch từng lượt. Giữ cache offline đang dùng,
+source, wheel, Raw/JUnit, FAIL và hash. Nếu cache, giới hạn hoặc
+scope lệch, ghi nonpass và điều chỉnh trước lượt tiếp. Lát này giữ
+điều kiện riêng cho suffix động, conditional/bracket, mandatory risk,
+ambiguity envelope, EX1/END, reader V2 và các profile của full BAR1M.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Owner ExecutionPlan](../docs/architecture/execution-plan.md) ·
+[Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+A186C đạt 1.058 Rust engine, 12 ignored theo roster, và 406 ca
+source trên ELF mới, gồm 12 ca public/stream C1.3. Nến
+O=100/H=110/L=90/C=100 cho OHLC sell 1@105, OLHC buy 1@95 với
+một cap. Lệnh nhận sau open của phút đầu đợi phút sau. Kiểm tiền
+và reserve, phí 1 trên actual fill, và provenance qua report,
+operation, source/sequence và phase tính theo tick. Giữ lỗi terminal
+tại receipt, restore trước receipt, đối chứng không fill, và kiểm
+bản tin lặp giữ nguyên cap. V4 Python riêng đạt 28 ca. Bảy ca
+source RI/APF kiểm late receipt, correction, Quick archive/cash
+và funding. Archive Quick và packet owner dùng trong các ca được giữ.
+Các log A186/A186B lỗi setup và compile được ghim cùng lượt đạt.
+Cleanup quan sát thu 97.038.336 byte và 93 inode, giữ cache offline.
+
+Trạng thái `SOURCE_PASS_FRESH_NATIVE / INSTALLED_OPEN`. Tiếp theo
+chốt hai core wheel, cold khác tiến trình C1.3, packet A183 tiền nhiệm
+qua ELF mới, và ca V6 theo sổ RI. Full BAR1M còn suffix, protection,
+risk và các exit §10.7 đã ghi. Không thay đổi scope Step 58 hay Gate E.
+[Biên nhận A186C](../docs/upgrades/oma/convergence-a186c-modeled-path-source.json)

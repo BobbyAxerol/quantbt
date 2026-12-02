@@ -17,8 +17,10 @@ from .order_execution import (
 
 __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile",
-    "LiquidityExecutionEvent", "LiquidityExecutionBundle",
+    "LiquidityExecutionEvent", "ModeledBarPathEventV1", "LiquidityExecutionBundle",
 ]
+
+MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -46,13 +48,13 @@ class LiquidityExecutionProfile:
     """Explicit model/fidelity identity, retained depth bound and age in ns.
 
     Participation is an optional exact parts-per-million bar-volume cap, never
-    inferred or calibrated here. Only bar_conditional profiles may declare it;
-    a bundle containing bars must supply it, including an explicit zero cap.
+    inferred or calibrated here. Only bar profiles may declare it, including
+    an explicit zero cap.
     """
 
     revision: int
     model_id: int
-    fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional"]
+    fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional", "modeled_bar_path_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -61,13 +63,13 @@ class LiquidityExecutionProfile:
         _integer(self.revision, "revision")
         _integer(self.model_id, "model_id")
         _choice(self.fidelity, "fidelity",
-                ("synthetic", "observed_l1", "observed_l2", "bar_conditional"))
+                ("synthetic", "observed_l1", "observed_l2", "bar_conditional", MODELED_BAR_PATH_CAPABILITY))
         _integer(self.maximum_levels, "maximum_levels", 1, 1000)
         _integer(self.maximum_age_ns, "maximum_age_ns", high=_I64_MAX)
         if self.participation_ppm is not None:
             _integer(self.participation_ppm, "participation_ppm", high=1_000_000)
-            if self.fidelity != "bar_conditional":
-                raise ValueError("participation_ppm is only valid for bar_conditional fidelity")
+            if self.fidelity not in ("bar_conditional", MODELED_BAR_PATH_CAPABILITY):
+                raise ValueError("participation_ppm is only valid for bar fidelity")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -106,9 +108,8 @@ class LiquidityExecutionEvent:
     lots: int | None = None
     bar_open_at: int | None = None
 
-    def __post_init__(self) -> None:
+    def _validate_header(self) -> None:
         _event(self)
-        _choice(self.kind, "kind", ("snapshot", "absolute", "delta", "trade", "gap", "bar", "market_halt"))
         _integer(self.symbol, "symbol", high=255)
         _integer(self.epoch, "epoch")
         _integer(self.sequence, "sequence")
@@ -120,6 +121,9 @@ class LiquidityExecutionEvent:
         if self.reset and self.kind != "snapshot":
             raise ValueError("reset is only valid for snapshot")
 
+    def __post_init__(self) -> None:
+        _choice(self.kind, "kind", ("snapshot", "absolute", "delta", "trade", "gap", "bar", "market_halt"))
+        self._validate_header()
         if self.kind == "trade":
             allowed = ("trade_id", "aggressor_side", "price_ticks", "lots")
         elif self.kind == "bar":
@@ -156,17 +160,45 @@ class LiquidityExecutionEvent:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathEventV1(LiquidityExecutionEvent):
+    """One completed candle and one explicitly ordered native path."""
+
+    kind: Literal["modeled_bar_path"] = "modeled_bar_path"
+    path: Literal["OHLC", "OLHC"]
+    open_ticks: int
+    high_ticks: int
+    low_ticks: int
+    close_ticks: int
+    volume_lots: int
+
+    def __post_init__(self) -> None:
+        _choice(self.kind, "kind", ("modeled_bar_path",))
+        self._validate_header()
+        _choice(self.path, "path", ("OHLC", "OLHC"))
+        if self.levels or any(value is not None for value in (self.trade_id, self.aggressor_side, self.price_ticks, self.lots)):
+            raise ValueError("modeled bar path uses only exact OHLC and volume fields")
+        for name in ("open_ticks", "high_ticks", "low_ticks", "close_ticks"):
+            _integer(getattr(self, name), name, 1, _I64_MAX)
+        _integer(self.volume_lots, "volume_lots", high=_I64_MAX)
+        _integer(self.bar_open_at, "bar_open_at", _I64_MIN, _I64_MAX)
+        if not self.low_ticks <= min(self.open_ticks, self.close_ticks) <= max(self.open_ticks, self.close_ticks) <= self.high_ticks:
+            raise ValueError("modeled bar path OHLC envelope")
+        if self.bar_open_at >= self.economic_at or self.economic_at != self.available_at:
+            raise ValueError("modeled bar path requires availability at the economic close after open")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class LiquidityExecutionBundle:
     """Version-one cold inputs; preserve source order and exact retry facts.
 
     At most 100000 events are admitted structurally. Book reconstruction and
     profile.maximum_levels enforcement remain native-owned, so repeated ordered
     updates are not mistaken for additional retained depth. Bars require an
-    explicitly declared bar_conditional profile and participation cap.
+    explicitly declared bar profile and participation cap.
     """
 
     profile: LiquidityExecutionProfile
-    events: tuple[LiquidityExecutionEvent, ...]
+    events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
@@ -175,11 +207,24 @@ class LiquidityExecutionBundle:
         _tuple(self.events, "events", LiquidityExecutionEvent, 100_000)
         if self.profile.fidelity != "synthetic" and any(event.kind == "market_halt" for event in self.events):
             raise ValueError("market_halt requires declared synthetic depth")
+        if self.profile.fidelity == MODELED_BAR_PATH_CAPABILITY:
+            if self.profile.participation_ppm is None or any(type(event) is not ModeledBarPathEventV1 for event in self.events):
+                raise ValueError("modeled bar path requires explicit participation and only modeled path events")
+        elif any(type(event) is ModeledBarPathEventV1 for event in self.events):
+            raise ValueError("modeled path events require modeled_bar_path_v1 fidelity")
         if any(event.kind == "bar" for event in self.events):
             if self.profile.fidelity != "bar_conditional":
                 raise ValueError("bar events require bar_conditional fidelity")
             if self.profile.participation_ppm is None:
                 raise ValueError("bar events require explicit participation_ppm")
+
+
+def modeled_bar_path_capabilities(bundle) -> tuple[str, ...]:
+    if bundle is not None and (bundle.profile.fidelity == MODELED_BAR_PATH_CAPABILITY
+                               or any(type(event) is ModeledBarPathEventV1 for event in bundle.events)):
+        LiquidityExecutionBundle.__post_init__(bundle)
+        return (MODELED_BAR_PATH_CAPABILITY,)
+    return ()
 
 
 SYNTHETIC_DEPTH_STP_CAPABILITY = "order_synthetic_depth_stp_v1"

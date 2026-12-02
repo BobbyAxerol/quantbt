@@ -8,8 +8,19 @@ use crate::{
 use quantbt_domain::ids::OrderHandle;
 
 pub(super) struct DepthFillPolicy {
-    pub(super) consume_book: bool,
+    pub(super) debit: DepthDebit,
     pub(super) cancel_remainder: Option<&'static str>,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum DepthDebit {
+    None,
+    Book,
+    ModeledBarPath {
+        symbol: u32,
+        epoch: u64,
+        sequence: u64,
+    },
 }
 
 struct StagedLevel {
@@ -39,7 +50,11 @@ impl CarrySessionV1 {
             levels,
             role,
             DepthFillPolicy {
-                consume_book,
+                debit: if consume_book {
+                    DepthDebit::Book
+                } else {
+                    DepthDebit::None
+                },
                 cancel_remainder: None,
             },
         )
@@ -55,9 +70,10 @@ impl CarrySessionV1 {
         policy: DepthFillPolicy,
     ) -> FinancialResult<bool> {
         let DepthFillPolicy {
-            consume_book,
+            debit,
             cancel_remainder,
         } = policy;
+        let consume_book = !matches!(debit, DepthDebit::None);
         let immediate = cancel_remainder.is_some()
             || matches!(
                 old.place.tif,
@@ -397,7 +413,21 @@ impl CarrySessionV1 {
                 .liquidity
                 .take()
                 .expect("book");
-            let plan = book.preview_consumption(&debits, event.available_at);
+            let plan = match debit {
+                DepthDebit::Book => book.preview_consumption(&debits, event.available_at),
+                DepthDebit::ModeledBarPath {
+                    symbol,
+                    epoch,
+                    sequence,
+                } => book.preview_modeled_bar_path_consumption(
+                    &debits,
+                    symbol,
+                    epoch,
+                    sequence,
+                    event.available_at,
+                ),
+                DepthDebit::None => unreachable!("no book debit"),
+            };
             let result = match plan {
                 Ok(plan) => book.commit_consumption(plan, || self.commit_order_financial(prepared)),
                 Err(error) => Err(error),

@@ -1,9 +1,18 @@
+use crate::session::ModeledPathV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum LiquidityFidelityV1 {
     Synthetic,
     ObservedL1,
     ObservedL2,
     BarConditional,
+    ModeledBarPathV1,
+}
+
+impl LiquidityFidelityV1 {
+    pub fn is_bar_model(self) -> bool {
+        matches!(self, Self::BarConditional | Self::ModeledBarPathV1)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -45,6 +54,17 @@ pub enum LiquidityEventKindV1 {
     },
     /// Explicit scenario market status. A new epoch reset reopens trading.
     MarketHalt,
+    /// An ordered synthetic path derived from completed OHLC. The close is the
+    /// supplied availability clock, while the path has no observed timestamps.
+    ModeledBarPathV1 {
+        path: ModeledPathV1,
+        open_ticks: i64,
+        high_ticks: i64,
+        low_ticks: i64,
+        close_ticks: i64,
+        volume_lots: i64,
+        open_at: i64,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]

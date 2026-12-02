@@ -319,3 +319,19 @@ interval models execution at trade closes. Leaving `market_inputs` unset
 skips minute preparation. See the
 [C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json)
 and the [C1.2 installed result](upgrades/oma/convergence-a185-multi-close-installed.json).
+
+The explicit `modeled_path="OHLC"` or `modeled_path="OLHC"` option
+selects the completed-minute path for one funded cash-spot account. Its
+initial scope supports plain lot-sized GTC limits with a stable revision
+accepted before the minute opens. A later order waits for an eligible
+minute. The account and both sides of the path share one volume cap per
+minute. The modeled ledger commits at close and the client sees eligible
+reports at the later of market receipt and the configured feedback clock.
+
+The audit getter `result.native.modeled_bar_path_fills_v1()` links a
+fill to the native operation, source interval, path segment and distance
+in ticks. Segment and distance describe the assumed path. A pending
+terminal execution error is published at the same frontier and leaves
+committed facts available in the partial audit. The path extension has
+source qualification with a dedicated native build. Installed and
+broader BAR1M gates are tracked separately. [C1.3 receipt](upgrades/oma/convergence-a186c-modeled-path-source.json)

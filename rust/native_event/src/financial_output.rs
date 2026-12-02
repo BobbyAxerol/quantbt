@@ -108,6 +108,8 @@ pub struct FinancialReplayOutputCore {
     pub(crate) financial_risk_uses_committed_prices: bool,
     pub(crate) order_execution:
         Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
+    pub(crate) modeled_bar_path_fills:
+        Option<Vec<quantbt_engine::account::carry::ModeledBarPathFillV1>>,
 }
 
 impl FinancialReplayOutputCore {
@@ -214,6 +216,7 @@ impl FinancialReplayOutputCore {
             financial_risk: None,
             financial_risk_uses_committed_prices: false,
             order_execution: None,
+            modeled_bar_path_fills: None,
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -543,6 +546,43 @@ impl FinancialReplayOutputCore {
         self.order_execution
             .as_ref()
             .map(crate::order_output::OrderExecutionOutputCore::adapt)
+    }
+    fn modeled_bar_path_fills_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        use pyo3::types::{PyDict, PyList};
+        use quantbt_engine::session::ModeledPathV1;
+        let Some(fills) = &self.modeled_bar_path_fills else {
+            return Ok(None);
+        };
+        let rows = PyList::empty(py);
+        for fill in fills {
+            let row = PyDict::new(py);
+            row.set_item("report_id", fill.report_id)?;
+            row.set_item("operation_id", fill.operation_id)?;
+            row.set_item("source_event_id", fill.source_event_id)?;
+            row.set_item("source_id", fill.source_id)?;
+            row.set_item("source_sequence", fill.source_sequence)?;
+            row.set_item("bar_open_at", fill.bar_open_at)?;
+            row.set_item("bar_close_at", fill.bar_close_at)?;
+            row.set_item(
+                "path",
+                match fill.path {
+                    ModeledPathV1::OHLC => "OHLC",
+                    ModeledPathV1::OLHC => "OLHC",
+                },
+            )?;
+            row.set_item("segment", fill.segment)?;
+            row.set_item("distance_ticks", fill.distance_ticks)?;
+            row.set_item("price_ticks", fill.price_ticks)?;
+            rows.append(row)?;
+        }
+        let result = PyDict::new(py);
+        result.set_item("schema", "quantbt.modeled_bar_path_fills.v1")?;
+        result.set_item("evidence_class", "modeled_path")?;
+        result.set_item("rows", rows)?;
+        Ok(Some(result))
     }
     #[getter]
     fn carry_trace<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {

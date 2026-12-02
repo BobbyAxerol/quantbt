@@ -25,7 +25,8 @@ pub(super) fn validate_liquidity_clock(event: &CarryEventV1) -> FinancialResult<
         && matches!(
             &event.action,
             CarryActionV1::Order(OrderActionV1::Liquidity(row))
-                if matches!(row.kind, LiquidityEventKindV1::Bar { .. })
+                if matches!(row.kind, LiquidityEventKindV1::Bar { .. }
+                    | LiquidityEventKindV1::ModeledBarPathV1 { .. })
         )
     {
         return Err(FinancialErrorV1::InvalidInput(
@@ -41,6 +42,7 @@ pub(super) fn prepare_carry_inputs_v1(
 ) -> FinancialResult<PreparedCarryInputsV1> {
     super::orders::close_all::validate_ingress(&request, &bundle)?;
     super::orders::validate_maintenance_ingress(&request, &bundle)?;
+    super::orders::validate_modeled_path_ingress(&request, &bundle)?;
     if request.version != 1 || bundle.version != CARRY_SCHEMA_V1 || bundle.maximum_events == 0 {
         return Err(FinancialErrorV1::InvalidInput(
             "carry/request version or capacity",
@@ -137,6 +139,7 @@ pub(super) fn prepare_carry_inputs_v1(
             CarryActionV1::Order(
                 OrderActionV1::BarLiquidityFeedback { .. }
                     | OrderActionV1::BarLiquidityFeedbackV2 { .. }
+                    | OrderActionV1::ModeledBarPathFailedV1 { .. }
             )
         ) {
             return Err(FinancialErrorV1::InvalidInput(

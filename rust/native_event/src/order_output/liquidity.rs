@@ -42,6 +42,7 @@ impl LiquidityExecutionCore {
                 LiquidityFidelityV1::ObservedL1 => "observed_l1",
                 LiquidityFidelityV1::ObservedL2 => "observed_l2",
                 LiquidityFidelityV1::BarConditional => "bar_conditional",
+                LiquidityFidelityV1::ModeledBarPathV1 => "modeled_bar_path_v1",
             },
             maximum_levels: output.spec.maximum_levels,
             maximum_age_ns: output.spec.maximum_age_ns,

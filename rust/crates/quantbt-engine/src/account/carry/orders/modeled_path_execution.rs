@@ -1,0 +1,362 @@
+//! Native matching for a completed modeled minute using the existing spot ledger.
+
+use super::{
+    bar_path::{BarPath, BarPathBoundary, BarPathCondition, BarPathCrossing},
+    depth_definition::DepthPriceRules,
+    depth_fills::{DepthDebit, DepthFillPolicy},
+};
+use crate::session::ModeledPathV1;
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, liquidity_v1::*},
+};
+
+const SCOPE: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_SCOPE");
+const COMMAND: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_COMMAND");
+
+/// Audit evidence joined to an existing report and committed native operation.
+/// Segment and distance describe the assumed path and carry no wall-clock unit.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledBarPathFillV1 {
+    pub report_id: u64,
+    pub operation_id: u64,
+    pub source_event_id: u64,
+    pub source_id: u64,
+    pub source_sequence: u64,
+    pub bar_open_at: i64,
+    pub bar_close_at: i64,
+    pub path: ModeledPathV1,
+    pub segment: u8,
+    pub distance_ticks: u64,
+    pub price_ticks: i64,
+}
+
+fn limit_touch(path: &BarPath, place: &OrderPlaceV1) -> FinancialResult<Option<BarPathCrossing>> {
+    let OrderStyleV1::Limit { price_ticks } = place.style else {
+        return Err(COMMAND);
+    };
+    let condition = if place.side == 1 {
+        BarPathCondition::AtOrBelow(price_ticks)
+    } else {
+        BarPathCondition::AtOrAbove(price_ticks)
+    };
+    Ok(path.first_crossing(
+        BarPathBoundary {
+            start: BarPath::open(),
+            include_start: true,
+        },
+        condition,
+    ))
+}
+
+fn stable_limit(command: &OrderCommandV1) -> bool {
+    matches!(
+        &command.kind,
+        OrderCommandKindV1::Place(OrderPlaceV1 {
+            style: OrderStyleV1::Limit { .. },
+            tif: OrderTimeInForceV1::Gtc,
+            demand: OrderDemandV1::Lots(_),
+            post_only: false,
+            reduce_only: false,
+            ..
+        })
+    )
+}
+
+pub(in crate::account::carry) fn validate_modeled_path_ingress(
+    request: &FinancialReplayRequestV1,
+    bundle: &CarryBundleV1,
+) -> FinancialResult<()> {
+    let path_enabled = bundle.events.iter().any(|event| {
+        matches!(
+            &event.action,
+            CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1
+        )
+    });
+    if !path_enabled {
+        return Ok(());
+    }
+    if request.admission != FinancialAdmissionV1::ModelProposal
+        || request.retention != FinancialRetentionV1::Audit
+        || request.plan.accounts.len() != 1
+        || request.plan.currencies.len() != 2
+        || request
+            .plan
+            .currencies
+            .iter()
+            .any(|currency| currency.principal_limit != 0)
+        || !request.plan.instruments.is_empty()
+        || !request.operations.is_empty()
+        || !request.opening.positions.is_empty()
+        || !request.opening.reservations.is_empty()
+        || !request.opening.transfer_claims.is_empty()
+        || request.opening.balances.values().any(|balance| {
+            balance.available < 0
+                || *balance
+                    != (NativeBalanceV1 {
+                        available: balance.available,
+                        ..NativeBalanceV1::default()
+                    })
+        })
+    {
+        return Err(SCOPE);
+    }
+    let binding = bundle
+        .events
+        .iter()
+        .find_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::Configure { instruments, .. }) => {
+                match instruments.as_slice() {
+                    [binding] => Some(binding),
+                    _ => None,
+                }
+            }
+            _ => None,
+        })
+        .ok_or(SCOPE)?;
+    let grid = DepthPriceRules::new(binding, 1);
+    for event in &bundle.events {
+        if !event.fees.is_empty() {
+            return Err(SCOPE);
+        }
+        match &event.action {
+            CarryActionV1::Order(OrderActionV1::Configure {
+                profile,
+                instruments,
+                risk: None,
+            }) if profile.feedback_latency_ns > 0
+                && matches!(
+                    instruments.as_slice(),
+                    [OrderInstrumentBindingV1 {
+                        kind: OrderInstrumentKindV1::Spot { .. },
+                        ..
+                    }]
+                ) => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 => {}
+            CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(command)) if stable_limit(command) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
+            CarryActionV1::Order(OrderActionV1::Liquidity(row))
+                if row.symbol == binding.symbol && event.received_at > event.available_at =>
+            {
+                let LiquidityEventKindV1::ModeledBarPathV1 {
+                    path,
+                    open_ticks,
+                    high_ticks,
+                    low_ticks,
+                    close_ticks,
+                    open_at,
+                    volume_lots,
+                } = row.kind
+                else {
+                    return Err(SCOPE);
+                };
+                if open_at >= event.economic_at
+                    || volume_lots < 0
+                    || !row.levels.is_empty()
+                    || BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks).is_none()
+                {
+                    return Err(SCOPE);
+                }
+                grid.validate_source(row)?;
+            }
+            _ => return Err(SCOPE),
+        }
+    }
+    Ok(())
+}
+
+impl CarrySessionV1 {
+    pub(super) fn modeled_bar_path_enabled(&self) -> bool {
+        self.order_execution
+            .as_ref()
+            .and_then(|state| state.liquidity.as_ref())
+            .is_some_and(|book| book.spec().fidelity == LiquidityFidelityV1::ModeledBarPathV1)
+    }
+
+    pub(super) fn guard_modeled_path_commands(
+        &self,
+        commands: &[OrderCommandV1],
+    ) -> FinancialResult<()> {
+        if self.modeled_bar_path_enabled() && !commands.iter().all(stable_limit) {
+            return Err(COMMAND);
+        }
+        Ok(())
+    }
+
+    pub(super) fn match_modeled_bar_path(
+        &mut self,
+        event: &CarryEventV1,
+        symbol: u32,
+    ) -> FinancialResult<()> {
+        let [source_id] = event.causes.as_slice() else {
+            return Err(SCOPE);
+        };
+        let Some(CarryEventV1 {
+            action: CarryActionV1::Order(OrderActionV1::Liquidity(row)),
+            ..
+        }) = self.economic.get(source_id)
+        else {
+            return Err(SCOPE);
+        };
+        let LiquidityEventKindV1::ModeledBarPathV1 {
+            path,
+            open_ticks,
+            high_ticks,
+            low_ticks,
+            close_ticks,
+            open_at,
+            ..
+        } = row.kind
+        else {
+            return Err(SCOPE);
+        };
+        if row.symbol != symbol {
+            return Err(SCOPE);
+        }
+        let (epoch, sequence) = (row.epoch, row.sequence);
+        let geometry =
+            BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks).ok_or(SCOPE)?;
+        let state = self.order_execution.as_ref().expect("order owner");
+        let mut candidates = Vec::new();
+        for (rank, handle) in state.indexes.active_priority_iter().enumerate() {
+            let Some(order) = state.orders.get(handle) else {
+                continue;
+            };
+            if order.place.symbol != symbol
+                || !order
+                    .lifecycle
+                    .current_revision()
+                    .is_some_and(|revision| revision.effective_at.0 < open_at)
+            {
+                continue;
+            }
+            if let Some(touch) = limit_touch(&geometry, &order.place)? {
+                candidates.push((touch, rank, handle));
+            }
+        }
+        candidates.sort_unstable_by_key(|(touch, rank, _)| (touch.cursor, *rank));
+
+        for (touch, _, handle) in candidates {
+            let state = self.order_execution.as_ref().expect("order owner");
+            let book = state.liquidity.as_ref().expect("liquidity");
+            let remaining =
+                book.modeled_bar_path_available(symbol, epoch, sequence, event.available_at)?;
+            if remaining == 0 {
+                break;
+            }
+            let Some(order) = state.orders.get(handle).cloned() else {
+                continue;
+            };
+            if self.would_self_trade(&order)? {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
+            let level = BookLevelV1 {
+                side: -order.place.side,
+                price_ticks: touch.price_ticks,
+                lots: remaining,
+            };
+            self.fill_depth_order_with_remainder(
+                event,
+                handle,
+                order,
+                &[level],
+                OrderLiquidityRoleV1::Taker,
+                DepthFillPolicy {
+                    debit: DepthDebit::ModeledBarPath {
+                        symbol,
+                        epoch,
+                        sequence,
+                    },
+                    cancel_remainder: None,
+                },
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Read-only post-run projection. This joins retained facts and checks
+    /// geometry against the committed tick; it never dispatches a fill.
+    pub fn modeled_bar_path_fills_v1(&self) -> FinancialResult<Option<Vec<ModeledBarPathFillV1>>> {
+        if !self.modeled_bar_path_enabled() {
+            return Ok(None);
+        }
+        let state = self.order_execution.as_ref().expect("order owner");
+        let invalid = || FinancialErrorV1::CommittedOutputIncomplete;
+        let mut rows = Vec::new();
+        for pending in state.reports.values().filter(|entry| {
+            entry.report.kind == OrderReportKindV1::Filled && entry.report.fill_delta_lots > 0
+        }) {
+            let report = &pending.report;
+            let cause = self.economic.get(&pending.cause).ok_or_else(invalid)?;
+            let [source_id] = cause.causes.as_slice() else {
+                return Err(invalid());
+            };
+            let source = self.economic.get(source_id).ok_or_else(invalid)?;
+            let CarryActionV1::Order(OrderActionV1::Liquidity(bar)) = &source.action else {
+                return Err(invalid());
+            };
+            let LiquidityEventKindV1::ModeledBarPathV1 {
+                path,
+                open_ticks,
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                open_at,
+                ..
+            } = bar.kind
+            else {
+                return Err(invalid());
+            };
+            let (_, order) = self.order_snapshot(report.order_id)?;
+            let revision = order.lifecycle.current_revision().ok_or_else(invalid)?;
+            let shape = BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks)
+                .ok_or_else(invalid)?;
+            let touch = limit_touch(&shape, &order.place)?.ok_or_else(invalid)?;
+            let &(operation_id, last) = state
+                .execution_operations
+                .get(&(report.order_id, report.report_id))
+                .and_then(Option::as_ref)
+                .ok_or_else(invalid)?;
+            let operation = self
+                .account
+                .applied
+                .get(&operation_id)
+                .ok_or_else(invalid)?;
+            if operation_id != last
+                || operation.causation_id != Some(cause.event_id)
+                || operation.correlation_id != report.order_id
+                || operation.economic_at != source.available_at
+                || !matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
+                || !matches!(cause.action, CarryActionV1::Order(OrderActionV1::LiquidityMatch { symbol }
+                    | OrderActionV1::ModeledBarPathFailedV1 { symbol }) if symbol == bar.symbol)
+                || report.symbol != Some(bar.symbol)
+                || report.economic_at != source.available_at
+                || report.revision_id != revision.id.0
+                || revision.effective_at.0 >= open_at
+                || report.fill_price_ticks != Some(touch.price_ticks)
+            {
+                return Err(invalid());
+            }
+            rows.push(ModeledBarPathFillV1 {
+                report_id: report.report_id,
+                operation_id,
+                source_event_id: source.event_id,
+                source_id: source.source_id,
+                source_sequence: source.source_sequence,
+                bar_open_at: open_at,
+                bar_close_at: source.available_at,
+                path,
+                segment: touch.cursor.segment,
+                distance_ticks: touch.cursor.distance_ticks,
+                price_ticks: touch.price_ticks,
+            });
+        }
+        Ok(Some(rows))
+    }
+}

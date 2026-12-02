@@ -83,6 +83,14 @@ impl FinancialFeedbackOwner {
             imported.and_then(|boundary| boundary.working_book()),
             stream_source.is_some(),
         )?;
+        if feedback_delivery == OrderFeedbackDeliveryV1::Legacy
+            && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| {
+                matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                    if spec.fidelity == quantbt_engine::orders::liquidity_v1::LiquidityFidelityV1::ModeledBarPathV1)
+            }))
+        {
+            return Err(PyValueError::new_err("modeled BAR path requires explicit causal feedback delivery"));
+        }
         if let Some(boundary) = imported {
             stream::validate_receipt_only(
                 audit.as_ref(),
@@ -388,6 +396,10 @@ impl FinancialFeedbackOwner {
             },
         );
         output.observations = self.session.observation_history().cloned();
+        output.modeled_bar_path_fills = self
+            .session
+            .modeled_bar_path_fills_v1()
+            .map_err(|error| self.error_with_partial(py, error))?;
         output.attach_carry(
             self.session
                 .finish_report_checked()
@@ -459,6 +471,7 @@ impl FinancialFeedbackOwner {
             "INCOMPLETE",
         );
         partial.observations = self.session.observation_history().cloned();
+        partial.modeled_bar_path_fills = self.session.modeled_bar_path_fills_v1().ok().flatten();
         partial.actual_work = self.actual_work_snapshot();
         partial.stream_observation = self.stream_observation_v2();
         // Error artifacts keep actual committed financial facts. Reporting

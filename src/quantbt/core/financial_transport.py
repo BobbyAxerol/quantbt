@@ -96,6 +96,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.PACKAGE_SYNTHETIC_DEPTH_STP_CAPABILITY,
     liquidity_execution.PACKAGE_STP_POSITION_CLOSE_CAPABILITY,
     liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -300,6 +301,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(capability)
         if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1:
             required.add(liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY)
+        required.update(liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle))
         if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
             _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
                   prefix + "package_bundle.parent_controls")

@@ -75,12 +75,42 @@ impl LiquidityStateV1 {
         let key = (event.symbol, event.epoch, event.sequence);
         if let Some(previous) = self.identities.get(&key) {
             if previous.as_ref() == event {
+                if let LiquidityEventKindV1::ModeledBarPathV1 { open_at, .. } = event.kind
+                    && self
+                        .bars
+                        .get(&(event.symbol, event.epoch, open_at))
+                        .is_some_and(|bar| bar.close_at != known_at)
+                {
+                    return self.conflict(event.symbol, known_at);
+                }
                 return Ok(LiquidityApplyV1::Duplicate);
             }
             return self.conflict(event.symbol, known_at);
         }
         self.check_retained_capacity(event)?;
         self.validate_event(event, known_at)?;
+        if let LiquidityEventKindV1::ModeledBarPathV1 { open_at, .. } = event.kind
+            && let Some(bar) = self.bars.get(&(event.symbol, event.epoch, open_at))
+        {
+            // The compact bar index keeps the clock/capacity identity. Exact
+            // OHLC and path are already retained in the source events.
+            let exact = bar.close_at == known_at
+                && self
+                    .identities
+                    .range((event.symbol, event.epoch, 0)..=(event.symbol, event.epoch, u64::MAX))
+                    .any(|(_, previous)| previous.kind == event.kind);
+            if !exact {
+                return self.conflict(event.symbol, known_at);
+            }
+            if self.symbols.get(&event.symbol).is_some_and(|book| {
+                known_at < book.known_at
+                    || event.epoch < book.epoch
+                    || event.sequence <= book.sequence
+            }) {
+                // An exact replay of an older minute has no frontier effect.
+                return Ok(LiquidityApplyV1::Duplicate);
+            }
+        }
         let mut next = self.clone();
         let result = match apply_new(&mut next, event, known_at) {
             Err(FinancialErrorV1::DuplicateConflict) => {
@@ -114,6 +144,7 @@ impl LiquidityStateV1 {
                 }
             }
             LiquidityEventKindV1::Bar { open_at, .. }
+            | LiquidityEventKindV1::ModeledBarPathV1 { open_at, .. }
                 if !self
                     .bars
                     .contains_key(&(event.symbol, event.epoch, *open_at))
@@ -165,7 +196,7 @@ impl LiquidityStateV1 {
     }
 
     fn validate_event(&self, event: &LiquidityBookEventV1, known_at: i64) -> FinancialResult<()> {
-        let bar_model = self.spec.fidelity == LiquidityFidelityV1::BarConditional;
+        let bar_model = self.spec.fidelity.is_bar_model();
         match &event.kind {
             LiquidityEventKindV1::Snapshot { reset } => {
                 if bar_model && (!*reset || !event.levels.is_empty()) {
@@ -200,7 +231,7 @@ impl LiquidityStateV1 {
                 volume_lots,
                 open_at,
             } => {
-                if !bar_model {
+                if self.spec.fidelity != LiquidityFidelityV1::BarConditional {
                     return invalid("bar event requires BarConditional fidelity");
                 }
                 check_price(*price_ticks)?;
@@ -208,6 +239,27 @@ impl LiquidityStateV1 {
                     return invalid(
                         "bar requires nonnegative volume and close strictly after open",
                     );
+                }
+            }
+            LiquidityEventKindV1::ModeledBarPathV1 {
+                open_ticks,
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                volume_lots,
+                open_at,
+                ..
+            } => {
+                if self.spec.fidelity != LiquidityFidelityV1::ModeledBarPathV1 {
+                    return invalid("modeled bar path requires its declared fidelity");
+                }
+                if *low_ticks <= 0
+                    || *low_ticks > (*open_ticks).min(*close_ticks)
+                    || *high_ticks < (*open_ticks).max(*close_ticks)
+                    || *volume_lots < 0
+                    || *open_at >= known_at
+                {
+                    return invalid("modeled bar path OHLC/volume/clock envelope");
                 }
             }
             _ => {}
@@ -218,6 +270,7 @@ impl LiquidityStateV1 {
                 | LiquidityEventKindV1::Gap
                 | LiquidityEventKindV1::MarketHalt
                 | LiquidityEventKindV1::Bar { .. }
+                | LiquidityEventKindV1::ModeledBarPathV1 { .. }
         ) && !event.levels.is_empty()
         {
             return invalid("non-depth event must not carry depth updates");
@@ -282,7 +335,9 @@ impl LiquidityStateV1 {
             event.previous_sequence.is_none()
                 && matches!(
                     event.kind,
-                    LiquidityEventKindV1::Snapshot { .. } | LiquidityEventKindV1::Bar { .. }
+                    LiquidityEventKindV1::Snapshot { .. }
+                        | LiquidityEventKindV1::Bar { .. }
+                        | LiquidityEventKindV1::ModeledBarPathV1 { .. }
                 )
         };
         if !eligible || matches!(event.kind, LiquidityEventKindV1::Gap) {
@@ -379,6 +434,12 @@ impl LiquidityStateV1 {
                 price_ticks,
                 volume_lots,
                 open_at,
+            }
+            | LiquidityEventKindV1::ModeledBarPathV1 {
+                close_ticks: price_ticks,
+                volume_lots,
+                open_at,
+                ..
             } => {
                 let key = (event.symbol, event.epoch, *open_at);
                 let fact = BarFact {

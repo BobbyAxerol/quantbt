@@ -1,4 +1,4 @@
-"""Lower the bounded BAR1M cash-spot plan to the existing native order inputs."""
+"""Lower bounded BAR1M cash-spot observations to the existing native owner."""
 
 from dataclasses import dataclass, replace
 from decimal import Decimal, localcontext
@@ -12,7 +12,10 @@ from ..contracts.information import InformationKeyV1, InformationRevisionV1, Inf
 from ..contracts.minute_resolution import resolve_minute_data
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
-from ..core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionProfile
+from ..core.liquidity_execution import (
+    MODELED_BAR_PATH_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
+    LiquidityExecutionProfile, ModeledBarPathEventV1,
+)
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
 from .models import (AccountModelRef, BackendDecisionReason, BackendKind, DetailLevel, ExecutionPlan, MarketLayout,
@@ -50,21 +53,32 @@ def _grid_count(value, scale, quantum, name, *, minimum):
     return count.numerator
 
 
-def _event(row, layer, instrument, inputs, sequence):
+def _event(row, layer, instrument, inputs, sequence, *, path=None, corroboration_only=False):
     _check(row.clock_role == "execution_observation" and row.event_ns == row.known_ns == row.available_ns,
            "UNSUPPORTED_BAR_CLOSE_AVAILABILITY", "execution_minutes", "native matching requires an on-time trade close")
     received = row.event_ns + inputs.market_receipt_delay_ns
     _check(row.received_ns is None or row.received_ns == received,
            "BAR1M_RECEIPT_MISMATCH", "market_receipt_delay_ns", "declared delay differs from the source receipt")
     origin = inputs.clock_origin_ns
-    return LiquidityExecutionEvent(
-        event_id=sequence, source_id=1, source_sequence=sequence, kind="bar", symbol=instrument.symbol,
+    payload = row.payload
+    common = dict(
+        event_id=sequence, source_id=1, source_sequence=sequence, symbol=instrument.symbol,
         epoch=1, sequence=sequence, previous_sequence=sequence-1 if sequence > 1 else None,
         economic_at=row.event_ns-origin, available_at=row.available_ns-origin, received_at=received-origin,
-        bar_open_at=row.payload["open_ns"]-origin,
-        price_ticks=_grid_count(row.payload["close"], layer.price_scale, instrument.price_quantum, "close", minimum=1),
-        lots=_grid_count(row.payload["volume"], layer.quantity_scale, instrument.quantity_quantum, "volume", minimum=0),
+        bar_open_at=payload["open_ns"]-origin,
     )
+    close = _grid_count(payload["close"], layer.price_scale, instrument.price_quantum, "close", minimum=1)
+    volume = _grid_count(payload["volume"], layer.quantity_scale, instrument.quantity_quantum, "volume", minimum=0)
+    if path is not None:
+        ticks = {f"{name}_ticks": _grid_count(payload[name], layer.price_scale, instrument.price_quantum, name, minimum=1)
+                 for name in ("open", "high", "low")}
+        _check(all((instrument.lower_price_ticks is None or instrument.lower_price_ticks <= value)
+                   and (instrument.upper_price_ticks is None or value <= instrument.upper_price_ticks)
+                   for value in (close, *ticks.values())),
+               "BAR1M_PATH_PRICE_BAND", "execution_minutes", "modeled path prices must be on the instrument's fixed band")
+        return ModeledBarPathEventV1(**common, **ticks, path=path, close_ticks=close,
+                                    volume_lots=0 if corroboration_only else volume)
+    return LiquidityExecutionEvent(**common, kind="bar", price_ticks=close, lots=volume)
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,6 +104,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     request.validate_components()
     component = request.financial
     orders = component.order_bundle
+    path = getattr(inputs, "modeled_path", None)
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
            and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
@@ -107,10 +122,19 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            and orders.initial_risk is None and orders.risk_observation_plan is None
            and orders.package_bundle is None and orders.algorithm_bundle is None and orders.business_response_plan is None,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
-    _check(all(account == component.accounts[0] and currency == instrument.quote
+    available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
+    _check(all(account == component.accounts[0] and currency in available_assets
                and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
                for account, currency, amounts in component.opening_balances),
-           "UNSUPPORTED_BAR1M_SCOPE", "opening_balances", "this synthetic cell starts flat with available quote cash")
+           "UNSUPPORTED_BAR1M_SCOPE", "opening_balances", "cash spot requires available opening balances without holds or debts")
+    if path is not None:
+        _check(all(currency.principal_limit == 0 for currency in component.currencies),
+               "UNSUPPORTED_BAR1M_SCOPE", "currencies", "modeled cash-spot path forbids borrowing")
+        _check(not orders.fee_profiles, "UNSUPPORTED_BAR1M_SCOPE", "fee_profiles",
+               "modeled paths use the instrument's static fee terms")
+        _check(inputs.market_receipt_delay_ns > 0 and orders.profile.feedback_latency_ns > 0,
+               "BAR1M_MODELED_PATH_FEEDBACK", "market_receipt_delay_ns",
+               "modeled paths require positive market receipt and native feedback delays")
 
     parent_end = inputs.parent_interval.end_ns
     resolution = resolve_minute_data(inputs.parent_source, inputs.parent_minutes,
@@ -129,8 +153,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         role="trade_price", parent=execution, known_at_ns=execution.end_ns)
     market_basis = _layer(market_manifest, closes[0], inputs, allow_legacy_assets=False)
     # The contiguous UTC grid fixes the source sequence of every admitted prefix.
-    events = (_event(prior, prior_basis, instrument, inputs, 1), *(
-        _event(close, market_basis, instrument, inputs, sequence)
+    events = (_event(prior, prior_basis, instrument, inputs, 1, path=path, corroboration_only=path is not None), *(
+        _event(close, market_basis, instrument, inputs, sequence, path=path)
         for sequence, close in enumerate(closes, start=2)
     ))
 
@@ -162,8 +186,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         parent.event_ns-origin, parent.effective_from_ns-origin, parent.effective_to_ns-origin,
         parent.known_ns-origin, parent.available_ns-origin, parent_clock, observation=parent.observation),), parent_identity)
 
+    fidelity = MODELED_BAR_PATH_CAPABILITY if path is not None else "bar_conditional"
     liquidity = LiquidityExecutionBundle(profile=LiquidityExecutionProfile(revision=1, model_id=1,
-        fidelity="bar_conditional", maximum_age_ns=MINUTE_NS, participation_ppm=inputs.participation_ppm),
+        fidelity=fidelity, maximum_age_ns=MINUTE_NS, participation_ppm=inputs.participation_ppm),
         events=events)
     lowered = replace(component, order_bundle=replace(orders, liquidity_bundle=liquidity,
         decision_times=tuple(sorted(set(orders.decision_times) | {parent_clock}))))
@@ -180,7 +205,12 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         parent_price_basis=parent_basis_ref, parent_information_fingerprint=view.fingerprint,
         participation_ppm=inputs.participation_ppm, feedback_policy=feedback_policy,
         price_kind="TRADE_CLOSE", ancillary_market_roles="UNUSED_IN_CASH_SPOT_CLOSE_CELL")
-    if explicit_interval is not None:
+    if path is not None:
+        provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
+                          scope="EXECUTION_CASH_SPOT_MODELED_PATH", clock_model="MODELED_PATH_AT_CLOSE",
+                          price_kind="TRADE_OHLC_MODELED_PATH", intraminute_path=path,
+                          prior_corroboration_capacity="ZERO")
+    elif explicit_interval is not None:
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")
     plan = ExecutionPlan(CONTRACT, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,

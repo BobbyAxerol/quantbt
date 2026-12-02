@@ -71,7 +71,8 @@ impl CarrySessionV1 {
             && matches!(
                 &source.action,
                 CarryActionV1::Order(OrderActionV1::Liquidity(LiquidityBookEventV1 {
-                    kind: LiquidityEventKindV1::Bar { .. },
+                    kind: LiquidityEventKindV1::Bar { .. }
+                        | LiquidityEventKindV1::ModeledBarPathV1 { .. },
                     ..
                 }))
             )
@@ -291,7 +292,7 @@ impl CarrySessionV1 {
             || state
                 .liquidity
                 .as_ref()
-                .is_none_or(|book| book.spec().fidelity != LiquidityFidelityV1::BarConditional)
+                .is_none_or(|book| !book.spec().fidelity.is_bar_model())
         {
             return Ok((publication, false));
         }

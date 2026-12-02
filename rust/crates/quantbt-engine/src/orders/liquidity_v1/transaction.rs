@@ -1,3 +1,4 @@
+use super::book::check_debit;
 use super::*;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -33,6 +34,47 @@ impl LiquidityStateV1 {
         for debit in debits {
             after.consume_at(*debit, known_at)?;
         }
+        Ok(LiquidityConsumptionPlanV1 {
+            before: self.clone(),
+            after,
+            debits: debits.to_vec(),
+            known_at,
+        })
+    }
+
+    /// Stage debits for the exact active source minute. The matcher owns the
+    /// crossing/eligibility proof, and both sides debit the one bar capacity.
+    pub(crate) fn preview_modeled_bar_path_consumption(
+        &self,
+        debits: &[LiquidityConsumptionV1],
+        symbol: u32,
+        epoch: u64,
+        sequence: u64,
+        known_at: i64,
+    ) -> FinancialResult<LiquidityConsumptionPlanV1> {
+        let (bar, low, high) = self.modeled_bar_path(symbol, epoch, sequence, known_at)?;
+        let mut remaining = bar
+            .capacity
+            .checked_sub(bar.consumed)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let mut after = self.clone();
+        for debit in debits.iter().copied() {
+            check_debit(debit)?;
+            if debit.symbol != symbol || !(low..=high).contains(&debit.price_ticks) {
+                return invalid("modeled bar path debit outside source symbol or price range");
+            }
+            if debit.lots > remaining {
+                return invalid("liquidity consumption exceeds accessible capacity");
+            }
+            remaining -= debit.lots;
+            after.record_consumption(debit.lots)?;
+        }
+        after
+            .symbols
+            .get_mut(&symbol)
+            .and_then(|book| book.bar.as_mut())
+            .expect("validated active bar")
+            .consumed = bar.capacity - remaining;
         Ok(LiquidityConsumptionPlanV1 {
             before: self.clone(),
             after,
