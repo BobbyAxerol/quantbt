@@ -77060,3 +77060,19 @@ Budget một worker, 180 giây, 2 GiB RSS, 128 MiB scratch,
 2 MiB retained mới và 5 GiB dự phòng. Cleanup rehash 835
 pin, thu hồi 30.040.064 byte và 2 inode.
 [Receipt RC10](../docs/upgrades/q121-16/convergence-current-rc10-composition-receipt.json)
+
+
+#### D · OMA package contention và risk recovery trên A090
+
+A102 đạt 31 ca chưa có trong A088 trên mỗi bản cài. Trace
+package và risk khớp byte với oracle gốc. Hai lần hủy giữ
+clock `9/12` và `14/17 ns`, depth đóng 4/10 lot. Hai ca
+đối chứng zero-depth và thiếu nguồn giữ sổ. Haircut giữ
+principal 600 và deficit 152,5. PAK-06/08, INT-08 và LIQ-06
+có bổ sung theo phạm vi mô phỏng. 23 ID authority giữ
+owner và closing test ở mục B.
+
+Budget một worker, 120 giây mỗi lệnh, 480 giây tổng,
+2 GiB RSS, 96 MiB scratch và 5 GiB dự phòng. Cleanup
+kiểm 1.851 hash và thu hồi 106.496 byte, 27 inode.
+[Biên nhận A102](../docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json)

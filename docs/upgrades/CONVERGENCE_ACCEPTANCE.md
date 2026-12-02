@@ -907,6 +907,27 @@ Cổng RC10 đạt theo phạm vi checkpoint Rust này. Public
 resume, R07 rộng và 16.7–16.8 giữ các điều kiện riêng.
 [Receipt A099 và A103](q121-16/convergence-current-rc10-composition-receipt.json)
 
+### OMA package dùng chung tiền và phục hồi rủi ro mô phỏng
+
+A102 đạt 31/31 ID trên mỗi bản cài. Gồm 9 ca contention,
+9 ca risk actions và 13 ca recovery. A088 đã chạy 21 ID
+Grid và bracket của bộ gốc. Hai trace package/risk trên
+mỗi vai trò khớp byte với oracle đã ghim.
+
+Package giữ nguyên chặn trần tiền nội bộ và mở phần reserve
+đúng lúc hủy có hiệu lực. Recovery giữ các cặp effect/receipt
+`9/12` và `14/17 ns`, free margin `10, −100, −20, −20, 10`.
+Giới hạn depth chỉ đóng 4/10 lot. Ca zero-depth và ca thiếu
+nguồn giữ vị thế và phí. Ca haircut ghi principal 600 và
+deficit 152,5 theo hai trường độc lập.
+
+Sáu lệnh chạy 30,01 giây, đỉnh 218.660 KiB RSS. Cleanup
+kiểm 1.851 hash, thu hồi 106.496 byte và 27 inode. Bằng chứng
+áp dụng cho phần modeled của PAK-06/08, INT-08 và LIQ-06.
+Firm quote, finality, settlement và các quyền ngoài profile vẫn
+theo 23 ID của sổ OMA.
+[Biên nhận OMA A102](oma/convergence-modeled-package-risk-recovery-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
