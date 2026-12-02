@@ -78615,3 +78615,25 @@ Giữ bốn packet tổng 4.326.548 byte, tám biên nhận nghiệp vụ,
 hash và scope từng profile. Cổng CI chờ exit A–D áp dụng,
 trong đó hồ sơ authority RI INT-02 còn 0/4.
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a175)
+
+#### D · A176 · Rollback checkpoint paid-expiry từ A151 sang A090
+
+Trên source `104eb37` / tree `1b3c298`, bốn lần xuất trên A151
+và bốn lần phục hồi trong tiến trình A090 riêng đều đạt. Hai ca
+A160B dùng packet `/148` đã ghim, giữ caller state 1 MiB và export
+ở generation 1. A090 đọc đúng digest từng file và chỉ nối suffix
+terminal tới 37. Hai wheel A151 tạo cùng bytes theo từng ca.
+
+Terminal khớp A093/A160B về cash, position, claim revision, FX và
+client clock. PnL 62 ở unopened-hedged và 78 ở reopened-same-side.
+Writer ghi zero fill mới, mỗi reader ghi hai fill sau checkpoint.
+Kiểm oracle terminal có zero settlement lặp và zero open reserve.
+Giữ lần kiểm đầu so fixture với sai mốc source, sau đó ghim đúng
+checkout thực chạy A160B trước khi mở archive.
+[Biên nhận A176](../docs/upgrades/q121-16/convergence-a176-paid-expiry-a151-rollback.json)
+
+Bốn cleanup thu hồi 174.764.032 byte và 3.668 inode. Bốn checkpoint
+giữ tổng 4.358.060 byte, raw và hash được kiểm lại. Scope theo
+W05/ACC-05 của đúng hai profile recorded V6. INT-02 còn 0/4 hồ sơ
+hợp lệ. Gate E chờ exit A–D áp dụng và duyệt exact SHA/tree riêng.
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a176)

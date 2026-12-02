@@ -541,6 +541,34 @@ và các điều kiện owner theo scope giữ trạng thái trên dossier.
 [A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
 [Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
 
+#### Tiến độ Goal B6 · A176
+
+A176 chốt chiều rollback W05 của hai ca recorded V6 paid-expiry
+`unopened-hedged` và `reopened-same-side` đã đăng ký ở A160B.
+Checkpoint source là `104eb37c3d370bcf28d34e397d8c95318b222d4b`,
+tree `1b3c298290c595d394e922d84ca5380323f63099`.
+Bốn writer A151 xuất checkpoint generation 1 với đúng 1 MiB caller
+state. Bốn tiến trình A090 đọc chính các file vừa xuất và chỉ append
+terminal tới horizon 37. Hai wheel A151 xuất bytes giống nhau theo
+từng ca. Tám tiến trình đều đạt.
+[Biên nhận A176](../docs/upgrades/q121-16/convergence-a176-paid-expiry-a151-rollback.json)
+
+Mỗi reader ghi hai fill ở suffix cuối. PnL `62` và `78` cho hai ca,
+cash, claim, FX, client clock, book và positions khớp oracle A093/A160B.
+Không có `PositionSettlement` lặp hoặc reserve còn mở. Lượt này chạy
+85,829 giây với một worker, bốn site tuần tự. Host cleanup thu hồi
+174.764.032 byte và 3.668 inode. Giữ bốn packet tổng 4.358.060 byte,
+kết quả và lỗi preflight trước khi ghim đúng checkout A160B cho fixture.
+[A160B](../docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json)
+
+Chứng cứ `/148 → A151` và `A151 → A090` theo đúng hai ca được ghép
+vào W05/ACC-05. A175 giữ ca nợ ngoại tệ theo mô hình riêng. Hồ sơ RI
+INT-02 vẫn có 0/4 nguồn hợp lệ. Scope thực tế, các exit A–D và duyệt
+Gate E theo dossier hiện hành.
+[A175](../docs/upgrades/q121-16/convergence-a175-foreign-debt-a151-rollback.json) ·
+[A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
+[Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

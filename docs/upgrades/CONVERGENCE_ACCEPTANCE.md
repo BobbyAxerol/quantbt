@@ -2484,3 +2484,22 @@ The four exported packets remain sealed. This result adds the
 A151 → A090 rollback direction to W05 for these two exact profiles.
 Current A–D and source-authority limits remain with the A172 dossier.
 [A172](convergence-a172-pre-ci-dossier.json)
+
+
+### A176 · Rollback of the exact A151 paid-expiry exports
+
+A176 joins the two registered /148 paid-expiry cases to W05/ACC-05
+on the A151 → A090 direction. Four A151 writer processes exported
+the generation-one checkpoints with the original caller state.
+Four independent predecessor readers consumed the matching new bytes
+and appended the recorded terminal suffix through 37. Direct and
+rebuilt produce byte-identical exports for each case.
+
+Terminal book, positions, FX, claims, clocks, net PnL and cash match
+A093/A160B for both modeled cases. Each reader records two suffix
+fills and checks zero duplicate position settlements and zero
+remaining reservation resources. The initial dependency preflight
+failure and its corrected pin are retained. Four host cleanups
+recovered 174,764,032 bytes and 3,668 inodes. Source authority and
+the separate hosted approval remain open.
+[A176](q121-16/convergence-a176-paid-expiry-a151-rollback.json)
