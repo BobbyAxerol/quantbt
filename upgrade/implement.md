@@ -76244,7 +76244,7 @@ phát hành của mình. [Mục E của Goal](QUANTBT_THREE_TRACK_CONVERGENCE_GO
 `integration/q121-ri-oma-convergence`. Ứng viên kỹ thuật `409cb22`
 giữ cùng source runtime và đầu vào build với cặp đã build sạch trên
 `75f1fba`. Hai core wheel giống từng byte. Cả hai consumer xác minh
-ABI 0.4, core ABI 0.5, provenance và ELF đã ghim.
+Native Event API 0.4, core ABI 0.5, provenance và ELF đã ghim.
 
 Q121 đã có các đối chứng T03/E121-03, T40, CAU-04, ACC-04, A121-17,
 HDA-03/05/06 và LEG-05/06/09 trong phạm vi fixture. RI khớp đúng 501
@@ -77361,3 +77361,13 @@ với lỗi và migration được giữ. Hành động release giữ gate riên
 Đọc lại tĩnh, giữ nguyên số 29 signoff và 23 dòng authority.
 [Cổng E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) ·
 [Biên nhận RI/OMA](../docs/upgrades/convergence-ri-oma-technical-attachments.json)
+
+#### D · Review độc lập artifact A090 và roster A116
+
+Hai reviewer đọc lại package, installed members, vết source,
+A110, A071/A089 và A116 trên `bb16131`, tree `b47af2f`.
+Xác minh Native Event API 0.4 và core ABI 0.5 riêng. A116
+khớp đúng 115 ID mỗi vai trò và mọi hash trong archive.
+Review giữ scope kỹ thuật local và không chạy workload mới.
+Owner gates, R05, CI và release theo điều kiện riêng.
+[Biên nhận review](../docs/upgrades/convergence-independent-local-review.json)

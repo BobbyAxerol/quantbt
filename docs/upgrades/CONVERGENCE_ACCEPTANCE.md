@@ -759,7 +759,7 @@ hoàn đúng 1.000 quote tại `+4 ns`; client nhận `Canceled` tại
 | A084 · Decoder | Từ chối tám packet đã tính lại checksum với failure ID, frontier, trạng thái poison/uncertain hoặc node feedback sai. Packet gốc giữ ledger và trả lỗi đúng tại công bố. |
 | A093 · Checkpoint đóng băng | Chạy lại 13 lệnh trên đúng ELF A090. Mỗi bản cài đọc đủ 16 packet Q121 `/141–148` và một packet OMA seeded. Sdist-built đọc thêm packet slot mới và từ chối root cũ theo lỗi đã ghim. Bốn ca rollback `/147` giữ bằng chứng đúng cặp tiền nhiệm. |
 | A088 · Hồi quy | 2.264 ID khớp trên source, direct và sdist-built, cùng ELF CPython 3.12. Mỗi vai trò chạy lại đủ 68 ID từ roster durable trước đó. |
-| A090 · Rust và package | Rustfmt và Clippy strict đạt. Rust có 1.858 ca đạt, 12 ignored. Native build offline; hai vai trò core cài cùng ELF và xác minh ABI 0.4. A092 đạt chín kiểm tra source/API tại local. |
+| A090 · Rust và package | Rustfmt và Clippy strict đạt. Rust có 1.858 ca đạt, 12 ignored. Native build offline. Hai vai trò core cài cùng ELF và xác minh Native Event API 0.4, core ABI 0.5. A092 đạt chín kiểm tra source/API tại local. |
 
 A069 đạt ở modeled BAR với hai policy đã khai báo. Riêng full BAR1M,
 producer/intraminute, venue exact, Original, representative WFO,
@@ -1246,6 +1246,18 @@ ancestry A090 và A110 đạt 12 ca trên mỗi wheel. Nhóm 10
 vẫn cần signed cash, membership, cutoff và quyết định của
 owner. Sổ giữ 29 signoff RI và 23 dòng authority OMA mở.
 [Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json)
+
+### Review độc lập của bằng chứng kỹ thuật local
+
+Hai reviewer kiểm trên checkout `bb16131`, tree `b47af2f`,
+với runtime `74afa05`. Đã đọc lại hash của hai core wheel,
+sdist, native wheel, ELF và danh mục cài đặt. API native 0.4
+và core ABI 0.5 khớp trên hai vai trò. A116 khớp đủ 115 ID,
+36 đầu vào và 65 tệp giữ lại. A110 đạt 12 ca mỗi vai trò.
+A071/A089 khớp warm/cold, gồm ledger đã commit và lỗi
+công bố đúng clock. Các commit kế tiếp chỉ cập nhật hồ sơ.
+Authority của venue, Original, signed cash và CI giữ gate riêng.
+[Biên nhận review độc lập](convergence-independent-local-review.json)
 
 ### Quyết định của owner trước CI
 
