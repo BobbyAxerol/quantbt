@@ -1416,6 +1416,23 @@ với comparator có WorkCapture hoặc disposition có chữ
 ký theo guide. Ngoại lệ local hiện có giữ điều kiện.
 [Biên nhận intake R05](q121-16/convergence-r05-comparator-admission.json)
 
+A126 đối chiếu ba bộ lịch sử, mỗi bộ 84 mẫu. Bộ cuối
+khớp từng raw sample với 18 protocol và roster thứ tự.
+N04 gốc thiếu callback, fill và command thực đo. Hai bộ
+tiếp theo ghi sáu bộ đếm `UNAVAILABLE`. Số 0 khi prepared
+policy tắt chỉ thuộc đường prepared/retention. Mỗi mẫu
+vẫn có 60 fallback row trong 11 batch. Hai cold witness
+cũ hữu ích cho successful-start và final account trong
+scope riêng, còn scalar scoring và work lỗi/dở chưa đo.
+
+Phản ví dụ reducer tổng quát cho thấy thay số account
+start hoặc scored bar vẫn giữ `work_qualified`. Bộ giảm
+Mode 1 của lần chạy lịch sử giữ `INCONCLUSIVE`. Ghi kết
+luận `INCONCLUSIVE_BENCHMARK` theo guide. Cổng performance
+cần comparator capture-capable đã đăng ký hoặc disposition
+có chữ ký. Lượt đọc lại có zero tài khoản và optimizer.
+[Biên nhận A126](q121-16/convergence-a126-r05-cold-readback.json)
+
 ### Bằng chứng kỹ thuật dùng chung giữa RI và OMA
 
 A115 đính hai ca cap và restore slot cho `RI:ALC-05` cùng

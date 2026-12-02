@@ -77736,3 +77736,21 @@ cần chốt shared edit rồi chạy public matching/ledger
 và warm/cold trên hai core wheel mới. Full BAR1M còn mở.
 [Biên nhận A125/A125B](../docs/upgrades/oma/convergence-a125-c11-source-input.json) ·
 [Scope tiếp theo](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)
+
+#### D · A126 đọc lại actual-work R05 Mode 1
+
+Ba bộ lịch sử cùng có 84 mẫu, đọc lại 364 hash.
+Bộ cuối khớp 84 sample với 18 protocol và thứ tự
+đã niêm phong. B0/ENTRY không có whole-work ledger.
+Hai cặp latency lịch sử đạt, work vẫn INCONCLUSIVE.
+Số 0 prepared khi off giữ scope bộ đếm prepared.
+
+Phản ví dụ thuần cho reducer tổng quát có unequal
+starts/score và missing start. Giữ bộ giảm Mode 1
+chặt hơn cho comparator tương lai. Kết luận R05
+INCONCLUSIVE_BENCHMARK. Giao Q121 performance owner
+và custodian chốt comparator cùng workload hoặc
+disposition được guide cho phép. Zero tài khoản,
+optimizer và CI. Không tạo scratch, giữ 131.072 byte
+trước viết receipt cleanup. Không thu hồi thêm.
+[Biên nhận A126](../docs/upgrades/q121-16/convergence-a126-r05-cold-readback.json)
