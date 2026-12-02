@@ -45,11 +45,13 @@ def _seal_group(raw, population, result_id, contract):
 
 def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
     """Seal existing reporting-owner groups against the exact retained APF account."""
+    from quantbt.backends.financial_replay_adapter import NativeFinancialReplayResult
     from quantbt.core.results import BacktestResultV2
     from quantbt.metrics.reporting.completed_outcomes import completed_outcome_metrics
     from quantbt.metrics.reporting.request import ReportingRequest
 
-    if type(result) is not BacktestResultV2 or type(bundle) is not EvidenceBundle or type(reporting) is not ReportingRequest:
+    if (type(result) not in (BacktestResultV2, NativeFinancialReplayResult)
+            or type(bundle) is not EvidenceBundle or type(reporting) is not ReportingRequest):
         raise TypeError("typed completed result, APF bundle and ReportingRequest required")
     if reporting.ledger is not None or reporting.ledger_contracts:
         raise EvidenceError("original closed populations are read only through the completed outcome owner")
@@ -61,6 +63,18 @@ def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
             or meta["scope"]["kind"] != "ACCOUNT" or meta["economics"]["flow_contract"] != "ATTESTED_NONE"
             or tables.get("cashflows")):
         raise EvidenceError("exact completed no-flow account and publication clock required")
+    if type(result) is NativeFinancialReplayResult:
+        from .quick_native_cash import native_cash_matches, native_closed_action
+
+        action, retention = native_closed_action(result, manifest=meta, points=tables["economic_path"],
+                                                  reporting=reporting)
+        result_id = reporting.result_identity
+        group = _seal_group(action, "closed_action", result_id, action["contract"])
+        group["original_native_cash"] = retention
+        if not native_cash_matches(group, meta):
+            raise EvidenceError("owned-spot cash population differs from the reviewed roster or cutoff")
+        return Record.of(dict(schema=_SCHEMA, binding=binding, ready_ns=ready_ns, result_identity=result_id,
+                              groups={"closed_action": group}))
     contract = reporting.account
     if (contract.scope, contract.currency, contract.baseline_time_ns, contract.scope_end_ns, contract.baseline_equity) != (
             "full", binding["currency"], binding["start_ns"], binding["end_ns"], float(result.initial_capital)):
@@ -82,7 +96,7 @@ def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
     return Record.of(dict(schema=_SCHEMA, binding=binding, ready_ns=ready_ns, result_identity=result_id, groups=groups))
 
 
-def _group(source, unit):
+def _group(source, unit, manifest):
     row = source["groups"].get(unit)
     if row is None:
         return dict(status="missing_evidence", reason="ORIGINAL_POPULATION_NOT_RETAINED")
@@ -108,6 +122,15 @@ def _group(source, unit):
                    or metric.coverage.result_identity != source["result_identity"]
                    or metric.contract_identity != row.get("contract_identity") for metric in typed)):
         return invalid
+    if unit == "closed_action":
+        from quantbt.core.financial_action_partition import OWNED_SPOT_CASH_RULE_V1
+
+        if ("original_native_cash" in row
+                or manifest["economics"]["execution_profile"] == OWNED_SPOT_CASH_RULE_V1):
+            from .quick_native_cash import native_cash_matches
+
+            if not native_cash_matches(row, manifest):
+                return invalid
     return dict(status="compute_from_existing", reason=None, metric_group=row)
 
 
@@ -137,7 +160,9 @@ def qualify_population_inventory(service, qualification, bundle, *, catalog, ref
     if reason is None and (result["binding"].get("economics_profile") is not None
                            or plan.reporting_currency != source["binding"]["currency"]):
         status, reason = "unsupported_tuple", "ORIGINAL_REPORTING_REQUIRES_NATIVE_NO_FLOW_SCOPE"
-    groups = {row["output"]: (dict(status=status, reason=reason) if reason else _group(source, _OUTPUTS[row["output"]]))
+    manifest = bundle.manifest.record.data
+    groups = {row["output"]: (dict(status=status, reason=reason) if reason else
+                              _group(source, _OUTPUTS[row["output"]], manifest))
               for row in wanted}
     for row in wanted:
         disposition = groups[row["output"]]

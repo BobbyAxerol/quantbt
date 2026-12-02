@@ -76321,3 +76321,63 @@ hash ELF vẫn khớp. Giữ raw receipts, wheel, sdist và lỗi, kiểm active
 paths rồi ghi cleanup. Reviewer kiểm độc lập binding và output trên
 exact ứng viên. Owner RI/APF giữ signed Original và quyền archive
 theo gate. [Checklist Goal mục D](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#d--nghiệm-thu-chung-trên-đúng-sha-và-artifact-cuối)
+
+**PASS_SCOPED ở kiểm thử và review.** RI Quick đã nhận group
+`REPORT_CLOSED_ACTION` từ kết quả native spot V4. Giữ hai member ở
+cả năm cutoff. Package 92 khớp ở 21. Quick nhận fill và số tiền
+`−22` ở 24. Phí đã posting và phí phân bổ khi đóng có nhãn riêng.
+Các ca cash-cap, sai binding, báo cáo đến muộn và archive đổi bytes
+được kiểm bằng owner output. Review độc lập phát hiện việc public
+số cash vật lý quá sớm ở lượt đầu. Lượt sau chỉ giữ fill đã nhận và
+dấu tiền của member đã đóng. Hai lần chạy giữ kết quả, kể cả lỗi
+collection của wrapper source ở lượt đầu.
+
+Lượt `attempt-008` dựng core direct và từ sdist giống byte với
+843 thành phần, rồi cài mới với native ELF đã ghim. Có 113 ca khớp
+đúng ID mỗi vai trò source, direct và rebuilt, gồm 7 ca mới. Review
+độc lập xác nhận scope mô phỏng trên đúng ba source hash. Cleanup
+của lượt đầu đã thu hồi 137.105.408 byte. Lượt cuối giữ consumer
+cho phép thử Q121 bên dưới và thu hồi sau khi consumer ngừng dùng.
+Owner RI/APF giữ signed Original, scope valuation rộng và các
+signoff theo quyền gốc.
+[Hợp đồng Quick](../docs/diagnostics/RI_QUICK_PREFLIGHT.md#original-reporting-populations)
+
+#### D · Q121 R07/RC12, tài nguyên của public intrabar audit
+
+**RUNNING.** Q121 giữ owner của audit journal native và kết quả
+thoát khỏi endpoint. Lần kiểm đối chiếu field `action_id` của direct
+intrabar audit trên artifact hội tụ với ba fixture đã duyệt
+terminal, protection và liquidation. Ghim literal amounts,
+events/fills/fees và native identity. Trình tự đã định là protection,
+liquidation, terminal với lỗi adapter sau native, rồi terminal recovery
+độc lập. Giữ toàn bộ journal thoát khỏi request, clear owner cache,
+đối chiếu bytes và kiểm weak refs, RSS và file descriptors. Hai wheel
+role phải xác minh bằng artifact hash, RECORD, import origin và ELF.
+Một role thực thi nếu wheel bằng từng byte và cả hai role đã đọc
+đúng inputs. Exit của phép thử là vòng đời hữu hạn này. Plateau 144
+chu kỳ, representative workload, R05 và toàn bộ Q121-16.7/16.8 tiếp
+tục theo cổng riêng.
+[Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[RC07/RC12 và điều kiện đóng](../docs/upgrades/q121-16/REQUIRED_WORK_CERTIFICATE_REPORT.md#resource-and-r05-disposition)
+
+**Budget.** Một runtime worker chạy sau RI, 120 giây, 512 MiB RSS,
+16 MiB scratch và 16 MiB bằng chứng, 5 GiB free và 10.000 inodes
+dự phòng. Dùng hai consumer của lượt RI ở chế độ đọc. Inventory của
+`.maturin/convergence-acceptance/attempt-007/` giữ lỗi adapter
+chủ động, kết quả recovery và checksum hai vai trò.
+
+**PASS_SCOPED.** Bốn account native đã chạy, gồm ba kết quả trả qua
+endpoint và một lỗi adapter chủ động sau khi native hoàn tất.
+Kết quả NAV terminal/protection/liquidation lần lượt là
+998,4375 / 993,4765625 / 0. Tám weak refs và cache owner được giải
+phóng, cache từ 460 về 0 byte, file descriptors giữ nguyên. Output
+đã tách khỏi owner còn cùng bytes sau từng account và lần clear.
+Thời gian 4,91 giây với đỉnh RSS 191.068 KiB theo `time`. Kết quả
+đủ cho RC07 audit hữu hạn và dependency RC12 tương ứng. Q121 giữ
+plateau 144 chu kỳ, toàn bộ R07, performance và 16.7–16.8 ở scope
+đã đăng ký.
+
+**Cleanup.** Lượt đọc host 171 tiến trình xác nhận cả bốn thư mục
+scratch đã ngừng dùng. Đã đối chiếu 2.593 file cần giữ mỗi lượt,
+thu hồi 20.480 byte và 5 inodes. Giữ lần dừng của cleanup trong
+sandbox với phạm vi nhìn 4 tiến trình.

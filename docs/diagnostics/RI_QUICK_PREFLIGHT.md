@@ -103,6 +103,24 @@ certifies its reporting population. Recovery analysis still requires its own
 eligible action and valuation evidence. The inventory supports descriptive
 preflight at its registered cutoff. [Phase evidence](../../upgrade/implement.md#ri-follow-on-p01-populations)
 
+An audited, complete `NativeFinancialReplayResult` can supply the closed
+action group for the V4 owned native spot cash profile. Provide a reviewed
+no-flow bundle for one physical account with its exact opening and closing NAV
+marks, account, currency and original result revision. The action owner supplies
+the predeclared package roster, completion receipts, signed integer cash amounts
+and native currency quantum. Pending and rejected packages stay in the roster.
+Signed closed-action cash becomes available at the original receipt cutoff.
+The inventory distinguishes audited posted fees from fees allocated to closed
+actions. Posted fees and pending obligation identifiers are diagnostic ledger
+facts. The delivered-fill roster uses the client receipt clock. The same
+inventory and cutoff apply to the registered archive.
+
+This profile only provides `REPORT_CLOSED_ACTION`. Its archive grant binds the
+exact bytes, role and clocks approved by the custodian. A grant for a different
+artifact requires a new custody decision. Use only the reviewed archive digest
+when asking Quick to reproduce this evidence. All reads operate on the retained
+result and archive. [Qualification scope](../upgrades/CONVERGENCE_ACCEPTANCE.md)
+
 ## Mechanism evidence
 
 Request any of the following output IDs to inventory evidence on the same
