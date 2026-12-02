@@ -76839,3 +76839,26 @@ ký, có đối chiếu độc lập và cleanup receipt. Một worker, ngân s�
 được thay thế giữ riêng theo biên nhận.
 [Biên nhận scope và tương thích checkpoint](../docs/upgrades/convergence-bar-publication-receipt.json) ·
 [Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+#### D · Declared BAR feedback và đối chiếu hẹp ba nhánh
+
+Mục tiêu là kiểm phản hồi do engine mô phỏng sau hiệu lực gốc khi BAR
+còn riêng tư, cùng các đường kế thừa chịu ảnh hưởng. Dùng cặp A060
+`9015f88` và tree `0862597`, hai vai trò cài đặt. Handoff nguồn là
+Q121 `95d4679`, RI `3000958` và OMA `26aaa56`.
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md)
+
+| Owner và gate | Phạm vi đã kiểm | Điều kiện còn mở |
+| --- | --- | --- |
+| OMA và native order | A061 giữ rejection đến `+20 ns` trên cả hai chính sách, hiệu lực native `+4 ns`, cùng cash, fill, NAV. A062 mở lại bốn packet hợp lệ trước hiệu lực và bốn packet mới, từ chối tám packet chứa phản hồi công bố sớm. | A064 tái hiện lỗi chụp packet lần hai sau migration. A069 tái hiện lỗi terminal `+4 ns` khi authored cancel mâu thuẫn với lệnh đã khớp hết. Theo quyết định của owner về ledger và lỗi terminal trước khi sửa nhánh này. |
+| Q121 và APF | A063 chạy 45 selector trên tám issue, đạt 105 ca mỗi vai trò. A067 kiểm sáu selector Carry retention và ví dụ APF/U08, đạt 10 ca mỗi vai trò. | Giữ phạm vi fixture đã đăng ký. W01–W04, P3 và 16.7–16.8 tiếp tục theo các clause còn thiếu. R05 vẫn `INCONCLUSIVE` vì legacy comparator thiếu bộ đếm cùng work. |
+| RI và custody | A065 kiểm 12 Dynamic Grid, một ca late correction qua hai checkpoint và năm cutoff V11-16 trong từng vai trò cài đặt. Ba ca archive source được tách tiến trình. | Giữ 29 signoff theo sổ, Original, signed cash/FX, membership và đường dossier/CLI. RI-F giữ gate first-look riêng. |
+| Hội tụ | Rustfmt, Clippy strict, 1.857 Rust và ABI 0.4 ở CPython 3.12 đạt. Direct tách nhóm đủ 2.264 ca. | Hai lượt nguyên khối có deadline và không có JUnit. Rebuilt và các thay đổi tiếp theo phải đối chiếu artifact cuối trước khi trình E. |
+
+Giữ raw của A059, A064, A068 và A069 theo đúng trạng thái. Các lượt
+dùng một worker đo, 5 GiB và 10.000 inode dự phòng. Giữ hai bản cài
+A060 vì còn tham chiếu kiểm chứng, dọn các scratch độc lập đã xác minh.
+[Biên nhận 31 hash](../docs/upgrades/convergence-declared-bar-response-receipt.json) ·
+[Điều kiện trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

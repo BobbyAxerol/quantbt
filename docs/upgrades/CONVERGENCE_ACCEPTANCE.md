@@ -673,6 +673,28 @@ A051 thu hồi 98.000.896 byte quan sát được từ staging của hai vai tr�
 
 [Biên nhận theo SHA và cleanup](convergence-bar-publication-receipt.json)
 
+### Phản hồi BAR khai báo và nghiệm thu trên 9015f88
+
+A061 giữ phản hồi từ chối hủy ở client đến `close + 20 ns` cho cả
+`SEQUENTIAL_FEEDBACK` và `SEALED_BATCH_FEEDBACK`. Cả hai tape giữ hiệu lực
+native tại `+4 ns`, clock nhận khai báo tại `+5 ns` và cùng NAV 20.000 như
+oracle A059. Số fill, reserve, cash và thứ tự công bố đều được đối chiếu.
+A062 mở lại bốn packet A051 trước hiệu lực và bốn packet A060 có phản hồi
+đang chờ, đồng thời từ chối tám packet A051 đã ghi phản hồi sớm.
+
+| Phạm vi | Bằng chứng trên artifact A060 | Điều kiện còn mở |
+| --- | --- | --- |
+| Q121 W04 và W03/P3 | Hai vai trò đạt 105 ca danh sách tám issue và 10 ca Carry score/compact/audit cùng ví dụ APF/U08. | 16.7–16.8 cần đối chiếu các clause còn lại với artifact cuối. R05 giữ `INCONCLUSIVE` theo ngoại lệ local có điều kiện vì comparator còn thiếu bộ đếm công việc thực thi. |
+| RI V11-16 và archive | Hai vai trò đủ năm cutoff, 12 Dynamic Grid và một ca correction qua hai lần detached restore. Ba ca archive được chạy trong tiến trình source-only có guard native import. | Signed cash/FX, membership có thẩm quyền, hồ sơ Original, phạm vi dossier/CLI và 29 signoff giữ theo sổ owner. |
+| OMA BAR1M | A061/A062 đạt phạm vi declared cancel rejection. A064 tái hiện lỗi chụp checkpoint lần hai sau khi tiếp tục đúng từ cả bốn packet cũ hợp lệ. A069 tái hiện lỗi terminal tại `+4 ns` ở cả hai chính sách khi lệnh đã khớp hết. Nhánh còn lệnh sống giải phóng 1.000 quote tại `+4 ns` và client nhận hủy tại `+20 ns`. | Native checkpoint owner sửa lại khả năng chụp sau migration. Owner OMA và Q121 chốt quy tắc ghi sổ giữa hiệu lực và công bố khi khai báo `cancel_accepted` mâu thuẫn với kết quả native. Full BAR1M và 23 ID giữ phạm vi hiện hành. |
+| Hội tụ local | Rustfmt, Clippy strict và 1.857 ca Rust đạt. Cả hai vai trò CPython 3.12 xác minh cùng descriptor ABI 0.4. Direct chạy tách nhóm đủ 2.264 ca. | Hai lượt hồi quy nguyên khối đều chạm timeout trước JUnit và được giữ. Rebuilt cần chạy lại danh sách ảnh hưởng trên ứng viên kế tiếp. |
+
+A068 giữ nguyên lỗi của harness khi đọc ô số dư base vắng mặt. A069
+kiểm lại cách biểu diễn số dư 0 và xác nhận độc lập lỗi native. Các lượt
+A061–A069 đã dọn scratch tương ứng sau xác minh tiến trình. Hai bản cài
+A060 được giữ theo xét duyệt tự động vì các lượt nghiệm thu còn tham chiếu.
+[Biên nhận theo SHA và cleanup](convergence-declared-bar-response-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
