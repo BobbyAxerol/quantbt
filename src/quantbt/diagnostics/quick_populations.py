@@ -43,8 +43,12 @@ def _seal_group(raw, population, result_id, contract):
                 metrics=raw["metrics"])
 
 
-def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
-    """Seal existing reporting-owner groups against the exact retained APF account."""
+def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns, original_stream_requests=None):
+    """Seal existing reporting-owner groups against the exact retained APF account.
+
+    For a finalized V2 owned-spot stream, supply its complete original request
+    tuple in admission order. Static result routes retain their existing inputs.
+    """
     from quantbt.backends.financial_replay_adapter import NativeFinancialReplayResult
     from quantbt.core.results import BacktestResultV2
     from quantbt.metrics.reporting.completed_outcomes import completed_outcome_metrics
@@ -66,8 +70,9 @@ def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
     if type(result) is NativeFinancialReplayResult:
         from .quick_native_cash import native_cash_matches, native_closed_action
 
-        action, retention = native_closed_action(result, manifest=meta, points=tables["economic_path"],
-                                                  reporting=reporting)
+        action, retention = native_closed_action(
+            result, manifest=meta, points=tables["economic_path"], reporting=reporting,
+            original_stream_requests=original_stream_requests)
         result_id = reporting.result_identity
         group = _seal_group(action, "closed_action", result_id, action["contract"])
         group["original_native_cash"] = retention
@@ -75,6 +80,8 @@ def freeze_quick_report_populations(result, *, bundle, reporting, ready_ns):
             raise EvidenceError("owned-spot cash population differs from the reviewed roster or cutoff")
         return Record.of(dict(schema=_SCHEMA, binding=binding, ready_ns=ready_ns, result_identity=result_id,
                               groups={"closed_action": group}))
+    if original_stream_requests is not None:
+        raise EvidenceError("original stream requests require an exact V2 owned-spot result")
     contract = reporting.account
     if (contract.scope, contract.currency, contract.baseline_time_ns, contract.scope_end_ns, contract.baseline_equity) != (
             "full", binding["currency"], binding["start_ns"], binding["end_ns"], float(result.initial_capital)):

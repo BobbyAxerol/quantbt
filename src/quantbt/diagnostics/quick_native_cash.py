@@ -3,12 +3,14 @@
 from fractions import Fraction
 import re
 
+from quantbt.contracts import ContractError
 from quantbt.core.financial_action import FinancialActionBindingV1, _financial_action_context
 from quantbt.core.financial_action_partition import OWNED_SPOT_CASH_RULE_V1, partitioned_action_metrics
 from quantbt.core.financial_action_plan import FinancialActionPlanV4
 from quantbt.core.financial_execution_binding import FinancialExecutedBindingV1
 from quantbt.core.financial_outcomes import _amount
 from quantbt.core.financial_shared_package_cash import _order_reports
+from quantbt.core.financial_stream_binding import FinancialExecutedBindingV2
 from quantbt.core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from quantbt.metrics.report_contracts import ReportingContractV1
 from quantbt.metrics.reporting.action_lifecycle import ActionCompletionV1
@@ -22,13 +24,22 @@ _POSTED_FEES = "AUDITED_NATIVE_POSTINGS_INDEPENDENT_OF_CLIENT_RECEIPT"
 _QUANTUM = re.compile(r"[1-9][0-9]{0,39}(?:/[1-9][0-9]{0,39})?")
 
 
-def native_closed_action(result, *, manifest, points, reporting):
+def native_closed_action(result, *, manifest, points, reporting, original_stream_requests=None):
     """Read signed amounts and membership from the original outcome owner."""
     binding = result.metadata.get("financial_action_binding_v1")
-    if (type(binding) is not FinancialActionBindingV1 or type(binding.plan) is not FinancialActionPlanV4
-            or type(binding.executed) is not FinancialExecutedBindingV1):
+    if type(binding) is not FinancialActionBindingV1 or type(binding.plan) is not FinancialActionPlanV4:
         raise EvidenceError("original audited V4 owned-spot package result required")
     plan, executed = binding.plan, binding.executed
+    if type(executed) is FinancialExecutedBindingV1:
+        if original_stream_requests is not None:
+            raise EvidenceError("original stream requests require an exact V2 owned-spot result")
+    elif type(executed) is FinancialExecutedBindingV2 and original_stream_requests is not None:
+        try:
+            executed.request.validate_request_chain(original_stream_requests)
+        except (ContractError, OutcomeInvalid, OutcomeUnavailable) as error:
+            raise EvidenceError(f"owned-spot V2 original request chain refused: {error}") from error
+    else:
+        raise EvidenceError("original audited V4 owned-spot package result required")
     original = executed.request
     manifest_scope = manifest["scope"]
     economics = manifest["economics"]

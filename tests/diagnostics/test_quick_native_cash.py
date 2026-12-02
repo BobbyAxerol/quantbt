@@ -1,17 +1,20 @@
 """RI receives the admitted owned-spot population without rerunning Q121."""
 
 from dataclasses import replace
+from hashlib import sha256
 from types import MappingProxyType
 
 import pytest
 
 from examples.regime_intelligence_quick import completed_account
-from quantbt import QuantBTEndpoint
+from quantbt import FinancialActionPlanV4, FinancialActionScopeV1, QuantBTEndpoint
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.package_execution import PackageCashBudgetV1, PackageExecutionBundleV3
 from quantbt.diagnostics import (
     APFPlan, EvidenceBundle, InMemoryEvidenceSource, QuantBTDiagnostics, bind_regime_evidence_source,
     freeze_quick_report_populations,
 )
+from quantbt.diagnostics.apf import EvidenceError
 from quantbt.diagnostics.quick_context import QuickContextV1, QuickSourceAccessV1
 from quantbt.diagnostics.regime_native_mechanism import native_close_account_bundle
 from quantbt.metrics.report_contracts import ReportingContractV1
@@ -20,6 +23,7 @@ from quantbt.mode5.diagnostics.access import AccessPolicy
 from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
 from tests.q12116.test_financial_owned_spot_packages_native import request, simulate
+from tests.q12116.test_physical_action_durable_receipts import _advance
 
 
 def account_review(result, horizon, owner):
@@ -97,6 +101,100 @@ def test_native_cash_populates_quick_at_original_receipt_cutoff(monkeypatch, hor
         assert any(reason.startswith("fill-receipt:") for reason in members[1]["completion"]["pending_obligation_ids"])
 
 
+def owned_spot_plan(original):
+    return FinancialActionPlanV4(reporting_currency=0, actions=tuple(
+        FinancialActionScopeV1(action_id=str(package.package_id), accounts=(package.account,),
+                               package_id=package.package_id)
+        for package in original.order_bundle.package_bundle.plans))
+
+
+def accepted_stream_cash(result, originals, horizon):
+    owner = result.closed_outcomes()["closed_action"]
+    assert owner["status"] == "available"
+    bundle, reporting = account_review(result, horizon, owner)
+    args = dict(bundle=bundle, reporting=reporting, ready_ns=horizon)
+    archive = freeze_quick_report_populations(result, original_stream_requests=originals, **args)
+    group = archive.data["groups"]["closed_action"]
+    cash = group["original_native_cash"]
+    executed = result.metadata["financial_execution_binding_v2"]
+    assert group["metrics"] == owner["metrics"]
+    assert (cash["request_identity"], cash["execution_identity"], cash["audit_identity"]) == (
+        executed.request.identity, executed.result_identity, owner["source"]["audit_identity"])
+    assert [member["package_id"] for member in cash["members"]] == [91, 92]
+    assert [member["posted_fee_count"] for member in cash["members"]] == [2, 2]
+    with pytest.raises(EvidenceError, match="original audited V4 owned-spot package result required"):
+        freeze_quick_report_populations(result, **args)
+    with pytest.raises(EvidenceError, match="publication clock"):
+        freeze_quick_report_populations(
+            result, original_stream_requests=originals, **(args | dict(ready_ns=horizon - 1)))
+    return cash["members"], args
+
+
+@pytest.mark.parametrize("horizon,nets,receipts", [(21, (18, None), (18, None)), (24, (18, -22), (18, 24))])
+def test_native_cash_reads_opt_in_one_shot_stream(horizon, nets, receipts):
+    original = request(as_of=horizon)
+    with NativeFinancialStreamSessionV2(original, outcome_plan=owned_spot_plan(original)) as owner:
+        _advance(owner)
+        result = owner.result(finalize=True)
+    members, args = accepted_stream_cash(result, (original,), horizon)
+    assert tuple(member["reporting_net_count"] for member in members) == nets
+    assert tuple(member["completion"]["terminal_at_ns"] for member in members) == receipts
+    assert result.native.order_execution.original_fill_count == 4
+    sales = [fill for fill in members[1]["received_fills"] if fill["economic_at_ns"] == 21]
+    if horizon < 24:
+        assert sales == []
+    else:
+        (sale,) = sales
+        assert (sale["available_at_ns"], sale["received_at_ns"]) == (21, 24)
+    for wrong in ((), [original], (None,), (request(shared=False, as_of=horizon),)):
+        with pytest.raises(EvidenceError, match="original request chain refused"):
+            freeze_quick_report_populations(result, original_stream_requests=wrong, **args)
+
+
+def test_native_cash_reads_complete_appended_and_restored_stream_chain(monkeypatch, tmp_path):
+    prefix, final = request(as_of=21), request(as_of=24)
+    plan = owned_spot_plan(final)
+    caller_schema, caller_state = "ri.test.owned-spot.v2", b"cutoff-21"
+    with NativeFinancialStreamSessionV2(prefix, outcome_plan=plan) as owner:
+        _advance(owner)
+        incomplete = owner.result()
+        path = tmp_path / "owned-spot.checkpoint"
+        path.write_bytes(owner.checkpoint(caller_schema=caller_schema, caller_state=caller_state))
+        owner.append(final, expected_generation=0)
+        _advance(owner)
+        continuous = owner.result(finalize=True)
+    packet = path.read_bytes()
+    detached, restored_caller = NativeFinancialStreamSessionV2.restore(
+        prefix, packet, expected_sha256=sha256(packet).hexdigest(),
+        caller_schema=caller_schema, outcome_plan=plan)
+    assert restored_caller == caller_state
+    with detached as owner:
+        owner.append(final, expected_generation=0)
+        _advance(owner)
+        restored = owner.result(finalize=True)
+
+    monkeypatch.setattr(QuantBTEndpoint, "simulate", deny_replay)
+    monkeypatch.setattr(NativeFinancialStreamSessionV2, "__init__", deny_replay)
+    continuous_members, args = accepted_stream_cash(continuous, (prefix, final), 24)
+    restored_members, restored_args = accepted_stream_cash(restored, (prefix, final), 24)
+    for members in (continuous_members, restored_members):
+        assert [row["reporting_net_count"] for row in members] == [18, -22]
+        assert [row["completion"]["terminal_at_ns"] for row in members] == [18, 24]
+        sale, = (fill for fill in members[1]["received_fills"] if fill["economic_at_ns"] == 21)
+        assert members[1]["terminal_fill_receipt"][1] == sale["report_id"]
+    assert [row["received_fills"] for row in continuous_members] == [
+        row["received_fills"] for row in restored_members]
+    assert continuous.metadata["financial_execution_binding_v2"].result_identity != (
+        restored.metadata["financial_execution_binding_v2"].result_identity)
+    with pytest.raises(EvidenceError, match="requires a finalized native stream"):
+        freeze_quick_report_populations(incomplete, original_stream_requests=(prefix,), **args)
+    for wrong in ((final,), (final, prefix), (request(as_of=20), final)):
+        with pytest.raises(EvidenceError, match="original request chain refused"):
+            freeze_quick_report_populations(restored, original_stream_requests=wrong, **restored_args)
+    with pytest.raises(EvidenceError, match="differs from the reviewed result"):
+        freeze_quick_report_populations(restored, original_stream_requests=(prefix, final), **args)
+
+
 def test_native_cash_refuses_other_results_manifests_and_account_routes(monkeypatch):
     earlier = simulate(request(as_of=21))
     result = simulate(request(as_of=24))
@@ -105,6 +203,9 @@ def test_native_cash_refuses_other_results_manifests_and_account_routes(monkeypa
     foreign = simulate(request(shared=False, as_of=24))
     monkeypatch.setattr(QuantBTEndpoint, "simulate", deny_replay)
 
+    with pytest.raises(EvidenceError, match="original stream requests require an exact V2"):
+        freeze_quick_report_populations(result, bundle=bundle, reporting=reporting, ready_ns=24,
+                                        original_stream_requests=())
     with pytest.raises(ValueError, match="scope, currency, cutoff or source revision"):
         freeze_quick_report_populations(earlier, bundle=bundle, reporting=reporting, ready_ns=24)
     with pytest.raises(ValueError, match="scope, currency, cutoff or source revision"):
@@ -125,17 +226,27 @@ def test_native_cash_refuses_other_results_manifests_and_account_routes(monkeypa
         freeze_quick_report_populations(result, bundle=with_extra_mark, reporting=reporting, ready_ns=24)
 
 
-def test_quick_archive_preserves_cash_capped_member_and_publication_cutoff(monkeypatch, tmp_path):
+@pytest.mark.parametrize("stream", [False, True], ids=["static", "finalized-stream"])
+def test_quick_archive_preserves_cash_capped_member_and_publication_cutoff(monkeypatch, tmp_path, stream):
     request_value = request(as_of=24)
     orders = request_value.order_bundle
     cap = PackageCashBudgetV1(scope_id=9, account=7, currency=0, maximum_count=300, package_ids=(91, 92))
     packages = PackageExecutionBundleV3(plans=orders.package_bundle.plans, cash_budgets=(cap,))
-    result = simulate(replace(request_value, order_bundle=replace(orders, package_bundle=packages)))
+    request_value = replace(request_value, order_bundle=replace(orders, package_bundle=packages))
+    if stream:
+        with NativeFinancialStreamSessionV2(request_value, outcome_plan=owned_spot_plan(request_value)) as session:
+            _advance(session)
+            result = session.result(finalize=True)
+    else:
+        result = simulate(request_value)
     owner = result.closed_outcomes()["closed_action"]
     assert "PACKAGE_INTERNAL_CASH_LIMIT" in result.native.order_execution.report_reasons
     bundle, reporting = account_review(result, 24, owner)
     monkeypatch.setattr(QuantBTEndpoint, "simulate", deny_replay)
-    sealed = freeze_quick_report_populations(result, bundle=bundle, reporting=reporting, ready_ns=25)
+    monkeypatch.setattr(NativeFinancialStreamSessionV2, "__init__", deny_replay)
+    sealed = freeze_quick_report_populations(
+        result, bundle=bundle, reporting=reporting, ready_ns=25,
+        original_stream_requests=(request_value,) if stream else None)
     path = tmp_path / "native-cash.json"
     path.write_text(sealed.payload)
     role = "development"

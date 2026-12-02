@@ -10,6 +10,7 @@ from quantbt.core.results import BacktestResultV2
 from quantbt.diagnostics import (
     InMemoryEvidenceSource, QuantBTDiagnostics, bind_regime_evidence_source, freeze_quick_report_populations,
 )
+from quantbt.diagnostics.apf import EvidenceError
 from quantbt.metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from quantbt.metrics.reporting.execution import ExecutionObservations
 from quantbt.metrics.reporting.request import ReportingRequest
@@ -17,7 +18,7 @@ from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
 
 
-def setup():
+def setup(*, original_stream_requests=None):
     bundle = completed_account()
     request = quick_request(bundle)
     request["outputs"] = ("STATE_NET_PNL", "REPORT_ACCOUNT_PERIOD", "REPORT_EXECUTION", "REPORT_CLOSED_ACTION")
@@ -31,7 +32,8 @@ def setup():
     execution = ExecutionObservations(coverage=coverage, currency="USD", scope_start_ns=0, scope_end_ns=3*HOUR,
                                       witness="recorded aggregate", aggregates=(("fill_count", 3),))
     reporting = ReportingRequest(account=contract, result_identity="recorded-result", execution=execution)
-    archive = freeze_quick_report_populations(result, bundle=bundle, reporting=reporting, ready_ns=3*HOUR)
+    archive = freeze_quick_report_populations(result, bundle=bundle, reporting=reporting, ready_ns=3*HOUR,
+                                              original_stream_requests=original_stream_requests)
     return QuantBTDiagnostics(InMemoryEvidenceSource((bundle,))), request, archive
 
 
@@ -44,6 +46,11 @@ def read(service, request, path, archive):
     catalog = EvidenceCatalog((Source("report", str(path), archive.identity, path.stat().st_size, witness),), access)
     return service.preflight_quick(**(request | dict(access=access)),
                                    population_catalog=catalog, population_ref=catalog.ref("report")).data
+
+
+def test_static_reporting_inventory_refuses_original_stream_requests():
+    with pytest.raises(EvidenceError, match="original stream requests require an exact V2"):
+        setup(original_stream_requests=())
 
 
 def test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity(tmp_path):
