@@ -77768,3 +77768,14 @@ Census 310 clause, 734 field, 19 follow-up giữ nguyên.
 ACC-09 universal và ACC-12 owner authority vẫn mở.
 Observed, calibration và CI cần chứng cứ riêng đúng scope.
 [Bảng gắn 16 field](../docs/upgrades/q121-16/convergence-a118-a124-field-attachments.json)
+
+#### D · Oracle capacity của C1.1 qua review nguồn
+
+A047 dùng 100.000 ppm, nên volume 3 lot cho capacity
+zero với phép chia nguyên native. Ca C3 dương khai báo
+1.000.000 ppm và buy limit 101 GTC. Giữ 100.000 ppm làm
+đối chứng riêng. Existing native kiểm arrival trước
+close của BAR, giữ GTC cho BAR sau và chặn IOC/FOK
+dùng BAR đã đóng. Đây là ràng buộc source cho oracle
+producer. Phần chạy public vẫn chờ shared owner.
+[Chi tiết C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)

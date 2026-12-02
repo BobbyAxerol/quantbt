@@ -129,7 +129,7 @@ và đơn vị riêng. A125B xác minh phần nguồn, trạng thái
 | --- | --- |
 | RI/data · Chuẩn bị market | `resolve_minute_data` giữ parent A047 đóng tại C2, giá 110. `QualifiedMiniBundle.confirmed_minute_bars` xác minh lại bytes cho khoảng C2–C3. Kiểm định danh instrument/currency, role `trade_price`, `execution_observation`, price tick và quantity lot chính xác. Mark/index/FX/liability khai báo unused cho cell spot này. |
 | Endpoint/Q121 · Plan và callback | `QuantBTEndpoint.event_driven` và `simulate` nhận giá trị opt-in typed. `ExecutionPlan` ghim hai nguồn, capability, quyền đọc, clock, profile và path model. `FinancialOrderContext` cung cấp parent ở clock đã đăng ký qua callback hiện có. Đối với row A047 không có receipt riêng, fixture khai báo receipt bằng availability C2. Dùng độ trễ gửi 1 ns cho ca dương. |
-| Q121 native · Match, post và receipt | Adapter hiện hữu hạ C3 thành dữ liệu thanh khoản theo lot/tick. Native ghi fill 3 lot ở 101 tại C3 và xuất report ở C3+20 theo fixture. Zero-volume giữ working order đến cancel/expiry theo khai báo. Không thêm callback chiến lược ở từng phút thấp hơn. |
+| Q121 native · Match, post và receipt | Adapter hiện hữu hạ C3 thành dữ liệu thanh khoản theo lot/tick. Ca dương khai báo buy limit 101 GTC, volume 3 lot và participation 1.000.000 ppm. Native ghi fill 3 lot ở 101 tại C3 và xuất report ở C3+20. Zero-volume giữ working order đến cancel/expiry theo khai báo. Số ppm này chỉ thuộc fixture C3. Không thêm callback chiến lược ở từng phút thấp hơn. |
 | OMA/Q121 · Continuation và oracle | `NativeFinancialStreamSessionV2.append/checkpoint/restore` dùng chung projection. Ghim progression và trạng thái đã nhận parent. Từ chối outer plan digest sai trước nạp checkpoint. Xác minh caller state trước callback/matching. Oracle so raw order, fill, fee, cash, clock và causal identity ở single-run, warm và cold. |
 
 Exit yêu cầu cùng fixture qua hai chế độ feedback. Cả hai
@@ -138,6 +138,14 @@ không có fill tại hoặc trước C2, giá tín hiệu 110 độc lập vớ
 fill 101 và report đúng C3+20. Đối chứng gồm zero-volume,
 suffix sửa ở tương lai, source thiếu/stale/sai role, đơn vị
 sai, trộn liquidity input và checkpoint sai plan.
+Giữ thêm đối chứng 100.000 ppm của A047. Native tính
+capacity nguyên bằng volume × ppm / 1.000.000, nên
+3 lot ở 100.000 ppm cho capacity zero. Lệnh đến C2+1
+đủ điều kiện xét C3 dưới GTC. Ca IOC/FOK từ chối dùng
+thanh khoản của BAR đã đóng và không chờ BAR sau.
+Ghim market receipt C3+20 và feedback latency không
+vượt 20 ns để native `max(available + latency, receipt)`
+cho đúng C3+20. Đây là clock của fixture đã khai báo.
 Chạy lại test minute resolver, declared publication/warm-cold,
 endpoint default và C1.1 trên hai core wheel mới. Cơ sở giữ
 cùng ELF A090 khi manifest Rust và ABI không đổi. Bất kỳ
@@ -175,7 +183,10 @@ strategy callback. Phép thử kế tiếp là public route và restore.
 [Qualified bundle](../src/quantbt/contracts/bundle.py) ·
 [ExecutionPlan](../src/quantbt/planning/models.py) ·
 [Feedback adapter](../src/quantbt/backends/financial_order_adapter.py) ·
-[Stream adapter](../src/quantbt/backends/financial_stream_adapter.py)
+[Stream adapter](../src/quantbt/backends/financial_stream_adapter.py) ·
+[Native capacity](../rust/crates/quantbt-engine/src/orders/liquidity_v1/events.rs) ·
+[Native arrival eligibility](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs) ·
+[Native receipt clock](../rust/crates/quantbt-engine/src/account/carry/orders/bar_publication.rs)
 
 ### C2 · Nautilus SRC-07 và VAL-02
 
