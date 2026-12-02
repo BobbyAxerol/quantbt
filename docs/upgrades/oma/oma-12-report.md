@@ -1570,7 +1570,10 @@ new artifacts for integrated qualification.
 
 ## Pre-CI disposition for the proposed limited modeled scope
 
-Reviewed test and workflow commit `754156f` against the A151 runtime
+The OMA technical review uses integration commit
+`736da766eca7c7f891bbfaf0725c422c226099a6`, tree
+`9e995083704048cc101701397d9586274c4d5518`. A156 ran from test and
+workflow commit `754156f` against the A151 runtime
 `06aa0eb23d85fda9578c0e6fdb418e108851fb10`, tree
 `89d2948481e15eda2f84eb3f663e66e11e8a6198`. Core wheel SHA-256
 `e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117`
@@ -1592,8 +1595,8 @@ certification belongs to another claim. Guide §19.5 still requires all
 independent review for the selected scope. The original register has
 31 scoped runtime dispositions and one static disposition (SDK-01) among
 these 32 IDs. The table joins their original oracles to the integration
-delta and identifies what the proposed scope would require. Scope
-exclusions await approval in B2.
+delta and identifies what the maintainer-directed limited scope requires.
+The scope decision and the technical owner review are recorded below.
 [Guide §§19.4–19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) ·
 [Original 188-row case register and test pointers](oma-12-acceptance-register.json) ·
 [Proposed owner dispositions](../../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)
@@ -1664,20 +1667,16 @@ All ten groups stay open for full OMA acceptance.
 | 4 | PAK-06, PAK-08 | Q121, venue and OMA need the firm quote/validity, filled legs, signed fees and settlement/finality chain. Simulated RFQ/settlement controls retain their scope. |
 | 5 | ECOA-07 | RI, alpha/data, Q121 and APF need group 1 plus comparable original cohorts, matched capital/cutoff/horizon, excluded membership and replay rights. |
 | 6 | LIQ-06, LIQ-07 | Q121, venue/data and OMA need the registered special-settlement product/channel, bills and timing/revisions, actual takeover/FX/repayment and residual liabilities. |
-| 7 | Group exit | C1.1 and full BAR1M are outside the proposed claim. Endpoint/Q121, OMA and RI/data must confirm the scope before final acceptance. To reopen C1.1, bind a public typed parent BAR-close fact through the existing actor, a typed fine plan before financial preparation, and same-owner warm/cold proof under both feedback policies. |
+| 7 | Group exit | The maintainer excluded C1.1 and full BAR1M from this certification scope. OMA, Endpoint/Q121 and RI technical reviews concur with keeping the public capability unavailable. RI/data custody decisions remain with each source owner. To reopen C1.1, bind a public typed parent BAR-close fact through the existing actor, a typed fine plan before financial preparation, and same-owner warm/cold proof under both feedback policies. |
 | 8 | Group exit | Endpoint/WFO, RI and OMA need the representative workload, modes, schedules, retention, data rights, seeds, metrics and resource envelope. The bounded existing run cannot supply that claim. |
 | 9 | SRC-07, VAL-02 | The local QuantBT common-contract tape is pinned. The comparator/license custodian, Q121 and independent reviewer need the exact Nautilus 1.230.0 wheel, provenance and allowed scope before the differential. |
 | 10 | Group exit | The Q121 guard is adopted and modeled local readback exists. Q121, RI/APF and OMA must bind authority for signed cash/membership/cutoff if claimed, and the reviewer must bind the exact integrated tuple and selected scope. |
 
 The independent review on `4b5be4d` under Q121 /122 and the A152 reviewer
-readback are recorded technical evidence. Source-team adoption for A134
-and the proposed B2 C1.1 scope signatures remain pending. Record the
-maintainer's limited claim decision and the affected owners' confirmations
-against exact SHA/tree/artifacts. Include the supported profile and
-applicable rows, the omitted capabilities, the default-off behavior, the
-retained evidence and each reopen oracle. The inherited 23 IDs and three
-additional group gates keep their recorded status. CI and release have
-their own approval gates.
+readback retain their respective scope. Source-team adoption for A134
+and affected external owner confirmations remain pending. The 23 IDs and
+three additional group gates retain their recorded status. CI and release
+have their own approval gates.
 [Exact owner ledger](../convergence-owner-evidence-join.json) ·
 [Independent original-candidate review](oma-12-independent-review-receipt.json) ·
 [C1.1 source binding](convergence-a125-c11-source-input.json) ·
@@ -1697,6 +1696,60 @@ and report identities, deposit 50, TWR 0.10 and physical funds growth
 0.65. One nanosecond before the cutoff, the reader opened zero table
 files. The archive and report used zero engine, replay or minute
 calls. All eight sealed fixture files verified before and after.
-The tested scope covers this example and archive. The overall SDK
-authority and any other examples in the final claim follow the
-applicability table above. [A156 exact installed receipt](../convergence-a156-acc09-sdk15-installed.json)
+The two raw outputs agree on the case inputs, guard counts and all economic
+facts. The callback emitted at 08:00 UTC. The model used 08:00 UTC as the
+opening boundary of the candle labeled 09:00. Each role ran one primary
+account. This supplies the installed SDK-15 evidence for these two cells.
+[A156 exact installed receipt](../convergence-a156-acc09-sdk15-installed.json)
+
+### Maintainer scope decision and OMA technical review
+
+The maintainer directed the integration to proceed toward limited modeled
+certification and excluded C1.1 and full BAR1M from this scope. OMA technical
+review confirms that Guide §19.4 permits this slice. Guide §19.5 requires
+the applicable integrated-artifact checks and review for claims retained in
+it. The scope decision applies to the certification claim and grants no
+authority for protected inputs, external accounts or execution outside the
+registered fixtures.
+[Guide §§19.4–19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist)
+
+| Retained scope | Evidence and application |
+|---|---|
+| Fixed-fact valuation and model observations | A152 verifies the installed fixed-fact ownership, late-mark and atomic audit rows. A149B verifies the exact sampled-before-client-receipt case on its earlier core. The review binds that clock oracle to the recorded reader and preserves its earlier runtime identity. |
+| Explicit modeled feedback and continuation | A152 binds default, sequential and sealed delivery on one native economic tape, plus pending-receipt restore, on both A151 roles. The separately registered A090 continuation and rollback cases support the exact stored profile, packet and version in their receipts. |
+| Named modeled risk and policy profiles | Use the registered synthetic quota, tier, risk/recovery, matching and package oracles at their pinned products and clocks. The policy snapshots supply provenance for the modeled fixtures. Account-effective dates, permissions, ordinary venue calibration and observed execution remain with their owners. |
+| Public compatibility and archive reading | A151 binds the V3 retirement and explicit V4 static oracles. A156 adds the named V4/OLHC callback example and the exact APF V1 public-synthetic predecessor archive. Old V3 and old archive evidence retain their recorded identities. |
+
+C1.1 remains `SOURCE_BINDING_READY / PUBLIC_PRODUCER_OPEN`. The existing
+finite minute-source and manually adapted native witnesses retain their
+scope. Production defaults perform no C1.1 or full BAR1M preparation or
+execution. The native-currency SDK admits an explicit financial request
+and rejects mixed bar/tape inputs. Its current actor information vocabulary
+lacks the typed parent BAR-close fact needed by C1.1. The registered reopen
+test still requires the public producer and typed plan before financial
+preparation, the correct clock roles and same-owner warm/cold parity in
+both feedback modes.
+[Public native input boundary](../../../src/quantbt/endpoint.py) ·
+[Information vocabulary](../../../src/quantbt/contracts/information.py) ·
+[C1.1 source and manual oracle](convergence-a125-c11-source-input.json) ·
+[Manual stream continuation](convergence-a130-c3-stream-continuation.json)
+
+This technical review rehashed both A151 wheels, the A090 native wheel and
+its ELF, both A156 OMA receipts, the worker, input seals, execution summary
+and cleanup. It checked agreement of the raw outputs after removing role
+and install-origin differences. It also verified that the reviewed checkout
+has no runtime or example-source delta from the tested runtime. This closes
+the local evidence check for the two SDK-15 cells and the scope applicability
+review above. The reviewer contributed the A156 worker, so this review
+records OMA technical concurrence. Endpoint/Q121 and RI have also reviewed
+the scope exclusion against the existing public route and source gates.
+Independent final review and source-owner authorization remain separate.
+[Endpoint/Q121 review](../q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) ·
+[RI scope review](../ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+The ten groups above govern the excluded Original, observed venue, full BAR1M,
+representative WFO, Nautilus and signed-cash claims. No new build, data
+read outside the registered evidence, runtime or hosted action was required
+for this review.
+[Installed SDK-15 and artifact receipt](../convergence-a156-acc09-sdk15-installed.json) ·
+[Exact owner ledger](../convergence-owner-evidence-join.json)

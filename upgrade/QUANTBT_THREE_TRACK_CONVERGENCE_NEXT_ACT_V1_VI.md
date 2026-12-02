@@ -126,7 +126,7 @@ và rollback. CI và Native Event API 0.4 Gate cùng chạy trên CPython
 ### B2 · Gói xác nhận phạm vi và hồ sơ mandatory
 
 **Cập nhật sau A153.** Maintainer đã duyệt chuẩn bị hồ sơ và phân luồng V3.
-Quyết định chuyên môn và quyền đọc của owner vẫn chờ. Gói dùng A151
+Trạng thái áp dụng hiện hành ở B4. Gói dùng A151
 core `06aa0eb23d85fda9578c0e6fdb418e108851fb10`, tree
 `89d2948481e15eda2f84eb3f663e66e11e8a6198` và A090 ELF theo biên nhận.
 Trước E, ghép pin source chạy test gồm A153 với pin runtime và ghi rõ
@@ -135,9 +135,9 @@ claim cùng roster áp dụng. [A151](../docs/upgrades/q121-16/convergence-a150-
 
 | Hàng và người ký | Đề nghị ghi vào quyết định | Tài liệu, exit và trạng thái |
 | --- | --- | --- |
-| **Q121 R05 · maintainer và performance owner** | Giữ B0/ENTRY `INCONCLUSIVE`. Loại claim tốc độ và same-work khỏi ứng viên lần này nếu điều khoản áp dụng cho phép. Hai arm lịch sử thiếu bộ đếm thực thi. | Ghim hai arm B0/ENTRY, R05 và lý do giới hạn trong quyết định. Khi cần claim, mở lại receipt gốc hoặc comparator có WorkCapture và eligibility envelope trước timing. ACC-09/12 cùng 16.7–16.8 vẫn mở theo sổ. `PENDING_SIGNATURE`. [R05 và điều kiện mở lại](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
-| **OMA C1.1 · Endpoint/Q121, OMA và RI/data** | Xác nhận `PUBLIC_PRODUCER_OPEN` và để C1.1 cùng full BAR1M ngoài phạm vi chứng nhận đề xuất. Giữ từng claim fixed facts, feedback, checkpoint và risk/profile mô phỏng đã có bằng chứng trong chính profile được ghi. | A125B là source binding. A128 và A130B dùng producer thủ công. Muốn nhận lại C1.1 cần parent close public projection, typed plan và warm/cold trên route đó. 23 ID/10 nhóm tiếp tục theo guide, gồm Original, signed cash, Nautilus, venue và WFO đại diện. `PENDING_SIGNATURE`. [Guide OMA §19.4–19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) |
-| **RI V11-01 · RI-01/12 và Q121** | Xác nhận áp dụng A096 trong scope readback hẹp, giữ alias, source owner và single optimizer/score. | Đính tuple gốc A096 và kiểm delta A152/A153. Ghi rõ hỗ trợ theo profile và điều kiện V11-31 khi claim có active migration. Hàng 01, 12, 29 giữ phần receipt E khi áp dụng. `PENDING_SIGNATURE`. [A096](../docs/upgrades/ri/convergence-v11-01-readback-receipt.json) · [A152](../docs/upgrades/convergence-a152-retirement-delta.json) |
+| **Q121 R05 · maintainer và performance owner** | Giữ B0/ENTRY `INCONCLUSIVE`. Loại claim tốc độ và same-work khỏi ứng viên lần này nếu điều khoản áp dụng cho phép. Hai arm lịch sử thiếu bộ đếm thực thi. | Ghim hai arm B0/ENTRY, R05 và lý do giới hạn trong quyết định. Khi cần claim, mở lại receipt gốc hoặc comparator có WorkCapture và eligibility envelope trước timing. ACC-09/12 cùng 16.7–16.8 vẫn theo sổ. `SCOPE_ADOPTED_R05_INCONCLUSIVE` theo B4. [R05 và điều kiện mở lại](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
+| **OMA C1.1 · Endpoint/Q121, OMA và RI/data** | Xác nhận `PUBLIC_PRODUCER_OPEN` và để C1.1 cùng full BAR1M ngoài phạm vi chứng nhận đề xuất. Giữ từng claim fixed facts, feedback, checkpoint và risk/profile mô phỏng đã có bằng chứng trong chính profile được ghi. | A125B là source binding. A128 và A130B dùng producer thủ công. Muốn nhận lại C1.1 cần parent close public projection, typed plan và warm/cold trên route đó. 23 ID/10 nhóm tiếp tục theo guide, gồm Original, signed cash, Nautilus, venue và WFO đại diện. `SCOPE_ADOPTED_MODELED_ONLY` theo B4. [Guide OMA §19.4–19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) |
+| **RI V11-01 · RI-01/12 và Q121** | Xác nhận áp dụng A096 trong scope readback hẹp, giữ alias, source owner và single optimizer/score. | Đính tuple gốc A096 và kiểm delta A152/A153. Ghi rõ hỗ trợ theo profile và điều kiện V11-31 khi claim có active migration. Hàng 01, 12, 29 giữ phần receipt E khi áp dụng. `SCOPE_ADOPTED_READBACK_ONLY` theo B4. [A096](../docs/upgrades/ri/convergence-v11-01-readback-receipt.json) · [A152](../docs/upgrades/convergence-a152-retirement-delta.json) |
 | **RI INT-02/Step 58 #02 · RI-01/02, Q121, WFO và archive/data custodian theo từng nguồn** | Cấp cho từng A01, A04, A06 và Regime Lab một manifest Original cùng quyền đọc, hoặc quyết định có chữ ký đúng path và điều khoản guide. | A01 đối chiếu alias/phí 2.000 × 4 bps = 0,8 trên fill gốc. A04 đối chiếu corrective exit với order/fill/cancel/report và clock. A06 đối chiếu cùng dữ liệu, resolution, funding và sizing qua direct/prepared. Regime Lab cần digest và grant cụ thể hoặc disposition hợp lệ của owner nguồn. `PENDING_AUTHORITY`. [Sổ Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
 
 Dùng cùng một hồ sơ ký cho gói này. Mỗi quyết định ghi người ký và vai trò
@@ -183,14 +183,44 @@ và RI-F zero looks. [RI §13.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_
 
 | Track | Bằng chứng kỹ thuật đã chốt tại chặng B3 | Quyết định còn mở |
 | --- | --- | --- |
-| **Q121** | A156 đạt hai ca ACC-09 public trên cả hai wheel A151. A157 chuyển fixture raw reset sang V2 với open bằng close và đạt hai biến thể dict/typed. [R05, ACC-09/12 và 16.7–16.8](../docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) | Theo B2, scope R05 chờ maintainer/performance owner. Claim hiệu năng, global clauses và signoff 16.7–16.8 tiếp tục theo từng exit. |
-| **RI** | A155/A155B đối chiếu artifact và source của 31 module A096, chạy đúng 9 ca mỗi wheel. Hai checkpoint khớp byte. [Biên nhận A155](../docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json) | V11-01 chờ xác nhận adoption. #02 vẫn cần bốn đầu vào custody hoặc quyết định đúng từng path. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
-| **OMA** | Đối chiếu 32 COR/SDK và 23 ID authority. A156 đạt ví dụ V4 Rust/OLHC và readback archive APF V1 trên hai wheel, giữ đúng NAV và zero execution/minute reads khi đọc archive. [Phạm vi OMA-12](../docs/upgrades/oma/oma-12-report.md#pre-ci-disposition-for-the-proposed-limited-modeled-scope) | Endpoint/Q121, OMA và RI/data chờ xác nhận phạm vi B2. C1.1 giữ `PUBLIC_PRODUCER_OPEN`. |
+| **Q121** | A156 đạt hai ca ACC-09 public trên cả hai wheel A151. A157 chuyển fixture raw reset sang V2 với open bằng close và đạt hai biến thể dict/typed. [R05, ACC-09/12 và 16.7–16.8](../docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) | B4 đã áp dụng giới hạn R05. Global clauses và signoff 16.7–16.8 tiếp tục theo từng exit. |
+| **RI** | A155/A155B đối chiếu artifact và source của 31 module A096, chạy đúng 9 ca mỗi wheel. Hai checkpoint khớp byte. [Biên nhận A155](../docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json) | B4 đã áp dụng V11-01 readback. #02 vẫn cần bốn đầu vào custody hoặc quyết định đúng từng path. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| **OMA** | Đối chiếu 32 COR/SDK và 23 ID authority. A156 đạt ví dụ V4 Rust/OLHC và readback archive APF V1 trên hai wheel, giữ đúng NAV và zero execution/minute reads khi đọc archive. [Phạm vi OMA-12](../docs/upgrades/oma/oma-12-report.md#pre-ci-disposition-for-the-proposed-limited-modeled-scope) | B4 áp dụng phạm vi mô phỏng. C1.1 giữ `PUBLIC_PRODUCER_OPEN`. |
 
 A155 giữ biên nhận dừng do scratch cài đặt vượt giới hạn ban đầu.
 A155B kiểm bản cài từ wheel rebuilt, dùng lại đúng bytes rồi chạy phần
 còn thiếu. Cả hai lane giữ raw, checkpoint, lỗi và cleanup. A156 và A157
 chạy một worker mỗi lượt dưới lock chung. [Biên nhận A156/A157](../docs/upgrades/convergence-a156-acc09-sdk15-installed.json)
+
+### B4 · Quyết định phạm vi theo chỉ thị maintainer
+
+Ngày 02-12-2026, maintainer yêu cầu thực hiện đúng ba quyết
+định trong B2. Các lượt review kỹ thuật Q121, OMA và RI xác
+nhận bằng chứng và giới hạn áp dụng. Pin quyết định là checkout
+`736da766eca7c7f891bbfaf0725c422c226099a6`, tree
+`9e995083704048cc101701397d9586274c4d5518`, runtime core
+A151 `06aa0eb` và native A090. A158 ghi nguồn quyết định
+trong cuộc trao đổi, vai trò review kỹ thuật, bằng chứng exact
+và các điều kiện còn mở. [Biên nhận A158](../docs/upgrades/convergence-a158-owner-scope-dispositions.json)
+
+| Phạm vi | Quyết định có hiệu lực trên đúng pin | Biên nhận và điều kiện mở lại |
+| --- | --- | --- |
+| **Q121 R05** | Giữ B0/ENTRY `INCONCLUSIVE_BENCHMARK`. Loại claim tốc độ, same-work và chứng nhận hiệu năng Mode 1 khỏi phạm vi đợt này. Giữ kết quả warm/cold lịch sử đúng scope. | Cần bộ đếm B0/ENTRY có provenance hoặc comparator WorkCapture đủ điều kiện khi mở claim hiệu năng. ACC-12 giữ từng trục conformance, observed và calibration. Phase 16.7–16.8 giữ các exit của clauses áp dụng. [Review Q121](../docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) |
+| **OMA** | Giữ phạm vi mô phỏng đã có evidence cho từng profile, fixed facts, feedback và checkpoint. Loại C1.1 và full BAR1M. C1.1 giữ `PUBLIC_PRODUCER_OPEN`, BAR1M giữ default-off. | Mở lại khi có public parent-close projection, typed ExecutionPlan, producer clock và warm/cold cùng scope. Các claim venue, Original, signed cash, Nautilus và WFO đại diện vẫn theo sổ 23 ID/10 nhóm. [Review OMA](../docs/upgrades/oma/oma-12-report.md#pre-ci-disposition-for-the-proposed-limited-modeled-scope) |
+| **RI V11-01** | Áp dụng readback hẹp đã ghim gồm A096 và 9 ID A155/A155B mỗi wheel. Giữ alias, source owner và single optimizer/score. | Active migration cần V11-31. Step 58 #02 cùng 29 signoff phát hành giữ điều kiện của từng hàng. [Review RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+
+**Quyết định với nguồn Original trong scope này.** Giữ A01,
+A04, A06 và báo cáo audit Regime Lab ngoài claim tái hiện Original.
+Mỗi nguồn giữ một mục riêng ở sổ RI với oracle, bằng chứng hẹp
+và tiêu chí mở lại. Gate #02 có điều kiện riêng. Custodian cần cấp
+manifest/path/hash và quyền đọc đúng scope, hoặc ghi disposition
+theo từng path được guide chấp nhận. Quyết định phạm vi của
+maintainer và review kỹ thuật đã được ghi riêng với quyền nguồn.
+[Hồ sơ từng nguồn](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#hồ-sơ-trình-ký-sau-retire-v3)
+
+Gate E giữ điều kiện A–D bắt buộc của scope đăng ký và duyệt
+exact SHA/tree riêng. CI hosted và release chưa chạy.
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
 
 ## C · Hai quyết định thiết kế và comparator OMA
 

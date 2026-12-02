@@ -78319,3 +78319,39 @@ debt theo B2–B3 gồm scope R05, adoption V11-01, quyền và
 hồ sơ Original INT-02, cùng scope C1.1/OMA và 16.7–16.8.
 Gate E tiếp tục theo quyết định riêng trên ứng viên có đủ
 hồ sơ mandatory. [Hồ sơ trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b3--kiểm-hồ-sơ-b2-trên-ứng-viên-hội-tụ)
+
+
+#### D · A158 áp dụng quyết định phạm vi Q121, OMA và RI
+
+Maintainer yêu cầu thực hiện đúng scope B2 trên checkout
+hội tụ `736da76` / tree `9e99508`. Q121 `95d4679`,
+RI `3000958` và OMA `26aaa56` giữ checkpoint bàn giao.
+Điểm giao là public endpoint, source authority và evidence
+A151/A090 giữa ba track. Q121, OMA và RI kiểm phần của
+mình song song. Bản ghi scope được tích hợp ở worktree hội
+tụ. [Quyết định B4](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b4--quyết-định-phạm-vi-theo-chỉ-thị-maintainer)
+
+- Q121 giữ R05 `INCONCLUSIVE_BENCHMARK` và đưa claim
+  tốc độ/same-work/hiệu năng Mode 1 ra khỏi scope. ACC-12
+  đã chốt thành phần báo cáo/review phạm vi. Các trục observed
+  và calibration theo đúng authority và profile áp dụng.
+  Phase 16.7–16.8 còn các exit riêng.
+- OMA giữ evidence mô phỏng đúng fixture, profile, clock và
+  artifact. C1.1 và full BAR1M nằm ngoài scope chứng nhận đợt
+  này. C1.1 giữ `PUBLIC_PRODUCER_OPEN` và BAR1M giữ default-off.
+- RI áp dụng V11-01 readback hẹp theo A096 và A155/A155B.
+  A01, A04, A06 và Regime Lab giữ claim Original ngoài scope,
+  có disposition kỹ thuật theo từng nguồn. Exit bắt buộc của
+  Step 58 #02 và 29 signoff giữ yêu cầu của từng hàng.
+
+A158 kiểm hai lần 90 đầu vào bằng chứng. Một verifier,
+60 giây, 512 MiB RSS, 2 MiB giữ thêm và dự phòng 5 GiB,
+10.000 inode. Không tạo scratch. Cleanup xác minh đủ hash,
+giữ raw và ghi zero path dọn. Source, test và ABI đã chạy
+giữ pin A151/A154–A157. Exit của chặng là ba quyết định
+scope có hiệu lực và bằng chứng đã đối chiếu. Debt còn lại gồm
+custody INT-02, các exit áp dụng của ACC-12 và 16.7–16.8,
+authority/review theo các claim còn mở. Giữ owner và oracle
+mở lại trong B4 và các sổ track. Gate E chờ điều kiện
+A–D còn áp dụng và duyệt exact checkout riêng.
+[Biên nhận A158](../docs/upgrades/convergence-a158-owner-scope-dispositions.json)

@@ -2283,3 +2283,18 @@ A157 đạt hai biến thể với clock V2 trên ELF đã ghim.
 Tất cả cleanup đã kiểm hash và giữ raw. Hồ sơ scope
 và authority bắt buộc tiếp tục theo gói B2–B3.
 [A156/A157](convergence-a156-acc09-sdk15-installed.json)
+
+
+### A158 · Chốt phạm vi Q121, OMA và RI
+
+Đã áp dụng chỉ thị maintainer trên `736da76` và cặp
+A151/A090. Q121 giữ R05 `INCONCLUSIVE` và giới hạn
+claim hiệu năng. OMA giữ phạm vi mô phỏng và loại C1.1,
+full BAR1M. RI tiếp nhận V11-01 readback hẹp theo
+A096/A155. Review xác minh lại hai lần 90 đầu vào, giữ
+artifact và bằng chứng đã chạy. [Biên nhận A158](convergence-a158-owner-scope-dispositions.json)
+
+Custody của A01, A04, A06 và Regime Lab giữ từng mục
+cho Step 58 #02. Các điều kiện áp dụng của ACC-12,
+16.7–16.8 và phần signoff từ CI giữ trạng thái theo
+sổ. [Quyết định và điều kiện mở lại](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b4--quyết-định-phạm-vi-theo-chỉ-thị-maintainer)
