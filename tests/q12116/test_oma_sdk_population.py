@@ -12,6 +12,7 @@ from quantbt.contracts._shared import ContractError
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_observations import FinancialObservationPlan
 from quantbt.core.financial_replay import FinancialOperation
+from quantbt.core.financial_stream_before import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import OrderExecutionFee
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
@@ -175,16 +176,89 @@ def test_finalized_stream_fixed_fact_preserves_pinned_grid_and_late_mark():
         result.fixed_fact_valuation((root, suffix), sample_times_ns=(MINUTE, 2 * MINUTE), reporting=BASIS)
 
 
-def test_finalized_stream_fixed_fact_requires_original_capital_boundaries():
-    base = marks_request()
-    withdrawal = FinancialOperation(1, 1, "capital", (0, -1, 0, 40), MINUTE, MINUTE, fees=((0, 6, 801),))
-    raw = replace(base, operations=(withdrawal,), carry_bundle=CarryBundle(()),
-                  instruments=(), marks=(), opening_positions=(),
-                  observation_plan=replace(base.observation_plan, capture_events=True))
-    original = FinancialExecutionRequestV1(financial=audited(raw))
+def _capital_tape(operations, *, as_of):
+    return replace(
+        marks_request(), as_of=as_of, operations=operations, carry_bundle=CarryBundle(()),
+        instruments=(), marks=(), opening_positions=(),
+        opening_balances=((0, 0, (100, 0, 0, 0, 0, 0, 0)),),
+        observation_plan=FinancialObservationPlan(opening_at=0, maximum_snapshots=12),
+    )
+
+
+@pytest.mark.parametrize("fee, raw_end, unit_end", [(0, 60., 100.), (6, 54., 90.)])
+def test_finalized_one_shot_stream_fixed_fact_reconciles_root_capital(fee, raw_end, unit_end):
+    fees = ((0, fee, 801),) if fee else ()
+    withdrawal = FinancialOperation(1, 1, "capital", (0, -1, 0, 40), MINUTE, MINUTE, fees=fees)
+    original = FinancialExecutionRequestV1(financial=audited(_capital_tape((withdrawal,), as_of=2 * MINUTE)))
     with NativeFinancialStreamSessionV2(original) as stream:
         assert _advance(stream) == []
         finalized = stream.result(finalize=True)
-    assert finalized.native.capital_flows.size > 0
-    with pytest.raises(ContractError, match="VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED"):
-        finalized.fixed_fact_valuation((original,), sample_times_ns=(), reporting=BASIS)
+
+    valuation = finalized.fixed_fact_valuation((original,), sample_times_ns=(), reporting=BASIS)
+    assert valuation.status == "VALID" and valuation.capital_operation_count == 1
+    assert valuation.economic_nav == (100., 100., raw_end, raw_end)
+    assert valuation.unit_nav == pytest.approx((100., 100., unit_end, unit_end))
+    assert valuation.drawdown_depth == pytest.approx((100 - raw_end) / 100)
+    assert valuation.unit_drawdown_depth == pytest.approx((100 - unit_end) / 100)
+
+
+def test_fixed_fact_stream_capital_keeps_first_admission_identity_across_reorder_and_restore():
+    withdrawal = FinancialOperation(1, 1, "capital", (0, -1, 0, 40), MINUTE, MINUTE, fees=((0, 6, 801),))
+    deposit = FinancialOperation(2, 2, "capital", (-1, 0, 0, 36), 2 * MINUTE, 2 * MINUTE, fees=((0, 9, 802),))
+    prefix = _capital_tape((withdrawal,), as_of=MINUTE)
+    full = replace(prefix, as_of=3 * MINUTE, operations=(deposit, withdrawal))
+    root, suffix = (FinancialExecutionRequestV1(financial=audited(raw)) for raw in (prefix, full))
+    admitted = FinancialInputClockV2(operation_id=2, source_id=63, source_sequence=900)
+    altered_root = FinancialInputClockV2(operation_id=1, source_id=63, source_sequence=899)
+    caller_schema, caller_state = "oma.fixed-fact.capital.v2", b"first-admission-complete"
+    with NativeFinancialStreamSessionV2(root) as stream:
+        assert _advance(stream) == []
+        checkpoint = stream.checkpoint(caller_schema=caller_schema, caller_state=caller_state)
+        frontier = stream.state()
+        omitted = FinancialExecutionRequestV1(financial=audited(replace(full, operations=(deposit,))))
+        for candidate, clocks, reason in (
+            (omitted, (admitted,), "removed or changed a prior financial fact"),
+            (suffix, (altered_root, admitted), "changed a prior financial source clock"),
+        ):
+            with pytest.raises(ValueError, match=reason):
+                stream.append(candidate, financial_clocks=clocks, expected_generation=0)
+            assert stream.state() == frontier
+        stream.append(suffix, financial_clocks=(admitted,), expected_generation=0)
+        assert _advance(stream) == []
+        warm = stream.result(finalize=True)
+
+    restored, caller = NativeFinancialStreamSessionV2.restore(
+        root, checkpoint, expected_sha256=sha256(checkpoint).hexdigest(), caller_schema=caller_schema,
+    )
+    with restored:
+        assert caller == caller_state
+        restored.append(suffix, financial_clocks=(admitted,), expected_generation=0)
+        assert _advance(restored) == []
+        cold = restored.result(finalize=True)
+
+    args = dict(sample_times_ns=(), reporting=BASIS)
+    static_original = FinancialExecutionRequestV1(
+        financial=audited(replace(full, operations=(withdrawal, deposit))),
+    )
+    static = execute(static_original)
+    observations = ((1, 0, 0), (1, 0, 0), (2, 63, 900), (2, 63, 900))
+    clocks = ((MINUTE,) * 4, (MINUTE,) * 4, (2 * MINUTE,) * 4, (2 * MINUTE,) * 4)
+    for result in (warm, cold):
+        b = result.observation_history.buffers
+        cash_boundaries = np.isin(b["kinds"], (2, 3))
+        assert tuple(map(tuple, b["identities"][cash_boundaries])) == observations
+        assert tuple(map(tuple, b["clocks"][cash_boundaries])) == clocks
+        assert b["flow_counts"][cash_boundaries].tolist() == [0, 1, 1, 2]
+    for valuation in (static.fixed_fact_valuation(static_original, **args),
+                      warm.fixed_fact_valuation((root, suffix), **args),
+                      cold.fixed_fact_valuation((root, suffix), **args)):
+        assert valuation.status == "VALID" and valuation.capital_operation_count == 2
+        assert valuation.economic_nav == (100., 100., 54., 54., 81., 81.)
+        assert valuation.unit_nav == pytest.approx((100., 100., 90., 90., 81., 81.))
+        assert valuation.drawdown_depth == pytest.approx(.46)
+        assert valuation.unit_drawdown_depth == pytest.approx(.19)
+
+    with pytest.raises(ContractError, match="VALUATION_STREAM_REQUEST_CHAIN_MISMATCH"):
+        cold.fixed_fact_valuation((suffix, root), **args)
+    with pytest.raises(ContractError, match="VALUATION_OBSERVATION_SOURCE_MISMATCH"):
+        replace(cold, observation_history=static.observation_history).fixed_fact_valuation((root, suffix), **args)

@@ -58,8 +58,38 @@ def _samples(evidence, grid):
     return tuple(sorted(selected))
 
 
-def _unit_path(evidence, request, indices, nav):
-    pairs = capital_boundaries(evidence, request)
+def _stream_capital_sources(evidence, originals, admission_clocks):
+    """Bind posted capital to the first native admission of each raw operation."""
+    required = set(map(int, evidence.flows[:, 0]))
+    sources = {}
+    for generation, (original, clocks) in enumerate(zip(originals, admission_clocks, strict=True)):
+        overrides = {op_id: (source, sequence) for op_id, source, sequence in clocks}
+        for index, operation in enumerate(financial_component(original).operations):
+            op_id = operation.operation_id
+            if op_id not in required:
+                continue
+            override = overrides.get(op_id)
+            if op_id in sources:
+                previous, source = sources[op_id]
+                if previous != operation or (override is not None and override != source):
+                    raise ContractError("VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED", "capital_flows",
+                                        "later admissions changed the original capital operation or source clock")
+                continue
+            # The root uses its raw input ordinal. Only the first admitting suffix
+            # can introduce an explicit clock for a new operation.
+            source = override if generation else (0, index)
+            if source is None:
+                raise ContractError("VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED", "capital_flows",
+                                    "the first admitting suffix lacks a capital source clock")
+            sources[op_id] = (operation, source)
+    if sources.keys() != required:
+        raise ContractError("VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED", "capital_flows",
+                            "every native capital row requires an original admitted raw operation")
+    return sources
+
+
+def _unit_path(evidence, request, indices, nav, *, operation_sources=None):
+    pairs = capital_boundaries(evidence, request, operation_sources=operation_sources)
     output = [nav[0]]
     units = 1.0
     reason = None
@@ -115,7 +145,7 @@ def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting
         request = financial_component(original_request)
     elif stream and type(original_request) is tuple:
         try:
-            binding.request.validate_request_chain(original_request)
+            admission_clocks = binding.request._validated_admission_clocks(original_request)
         except OutcomeUnavailable as error:
             raise ContractError("VALUATION_STREAM_FINALIZATION_REQUIRED", "result",
                                 "use a finalized native stream result") from error
@@ -139,9 +169,9 @@ def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting
         raise ContractError("VALUATION_HISTORY_REQUIRED", "observation_history", str(error)) from error
     if not evidence.complete or result.native.status not in ("COMPLETE", "UNPRICEABLE"):
         raise ContractError("VALUATION_HISTORY_INCOMPLETE", "observation_history", "complete retained valuation required")
+    operation_sources = None
     if stream and len(evidence.flows):
-        raise ContractError("VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED", "capital_flows",
-                            "authorize the native stream source ordinals and boundary clocks for capital flows")
+        operation_sources = _stream_capital_sources(evidence, original_request, admission_clocks)
     selected = _samples(evidence, sample_times_ns)
     b = evidence.buffers
     if stream and (int(b["clocks"][0, 0]), int(b["clocks"][-1, 0])) != (
@@ -159,7 +189,7 @@ def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting
     if reason is None:
         raw_depth = scan_ordered_mark_depth(clocks, nav)
         try:
-            unit_nav, reason = _unit_path(evidence, request, selected, nav)
+            unit_nav, reason = _unit_path(evidence, request, selected, nav, operation_sources=operation_sources)
         except ContractError:
             raise
         except ValueError as error:

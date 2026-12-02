@@ -82,6 +82,10 @@ class FinancialStreamRequestBindingV2:
         if hashlib.sha256(self.stream_json).hexdigest()!=self.identity:raise OutcomeInvalid("native stream chain changed")
     def validate_request_chain(self, original_requests):
         """Check every original request against its actual before-admission witness."""
+        self._validated_admission_clocks(original_requests)
+
+    def _validated_admission_clocks(self, original_requests):
+        """Return the raw financial source overrides of the admitted requests."""
         data, _ = self._fields()
         if hashlib.sha256(self.stream_json).hexdigest() != self.identity:
             raise OutcomeInvalid("native stream chain changed")
@@ -90,6 +94,7 @@ class FinancialStreamRequestBindingV2:
             raise OutcomeInvalid("action FX requires the complete immutable original stream request chain")
         if not data["finalized"]:
             raise OutcomeUnavailable("action FX requires a finalized native stream")
+        admission_clocks = []
         for row, original in zip(rows, original_requests, strict=True):
             before = FinancialStreamBeforeV2(wire_json=row["before_json"].encode("ascii"))._fields()
             FinancialRequestBindingV1(
@@ -98,6 +103,9 @@ class FinancialStreamRequestBindingV2:
                 opening_ns=before["opening_ns"], closing_ns=before["closing_ns"],
                 profile_revision=before["profile_revision"],
             ).validate_request(original)
+            admission_clocks.append(tuple(map(tuple, before["financial_clocks"])))
+        return tuple(admission_clocks)
+
     def to_metadata(self):
         self.validate();data,_=self._fields()
         return dict(schema="quantbt.financial.execution_binding.v2",role="NATIVE_ADMITTED_REQUEST_CHAIN",

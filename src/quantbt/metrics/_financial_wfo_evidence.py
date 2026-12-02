@@ -250,14 +250,20 @@ def _capital_fee(b, row, operation, request):
     return total
 
 
-def capital_boundaries(evidence, request):
-    b, flows = evidence.buffers, evidence.flows
+def _static_operation_sources(request):
+    carry = any(getattr(request, name) is not None for name in ("carry_bundle", "product_bundle", "order_bundle"))
     operations = {}
     for index, op in enumerate(request.operations):
-        if op.operation_id in operations and operations[op.operation_id][1] != op:
+        source = (0, index) if carry else (op.source_event_id, 0)
+        known = operations.setdefault(op.operation_id, (op, source))
+        if known[0] != op:
             fail("operations", "conflicting financial source identity")
-        operations.setdefault(op.operation_id, (index, op))
-    carry = any(getattr(request, name) is not None for name in ("carry_bundle", "product_bundle", "order_bundle"))
+    return operations
+
+
+def capital_boundaries(evidence, request, *, operation_sources=None):
+    b, flows = evidence.buffers, evidence.flows
+    operations = _static_operation_sources(request) if operation_sources is None else operation_sources
     pairs, used_ids = {}, set()
     for before in np.flatnonzero(b["kinds"] == 2):
         before, after = int(before), int(before) + 1
@@ -276,11 +282,11 @@ def capital_boundaries(evidence, request):
             fail("capital_flows", "unknown capital currency")
         if op_id not in operations:
             raise MissingEvidence("CAPITAL_FLOW_SOURCE_OPERATION_UNAVAILABLE")
-        index, op = operations[op_id]
+        op, source_clock = operations[op_id]
         if (op.kind != "capital" or op.payload != (source, destination, currency, count)
                 or op.economic_at != economic or op.revision != 0):
             fail("capital_flows", "capital row disagrees with its financial source operation")
-        expected_identity = (op_id, 0 if carry else op.source_event_id, index if carry else 0)
+        expected_identity = (op_id, *source_clock)
         expected_clock = (op.available_at, op.economic_at, op.available_at, op.available_at)
         if (tuple(map(int, b["identities"][before])) != expected_identity
                 or not np.array_equal(b["identities"][before], b["identities"][after])
