@@ -77840,3 +77840,19 @@ và financial replay. Cleanup rà 177 tiến trình, 38 hash,
 22 inode. Đính field /rows/222/fields/2, giữ riêng helper
 A127 và scope return screen. ACC-09/12 tiếp tục theo sổ.
 [Biên nhận A131](../docs/upgrades/q121-16/convergence-a131-public-contribution-crossing.json)
+
+#### D · A130/A130B checkpoint C3 trên native V2
+
+Giữ A130 FAIL do đọc nhầm trường ledger_fill_count.
+A130B giữ nguyên oracle với local_fill_count và gắn
+tám whole V2 cũ. Direct/rebuilt, hai mode, dương/zero,
+hai cutoff tạo 16 packet cùng caller-state.
+
+C2+20 giữ ACK và reserve, suffix chưa vào stream.
+C3+19 giữ fill dương ở ledger và client chưa thấy.
+Warm append và cold restore tiến trình khác khớp
+fill/cash/posting/clock; client nhận đúng C3+20.
+A130B 21,98 giây, đỉnh RSS 206.180.352 byte. Cleanup rà
+173 tiến trình, 188 hash, thu hồi 16.384 byte và bốn inode.
+Scope adapter thủ công đạt. Producer/plan và full BAR1M mở.
+[Biên nhận A130/A130B](../docs/upgrades/oma/convergence-a130-c3-stream-continuation.json)

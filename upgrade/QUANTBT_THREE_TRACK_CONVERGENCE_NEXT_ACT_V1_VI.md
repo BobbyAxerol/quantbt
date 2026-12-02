@@ -188,6 +188,15 @@ thủ công. Exit của producer còn gắn nguồn vào
 `ExecutionPlan`, hạ dữ liệu vào request và warm/cold.
 [Biên nhận A128](../docs/upgrades/oma/convergence-a128-c3-manual-native.json)
 
+**Continuation A130B.** Kiểm 16 packet A090 tại C2+20
+trước khi admit C3 và C3+19 sau fill/before receipt.
+Warm append và cold restore ở tiến trình khác giữ
+khớp caller-state, ledger, cash postings và receipt.
+Giữ 8 whole V2 gốc, zero lượt chạy lại các whole
+accounts. Producer cần chạy lại hai cutoff với
+`ExecutionPlan` và provenance nguồn thật của route.
+[Biên nhận A130/A130B](../docs/upgrades/oma/convergence-a130-c3-stream-continuation.json)
+
 [Minute resolver](../src/quantbt/contracts/minute_resolution.py) ·
 [Qualified bundle](../src/quantbt/contracts/bundle.py) ·
 [ExecutionPlan](../src/quantbt/planning/models.py) ·

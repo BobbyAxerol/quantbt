@@ -34,7 +34,7 @@ Kết quả mới giữ cùng runtime A090.
 | --- | --- |
 | Q121 16.7–16.8 | ACC-09/12, phạm vi R04/R07 còn thiếu, R05 cùng workload và actual-work counters, shared ledger attribution. |
 | RI 12 track | 29 signoff, gồm phần phụ thuộc run của bảy signoff. Cần scope adoption, Original A01/A04/A06, same-capital slot pair, grid/account trace, signed cash/FX và nguồn được cấp quyền. RI-10 production giữ `PLAN_ONLY`. RI-F vẫn zero looks. |
-| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. C1.1 có kiểm nguồn A125B và oracle native A128 với adapter thủ công. |
+| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer và path nội phút. C1.1 có nguồn A125B, oracle native A128 và warm/cold A130B với adapter thủ công. |
 | CI và release | Trình SHA/tree và hai workflow khi đạt tiền CI. Hosted CI đang ở 0 lượt. Báo cáo trên đúng SHA, sáu job và archive trước quyết định chứng nhận release. |
 
 [Danh sách theo owner](#quyết-định-của-owner-trước-ci) ·
@@ -1613,6 +1613,23 @@ Cleanup kiểm 77 hash, rà 171 tiến trình và thu hồi
 16.384 byte cùng bốn inode. Public producer phải chạy lại
 oracle này với source lowering và warm/cold đã chốt.
 [Biên nhận A128](oma/convergence-a128-c3-manual-native.json)
+
+### A130/A130B · Hai mốc tiếp tục native V2 của C3
+
+A130B đọc lại **16 packet** theo hai wheel, hai policy,
+phạm vi dương/zero và hai cutoff. Tại C2+20, stream giữ lệnh
+đã nhận và reserve, chưa nạp suffix C3. Tại C3+19, ca dương
+đã ghi fill vào ledger. Client giữ prefix trước receipt
+và nhận đúng một fill tại C3+20. Cold restore trong tiến
+trình khác giữ caller-state, tiền, vị thế, postings và
+clock khớp warm append. Dùng lại tám whole V2 đã lưu.
+
+Lượt A130 giữ lỗi harness đọc nhầm tên trường và dữ
+liệu đã ghi. Lượt A130B đạt trong 21,98 giây. Cleanup
+rà 173 tiến trình, kiểm 188 hash, thu hồi 16.384 byte
+và bốn inode. Scope vẫn là native V2 với adapter thủ công.
+Producer công khai và path nội phút giữ cổng riêng.
+[Biên nhận A130/A130B](oma/convergence-a130-c3-stream-continuation.json)
 
 ### Thu hồi tài nguyên và đối chiếu custody ba nhánh
 
