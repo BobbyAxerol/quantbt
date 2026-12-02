@@ -4,8 +4,7 @@ use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId};
 
 /// Minimal state required for lifecycle index validation. It deliberately
 /// contains no account/PyO3 types and may be assembled from any order layout.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct IndexOrderState {
     pub symbol: SymbolId,
     pub active: bool,
@@ -18,8 +17,7 @@ pub struct IndexOrderState {
 
 /// Indexes all live orders, not order history. Matching uses stable sequence
 /// priority; expiry/parent/OCO operations visit only their relevant members.
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct LifecycleIndexes {
     active_by_symbol: Vec<Vec<OrderHandle>>,
     active_by_sequence: BTreeMap<u64, OrderHandle>,

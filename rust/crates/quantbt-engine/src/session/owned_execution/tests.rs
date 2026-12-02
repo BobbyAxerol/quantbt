@@ -3,21 +3,41 @@ use super::*;
 
 #[test]
 fn observed_default_source_cannot_acquire_a_later_owner_and_rollback_releases_it() {
-    let mut state=NativeOwnedExecutionV1::new(vec![0.0],vec![0.0],vec![1.0],4,None,false,16).unwrap();
-    state.observed_sources.observe(7,16).unwrap();let checkpoint=state.checkpoint();
-    let row=OwnedCommandPolicyV1 {source_index:7,owner:1,role:OwnedOrderRoleV1::Plain,
-        close_group_on_flat:false,exclusive_symbol:false,protection:None,target:None};
-    assert!(state.register(2,vec![row.clone()]).is_err());assert_eq!(state.owner_count(),1);
-    state.observed_sources.observe(9,16).unwrap();state.restore(&checkpoint);
-    state.register(2,vec![OwnedCommandPolicyV1 {source_index:9,..row}]).unwrap();
-    assert_eq!(state.owner_of(7),0);assert_eq!(state.owner_of(9),1);
+    let mut state =
+        NativeOwnedExecutionV1::new(vec![0.0], vec![0.0], vec![1.0], 4, None, false, 16).unwrap();
+    state.observed_sources.observe(7, 16).unwrap();
+    let checkpoint = state.checkpoint();
+    let row = OwnedCommandPolicyV1 {
+        source_index: 7,
+        owner: 1,
+        role: OwnedOrderRoleV1::Plain,
+        close_group_on_flat: false,
+        exclusive_symbol: false,
+        protection: None,
+        target: None,
+    };
+    assert!(state.register(2, vec![row.clone()]).is_err());
+    assert_eq!(state.owner_count(), 1);
+    state.observed_sources.observe(9, 16).unwrap();
+    state.restore(&checkpoint);
+    state
+        .register(
+            2,
+            vec![OwnedCommandPolicyV1 {
+                source_index: 9,
+                ..row
+            }],
+        )
+        .unwrap();
+    assert_eq!(state.owner_of(7), 0);
+    assert_eq!(state.owner_of(9), 1);
 }
 
 #[test]
 fn target_limit_prices_fail_before_nonrepresentable_working_values() {
-    assert_eq!(target_limit_price_v1(100.0,1,0.01).unwrap(),99.0);
-    assert!(target_limit_price_v1(1e308,-1,0.99).is_err());
-    assert!(target_limit_price_v1(f64::from_bits(1),1,0.99).is_err());
+    assert_eq!(target_limit_price_v1(100.0, 1, 0.01).unwrap(), 99.0);
+    assert!(target_limit_price_v1(1e308, -1, 0.99).is_err());
+    assert!(target_limit_price_v1(f64::from_bits(1), 1, 0.99).is_err());
 }
 
 fn book(step: f64) -> NativeOwnerBookV1 {

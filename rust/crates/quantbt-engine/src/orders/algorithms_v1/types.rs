@@ -5,23 +5,20 @@ pub const MAXIMUM_ALGORITHM_ACTIONS_V1: usize = 4_096;
 pub const MAXIMUM_PROFIT_TARGETS_V1: usize = 64;
 pub const MAXIMUM_ALGORITHM_REPORTS_V1: usize = 65_536;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmLocusV1 {
     Client,
     Native,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ReferenceResolveV1 {
     Decision,
     Arrival,
     Refresh,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BboReferenceV1 {
     pub same_side: bool,
     /// One-based price level, never queue rank.
@@ -32,23 +29,20 @@ pub struct BboReferenceV1 {
     pub resolve: ReferenceResolveV1,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ProtectionActivationV1 {
     PartialFill,
     FullFill,
     ParentTerminalWithFill,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OcoCancelV1 {
     Fill,
     Trigger,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum TriggerSourceV1 {
     Last,
     Mark,
@@ -65,8 +59,7 @@ impl TriggerSourceV1 {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProfitTargetV1 {
     /// Absolute price-encoding counts, not distances from entry.
     pub trigger_ticks: i64,
@@ -74,8 +67,7 @@ pub struct ProfitTargetV1 {
     pub lots: i64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum TrailingDistanceV1 {
     /// Positive distance in price-encoding counts.
     Ticks(i64),
@@ -83,8 +75,7 @@ pub enum TrailingDistanceV1 {
     Ppm(u32),
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmPolicyV1 {
     Bbo {
         reference: BboReferenceV1,
@@ -140,8 +131,7 @@ pub enum AlgorithmPolicyV1 {
     },
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmSpecV1 {
     pub policy_id: u64,
     pub profile_revision: u64,
@@ -178,21 +168,18 @@ pub struct AlgorithmDecisionV1 {
     pub arrival_resolved: bool,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmKnowledgeV1 {
     ActorKnown,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmQuantityUnitV1 {
     Lots,
     QuoteCount { mode: OrderQuoteBudgetModeV1 },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmStatusV1 {
     Waiting,
     Running,
@@ -201,24 +188,21 @@ pub enum AlgorithmStatusV1 {
     Incomplete,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmChildRoleV1 {
     Entry,
     Stop,
     TakeProfit { target: usize },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmPendingV1 {
     Submit,
     Amend,
     Cancel,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmCancelCauseV1 {
     Deadline,
     MaximumActions,
@@ -233,8 +217,7 @@ pub enum AlgorithmCancelCauseV1 {
     ProtectionCorrection,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmChildViewV1 {
     pub order_id: u64,
     pub role: AlgorithmChildRoleV1,
@@ -251,8 +234,7 @@ pub struct AlgorithmChildViewV1 {
     pub cancel_cause: Option<AlgorithmCancelCauseV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlgorithmTraceKindV1 {
     Reference {
         resolve: ReferenceResolveV1,
@@ -292,21 +274,19 @@ pub enum AlgorithmTraceKindV1 {
         cause: AlgorithmCancelCauseV1,
     },
     Stopped {
-        #[serde(with="crate::checkpoint_codec::labels::required") ]
+        #[serde(with = "crate::checkpoint_codec::labels::required")]
         reason: crate::checkpoint_codec::labels::Label,
     },
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmTraceV1 {
     pub at: i64,
     pub order_id: Option<u64>,
     pub kind: AlgorithmTraceKindV1,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmOutputV1 {
     pub spec: AlgorithmSpecV1,
     pub knowledge: AlgorithmKnowledgeV1,
@@ -335,7 +315,7 @@ pub struct AlgorithmOutputV1 {
     pub trailing_stop_ticks: Option<i64>,
     pub fill_bracket: Option<FillBracketOutputV1>,
     pub status: AlgorithmStatusV1,
-    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    #[serde(with = "crate::checkpoint_codec::labels::optional")]
     pub reason: Option<crate::checkpoint_codec::labels::Label>,
     pub actions: usize,
     pub children: Vec<AlgorithmChildViewV1>,

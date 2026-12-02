@@ -6,8 +6,10 @@ pub(crate) struct WfoActivityLease<'a>(&'a AtomicBool);
 
 impl<'a> WfoActivityLease<'a> {
     pub(crate) fn acquire(active: &'a AtomicBool, message: &str) -> Result<Self, String> {
-        active.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-            .map(|_| Self(active)).map_err(|_| message.to_owned())
+        active
+            .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+            .map(|_| Self(active))
+            .map_err(|_| message.to_owned())
     }
 }
 

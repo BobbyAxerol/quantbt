@@ -12,7 +12,11 @@ fn event(id: u64, source: u64, phase: ClockPhaseV1, causes: Vec<u64>) -> ClockEv
         id: EventIdV1(id),
         source: SourceIdV1(source),
         source_sequence: id,
-        actor: if matches!(phase, ClockPhaseV1::Feedback | ClockPhaseV1::Decision) { ActorV1::Native } else { ActorV1::Exchange },
+        actor: if matches!(phase, ClockPhaseV1::Feedback | ClockPhaseV1::Decision) {
+            ActorV1::Native
+        } else {
+            ActorV1::Exchange
+        },
         times: EventTimesV1 {
             economic: TimestampNs(10),
             available: TimestampNs(10),

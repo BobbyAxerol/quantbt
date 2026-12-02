@@ -111,7 +111,8 @@ impl CarrySessionV1 {
                 self.accrue_into(event, state, account, currency, operations)?;
                 let loan = &state.borrow[&(account, currency)];
                 trace.requested_count = *count;
-                if loan.terms.law.order_quota().is_some() || loan.recalled
+                if loan.terms.law.order_quota().is_some()
+                    || loan.recalled
                     || add(balance.principal, *count)? > loan.terms.capacity
                     || add(balance.principal, *count)? > self.spec(currency)?.principal_limit
                 {

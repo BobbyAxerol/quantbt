@@ -1,7 +1,8 @@
 //! Explicit capture of the native report-to-financial-operation authority.
 use super::OrderExecutionStateV1;
 use crate::account::native_currency::{
-    FinancialAccountV1, FinancialCorrectionLineageV1, FinancialErrorV1, FinancialOperationKindV1, FinancialResult,
+    FinancialAccountV1, FinancialCorrectionLineageV1, FinancialErrorV1, FinancialOperationKindV1,
+    FinancialResult,
 };
 use std::collections::BTreeMap;
 
@@ -64,7 +65,9 @@ impl OrderExecutionStateV1 {
                 .applied
                 .get(&operation_id)
                 .ok_or_else(invalid_link)?;
-            let source = account.applied.get(&source_id)
+            let source = account
+                .applied
+                .get(&source_id)
                 .or_else(|| inherited.and_then(|lineage| lineage.operation(source_id)))
                 .ok_or_else(invalid_link)?;
             if operation.operation_id != operation_id

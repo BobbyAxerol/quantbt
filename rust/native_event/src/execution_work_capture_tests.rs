@@ -1047,8 +1047,12 @@ fn snapshot_clone_compatibility_batch_preserves_shared_arc_and_final_release() {
         assert_eq!(Arc::strong_count(&batch.inner), 1);
         let object = Py::new(py, batch.clone()).unwrap();
         let bound = object.bind(py);
-        let borrowed = bound.extract::<PyRef<'_, NativeActualWorkBatchCore>>().unwrap();
-        let guarded = bound.extract::<PyClassGuard<'_, NativeActualWorkBatchCore>>().unwrap();
+        let borrowed = bound
+            .extract::<PyRef<'_, NativeActualWorkBatchCore>>()
+            .unwrap();
+        let guarded = bound
+            .extract::<PyClassGuard<'_, NativeActualWorkBatchCore>>()
+            .unwrap();
         assert!(Arc::ptr_eq(&batch.inner, &borrowed.inner));
         assert!(Arc::ptr_eq(&batch.inner, &guarded.inner));
         assert_eq!(Arc::strong_count(&batch.inner), 2);
@@ -1061,11 +1065,45 @@ fn snapshot_clone_compatibility_batch_preserves_shared_arc_and_final_release() {
         assert_eq!(Arc::strong_count(&batch.inner), 3);
         drop(same_python);
         let other = Py::new(py, capture(1)).unwrap();
-        assert!(other.bind(py).extract::<NativeActualWorkBatchCore>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(other.bind(py).extract::<PyRef<'_, NativeActualWorkBatchCore>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<NativeActualWorkBatchCore>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<PyClassGuard<'_, NativeActualWorkBatchCore>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        let projection = bound.call_method0("as_dict").unwrap().cast_into::<PyDict>().unwrap();
+        assert!(
+            other
+                .bind(py)
+                .extract::<NativeActualWorkBatchCore>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            other
+                .bind(py)
+                .extract::<PyRef<'_, NativeActualWorkBatchCore>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<NativeActualWorkBatchCore>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<PyClassGuard<'_, NativeActualWorkBatchCore>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        let projection = bound
+            .call_method0("as_dict")
+            .unwrap()
+            .cast_into::<PyDict>()
+            .unwrap();
         projection.set_item("rows", Vec::<u64>::new()).unwrap();
         assert!(bound.setattr("capture_complete", false).is_err());
         assert_eq!(owned.inner.rows.len(), 1);
@@ -1080,6 +1118,9 @@ fn snapshot_clone_compatibility_batch_preserves_shared_arc_and_final_release() {
         assert_eq!(owned.inner.rows[0].counts.fills, Some(3));
         drop(owned);
         assert!(weak.upgrade().is_none());
-        assert_eq!(projection.get_item("rows").unwrap().unwrap().len().unwrap(), 0);
+        assert_eq!(
+            projection.get_item("rows").unwrap().unwrap().len().unwrap(),
+            0
+        );
     });
 }

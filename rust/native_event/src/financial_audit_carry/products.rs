@@ -8,7 +8,10 @@ fn optional_f(value: Option<f64>) -> Cell {
 pub(super) fn index_state(
     sections: &mut [Section],
     state: &CarryStateV1,
-    pending_order_quota: &std::collections::BTreeMap<quantbt_engine::account::native_currency::BalanceKeyV1, i64>,
+    pending_order_quota: &std::collections::BTreeMap<
+        quantbt_engine::account::native_currency::BalanceKeyV1,
+        i64,
+    >,
 ) {
     // Native BTree ordering is retained; no IDs are inferred from array offsets.
     let CarryStateV1 {
@@ -40,32 +43,38 @@ pub(super) fn index_state(
             minimum_accrual_count,
         } = terms;
         let mut fields = vec![
-                ("account", U(u64::from(account.0))),
-                ("currency", U(u64::from(currency.0))),
-                ("rate", D(rate.to_string())),
-                (
-                    "law",
-                    T(match law {
-                        RateLawV1::PerPeriod => "PerPeriod",
-                        RateLawV1::NominalApr => "NominalApr",
-                        RateLawV1::EffectiveApy => "EffectiveApy",
-                        RateLawV1::OrderQuotaPerPeriod { .. } => "OrderQuotaPerPeriod",
-                    }),
-                ),
-                ("period_ns", S(*period_ns)),
-                ("free_count", S(*free_count)),
-                ("capacity", S(*capacity)),
-                ("grace_until", S(*grace_until)),
-                ("available_at", S(*available_at)),
-                ("maximum_age_ns", S(*maximum_age_ns)),
-                ("minimum_accrual_count", S(*minimum_accrual_count)),
-                ("accrued_through", S(*accrued_through)),
-                ("recalled", B(*recalled)),
+            ("account", U(u64::from(account.0))),
+            ("currency", U(u64::from(currency.0))),
+            ("rate", D(rate.to_string())),
+            (
+                "law",
+                T(match law {
+                    RateLawV1::PerPeriod => "PerPeriod",
+                    RateLawV1::NominalApr => "NominalApr",
+                    RateLawV1::EffectiveApy => "EffectiveApy",
+                    RateLawV1::OrderQuotaPerPeriod { .. } => "OrderQuotaPerPeriod",
+                }),
+            ),
+            ("period_ns", S(*period_ns)),
+            ("free_count", S(*free_count)),
+            ("capacity", S(*capacity)),
+            ("grace_until", S(*grace_until)),
+            ("available_at", S(*available_at)),
+            ("maximum_age_ns", S(*maximum_age_ns)),
+            ("minimum_accrual_count", S(*minimum_accrual_count)),
+            ("accrued_through", S(*accrued_through)),
+            ("recalled", B(*recalled)),
         ];
         if let RateLawV1::OrderQuotaPerPeriod { digest, quantum } = law {
-            fields.push(("order_quota_policy_sha256", D(crate::financial_stream::hex(digest))));
+            fields.push((
+                "order_quota_policy_sha256",
+                D(crate::financial_stream::hex(digest)),
+            ));
             fields.push(("order_quota_currency_quantum", D(quantum.to_string())));
-            fields.push(("pending_order_quota_count", optional_s(pending_order_quota.get(&(account, currency)).copied())));
+            fields.push((
+                "pending_order_quota_count",
+                optional_s(pending_order_quota.get(&(account, currency)).copied()),
+            ));
         }
         push(sections, "carry.borrow", fields);
     }

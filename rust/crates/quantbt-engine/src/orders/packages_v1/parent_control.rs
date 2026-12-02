@@ -7,15 +7,13 @@ use std::collections::BTreeMap;
 pub const PACKAGE_PARENT_CONTROL_SCHEMA_V1: u32 = 1;
 pub const MAX_PARENT_COMMANDS_V1: usize = 4096;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum PackageParentActionV1 {
     Cancel,
     ReplaceTotal { target_units: i64 },
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct PackageParentCommandV1 {
     pub command_id: u64,
     pub package_id: u64,
@@ -38,8 +36,7 @@ impl PackageParentCommandV1 {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PackageParentReceiptV1 {
     pub command: PackageParentCommandV1,
     pub request_event_id: Option<u64>,
@@ -49,12 +46,11 @@ pub struct PackageParentReceiptV1 {
     pub delivered: bool,
     pub accepted: Option<bool>,
     pub accepted_target_units: Option<i64>,
-    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    #[serde(with = "crate::checkpoint_codec::labels::optional")]
     pub reason: Option<crate::checkpoint_codec::labels::Label>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PackageAtomicAttemptV1 {
     pub revision: u64,
     pub units: i64,
@@ -64,8 +60,7 @@ pub struct PackageAtomicAttemptV1 {
     pub delivered: bool,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PackageParentStateV1 {
     pub original_target_units: i64,
     pub accepted_target_units: i64,

@@ -24,17 +24,28 @@ impl CarrySessionV1 {
         let orders = self.order_execution.as_ref().expect("order owner");
         let live = &self.account.state().reservations;
         let candidate = proposed.place.order_id;
-        for budget in budgets.iter().filter(|budget| budget.account == proposed.place.account) {
+        for budget in budgets
+            .iter()
+            .filter(|budget| budget.account == proposed.place.account)
+        {
             let proposed_count = held_count(&projection, budget.currency);
             if proposed_count == 0 {
                 continue;
             }
             let mut members = BTreeSet::new();
             for id in &budget.package_ids {
-                let package = orders.packages.get(id).ok_or(FinancialErrorV1::InvalidInput(
-                    "package cash budget requires configured packages",
-                ))?;
-                members.extend(package.nodes.values().flat_map(|node| node.orders.iter().copied()));
+                let package = orders
+                    .packages
+                    .get(id)
+                    .ok_or(FinancialErrorV1::InvalidInput(
+                        "package cash budget requires configured packages",
+                    ))?;
+                members.extend(
+                    package
+                        .nodes
+                        .values()
+                        .flat_map(|node| node.orders.iter().copied()),
+                );
             }
             if !members.contains(&candidate) {
                 continue;
@@ -43,7 +54,9 @@ impl CarrySessionV1 {
             let mut spent = 0i128;
             for id in members {
                 if id != candidate {
-                    let reservation = orders.aliases.resolve(id as i64)
+                    let reservation = orders
+                        .aliases
+                        .resolve(id as i64)
                         .and_then(|handle| orders.orders.get(handle))
                         .and_then(|order| order.reservation_id)
                         .and_then(|id| live.get(&id));
@@ -71,7 +84,9 @@ impl CarrySessionV1 {
 }
 
 fn held_count(reservation: &FinancialReservationV1, currency: CurrencyId) -> i128 {
-    reservation.remaining.iter()
+    reservation
+        .remaining
+        .iter()
         .filter(|row| row.currency == currency)
         .map(|row| i128::from(row.count))
         .sum()

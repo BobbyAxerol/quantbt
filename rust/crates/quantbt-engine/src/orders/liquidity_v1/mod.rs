@@ -14,11 +14,11 @@
 //! returning Err must itself obey the financial journal's rollback contract.
 
 mod book;
+mod checkpoint;
 mod events;
 mod queue;
 mod transaction;
 mod types;
-mod checkpoint;
 pub(crate) use checkpoint::rebind_durable_liquidity_v1;
 
 pub use book::LiquidityStateV1;

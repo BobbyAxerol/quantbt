@@ -637,7 +637,10 @@ fn execution_link_capacity_is_aggregate_and_never_truncates() {
         Err(FinancialErrorV1::Capacity)
     );
     assert_eq!(
-        o.capture_audit_links(&s.account, 3, None).unwrap().links().len(),
+        o.capture_audit_links(&s.account, 3, None)
+            .unwrap()
+            .links()
+            .len(),
         3
     );
     s.state.withdrawals.insert((A, C), false);

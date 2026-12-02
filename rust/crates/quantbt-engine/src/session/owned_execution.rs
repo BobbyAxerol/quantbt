@@ -6,49 +6,64 @@
 
 use std::collections::HashMap;
 
-mod state;
-mod input_extension;
-mod runtime;
-mod lifecycle;
-pub mod wire;
-mod observed_sources;
 #[cfg(test)]
 mod capacity_floor_tests;
+mod input_extension;
 #[cfg(test)]
 mod integration_tests;
-pub use state::{NativeOwnedExecutionV1, OwnedExecutionCheckpointV1, OwnedTargetResolutionV1,OwnedCycleV1};
+mod lifecycle;
+mod observed_sources;
+mod runtime;
+mod state;
+pub mod wire;
+pub use state::{
+    NativeOwnedExecutionV1, OwnedCycleV1, OwnedExecutionCheckpointV1, OwnedTargetResolutionV1,
+};
 
 pub const OWNED_EXECUTION_SCHEMA_V1: &str = "quantbt.native_event.owned_execution.v1";
 pub const ACCOUNT_OWNER_V1: i64 = 0;
 pub const DEFAULT_OWNER_LIMIT_V1: usize = 16_384;
 
 fn capacity_tolerance_v2(capacity: f64, step: f64) -> f64 {
-    let capacity=capacity.abs();
+    let capacity = capacity.abs();
     let bits = capacity.to_bits();
-    let ulp = if capacity == f64::MAX { capacity-f64::from_bits(bits-1) }
-        else { f64::from_bits(bits+1)-capacity };
-    if step > 0.0 { (8.0*ulp).min(step*1e-8) } else { 8.0*ulp }
+    let ulp = if capacity == f64::MAX {
+        capacity - f64::from_bits(bits - 1)
+    } else {
+        f64::from_bits(bits + 1) - capacity
+    };
+    if step > 0.0 {
+        (8.0 * ulp).min(step * 1e-8)
+    } else {
+        8.0 * ulp
+    }
 }
 
 /// Floor a declared budget without granting a lot through an absolute epsilon.
-pub fn capacity_quantity_floor_v2(available: f64, step: f64) -> Result<f64,String> {
-    if !available.is_finite() || !step.is_finite() || available<0.0 || step<0.0 {
+pub fn capacity_quantity_floor_v2(available: f64, step: f64) -> Result<f64, String> {
+    if !available.is_finite() || !step.is_finite() || available < 0.0 || step < 0.0 {
         return Err("finite nonnegative capacity and lot step required".to_owned());
     }
-    if step==0.0 { return Ok(available); }
-    let units=available/step;
-    if !units.is_finite() || units>9_007_199_254_740_991.0 {
+    if step == 0.0 {
+        return Ok(available);
+    }
+    let units = available / step;
+    if !units.is_finite() || units > 9_007_199_254_740_991.0 {
         return Err("quantized capacity exceeds the exact f64 integer-count range".to_owned());
     }
-    let candidate=units.round_ties_even()*step;
-    if candidate.is_finite() && candidate<=available+capacity_tolerance_v2(candidate.max(available),step) {
+    let candidate = units.round_ties_even() * step;
+    if candidate.is_finite()
+        && candidate <= available + capacity_tolerance_v2(candidate.max(available), step)
+    {
         return Ok(candidate);
     }
-    let mut lower=units.floor()*step;
-    if lower>available+capacity_tolerance_v2(lower.max(available),step) {
-        lower=(units.floor()-1.0).max(0.0)*step;
+    let mut lower = units.floor() * step;
+    if lower > available + capacity_tolerance_v2(lower.max(available), step) {
+        lower = (units.floor() - 1.0).max(0.0) * step;
     }
-    if !lower.is_finite() { return Err("quantized capacity cannot produce a finite quantity".to_owned()); }
+    if !lower.is_finite() {
+        return Err("quantized capacity cannot produce a finite quantity".to_owned());
+    }
     Ok(lower)
 }
 
@@ -79,17 +94,22 @@ pub fn updated_entry_basis_v1(before: f64, basis: f64, added: f64, price: f64, a
     }
 }
 
-pub fn target_limit_price_v1(price:f64,side:i8,offset:f64)->Result<f64,String> {
-    let actual=price*(1.0-f64::from(side)*offset);
-    if !price.is_finite() || price<=0.0 || ![-1,1].contains(&side)
-        || !offset.is_finite() || !(0.0..1.0).contains(&offset) || !actual.is_finite() || actual<=0.0 {
+pub fn target_limit_price_v1(price: f64, side: i8, offset: f64) -> Result<f64, String> {
+    let actual = price * (1.0 - f64::from(side) * offset);
+    if !price.is_finite()
+        || price <= 0.0
+        || ![-1, 1].contains(&side)
+        || !offset.is_finite()
+        || !(0.0..1.0).contains(&offset)
+        || !actual.is_finite()
+        || actual <= 0.0
+    {
         return Err("target limit price arithmetic overflow or underflow".to_owned());
     }
     Ok(actual)
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedProtectionPolicyV1 {
     pub take_profit_pct: Option<f64>,
     pub stop_loss_pct: Option<f64>,
@@ -115,8 +135,7 @@ impl OwnedProtectionPolicyV1 {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum OwnedOrderRoleV1 {
     Plain,
     Entry,
@@ -125,16 +144,14 @@ pub enum OwnedOrderRoleV1 {
     Target,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum TargetBasisV1 {
     Units,
     Notional,
     Weight,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedTargetV1 {
     pub value: f64,
     pub basis: TargetBasisV1,
@@ -155,8 +172,7 @@ impl OwnedTargetV1 {
 }
 
 /// Nonfinancial source metadata; a source index cannot change meaning in a run.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedCommandPolicyV1 {
     pub source_index: i64,
     pub owner: i64,
@@ -175,9 +191,15 @@ impl OwnedCommandPolicyV1 {
         if let Some(policy) = &self.protection {
             policy.validate()?;
         }
-        if (matches!(self.role,OwnedOrderRoleV1::Entry|OwnedOrderRoleV1::TakeProfit|OwnedOrderRoleV1::StopLoss)
-                || self.exclusive_symbol) && self.protection.is_none() {
-            return Err("managed role/exclusivity requires an explicit protection policy".to_owned());
+        if (matches!(
+            self.role,
+            OwnedOrderRoleV1::Entry | OwnedOrderRoleV1::TakeProfit | OwnedOrderRoleV1::StopLoss
+        ) || self.exclusive_symbol)
+            && self.protection.is_none()
+        {
+            return Err(
+                "managed role/exclusivity requires an explicit protection policy".to_owned(),
+            );
         }
         if let Some(target) = &self.target {
             target.validate()?;
@@ -196,8 +218,7 @@ impl OwnedCommandPolicyV1 {
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedLotV1 {
     pub owner: i64,
     pub symbol: usize,
@@ -210,16 +231,14 @@ pub struct OwnedLotV1 {
     pub adjustment: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedAllocationV1 {
     pub owner: i64,
     pub quantity: f64,
     pub gross: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedFillFactV1 {
     pub bar: usize,
     pub order_id: i64,
@@ -231,16 +250,14 @@ pub struct OwnedFillFactV1 {
     pub allocations: Vec<OwnedAllocationV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedLotMarkV1 {
     pub lot: OwnedLotV1,
     pub unrealized: f64,
     pub net_pnl: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OwnedMarkV1 {
     pub bar: usize,
     pub rows: Vec<OwnedLotMarkV1>,
@@ -249,8 +266,7 @@ pub struct OwnedMarkV1 {
 }
 
 /// Owner-first then insertion-order NETTING allocations from actual executions.
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct NativeOwnerBookV1 {
     steps: Vec<f64>,
     multipliers: Vec<f64>,
@@ -267,8 +283,7 @@ pub struct NativeOwnerBookV1 {
 }
 
 /// Current lots and history cursors; never clone the historical fill/mark tape.
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct OwnerBookCheckpointV1 {
     lots: Vec<OwnedLotV1>,
     quantity_scales: Vec<f64>,
@@ -281,45 +296,107 @@ pub struct OwnerBookCheckpointV1 {
 }
 
 impl NativeOwnerBookV1 {
-    fn validate_checkpoint_shape(&self,symbols:usize,owners:usize)->Result<(),String> {
-        if self.steps.len()!=symbols || self.multipliers.len()!=symbols || self.quantity_scales.len()!=symbols
-            || self.lots.len()>self.limit || self.fills.len()>self.limit || self.marks.len()>self.limit
-            || self.indices.len()!=self.lots.len() || self.fills.len()>self.fill_count
-            || self.activation_fill_count.is_some_and(|n|n>self.fill_count)
-            || self.quantity_scales.iter().any(|v|!v.is_finite() || *v<0.0)
-            || self.lots.iter().enumerate().any(|(i,l)|l.symbol>=symbols || l.owner<0 || l.owner as usize>=owners
-                || self.indices.get(&(l.owner,l.symbol))!=Some(&i)
-                || [l.quantity,l.basis,l.realized,l.fees,l.funding,l.terminated_mtm,l.adjustment].iter().any(|v|!v.is_finite()))
-            || self.fills.iter().any(|f|f.symbol>=symbols || f.owner<0 || f.owner as usize>=owners
-                || [f.quantity,f.price,f.fee].iter().any(|v|!v.is_finite()) || f.quantity==0.0 || f.price<=0.0 || f.fee<0.0
-                || f.allocations.iter().any(|a|a.owner<0 || a.owner as usize>=owners || !a.quantity.is_finite() || !a.gross.is_finite()))
-            || self.marks.iter().any(|m|!m.total_net_pnl.is_finite() || !m.account_pnl.is_finite()
-                || m.rows.iter().any(|r|r.lot.symbol>=symbols || !r.unrealized.is_finite() || !r.net_pnl.is_finite()))
-        {return Err("invalid committed owner book history".to_owned());} Ok(())
+    fn validate_checkpoint_shape(&self, symbols: usize, owners: usize) -> Result<(), String> {
+        if self.steps.len() != symbols
+            || self.multipliers.len() != symbols
+            || self.quantity_scales.len() != symbols
+            || self.lots.len() > self.limit
+            || self.fills.len() > self.limit
+            || self.marks.len() > self.limit
+            || self.indices.len() != self.lots.len()
+            || self.fills.len() > self.fill_count
+            || self
+                .activation_fill_count
+                .is_some_and(|n| n > self.fill_count)
+            || self
+                .quantity_scales
+                .iter()
+                .any(|v| !v.is_finite() || *v < 0.0)
+            || self.lots.iter().enumerate().any(|(i, l)| {
+                l.symbol >= symbols
+                    || l.owner < 0
+                    || l.owner as usize >= owners
+                    || self.indices.get(&(l.owner, l.symbol)) != Some(&i)
+                    || [
+                        l.quantity,
+                        l.basis,
+                        l.realized,
+                        l.fees,
+                        l.funding,
+                        l.terminated_mtm,
+                        l.adjustment,
+                    ]
+                    .iter()
+                    .any(|v| !v.is_finite())
+            })
+            || self.fills.iter().any(|f| {
+                f.symbol >= symbols
+                    || f.owner < 0
+                    || f.owner as usize >= owners
+                    || [f.quantity, f.price, f.fee].iter().any(|v| !v.is_finite())
+                    || f.quantity == 0.0
+                    || f.price <= 0.0
+                    || f.fee < 0.0
+                    || f.allocations.iter().any(|a| {
+                        a.owner < 0
+                            || a.owner as usize >= owners
+                            || !a.quantity.is_finite()
+                            || !a.gross.is_finite()
+                    })
+            })
+            || self.marks.iter().any(|m| {
+                !m.total_net_pnl.is_finite()
+                    || !m.account_pnl.is_finite()
+                    || m.rows.iter().any(|r| {
+                        r.lot.symbol >= symbols
+                            || !r.unrealized.is_finite()
+                            || !r.net_pnl.is_finite()
+                    })
+            })
+        {
+            return Err("invalid committed owner book history".to_owned());
+        }
+        Ok(())
     }
 
     fn checkpoint_configuration_matches(&self, other: &Self) -> bool {
-        self.steps == other.steps && self.multipliers == other.multipliers
-            && self.retain_details == other.retain_details && self.limit == other.limit
+        self.steps == other.steps
+            && self.multipliers == other.multipliers
+            && self.retain_details == other.retain_details
+            && self.limit == other.limit
     }
 
     #[must_use]
     pub fn checkpoint(&self) -> OwnerBookCheckpointV1 {
-        OwnerBookCheckpointV1 { lots:self.lots.clone(),quantity_scales:self.quantity_scales.clone(),
-            fills_len:self.fills.len(),marks_len:self.marks.len(),last_mark:self.marks.last().cloned(),
-            fill_count:self.fill_count,enabled:self.enabled,activation_fill_count:self.activation_fill_count }
+        OwnerBookCheckpointV1 {
+            lots: self.lots.clone(),
+            quantity_scales: self.quantity_scales.clone(),
+            fills_len: self.fills.len(),
+            marks_len: self.marks.len(),
+            last_mark: self.marks.last().cloned(),
+            fill_count: self.fill_count,
+            enabled: self.enabled,
+            activation_fill_count: self.activation_fill_count,
+        }
     }
 
-    pub fn restore(&mut self,checkpoint:&OwnerBookCheckpointV1) {
-        self.lots.clone_from(&checkpoint.lots);self.quantity_scales.clone_from(&checkpoint.quantity_scales);
+    pub fn restore(&mut self, checkpoint: &OwnerBookCheckpointV1) {
+        self.lots.clone_from(&checkpoint.lots);
+        self.quantity_scales.clone_from(&checkpoint.quantity_scales);
         self.indices.clear();
-        for (index,lot) in self.lots.iter().enumerate() {self.indices.insert((lot.owner,lot.symbol),index);}
-        self.fills.truncate(checkpoint.fills_len);self.marks.truncate(checkpoint.marks_len);
-        if let Some(mark)=&checkpoint.last_mark {
-            if let Some(last)=self.marks.last_mut() {*last=mark.clone();}
+        for (index, lot) in self.lots.iter().enumerate() {
+            self.indices.insert((lot.owner, lot.symbol), index);
         }
-        self.fill_count=checkpoint.fill_count;self.enabled=checkpoint.enabled;
-        self.activation_fill_count=checkpoint.activation_fill_count;
+        self.fills.truncate(checkpoint.fills_len);
+        self.marks.truncate(checkpoint.marks_len);
+        if let Some(mark) = &checkpoint.last_mark {
+            if let Some(last) = self.marks.last_mut() {
+                *last = mark.clone();
+            }
+        }
+        self.fill_count = checkpoint.fill_count;
+        self.enabled = checkpoint.enabled;
+        self.activation_fill_count = checkpoint.activation_fill_count;
     }
 
     pub fn new(

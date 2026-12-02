@@ -7,8 +7,7 @@ use quantbt_domain::{
 pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
 
 /// A profile is a modeled rule, never an inferred current venue specification.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderExecutionProfileV1 {
     pub revision: u64,
     pub report_mode: crate::orders::lifecycle_v1::ReportModeV1,
@@ -21,8 +20,7 @@ pub struct OrderExecutionProfileV1 {
     pub feedback_latency_ns: i64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderInstrumentKindV1 {
     Spot { base: CurrencyId, quote: CurrencyId },
     Position { instrument: InstrumentId },
@@ -30,8 +28,7 @@ pub enum OrderInstrumentKindV1 {
 
 /// Instrument references bind the already compiled financial plan. Quote-price
 /// ticks and quantity lots remain separate dimensions even when both are ints.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderInstrumentBindingV1 {
     pub symbol: u32,
     pub definition_revision: u64,
@@ -47,8 +44,7 @@ pub struct OrderInstrumentBindingV1 {
     pub taker_fees: Vec<OrderFeeRuleV1>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderDemandV1 {
     /// Contracts for a position instrument, base-lot units for a spot pair.
     Lots(i64),
@@ -58,15 +54,13 @@ pub enum OrderDemandV1 {
     },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderStyleV1 {
     Market,
     Limit { price_ticks: i64 },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderTimeInForceV1 {
     Gtc,
     Ioc,
@@ -74,8 +68,7 @@ pub enum OrderTimeInForceV1 {
     Gtd { expires_at: i64 },
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderPlaceV1 {
     pub order_id: u64,
     pub task_id: u64,
@@ -90,8 +83,7 @@ pub struct OrderPlaceV1 {
     pub post_only: bool,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderCommandKindV1 {
     Place(OrderPlaceV1),
     Cancel {
@@ -106,15 +98,13 @@ pub enum OrderCommandKindV1 {
     },
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderCommandV1 {
     pub command_id: u64,
     pub kind: OrderCommandKindV1,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderLiquidityRoleV1 {
     Maker,
     Taker,
@@ -123,8 +113,7 @@ pub enum OrderLiquidityRoleV1 {
 /// An explicit bounded synthetic execution opportunity, not a prescribed fill.
 /// The session must have a real eligible order and pass financial admission.
 /// All orders share its remaining lot budget; capacity is not per-order.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderOpportunityV1 {
     pub liquidity_id: u64,
     pub symbol: u32,
@@ -149,8 +138,7 @@ pub struct OrderMaintenanceCheckV1 {
 
 /// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
 /// is explicit at the owner, not inferred from callback order or host timing.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderActionV1 {
     ConfigureBarController(crate::orders::bar_controller_v1::BarControllerConfigV1),
     ConfigureBarControllerV2 {
@@ -170,10 +158,27 @@ pub enum OrderActionV1 {
         commands: Vec<crate::orders::packages_v1::PackageParentCommandV1>,
     },
     PackageParentRequest(crate::orders::packages_v1::PackageParentCommandV1),
-    PackageParentEffective { package_id: u64, command_id: u64, cancel: bool },
-    PackageParentFeedback { package_id: u64, command_id: u64 },
-    PackageAtomicControlled { package_id: u64, quote_id: Option<u64>, units: i64, token: u64 },
-    PackageAtomicControlledFeedback { package_id: u64, units: i64, success: bool, token: u64 },
+    PackageParentEffective {
+        package_id: u64,
+        command_id: u64,
+        cancel: bool,
+    },
+    PackageParentFeedback {
+        package_id: u64,
+        command_id: u64,
+    },
+    PackageAtomicControlled {
+        package_id: u64,
+        quote_id: Option<u64>,
+        units: i64,
+        token: u64,
+    },
+    PackageAtomicControlledFeedback {
+        package_id: u64,
+        units: i64,
+        success: bool,
+        token: u64,
+    },
     PackageWake {
         package_id: u64,
         locus: crate::orders::algorithms_v1::AlgorithmLocusV1,
@@ -299,7 +304,10 @@ pub enum OrderActionV1 {
     /// Appended so checkpoints of earlier receipt seeds retain their action indices.
     ImportAccountReceiptsV2 {
         cash: Vec<ImportedCashReceiptV1>,
-        positions: std::collections::BTreeMap<u64, crate::account::native_currency::FinancialPositionEffectV1>,
+        positions: std::collections::BTreeMap<
+            u64,
+            crate::account::native_currency::FinancialPositionEffectV1,
+        >,
         terminal: Option<TerminalOrderFeedbackV1>,
         working: Option<Box<WorkingOrderHandoffV1>>,
     },
@@ -361,7 +369,15 @@ pub struct ModeledWorkingOrderHandoffV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer, Position, PositionCorrection, PositionClaimCorrection, ProductExpiry }
+pub enum ImportedCashReceiptKindV1 {
+    Product,
+    Funding,
+    Transfer,
+    Position,
+    PositionCorrection,
+    PositionClaimCorrection,
+    ProductExpiry,
+}
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ImportedCashReceiptV1 {
@@ -423,8 +439,17 @@ pub struct RecordedCorrectionMemberV1 {
 impl OrderActionV1 {
     pub fn package_atomic_parts(&self) -> Option<(u64, Option<u64>, i64)> {
         match self {
-            Self::PackageAtomic {package_id,quote_id,units}
-            | Self::PackageAtomicControlled {package_id,quote_id,units,..} => Some((*package_id,*quote_id,*units)),
+            Self::PackageAtomic {
+                package_id,
+                quote_id,
+                units,
+            }
+            | Self::PackageAtomicControlled {
+                package_id,
+                quote_id,
+                units,
+                ..
+            } => Some((*package_id, *quote_id, *units)),
             _ => None,
         }
     }
@@ -469,8 +494,12 @@ impl OrderActionV1 {
             | Self::AlgorithmObservation { .. }
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
-            Self::Submit(_) | Self::Decision { .. } | Self::PackageParentRequest(_) => (Actor::Client, Phase::Decision),
-            Self::CloseAllWake { .. } | Self::MaintenanceCheck(_) => (Actor::Native, Phase::Decision),
+            Self::Submit(_) | Self::Decision { .. } | Self::PackageParentRequest(_) => {
+                (Actor::Client, Phase::Decision)
+            }
+            Self::CloseAllWake { .. } | Self::MaintenanceCheck(_) => {
+                (Actor::Native, Phase::Decision)
+            }
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,
@@ -485,12 +514,18 @@ impl OrderActionV1 {
             Self::PackageFinancialFeedback { .. }
             | Self::PackageValuationFeedback { .. }
             | Self::PackageAtomicFeedback { .. } => (Actor::Client, Phase::Feedback),
-            Self::PackageParentFeedback { .. } | Self::PackageAtomicControlledFeedback { .. } => (Actor::Client, Phase::Feedback),
-            Self::PackageParentEffective { cancel: true, .. } => (Actor::Exchange, Phase::CancelEffective),
-            Self::PackageParentEffective { cancel: false, .. } => (Actor::Exchange, Phase::CommandArrival),
-            Self::PackageFinancial { .. } | Self::PackageAtomic { .. } | Self::PackageAtomicControlled { .. } => {
-                (Actor::Exchange, Phase::Execution)
+            Self::PackageParentFeedback { .. } | Self::PackageAtomicControlledFeedback { .. } => {
+                (Actor::Client, Phase::Feedback)
             }
+            Self::PackageParentEffective { cancel: true, .. } => {
+                (Actor::Exchange, Phase::CancelEffective)
+            }
+            Self::PackageParentEffective { cancel: false, .. } => {
+                (Actor::Exchange, Phase::CommandArrival)
+            }
+            Self::PackageFinancial { .. }
+            | Self::PackageAtomic { .. }
+            | Self::PackageAtomicControlled { .. } => (Actor::Exchange, Phase::Execution),
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..
@@ -511,8 +546,7 @@ impl OrderActionV1 {
 pub(crate) const RECORDED_CORRECTION_GROUP_REASON: &str = "AUTHORIZED_EXECUTION_CORRECTION_GROUP";
 
 /// Opt-in schema 1; prices come only from the existing committed carry frame.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderRiskObservationSourceV1 {
     CommittedCarryPricesV1,
     /// Explicit modeled depth/package/algorithm and due-currency composition.
@@ -522,8 +556,7 @@ pub enum OrderRiskObservationSourceV1 {
     RecordedCommittedCarryPricesV1,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderReportKindV1 {
     Submitted,
     Accepted,
@@ -538,8 +571,7 @@ pub enum OrderReportKindV1 {
     Expired,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderReportV1 {
     pub report_id: u64,
     pub order_id: u64,
@@ -566,7 +598,7 @@ pub struct OrderReportV1 {
     pub fill_price_ticks: Option<i64>,
     pub liquidity_role: Option<OrderLiquidityRoleV1>,
     pub fees: Vec<(CurrencyId, i64)>,
-    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    #[serde(with = "crate::checkpoint_codec::labels::optional")]
     pub reason: Option<crate::checkpoint_codec::labels::Label>,
 }
 
@@ -622,8 +654,7 @@ pub struct OrderDecisionViewV1 {
 
 /// A delivered native journal fact. Operation IDs identify the existing
 /// financial postings; this does not create an order or another cash book.
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ReceivedAccountReportV1 {
     pub report_id: u64,
     pub source_event_id: u64,

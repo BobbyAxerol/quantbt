@@ -68,10 +68,19 @@ pub(super) fn prepare_carry_inputs_v1(
         .events
         .iter()
         .any(|event| matches!(&event.action, CarryActionV1::Order(_)));
-    let work_bar_controller_contract = bundle.events.iter().any(|event| matches!(&event.action,
-        CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::ConfigureBarController(_)
-            | crate::orders::execution_v1::OrderActionV1::ConfigureBarControllerV2 { .. })));
-    for (index, op) in std::mem::take(&mut request.operations).into_iter().enumerate() {
+    let work_bar_controller_contract = bundle.events.iter().any(|event| {
+        matches!(
+            &event.action,
+            CarryActionV1::Order(
+                crate::orders::execution_v1::OrderActionV1::ConfigureBarController(_)
+                    | crate::orders::execution_v1::OrderActionV1::ConfigureBarControllerV2 { .. }
+            )
+        )
+    });
+    for (index, op) in std::mem::take(&mut request.operations)
+        .into_iter()
+        .enumerate()
+    {
         if op.operation_id >= (CARRY_OPERATION_BASE / 16)
             || op.source_event_id >= CARRY_OPERATION_BASE
             || op.available_at != op.economic_at
@@ -177,17 +186,19 @@ pub(super) fn prepare_carry_inputs_v1(
                     | CarryActionV1::FxObservation { .. }
                     | CarryActionV1::FxInvalidation { .. }
                     | CarryActionV1::MarkObservation { .. }
+                    | CarryActionV1::Product(crate::account::products::ProductActionV1::Define(
+                        _,
+                    ))
+                    | CarryActionV1::Product(crate::account::products::ProductActionV1::Fixing {
+                        ..
+                    })
+                    | CarryActionV1::Product(crate::account::products::ProductActionV1::Halt {
+                        ..
+                    })
                     | CarryActionV1::Product(
-                        crate::account::products::ProductActionV1::Define(_),
-                    )
-                    | CarryActionV1::Product(
-                        crate::account::products::ProductActionV1::Fixing { .. },
-                    )
-                    | CarryActionV1::Product(
-                        crate::account::products::ProductActionV1::Halt { .. },
-                    )
-                    | CarryActionV1::Product(
-                        crate::account::products::ProductActionV1::AuthorizeFillRestatementV3 { .. },
+                        crate::account::products::ProductActionV1::AuthorizeFillRestatementV3 {
+                            ..
+                        },
                     ) => ClockPhaseV1::Observation,
                     _ => ClockPhaseV1::Scheduled,
                 },
@@ -216,7 +227,17 @@ pub(super) fn prepare_carry_inputs_v1(
             causes: event.causes.iter().copied().map(EventIdV1).collect(),
         });
     }
-    Ok(PreparedCarryInputsV1 { request, clock, financial, economic, events,
-        duplicates, product_managed, liquidity_retries, fx_invalidation_enabled,
-        work_order_contract, work_bar_controller_contract })
+    Ok(PreparedCarryInputsV1 {
+        request,
+        clock,
+        financial,
+        economic,
+        events,
+        duplicates,
+        product_managed,
+        liquidity_retries,
+        fx_invalidation_enabled,
+        work_order_contract,
+        work_bar_controller_contract,
+    })
 }

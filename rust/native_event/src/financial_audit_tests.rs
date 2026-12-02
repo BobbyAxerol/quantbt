@@ -32,17 +32,47 @@ fn optional_revised_capture_failure_preserves_original_audit_contract() {
     let mut observation = plan().observe_account(&owner);
     observation.revised = Some(Err("revised-only capacity".into()));
     let mut root = output(&owner);
-    assert!(root.attach_audit(plan(), observation).is_ok(),
-        "optional revised capture must not fail an otherwise complete original audit");
+    assert!(
+        root.attach_audit(plan(), observation).is_ok(),
+        "optional revised capture must not fail an otherwise complete original audit"
+    );
     Python::initialize();
     Python::attach(|py| {
         let root = Py::new(py, root).unwrap();
-        let original = root.call_method0(py, "financial_audit_metadata_v1").unwrap();
-        assert_eq!(field(original.bind(py), "capture_status").extract::<String>().unwrap(), "COMPLETE");
-        let revised = root.call_method0(py, "financial_revised_audit_metadata_v1").unwrap();
-        assert_eq!(field(revised.bind(py), "capture_status").extract::<String>().unwrap(), "PARTIAL");
-        assert!(root.call_method1(py, "financial_audit_page_v1", ("account.plan_accounts",0,1,64)).is_ok());
-        assert!(root.call_method1(py, "financial_revised_audit_page_v1", ("account.plan_accounts",0,1,64)).is_err());
+        let original = root
+            .call_method0(py, "financial_audit_metadata_v1")
+            .unwrap();
+        assert_eq!(
+            field(original.bind(py), "capture_status")
+                .extract::<String>()
+                .unwrap(),
+            "COMPLETE"
+        );
+        let revised = root
+            .call_method0(py, "financial_revised_audit_metadata_v1")
+            .unwrap();
+        assert_eq!(
+            field(revised.bind(py), "capture_status")
+                .extract::<String>()
+                .unwrap(),
+            "PARTIAL"
+        );
+        assert!(
+            root.call_method1(
+                py,
+                "financial_audit_page_v1",
+                ("account.plan_accounts", 0, 1, 64)
+            )
+            .is_ok()
+        );
+        assert!(
+            root.call_method1(
+                py,
+                "financial_revised_audit_page_v1",
+                ("account.plan_accounts", 0, 1, 64)
+            )
+            .is_err()
+        );
     });
 }
 
@@ -84,12 +114,21 @@ fn retained_carry_trace_population_is_not_total_order_dispatch_work() {
     assert_eq!(root.carry_trace_rows_v1, 0);
     let report = CarryReportV1 {
         visited: 18,
-        trace: vec![1001, 1002].into_iter().enumerate().map(|(index, event_id)| CarryTraceV1 {
-            event_id, economic_at: 7 + index as i64, available_at: 7 + index as i64,
-            account: Some(fixture::A), currency: Some(fixture::Q), eligible_count: 3,
-            amount_count: if index == 0 { 0 } else { -30 }, requested_count: 999,
-            disposition: CarryDispositionV1::Applied,
-        }).collect(),
+        trace: vec![1001, 1002]
+            .into_iter()
+            .enumerate()
+            .map(|(index, event_id)| CarryTraceV1 {
+                event_id,
+                economic_at: 7 + index as i64,
+                available_at: 7 + index as i64,
+                account: Some(fixture::A),
+                currency: Some(fixture::Q),
+                eligible_count: 3,
+                amount_count: if index == 0 { 0 } else { -30 },
+                requested_count: 999,
+                disposition: CarryDispositionV1::Applied,
+            })
+            .collect(),
         ..Default::default()
     };
     root.attach_carry(report, vec![]);
@@ -98,7 +137,11 @@ fn retained_carry_trace_population_is_not_total_order_dispatch_work() {
     Python::initialize();
     Python::attach(|py| {
         let root = Py::new(py, root).unwrap();
-        let count = root.getattr(py, "carry_trace_rows_v1").unwrap().extract::<usize>(py).unwrap();
+        let count = root
+            .getattr(py, "carry_trace_rows_v1")
+            .unwrap()
+            .extract::<usize>(py)
+            .unwrap();
         let trace = root.getattr(py, "carry_trace").unwrap();
         assert_eq!(count, 2);
         assert_eq!(trace.bind(py).len().unwrap(), 9 * count);

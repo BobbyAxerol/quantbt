@@ -1,11 +1,11 @@
 //! Opt-in dependency facts from the existing carry owner, never another book.
 use super::{CarrySessionV1, CarryStateV1};
-use std::collections::BTreeMap;
 use crate::{
     account::{native_currency::*, products::ProductStateV1},
     orders::execution_v1::OrderExecutionAuditLinksV1,
     session::causal_clock::{ActorV1, ClockInstantV1, EventTimesV1},
 };
+use std::collections::BTreeMap;
 
 #[derive(Debug, PartialEq)]
 pub enum CarryAuditCaptureV1 {
@@ -149,10 +149,18 @@ impl CarrySessionV1 {
         let execution_links = self
             .order_execution
             .as_ref()
-            .map(|order| order.capture_audit_links(&self.account, max_rows,
-                self.imported_correction().map(|handoff| &handoff.journal)))
+            .map(|order| {
+                order.capture_audit_links(
+                    &self.account,
+                    max_rows,
+                    self.imported_correction().map(|handoff| &handoff.journal),
+                )
+            })
             .transpose()?;
-        let pending_order_quota = self.state.borrow.iter()
+        let pending_order_quota = self
+            .state
+            .borrow
+            .iter()
             .filter(|(_, loan)| loan.terms.law.order_quota().is_some())
             .map(|(&key, _)| Ok((key, self.pending_order_quota(key, None)?)))
             .collect::<FinancialResult<_>>()?;

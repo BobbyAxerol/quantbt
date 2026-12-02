@@ -32,26 +32,48 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, prefix, ReservationProjectionV1::Ordinary)
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            prefix,
+            ReservationProjectionV1::Ordinary,
+        )
     }
 
     pub(super) fn order_required_resources_after_group(
-        &self, order: &NativeOrderV1, event: &CarryEventV1, corrections: &[FinancialOperationV1],
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        corrections: &[FinancialOperationV1],
         batch_adjustments: Option<&[FinancialOperationV1]>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, corrections,
-            ReservationProjectionV1::CorrectionGroup(batch_adjustments))
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            corrections,
+            ReservationProjectionV1::CorrectionGroup(batch_adjustments),
+        )
     }
 
     pub(super) fn order_required_resources_after_spot_reduction_correction(
-        &self, order: &NativeOrderV1, event: &CarryEventV1, correction: &FinancialOperationV1,
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        correction: &FinancialOperationV1,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, std::slice::from_ref(correction),
-            ReservationProjectionV1::SpotReductionCorrection)
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            std::slice::from_ref(correction),
+            ReservationProjectionV1::SpotReductionCorrection,
+        )
     }
 
     fn order_required_resources_at_prefix(
-        &self, order: &NativeOrderV1, event: &CarryEventV1, prefix: &[FinancialOperationV1],
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        prefix: &[FinancialOperationV1],
         projection: ReservationProjectionV1<'_>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         let grouped = matches!(projection, ReservationProjectionV1::CorrectionGroup(_));
@@ -62,15 +84,27 @@ impl CarrySessionV1 {
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
-        let inherited = if !grouped && prefix.iter().any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. })) {
+        let inherited = if !grouped
+            && prefix
+                .iter()
+                .any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. }))
+        {
             self.correction_account()?
         } else {
             None
         };
         let account = inherited.as_ref().unwrap_or(&self.account);
         let ordinary = |operations: &[FinancialOperationV1]| {
-            let preview = account.preview_batch(operations, FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None)?;
-            if inherited.is_some() { self.local_correction_preview(account, preview) } else { Ok(preview) }
+            let preview = account.preview_batch(
+                operations,
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?;
+            if inherited.is_some() {
+                self.local_correction_preview(account, preview)
+            } else {
+                Ok(preview)
+            }
         };
         let preview = if grouped {
             self.prepare_order_correction_group(prefix, prior)?.preview
@@ -78,13 +112,21 @@ impl CarrySessionV1 {
             ordinary(prefix)?
         };
         let before = preview.effects(&self.account)?;
-        let mut spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
-        if matches!(projection, ReservationProjectionV1::CorrectionGroup(Some(_)))
-            && let Some((base, capacity)) = &mut spot_reduction
+        let mut spot_reduction =
+            self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
+        if matches!(
+            projection,
+            ReservationProjectionV1::CorrectionGroup(Some(_))
+        ) && let Some((base, capacity)) = &mut spot_reduction
         {
             let key = (order.place.account, *base);
-            let balance = before.balances.iter().find(|row| row.key == key).map(|row| row.after)
-                .or_else(|| self.account.state().balances.get(&key).copied()).unwrap_or_default();
+            let balance = before
+                .balances
+                .iter()
+                .find(|row| row.key == key)
+                .map(|row| row.after)
+                .or_else(|| self.account.state().balances.get(&key).copied())
+                .unwrap_or_default();
             // Earlier legs have already earmarked part of the settled base.
             // An additional leg cannot promise the same base behind debt.
             let unreserved = balance.settled_liquid_inventory() - i128::from(balance.reserved);
@@ -129,7 +171,10 @@ impl CarrySessionV1 {
         let cap = if order.place.reduce_only {
             match projected_position {
                 Some((_, position)) if position.lots.signum() == -i64::from(order.place.side) => {
-                    position.lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?
+                    position
+                        .lots
+                        .checked_abs()
+                        .ok_or(FinancialErrorV1::Overflow)?
                 }
                 Some(_) => 0,
                 None => binding.maximum_lots,
@@ -147,7 +192,8 @@ impl CarrySessionV1 {
             let price = binding.price_quantum.amount(ticks)?;
             let mut lots = self.demand_lots(order, ticks, role, cap)?;
             if let Some((base, capacity)) = spot_reduction {
-                let funded = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+                let funded =
+                    math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
                 if !matches!(projection, ReservationProjectionV1::Ordinary) {
                     let working = i64::try_from(order.lifecycle.quantities().working)
                         .map_err(|_| FinancialErrorV1::Overflow)?;
@@ -202,7 +248,8 @@ impl CarrySessionV1 {
             // reservation below still has to pass ModelProposal spendability.
             let preview = if grouped {
                 let group = self.prepare_order_correction_group(prefix, prior)?;
-                self.account.probe_after_correction_group(group.preview, op)?
+                self.account
+                    .probe_after_correction_group(group.preview, op)?
             } else {
                 let mut operations = prefix.to_vec();
                 operations.push(op);
@@ -231,10 +278,13 @@ impl CarrySessionV1 {
                 let correction = close.extra_for_partitions(lots)?;
                 if correction > 0 {
                     let currency = close.definition.settlement;
-                    let already_projected = effects.balances.iter()
+                    let already_projected = effects
+                        .balances
+                        .iter()
                         .find(|effect| effect.key == (order.place.account, currency))
-                        .map_or(0, |effect| i128::from(effect.before.available)
-                            - i128::from(effect.after.available));
+                        .map_or(0, |effect| {
+                            i128::from(effect.before.available) - i128::from(effect.after.available)
+                        });
                     let count = i64::try_from((already_projected + i128::from(correction)).max(0))
                         .map_err(|_| FinancialErrorV1::Overflow)?;
                     if let Some(amount) = spending.iter_mut().find(|a| a.currency == currency) {
@@ -314,8 +364,14 @@ impl CarrySessionV1 {
         let remaining = if new.lifecycle.lifecycle().is_working() {
             let required = self.order_required_resources(new, event)?;
             if let Some(base) = self.order_quota_base(new)? {
-                self.order_quota_reservation(new, base, required,
-                    self.order_quota_available(old, base)?, 0, event.available_at)?
+                self.order_quota_reservation(
+                    new,
+                    base,
+                    required,
+                    self.order_quota_available(old, base)?,
+                    0,
+                    event.available_at,
+                )?
             } else {
                 required
             }

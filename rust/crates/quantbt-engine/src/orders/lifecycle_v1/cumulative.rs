@@ -1,6 +1,10 @@
 //! Effective quantities for cumulative reports. The source rows remain immutable.
 use super::{ordering::compare_economic, *};
-use std::{cmp::Ordering, collections::BTreeMap, ops::Bound::{Excluded, Unbounded}};
+use std::{
+    cmp::Ordering,
+    collections::BTreeMap,
+    ops::Bound::{Excluded, Unbounded},
+};
 
 #[derive(Default)]
 pub(super) struct CumulativeBook {
@@ -14,8 +18,12 @@ impl CumulativeBook {
         while let Some((row, tail)) = remaining.split_first() {
             match row.admission {
                 ReportAdmissionV1::CumulativeConfirmation => remaining = tail,
-                ReportAdmissionV1::AuthorizedCumulativeGroup { count, frontier, .. } => {
-                    let group = remaining.get(..usize::from(count)).ok_or(OrderErrorV1::InvalidCorrection)?;
+                ReportAdmissionV1::AuthorizedCumulativeGroup {
+                    count, frontier, ..
+                } => {
+                    let group = remaining
+                        .get(..usize::from(count))
+                        .ok_or(OrderErrorV1::InvalidCorrection)?;
                     book.apply_group(group, frontier)?;
                     remaining = &remaining[group.len()..];
                 }
@@ -33,15 +41,21 @@ impl CumulativeBook {
     }
 
     pub(super) fn latest(&self) -> Option<(ExecutionReportV1, u64)> {
-        self.snapshots.last_key_value().map(|(_, snapshot)| *snapshot)
+        self.snapshots
+            .last_key_value()
+            .map(|(_, snapshot)| *snapshot)
     }
 
     /// Sweep the retained sequence once. A member quantity describes its
     /// snapshot after every correction at or before that sequence.
     pub(super) fn apply_group(
-        &mut self, group: &[ReportRecordV1], frontier: CumulativeCorrectionFrontierV1,
+        &mut self,
+        group: &[ReportRecordV1],
+        frontier: CumulativeCorrectionFrontierV1,
     ) -> OrderResultV1<Vec<i128>> {
-        let [first, ..] = group else { return Err(OrderErrorV1::InvalidCorrection); };
+        let [first, ..] = group else {
+            return Err(OrderErrorV1::InvalidCorrection);
+        };
         let count = u16::try_from(group.len()).map_err(|_| OrderErrorV1::InvalidCorrection)?;
         let (last, _) = self.latest().ok_or(OrderErrorV1::InvalidCorrection)?;
         if last.id != frontier.through || first.report.times.available < last.times.available {
@@ -50,16 +64,30 @@ impl CumulativeBook {
         let mut members = BTreeMap::new();
         let mut previous_sequence = None;
         for member in group {
-            let ReportAdmissionV1::AuthorizedCumulativeGroup { previous, first: group_first,
-                count: group_count, frontier: member_frontier } = member.admission
-            else { return Err(OrderErrorV1::InvalidCorrection); };
-            let ExecutionValueV1::Cumulative { sequence, quantity } = member.report.value
-                else { return Err(OrderErrorV1::ReportModeMismatch); };
-            let (prior, _) = self.snapshots.get(&sequence).ok_or(OrderErrorV1::InvalidCorrection)?;
-            if group_first != first.report.id || group_count != count || member_frontier != frontier
+            let ReportAdmissionV1::AuthorizedCumulativeGroup {
+                previous,
+                first: group_first,
+                count: group_count,
+                frontier: member_frontier,
+            } = member.admission
+            else {
+                return Err(OrderErrorV1::InvalidCorrection);
+            };
+            let ExecutionValueV1::Cumulative { sequence, quantity } = member.report.value else {
+                return Err(OrderErrorV1::ReportModeMismatch);
+            };
+            let (prior, _) = self
+                .snapshots
+                .get(&sequence)
+                .ok_or(OrderErrorV1::InvalidCorrection)?;
+            if group_first != first.report.id
+                || group_count != count
+                || member_frontier != frontier
                 || previous_sequence.is_some_and(|prior| sequence <= prior)
-                || member.report.order != first.report.order || member.report.order != prior.order
-                || prior.id != previous || prior.order_revision != member.report.order_revision
+                || member.report.order != first.report.order
+                || member.report.order != prior.order
+                || prior.id != previous
+                || prior.order_revision != member.report.order_revision
                 || prior.times.economic != member.report.times.economic
                 || prior.economic_ordinal != member.report.economic_ordinal
                 || member.report.revision <= prior.revision
@@ -84,7 +112,8 @@ impl CumulativeBook {
                 *report = member;
                 *quantity = total;
             } else {
-                *quantity = u64::try_from(shifted).map_err(|_| OrderErrorV1::CumulativeRegression)?;
+                *quantity =
+                    u64::try_from(shifted).map_err(|_| OrderErrorV1::CumulativeRegression)?;
             }
             if *quantity < previous_total {
                 return Err(OrderErrorV1::CumulativeRegression);
@@ -106,13 +135,24 @@ impl CumulativeBook {
         let ExecutionValueV1::Cumulative { sequence, quantity } = report.value else {
             return Err(OrderErrorV1::ReportModeMismatch);
         };
-        if let ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, through, through_quantity } = admission {
-            let (target, prior_quantity) = self.snapshots.get(&sequence)
-                .copied().ok_or(OrderErrorV1::InvalidCorrection)?;
+        if let ReportAdmissionV1::AuthorizedCumulativeRestatement {
+            previous,
+            through,
+            through_quantity,
+        } = admission
+        {
+            let (target, prior_quantity) = self
+                .snapshots
+                .get(&sequence)
+                .copied()
+                .ok_or(OrderErrorV1::InvalidCorrection)?;
             let (frontier, prior_total) = self.latest().ok_or(OrderErrorV1::InvalidCorrection)?;
             let delta = i128::from(quantity) - i128::from(prior_quantity);
-            if target.id != previous || frontier.id != through || target.id == frontier.id
-                || delta == 0 || i128::from(prior_total) + delta != i128::from(through_quantity)
+            if target.id != previous
+                || frontier.id != through
+                || target.id == frontier.id
+                || delta == 0
+                || i128::from(prior_total) + delta != i128::from(through_quantity)
                 || report.times.available < frontier.times.available
             {
                 return Err(OrderErrorV1::InvalidCorrection);
@@ -130,7 +170,10 @@ impl CumulativeBook {
     }
 
     fn validate_snapshot(
-        &self, sequence: u64, quantity: u64, report: ExecutionReportV1,
+        &self,
+        sequence: u64,
+        quantity: u64,
+        report: ExecutionReportV1,
     ) -> OrderResultV1<()> {
         for (&prior_sequence, &(prior, prior_quantity)) in &self.snapshots {
             let sequence_order = prior_sequence.cmp(&sequence);
@@ -141,7 +184,10 @@ impl CumulativeBook {
                 return Err(OrderErrorV1::CumulativeRegression);
             }
             let economic_order = compare_economic(
-                prior.times.economic, prior.economic_ordinal, report.times.economic, report.economic_ordinal,
+                prior.times.economic,
+                prior.economic_ordinal,
+                report.times.economic,
+                report.economic_ordinal,
             );
             if economic_order == Some(sequence_order.reverse()) {
                 return Err(OrderErrorV1::CumulativeTimeRegression);
@@ -150,12 +196,23 @@ impl CumulativeBook {
         Ok(())
     }
 
-    pub(super) fn validate_revised_limits(&self, sequence: u64, revisions: &[AcceptedRevisionV1]) -> OrderResultV1<()> {
+    pub(super) fn validate_revised_limits(
+        &self,
+        sequence: u64,
+        revisions: &[AcceptedRevisionV1],
+    ) -> OrderResultV1<()> {
         for (_, (report, reported)) in self.snapshots.range(sequence..) {
-            let accepted = revisions.iter().find(|row| row.id == report.order_revision)
-                .ok_or(OrderErrorV1::UnknownRevision(report.order_revision))?.terms.total;
+            let accepted = revisions
+                .iter()
+                .find(|row| row.id == report.order_revision)
+                .ok_or(OrderErrorV1::UnknownRevision(report.order_revision))?
+                .terms
+                .total;
             if *reported > accepted {
-                return Err(OrderErrorV1::Overfill { accepted, reported: *reported });
+                return Err(OrderErrorV1::Overfill {
+                    accepted,
+                    reported: *reported,
+                });
             }
         }
         Ok(())

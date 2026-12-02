@@ -45,7 +45,9 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .and_then(|state| state.price_tick_multiples.get(&binding.symbol))
-            .ok_or(FinancialErrorV1::InvalidInput("missing order risk price grid"))?;
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "missing order risk price grid",
+            ))?;
         if lower <= 0 || multiple <= 0 {
             return invalid("invalid order risk price grid");
         }
@@ -93,7 +95,9 @@ impl CarrySessionV1 {
             return invalid("SELL risk repricing with dynamic fee tiers unsupported");
         }
         let math = fill_math(binding, role, order.place.side, &self.account.plan)?;
-        let step_price = binding.price_quantum.amount(state.price_tick_multiples[&binding.symbol])?;
+        let step_price = binding
+            .price_quantum
+            .amount(state.price_tick_multiples[&binding.symbol])?;
         if lots <= 0 || lots % math.exact_lot_multiple(step_price)? != 0 {
             return invalid("SELL risk repricing requires a price-invariant lot lattice");
         }

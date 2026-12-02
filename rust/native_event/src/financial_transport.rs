@@ -70,11 +70,11 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_correction_batch_v1",
     "order_recorded_working_spot_reduction_correction_v1",
     "order_recorded_working_spot_reduction_group_v1",
-        "order_recorded_checkpoint_integrity_v1",
-        "order_revised_reduce_integrity_v1",
-        "order_recorded_spot_reduce_integrity_v1",
-        "order_revised_spot_reduce_integrity_v1",
-        "order_spot_liquid_owned_reduction_v1",
+    "order_recorded_checkpoint_integrity_v1",
+    "order_revised_reduce_integrity_v1",
+    "order_recorded_spot_reduce_integrity_v1",
+    "order_revised_spot_reduce_integrity_v1",
+    "order_spot_liquid_owned_reduction_v1",
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",
@@ -142,7 +142,9 @@ const MODELED_ACTION_RECEIPTS: &str = "financial_modeled_action_receipts_v1";
 pub(crate) const MODELED_TERMINAL_HANDOFF: &str = "financial_imported_modeled_terminal_receipts_v1";
 pub(crate) const MODELED_WORKING_HANDOFF: &str = "financial_imported_modeled_working_orders_v1";
 
-pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool, bool, bool, bool)> {
+pub(crate) fn component<'py>(
+    request: &Bound<'py, PyAny>,
+) -> PyResult<(Bound<'py, PyAny>, bool, bool, bool, bool)> {
     let module = request.py().import("quantbt.core.financial_transport")?;
     let class = module.getattr("FinancialExecutionRequestV1")?;
     let envelope = if request.is_exact_instance_of::<PyDict>() {
@@ -156,8 +158,11 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
             ));
         }
         if crate::financial_audit_request::validate_component(request)?
-            && !CAPABILITIES.contains(&crate::financial_audit_request::CAPABILITY) {
-            return Err(error("native wheel lacks financial_outcome_audit_v1; no audit fallback"));
+            && !CAPABILITIES.contains(&crate::financial_audit_request::CAPABILITY)
+        {
+            return Err(error(
+                "native wheel lacks financial_outcome_audit_v1; no audit fallback",
+            ));
         }
         // The explicit legacy component path retains its existing lowering.
         request
@@ -216,10 +221,20 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
         modeled_working |= cap == MODELED_WORKING_HANDOFF;
     }
     if modeled_handoff && !modeled_receipts {
-        return Err(error("modeled terminal handoff requires modeled action receipts"));
+        return Err(error(
+            "modeled terminal handoff requires modeled action receipts",
+        ));
     }
     if modeled_working && !modeled_handoff {
-        return Err(error("modeled working handoff requires modeled terminal receipt authority"));
+        return Err(error(
+            "modeled working handoff requires modeled terminal receipt authority",
+        ));
     }
-    Ok((envelope.getattr("financial")?, committed_risk, modeled_receipts, modeled_handoff, modeled_working))
+    Ok((
+        envelope.getattr("financial")?,
+        committed_risk,
+        modeled_receipts,
+        modeled_handoff,
+        modeled_working,
+    ))
 }

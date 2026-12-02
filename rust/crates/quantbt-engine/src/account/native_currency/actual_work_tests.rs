@@ -156,7 +156,10 @@ fn original_partial_spot_and_position_rows_count_in_all_retentions() {
         assert_eq!(owner.original_nonzero_fill_count(), Some(6));
         assert_eq!(owner.state().positions[&(A, I)].lots, -1);
         assert_eq!(owner.state().positions[&(A, I)].average_entry, 90.0);
-        assert_eq!(owner.state().positions[&(A, I)].realized_native_count, -7_000);
+        assert_eq!(
+            owner.state().positions[&(A, I)].realized_native_count,
+            -7_000
+        );
         assert_eq!(owner.state().balances[&(A, QUOTE)].available, 92_600);
         assert_eq!(owner.posting_count(), 7);
         assert_eq!(owner.operation_count(), 6);
@@ -437,7 +440,10 @@ fn counter_overflow_is_sticky_without_changing_financial_commit_results() {
     assert_eq!(apply(&mut owner, &[first]).applied_operations, 0);
     assert_eq!(owner.original_nonzero_fill_count(), Some(u64::MAX));
     let operations = [position(2, 2, "100"), position(3, -1, "110")];
-    assert_eq!(apply(&mut owner, &operations), apply(&mut control, &operations));
+    assert_eq!(
+        apply(&mut owner, &operations),
+        apply(&mut control, &operations)
+    );
     assert_eq!(owner.original_nonzero_fill_count(), None);
     assert_eq!(control.original_nonzero_fill_count(), Some(3));
     let revise = correction(4, &spot(1, 1), 1, spot(0, 2).kind);

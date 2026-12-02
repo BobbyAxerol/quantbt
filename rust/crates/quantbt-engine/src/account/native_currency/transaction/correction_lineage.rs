@@ -11,10 +11,13 @@ pub struct FinancialCorrectionLineageV1 {
 
 impl FinancialCorrectionLineageV1 {
     pub(crate) fn capture(
-        account: &FinancialAccountV1, inherited: Option<&Self>, maximum_operations: usize,
+        account: &FinancialAccountV1,
+        inherited: Option<&Self>,
+        maximum_operations: usize,
     ) -> Option<Self> {
         let prior = inherited.map_or(&[][..], |lineage| lineage.operations.as_slice());
-        if account.poisoned || account.retention != FinancialRetentionV1::Audit
+        if account.poisoned
+            || account.retention != FinancialRetentionV1::Audit
             || prior.len().checked_add(account.history.len())? > maximum_operations
             || inherited.is_some_and(|lineage| !lineage.matches(account))
         {
@@ -22,7 +25,10 @@ impl FinancialCorrectionLineageV1 {
         }
         Some(Self {
             plan: account.plan.clone(),
-            opening: inherited.map_or_else(|| account.opening.clone(), |lineage| lineage.opening.clone()),
+            opening: inherited.map_or_else(
+                || account.opening.clone(),
+                |lineage| lineage.opening.clone(),
+            ),
             terminal: account.state.clone(),
             operations: prior.iter().chain(&account.history).cloned().collect(),
         })
@@ -37,43 +43,91 @@ impl FinancialCorrectionLineageV1 {
     }
 
     pub(crate) fn replacement(&self, id: u64) -> Option<&FinancialOperationV1> {
-        self.operations.iter().rev().find_map(|fact| match &fact.kind {
-            FinancialOperationKindV1::Correction { target, replacement } if *target == id => Some(replacement.as_ref()),
-            _ => None,
-        })
+        self.operations
+            .iter()
+            .rev()
+            .find_map(|fact| match &fact.kind {
+                FinancialOperationKindV1::Correction {
+                    target,
+                    replacement,
+                } if *target == id => Some(replacement.as_ref()),
+                _ => None,
+            })
     }
 
-    pub(crate) fn recognizes_claim(&self, id: u64, claim: &crate::account::products::ProductClaimV1) -> bool {
+    pub(crate) fn recognizes_claim(
+        &self,
+        id: u64,
+        claim: &crate::account::products::ProductClaimV1,
+    ) -> bool {
         use FinancialOperationKindV1 as Kind;
-        let mut settlements = self.operations.iter().filter(|op| op.correlation_id == id
-            && matches!(op.kind, Kind::PositionSettlement { .. }));
-        let Some(root) = settlements.next() else { return false; };
-        let Kind::PositionSettlement { account, instrument, payout, close: true, .. } = root.kind else {
+        let mut settlements = self.operations.iter().filter(|op| {
+            op.correlation_id == id && matches!(op.kind, Kind::PositionSettlement { .. })
+        });
+        let Some(root) = settlements.next() else {
             return false;
         };
-        if settlements.next().is_some() || (account, instrument, payout.currency) != (claim.account, claim.instrument, claim.currency) {
+        let Kind::PositionSettlement {
+            account,
+            instrument,
+            payout,
+            close: true,
+            ..
+        } = root.kind
+        else {
+            return false;
+        };
+        if settlements.next().is_some()
+            || (account, instrument, payout.currency)
+                != (claim.account, claim.instrument, claim.currency)
+        {
             return false;
         }
-        let vintage = self.operations.iter().rev().find_map(|op| match op.kind {
-            Kind::PendingSettlementRevisionV2 { settlement_operation_id, revised_total, .. }
-            | Kind::ModeledSettlementRevisionV3 { settlement_operation_id, revised_total, .. }
-                if settlement_operation_id == root.operation_id => Some((revised_total, op.revision)),
-            _ => None,
-        }).unwrap_or((payout.count, root.revision));
+        let vintage = self
+            .operations
+            .iter()
+            .rev()
+            .find_map(|op| match op.kind {
+                Kind::PendingSettlementRevisionV2 {
+                    settlement_operation_id,
+                    revised_total,
+                    ..
+                }
+                | Kind::ModeledSettlementRevisionV3 {
+                    settlement_operation_id,
+                    revised_total,
+                    ..
+                } if settlement_operation_id == root.operation_id => {
+                    Some((revised_total, op.revision))
+                }
+                _ => None,
+            })
+            .unwrap_or((payout.count, root.revision));
         vintage == (claim.amount, claim.revision)
     }
 
-    pub(crate) fn correction_account(&self, successor: &FinancialAccountV1) -> FinancialResult<FinancialAccountV1> {
-        let invalid = || FinancialErrorV1::InvalidInput("correction lineage differs from the predecessor book");
+    pub(crate) fn correction_account(
+        &self,
+        successor: &FinancialAccountV1,
+    ) -> FinancialResult<FinancialAccountV1> {
+        let invalid = || {
+            FinancialErrorV1::InvalidInput("correction lineage differs from the predecessor book")
+        };
         if successor.poisoned || !self.matches(successor) {
             return Err(invalid());
         }
-        let mut view = FinancialAccountV1::new(self.plan.clone(), self.opening.clone(), successor.retention)?;
-        view.completed_external_causes.clone_from(&successor.completed_external_causes);
+        let mut view =
+            FinancialAccountV1::new(self.plan.clone(), self.opening.clone(), successor.retention)?;
+        view.completed_external_causes
+            .clone_from(&successor.completed_external_causes);
         view.append_revised_facts(&successor.state, &self.operations, &[], &[], &[], &[]);
         view.append_revised_facts(&successor.state, &successor.history, &[], &[], &[], &[]);
-        if view.history.len() != view.applied.len() || view.history.len() != view.source_applied.len()
-            || view.history.windows(2).any(|pair| pair[0].available_at > pair[1].available_at)
+        if view.history.len() != view.applied.len()
+            || view.history.len() != view.source_applied.len()
+            || view
+                .history
+                .windows(2)
+                .any(|pair| pair[0].available_at > pair[1].available_at)
         {
             return Err(invalid());
         }
@@ -81,11 +135,18 @@ impl FinancialCorrectionLineageV1 {
     }
 
     pub(crate) fn local_preview(
-        &self, successor: &FinancialAccountV1, view: &FinancialAccountV1, mut preview: FinancialPreviewV1,
+        &self,
+        successor: &FinancialAccountV1,
+        view: &FinancialAccountV1,
+        mut preview: FinancialPreviewV1,
     ) -> FinancialResult<FinancialPreviewV1> {
-        if successor.poisoned || !self.matches(successor) || view.state != successor.state
-            || preview.owner != view.owner || preview.generation != view.generation
-            || !view.history.starts_with(&self.operations) || !view.history.ends_with(&successor.history)
+        if successor.poisoned
+            || !self.matches(successor)
+            || view.state != successor.state
+            || preview.owner != view.owner
+            || preview.generation != view.generation
+            || !view.history.starts_with(&self.operations)
+            || !view.history.ends_with(&successor.history)
             || self.operations.len() + successor.history.len() != view.history.len()
             || view.completed_external_causes != successor.completed_external_causes
         {

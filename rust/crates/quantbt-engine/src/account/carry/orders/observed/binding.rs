@@ -37,7 +37,11 @@ impl CarrySessionV1 {
                 if matches!(operation.kind, FinancialOperationKindV1::Correction { .. }) {
                     return invalid("original execution cannot carry a correction");
                 }
-                let confirmation = order.lifecycle.report_history().iter().rev()
+                let confirmation = order
+                    .lifecycle
+                    .report_history()
+                    .iter()
+                    .rev()
                     .find(|row| row.admission == ReportAdmissionV1::CumulativeConfirmation)
                     .map(|row| &row.report);
                 validate_recorded_after_confirmation(report, confirmation)?;
@@ -53,8 +57,7 @@ impl CarrySessionV1 {
             | ReportAdmissionV1::AuthorizedCumulativeGroup { previous, .. } => {
                 let key = (order.place.order_id, previous.0);
                 let inherited = self.imported_correction();
-                let Some((_, root)) = self.recorded_financial_link(key)
-                else {
+                let Some((_, root)) = self.recorded_financial_link(key) else {
                     return invalid("correction lacks financial execution identity");
                 };
                 let FinancialOperationKindV1::Correction {
@@ -108,14 +111,16 @@ impl CarrySessionV1 {
                         _ => return invalid("cumulative correction source mode"),
                     };
                     let has_later_total = order.lifecycle.report_history().iter().any(|row| {
-                        row.admission != ReportAdmissionV1::CumulativeConfirmation && matches!(row.report.value,
+                        row.admission != ReportAdmissionV1::CumulativeConfirmation
+                            && matches!(row.report.value,
                         ExecutionValueV1::Cumulative {sequence: later, ..} if later > sequence)
                     });
                     // Later economic snapshots fix the total. An earlier fact
                     // can only be repriced with its original quantity intact.
-                    if has_later_total && (order.lifecycle.effective_cumulative_quantity(sequence).ok()
+                    if has_later_total
+                        && (order.lifecycle.effective_cumulative_quantity(sequence).ok()
                             != Some(report.value.quantity())
-                        || self.recorded_lots(binding, order, replacement)?.0 != old_lots)
+                            || self.recorded_lots(binding, order, replacement)?.0 != old_lots)
                     {
                         return invalid(
                             "nonlatest cumulative correction requires an execution-detail reconciliation contract",
@@ -157,20 +162,40 @@ impl CarrySessionV1 {
         ))
     }
 
-    fn validate_recorded_reduction(&self, order: &NativeOrderV1, fact: &FinancialOperationV1) -> FinancialResult<()> {
+    fn validate_recorded_reduction(
+        &self,
+        order: &NativeOrderV1,
+        fact: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
         match fact.kind {
-            FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } => {
+            FinancialOperationKindV1::PositionFill {
+                account,
+                instrument,
+                lots,
+                ..
+            } => {
                 // Publication may lag the economic terminal boundary. The original
                 // reduce-only fill still needs owned inventory at the commit frontier.
-                let position = self.account.state().positions.get(&(account, instrument))
+                let position = self
+                    .account
+                    .state()
+                    .positions
+                    .get(&(account, instrument))
                     .map_or(0, |position| position.lots);
                 if !reduction_fits(position, lots) {
-                    return invalid("recorded reduce-only execution exceeds the current owned position");
+                    return invalid(
+                        "recorded reduce-only execution exceeds the current owned position",
+                    );
                 }
             }
             FinancialOperationKindV1::SpotFill { .. } => {
-                if !self.account.spot_reduction_funded(fact, order.reservation_id) {
-                    return invalid("recorded spot reduce-only execution exceeds owned base and its reservation");
+                if !self
+                    .account
+                    .spot_reduction_funded(fact, order.reservation_id)
+                {
+                    return invalid(
+                        "recorded spot reduce-only execution exceeds owned base and its reservation",
+                    );
                 }
             }
             _ => return invalid("recorded reduce-only execution requires an inventory fill"),
@@ -240,8 +265,13 @@ pub(super) fn validate_recorded_after_confirmation(
     confirmation: Option<&ExecutionReportV1>,
 ) -> FinancialResult<()> {
     if let Some(prior) = confirmation
-        && let (ExecutionValueV1::Cumulative { sequence, .. },
-            ExecutionValueV1::Cumulative { sequence: confirmed, .. }) = (report.value, prior.value)
+        && let (
+            ExecutionValueV1::Cumulative { sequence, .. },
+            ExecutionValueV1::Cumulative {
+                sequence: confirmed,
+                ..
+            },
+        ) = (report.value, prior.value)
         && (sequence <= confirmed || report.times.economic < prior.times.economic)
     {
         return invalid("recorded fill precedes a committed cumulative confirmation");
@@ -254,11 +284,20 @@ pub(super) fn validate_recorded_limit(
     report: &ExecutionReportV1,
     price_ticks: i64,
 ) -> FinancialResult<()> {
-    let revision = order.lifecycle.revision_history().iter()
+    let revision = order
+        .lifecycle
+        .revision_history()
+        .iter()
         .find(|revision| revision.id == report.order_revision)
-        .ok_or(FinancialErrorV1::InvalidInput("recorded execution lacks its accepted order revision"))?;
+        .ok_or(FinancialErrorV1::InvalidInput(
+            "recorded execution lacks its accepted order revision",
+        ))?;
     if revision.terms.price_count.is_some_and(|limit| {
-        if order.place.side > 0 { price_ticks > limit } else { price_ticks < limit }
+        if order.place.side > 0 {
+            price_ticks > limit
+        } else {
+            price_ticks < limit
+        }
     }) {
         return invalid("recorded execution price violates accepted order limit");
     }

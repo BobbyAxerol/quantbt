@@ -17,15 +17,13 @@ use super::types::{
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::execution_v1::{OrderReportKindV1, OrderReportV1};
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum FillBracketAnchorV1 {
     FirstFill,
     ActivationVwap,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FillProfitTargetV1 {
     pub trigger: LevelSpecV1,
     pub limit: LevelSpecV1,
@@ -33,8 +31,7 @@ pub struct FillProfitTargetV1 {
     pub rounding: RoundingMode,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FillBracketSpecV1 {
     pub activation: ProtectionActivationV1,
     pub anchor: FillBracketAnchorV1,
@@ -48,8 +45,7 @@ pub struct FillBracketSpecV1 {
     pub take_profits: Vec<FillProfitTargetV1>,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ResolvedFillBracketV1 {
     /// Absolute price-encoding counts, after one grid-tick rounding.
     pub stop_ticks: i64,
@@ -58,8 +54,7 @@ pub struct ResolvedFillBracketV1 {
     pub take_profits: Vec<ProfitTargetV1>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FillBracketFirstFillV1 {
     pub report_id: u64,
     pub order_id: u64,
@@ -77,8 +72,7 @@ impl FillBracketFirstFillV1 {
 }
 
 /// Owned snapshot; later reports cannot mutate an earlier output.
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FillBracketOutputV1 {
     pub spec: FillBracketSpecV1,
     pub side: i8,
@@ -108,8 +102,7 @@ pub struct FillBracketOutputV1 {
     pub resolved: Option<ResolvedFillBracketV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 struct EntryBasis {
     latest_key: (i64, u64),
     latest_lots: i64,
@@ -118,8 +111,7 @@ struct EntryBasis {
     intervals: BTreeMap<i64, i64>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FillBracketStateV1 {
     spec: FillBracketSpecV1,
     side: i8,

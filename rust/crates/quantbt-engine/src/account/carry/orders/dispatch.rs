@@ -53,12 +53,18 @@ impl CarrySessionV1 {
                 self.configure_order_risk_observations(*source, event.available_at)?;
             }
             OrderActionV1::ImportProductReceiptsV1(receipts) => {
-                self.import_cash_receipts(event, &super::imported_product_receipts::legacy_product_receipts(receipts))?;
+                self.import_cash_receipts(
+                    event,
+                    &super::imported_product_receipts::legacy_product_receipts(receipts),
+                )?;
             }
             OrderActionV1::ImportCashReceiptsV1(receipts) => {
                 self.import_cash_receipts(event, receipts)?;
             }
-            OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, cash } => {
+            OrderActionV1::ImportTerminalOrderReceiptsV1 {
+                order_reports,
+                cash,
+            } => {
                 self.import_terminal_order_receipts(event, order_reports, cash)?;
             }
             OrderActionV1::ImportWorkingOrdersV1 { handoff, cash } => {
@@ -67,15 +73,38 @@ impl CarrySessionV1 {
             OrderActionV1::ImportModeledWorkingOrdersV1 { handoff, cash } => {
                 self.import_modeled_working_orders(event, handoff, cash)?;
             }
-            OrderActionV1::ImportAccountReceiptsV2 { cash, positions, terminal, working } => {
-                let cash_only_correction = cash.iter().any(|row| matches!(row.kind,
-                    ImportedCashReceiptKindV1::PositionCorrection | ImportedCashReceiptKindV1::PositionClaimCorrection));
-                if (positions.is_empty() && !cash_only_correction) || terminal.is_some() && working.is_some() {
-                    return Err(FinancialErrorV1::InvalidInput("invalid imported position receipt seed"));
+            OrderActionV1::ImportAccountReceiptsV2 {
+                cash,
+                positions,
+                terminal,
+                working,
+            } => {
+                let cash_only_correction = cash.iter().any(|row| {
+                    matches!(
+                        row.kind,
+                        ImportedCashReceiptKindV1::PositionCorrection
+                            | ImportedCashReceiptKindV1::PositionClaimCorrection
+                    )
+                });
+                if (positions.is_empty() && !cash_only_correction)
+                    || terminal.is_some() && working.is_some()
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "invalid imported position receipt seed",
+                    ));
                 }
-                let feedback = terminal.as_ref().or_else(|| working.as_ref().map(|handoff| &handoff.feedback));
-                self.import_received_receipts(event, cash, positions, feedback,
-                    working.as_deref().map(super::imported_product_receipts::WorkingReceiptHandoff::Recorded))?;
+                let feedback = terminal
+                    .as_ref()
+                    .or_else(|| working.as_ref().map(|handoff| &handoff.feedback));
+                self.import_received_receipts(
+                    event,
+                    cash,
+                    positions,
+                    feedback,
+                    working
+                        .as_deref()
+                        .map(super::imported_product_receipts::WorkingReceiptHandoff::Recorded),
+                )?;
             }
             OrderActionV1::ImportCorrectionHistoryV1(handoff) => {
                 handoff.validate(&self.account)?;
@@ -105,11 +134,15 @@ impl CarrySessionV1 {
                 self.check_algorithm_definition(&definition.binding)?;
                 self.replace_order_definition(event, definition, *price_tick_multiple)?;
             }
-            OrderActionV1::Decision { decision_id } => self.record_order_decision(event, *decision_id)?,
+            OrderActionV1::Decision { decision_id } => {
+                self.record_order_decision(event, *decision_id)?
+            }
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureCampaignEntrySlots(policy) => {
-                let order = self.order_execution.as_ref()
+                let order = self
+                    .order_execution
+                    .as_ref()
                     .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
                 if event.event_id != CAMPAIGN_ENTRY_SETUP_EVENT_ID
                     || !matches!(policy.entry_side, -1 | 1)
@@ -122,10 +155,15 @@ impl CarrySessionV1 {
                     })
                     || !order.orders.is_empty()
                 {
-                    return Err(FinancialErrorV1::InvalidInput("campaign entry slots binding"));
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "campaign entry slots binding",
+                    ));
                 }
             }
-            OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts } => {
+            OrderActionV1::ConfigureSyntheticDepthStp {
+                liquidity,
+                accounts,
+            } => {
                 self.validate_synthetic_depth_stp(event.event_id, liquidity, accounts)?;
                 self.configure_liquidity(liquidity)?;
             }
@@ -134,25 +172,56 @@ impl CarrySessionV1 {
             OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,
             OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
             OrderActionV1::ConfigurePackagesBudgeted { specs, budgets } => {
-                use crate::orders::packages_v1::{PACKAGE_SETUP_EVENT_ID, validate_package_cash_budgets};
+                use crate::orders::packages_v1::{
+                    PACKAGE_SETUP_EVENT_ID, validate_package_cash_budgets,
+                };
                 if event.event_id != PACKAGE_SETUP_EVENT_ID {
-                    return Err(FinancialErrorV1::InvalidInput("package cash budget setup identity"));
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "package cash budget setup identity",
+                    ));
                 }
                 validate_package_cash_budgets(specs, budgets, self.account.plan.currencies.len())?;
                 self.configure_packages(event, specs)?;
             }
-            OrderActionV1::ConfigurePackageParentControls(commands) => self.configure_package_parent_controls(commands)?,
-            OrderActionV1::ConfigurePackagesControlled {specs,commands} => {
-                let mut workspace=self.checkpoint()?;
-                workspace.configure_packages(event,specs)?;
+            OrderActionV1::ConfigurePackageParentControls(commands) => {
+                self.configure_package_parent_controls(commands)?
+            }
+            OrderActionV1::ConfigurePackagesControlled { specs, commands } => {
+                let mut workspace = self.checkpoint()?;
+                workspace.configure_packages(event, specs)?;
                 workspace.configure_package_parent_controls(commands)?;
-                *self=workspace;
-            },
-            OrderActionV1::PackageParentRequest(command) => self.package_parent_request(event,command)?,
-            OrderActionV1::PackageParentEffective {package_id,command_id,cancel} => self.package_parent_effective(event,*package_id,*command_id,*cancel)?,
-            OrderActionV1::PackageParentFeedback {package_id,command_id} => self.package_parent_feedback(event,*package_id,*command_id)?,
-            OrderActionV1::PackageAtomicControlled {package_id,quote_id,units,..} => self.package_atomic(event,*package_id,*quote_id,*units)?,
-            OrderActionV1::PackageAtomicControlledFeedback {package_id,units,success,token} => self.package_controlled_atomic_feedback(event,*package_id,*units,*success,*token)?,
+                *self = workspace;
+            }
+            OrderActionV1::PackageParentRequest(command) => {
+                self.package_parent_request(event, command)?
+            }
+            OrderActionV1::PackageParentEffective {
+                package_id,
+                command_id,
+                cancel,
+            } => self.package_parent_effective(event, *package_id, *command_id, *cancel)?,
+            OrderActionV1::PackageParentFeedback {
+                package_id,
+                command_id,
+            } => self.package_parent_feedback(event, *package_id, *command_id)?,
+            OrderActionV1::PackageAtomicControlled {
+                package_id,
+                quote_id,
+                units,
+                ..
+            } => self.package_atomic(event, *package_id, *quote_id, *units)?,
+            OrderActionV1::PackageAtomicControlledFeedback {
+                package_id,
+                units,
+                success,
+                token,
+            } => self.package_controlled_atomic_feedback(
+                event,
+                *package_id,
+                *units,
+                *success,
+                *token,
+            )?,
             OrderActionV1::PackageWake { package_id, locus } => {
                 self.package_wake(event, *package_id, *locus)?
             }
@@ -227,8 +296,12 @@ impl CarrySessionV1 {
                 admission,
                 operation,
             } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
-            OrderActionV1::ObservedCorrectionGroup(group) => self.order_observed_correction_group(event, group)?,
-            OrderActionV1::ObservedCorrectionBatch(legs) => self.order_observed_correction_batch(event, legs)?,
+            OrderActionV1::ObservedCorrectionGroup(group) => {
+                self.order_observed_correction_group(event, group)?
+            }
+            OrderActionV1::ObservedCorrectionBatch(legs) => {
+                self.order_observed_correction_batch(event, legs)?
+            }
         }
         self.refresh_algorithms(event, action)?;
         self.refresh_close_all(event)?;
@@ -254,12 +327,23 @@ impl CarrySessionV1 {
         self.schedule_order_actions(
             crate::session::causal_clock::ActorV1::Client,
             event.event_id,
-            vec![(OrderActionV1::Decision { decision_id: event.event_id }, super::metadata::event_times(event))],
+            vec![(
+                OrderActionV1::Decision {
+                    decision_id: event.event_id,
+                },
+                super::metadata::event_times(event),
+            )],
         )
     }
 
-    fn record_order_decision(&mut self, event: &CarryEventV1, decision_id: u64) -> FinancialResult<()> {
-        let order = self.order_execution.as_mut()
+    fn record_order_decision(
+        &mut self,
+        event: &CarryEventV1,
+        decision_id: u64,
+    ) -> FinancialResult<()> {
+        let order = self
+            .order_execution
+            .as_mut()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
         if order.callback_failed {
             return Err(FinancialErrorV1::Poisoned);

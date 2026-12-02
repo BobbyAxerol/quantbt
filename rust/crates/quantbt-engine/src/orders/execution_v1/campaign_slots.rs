@@ -53,7 +53,9 @@ impl CampaignSlotPreview {
             let mut unresolved = !matches!(order.lifecycle.lifecycle(), LifecycleV1::Terminal(_));
             if let Some(ids) = state.report_ids_by_order.get(&place.order_id) {
                 for id in ids {
-                    let pending = state.reports.get(id)
+                    let pending = state
+                        .reports
+                        .get(id)
                         .ok_or(FinancialErrorV1::InvalidInput("campaign report identity"))?;
                     if pending.delivered {
                         delivered_fills += i128::from(pending.report.fill_delta_lots);
@@ -65,14 +67,25 @@ impl CampaignSlotPreview {
             let campaign = campaigns.entry(place.task_id).or_default();
             if place.reduce_only {
                 campaign.received_close += delivered_fills;
-                campaign.close_bound += if unresolved { i128::from(total) } else { delivered_fills };
+                campaign.close_bound += if unresolved {
+                    i128::from(total)
+                } else {
+                    delivered_fills
+                };
             } else {
                 campaign.received_open += delivered_fills;
                 campaign.entry_unresolved |= unresolved;
             }
         }
-        let occupied = campaigns.values().filter(|campaign| campaign.occupies_slot()).count();
-        Ok(Self { policy, campaigns, occupied })
+        let occupied = campaigns
+            .values()
+            .filter(|campaign| campaign.occupies_slot())
+            .count();
+        Ok(Self {
+            policy,
+            campaigns,
+            occupied,
+        })
     }
 
     // The preview is local to the existing command batch. Earlier accepted
@@ -81,8 +94,13 @@ impl CampaignSlotPreview {
         let OrderDemandV1::Lots(total) = place.demand else {
             return Some("CAMPAIGN_SLOT_SCOPE");
         };
-        let expected_side = if place.reduce_only { -self.policy.entry_side } else { self.policy.entry_side };
-        if place.account != self.policy.account || place.symbol != self.policy.symbol
+        let expected_side = if place.reduce_only {
+            -self.policy.entry_side
+        } else {
+            self.policy.entry_side
+        };
+        if place.account != self.policy.account
+            || place.symbol != self.policy.symbol
             || place.side != expected_side
         {
             return Some("CAMPAIGN_SLOT_SCOPE");

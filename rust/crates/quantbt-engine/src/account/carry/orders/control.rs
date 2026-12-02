@@ -95,7 +95,10 @@ impl CarrySessionV1 {
     }
 
     pub fn submit_order_commands(&mut self, commands: &[OrderCommandV1]) -> FinancialResult<()> {
-        self.observe_submitted_commands(super::super::CommandWorkOriginV1::Callback, commands.len());
+        self.observe_submitted_commands(
+            super::super::CommandWorkOriginV1::Callback,
+            commands.len(),
+        );
         let order = self
             .order_execution
             .as_ref()
@@ -117,10 +120,18 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput("missing decision frontier"))?;
         self.preflight_frontier_capacity()?;
         self.stage_order_commands(event, commands, at)?;
-        let cause = self.economic.get(&event).cloned()
-            .ok_or(FinancialErrorV1::InvalidInput("missing callback decision event"))?;
-        self.capture_order_frontier(&cause, OrderFrontierPhaseV1::CorrectiveDispatchCompleted,
-            crate::orders::algorithms_v1::AlgorithmLocusV1::Client)?;
+        let cause = self
+            .economic
+            .get(&event)
+            .cloned()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "missing callback decision event",
+            ))?;
+        self.capture_order_frontier(
+            &cause,
+            OrderFrontierPhaseV1::CorrectiveDispatchCompleted,
+            crate::orders::algorithms_v1::AlgorithmLocusV1::Client,
+        )?;
         self.order_execution
             .as_mut()
             .expect("configured order owner")
@@ -188,7 +199,8 @@ impl CarrySessionV1 {
                 .map(|(&(account, instrument), &lots)| (account, instrument, lots))
                 .collect(),
             delivered_financial_reports: order.received.delivered_count(),
-            received_reports: self.received_imported_order_reports()
+            received_reports: self
+                .received_imported_order_reports()
                 .unwrap_or_else(|| order.received_reports_snapshot()),
             received_account_reports: order
                 .received_account_report_ids

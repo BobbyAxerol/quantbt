@@ -58,11 +58,15 @@ impl CarrySessionV1 {
         }) else {
             return Ok(false);
         };
-        if let Some(mandate) = self.economic.get(&response.event_id)
+        if let Some(mandate) = self
+            .economic
+            .get(&response.event_id)
             .and_then(|reply| self.maintenance_source(reply, command.command_id))
         {
             if self.maintenance_source(event, command.command_id) != Some(mandate) {
-                return Err(FinancialErrorV1::InvalidInput("maintenance business response requires its native mandate"));
+                return Err(FinancialErrorV1::InvalidInput(
+                    "maintenance business response requires its native mandate",
+                ));
             }
         }
         let (order_id, revision, compatible) = match command.kind {
@@ -92,10 +96,17 @@ impl CarrySessionV1 {
                     ),
                 )
             }
-            OrderCommandKindV1::Amend { order_id, revision_id, .. } => (
+            OrderCommandKindV1::Amend {
                 order_id,
                 revision_id,
-                matches!(response.outcome, OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected),
+                ..
+            } => (
+                order_id,
+                revision_id,
+                matches!(
+                    response.outcome,
+                    OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected
+                ),
             ),
         };
         if !compatible
@@ -153,19 +164,30 @@ impl CarrySessionV1 {
         if order.business_resolved.contains(&response.command_id) {
             return Ok(());
         }
-        let maintenance = self.maintenance_source(event, response.command_id).is_some();
+        let maintenance = self
+            .maintenance_source(event, response.command_id)
+            .is_some();
         let command = order.commands.get(&response.command_id);
-        let amend = matches!(response.outcome, OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected);
-        if amend && !matches!(command.map(|row| &row.command.kind),
+        let amend = matches!(
+            response.outcome,
+            OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected
+        );
+        if amend
+            && !matches!(command.map(|row| &row.command.kind),
             Some(OrderCommandKindV1::Amend { order_id, revision_id, .. })
                 if *order_id == response.order_id && *revision_id == response.revision_id)
         {
-            return Err(FinancialErrorV1::InvalidInput("business amendment response command or requested revision mismatch"));
+            return Err(FinancialErrorV1::InvalidInput(
+                "business amendment response command or requested revision mismatch",
+            ));
         }
         if !order.business_pending.contains(&response.command_id) {
             if (maintenance && command.is_none())
-                || ((amend || maintenance) && order.reports.values().any(|row|
-                    row.report.command_id == response.command_id && row.report.kind == OrderReportKindV1::Rejected))
+                || ((amend || maintenance)
+                    && order.reports.values().any(|row| {
+                        row.report.command_id == response.command_id
+                            && row.report.kind == OrderReportKindV1::Rejected
+                    }))
             {
                 // An authored answer cannot revive a command refused by local admission.
                 return Ok(());
@@ -192,10 +214,18 @@ impl CarrySessionV1 {
             OrderBusinessOutcomeV1::PlaceAccepted => (Some(OrderReportKindV1::Accepted), None),
             OrderBusinessOutcomeV1::CancelAccepted => (Some(OrderReportKindV1::Canceled), None),
             OrderBusinessOutcomeV1::AmendAccepted => (Some(OrderReportKindV1::Amended), None),
-            OrderBusinessOutcomeV1::PlaceRejected => (None, Some("DECLARED_MODELED_PLACE_REJECTED")),
-            OrderBusinessOutcomeV1::PlaceRateLimited => (None, Some("DECLARED_MODELED_PLACE_RATE_LIMITED")),
-            OrderBusinessOutcomeV1::CancelRejected => (None, Some("DECLARED_MODELED_CANCEL_REJECTED")),
-            OrderBusinessOutcomeV1::AmendRejected => (None, Some("DECLARED_MODELED_AMEND_REJECTED")),
+            OrderBusinessOutcomeV1::PlaceRejected => {
+                (None, Some("DECLARED_MODELED_PLACE_REJECTED"))
+            }
+            OrderBusinessOutcomeV1::PlaceRateLimited => {
+                (None, Some("DECLARED_MODELED_PLACE_RATE_LIMITED"))
+            }
+            OrderBusinessOutcomeV1::CancelRejected => {
+                (None, Some("DECLARED_MODELED_CANCEL_REJECTED"))
+            }
+            OrderBusinessOutcomeV1::AmendRejected => {
+                (None, Some("DECLARED_MODELED_AMEND_REJECTED"))
+            }
         };
         if let Some(expected) = accepted {
             self.order_command_arrival(&effective, &command)?;
@@ -209,7 +239,8 @@ impl CarrySessionV1 {
                     row.cause == event.event_id
                         && row.report.command_id == command.command_id
                         && (row.report.kind == expected
-                            || ((amend || maintenance) && row.report.kind == OrderReportKindV1::Rejected))
+                            || ((amend || maintenance)
+                                && row.report.kind == OrderReportKindV1::Rejected))
                 })
             {
                 return Err(FinancialErrorV1::InvalidInput(
@@ -220,10 +251,9 @@ impl CarrySessionV1 {
             if matches!(
                 response.outcome,
                 OrderBusinessOutcomeV1::PlaceRejected | OrderBusinessOutcomeV1::PlaceRateLimited
-            )
-                && (next.actual_fill_lots != 0
-                    || next.reservation_id.is_some()
-                    || next.lifecycle.lifecycle().is_working())
+            ) && (next.actual_fill_lots != 0
+                || next.reservation_id.is_some()
+                || next.lifecycle.lifecycle().is_working())
             {
                 return Err(FinancialErrorV1::InvalidInput(
                     "business place rejection conflicts with committed acceptance/fill",

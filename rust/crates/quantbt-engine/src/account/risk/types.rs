@@ -8,8 +8,7 @@ pub const RISK_MAX_ACTIONS_V1: usize = 64;
 pub const RISK_MAX_SCENARIOS_V1: usize = 256;
 pub const RISK_MAX_PACKET_OPERATIONS_V1: usize = 64;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RiskMethodV1 {
     Gross,
     Scenario,
@@ -20,7 +19,10 @@ pub enum RiskMethodV1 {
 
 impl RiskMethodV1 {
     pub const fn is_gross(&self) -> bool {
-        matches!(self, Self::Gross | Self::CrossGross(_) | Self::TieredGross(_))
+        matches!(
+            self,
+            Self::Gross | Self::CrossGross(_) | Self::TieredGross(_)
+        )
     }
 }
 
@@ -50,23 +52,20 @@ pub struct RiskMaintenanceScheduleV1 {
     pub resolved_sha256: String,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RiskTierModeV1 {
     Marginal,
     WholeBalance,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskCollateralTierV1 {
     /// Native currency units; only the final band has no upper bound.
     pub upper_bound: Option<f64>,
     pub factor: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskCollateralScheduleV1 {
     pub currency: CurrencyId,
     pub mode: RiskTierModeV1,
@@ -74,8 +73,7 @@ pub struct RiskCollateralScheduleV1 {
     pub locked_eligible: bool,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskMarginParametersV1 {
     /// Gross rates or scenario-loss scales, according to the profile method.
     pub initial_rate: f64,
@@ -86,8 +84,7 @@ pub struct RiskMarginParametersV1 {
     pub maintenance_addon: f64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskProfileV1 {
     pub account: AccountId,
     pub profile_id: u64,
@@ -100,8 +97,7 @@ pub struct RiskProfileV1 {
     pub margin: RiskMarginParametersV1,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskScenarioV1 {
     pub scenario_id: u64,
     /// Joint hypothetical marks/FX at the base frontier and risk numeraire.
@@ -110,16 +106,14 @@ pub struct RiskScenarioV1 {
     pub collateral_factors: Vec<f64>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RiskObligationKindV1 {
     ExternalOutflow,
     Payable,
     BorrowRecall,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskObligationV1 {
     pub obligation_id: u64,
     pub account: AccountId,
@@ -131,8 +125,7 @@ pub struct RiskObligationV1 {
     pub kind: RiskObligationKindV1,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskCommitmentV1 {
     pub commitment_id: u64,
     pub account: AccountId,
@@ -141,8 +134,7 @@ pub struct RiskCommitmentV1 {
     pub maintenance_charge: f64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RiskActionKindV1 {
     Repay,
     Reduce,
@@ -151,24 +143,21 @@ pub enum RiskActionKindV1 {
     Borrow,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskActionCapacityV1 {
     pub operation_id: u64,
     /// Absolute position lots, spot base counts, or repayment/borrow counts.
     pub maximum_abs_count: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskCreditV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
     pub terms: BorrowTermsV1,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskActionPacketV1 {
     pub action_id: u64,
     /// Smaller priority is considered first.
@@ -178,16 +167,14 @@ pub struct RiskActionPacketV1 {
     pub capacities: Vec<RiskActionCapacityV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskPlannerRequestV1 {
     pub retry_budget: usize,
     pub actions: Vec<RiskActionPacketV1>,
     pub credit: Vec<RiskCreditV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskFactorBandV1 {
     pub account: AccountId,
     pub factor: crate::account::products::risk::ProductFactorV1,
@@ -207,8 +194,7 @@ pub struct RiskResidualV1 {
     pub status: u8,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RiskRequestV1 {
     pub version: u32,
     /// Its reporting_currency is the native risk numeraire, not display FX.

@@ -151,13 +151,15 @@ fn native_receipts_do_not_generate_exchange_review_timers() {
     let timers = orders(&s).package_timers.clone();
     s.advance_through(12).unwrap();
     assert_eq!(orders(&s).package_timers, timers);
-    assert!(orders(&s).packages[&PACKAGE]
-        .parent_control
-        .as_ref()
-        .unwrap()
-        .attempts
-        .values()
-        .all(|a| a.delivered));
+    assert!(
+        orders(&s).packages[&PACKAGE]
+            .parent_control
+            .as_ref()
+            .unwrap()
+            .attempts
+            .values()
+            .all(|a| a.delivered)
+    );
     s.advance_through(25).unwrap();
     let timers = orders(&s).package_timers.clone();
     s.advance_through(26).unwrap();
@@ -289,10 +291,11 @@ fn actual_client_queued_commit_after_cancel_is_superseded_without_quote_debit() 
     assert_eq!((state.matched_units, state.known_matched_units), (0, 0));
     assert!(p.canceled && p.known_canceled);
     assert_eq!(orders(&s).package_quotes[&QUOTE].remaining_units, 2);
-    assert!(p
-        .attempts
-        .values()
-        .all(|a| a.committed == Some(false) && a.delivered));
+    assert!(
+        p.attempts
+            .values()
+            .all(|a| a.committed == Some(false) && a.delivered)
+    );
     assert!(state.stopped);
     assert!(state.reason == Some("PARENT_CANCELED"));
 }
@@ -320,13 +323,15 @@ fn completed_physical_target_cannot_revive_before_its_client_feedback() {
     assert_eq!((state.matched_units, state.known_matched_units), (2, 2));
     assert_eq!(s.account.state(), &financial);
     assert_eq!(orders(&s).package_quotes[&79].remaining_units, 2);
-    assert!(state
-        .parent_control
-        .as_ref()
-        .unwrap()
-        .attempts
-        .values()
-        .all(|a| a.delivered));
+    assert!(
+        state
+            .parent_control
+            .as_ref()
+            .unwrap()
+            .attempts
+            .values()
+            .all(|a| a.delivered)
+    );
 }
 
 #[test]

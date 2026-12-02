@@ -5,14 +5,19 @@
 
 use super::transaction::MutableBarCheckpoint;
 use super::{FullMarketData, FullSession, RuntimeErrorCodeV1, RuntimeFailureV1};
+use crate::checkpoint_codec as codec;
 use crate::orders::parent_outcomes::ParentOutcomeSnapshotV1;
 use crate::{ExecutionModelPlanV1, MetricContractV2};
 use std::sync::Arc;
-use crate::checkpoint_codec as codec;
-mod durable;
 mod bar_stream;
-pub use durable::{DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3};
-pub use bar_stream::{BarStreamCheckpointV1,BarStreamInspectionV1,DURABLE_BAR_STREAM_SCHEMA_V1,inspect_bar_input_stream_checkpoint_v1};
+mod durable;
+pub use bar_stream::{
+    BarStreamCheckpointV1, BarStreamInspectionV1, DURABLE_BAR_STREAM_SCHEMA_V1,
+    inspect_bar_input_stream_checkpoint_v1,
+};
+pub use durable::{
+    DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
+};
 
 #[cfg(test)]
 #[path = "checkpoint_tests.rs"]
@@ -108,8 +113,11 @@ impl FullSession {
         caller: CallerStateV1,
     ) -> Result<SessionCheckpointV1, RuntimeFailureV1> {
         if self.bar_input_owner.is_some() {
-            return Err(RuntimeFailureV1 {code:RuntimeErrorCodeV1::UnsupportedCheckpoint,
-                message:"use the owned bar input stream checkpoint envelope".to_owned(),committed_bar:self.last_bar});
+            return Err(RuntimeFailureV1 {
+                code: RuntimeErrorCodeV1::UnsupportedCheckpoint,
+                message: "use the owned bar input stream checkpoint envelope".to_owned(),
+                committed_bar: self.last_bar,
+            });
         }
         self.capture_committed_session_v1(caller)
     }
@@ -179,8 +187,11 @@ impl FullSession {
         caller_schema: &str,
     ) -> Result<CallerStateV1, RuntimeFailureV1> {
         if self.bar_input_owner.is_some() {
-            return Err(RuntimeFailureV1 {code:RuntimeErrorCodeV1::CheckpointMismatch,
-                message:"use the owned bar input stream restore envelope".to_owned(),committed_bar:self.last_bar});
+            return Err(RuntimeFailureV1 {
+                code: RuntimeErrorCodeV1::CheckpointMismatch,
+                message: "use the owned bar input stream restore envelope".to_owned(),
+                committed_bar: self.last_bar,
+            });
         }
         let status = self.runtime_status();
         let compatible = Arc::ptr_eq(&self.market, &checkpoint.market)
@@ -255,8 +266,11 @@ impl FullSession {
         self.apply_committed_session_v1(checkpoint)
     }
 
-    fn apply_committed_session_v1(&mut self,checkpoint:&SessionCheckpointV1) -> Result<CallerStateV1,RuntimeFailureV1> {
-        let status=self.runtime_status();
+    fn apply_committed_session_v1(
+        &mut self,
+        checkpoint: &SessionCheckpointV1,
+    ) -> Result<CallerStateV1, RuntimeFailureV1> {
+        let status = self.runtime_status();
         let target_reset_count = self.session_reset_count;
         let target_deadline = self.runtime.deadline();
         self.parent_outcomes

@@ -7,18 +7,22 @@ impl CarrySessionV1 {
         self.enable_budgeted_observations(FinancialObservationPlan::V1(plan))
     }
 
-    pub fn enable_budgeted_observations(&mut self, plan: FinancialObservationPlan) -> FinancialResult<()> {
-        if self.frontier.is_some() || self.observations.is_some() || self.poisoned || self.durable_identity.is_some() {
+    pub fn enable_budgeted_observations(
+        &mut self,
+        plan: FinancialObservationPlan,
+    ) -> FinancialResult<()> {
+        if self.frontier.is_some()
+            || self.observations.is_some()
+            || self.poisoned
+            || self.durable_identity.is_some()
+        {
             return Err(FinancialErrorV1::InvalidInput(
                 "observations before session advance only",
             ));
         }
         plan.validate(self.frame.as_of)?;
         let opening = plan.clocks().opening_at;
-        if self
-            .financial
-            .values()
-            .any(|op| op.available_at < opening)
+        if self.financial.values().any(|op| op.available_at < opening)
             || self
                 .economic
                 .values()
@@ -28,7 +32,10 @@ impl CarrySessionV1 {
                 "observation opening after input event",
             ));
         }
-        self.observations = Some(FinancialObservationHistoryV1::new_budgeted(plan, self.frame.as_of)?);
+        self.observations = Some(FinancialObservationHistoryV1::new_budgeted(
+            plan,
+            self.frame.as_of,
+        )?);
         self.capture_observation(FinancialObservationClockV1::boundary(opening, 0))
     }
 

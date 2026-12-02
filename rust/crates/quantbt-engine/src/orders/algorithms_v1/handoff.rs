@@ -6,11 +6,7 @@ fn crosses(entry: OrderStyleV1, exit: OrderStyleV1, side: i8) -> bool {
     match (entry, exit) {
         (OrderStyleV1::Market, _) | (_, OrderStyleV1::Market) => true,
         (OrderStyleV1::Limit { price_ticks: a }, OrderStyleV1::Limit { price_ticks: b }) => {
-            if side == 1 {
-                a >= b
-            } else {
-                a <= b
-            }
+            if side == 1 { a >= b } else { a <= b }
         }
     }
 }

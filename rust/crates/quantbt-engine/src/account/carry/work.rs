@@ -15,8 +15,7 @@ pub enum CommandWorkOriginV1 {
     AlreadyCountedClient,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct SubmittedCommandWorkV1 {
     pub static_external: Option<u64>,
     pub callback: Option<u64>,
@@ -28,8 +27,14 @@ pub struct SubmittedCommandWorkV1 {
 
 impl Default for SubmittedCommandWorkV1 {
     fn default() -> Self {
-        Self { static_external: Some(0), callback: Some(0), algorithm: Some(0),
-            package: Some(0), bar_controller: Some(0), atomic_package: Some(0) }
+        Self {
+            static_external: Some(0),
+            callback: Some(0),
+            algorithm: Some(0),
+            package: Some(0),
+            bar_controller: Some(0),
+            atomic_package: Some(0),
+        }
     }
 }
 
@@ -44,13 +49,24 @@ impl SubmittedCommandWorkV1 {
             CommandWorkOriginV1::AtomicPackage => &mut self.atomic_package,
             CommandWorkOriginV1::AlreadyCountedClient => return,
         };
-        *target = target.and_then(|old| u64::try_from(elements).ok().and_then(|n| old.checked_add(n)));
+        *target = target.and_then(|old| {
+            u64::try_from(elements)
+                .ok()
+                .and_then(|n| old.checked_add(n))
+        });
     }
 
     pub fn total(&self) -> Option<u64> {
-        [self.static_external, self.callback, self.algorithm, self.package,
-            self.bar_controller, self.atomic_package].into_iter()
-            .try_fold(0u64, |total, value| total.checked_add(value?))
+        [
+            self.static_external,
+            self.callback,
+            self.algorithm,
+            self.package,
+            self.bar_controller,
+            self.atomic_package,
+        ]
+        .into_iter()
+        .try_fold(0u64, |total, value| total.checked_add(value?))
     }
 }
 
@@ -67,21 +83,27 @@ pub struct FinancialWorkSnapshotV1 {
 
 impl FinancialWorkSnapshotV1 {
     pub fn account_only(account: &FinancialAccountV1) -> Self {
-        Self { schema_version: FINANCIAL_WORK_SCHEMA_V1, account_owner: account.owner,
+        Self {
+            schema_version: FINANCIAL_WORK_SCHEMA_V1,
+            account_owner: account.owner,
             account_generation: account.generation,
             original_nonzero_fills: account.original_nonzero_fill_count(),
-            order_contract: false, bar_controller_contract: false,
-            commands: SubmittedCommandWorkV1::default() }
+            order_contract: false,
+            bar_controller_contract: false,
+            commands: SubmittedCommandWorkV1::default(),
+        }
     }
 }
 
 impl CarrySessionV1 {
     /// Non-advancing and available even when valuation/reporting is incomplete.
     pub fn actual_work_snapshot(&self) -> FinancialWorkSnapshotV1 {
-        FinancialWorkSnapshotV1 { order_contract: self.work_order_contract,
+        FinancialWorkSnapshotV1 {
+            order_contract: self.work_order_contract,
             bar_controller_contract: self.work_bar_controller_contract,
             commands: self.submitted_command_work,
-            ..FinancialWorkSnapshotV1::account_only(&self.account) }
+            ..FinancialWorkSnapshotV1::account_only(&self.account)
+        }
     }
 
     pub(super) fn observe_submitted_commands(&mut self, origin: CommandWorkOriginV1, count: usize) {
@@ -100,8 +122,12 @@ mod tests {
         work.observe(CommandWorkOriginV1::StaticExternal, 2);
         work.observe(CommandWorkOriginV1::Callback, 3);
         work.observe(CommandWorkOriginV1::AlreadyCountedClient, 5);
-        for origin in [CommandWorkOriginV1::Algorithm, CommandWorkOriginV1::Package,
-            CommandWorkOriginV1::BarController, CommandWorkOriginV1::AtomicPackage] {
+        for origin in [
+            CommandWorkOriginV1::Algorithm,
+            CommandWorkOriginV1::Package,
+            CommandWorkOriginV1::BarController,
+            CommandWorkOriginV1::AtomicPackage,
+        ] {
             work.observe(origin, 1);
         }
         assert_eq!(work.total(), Some(9));

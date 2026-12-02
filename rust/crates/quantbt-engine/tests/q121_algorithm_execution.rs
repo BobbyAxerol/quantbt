@@ -79,7 +79,10 @@ fn policy_wake_and_report_capacity_is_preflighted_before_actual_fill_commit() {
     );
     assert_eq!(session.account().operation_count(), operations);
     assert_eq!(session.actual_work_snapshot().commands.algorithm, Some(1));
-    assert_eq!(session.actual_work_snapshot().original_nonzero_fills, Some(0));
+    assert_eq!(
+        session.actual_work_snapshot().original_nonzero_fills,
+        Some(0)
+    );
     assert_eq!(
         session
             .order_execution()

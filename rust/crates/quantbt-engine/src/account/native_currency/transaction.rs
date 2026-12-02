@@ -11,8 +11,7 @@ mod checkpoint;
 mod correction_lineage;
 pub use correction_lineage::FinancialCorrectionLineageV1;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialStateV1 {
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
@@ -20,8 +19,7 @@ pub struct FinancialStateV1 {
     pub transfer_claims: BTreeMap<u64, FinancialTransferClaimV1>,
 }
 
-#[derive(Debug)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub struct FinancialAccountV1 {
     pub(crate) revised_audit: Option<Box<FinancialAccountV1>>,
     pub(crate) plan: SharedFinancialPlanV1,
@@ -210,7 +208,11 @@ impl FinancialAccountV1 {
         }
         let mut journal = FinancialJournalV1::new(self.retention, fault);
         self.extend_journal(&mut journal, operations, mode, observer)?;
-        Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
+        Ok(FinancialPreviewV1 {
+            owner: self.owner,
+            generation: self.generation,
+            journal,
+        })
     }
 
     /// Preview an explicit group of actual corrections at one knowledge time.
@@ -225,12 +227,20 @@ impl FinancialAccountV1 {
         reservation_adjustments: &[FinancialOperationV1],
         fault: FinancialFaultV1,
     ) -> FinancialResult<FinancialPreviewV1> {
-        self.preview_correction_group_with_keys(corrections, reservation_adjustments, BTreeSet::new(), fault)
+        self.preview_correction_group_with_keys(
+            corrections,
+            reservation_adjustments,
+            BTreeSet::new(),
+            fault,
+        )
     }
 
     pub(super) fn preview_correction_group_with_keys(
-        &self, corrections: &[FinancialOperationV1], reservation_adjustments: &[FinancialOperationV1],
-        settlement_reprice_keys: BTreeSet<PositionKeyV1>, fault: FinancialFaultV1,
+        &self,
+        corrections: &[FinancialOperationV1],
+        reservation_adjustments: &[FinancialOperationV1],
+        settlement_reprice_keys: BTreeSet<PositionKeyV1>,
+        fault: FinancialFaultV1,
     ) -> FinancialResult<FinancialPreviewV1> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
@@ -238,17 +248,32 @@ impl FinancialAccountV1 {
         let Some(first) = corrections.first() else {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         };
-        let cause = first.causation_id.ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        let cause = first
+            .causation_id
+            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
         let mut targets = BTreeSet::new();
-        let invalid_correction = corrections.len() < 2 || corrections.iter().any(|op| {
-            let FinancialOperationKindV1::Correction { target, replacement } = &op.kind else { return true; };
-            op.available_at != first.available_at || op.causation_id != Some(cause)
-                || op.source_event_id != replacement.source_event_id || op.economic_at != replacement.economic_at
-                || replacement.revision != op.revision || !targets.insert(*target)
-        });
+        let invalid_correction = corrections.len() < 2
+            || corrections.iter().any(|op| {
+                let FinancialOperationKindV1::Correction {
+                    target,
+                    replacement,
+                } = &op.kind
+                else {
+                    return true;
+                };
+                op.available_at != first.available_at
+                    || op.causation_id != Some(cause)
+                    || op.source_event_id != replacement.source_event_id
+                    || op.economic_at != replacement.economic_at
+                    || replacement.revision != op.revision
+                    || !targets.insert(*target)
+            });
         let invalid_adjustment = reservation_adjustments.iter().any(|op| {
-            !matches!(op.kind, FinancialOperationKindV1::Reserve(_) | FinancialOperationKindV1::Release { .. })
-                || op.causation_id != Some(cause) || op.economic_at != first.available_at
+            !matches!(
+                op.kind,
+                FinancialOperationKindV1::Reserve(_) | FinancialOperationKindV1::Release { .. }
+            ) || op.causation_id != Some(cause)
+                || op.economic_at != first.available_at
                 || op.available_at != first.available_at
         });
         if invalid_correction || invalid_adjustment {
@@ -259,7 +284,11 @@ impl FinancialAccountV1 {
         }
         let mut journal = FinancialJournalV1::new(self.retention, fault);
         journal.settlement_reprice_keys = settlement_reprice_keys;
-        let mut prior = self.history.iter().filter(|op| op.causation_id == Some(cause)).peekable();
+        let mut prior = self
+            .history
+            .iter()
+            .filter(|op| op.causation_id == Some(cause))
+            .peekable();
         if prior.peek().is_some() {
             if !prior.eq(corrections.iter().chain(reservation_adjustments)) {
                 return Err(FinancialErrorV1::DuplicateConflict);
@@ -279,30 +308,60 @@ impl FinancialAccountV1 {
             if fault == FinancialFaultV1::AfterPostings {
                 return Err(FinancialErrorV1::InjectedPrecommit);
             }
-            self.extend_journal(&mut journal, reservation_adjustments, FinancialAdmissionV1::ModelProposal, None)?;
+            self.extend_journal(
+                &mut journal,
+                reservation_adjustments,
+                FinancialAdmissionV1::ModelProposal,
+                None,
+            )?;
         }
-        Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
+        Ok(FinancialPreviewV1 {
+            owner: self.owner,
+            generation: self.generation,
+            journal,
+        })
     }
 
     pub(crate) fn probe_after_correction_group(
-        &self, mut preview: FinancialPreviewV1, probe: FinancialOperationV1,
+        &self,
+        mut preview: FinancialPreviewV1,
+        probe: FinancialOperationV1,
     ) -> FinancialResult<FinancialPreviewV1> {
-        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
         if preview.owner != self.owner || preview.generation != self.generation {
             return Err(FinancialErrorV1::StalePreview);
         }
-        self.extend_journal(&mut preview.journal, &[probe], FinancialAdmissionV1::RecordedFact, None)?;
+        self.extend_journal(
+            &mut preview.journal,
+            &[probe],
+            FinancialAdmissionV1::RecordedFact,
+            None,
+        )?;
         Ok(preview)
     }
 
     pub(super) fn extend_journal(
-        &self, journal: &mut FinancialJournalV1, operations: &[FinancialOperationV1],
+        &self,
+        journal: &mut FinancialJournalV1,
+        operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
-        mut observer: Option<&mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>>,
+        mut observer: Option<
+            &mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>,
+        >,
     ) -> FinancialResult<()> {
         let fault = journal.fault;
-        let mut seen: BTreeSet<_> = journal.operations.iter().map(|op| op.operation_id).collect();
-        let mut frontier = journal.operations.last().map(|op| op.available_at).or(self.last_available_at);
+        let mut seen: BTreeSet<_> = journal
+            .operations
+            .iter()
+            .map(|op| op.operation_id)
+            .collect();
+        let mut frontier = journal
+            .operations
+            .last()
+            .map(|op| op.available_at)
+            .or(self.last_available_at);
         for operation in operations {
             if !seen.insert(operation.operation_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
@@ -330,33 +389,51 @@ impl FinancialAccountV1 {
     }
 
     fn preflight_operation(
-        &self, journal: &FinancialJournalV1, operation: &FinancialOperationV1, frontier: Option<i64>,
+        &self,
+        journal: &FinancialJournalV1,
+        operation: &FinancialOperationV1,
+        frontier: Option<i64>,
     ) -> FinancialResult<bool> {
         if let Some(old) = self.applied.get(&operation.operation_id) {
-            return if old == operation { Ok(false) } else { Err(FinancialErrorV1::DuplicateConflict) };
+            return if old == operation {
+                Ok(false)
+            } else {
+                Err(FinancialErrorV1::DuplicateConflict)
+            };
         }
-        let previous_source = self.source_applied
-            .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX)).next_back();
+        let previous_source = self
+            .source_applied
+            .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX))
+            .next_back();
         let linked_revision = matches!(&operation.kind, FinancialOperationKindV1::Correction { target, .. }
             if self.applied.get(target).is_some_and(|original| original.source_event_id == operation.source_event_id)
                 && previous_source.is_some_and(|((_, revision), _)| operation.revision > *revision));
         if (previous_source.is_some() && !linked_revision)
-            || journal.operations.iter().any(|v| v.source_event_id == operation.source_event_id)
+            || journal
+                .operations
+                .iter()
+                .any(|v| v.source_event_id == operation.source_event_id)
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        if self.history.len().checked_add(journal.operations.len())
+        if self
+            .history
+            .len()
+            .checked_add(journal.operations.len())
             .is_none_or(|n| n >= self.plan.maximum_operations)
         {
             return Err(FinancialErrorV1::Capacity);
         }
-        if operation.available_at < operation.economic_at || frontier.is_some_and(|time| time > operation.available_at) {
+        if operation.available_at < operation.economic_at
+            || frontier.is_some_and(|time| time > operation.available_at)
+        {
             return Err(FinancialErrorV1::InvalidInput("operation knowledge order"));
         }
-        if operation.causation_id.is_some_and(|id| !self.applied.contains_key(&id)
-            && !self.completed_external_causes.contains(&id)
-            && !journal.operations.iter().any(|v| v.operation_id == id))
-        {
+        if operation.causation_id.is_some_and(|id| {
+            !self.applied.contains_key(&id)
+                && !self.completed_external_causes.contains(&id)
+                && !journal.operations.iter().any(|v| v.operation_id == id)
+        }) {
             return Err(FinancialErrorV1::InvalidInput("unknown cause"));
         }
         if journal.fault == FinancialFaultV1::AfterValidate {
@@ -401,10 +478,8 @@ impl FinancialAccountV1 {
             .generation
             .checked_add(u64::from(applied_operations > 0))
             .ok_or(FinancialErrorV1::Overflow)?;
-        let original_nonzero_fill_count = count_original_nonzero_fills(
-            self.original_nonzero_fill_count,
-            &journal.operations,
-        );
+        let original_nonzero_fill_count =
+            count_original_nonzero_fills(self.original_nonzero_fill_count, &journal.operations);
         for (key, value) in journal.balances {
             self.state.balances.insert(key, value);
         }
@@ -432,9 +507,14 @@ impl FinancialAccountV1 {
             (self.revised_audit.take(), [0; 5])
         };
         if let Some(revised) = revised.as_mut() {
-            revised.append_revised_facts(&self.state, &journal.operations[starts[0]..],
-                &journal.postings[starts[1]..], &journal.position_postings[starts[2]..],
-                &journal.flows[starts[3]..], &journal.discrepancies[starts[4]..]);
+            revised.append_revised_facts(
+                &self.state,
+                &journal.operations[starts[0]..],
+                &journal.postings[starts[1]..],
+                &journal.position_postings[starts[2]..],
+                &journal.flows[starts[3]..],
+                &journal.discrepancies[starts[4]..],
+            );
         }
         self.revised_audit = revised;
         for operation in journal.operations {
@@ -509,8 +589,11 @@ impl FinancialAccountV1 {
         copy.last_available_at = self.last_available_at;
         copy.posting_count = self.posting_count;
         copy.original_nonzero_fill_count = self.original_nonzero_fill_count;
-        copy.revised_audit = self.revised_audit.as_ref()
-            .map(|value| value.fork_checkpoint().map(Box::new)).transpose()?;
+        copy.revised_audit = self
+            .revised_audit
+            .as_ref()
+            .map(|value| value.fork_checkpoint().map(Box::new))
+            .transpose()?;
         Ok(copy)
     }
     pub fn postings(&self) -> &[NativePostingV1] {
@@ -656,8 +739,9 @@ fn count_original_nonzero_fills(
     operations: &[FinancialOperationV1],
 ) -> Option<u64> {
     // Only top-level committed facts count, never correction replacement trees.
-    operations.iter().try_fold(count?, |count, operation| {
-        match &operation.kind {
+    operations
+        .iter()
+        .try_fold(count?, |count, operation| match &operation.kind {
             FinancialOperationKindV1::SpotFill { base_count, .. } if *base_count != 0 => {
                 count.checked_add(1)
             }
@@ -665,8 +749,7 @@ fn count_original_nonzero_fills(
                 count.checked_add(1)
             }
             _ => Some(count),
-        }
-    })
+        })
 }
 
 impl FinancialJournalV1 {

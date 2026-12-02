@@ -1,21 +1,21 @@
 //! Native-currency authority in the existing account substrate. Legacy fast
 //! accounts remain explicit contracts, never simultaneous shadow authorities.
 mod audit_snapshot;
+mod claim_revision;
 mod corrections;
-mod revised_audit;
 mod effects;
 mod fees;
 mod history;
+mod modeled_restatement;
+mod observations;
+mod observed_view;
 mod operations;
 mod product_operations;
-mod claim_revision;
-mod modeled_restatement;
 mod replay;
+mod revised_audit;
 mod transaction;
 mod types;
 mod valuation;
-mod observed_view;
-mod observations;
 pub use observations::*;
 pub(crate) use observed_view::FinancialObservedViewV1;
 pub(crate) use operations::spot_reduction_capacity;
@@ -30,8 +30,8 @@ pub use types::*;
 pub use valuation::*;
 
 #[cfg(test)]
-mod observed_preview_tests;
+mod actual_work_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
-mod actual_work_tests;
+mod observed_preview_tests;

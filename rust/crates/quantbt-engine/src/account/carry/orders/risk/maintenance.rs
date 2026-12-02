@@ -1,9 +1,15 @@
 //! Immediate native maintenance authority over one explicitly owned position.
-use super::{invalid, policy::tolerance, pool_admission::{find_pool, pool_id}};
+use super::{
+    invalid,
+    policy::tolerance,
+    pool_admission::{find_pool, pool_id},
+};
 use crate::{
     account::{
         carry::{CarryActionV1, CarryEventV1, CarrySessionV1, CommandWorkOriginV1},
-        native_currency::{FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult},
+        native_currency::{
+            FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
+        },
         risk::assess_risk_v1,
     },
     orders::execution_v1::*,
@@ -19,16 +25,30 @@ impl CarrySessionV1 {
         if self.mode != FinancialAdmissionV1::ModelProposal || !self.live_order_risk_v2() {
             return invalid("maintenance IOC requires live modeled gross order risk");
         }
-        let orders = self.order_execution.as_ref().expect("live order risk owns a session");
-        let binding = orders.bindings.get(&authority.symbol)
-            .ok_or(FinancialErrorV1::InvalidInput("unknown maintenance IOC symbol"))?;
+        let orders = self
+            .order_execution
+            .as_ref()
+            .expect("live order risk owns a session");
+        let binding =
+            orders
+                .bindings
+                .get(&authority.symbol)
+                .ok_or(FinancialErrorV1::InvalidInput(
+                    "unknown maintenance IOC symbol",
+                ))?;
         let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
             return invalid("maintenance IOC requires a native position");
         };
-        if self.account.plan.instruments[instrument.0 as usize].product != FinancialProductV1::Linear {
+        if self.account.plan.instruments[instrument.0 as usize].product
+            != FinancialProductV1::Linear
+        {
             return invalid("maintenance IOC requires a linear position");
         }
-        let lots = self.account.state().positions.get(&(authority.account, instrument))
+        let lots = self
+            .account
+            .state()
+            .positions
+            .get(&(authority.account, instrument))
             .map_or(0, |position| position.lots);
         if lots == 0 {
             return Ok(None);
@@ -36,9 +56,14 @@ impl CarrySessionV1 {
         let existing = orders.orders.iter().any(|(_, order)| {
             order.place.order_id != authority.order_id
                 && order.place.account == authority.account
-                && orders.bindings.get(&order.place.symbol)
-                    .is_some_and(|binding| binding.kind == (OrderInstrumentKindV1::Position { instrument }))
-                && (order.lifecycle.lifecycle().is_working() || order.lifecycle.pending_action().is_some())
+                && orders
+                    .bindings
+                    .get(&order.place.symbol)
+                    .is_some_and(|binding| {
+                        binding.kind == (OrderInstrumentKindV1::Position { instrument })
+                    })
+                && (order.lifecycle.lifecycle().is_working()
+                    || order.lifecycle.pending_action().is_some())
         });
         if existing {
             return Ok(None);
@@ -48,18 +73,25 @@ impl CarrySessionV1 {
         ))?;
         let margin_pool = pool_id(risk, authority.account);
         let delayed = orders.profile.submit_latency_ns > 0
-            || orders.business_plan.as_ref().is_some_and(|plan| !plan.responses.is_empty());
+            || orders
+                .business_plan
+                .as_ref()
+                .is_some_and(|plan| !plan.responses.is_empty());
         if let Some(pool) = margin_pool.filter(|_| delayed) {
             let outstanding = self.economic.values().any(|source| {
-                let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(other)) = &source.action else {
+                let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(other)) = &source.action
+                else {
                     return false;
                 };
-                if source.available_at > at || authority.order_id == other.order_id
+                if source.available_at > at
+                    || authority.order_id == other.order_id
                     || pool_id(risk, other.account) != Some(pool)
                 {
                     return false;
                 }
-                orders.aliases.resolve(other.order_id as i64)
+                orders
+                    .aliases
+                    .resolve(other.order_id as i64)
                     .and_then(|handle| orders.orders.get(handle))
                     .is_some_and(|order| {
                         order.lifecycle.lifecycle().is_working()
@@ -72,23 +104,38 @@ impl CarrySessionV1 {
         }
         let request = self.current_order_risk_request(risk, at)?;
         let snapshot = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual;
-        let physical = snapshot.units.iter().find(|u| u.account == authority.account)
+        let physical = snapshot
+            .units
+            .iter()
+            .find(|u| u.account == authority.account)
             .ok_or(FinancialErrorV1::UnknownAccount)?;
         let (eligible, maintenance, deficit) = match margin_pool {
             Some(id) => {
                 let pool = find_pool(&snapshot, id)?;
-                (pool.eligible_collateral, pool.maintenance_margin, pool.maintenance_shortfall)
+                (
+                    pool.eligible_collateral,
+                    pool.maintenance_margin,
+                    pool.maintenance_shortfall,
+                )
             }
-            None => (physical.eligible_collateral, physical.maintenance_margin, physical.maintenance_shortfall),
+            None => (
+                physical.eligible_collateral,
+                physical.maintenance_margin,
+                physical.maintenance_shortfall,
+            ),
         };
-        let (Some(eligible), Some(maintenance), Some(deficit)) = (eligible, maintenance, deficit) else {
+        let (Some(eligible), Some(maintenance), Some(deficit)) = (eligible, maintenance, deficit)
+        else {
             return Ok(None);
         };
         if physical.flags.unavailable || deficit <= tolerance(eligible, maintenance) {
             return Ok(None);
         }
-        let size = lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?
-            .min(authority.maximum_lots).min(binding.maximum_lots);
+        let size = lots
+            .checked_abs()
+            .ok_or(FinancialErrorV1::Overflow)?
+            .min(authority.maximum_lots)
+            .min(binding.maximum_lots);
         Ok(Some(OrderPlaceV1 {
             order_id: authority.order_id,
             task_id: authority.task_id,
@@ -96,7 +143,9 @@ impl CarrySessionV1 {
             account: authority.account,
             symbol: authority.symbol,
             side: -(lots.signum() as i8),
-            style: OrderStyleV1::Limit { price_ticks: authority.limit_ticks },
+            style: OrderStyleV1::Limit {
+                price_ticks: authority.limit_ticks,
+            },
             tif: OrderTimeInForceV1::Ioc,
             demand: OrderDemandV1::Lots(size),
             reduce_only: true,
@@ -112,10 +161,16 @@ impl CarrySessionV1 {
         let Some(place) = self.maintenance_place(authority, event.available_at)? else {
             return Ok(());
         };
-        let orders = self.order_execution.as_ref().expect("maintenance has an order owner");
+        let orders = self
+            .order_execution
+            .as_ref()
+            .expect("maintenance has an order owner");
         if orders.commands.contains_key(&authority.command_id)
             || orders.aliases.resolve(authority.order_id as i64).is_some()
-            || orders.orders.iter().any(|(_, order)| order.place.task_id == authority.task_id)
+            || orders
+                .orders
+                .iter()
+                .any(|(_, order)| order.place.task_id == authority.task_id)
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
@@ -123,8 +178,15 @@ impl CarrySessionV1 {
             command_id: authority.command_id,
             kind: OrderCommandKindV1::Place(place),
         };
-        self.stage_actor_order_step(event.event_id, &[command], event.available_at, ActorV1::Native,
-            false, Vec::new(), CommandWorkOriginV1::Algorithm)
+        self.stage_actor_order_step(
+            event.event_id,
+            &[command],
+            event.available_at,
+            ActorV1::Native,
+            false,
+            Vec::new(),
+            CommandWorkOriginV1::Algorithm,
+        )
     }
 
     pub(in crate::account::carry::orders) fn maintenance_arrival_refusal(
@@ -143,12 +205,20 @@ impl CarrySessionV1 {
     }
 
     pub(in crate::account::carry::orders) fn maintenance_source(
-        &self, event: &CarryEventV1, command_id: u64,
+        &self,
+        event: &CarryEventV1,
+        command_id: u64,
     ) -> Option<&OrderMaintenanceCheckV1> {
-        event.causes.iter().find_map(|id| match &self.economic.get(id)?.action {
-            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
-                if authority.command_id == command_id => Some(authority),
-            _ => None,
-        })
+        event
+            .causes
+            .iter()
+            .find_map(|id| match &self.economic.get(id)?.action {
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
+                    if authority.command_id == command_id =>
+                {
+                    Some(authority)
+                }
+                _ => None,
+            })
     }
 }

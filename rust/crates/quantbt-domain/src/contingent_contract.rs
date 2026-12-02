@@ -6,16 +6,14 @@ use crate::quantity_contract::{
     NumericError, NumericResult, RoundingMode, checked_count, round_ratio_count,
 };
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum LevelSpecV1 {
     AbsoluteTicks(i64),
     DistanceTicks(i64),
     Fraction { numerator: i64, denominator: i64 },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum QuantitySpecV1 {
     FixedLots(i64),
     Share { numerator: i64, denominator: i64 },

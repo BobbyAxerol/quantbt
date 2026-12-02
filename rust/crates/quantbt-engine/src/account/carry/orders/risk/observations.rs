@@ -7,15 +7,22 @@ impl CarrySessionV1 {
         source: OrderRiskObservationSourceV1,
         at: i64,
     ) -> FinancialResult<()> {
-        let orders = self.order_execution.as_ref().ok_or(FinancialErrorV1::InvalidInput(
-            "order-risk observations require configured orders",
-        ))?;
-        let risk = orders.risk.as_deref().ok_or(FinancialErrorV1::InvalidInput(
-            "order-risk observations require initial risk policies",
-        ))?;
+        let orders = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "order-risk observations require configured orders",
+            ))?;
+        let risk = orders
+            .risk
+            .as_deref()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "order-risk observations require initial risk policies",
+            ))?;
         let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
         let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
-        if orders.risk_observations.is_some() || risk.frame.as_of != at
+        if orders.risk_observations.is_some()
+            || risk.frame.as_of != at
             || (!recorded && !self.state.products.managed.is_empty())
             || self.account.operation_count() != 0
             || risk.frame.reporting_currency != self.frame.reporting_currency
@@ -26,11 +33,18 @@ impl CarrySessionV1 {
                 (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
                     || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
-            || !risk.scenarios.is_empty() || !risk.commitments.is_empty()
+            || !risk.scenarios.is_empty()
+            || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
-            || risk.planner.is_some() || !risk.factor_bands.is_empty()
-            || risk.frame.fx_to_reporting.iter().chain(&risk.frame.instrument_marks)
-                .flatten().any(|p| p.maximum_age_ns < 0)
+            || risk.planner.is_some()
+            || !risk.factor_bands.is_empty()
+            || risk
+                .frame
+                .fx_to_reporting
+                .iter()
+                .chain(&risk.frame.instrument_marks)
+                .flatten()
+                .any(|p| p.maximum_age_ns < 0)
         {
             return invalid("unsupported committed order-risk observation contract");
         }
@@ -48,15 +62,25 @@ impl CarrySessionV1 {
         at: i64,
     ) -> FinancialResult<RiskRequestV1> {
         let mut request = order_risk_request(template, at)?;
-        if self.order_execution.as_ref().is_some_and(|o| o.risk_observations.is_some()) {
+        if self
+            .order_execution
+            .as_ref()
+            .is_some_and(|o| o.risk_observations.is_some())
+        {
             if template.frame.reporting_currency != self.frame.reporting_currency {
                 return invalid("committed order-risk price numeraire mismatch");
             }
             // Only committed source prices are projected. Keep risk rules and
             // their age budgets; neither NAV's report horizon nor the preflight
             // clock is a price observation timestamp.
-            project_prices(&mut request.frame.fx_to_reporting, &self.frame.fx_to_reporting)?;
-            project_prices(&mut request.frame.instrument_marks, &self.frame.instrument_marks)?;
+            project_prices(
+                &mut request.frame.fx_to_reporting,
+                &self.frame.fx_to_reporting,
+            )?;
+            project_prices(
+                &mut request.frame.instrument_marks,
+                &self.frame.instrument_marks,
+            )?;
             if !self.state.products.managed.is_empty() {
                 request.frame = self.product_frame(&self.state, &request.frame, at);
             }

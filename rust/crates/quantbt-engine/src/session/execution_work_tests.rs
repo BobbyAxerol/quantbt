@@ -120,8 +120,10 @@ fn assert_complete_output_equal(left: &NativeExecutionOutputV1, right: &NativeEx
                 (&mut left.price, &mut right.price),
                 (&mut left.trigger, &mut right.trigger),
             ] {
-                assert_eq!(left.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
-                    right.iter().map(|v| v.to_bits()).collect::<Vec<_>>());
+                assert_eq!(
+                    left.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
+                    right.iter().map(|v| v.to_bits()).collect::<Vec<_>>()
+                );
                 left.fill(0.0);
                 right.fill(0.0);
             }

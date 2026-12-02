@@ -99,17 +99,25 @@ impl CarrySessionV1 {
             let key = (order.place.symbol, order.place.side);
             // An opportunity may be replaced between arrival and this
             // execution microstep. Its old price and capacity cease to exist.
-            state.current_liquidity.get(&key)
+            state
+                .current_liquidity
+                .get(&key)
                 .filter(|row| price_eligible(order, &row.opportunity))
                 .map(|row| (key, row))
         } else {
-            state.current_liquidity.iter()
+            state
+                .current_liquidity
+                .iter()
                 .find(|(_, row)| row.opportunity.liquidity_id == liquidity_id)
                 .map(|(&key, row)| (key, row))
         };
         let Some((key, opportunity)) = selected else {
             if let Some(order) = arrival {
-                return self.terminate_order(event, order.place.order_id, "NO_ELIGIBLE_IMMEDIATE_LIQUIDITY");
+                return self.terminate_order(
+                    event,
+                    order.place.order_id,
+                    "NO_ELIGIBLE_IMMEDIATE_LIQUIDITY",
+                );
             }
             return Ok(());
         };

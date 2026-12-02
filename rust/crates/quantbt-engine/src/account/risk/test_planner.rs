@@ -203,11 +203,13 @@ fn reduce_label_cannot_increase_reverse_or_sell_borrowed_spot_inventory() {
         actions: vec![increase, reverse, spot],
     });
     let report = assess_risk_v1(&account, &request, &[]).unwrap();
-    assert!(report
-        .planner
-        .actions
-        .iter()
-        .all(|a| a.disposition == RiskActionDispositionV1::RejectedOperation));
+    assert!(
+        report
+            .planner
+            .actions
+            .iter()
+            .all(|a| a.disposition == RiskActionDispositionV1::RejectedOperation)
+    );
 }
 
 #[test]

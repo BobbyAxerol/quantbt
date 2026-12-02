@@ -86,13 +86,21 @@ impl CarrySessionV1 {
             order.package_client_risk.as_deref()
         };
         let template = source.ok_or(FinancialErrorV1::InvalidInput(
-            "package risk recovery requires configured risk"))?;
-        let live = self.package_live_risk_v2(template, at, state.spec.locus == AlgorithmLocusV1::Native)?;
-        let request = if let Some(request) = live { request } else {
+            "package risk recovery requires configured risk",
+        ))?;
+        let live =
+            self.package_live_risk_v2(template, at, state.spec.locus == AlgorithmLocusV1::Native)?;
+        let request = if let Some(request) = live {
+            request
+        } else {
             let mut request = template.clone();
-            request.frame.as_of = at; request.planner = None;
-            request.commitments.clear(); request.horizons.clear();
-            for s in &mut request.scenarios { s.frame.as_of = at; }
+            request.frame.as_of = at;
+            request.planner = None;
+            request.commitments.clear();
+            request.horizons.clear();
+            for s in &mut request.scenarios {
+                s.frame.as_of = at;
+            }
             request
         };
         let snapshot = if state.spec.locus == AlgorithmLocusV1::Native {
@@ -125,10 +133,14 @@ impl CarrySessionV1 {
         let mut qualified = self.package_live_risk_v2(request, event.available_at, true)?;
         let live_v2 = qualified.is_some();
         if !live_v2 {
-            qualified = (self.fx_invalidation_enabled && !self.fx_validity.is_empty()).then(|| request.clone());
+            qualified = (self.fx_invalidation_enabled && !self.fx_validity.is_empty())
+                .then(|| request.clone());
             if let Some(request) = &mut qualified {
                 super::super::super::fx::apply_authoritative_fx(
-                    &self.frame, &mut request.frame, event.available_at)?;
+                    &self.frame,
+                    &mut request.frame,
+                    event.available_at,
+                )?;
             }
         }
         let request = qualified.as_ref().unwrap_or(request);
@@ -167,7 +179,11 @@ impl CarrySessionV1 {
             )],
         )?;
         let order = self.order_execution.as_mut().expect("orders");
-        order.risk = Some(Box::new(if live_v2 { policy.clone() } else { request.clone() }));
+        order.risk = Some(Box::new(if live_v2 {
+            policy.clone()
+        } else {
+            request.clone()
+        }));
         order.package_risk_revision = revision;
         order
             .package_risk_revisions
@@ -266,9 +282,15 @@ impl CarrySessionV1 {
                     let mut r = *r;
                     if live_v2 {
                         let display = order.package_client_display_frame.as_ref().ok_or(
-                            FinancialErrorV1::InvalidInput("live V2 received opening prices unavailable"))?;
+                            FinancialErrorV1::InvalidInput(
+                                "live V2 received opening prices unavailable",
+                            ),
+                        )?;
                         order.package_client_frame = Some(Self::project_live_risk_frame_v2(
-                            &r.frame, display, _event.received_at)?);
+                            &r.frame,
+                            display,
+                            _event.received_at,
+                        )?);
                         order.package_client_risk = Some(Box::new(r));
                         order.package_client_risk_revision = revision;
                         return Ok(());
@@ -285,7 +307,9 @@ impl CarrySessionV1 {
                             FinancialErrorV1::InvalidInput("missing received FX authority"),
                         )?;
                         super::super::super::fx::apply_authoritative_fx(
-                            display, &mut r.frame, _event.received_at,
+                            display,
+                            &mut r.frame,
+                            _event.received_at,
                         )?;
                     }
                     order.package_client_frame = Some(r.frame.clone());
@@ -317,7 +341,11 @@ impl CarrySessionV1 {
                         let version = *self.package_frame_versions.get(&source_id).ok_or(
                             FinancialErrorV1::InvalidInput("missing FX feedback source vintage"),
                         )?;
-                        super::super::super::fx::retain_received_fx(&mut delta.fx, &mut versions, version);
+                        super::super::super::fx::retain_received_fx(
+                            &mut delta.fx,
+                            &mut versions,
+                            version,
+                        );
                     }
                     let mut display = order.package_client_display_frame.clone().ok_or(
                         FinancialErrorV1::InvalidInput("missing received display frame"),
@@ -327,14 +355,24 @@ impl CarrySessionV1 {
                     )?;
                     delta.apply_display(&mut display, _event.received_at)?;
                     if live_v2 {
-                        let policy = &order.package_client_risk.as_ref().ok_or(
-                            FinancialErrorV1::InvalidInput("live V2 received risk policy unavailable"))?.frame;
-                        risk = Self::project_live_risk_frame_v2(policy, &display, _event.received_at)?;
-                    } else { delta.apply_risk(&display, &mut risk, _event.received_at)?; }
+                        let policy = &order
+                            .package_client_risk
+                            .as_ref()
+                            .ok_or(FinancialErrorV1::InvalidInput(
+                                "live V2 received risk policy unavailable",
+                            ))?
+                            .frame;
+                        risk =
+                            Self::project_live_risk_frame_v2(policy, &display, _event.received_at)?;
+                    } else {
+                        delta.apply_risk(&display, &mut risk, _event.received_at)?;
+                    }
                     order.package_client_display_frame = Some(display);
                     order.package_client_frame = Some(risk.clone());
                     if !live_v2 {
-                        if let Some(request) = &mut order.package_client_risk { request.frame = risk; }
+                        if let Some(request) = &mut order.package_client_risk {
+                            request.frame = risk;
+                        }
                     }
                     self.package_client_fx_versions = versions;
                 }
@@ -355,7 +393,10 @@ impl CarrySessionV1 {
         if order.packages.is_empty() {
             return Ok(());
         }
-        let version = self.package_frame_version.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+        let version = self
+            .package_frame_version
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
         let at = event.available_at;
         let mut frame = order
             .risk
@@ -402,7 +443,9 @@ impl CarrySessionV1 {
         let order = self.order_execution.as_mut().expect("orders");
         order.package_frames.insert(event.event_id, delta);
         if !live_v2 {
-            if let Some(r) = &mut order.risk { r.frame = frame; }
+            if let Some(r) = &mut order.risk {
+                r.frame = frame;
+            }
         }
         order
             .package_timers

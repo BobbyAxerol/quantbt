@@ -5,8 +5,7 @@ use quantbt_domain::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum ProductKindV1 {
     LinearFuture,
     InverseFuture,
@@ -49,8 +48,7 @@ impl ProductKindV1 {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductProfileV1 {
     pub instrument: InstrumentId,
     pub kind: ProductKindV1,
@@ -64,8 +62,7 @@ pub struct ProductProfileV1 {
     pub earliest_payment: i64,
     pub allow_early_termination: bool,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ProductActionV1 {
     Define(ProductProfileV1),
     Fixing {
@@ -112,25 +109,34 @@ pub enum ProductActionV1 {
         revised_total: i64,
     },
     /// Explicit source authority for one engine-derived settlement restatement.
-    AuthorizeFillRestatementV3 { correction_operation_id: u64 },
+    AuthorizeFillRestatementV3 {
+        correction_operation_id: u64,
+    },
     /// The expiry also retires working orders belonging to this position owner.
-    ExpiryRetireOrdersV1 { account: AccountId, instrument: InstrumentId, fixing: u64, pending: bool },
+    ExpiryRetireOrdersV1 {
+        account: AccountId,
+        instrument: InstrumentId,
+        fixing: u64,
+        pending: bool,
+    },
 }
 
 impl ProductActionV1 {
     pub fn supports_recorded_gross_margin(&self) -> bool {
         match self {
             Self::Define(profile) => profile.kind == ProductKindV1::LinearFuture,
-            Self::Fixing { .. } | Self::Expiry { .. } | Self::Payment { .. }
-            | Self::AuthorizeFillRestatementV3 { .. } | Self::ExpiryRetireOrdersV1 { .. } => true,
+            Self::Fixing { .. }
+            | Self::Expiry { .. }
+            | Self::Payment { .. }
+            | Self::AuthorizeFillRestatementV3 { .. }
+            | Self::ExpiryRetireOrdersV1 { .. } => true,
             _ => false,
         }
     }
 }
 
 use super::risk;
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductFixingV1 {
     pub instrument: InstrumentId,
     pub value: ExactDecimalV1,
@@ -138,8 +144,7 @@ pub struct ProductFixingV1 {
     pub economic_at: i64,
     pub available_at: i64,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductClaimV1 {
     pub account: AccountId,
     pub instrument: InstrumentId,
@@ -149,8 +154,7 @@ pub struct ProductClaimV1 {
     pub earliest_payment: i64,
     pub revision: u32,
 }
-#[derive(Clone, Debug, Default, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductStateV1 {
     pub managed: BTreeSet<InstrumentId>,
     pub profiles: BTreeMap<InstrumentId, ProductProfileV1>,
@@ -163,8 +167,7 @@ pub struct ProductStateV1 {
     pub risk: Option<risk::ProductRiskOutputV1>,
     pub risk_event: Option<(u64, i64)>,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductTraceV1 {
     pub event_id: u64,
     pub account: Option<AccountId>,

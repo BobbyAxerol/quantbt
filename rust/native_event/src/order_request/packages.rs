@@ -21,7 +21,6 @@ mod parent;
 use contracts::{hedge_binding, reservations, validate};
 use input_guards::risk_shape;
 
-
 fn currency(
     row: &Bound<'_, PyAny>,
     name: &str,
@@ -470,7 +469,9 @@ pub(super) fn merge(
             .import("quantbt.core.package_execution")?
             .getattr("PackageExecutionBundleV2")?;
         if !bundle.get_type().is(&bundle_class) {
-            return Err(error("package schema 2 requires exact PackageExecutionBundleV2"));
+            return Err(error(
+                "package schema 2 requires exact PackageExecutionBundleV2",
+            ));
         }
         let controls = optional_attr(bundle, "parent_controls")?
             .ok_or_else(|| error("package schema 2 requires parent_controls"))?;
@@ -479,7 +480,9 @@ pub(super) fn merge(
             .import("quantbt.core.package_parent_control")?
             .getattr("PackageParentControlPlanV1")?;
         if !controls.get_type().is(&control_class) {
-            return Err(error("package schema 2 requires exact PackageParentControlPlanV1"));
+            return Err(error(
+                "package schema 2 requires exact PackageParentControlPlanV1",
+            ));
         }
         Some(controls)
     } else {
@@ -490,16 +493,24 @@ pub(super) fn merge(
     };
     let budgets = if version == 3 {
         let module = bundle.py().import("quantbt.core.package_execution")?;
-        if !bundle.get_type().is(&module.getattr("PackageExecutionBundleV3")?) {
-            return Err(error("package schema 3 requires exact PackageExecutionBundleV3"));
+        if !bundle
+            .get_type()
+            .is(&module.getattr("PackageExecutionBundleV3")?)
+        {
+            return Err(error(
+                "package schema 3 requires exact PackageExecutionBundleV3",
+            ));
         }
         let budget_class = module.getattr("PackageCashBudgetV1")?;
         let mut budgets = Vec::new();
         for row in rows(bundle, "cash_budgets", 64)?.iter() {
             if !row.get_type().is(&budget_class) {
-                return Err(error("package cash_budgets requires exact PackageCashBudgetV1"));
+                return Err(error(
+                    "package cash_budgets requires exact PackageCashBudgetV1",
+                ));
             }
-            let package_ids = rows(&row, "package_ids", 64)?.iter()
+            let package_ids = rows(&row, "package_ids", 64)?
+                .iter()
                 .map(|id| {
                     if !id.is_exact_instance_of::<PyInt>() {
                         return Err(error("cash budget package_id must be an exact integer"));
@@ -537,10 +548,16 @@ pub(super) fn merge(
         specs.push(spec);
     }
     if specs.iter().any(|plan| plan.policy.uses_atomic_execution())
-        && added.iter().any(|event| matches!(&event.action,
-            CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp { .. })))
+        && added.iter().any(|event| {
+            matches!(
+                &event.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp { .. })
+            )
+        })
     {
-        return Err(error("synthetic depth STP cannot combine with atomic package matching"));
+        return Err(error(
+            "synthetic depth STP cannot combine with atomic package matching",
+        ));
     }
     if let Some(ref budgets) = budgets {
         validate_package_cash_budgets(&specs, budgets, native.plan.currencies.len())
@@ -550,7 +567,11 @@ pub(super) fn merge(
     let quotes = rows(bundle, "quotes", 100_000)?;
     let risks = rows(bundle, "risk_updates", 100_000)?;
     let hedges = rows(bundle, "hedge_updates", 100_000)?;
-    let control_count=if let Some(ref component)=controls {rows(component,"commands",MAX_PARENT_COMMANDS_V1)?.len()} else {0};
+    let control_count = if let Some(ref component) = controls {
+        rows(component, "commands", MAX_PARENT_COMMANDS_V1)?.len()
+    } else {
+        0
+    };
     if quotes.len() + risks.len() + hedges.len() + control_count > 100_000 {
         return Err(error("combined package fact capacity"));
     }
@@ -625,19 +646,23 @@ pub(super) fn merge(
             limits,
         )?);
     }
-    let action=if let Some(ref component)=controls {
-        let commands=parent::merge(component,&specs,native,started_at,limits,&mut events,PACKAGE_SETUP_EVENT_ID)?;
-        OrderActionV1::ConfigurePackagesControlled {specs,commands}
+    let action = if let Some(ref component) = controls {
+        let commands = parent::merge(
+            component,
+            &specs,
+            native,
+            started_at,
+            limits,
+            &mut events,
+            PACKAGE_SETUP_EVENT_ID,
+        )?;
+        OrderActionV1::ConfigurePackagesControlled { specs, commands }
     } else if let Some(budgets) = budgets {
         OrderActionV1::ConfigurePackagesBudgeted { specs, budgets }
     } else {
         OrderActionV1::ConfigurePackages(specs)
     };
-    let mut setup = super::internal(
-        PACKAGE_SETUP_EVENT_ID,
-        started_at,
-        action,
-    );
+    let mut setup = super::internal(PACKAGE_SETUP_EVENT_ID, started_at, action);
     setup.causes = added
         .iter()
         .filter(|event| configuration(event))

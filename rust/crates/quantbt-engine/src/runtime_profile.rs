@@ -14,7 +14,11 @@ pub struct Span {
 
 impl Span {
     pub fn new(name: &'static str, units: usize) -> Self {
-        Self { name, started: Instant::now(), units: units as u64 }
+        Self {
+            name,
+            started: Instant::now(),
+            units: units as u64,
+        }
     }
 }
 

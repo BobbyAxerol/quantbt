@@ -19,8 +19,7 @@ pub struct ParentOutcomeFactsV1 {
 }
 
 /// An explicit full copy of committed facts and their latest alias bindings.
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ParentOutcomeSnapshotV1 {
     max_records: usize,
     primary_ids: Vec<i64>,

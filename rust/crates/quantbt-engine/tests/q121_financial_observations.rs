@@ -264,8 +264,10 @@ fn budget_v2_boundaries_preserve_v1_and_reject_before_account_creation() {
         p.grid_times.clear();
         p.maximum_snapshots = snapshots;
         let failure = run_budgeted_financial_replay_v1(
-            request(FinancialRetentionV1::Score, income_operations()), Some(budgeted(p, cells)),
-        ).unwrap_err();
+            request(FinancialRetentionV1::Score, income_operations()),
+            Some(budgeted(p, cells)),
+        )
+        .unwrap_err();
         assert!(matches!(failure.error, FinancialErrorV1::InvalidInput(_)));
         assert!(failure.account.is_none() && failure.observations.is_none());
     }
@@ -273,22 +275,35 @@ fn budget_v2_boundaries_preserve_v1_and_reject_before_account_creation() {
 
 #[test]
 fn budget_v2_retention_clocks_facts_and_carry_match_v1() {
-    for retention in [FinancialRetentionV1::Score, FinancialRetentionV1::Compact, FinancialRetentionV1::Audit] {
+    for retention in [
+        FinancialRetentionV1::Score,
+        FinancialRetentionV1::Compact,
+        FinancialRetentionV1::Audit,
+    ] {
         let a = run_observed_financial_carry_v1(
-            request(retention, observation_operations()), bundle(90.), Some(plan(true)),
-        ).unwrap();
+            request(retention, observation_operations()),
+            bundle(90.),
+            Some(plan(true)),
+        )
+        .unwrap();
         let b = run_budgeted_financial_carry_v1(
-            request(retention, observation_operations()), bundle(90.),
+            request(retention, observation_operations()),
+            bundle(90.),
             Some(budgeted(plan(true), 2_000_000)),
-        ).unwrap();
+        )
+        .unwrap();
         assert_same_output(&a.0, &b.0);
         assert_eq!(a.0.valuation.nav, Some(1192.));
         let direct_a = run_observed_financial_replay_v1(
-            request(retention, observation_operations()), Some(plan(true)),
-        ).unwrap();
+            request(retention, observation_operations()),
+            Some(plan(true)),
+        )
+        .unwrap();
         let direct_b = run_budgeted_financial_replay_v1(
-            request(retention, observation_operations()), Some(budgeted(plan(true), 2_000_000)),
-        ).unwrap();
+            request(retention, observation_operations()),
+            Some(budgeted(plan(true), 2_000_000)),
+        )
+        .unwrap();
         assert_same_output(&direct_a, &direct_b);
     }
 }
@@ -297,12 +312,20 @@ fn budget_v2_retention_clocks_facts_and_carry_match_v1() {
 fn budget_v2_exact_snapshot_maximum_captures_and_drops_nonrecursively() {
     let mut r = request(FinancialRetentionV1::Score, vec![]);
     r.valuation.as_of = 200_000;
-    for price in r.valuation.fx_to_reporting.iter_mut().chain(r.valuation.instrument_marks.iter_mut()).flatten() {
+    for price in r
+        .valuation
+        .fx_to_reporting
+        .iter_mut()
+        .chain(r.valuation.instrument_marks.iter_mut())
+        .flatten()
+    {
         price.maximum_age_ns = 200_000;
     }
     let p = FinancialObservationPlanV1 {
-        opening_at: 0, grid_times: (1..199_999).collect(),
-        capture_events: false, maximum_snapshots: 200_000,
+        opening_at: 0,
+        grid_times: (1..199_999).collect(),
+        capture_events: false,
+        maximum_snapshots: 200_000,
     };
     assert!(p.validate(200_000).is_err());
     let out = run_budgeted_financial_replay_v1(r, Some(budgeted(p, 2_000_000))).unwrap();
@@ -324,12 +347,29 @@ fn budget_v2_cell_boundary_rejection_is_atomic_for_history() {
     let mut p = plan(false);
     p.grid_times.clear();
     let mut h = FinancialObservationHistoryV1::new_budgeted(budgeted(p, 10), 30).unwrap();
-    h.capture(&account, &frame, FinancialObservationClockV1::boundary(0, 0)).unwrap();
+    h.capture(
+        &account,
+        &frame,
+        FinancialObservationClockV1::boundary(0, 0),
+    )
+    .unwrap();
     let mut fork = h.clone();
     for history in [&mut h, &mut fork] {
-        history.capture(&account, &frame, FinancialObservationClockV1::boundary(10, 4)).unwrap();
-        assert_eq!(history.capture(&account, &frame, FinancialObservationClockV1::boundary(20, 4)),
-            Err(FinancialErrorV1::Capacity));
+        history
+            .capture(
+                &account,
+                &frame,
+                FinancialObservationClockV1::boundary(10, 4),
+            )
+            .unwrap();
+        assert_eq!(
+            history.capture(
+                &account,
+                &frame,
+                FinancialObservationClockV1::boundary(20, 4)
+            ),
+            Err(FinancialErrorV1::Capacity)
+        );
         assert_eq!(history.len, 2);
         assert_eq!(history.rows().last().unwrap().clock.sampled_at, 10);
     }
@@ -341,20 +381,41 @@ fn budget_v2_cell_boundary_rejection_is_atomic_for_history() {
 fn budget_v2_checkpoint_reset_and_postcommit_failure_are_isolated() {
     let mut p = plan(true);
     p.grid_times.clear();
-    let mut s = CarrySessionV1::new(request(FinancialRetentionV1::Score, income_operations()), empty_bundle()).unwrap();
-    s.enable_budgeted_observations(budgeted(p.clone(), 10)).unwrap();
+    let mut s = CarrySessionV1::new(
+        request(FinancialRetentionV1::Score, income_operations()),
+        empty_bundle(),
+    )
+    .unwrap();
+    s.enable_budgeted_observations(budgeted(p.clone(), 10))
+        .unwrap();
     s.advance_through(10).unwrap();
     let mut fork = s.checkpoint().unwrap();
     for session in [&mut s, &mut fork] {
-        assert_eq!(session.advance_through(30), Err(FinancialErrorV1::CommittedOutputIncomplete));
-        assert_eq!(session.account().state().balances[&(A, USD)].available, 1012);
+        assert_eq!(
+            session.advance_through(30),
+            Err(FinancialErrorV1::CommittedOutputIncomplete)
+        );
+        assert_eq!(
+            session.account().state().balances[&(A, USD)].available,
+            1012
+        );
         assert_eq!(session.observation_history().unwrap().len, 2);
-        assert!(matches!(session.checkpoint(), Err(FinancialErrorV1::Poisoned)));
+        assert!(matches!(
+            session.checkpoint(),
+            Err(FinancialErrorV1::Poisoned)
+        ));
     }
-    assert_same_history(s.observation_history().unwrap(), fork.observation_history().unwrap());
+    assert_same_history(
+        s.observation_history().unwrap(),
+        fork.observation_history().unwrap(),
+    );
     let fresh = run_budgeted_financial_carry_v1(
-        request(FinancialRetentionV1::Score, income_operations()), empty_bundle(), Some(budgeted(p, 100)),
-    ).unwrap().0;
+        request(FinancialRetentionV1::Score, income_operations()),
+        empty_bundle(),
+        Some(budgeted(p, 100)),
+    )
+    .unwrap()
+    .0;
     assert!(fresh.observations.as_ref().unwrap().complete);
     assert_eq!(fresh.account.state().balances[&(A, USD)].available, 1012);
 }
@@ -364,10 +425,17 @@ fn budget_v2_exhausted_closing_snapshot_preserves_facts_and_poison() {
     let mut p = plan(true);
     p.grid_times = vec![30];
     p.maximum_snapshots = 4;
-    let mut s = CarrySessionV1::new(request(FinancialRetentionV1::Score, income_operations()), empty_bundle()).unwrap();
+    let mut s = CarrySessionV1::new(
+        request(FinancialRetentionV1::Score, income_operations()),
+        empty_bundle(),
+    )
+    .unwrap();
     s.enable_budgeted_observations(budgeted(p, 100)).unwrap();
     s.advance_through(30).unwrap();
-    assert_eq!(s.finish_observations(30), Err(FinancialErrorV1::CommittedOutputIncomplete));
+    assert_eq!(
+        s.finish_observations(30),
+        Err(FinancialErrorV1::CommittedOutputIncomplete)
+    );
     assert_eq!(s.account().state().balances[&(A, USD)].available, 1012);
     assert!(matches!(s.checkpoint(), Err(FinancialErrorV1::Poisoned)));
     assert!(!s.observation_history().unwrap().complete);

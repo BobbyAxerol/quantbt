@@ -2,30 +2,34 @@
 
 use super::*;
 use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
-mod forced_closeout;
 mod capacity_closeout;
+mod forced_closeout;
 mod input_extension;
-pub use capacity_closeout::{CAPACITY_CLOSEOUT_SCHEMA_V2, REJECT_LATCHED_LIQUIDATION_V2,
-    CapacityCloseoutOrderV2, CapacityCloseoutWitnessV2, CapacityCloseoutProgressV2};
-pub use forced_closeout::{FORCED_CLOSEOUT_SCHEMA_V1, SYSTEM_ORDER_ID_BASE_V1,
-    ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1};
+pub use capacity_closeout::{
+    CAPACITY_CLOSEOUT_SCHEMA_V2, CapacityCloseoutOrderV2, CapacityCloseoutProgressV2,
+    CapacityCloseoutWitnessV2, REJECT_LATCHED_LIQUIDATION_V2,
+};
+pub use forced_closeout::{
+    FORCED_CLOSEOUT_SCHEMA_V1, ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1,
+    SYSTEM_ORDER_ID_BASE_V1,
+};
 
 pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum ModeledPathV1 {
     OHLC,
     OLHC,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
-pub enum CommandIngressV1 { Open, CloseAfterFunding }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum CommandIngressV1 {
+    Open,
+    CloseAfterFunding,
+}
 
-#[derive(Clone, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalOHLCV1 {
     opening_ns: Arc<[i64]>,
     view_start: usize,
@@ -47,7 +51,9 @@ impl std::fmt::Debug for ChronologicalOHLCV1 {
 
 impl PartialEq for ChronologicalOHLCV1 {
     fn eq(&self, other: &Self) -> bool {
-        self.opening_ns() == other.opening_ns() && self.path == other.path && self.ingress==other.ingress
+        self.opening_ns() == other.opening_ns()
+            && self.path == other.path
+            && self.ingress == other.ingress
     }
 }
 
@@ -60,7 +66,7 @@ impl ChronologicalOHLCV1 {
             view_start: 0,
             view_end,
             path,
-            ingress:CommandIngressV1::Open,
+            ingress: CommandIngressV1::Open,
         }
     }
 
@@ -75,27 +81,46 @@ impl ChronologicalOHLCV1 {
     }
 
     #[must_use]
-    pub fn with_close_ingress(mut self)->Self {self.ingress=CommandIngressV1::CloseAfterFunding;self}
-
-    #[must_use]
-    pub const fn ingress(&self)->CommandIngressV1 {self.ingress}
-
-    #[must_use]
-    pub const fn contract_code(&self)->i64 {
-        match self.ingress {CommandIngressV1::Open=>CHRONOLOGICAL_CONTRACT_CODE_V1,
-            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE}
+    pub fn with_close_ingress(mut self) -> Self {
+        self.ingress = CommandIngressV1::CloseAfterFunding;
+        self
     }
 
     #[must_use]
-    pub const fn contract_id(&self)->&'static str {
-        match self.ingress {CommandIngressV1::Open=>quantbt_domain::generated_chronology_contracts::CONTRACT_ID,
-            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID}
+    pub const fn ingress(&self) -> CommandIngressV1 {
+        self.ingress
     }
 
     #[must_use]
-    pub const fn bundle_fingerprint(&self)->&'static str {
-        match self.ingress {CommandIngressV1::Open=>quantbt_domain::generated_chronology_contracts::CHRONOLOGY_BUNDLE_FINGERPRINT,
-            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT}
+    pub const fn contract_code(&self) -> i64 {
+        match self.ingress {
+            CommandIngressV1::Open => CHRONOLOGICAL_CONTRACT_CODE_V1,
+            CommandIngressV1::CloseAfterFunding => {
+                quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE
+            }
+        }
+    }
+
+    #[must_use]
+    pub const fn contract_id(&self) -> &'static str {
+        match self.ingress {
+            CommandIngressV1::Open => quantbt_domain::generated_chronology_contracts::CONTRACT_ID,
+            CommandIngressV1::CloseAfterFunding => {
+                quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID
+            }
+        }
+    }
+
+    #[must_use]
+    pub const fn bundle_fingerprint(&self) -> &'static str {
+        match self.ingress {
+            CommandIngressV1::Open => {
+                quantbt_domain::generated_chronology_contracts::CHRONOLOGY_BUNDLE_FINGERPRINT
+            }
+            CommandIngressV1::CloseAfterFunding => {
+                quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT
+            }
+        }
     }
 
     /// Retain a nonempty local clock window without copying its source.
@@ -108,7 +133,7 @@ impl ChronologicalOHLCV1 {
             view_start: self.view_start + start,
             view_end: self.view_start + end,
             path: self.path,
-            ingress:self.ingress,
+            ingress: self.ingress,
         })
     }
 }
@@ -284,16 +309,14 @@ impl ChronologicalPreparationV1 {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum ChronologyPhaseV1 {
     Open,
     Path,
     Close,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ChronologyPointV1 {
     pub phase: ChronologyPhaseV1,
     pub segment: i8,
@@ -302,8 +325,7 @@ pub struct ChronologyPointV1 {
     pub closing_ns: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalLiquidationV1 {
     pub event_offset: i64,
     pub fill_offset: i64,
@@ -315,8 +337,7 @@ pub struct ChronologicalLiquidationV1 {
     pub reason: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ChronologyRecordV1 {
     PhaseSpan {
         point: ChronologyPointV1,
@@ -342,8 +363,7 @@ pub enum ChronologyRecordV1 {
     Liquidation(ChronologicalLiquidationV1),
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalCommandDispositionV1 {
     pub local_row: i64,
     pub source_command_index: i64,
@@ -357,8 +377,7 @@ pub struct ChronologicalCommandDispositionV1 {
     pub legacy_event_end: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalOrderTransitionV1 {
     pub event_offset: i64,
     pub fill_offset: i64,
@@ -384,8 +403,7 @@ pub struct ChronologicalOrderTransitionV1 {
     pub reject_code: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct ChronologyIdentityV1 {
     profile: Arc<ChronologicalOHLCV1>,
     minimum_notionals: Arc<[f64]>,
@@ -395,8 +413,7 @@ pub(super) struct ChronologyIdentityV1 {
     capacity_closeout_fee: Option<f64>,
 }
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(super) struct ChronologyStateV1 {
     identity: ChronologyIdentityV1,
     initial_prices: Arc<[f64]>,
@@ -415,16 +432,28 @@ pub(super) struct ChronologyStateV1 {
 }
 
 impl ChronologyStateV1 {
-    pub(super) fn validate_checkpoint_shape(&self,symbols:usize,bars:usize)->Result<(),String> {
-        if self.identity.profile.view_start>self.identity.profile.view_end
-            || self.identity.profile.view_end>self.identity.profile.opening_ns.len()
-            || self.prices.len()!=symbols || self.initial_prices.len()!=symbols
-            || self.identity.minimum_notionals.len()!=symbols || self.identity.profile.opening_ns().len()!=bars
-            || self.opening_observation_bar>=bars || self.prices.iter().any(|v|!v.is_finite() || *v<=0.0)
-            || !self.point.fraction.is_finite() || !(0.0..=1.0).contains(&self.point.fraction)
-        {return Err("invalid committed chronology shape".to_owned());}
+    pub(super) fn validate_checkpoint_shape(
+        &self,
+        symbols: usize,
+        bars: usize,
+    ) -> Result<(), String> {
+        if self.identity.profile.view_start > self.identity.profile.view_end
+            || self.identity.profile.view_end > self.identity.profile.opening_ns.len()
+            || self.prices.len() != symbols
+            || self.initial_prices.len() != symbols
+            || self.identity.minimum_notionals.len() != symbols
+            || self.identity.profile.opening_ns().len() != bars
+            || self.opening_observation_bar >= bars
+            || self.prices.iter().any(|v| !v.is_finite() || *v <= 0.0)
+            || !self.point.fraction.is_finite()
+            || !(0.0..=1.0).contains(&self.point.fraction)
+        {
+            return Err("invalid committed chronology shape".to_owned());
+        }
         if let Some(witness) = &self.capacity_closeout {
-            if self.identity.capacity_closeout_fee.is_none() || self.identity.forced_closeout_fee.is_some() {
+            if self.identity.capacity_closeout_fee.is_none()
+                || self.identity.forced_closeout_fee.is_some()
+            {
                 return Err("capacity liquidation checkpoint policy mismatch".to_owned());
             }
             witness.validate_shape(symbols, bars)?;
@@ -466,16 +495,25 @@ pub(super) fn counts(sink: &DetailSink<'_>) -> (i64, i64) {
 impl FullSession {
     /// Committed input frontier, including batches preempted before admission.
     /// This is observation only; it never completes or retries command work.
-    pub fn command_ingress_witness_v1(&self) -> Result<(usize,usize,bool),String> {
-        let runtime=self.runtime_status();
-        if !runtime.ready || runtime.failure.is_some() || runtime.uncertain_bar.is_some()
-            || runtime.tentative_bar.is_some() || self.bar_transaction.is_some()
-            || runtime.committed_bar!=self.last_bar {
+    pub fn command_ingress_witness_v1(&self) -> Result<(usize, usize, bool), String> {
+        let runtime = self.runtime_status();
+        if !runtime.ready
+            || runtime.failure.is_some()
+            || runtime.uncertain_bar.is_some()
+            || runtime.tentative_bar.is_some()
+            || self.bar_transaction.is_some()
+            || runtime.committed_bar != self.last_bar
+        {
             return Err("command ingress witness requires a committed ready owner".to_owned());
         }
-        let bar=self.last_bar.ok_or("command ingress has no committed bar")?;
-        let state=self.chronology.as_ref().ok_or("command ingress requires chronology")?;
-        Ok((bar,state.submitted_command_count,state.ingress_completed))
+        let bar = self
+            .last_bar
+            .ok_or("command ingress has no committed bar")?;
+        let state = self
+            .chronology
+            .as_ref()
+            .ok_or("command ingress requires chronology")?;
+        Ok((bar, state.submitted_command_count, state.ingress_completed))
     }
 
     pub(super) fn validate_chronological_contract(&self) -> Result<(), String> {
@@ -588,7 +626,9 @@ impl FullSession {
             .ensure_ready()
             .map_err(|error| error.to_string())?;
         if self.chronology.is_none()
-            || self.chronology.as_ref().is_none_or(|state| self.event_contract_code != state.identity.profile.contract_code())
+            || self.chronology.as_ref().is_none_or(|state| {
+                self.event_contract_code != state.identity.profile.contract_code()
+            })
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.orders_len() != 0
@@ -614,7 +654,9 @@ impl FullSession {
             .ensure_ready()
             .map_err(|error| error.to_string())?;
         if self.chronology.is_none()
-            || self.chronology.as_ref().is_none_or(|state| self.event_contract_code != state.identity.profile.contract_code())
+            || self.chronology.as_ref().is_none_or(|state| {
+                self.event_contract_code != state.identity.profile.contract_code()
+            })
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.orders_len() != 0
@@ -774,8 +816,13 @@ impl FullSession {
         legacy_event_start: i64,
         legacy_event_end: i64,
     ) -> Result<(), String> {
-        let max_reject=if self.capacity_closeout_fee_v2().is_some() {REJECT_LATCHED_LIQUIDATION_V2}
-            else if self.owned_execution.is_some() {13} else {8};
+        let max_reject = if self.capacity_closeout_fee_v2().is_some() {
+            REJECT_LATCHED_LIQUIDATION_V2
+        } else if self.owned_execution.is_some() {
+            13
+        } else {
+            8
+        };
         let Some(state) = self
             .chronology
             .as_mut()
@@ -966,8 +1013,11 @@ impl FullSession {
         if !equity.is_finite() || !projected_im.is_finite() {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
-        let pure_reduction =
-            order.reduce_only() && current!=0.0 && delta!=0.0 && current.signum()!=delta.signum() && delta.abs() <= current.abs();
+        let pure_reduction = order.reduce_only()
+            && current != 0.0
+            && delta != 0.0
+            && current.signum() != delta.signum()
+            && delta.abs() <= current.abs();
         Ok(
             if equity >= if pure_reduction { 0.0 } else { projected_im } {
                 0
@@ -1037,13 +1087,27 @@ impl FullSession {
         if self.capacity_closeout_fee_v2().is_some() {
             self.latch_capacity_closeout_v2(bar, reason);
             self.lifecycle_candidates.clear();
-            self.lifecycle_indexes.append_live_priority_handles(&mut self.lifecycle_candidates);
+            self.lifecycle_indexes
+                .append_live_priority_handles(&mut self.lifecycle_candidates);
             for index in 0..self.lifecycle_candidates.len() {
                 let handle = self.lifecycle_candidates[index];
-                if let Some(order) = self.release_order_observed(handle, STATUS_CANCELED,
-                    EVENT_CANCEL, 0.0, 0, counts(sink))? {
+                if let Some(order) = self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    counts(sink),
+                )? {
                     *canceled += 1;
-                    Self::add_event(sink, EVENT_CANCEL, STATUS_CANCELED, order.order_id, -1, order.symbol as i64);
+                    Self::add_event(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        order.symbol as i64,
+                    );
                 }
             }
             return self.advance_capacity_closeout_v2(bar, sink);
@@ -1066,7 +1130,9 @@ impl FullSession {
             .push(ChronologyRecordV1::Liquidation(witness.clone()));
         state.liquidation = Some(witness);
         let actual_closeout = self.forced_closeout_fee_v1().is_some();
-        if !actual_closeout { self.liquidate(bar, reason)?; }
+        if !actual_closeout {
+            self.liquidate(bar, reason)?;
+        }
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
             .append_live_priority_handles(&mut self.lifecycle_candidates);
@@ -1091,7 +1157,9 @@ impl FullSession {
                 );
             }
         }
-        if actual_closeout { self.execute_forced_closeout_v1(bar, reason, sink)?; }
+        if actual_closeout {
+            self.execute_forced_closeout_v1(bar, reason, sink)?;
+        }
         Ok(())
     }
 
@@ -1182,8 +1250,12 @@ impl FullSession {
             equity: if liquidated {
                 if self.forced_closeout_fee_v1().is_some() {
                     self.project_closeout_equity_v1(row.equity, &prices)?
-                } else { 0.0 }
-            } else { row.equity },
+                } else {
+                    0.0
+                }
+            } else {
+                row.equity
+            },
             funding: 0.0,
             initial_margin: if liquidated { 0.0 } else { row.initial_margin },
             maintenance_margin: if liquidated {
@@ -1209,7 +1281,9 @@ impl FullSession {
             if !order.active || order.status != STATUS_PENDING {
                 continue;
             }
-            if !self.owned_can_cross(order) {continue;}
+            if !self.owned_can_cross(order) {
+                continue;
+            }
             let symbol = order.symbol as usize;
             let (threshold, above) = if matches!(
                 order.order_type as i64,
@@ -1252,7 +1326,9 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
-        if self.capacity_closeout_pending_v2() { return Ok(()); }
+        if self.capacity_closeout_pending_v2() {
+            return Ok(());
+        }
         let start = counts(sink);
         let (fee, turnover, rejected, canceled) = self.match_pending_orders(bar, sink)?;
         totals.0 += fee;
@@ -1347,23 +1423,45 @@ impl FullSession {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn chronological_ingress(&mut self,bar:usize,codes:&[i64],values:&[f64],expiry:CommandExpiryV1<'_>,
-        command_count:usize,sink:&mut DetailSink<'_>,cancel_scopes:Option<&CancelCreatorScopeV1>,
-        totals:&mut(f64,f64,i64,i64))->Result<(),String> {
-        let start=counts(sink);
-        let (targets,canceled)=if self.capacity_closeout_latched_v2() { (false,0) }
-            else {self.owned_supersede_targets(codes,command_count,sink)?};
-        totals.3+=canceled;
-        self.chronological_span(sink,start);
+    fn chronological_ingress(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: CommandExpiryV1<'_>,
+        command_count: usize,
+        sink: &mut DetailSink<'_>,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
+        totals: &mut (f64, f64, i64, i64),
+    ) -> Result<(), String> {
+        let start = counts(sink);
+        let (targets, canceled) = if self.capacity_closeout_latched_v2() {
+            (false, 0)
+        } else {
+            self.owned_supersede_targets(codes, command_count, sink)?
+        };
+        totals.3 += canceled;
+        self.chronological_span(sink, start);
         if targets {
-            self.chronological_match(bar,sink,totals)?;
-            if self.liquidated {return Ok(());}
+            self.chronological_match(bar, sink, totals)?;
+            if self.liquidated {
+                return Ok(());
+            }
         }
-        let start=counts(sink);
-        let (rejected,canceled)=self.process_commands(bar,codes,values,expiry,command_count,sink,cancel_scopes)?;
-        totals.2+=rejected;totals.3+=canceled;
-        self.chronological_span(sink,start);
-        self.chronology.as_mut().unwrap().ingress_completed=true;
+        let start = counts(sink);
+        let (rejected, canceled) = self.process_commands(
+            bar,
+            codes,
+            values,
+            expiry,
+            command_count,
+            sink,
+            cancel_scopes,
+        )?;
+        totals.2 += rejected;
+        totals.3 += canceled;
+        self.chronological_span(sink, start);
+        self.chronology.as_mut().unwrap().ingress_completed = true;
         Ok(())
     }
 
@@ -1387,8 +1485,16 @@ impl FullSession {
         if (opening_observation && command_count != 0) || self.chronology.is_none() {
             return Err("chronological commands must follow the opening observation".to_owned());
         }
-        let close_ingress=self.chronology.as_ref().unwrap().identity.profile.ingress==CommandIngressV1::CloseAfterFunding;
-        if self.event_contract_code != self.chronology.as_ref().unwrap().identity.profile.contract_code()
+        let close_ingress = self.chronology.as_ref().unwrap().identity.profile.ingress
+            == CommandIngressV1::CloseAfterFunding;
+        if self.event_contract_code
+            != self
+                .chronology
+                .as_ref()
+                .unwrap()
+                .identity
+                .profile
+                .contract_code()
             || self.execution_model != ExecutionModelPlanV1::legacy(self.slippage)?
         {
             return Err(
@@ -1399,21 +1505,24 @@ impl FullSession {
         if self.forced_closeout_fee_v1().is_some() || self.capacity_closeout_fee_v2().is_some() {
             for row in codes.chunks_exact(CODE_WIDTH) {
                 if row[6..11].iter().any(|id| *id >= SYSTEM_ORDER_ID_BASE_V1) {
-                    return Err("caller identities overlap reserved native system-order namespace".to_owned());
+                    return Err(
+                        "caller identities overlap reserved native system-order namespace"
+                            .to_owned(),
+                    );
                 }
             }
         }
         for index in 0..expiry.len() {
             self.validate_chronological_expiry(expiry.at(index).exact_ns())?;
         }
-        self.owned_note_sources(codes,command_count)?;
+        self.owned_note_sources(codes, command_count)?;
         buffers.clear();
         let state = self.chronology.as_mut().expect("chronological owner");
         state.records.clear();
         state.command_dispositions.clear();
         state.order_journal.clear();
-        state.submitted_command_count=command_count;
-        state.ingress_completed=false;
+        state.submitted_command_count = command_count;
+        state.ingress_completed = false;
         state.point = ChronologyPointV1 {
             phase: ChronologyPhaseV1::Open,
             segment: -1,
@@ -1449,7 +1558,16 @@ impl FullSession {
             self.chronological_span(&sink, start);
             if !opening_liquidated {
                 if !close_ingress {
-                    self.chronological_ingress(bar,codes,values,expiry,command_count,&mut sink,cancel_scopes,&mut totals)?;
+                    self.chronological_ingress(
+                        bar,
+                        codes,
+                        values,
+                        expiry,
+                        command_count,
+                        &mut sink,
+                        cancel_scopes,
+                        &mut totals,
+                    )?;
                 }
                 let start = counts(&sink);
                 self.chronological_expire(
@@ -1498,7 +1616,7 @@ impl FullSession {
                             * self.funding(bar, symbol);
                         funding += cost;
                         self.observe_executed_funding(bar, symbol, position, cost);
-                        self.owned_observe_funding(symbol,cost)?;
+                        self.owned_observe_funding(symbol, cost)?;
                     }
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
@@ -1526,11 +1644,25 @@ impl FullSession {
                 if !close_liquidated {
                     self.chronological_match(bar, &mut sink, &mut totals)?;
                     if close_ingress && !self.liquidated {
-                        self.chronological_ingress(bar,codes,values,expiry,command_count,&mut sink,cancel_scopes,&mut totals)?;
-                        let start=counts(&sink);
-                        self.chronological_expire(bar,self.timestamp_ns(bar),&mut sink,&mut totals.3)?;
-                        self.chronological_span(&sink,start);
-                        self.chronological_match(bar,&mut sink,&mut totals)?;
+                        self.chronological_ingress(
+                            bar,
+                            codes,
+                            values,
+                            expiry,
+                            command_count,
+                            &mut sink,
+                            cancel_scopes,
+                            &mut totals,
+                        )?;
+                        let start = counts(&sink);
+                        self.chronological_expire(
+                            bar,
+                            self.timestamp_ns(bar),
+                            &mut sink,
+                            &mut totals.3,
+                        )?;
+                        self.chronological_span(&sink, start);
+                        self.chronological_match(bar, &mut sink, &mut totals)?;
                     }
                 }
             }

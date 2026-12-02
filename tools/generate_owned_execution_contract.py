@@ -15,7 +15,7 @@ def main():
         +f'OWNED_EXECUTION_FINGERPRINT = "{fingerprint}"\n'+f'OWNED_EXECUTION_SCHEMA = {value["schema"]!r}\n'
         +''.join(f'{key} = {number}\n' for key,number in constants.items()))
     rs=('//! Generated from contracts/native_event_owned_execution_v1.json; do not edit.\n'
-        +f'pub const OWNED_EXECUTION_FINGERPRINT: &str = "{fingerprint}";\n'
+        +f'pub const OWNED_EXECUTION_FINGERPRINT: &str =\n    "{fingerprint}";\n'
         +f'pub const OWNED_EXECUTION_SCHEMA: &str = "{value["schema"]}";\n'
         +''.join(f'pub const {key}: {"usize" if key in ("CODE_WIDTH","VALUE_WIDTH","DEFAULT_LIMIT") else "i64"} = {number};\n' for key,number in constants.items()))
     for path,content in [(ROOT/'src/quantbt/core/generated_owned_execution_contracts.py',py),

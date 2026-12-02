@@ -11,14 +11,23 @@ impl CausalClock {
         let mut streams = BTreeMap::new();
         let mut timestamps = BTreeMap::new();
         for event in events {
-            if self.entries.contains_key(&event.id) || staged.contains_key(&event.id)
-                || streams.insert((event.source, event.source_sequence), event.id).is_some()
+            if self.entries.contains_key(&event.id)
+                || staged.contains_key(&event.id)
+                || streams
+                    .insert((event.source, event.source_sequence), event.id)
+                    .is_some()
             {
                 return None;
             }
             let count = timestamps.entry(event.at.ts).or_insert(0usize);
             *count += 1;
-            if *count + self.index.timestamp_counts.get(&event.at.ts).copied().unwrap_or(0)
+            if *count
+                + self
+                    .index
+                    .timestamp_counts
+                    .get(&event.at.ts)
+                    .copied()
+                    .unwrap_or(0)
                 > self.config.max_events_per_timestamp
             {
                 return None;
@@ -27,30 +36,46 @@ impl CausalClock {
             // already-dispatched facts, never new batch siblings.
             for cause in &event.causes {
                 let parent = self.entries.get(cause)?;
-                if !parent.dispatched || parent.event.at > event.at
+                if !parent.dispatched
+                    || parent.event.at > event.at
                     || parent.event.times.known_at(event.actor) > event.at.ts
                 {
                     return None;
                 }
             }
-            staged.insert(event.id, EntryV1 { event: event.clone(),
-                predecessors: event.causes.clone(),
-                priority: self.config.phase_policy.priority(event.phase).ok()?,
-                dispatched: false, dispatch_order: 0 });
+            staged.insert(
+                event.id,
+                EntryV1 {
+                    event: event.clone(),
+                    predecessors: event.causes.clone(),
+                    priority: self.config.phase_policy.priority(event.phase).ok()?,
+                    dispatched: false,
+                    dispatch_order: 0,
+                },
+            );
         }
         let mut previous: Option<(SourceIdV1, u64, EventIdV1)> = None;
         for ((source, sequence), id) in streams {
             let prior = match previous {
-                Some((last_source, last_sequence, last_id)) if last_source == source =>
-                    Some((last_sequence, last_id)),
-                _ => self.index.streams.range((source, 0)..=(source, u64::MAX))
-                    .next_back().map(|((_, sequence), id)| (*sequence, *id)),
+                Some((last_source, last_sequence, last_id)) if last_source == source => {
+                    Some((last_sequence, last_id))
+                }
+                _ => self
+                    .index
+                    .streams
+                    .range((source, 0)..=(source, u64::MAX))
+                    .next_back()
+                    .map(|((_, sequence), id)| (*sequence, *id)),
             };
             if let Some((prior_sequence, prior_id)) = prior {
                 if prior_sequence >= sequence {
                     return None;
                 }
-                let prior_at = staged.get(&prior_id).or_else(|| self.entries.get(&prior_id))?.event.at;
+                let prior_at = staged
+                    .get(&prior_id)
+                    .or_else(|| self.entries.get(&prior_id))?
+                    .event
+                    .at;
                 if prior_at > staged[&id].event.at {
                     return None;
                 }

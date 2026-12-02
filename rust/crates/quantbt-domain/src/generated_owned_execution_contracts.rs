@@ -1,5 +1,6 @@
 //! Generated from contracts/native_event_owned_execution_v1.json; do not edit.
-pub const OWNED_EXECUTION_FINGERPRINT: &str = "9d2b0173039d171d48c2f7982c1c81c360d3aface86b13b9e2fa08f69d7f08bf";
+pub const OWNED_EXECUTION_FINGERPRINT: &str =
+    "9d2b0173039d171d48c2f7982c1c81c360d3aface86b13b9e2fa08f69d7f08bf";
 pub const OWNED_EXECUTION_SCHEMA: &str = "quantbt.native_event.owned_execution.v1";
 pub const CODE_WIDTH: usize = 5;
 pub const VALUE_WIDTH: usize = 4;

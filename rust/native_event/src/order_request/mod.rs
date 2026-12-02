@@ -25,7 +25,7 @@ mod recorded;
 mod recorded_algorithms;
 mod risk_observations;
 mod setup_dependencies;
-use setup_dependencies::{LIQUIDITY_SETUP_ID, ALGORITHM_SETUP_ID};
+use setup_dependencies::{ALGORITHM_SETUP_ID, LIQUIDITY_SETUP_ID};
 mod rules;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
@@ -77,9 +77,16 @@ pub(crate) fn recorded_algorithm_callbacks_permitted(commands: &[OrderCommandV1]
 }
 
 pub(crate) fn has_recorded_risk(carry: Option<&CarryBundleV1>) -> bool {
-    carry.is_some_and(|bundle| bundle.events.iter().any(|event| matches!(event.action,
-        CarryActionV1::Order(OrderActionV1::ConfigureRiskObservations(
-            OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)))))
+    carry.is_some_and(|bundle| {
+        bundle.events.iter().any(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureRiskObservations(
+                    OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1
+                ))
+            )
+        })
+    })
 }
 
 fn internal(id: u64, at: i64, action: OrderActionV1) -> CarryEventV1 {
@@ -171,10 +178,16 @@ pub(crate) fn merge(
         ));
     }
     if risk_observations == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
-        && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| matches!(&event.action,
-            CarryActionV1::Product(action) if !action.supports_recorded_gross_margin())))
+        && carry.as_ref().is_some_and(|bundle| {
+            bundle.events.iter().any(|event| {
+                matches!(&event.action,
+            CarryActionV1::Product(action) if !action.supports_recorded_gross_margin())
+            })
+        })
     {
-        return Err(error("recorded order risk requires ordinary linear futures expiry and payment"));
+        return Err(error(
+            "recorded order risk requires ordinary linear futures expiry and payment",
+        ));
     }
     let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
     let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;
@@ -191,11 +204,21 @@ pub(crate) fn merge(
     let package_bundle = optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
     if risk_observations == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
-        && (order_schema != 1 || !opportunities.is_empty() || !fee_profiles.is_empty() || !definitions.is_empty()
-            || business_plan.is_some() || carry.as_ref().is_some_and(|bundle| bundle.events.iter()
-                .any(|event| matches!(event.action, CarryActionV1::Order(_)))))
+        && (order_schema != 1
+            || !opportunities.is_empty()
+            || !fee_profiles.is_empty()
+            || !definitions.is_empty()
+            || business_plan.is_some()
+            || carry.as_ref().is_some_and(|bundle| {
+                bundle
+                    .events
+                    .iter()
+                    .any(|event| matches!(event.action, CarryActionV1::Order(_)))
+            }))
     {
-        return Err(error("recorded order risk requires ordinary recorded execution as the sole order fill source"));
+        return Err(error(
+            "recorded order risk requires ordinary recorded execution as the sole order fill source",
+        ));
     }
     if recorded
         && (!opportunities.is_empty()
@@ -301,34 +324,44 @@ pub(crate) fn merge(
                 let mut opening = native.valuation.clone();
                 opening.as_of = started_at;
                 OrderActionV1::ConfigureRiskObservationsV2(Box::new(opening))
-            } else { OrderActionV1::ConfigureRiskObservations(source) },
+            } else {
+                OrderActionV1::ConfigureRiskObservations(source)
+            },
         ));
     }
     if let Some(value) = &liquidity_bundle {
         let liquidity = liquidity::spec(&value.getattr("profile")?)?;
         let action = if optional_attr(value, "stp_accounts")?.is_some() {
-            let accounts = rows(value, "stp_accounts", 256)?.iter().map(|row| {
-                let mode = match row.getattr("mode")?.extract::<&str>()? {
-                    "cancel_taker" => SyntheticStpModeV1::CancelTaker,
-                    "cancel_maker" => SyntheticStpModeV1::CancelMaker,
-                    "cancel_both" => SyntheticStpModeV1::CancelBoth,
-                    _ => return Err(error("unknown synthetic depth STP mode")),
-                };
-                Ok(SyntheticStpAccountV1 {
-                    account: crate::financial_request::physical(bounded(&row, "account", 0, u64::from(u32::MAX))? as i64)?,
-                    group: bounded(&row, "group", 0, u64::MAX)?,
-                    mode,
+            let accounts = rows(value, "stp_accounts", 256)?
+                .iter()
+                .map(|row| {
+                    let mode = match row.getattr("mode")?.extract::<&str>()? {
+                        "cancel_taker" => SyntheticStpModeV1::CancelTaker,
+                        "cancel_maker" => SyntheticStpModeV1::CancelMaker,
+                        "cancel_both" => SyntheticStpModeV1::CancelBoth,
+                        _ => return Err(error("unknown synthetic depth STP mode")),
+                    };
+                    Ok(SyntheticStpAccountV1 {
+                        account: crate::financial_request::physical(bounded(
+                            &row,
+                            "account",
+                            0,
+                            u64::from(u32::MAX),
+                        )?
+                            as i64)?,
+                        group: bounded(&row, "group", 0, u64::MAX)?,
+                        mode,
+                    })
                 })
-            }).collect::<PyResult<Vec<_>>>()?;
-            OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts }
+                .collect::<PyResult<Vec<_>>>()?;
+            OrderActionV1::ConfigureSyntheticDepthStp {
+                liquidity,
+                accounts,
+            }
         } else {
             OrderActionV1::ConfigureLiquidity(liquidity)
         };
-        added.push(internal(
-            LIQUIDITY_SETUP_ID,
-            started_at,
-            action,
-        ));
+        added.push(internal(LIQUIDITY_SETUP_ID, started_at, action));
     }
     if let Some(value) = &algorithm_bundle {
         if !close_all_specs.is_empty() {
@@ -444,8 +477,12 @@ pub(crate) fn merge(
         )?;
     }
     risk_observations::validate_updates(risk_observations, &added, native)?;
-    setup_dependencies::bind(&mut added, risk_observations,
-        liquidity_bundle.is_some(), algorithm_bundle.is_some());
+    setup_dependencies::bind(
+        &mut added,
+        risk_observations,
+        liquidity_bundle.is_some(),
+        algorithm_bundle.is_some(),
+    );
     if let Some(specs) = added.iter().find_map(|row| match &row.action {
         CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs)) => Some(specs),
         _ => None,
@@ -468,8 +505,11 @@ pub(crate) fn merge(
                 event.causes.push(CAMPAIGN_ENTRY_SETUP_EVENT_ID);
             }
         }
-        added.push(internal(CAMPAIGN_ENTRY_SETUP_EVENT_ID, started_at,
-                            OrderActionV1::ConfigureCampaignEntrySlots(policy)));
+        added.push(internal(
+            CAMPAIGN_ENTRY_SETUP_EVENT_ID,
+            started_at,
+            OrderActionV1::ConfigureCampaignEntrySlots(policy),
+        ));
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

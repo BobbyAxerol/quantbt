@@ -19,24 +19,35 @@ pub(super) struct LinearCloseCashBound<'a> {
 
 impl LinearCloseCashBound<'_> {
     pub(super) fn extra_for_partitions(&self, lots: i64) -> FinancialResult<i64> {
-        let inventory = self.position.lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?;
+        let inventory = self
+            .position
+            .lots
+            .checked_abs()
+            .ok_or(FinancialErrorV1::Overflow)?;
         let closed = lots.min(inventory);
         if closed <= 1 {
             return Ok(0);
         }
         let price = decimal_float(self.price)?;
         let multiplier = decimal_float(self.definition.multiplier)?;
-        let old_qty = decimal_float(self.definition.quantity_quantum.amount(self.position.lots)?)?;
+        let old_qty = decimal_float(
+            self.definition
+                .quantity_quantum
+                .amount(self.position.lots)?,
+        )?;
         let realized = |lots| {
             let qty = decimal_float(self.definition.quantity_quantum.amount(lots)?)?;
-            Ok::<_, FinancialErrorV1>(product_position_delta(
-                FinancialProductV1::Linear,
-                old_qty,
-                self.position.average_entry,
-                -old_qty.signum() * qty,
-                price,
-                multiplier,
-            ).realized_pnl)
+            Ok::<_, FinancialErrorV1>(
+                product_position_delta(
+                    FinancialProductV1::Linear,
+                    old_qty,
+                    self.position.average_entry,
+                    -old_qty.signum() * qty,
+                    price,
+                    multiplier,
+                )
+                .realized_pnl,
+            )
         };
         let aggregate = book_float(self.currency, realized(closed)?)?;
         let minimum = if closed <= EXACT_PARTITION_LOTS as i64 {
@@ -52,7 +63,8 @@ impl LinearCloseCashBound<'_> {
                 prices[total] = book_float(&rounding, realized(total as i64)?)?;
                 let mut value = prices[total];
                 for first in 1..total {
-                    let sum = prices[first].checked_add(min_cash[total - first])
+                    let sum = prices[first]
+                        .checked_add(min_cash[total - first])
                         .ok_or(FinancialErrorV1::Overflow)?;
                     value = value.min(sum);
                 }
@@ -77,23 +89,30 @@ impl LinearCloseCashBound<'_> {
                 .checked_mul(closed)
                 .ok_or(FinancialErrorV1::Overflow)?
         };
-        aggregate.checked_sub(minimum.min(aggregate)).ok_or(FinancialErrorV1::Overflow)
+        aggregate
+            .checked_sub(minimum.min(aggregate))
+            .ok_or(FinancialErrorV1::Overflow)
     }
 
     fn exact_integer_cash_path(&self, lots: i64, delta: f64) -> bool {
         let qty = self.definition.quantity_quantum.step();
         let multiplier = self.definition.multiplier;
         let settlement = self.currency.quantum.step();
-        if delta.fract() != 0.0 || delta.abs() > MAX_EXACT_INTEGER as f64
-            || self.price.scale() != 0 || self.price.coefficient() > MAX_EXACT_INTEGER
+        if delta.fract() != 0.0
+            || delta.abs() > MAX_EXACT_INTEGER as f64
+            || self.price.scale() != 0
+            || self.price.coefficient() > MAX_EXACT_INTEGER
             || self.position.average_entry.fract() != 0.0
             || self.position.average_entry.abs() > MAX_EXACT_INTEGER as f64
-            || qty.scale() != 0 || multiplier.scale() != 0 || settlement.scale() != 0
+            || qty.scale() != 0
+            || multiplier.scale() != 0
+            || settlement.scale() != 0
             || !u64::try_from(settlement.coefficient()).is_ok_and(u64::is_power_of_two)
         {
             return false;
         }
-        i128::from(lots).checked_mul(qty.coefficient())
+        i128::from(lots)
+            .checked_mul(qty.coefficient())
             .and_then(|total| total.checked_mul(delta.abs() as i128))
             .and_then(|total| total.checked_mul(multiplier.coefficient()))
             .is_some_and(|total| total <= MAX_EXACT_INTEGER)

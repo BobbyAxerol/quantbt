@@ -53,7 +53,9 @@ impl CarrySessionV1 {
         for spec in specs.iter().filter(|spec| protective(spec)) {
             let targets = match &spec.policy {
                 AlgorithmPolicyV1::Bracket { take_profits, .. }
-                | AlgorithmPolicyV1::BracketHandoffV2 { take_profits, .. } => Some(take_profits.len()),
+                | AlgorithmPolicyV1::BracketHandoffV2 { take_profits, .. } => {
+                    Some(take_profits.len())
+                }
                 AlgorithmPolicyV1::FillBracket { spec } => Some(spec.take_profits.len()),
                 _ => None,
             };

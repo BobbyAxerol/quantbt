@@ -22,12 +22,16 @@ fn module(py: Python<'_>) -> Bound<'_, PyModule> {
     target_wfo_work::register(&module).unwrap();
     module.add_class::<NativeWfoRuntimeCore>().unwrap();
     module.add_class::<NativeWfoMetricMatrixCore>().unwrap();
-    module.add_class::<NativeWfoPreparedSignalBatchCore>().unwrap();
+    module
+        .add_class::<NativeWfoPreparedSignalBatchCore>()
+        .unwrap();
     module
         .add_function(wrap_pyfunction!(capabilities, &module).unwrap())
         .unwrap();
     module
-        .add_function(wrap_pyfunction!(financial_transport::q121_boundary_descriptor, &module).unwrap())
+        .add_function(
+            wrap_pyfunction!(financial_transport::q121_boundary_descriptor, &module).unwrap(),
+        )
         .unwrap();
     module
 }
@@ -154,7 +158,10 @@ fn with_runtime(source: &str) {
         let scope = PyDict::new(py);
         scope.set_item("native", module(py)).unwrap();
         scope
-            .set_item("runtime", Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap())
+            .set_item(
+                "runtime",
+                Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap(),
+            )
             .unwrap();
         run_python(py, &scope, INPUTS);
         run_python(py, &scope, source);
@@ -202,16 +209,33 @@ fn classes_marker_schema_frozen_output_and_financial_capabilities_are_separate()
         let scope = PyDict::new(py);
         scope.set_item("native", module(py)).unwrap();
         scope
-            .set_item("signal", Py::new(py, signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
-                inner: snapshot(ExecutionWorkRouteV1::GenericExecution),
-            }).unwrap())
+            .set_item(
+                "signal",
+                Py::new(
+                    py,
+                    signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
+                        inner: snapshot(ExecutionWorkRouteV1::GenericExecution),
+                    },
+                )
+                .unwrap(),
+            )
             .unwrap();
         scope
-            .set_item("target", Py::new(py, target_wfo_work::NativeTargetWfoWorkSnapshotCore {
-                inner: snapshot(ExecutionWorkRouteV1::DirectTarget),
-            }).unwrap())
+            .set_item(
+                "target",
+                Py::new(
+                    py,
+                    target_wfo_work::NativeTargetWfoWorkSnapshotCore {
+                        inner: snapshot(ExecutionWorkRouteV1::DirectTarget),
+                    },
+                )
+                .unwrap(),
+            )
             .unwrap();
-        run_python(py, &scope, r#"
+        run_python(
+            py,
+            &scope,
+            r#"
 assert type(native.SIGNAL_WFO_ACTUAL_WORK_SCHEMA_VERSION) is int
 assert native.SIGNAL_WFO_ACTUAL_WORK_SCHEMA_VERSION == 1
 assert native.TARGET_WFO_ACTUAL_WORK_SCHEMA_VERSION == 1
@@ -276,7 +300,8 @@ except ValueError:
     pass
 else:
     raise AssertionError('fresh capture cannot have a terminated snapshot')
-"#);
+"#,
+        );
     });
 }
 
@@ -308,19 +333,36 @@ fn failed_and_unreceived_rows_preserve_partial_probe_attributes_without_inventin
     Python::attach(|py| {
         let scope = PyDict::new(py);
         scope
-            .set_item("failed", Py::new(py, signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
-                inner: Arc::new(work.clone()),
-            }).unwrap())
+            .set_item(
+                "failed",
+                Py::new(
+                    py,
+                    signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
+                        inner: Arc::new(work.clone()),
+                    },
+                )
+                .unwrap(),
+            )
             .unwrap();
         let probe = work.rows[0].native_work.as_mut().unwrap();
         probe.route = None;
         probe.scoring_unit = None;
         scope
-            .set_item("unknown_unit", Py::new(py, signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
-                inner: Arc::new(work),
-            }).unwrap())
+            .set_item(
+                "unknown_unit",
+                Py::new(
+                    py,
+                    signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
+                        inner: Arc::new(work),
+                    },
+                )
+                .unwrap(),
+            )
             .unwrap();
-        run_python(py, &scope, r#"
+        run_python(
+            py,
+            &scope,
+            r#"
 work = failed.as_dict()
 assert work['call_status'] == 'FAILED' and work['capture_status'] == 'INCOMPLETE'
 assert work['expected_rows'] == 2 and work['received_rows'] == 1
@@ -335,7 +377,8 @@ assert unknown['received'] is False
 assert unknown['native_work'] is unknown['request_fingerprint'] is unknown['outcome'] is None
 assert unknown_unit.as_dict()['rows'][0]['native_work']['scoring_unit'] is None
 assert unknown_unit.as_dict()['rows'][0]['native_work']['route'] is None
-"#);
+"#,
+        );
     });
 }
 
@@ -347,11 +390,17 @@ fn all_six_default_off_on_paths_preserve_financial_bits_and_typed_ownership() {
         scope.set_item("native", module(py)).unwrap();
         for name in ["runtime", "off_runtime", "on_runtime"] {
             scope
-                .set_item(name, Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap())
+                .set_item(
+                    name,
+                    Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap(),
+                )
                 .unwrap();
         }
         run_python(py, &scope, INPUTS);
-        run_python(py, &scope, r#"
+        run_python(
+            py,
+            &scope,
+            r#"
 assert shared.work_candidate_ids == [303, 101, 202]
 assert per_fold.work_candidate_ids == [303, 101, 202]
 exposed = shared.work_candidate_ids
@@ -406,13 +455,15 @@ assert on_runtime.generation == generation + 1
 assert on_runtime.work_runtime_id == owner
 on_runtime.close()
 assert frozen.as_dict() == retained and capsule.snapshot().as_dict() == retained
-"#);
+"#,
+        );
     });
 }
 
 #[test]
 fn wrong_or_used_capsules_and_positional_capture_fail_without_dispatch_mutation() {
-    with_runtime(r#"
+    with_runtime(
+        r#"
 before = runtime.diagnostics()
 for method, args, audit in cases:
     for wrong in (native.NativeTargetWfoWorkCaptureV1(), object()):
@@ -431,12 +482,14 @@ for method, args, audit in cases:
     assert capsule.snapshot().as_dict() == frozen
     raises(TypeError, lambda: getattr(runtime, method)(*args, work_capture=capsule.snapshot()))
     assert runtime.diagnostics() == before
-"#);
+"#,
+    );
 }
 
 #[test]
 fn malformed_sources_and_identity_failures_leave_capture_and_runtime_unmutated() {
-    with_runtime(r#"
+    with_runtime(
+        r#"
 capsule = native.NativeSignalWfoWorkCaptureV1(6)
 before = runtime.diagnostics()
 invalid = [
@@ -458,12 +511,14 @@ raises(TypeError, lambda: runtime.score_prepared(object(), work_capture=capsule)
 assert runtime.diagnostics() == before
 runtime.score_prepared(shared, work_capture=capsule)
 assert capsule.snapshot().as_dict()['capture_complete'] is True
-"#);
+"#,
+    );
 }
 
 #[test]
 fn failed_construction_preserves_original_errors_and_snapshot_before_adaptation() {
-    with_runtime(r#"
+    with_runtime(
+        r#"
 parameters = np.array([[-1., 0, 0, 0]] * 3)
 failed_source = runtime.prepare_shared(ids, signals, parameters)
 capsule = native.NativeSignalWfoWorkCaptureV1(6)
@@ -485,7 +540,8 @@ assert runtime.diagnostics() == before
 assert type(output.audit) is bool and type(output.errors_dropped) is int
 assert output.status.dtype == np.dtype('uint16')
 assert output.error_slot.dtype == np.dtype('uint32')
-"#);
+"#,
+    );
 }
 
 #[test]
@@ -495,16 +551,29 @@ fn queued_cancel_and_preexecution_budget_export_nonexecution_without_fake_probes
         let scope = PyDict::new(py);
         scope.set_item("native", module(py)).unwrap();
         scope
-            .set_item("runtime", Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap())
+            .set_item(
+                "runtime",
+                Py::new(py, runtime(batch::RuntimeBudgetV1::default())).unwrap(),
+            )
             .unwrap();
         scope
-            .set_item("budget_runtime", Py::new(py, runtime(batch::RuntimeBudgetV1 {
-                max_commands: Some(0),
-                ..batch::RuntimeBudgetV1::default()
-            })).unwrap())
+            .set_item(
+                "budget_runtime",
+                Py::new(
+                    py,
+                    runtime(batch::RuntimeBudgetV1 {
+                        max_commands: Some(0),
+                        ..batch::RuntimeBudgetV1::default()
+                    }),
+                )
+                .unwrap(),
+            )
             .unwrap();
         run_python(py, &scope, INPUTS);
-        run_python(py, &scope, r#"
+        run_python(
+            py,
+            &scope,
+            r#"
 runtime.cancel()
 capsule = native.NativeSignalWfoWorkCaptureV1(6)
 output = runtime.score_prepared(shared, work_capture=capsule)
@@ -521,7 +590,8 @@ budget_rows = [row for row in work['rows'] if row['outcome'] == 'BUDGET_EXCEEDED
 assert budget_rows
 assert all(row['native_work'] is None and row['request_fingerprint'] is None for row in budget_rows)
 assert capsule.snapshot().as_dict() == work
-"#);
+"#,
+        );
     });
 }
 
@@ -534,7 +604,13 @@ fn snapshot_clone_compatibility_signal_preserves_shared_arc_and_final_release() 
     Python::attach(|py| {
         let payload = snapshot(ExecutionWorkRouteV1::GenericExecution);
         let weak = Arc::downgrade(&payload);
-        let object = Py::new(py, Signal { inner: Arc::clone(&payload) }).unwrap();
+        let object = Py::new(
+            py,
+            Signal {
+                inner: Arc::clone(&payload),
+            },
+        )
+        .unwrap();
         let bound = object.bind(py);
         assert_eq!(Arc::strong_count(&payload), 2);
         let borrowed = bound.extract::<PyRef<'_, Signal>>().unwrap();
@@ -550,15 +626,58 @@ fn snapshot_clone_compatibility_signal_preserves_shared_arc_and_final_release() 
         assert!(same_python.bind(py).is(bound));
         assert_eq!(Arc::strong_count(&payload), 3);
         drop(same_python);
-        let other = Py::new(py, Target { inner: Arc::clone(&payload) }).unwrap();
-        assert!(other.bind(py).extract::<Signal>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(other.bind(py).extract::<PyRef<'_, Signal>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<Signal>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<PyClassGuard<'_, Signal>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        let projection = bound.call_method0("as_dict").unwrap().cast_into::<PyDict>().unwrap();
+        let other = Py::new(
+            py,
+            Target {
+                inner: Arc::clone(&payload),
+            },
+        )
+        .unwrap();
+        assert!(
+            other
+                .bind(py)
+                .extract::<Signal>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            other
+                .bind(py)
+                .extract::<PyRef<'_, Signal>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<Signal>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<PyClassGuard<'_, Signal>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        let projection = bound
+            .call_method0("as_dict")
+            .unwrap()
+            .cast_into::<PyDict>()
+            .unwrap();
         projection.set_item("call_id", 999).unwrap();
         projection.set_item("rows", Vec::<u64>::new()).unwrap();
-        assert_eq!(bound.getattr("call_id").unwrap().extract::<u64>().unwrap(), 41);
+        assert_eq!(
+            bound.getattr("call_id").unwrap().extract::<u64>().unwrap(),
+            41
+        );
         assert!(bound.setattr("call_id", 999).is_err());
         assert_eq!(owned.inner.rows.len(), 1);
         drop(other);
@@ -571,7 +690,15 @@ fn snapshot_clone_compatibility_signal_preserves_shared_arc_and_final_release() 
         assert!(weak.upgrade().is_some());
         drop(owned);
         assert!(weak.upgrade().is_none());
-        assert_eq!(projection.get_item("call_id").unwrap().unwrap().extract::<u64>().unwrap(), 999);
+        assert_eq!(
+            projection
+                .get_item("call_id")
+                .unwrap()
+                .unwrap()
+                .extract::<u64>()
+                .unwrap(),
+            999
+        );
     });
 }
 
@@ -583,7 +710,13 @@ fn snapshot_clone_compatibility_target_preserves_shared_arc_and_final_release() 
     Python::attach(|py| {
         let payload = snapshot(ExecutionWorkRouteV1::DirectTarget);
         let weak = Arc::downgrade(&payload);
-        let object = Py::new(py, Target { inner: Arc::clone(&payload) }).unwrap();
+        let object = Py::new(
+            py,
+            Target {
+                inner: Arc::clone(&payload),
+            },
+        )
+        .unwrap();
         let bound = object.bind(py);
         let borrowed = bound.extract::<PyRef<'_, Target>>().unwrap();
         let guarded = bound.extract::<PyClassGuard<'_, Target>>().unwrap();
@@ -598,15 +731,58 @@ fn snapshot_clone_compatibility_target_preserves_shared_arc_and_final_release() 
         assert!(same_python.bind(py).is(bound));
         assert_eq!(Arc::strong_count(&payload), 3);
         drop(same_python);
-        let other = Py::new(py, Signal { inner: Arc::clone(&payload) }).unwrap();
-        assert!(other.bind(py).extract::<Target>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(other.bind(py).extract::<PyClassGuard<'_, Target>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<Target>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        assert!(PyDict::new(py).extract::<PyRef<'_, Target>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
-        let projection = bound.call_method0("as_dict").unwrap().cast_into::<PyDict>().unwrap();
+        let other = Py::new(
+            py,
+            Signal {
+                inner: Arc::clone(&payload),
+            },
+        )
+        .unwrap();
+        assert!(
+            other
+                .bind(py)
+                .extract::<Target>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            other
+                .bind(py)
+                .extract::<PyClassGuard<'_, Target>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<Target>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        assert!(
+            PyDict::new(py)
+                .extract::<PyRef<'_, Target>>()
+                .map_err(PyErr::from)
+                .err()
+                .unwrap()
+                .is_instance_of::<pyo3::exceptions::PyTypeError>(py)
+        );
+        let projection = bound
+            .call_method0("as_dict")
+            .unwrap()
+            .cast_into::<PyDict>()
+            .unwrap();
         projection.set_item("call_status", "INVENTED").unwrap();
         projection.set_item("rows", Vec::<u64>::new()).unwrap();
-        assert_eq!(bound.getattr("call_id").unwrap().extract::<u64>().unwrap(), 41);
+        assert_eq!(
+            bound.getattr("call_id").unwrap().extract::<u64>().unwrap(),
+            41
+        );
         assert!(bound.setattr("call_id", 999).is_err());
         assert_eq!(owned.inner.rows.len(), 1);
         drop(other);
@@ -619,6 +795,14 @@ fn snapshot_clone_compatibility_target_preserves_shared_arc_and_final_release() 
         assert!(weak.upgrade().is_some());
         drop(owned);
         assert!(weak.upgrade().is_none());
-        assert_eq!(projection.get_item("call_status").unwrap().unwrap().extract::<String>().unwrap(), "INVENTED");
+        assert_eq!(
+            projection
+                .get_item("call_status")
+                .unwrap()
+                .unwrap()
+                .extract::<String>()
+                .unwrap(),
+            "INVENTED"
+        );
     });
 }

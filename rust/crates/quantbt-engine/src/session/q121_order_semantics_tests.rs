@@ -270,11 +270,15 @@ fn legacy_bar_touch_clips_once_without_changing_fok_accepted_demand() {
     for (entry_side, exit_side) in [(Side::Buy, Side::Sell), (Side::Sell, Side::Buy)] {
         for tif in [TimeInForce::Gtc, TimeInForce::Ioc, TimeInForce::Fok] {
             let mut engine = session(&[100.0, 100.0, 100.0]);
-            engine.set_execution_model(ExecutionModelPlanV1::legacy(0.0).unwrap()).unwrap();
+            engine
+                .set_execution_model(ExecutionModelPlanV1::legacy(0.0).unwrap())
+                .unwrap();
             let entry = step(&mut engine, 0, &[place(1, entry_side, 3.0)]);
             assert_fills(&entry, &[(1, entry_side, 3.0)]);
             let exit = OrderCommandV5 {
-                tif: Some(tif), reduce_only: true, ..place(2, exit_side, 10.0)
+                tif: Some(tif),
+                reduce_only: true,
+                ..place(2, exit_side, 10.0)
             };
             let result = step(&mut engine, 1, &[exit]);
             if tif == TimeInForce::Fok {

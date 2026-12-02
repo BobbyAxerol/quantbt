@@ -37,18 +37,24 @@ impl CarrySessionV1 {
                 times(spec.starts_at),
             ));
         }
-        let live_client_frame = order.risk.as_deref().map(|template|
-            self.package_live_risk_v2(template, event.available_at, false)).transpose()?.flatten()
+        let live_client_frame = order
+            .risk
+            .as_deref()
+            .map(|template| self.package_live_risk_v2(template, event.available_at, false))
+            .transpose()?
+            .flatten()
             .map(|request| request.frame);
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("orders");
         let live_v2 = live_client_frame.is_some();
-        order.package_client_frame = live_client_frame.or_else(|| Some(
-            order
-                .risk
-                .as_deref()
-                .map_or_else(|| self.frame.clone(), |r| r.frame.clone()),
-        ));
+        order.package_client_frame = live_client_frame.or_else(|| {
+            Some(
+                order
+                    .risk
+                    .as_deref()
+                    .map_or_else(|| self.frame.clone(), |r| r.frame.clone()),
+            )
+        });
         order.package_client_risk = order.risk.clone();
         if !live_v2 {
             let mut display = self.frame.clone();
@@ -335,10 +341,10 @@ impl CarrySessionV1 {
         if matches!(
             action,
             OrderActionV1::ConfigurePackages(_)
-            | OrderActionV1::ConfigurePackageParentControls(_)
-            | OrderActionV1::ConfigurePackagesControlled { .. }
-            | OrderActionV1::ConfigurePackagesBudgeted { .. }
-            | OrderActionV1::PackageWake { .. }
+                | OrderActionV1::ConfigurePackageParentControls(_)
+                | OrderActionV1::ConfigurePackagesControlled { .. }
+                | OrderActionV1::ConfigurePackagesBudgeted { .. }
+                | OrderActionV1::PackageWake { .. }
         ) {
             return Ok(());
         }

@@ -10,14 +10,22 @@ const CANCEL_TAKER: &str = "STP_CANCEL_TAKER";
 const CANCEL_MAKER: &str = "STP_CANCEL_MAKER";
 const CANCEL_BOTH: &str = "STP_CANCEL_BOTH";
 
-fn account_mode(accounts: &[SyntheticStpAccountV1], account: AccountId) -> Option<SyntheticStpAccountV1> {
-    accounts.binary_search_by_key(&account, |row| row.account).ok().map(|index| accounts[index])
+fn account_mode(
+    accounts: &[SyntheticStpAccountV1],
+    account: AccountId,
+) -> Option<SyntheticStpAccountV1> {
+    accounts
+        .binary_search_by_key(&account, |row| row.account)
+        .ok()
+        .map(|index| accounts[index])
 }
 
 impl CarrySessionV1 {
     pub(super) fn synthetic_stp_accounts(&self) -> Option<&[SyntheticStpAccountV1]> {
         match &self.economic.get(&LIQUIDITY_SETUP_EVENT_ID)?.action {
-            CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp { accounts, .. }) => Some(accounts),
+            CarryActionV1::Order(OrderActionV1::ConfigureSyntheticDepthStp {
+                accounts, ..
+            }) => Some(accounts),
             _ => None,
         }
     }
@@ -30,24 +38,38 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         if event_id != LIQUIDITY_SETUP_EVENT_ID
             || liquidity.fidelity != LiquidityFidelityV1::Synthetic
-            || accounts.is_empty() || accounts.len() > 256
+            || accounts.is_empty()
+            || accounts.len() > 256
             || accounts.len() != self.account.plan.accounts.len()
-            || accounts.windows(2).any(|pair| pair[0].account >= pair[1].account)
-            || self.account.plan.accounts.iter().any(|&id| account_mode(accounts, id).is_none())
+            || accounts
+                .windows(2)
+                .any(|pair| pair[0].account >= pair[1].account)
+            || self
+                .account
+                .plan
+                .accounts
+                .iter()
+                .any(|&id| account_mode(accounts, id).is_none())
         {
-            return Err(FinancialErrorV1::InvalidInput("synthetic depth STP account scope"));
+            return Err(FinancialErrorV1::InvalidInput(
+                "synthetic depth STP account scope",
+            ));
         }
         for row in self.economic.values() {
             match &row.action {
                 CarryActionV1::Order(OrderActionV1::ConfigureFees { .. }) => {
-                    return Err(FinancialErrorV1::InvalidInput("synthetic depth STP requires fixed fees"));
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "synthetic depth STP requires fixed fees",
+                    ));
                 }
-                CarryActionV1::Order(OrderActionV1::ConfigurePackages(specs)
+                CarryActionV1::Order(
+                    OrderActionV1::ConfigurePackages(specs)
                     | OrderActionV1::ConfigurePackagesControlled { specs, .. }
-                    | OrderActionV1::ConfigurePackagesBudgeted { specs, .. })
-                    if specs.iter().any(|plan| plan.policy.uses_atomic_execution()) =>
-                {
-                    return Err(FinancialErrorV1::InvalidInput("synthetic depth STP cannot combine with atomic package matching"));
+                    | OrderActionV1::ConfigurePackagesBudgeted { specs, .. },
+                ) if specs.iter().any(|plan| plan.policy.uses_atomic_execution()) => {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "synthetic depth STP cannot combine with atomic package matching",
+                    ));
                 }
                 _ => {}
             }
@@ -65,7 +87,10 @@ impl CarrySessionV1 {
             && matches!(kind, OrderInstrumentKindV1::Position { .. })
             && self.order_execution.as_ref().is_some_and(|owner| {
                 owner.packages.values().any(|package| {
-                    package.nodes.values().any(|node| node.orders.contains(&order.place.order_id))
+                    package
+                        .nodes
+                        .values()
+                        .any(|node| node.orders.contains(&order.place.order_id))
                 })
             });
         if (order.place.reduce_only && !package_position_close)
@@ -73,16 +98,24 @@ impl CarrySessionV1 {
         {
             return Some("STP_POLICY_REQUIRES_ORDINARY_LOTS");
         }
-        if scoped.mode == SyntheticStpModeV1::CancelBoth && order.place.tif == OrderTimeInForceV1::Fok {
+        if scoped.mode == SyntheticStpModeV1::CancelBoth
+            && order.place.tif == OrderTimeInForceV1::Fok
+        {
             return Some("STP_CANCEL_BOTH_FOK_UNSUPPORTED");
         }
         None
     }
 
     pub(super) fn synthetic_stp_crosses_maker(&self, order: &NativeOrderV1) -> bool {
-        let Some(accounts) = self.synthetic_stp_accounts() else { return false };
-        let Some(scope) = account_mode(accounts, order.place.account) else { return false };
-        self.crossing_synthetic_stp_makers(order, accounts, scope.group).next().is_some()
+        let Some(accounts) = self.synthetic_stp_accounts() else {
+            return false;
+        };
+        let Some(scope) = account_mode(accounts, order.place.account) else {
+            return false;
+        };
+        self.crossing_synthetic_stp_makers(order, accounts, scope.group)
+            .next()
+            .is_some()
     }
 
     fn crossing_synthetic_stp_makers<'a>(
@@ -92,23 +125,30 @@ impl CarrySessionV1 {
         group: u64,
     ) -> impl Iterator<Item = (i64, u64, u64)> + 'a {
         let state = self.order_execution.as_ref().expect("orders");
-        state.indexes.active_priority_iter().filter_map(move |handle| {
-            let maker = state.orders.get(handle)?;
-            if maker.place.symbol != order.place.symbol || maker.place.side != -order.place.side
-                || maker.sequence >= order.sequence || !maker.lifecycle.lifecycle().is_working()
-                || account_mode(accounts, maker.place.account)?.group != group
-            {
-                return None;
-            }
-            let OrderStyleV1::Limit { price_ticks } = maker.place.style else { return None };
-            let price = i64::from(order.place.side) * price_ticks;
-            if matches!(order.place.style, OrderStyleV1::Limit { price_ticks }
+        state
+            .indexes
+            .active_priority_iter()
+            .filter_map(move |handle| {
+                let maker = state.orders.get(handle)?;
+                if maker.place.symbol != order.place.symbol
+                    || maker.place.side != -order.place.side
+                    || maker.sequence >= order.sequence
+                    || !maker.lifecycle.lifecycle().is_working()
+                    || account_mode(accounts, maker.place.account)?.group != group
+                {
+                    return None;
+                }
+                let OrderStyleV1::Limit { price_ticks } = maker.place.style else {
+                    return None;
+                };
+                let price = i64::from(order.place.side) * price_ticks;
+                if matches!(order.place.style, OrderStyleV1::Limit { price_ticks }
                 if price > i64::from(order.place.side) * price_ticks)
-            {
-                return None;
-            }
-            Some((price, maker.sequence, maker.place.order_id))
-        })
+                {
+                    return None;
+                }
+                Some((price, maker.sequence, maker.place.order_id))
+            })
     }
 
     /// Returns true when this order was handled at an own-maker price boundary.
@@ -119,10 +159,15 @@ impl CarrySessionV1 {
         order: &NativeOrderV1,
         levels: &[BookLevelV1],
     ) -> FinancialResult<bool> {
-        let Some(accounts) = self.synthetic_stp_accounts() else { return Ok(false) };
-        let scope = account_mode(accounts, order.place.account)
-            .ok_or(FinancialErrorV1::InvalidInput("synthetic STP taker account"))?;
-        let mut makers: Vec<_> = self.crossing_synthetic_stp_makers(order, accounts, scope.group).collect();
+        let Some(accounts) = self.synthetic_stp_accounts() else {
+            return Ok(false);
+        };
+        let scope = account_mode(accounts, order.place.account).ok_or(
+            FinancialErrorV1::InvalidInput("synthetic STP taker account"),
+        )?;
+        let mut makers: Vec<_> = self
+            .crossing_synthetic_stp_makers(order, accounts, scope.group)
+            .collect();
         if makers.is_empty() {
             return Ok(false);
         }
@@ -130,7 +175,10 @@ impl CarrySessionV1 {
 
         let binding = self.order_binding(order)?;
         let math = crate::orders::execution_v1::financial::fill_math(
-            &binding, OrderLiquidityRoleV1::Taker, order.place.side, &self.account.plan,
+            &binding,
+            OrderLiquidityRoleV1::Taker,
+            order.place.side,
+            &self.account.plan,
         )?;
         let mut remaining = i64::try_from(order.lifecycle.quantities().leaves)
             .map_err(|_| FinancialErrorV1::Overflow)?;
@@ -147,8 +195,12 @@ impl CarrySessionV1 {
         let mut prefix = 0;
         let mut reached = Vec::new();
         for (price, _, id) in makers {
-            while let Some(level) = levels.get(prefix).filter(|row| i64::from(order.place.side) * row.price_ticks < price) {
-                let step = math.exact_lot_multiple(binding.price_quantum.amount(level.price_ticks)?)?;
+            while let Some(level) = levels
+                .get(prefix)
+                .filter(|row| i64::from(order.place.side) * row.price_ticks < price)
+            {
+                let step =
+                    math.exact_lot_multiple(binding.price_quantum.amount(level.price_ticks)?)?;
                 remaining -= remaining.min(level.lots) / step * step;
                 if remaining == 0 {
                     break;
@@ -169,14 +221,30 @@ impl CarrySessionV1 {
         let role = OrderLiquidityRoleV1::Taker;
         let taker = order.place.order_id;
         match scope.mode {
-            SyntheticStpModeV1::CancelTaker if fok => self.terminate_order(event, taker, CANCEL_TAKER)?,
+            SyntheticStpModeV1::CancelTaker if fok => {
+                self.terminate_order(event, taker, CANCEL_TAKER)?
+            }
             SyntheticStpModeV1::CancelTaker => {
-                self.fill_depth_order_with_remainder(event, handle, order.clone(), &levels[..prefix], role, true, Some(CANCEL_TAKER))?;
+                self.fill_depth_order_with_remainder(
+                    event,
+                    handle,
+                    order.clone(),
+                    &levels[..prefix],
+                    role,
+                    true,
+                    Some(CANCEL_TAKER),
+                )?;
             }
             SyntheticStpModeV1::CancelBoth => {
                 let mut stage = self.checkpoint()?;
                 let filled = stage.fill_depth_order_with_remainder(
-                    event, handle, order.clone(), &levels[..prefix], role, true, Some(CANCEL_BOTH),
+                    event,
+                    handle,
+                    order.clone(),
+                    &levels[..prefix],
+                    role,
+                    true,
+                    Some(CANCEL_BOTH),
                 )?;
                 // A depth-risk or funds rejection does not authorize the maker cancellation.
                 let reached_boundary = filled || stage.last_stp_reason(taker) == Some(CANCEL_BOTH);
@@ -190,11 +258,18 @@ impl CarrySessionV1 {
                 for id in reached {
                     stage.terminate_order(event, id, CANCEL_MAKER)?;
                 }
-                let filled = stage.fill_depth_order(event, handle, order.clone(), levels, role, true)?;
+                let filled =
+                    stage.fill_depth_order(event, handle, order.clone(), levels, role, true)?;
                 let reason = stage.last_stp_reason(taker);
-                if !filled && (fok || reason.is_some_and(|reason| reason != "NO_TRADABLE_REMAINDER")) {
+                if !filled
+                    && (fok || reason.is_some_and(|reason| reason != "NO_TRADABLE_REMAINDER"))
+                {
                     // Abandon both the preview consumption and maker releases.
-                    self.terminate_order(event, taker, reason.unwrap_or("FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"))?;
+                    self.terminate_order(
+                        event,
+                        taker,
+                        reason.unwrap_or("FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"),
+                    )?;
                 } else {
                     let (_, next) = stage.order_snapshot(taker)?;
                     stage.rest_liquidity_order(event, &next)?;

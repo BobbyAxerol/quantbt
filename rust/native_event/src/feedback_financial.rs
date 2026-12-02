@@ -1,13 +1,24 @@
 //! Financial variant of the existing feedback binding. Committed facts cannot
 //! enter legacy tentative-bar retry, abort, checkpoint or dirty-strategy replay.
-use crate::{financial_output::FinancialReplayOutputCore, financial_stream::ImportedFinancialBoundaryV1,
-    order_output::OrderDecisionCore};
+use crate::{
+    financial_output::FinancialReplayOutputCore, financial_stream::ImportedFinancialBoundaryV1,
+    order_output::OrderDecisionCore,
+};
 use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
 };
-use quantbt_engine::account::{carry::{CarrySessionV1, ImportedFxBoundaryV1, ImportedProductBoundaryV1, OrderFeedbackDeliveryV1}, native_currency::*, risk::*};
-use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
+use quantbt_engine::account::{
+    carry::{
+        CarrySessionV1, ImportedFxBoundaryV1, ImportedProductBoundaryV1, OrderFeedbackDeliveryV1,
+    },
+    native_currency::*,
+    risk::*,
+};
+use quantbt_engine::{
+    account::carry::CarryActionV1,
+    orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1},
+};
 mod checkpoint;
 mod stream;
 
@@ -25,7 +36,7 @@ pub(super) fn delivery_policy(mode: Option<&str>) -> PyResult<OrderFeedbackDeliv
 
 pub(super) struct FinancialFeedbackOwner {
     stream: Option<crate::financial_stream::FinancialStreamDriverV2>,
-    root_driver_policy: Option<[u8;32]>,
+    root_driver_policy: Option<[u8; 32]>,
     audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
     audit_observation: std::sync::OnceLock<crate::financial_audit::FinancialAuditObservationV1>,
     callback_submissions: Option<u64>,
@@ -43,78 +54,169 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
-    pub fn new(request: &Bound<'_, PyAny>, feedback_delivery: OrderFeedbackDeliveryV1) -> PyResult<Self> {
-        Self::new_owner(request,None,None,feedback_delivery)
+    pub fn new(
+        request: &Bound<'_, PyAny>,
+        feedback_delivery: OrderFeedbackDeliveryV1,
+    ) -> PyResult<Self> {
+        Self::new_owner(request, None, None, feedback_delivery)
     }
 
-    fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>,
-        imported:Option<&ImportedFinancialBoundaryV1>, feedback_delivery: OrderFeedbackDeliveryV1) -> PyResult<Self> {
+    fn new_owner(
+        request: &Bound<'_, PyAny>,
+        stream_source: Option<&str>,
+        imported: Option<&ImportedFinancialBoundaryV1>,
+        feedback_delivery: OrderFeedbackDeliveryV1,
+    ) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
-            financial: native, mut carry, risk: final_risk, committed_stream_risk, recorded_order_risk,
-            has_orders: orders, observations, audit,
-        } = crate::financial_replay::lower_request(request,
-            imported.and_then(|boundary| boundary.working_book()), stream_source.is_some())?;
+            financial: native,
+            mut carry,
+            risk: final_risk,
+            committed_stream_risk,
+            recorded_order_risk,
+            has_orders: orders,
+            observations,
+            audit,
+        } = crate::financial_replay::lower_request(
+            request,
+            imported.and_then(|boundary| boundary.working_book()),
+            stream_source.is_some(),
+        )?;
         if let Some(boundary) = imported {
-            stream::validate_receipt_only(audit.as_ref(), carry.as_ref(), &native.operations, boundary)?;
-            let bundle = carry.as_mut().ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
-            boundary.attach_receipts(bundle, &native.operations).map_err(|error| PyValueError::new_err(error.to_string()))?;
-            boundary.validate_inputs(&native.operations, carry.as_ref().map_or(&[], |bundle| bundle.events.as_slice()))
+            stream::validate_receipt_only(
+                audit.as_ref(),
+                carry.as_ref(),
+                &native.operations,
+                boundary,
+            )?;
+            let bundle = carry
+                .as_mut()
+                .ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
+            boundary
+                .attach_receipts(bundle, &native.operations)
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
+            boundary
+                .validate_inputs(
+                    &native.operations,
+                    carry
+                        .as_ref()
+                        .map_or(&[], |bundle| bundle.events.as_slice()),
+                )
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
-        if committed_stream_risk && (stream_source != Some("native") || final_risk.is_none()
-            || !carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| {
-                matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_)))
-            })))
+        if committed_stream_risk
+            && (stream_source != Some("native")
+                || final_risk.is_none()
+                || !carry.as_ref().is_some_and(|bundle| {
+                    bundle.events.iter().any(|event| {
+                        matches!(
+                            &event.action,
+                            CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
+                        )
+                    })
+                }))
         {
             return Err(PyValueError::new_err(
                 "committed risk reporting requires a native stream with live V2 order risk and an explicit report",
             ));
         }
         if recorded_order_risk && stream_source.is_some_and(|source| source != "recorded_reports") {
-            return Err(PyValueError::new_err("recorded order risk requires the recorded_reports stream source"));
+            return Err(PyValueError::new_err(
+                "recorded order risk requires the recorded_reports stream source",
+            ));
         }
-        if !orders && (stream_source.is_none() || feedback_delivery != OrderFeedbackDeliveryV1::Legacy) {
+        if !orders
+            && (stream_source.is_none() || feedback_delivery != OrderFeedbackDeliveryV1::Legacy)
+        {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
             ));
         }
         let horizon = native.valuation.as_of;
-        let recorded_reports = recorded_order_risk || carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
-            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
-                | OrderActionV1::ObservedCorrectionGroup(_) | OrderActionV1::ObservedCorrectionBatch(_)))));
-        let recorded_algorithms = recorded_reports && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
-            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
-        let (recorded_reports,recorded_algorithms)=if let Some(source)=stream_source {
-            stream::check_source(carry.as_ref(),source)?;
-            let recorded=source=="recorded_reports";
-            (recorded,recorded && carry.as_ref().is_some_and(|bundle|bundle.events.iter().any(|row|
-                matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_))))))
-        } else {(recorded_reports,recorded_algorithms)};
-        let observation_configuration=if stream_source.is_some() {
+        let recorded_reports = recorded_order_risk
+            || carry.as_ref().is_some_and(|bundle| {
+                bundle.events.iter().any(|row| {
+                    matches!(
+                        &row.action,
+                        CarryActionV1::Order(
+                            OrderActionV1::ObservedReport { .. }
+                                | OrderActionV1::ObservedCorrectionGroup(_)
+                                | OrderActionV1::ObservedCorrectionBatch(_)
+                        )
+                    )
+                })
+            });
+        let recorded_algorithms = recorded_reports
+            && carry.as_ref().is_some_and(|bundle| {
+                bundle.events.iter().any(|row| {
+                    matches!(
+                        &row.action,
+                        CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_))
+                    )
+                })
+            });
+        let (recorded_reports, recorded_algorithms) = if let Some(source) = stream_source {
+            stream::check_source(carry.as_ref(), source)?;
+            let recorded = source == "recorded_reports";
+            (
+                recorded,
+                recorded
+                    && carry.as_ref().is_some_and(|bundle| {
+                        bundle.events.iter().any(|row| {
+                            matches!(
+                                &row.action,
+                                CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_))
+                            )
+                        })
+                    }),
+            )
+        } else {
+            (recorded_reports, recorded_algorithms)
+        };
+        let observation_configuration = if stream_source.is_some() {
             Some(stream::observation_hash(&observations)?)
-        } else {None};
-        let root_driver_policy=stream_source.map(|source|stream::policy_identity(
-            &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source,committed_stream_risk,
-            feedback_delivery)).transpose()?;
+        } else {
+            None
+        };
+        let root_driver_policy = stream_source
+            .map(|source| {
+                stream::policy_identity(
+                    &final_risk,
+                    &audit,
+                    observation_configuration,
+                    orders,
+                    recorded_algorithms,
+                    source,
+                    committed_stream_risk,
+                    feedback_delivery,
+                )
+            })
+            .transpose()?;
         let carry = carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
         let mut session = match imported.and_then(|boundary| boundary.fx.as_ref()) {
             Some(boundary) => CarrySessionV1::new_importing_fx(native, carry, boundary),
             None => CarrySessionV1::new(native, carry),
-        }.map_err(|error| PyValueError::new_err(error.to_string()))?;
+        }
+        .map_err(|error| PyValueError::new_err(error.to_string()))?;
         if let Some(boundary) = imported {
-            boundary.products.activate_claims(&mut session)
+            boundary
+                .products
+                .activate_claims(&mut session)
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         if let Some(plan) = observations {
-            session.enable_budgeted_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
+            session
+                .enable_budgeted_observations(plan)
+                .map_err(|e| PyValueError::new_err(e.to_string()))?;
         }
         if orders {
-            session.enable_order_callbacks().map_err(|error| PyValueError::new_err(error.to_string()))?;
+            session
+                .enable_order_callbacks()
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         Ok(Self {
-            stream:None,
+            stream: None,
             root_driver_policy,
             audit,
             audit_observation: std::sync::OnceLock::new(),
@@ -139,9 +241,17 @@ impl FinancialFeedbackOwner {
                 "financial feedback is complete or failed; no replay/retry",
             ));
         }
-        let advanced=py.detach(|| match &self.stream {
-            Some(stream)=>self.session.advance_financial_input_stream_with_feedback_v2(&stream.input,self.horizon,self.feedback_delivery),
-            None=>self.session.advance_to_order_decision_with_feedback(self.horizon,self.feedback_delivery),
+        let advanced = py.detach(|| match &self.stream {
+            Some(stream) => self
+                .session
+                .advance_financial_input_stream_with_feedback_v2(
+                    &stream.input,
+                    self.horizon,
+                    self.feedback_delivery,
+                ),
+            None => self
+                .session
+                .advance_to_order_decision_with_feedback(self.horizon, self.feedback_delivery),
         });
         match advanced {
             Ok(Some(view)) => Ok(Some(OrderDecisionCore::adapt(&view))),
@@ -159,7 +269,8 @@ impl FinancialFeedbackOwner {
     pub fn submit(&mut self, py: Python<'_>, commands: &Bound<'_, PyAny>) -> PyResult<()> {
         // Observe the submitted tuple before decoding or boundary rejection.
         // A non-tuple has no certified element cardinality, never a guessed 0.
-        self.callback_submissions = crate::financial_work::observe_callback_tuple(self.callback_submissions, commands);
+        self.callback_submissions =
+            crate::financial_work::observe_callback_tuple(self.callback_submissions, commands);
         if self.done || self.failed {
             return Err(PyRuntimeError::new_err(
                 "financial feedback is complete or failed",
@@ -178,23 +289,42 @@ impl FinancialFeedbackOwner {
                 return Err(error);
             }
         };
-        if self.recorded_reports && commands.iter().any(|command| match &command.kind {
-            OrderCommandKindV1::Place(intent) => !matches!(intent.demand, OrderDemandV1::Lots(_)),
-            OrderCommandKindV1::Amend { total, .. } => !matches!(total, OrderDemandV1::Lots(_)),
-            OrderCommandKindV1::Cancel { .. } => false,
-        }) {
+        if self.recorded_reports
+            && commands.iter().any(|command| match &command.kind {
+                OrderCommandKindV1::Place(intent) => {
+                    !matches!(intent.demand, OrderDemandV1::Lots(_))
+                }
+                OrderCommandKindV1::Amend { total, .. } => !matches!(total, OrderDemandV1::Lots(_)),
+                OrderCommandKindV1::Cancel { .. } => false,
+            })
+        {
             self.stop_failed_callback();
-            return Err(PyValueError::new_err("recorded reports require lots-based callback commands; no funds reserved"));
+            return Err(PyValueError::new_err(
+                "recorded reports require lots-based callback commands; no funds reserved",
+            ));
         }
-        if self.recorded_algorithms && !crate::order_request::recorded_algorithm_callbacks_permitted(&commands) {
+        if self.recorded_algorithms
+            && !crate::order_request::recorded_algorithm_callbacks_permitted(&commands)
+        {
             self.stop_failed_callback();
-            return Err(PyValueError::new_err("recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved"));
+            return Err(PyValueError::new_err(
+                "recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved",
+            ));
         }
-        if let Some(boundary) = self.stream.as_ref().and_then(|stream| stream.imported.as_ref()) {
-            if !commands.is_empty() && self.audit.is_some_and(|plan| plan.modeled_terminal_handoff) {
-                return Err(PyValueError::new_err("imported modeled terminal owner accepts only already-booked client receipts"));
+        if let Some(boundary) = self
+            .stream
+            .as_ref()
+            .and_then(|stream| stream.imported.as_ref())
+        {
+            if !commands.is_empty() && self.audit.is_some_and(|plan| plan.modeled_terminal_handoff)
+            {
+                return Err(PyValueError::new_err(
+                    "imported modeled terminal owner accepts only already-booked client receipts",
+                ));
             }
-            boundary.products.validate_callback(&self.session, &commands)
+            boundary
+                .products
+                .validate_callback(&self.session, &commands)
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         match py.detach(|| self.session.submit_order_commands(&commands)) {
@@ -225,8 +355,14 @@ impl FinancialFeedbackOwner {
                 "actual financial result is unavailable to an active client callback",
             ));
         }
-        if self.done && self.stream.as_ref().is_none_or(|stream|stream.metadata.finalized) {
-            self.session.finish_observations(self.horizon)
+        if self.done
+            && self
+                .stream
+                .as_ref()
+                .is_none_or(|stream| stream.metadata.finalized)
+        {
+            self.session
+                .finish_observations(self.horizon)
                 .map_err(|error| self.error_with_partial(py, error))?;
         }
         let valuation = if self.done {
@@ -275,22 +411,29 @@ impl FinancialFeedbackOwner {
                             .map_err(|error| self.error_with_partial(py, error))?,
                     )
                 };
-                output.financial_risk = Some(risk.map_err(|error| self.error_with_partial(py, error))?);
+                output.financial_risk =
+                    Some(risk.map_err(|error| self.error_with_partial(py, error))?);
                 output.financial_risk_uses_committed_prices = committed;
             }
         }
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::dump();
         output.actual_work = self.actual_work_snapshot();
-        output.stream_observation=self.stream_observation_v2();
+        output.stream_observation = self.stream_observation_v2();
         if let Some((plan, observed)) = self.audit_observation() {
             if let Err(reason) = output.attach_audit(plan, observed) {
                 // A failed callback's original error stays primary in the
                 // frontend. Its incomplete owner still exposes retained facts.
                 if self.done && !self.failed {
-                    let error = PyValueError::new_err(format!("financial audit required output failed after committed execution: {reason}"));
-                    let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
-                    let _ = error.value(py).setattr("quantbt_financial_partial", Py::new(py, output)?);
+                    let error = PyValueError::new_err(format!(
+                        "financial audit required output failed after committed execution: {reason}"
+                    ));
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_audit_error", reason);
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_partial", Py::new(py, output)?);
                     return Err(error);
                 }
             }
@@ -309,7 +452,7 @@ impl FinancialFeedbackOwner {
         );
         partial.observations = self.session.observation_history().cloned();
         partial.actual_work = self.actual_work_snapshot();
-        partial.stream_observation=self.stream_observation_v2();
+        partial.stream_observation = self.stream_observation_v2();
         // Error artifacts keep actual committed financial facts. Reporting
         // failures do not authorize a second strategy or execution run.
         if let Ok(ladder) = self.session.liquidity_ladder() {
@@ -317,7 +460,9 @@ impl FinancialFeedbackOwner {
         }
         if let Some((plan, observed)) = self.audit_observation() {
             if let Err(reason) = partial.attach_audit(plan, observed) {
-                let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_audit_error", reason);
             }
         }
         partial.actual_work = self.actual_work_snapshot();
@@ -329,12 +474,27 @@ impl FinancialFeedbackOwner {
         error
     }
 
-    fn audit_observation(&self) -> Option<(crate::financial_audit_request::FinancialAuditPlanV1,
-        crate::financial_audit::FinancialAuditObservationV1)> {
-        if !self.done && !self.failed { return None; }
-        let recorded_stream = self.stream.as_ref().is_some_and(|stream| stream.metadata.execution_source == "recorded_reports");
-        self.audit.map(|plan| (plan, self.audit_observation.get_or_init(||
-            plan.observe_session(&self.session, recorded_stream)).clone()))
+    fn audit_observation(
+        &self,
+    ) -> Option<(
+        crate::financial_audit_request::FinancialAuditPlanV1,
+        crate::financial_audit::FinancialAuditObservationV1,
+    )> {
+        if !self.done && !self.failed {
+            return None;
+        }
+        let recorded_stream = self
+            .stream
+            .as_ref()
+            .is_some_and(|stream| stream.metadata.execution_source == "recorded_reports");
+        self.audit.map(|plan| {
+            (
+                plan,
+                self.audit_observation
+                    .get_or_init(|| plan.observe_session(&self.session, recorded_stream))
+                    .clone(),
+            )
+        })
     }
 
     fn stop_failed_callback(&mut self) {
@@ -348,15 +508,21 @@ impl FinancialFeedbackOwner {
             .replace_callback_ingress(self.callback_submissions)
     }
 
-    pub fn completed_actual_work_snapshot(&self) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
+    pub fn completed_actual_work_snapshot(
+        &self,
+    ) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
         if !work_snapshot_readable(self.done, self.failed) {
-            return Err(PyRuntimeError::new_err("actual work is unavailable to an active financial client"));
+            return Err(PyRuntimeError::new_err(
+                "actual work is unavailable to an active financial client",
+            ));
         }
         Ok(self.actual_work_snapshot())
     }
 }
 
-fn work_snapshot_readable(done: bool, failed: bool) -> bool { done || failed }
+fn work_snapshot_readable(done: bool, failed: bool) -> bool {
+    done || failed
+}
 
 #[cfg(test)]
 mod work_rights_tests {

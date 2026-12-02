@@ -2,16 +2,11 @@
 //! scheduler, cash book, venue service or callback-side matching loop.
 
 mod account_feedback;
-mod imported_product_receipts;
-mod imported_order_receipts;
-mod imported_working_orders;
-mod imported_modeled_orders;
-mod product_expiry;
 mod admission;
-mod borrow_quota;
 mod algorithm_guards;
 mod algorithm_reports;
 mod algorithms;
+mod borrow_quota;
 mod business;
 pub(in crate::account::carry) mod close_all;
 mod control;
@@ -24,12 +19,17 @@ mod fills;
 mod financial;
 mod frontiers;
 mod immediate;
+mod imported_modeled_orders;
+mod imported_order_receipts;
+mod imported_product_receipts;
+mod imported_working_orders;
 mod liquidity;
 mod liquidity_queue;
 mod matching;
 mod metadata;
 mod observed;
 mod packages;
+mod product_expiry;
 mod quantities;
 mod reports;
 mod resources;

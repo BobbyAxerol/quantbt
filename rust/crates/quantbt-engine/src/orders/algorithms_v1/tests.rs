@@ -254,12 +254,18 @@ fn accepted_then_expired_stop(locus: AlgorithmLocusV1, maximum_actions: usize) -
     report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
     state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     let tp = decide(&mut state, 2, 100);
-    assert_eq!(placed(&tp, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 100 });
+    assert_eq!(
+        placed(&tp, 0).tif,
+        OrderTimeInForceV1::Gtd { expires_at: 100 }
+    );
     report(&mut state, 1, 2, OrderReportKindV1::Accepted, 0, 0, 4, 0, 2);
     state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
     let stop = decide(&mut state, 4, 100);
     assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(6));
-    assert_eq!(placed(&stop, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 5 });
+    assert_eq!(
+        placed(&stop, 0).tif,
+        OrderTimeInForceV1::Gtd { expires_at: 5 }
+    );
     report(&mut state, 2, 3, OrderReportKindV1::Accepted, 0, 0, 6, 0, 4);
     report(&mut state, 2, 4, OrderReportKindV1::Expired, 0, 0, 0, 6, 5);
     state
@@ -277,13 +283,20 @@ fn expired_stop_report_preserves_working_tp_and_unfilled_protection_obligation()
     assert_eq!(out.pending_protection_lots, 10);
     assert_eq!(out.open_protection_lots - out.exit_committed_lots, 6);
     assert_eq!(
-        (out.children[1].working_count, out.children[1].committed_count),
+        (
+            out.children[1].working_count,
+            out.children[1].committed_count
+        ),
         (4, 4)
     );
     assert!(!out.children[1].terminal);
     assert!(out.children[2].terminal);
     assert_eq!(out.children[2].filled_count, 0);
-    assert!(out.children.iter().all(|child| child.cancel_cause.is_none()));
+    assert!(
+        out.children
+            .iter()
+            .all(|child| child.cancel_cause.is_none())
+    );
 }
 
 #[test]
@@ -301,7 +314,11 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
             assert_eq!(state.output().actions, before + 1);
             assert_eq!(
                 decision.next_wake_at,
-                if state.stopped.is_some() { None } else { Some(100) }
+                if state.stopped.is_some() {
+                    None
+                } else {
+                    Some(100)
+                }
             );
             match &decision.commands[0].kind {
                 OrderCommandKindV1::Place(place) => {
@@ -314,7 +331,15 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
                     assert_eq!(state.output().actions, before + 1);
                     let child = state.children.len() - 1;
                     let mut rejected = notice(
-                        &state, child, id, OrderReportKindV1::Rejected, 0, 0, 0, 6, 5,
+                        &state,
+                        child,
+                        id,
+                        OrderReportKindV1::Rejected,
+                        0,
+                        0,
+                        0,
+                        6,
+                        5,
                     );
                     rejected.accepted_count = 0;
                     rejected.reason = Some("EXPIRED_ON_ARRIVAL");
@@ -344,7 +369,17 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
         assert_eq!(out.children[1].committed_count, 4);
         assert!(decide(&mut state, 5, 100).commands.is_empty());
         assert!(state.output().actions <= state.spec.maximum_actions);
-        report(&mut state, 1, 20, OrderReportKindV1::Canceled, 0, 0, 0, 4, 6);
+        report(
+            &mut state,
+            1,
+            20,
+            OrderReportKindV1::Canceled,
+            0,
+            0,
+            0,
+            4,
+            6,
+        );
         assert_eq!(state.output().exit_committed_lots, 0);
         assert_eq!(state.output().open_protection_lots, 10);
     }
@@ -361,7 +396,10 @@ fn pre_expiry_stop_rejection_still_retries_with_the_same_child_expiry() {
     rejected.accepted_count = 0;
     state.on_report(&rejected).unwrap();
     let retry = decide(&mut state, 3, 100);
-    assert_eq!(placed(&retry, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 5 });
+    assert_eq!(
+        placed(&retry, 0).tif,
+        OrderTimeInForceV1::Gtd { expires_at: 5 }
+    );
     assert_eq!(placed(&retry, 0).demand, OrderDemandV1::Lots(10));
     assert_eq!(state.output().reason, None);
 }

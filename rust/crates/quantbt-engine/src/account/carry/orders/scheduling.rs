@@ -178,8 +178,10 @@ impl CarrySessionV1 {
         extra: Vec<(OrderActionV1, EventTimesV1)>,
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
-        if !self.imported_working_orders().is_some_and(|book|
-            book.pending_submissions().any(|event| event.event_id == cause)) {
+        if !self.imported_working_orders().is_some_and(|book| {
+            book.pending_submissions()
+                .any(|event| event.event_id == cause)
+        }) {
             self.guard_imported_terminal_order_ids(commands)?;
         }
         self.observe_submitted_commands(work_origin, commands.len());
@@ -187,13 +189,17 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let campaign_slots = self.economic.get(&CAMPAIGN_ENTRY_SETUP_EVENT_ID).and_then(|event| {
-            match event.action {
-                CarryActionV1::Order(OrderActionV1::ConfigureCampaignEntrySlots(policy)) => Some(policy),
+        let campaign_slots = self
+            .economic
+            .get(&CAMPAIGN_ENTRY_SETUP_EVENT_ID)
+            .and_then(|event| match event.action {
+                CarryActionV1::Order(OrderActionV1::ConfigureCampaignEntrySlots(policy)) => {
+                    Some(policy)
+                }
                 _ => None,
-            }
-        });
-        let prepared = order.prepare_submissions_with_campaign_slots(commands, at, campaign_slots)?;
+            });
+        let prepared =
+            order.prepare_submissions_with_campaign_slots(commands, at, campaign_slots)?;
         let mut actions = Vec::with_capacity(prepared.commands().len());
         for row in prepared.commands() {
             // Declared responses own the venue answer clock for named commands.

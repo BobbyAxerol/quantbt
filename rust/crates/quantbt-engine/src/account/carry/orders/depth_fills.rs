@@ -40,10 +40,11 @@ impl CarrySessionV1 {
         consume_book: bool,
         cancel_remainder: Option<&'static str>,
     ) -> FinancialResult<bool> {
-        let immediate = cancel_remainder.is_some() || matches!(
-            old.place.tif,
-            OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
-        );
+        let immediate = cancel_remainder.is_some()
+            || matches!(
+                old.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            );
         let mut next = old.clone();
         let mut operations = Vec::new();
         let mut stages = Vec::new();
@@ -119,7 +120,8 @@ impl CarrySessionV1 {
                     * step
             };
             if let Some((base, capacity)) = spot_reduction {
-                lots = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, false)?;
+                lots =
+                    math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, false)?;
             }
             if lots == 0 {
                 continue;
@@ -201,8 +203,12 @@ impl CarrySessionV1 {
             if let Some((_, capacity)) = &mut spot_reduction
                 && let Some(((_, base), debit)) = fill.spot_reduction_debit()
             {
-                let rebates = fill.fees.iter().filter(|fee| fee.currency == base && fee.count < 0)
-                    .map(|fee| i128::from(fee.count)).sum::<i128>();
+                let rebates = fill
+                    .fees
+                    .iter()
+                    .filter(|fee| fee.currency == base && fee.count < 0)
+                    .map(|fee| i128::from(fee.count))
+                    .sum::<i128>();
                 *capacity -= debit + rebates;
             }
             let opportunity = OrderOpportunityV1 {
@@ -251,7 +257,8 @@ impl CarrySessionV1 {
         }
         let incomplete = next.lifecycle.lifecycle().is_working();
         let mut fok_incomplete = old.place.tif == OrderTimeInForceV1::Fok && incomplete;
-        if fok_incomplete && !stages.is_empty()
+        if fok_incomplete
+            && !stages.is_empty()
             && let Some(budget) = next.quote_budget
         {
             let binding = self.order_binding_with_volume(
@@ -261,7 +268,11 @@ impl CarrySessionV1 {
             // Test affordability independently of consumed depth and the
             // remaining per-order lot cap. Both can block affordable lots.
             fok_incomplete = self.quote_residual_affordable(
-                &binding, role, old.place.side, budget, levels.iter().map(|level| level.price_ticks),
+                &binding,
+                role,
+                old.place.side,
+                budget,
+                levels.iter().map(|level| level.price_ticks),
             )?;
         }
         if stages.is_empty() || fok_incomplete {
@@ -398,8 +409,12 @@ impl CarrySessionV1 {
         Ok(true)
     }
 
-    pub(in crate::account::carry) fn validate_modeled_quote_fok_checkpoint(&self) -> FinancialResult<()> {
-        let Some(state) = &self.order_execution else { return Ok(()); };
+    pub(in crate::account::carry) fn validate_modeled_quote_fok_checkpoint(
+        &self,
+    ) -> FinancialResult<()> {
+        let Some(state) = &self.order_execution else {
+            return Ok(());
+        };
         // Retained execution prices are sufficient to disprove dust only
         // when their original fee and definition tables are still in force.
         if !state.fee_rules.is_empty() || state.definition_history.len() != state.bindings.len() {
@@ -409,21 +424,38 @@ impl CarrySessionV1 {
             if order.place.tif != OrderTimeInForceV1::Fok || order.actual_fill_lots == 0 {
                 continue;
             }
-            let Some(budget) = order.quote_budget else { continue; };
+            let Some(budget) = order.quote_budget else {
+                continue;
+            };
             if budget.remaining()? == 0 {
                 continue;
             }
             let binding = self.order_binding(order)?;
-            for id in state.report_ids_by_order.get(&order.place.order_id).into_iter().flatten() {
+            for id in state
+                .report_ids_by_order
+                .get(&order.place.order_id)
+                .into_iter()
+                .flatten()
+            {
                 let entry = &state.reports[id];
                 let report = &entry.report;
                 let opportunity = self.economic.get(&entry.cause).is_some_and(|event| {
-                    matches!(event.action, CarryActionV1::Order(OrderActionV1::Match { .. }))
+                    matches!(
+                        event.action,
+                        CarryActionV1::Order(OrderActionV1::Match { .. })
+                    )
                 });
                 if report.kind == OrderReportKindV1::Filled
                     && (state.liquidity.is_some() || opportunity)
-                    && let (Some(role), Some(ticks)) = (report.liquidity_role, report.fill_price_ticks)
-                    && self.quote_residual_affordable(binding, role, order.place.side, budget, [ticks])?
+                    && let (Some(role), Some(ticks)) =
+                        (report.liquidity_role, report.fill_price_ticks)
+                    && self.quote_residual_affordable(
+                        binding,
+                        role,
+                        order.place.side,
+                        budget,
+                        [ticks],
+                    )?
                 {
                     return Err(FinancialErrorV1::InvalidInput(if opportunity {
                         "opportunity quote FOK checkpoint has affordable residue"

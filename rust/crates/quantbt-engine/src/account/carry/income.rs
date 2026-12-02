@@ -16,7 +16,10 @@ impl CarrySessionV1 {
                     "nested/cyclic share ratio unsupported",
                 ));
             }
-            if validity.get(&asset).is_some_and(|row| row.invalid_reason.is_some()) {
+            if validity
+                .get(&asset)
+                .is_some_and(|row| row.invalid_reason.is_some())
+            {
                 frame.fx_to_reporting[asset.0 as usize] = None;
                 continue;
             }
@@ -91,20 +94,32 @@ impl CarrySessionV1 {
                     .get(instrument.0 as usize)
                     .ok_or(FinancialErrorV1::UnknownInstrument)?;
                 self.balance(*account, spec.settlement)?;
-                if spec.product != FinancialProductV1::Linear
-                    || decimal_float(*reference)? <= 0.0
-                {
+                if spec.product != FinancialProductV1::Linear || decimal_float(*reference)? <= 0.0 {
                     return Err(FinancialErrorV1::InvalidInput(
                         "funding needs linear entitlement and valid reference",
                     ));
                 }
                 let lots = if event.available_at == event.economic_at {
-                    self.account.state().positions.get(&(*account, *instrument)).map_or(0, |p| p.lots)
+                    self.account
+                        .state()
+                        .positions
+                        .get(&(*account, *instrument))
+                        .map_or(0, |p| p.lots)
                 } else if let Some(history) = self.imported_funding_history() {
-                    self.account.position_lots_before_with_history(*account, *instrument,
-                        event.economic_at, event.available_at, Some(history))?
+                    self.account.position_lots_before_with_history(
+                        *account,
+                        *instrument,
+                        event.economic_at,
+                        event.available_at,
+                        Some(history),
+                    )?
                 } else {
-                    self.account.position_lots_before(*account, *instrument, event.economic_at, event.available_at)?
+                    self.account.position_lots_before(
+                        *account,
+                        *instrument,
+                        event.economic_at,
+                        event.available_at,
+                    )?
                 };
                 state.entitlements.insert(
                     event.event_id,

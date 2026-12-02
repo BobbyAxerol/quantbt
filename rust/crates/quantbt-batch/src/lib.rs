@@ -13,8 +13,8 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use quantbt_domain::ids::SymbolId;
 use quantbt_domain::execution_work::{ExecutionWorkRouteV1, ExecutionWorkStatusV1};
+use quantbt_domain::ids::SymbolId;
 use quantbt_engine::{FullMarketData, FullSession};
 use quantbt_execution::{
     NativeExecutionRequestV1, NativeExecutionRunnerV1, NativeExecutionTemplateV1,
@@ -25,9 +25,11 @@ use quantbt_strategy_ir::{PARAMETER_WIDTH, StrategyProgram};
 pub mod target_wfo;
 pub mod target_wfo_work;
 mod wfo_activity;
+use target_wfo_work::{
+    TargetWfoRowWorkV1, TargetWfoWorkCaptureV1, TargetWfoWorkIdentityV1, TargetWfoWorkOutcomeV1,
+    WfoWorkPublicationSinkV1,
+};
 use wfo_activity::WfoActivityLease;
-use target_wfo_work::{TargetWfoRowWorkV1, TargetWfoWorkCaptureV1,
-    TargetWfoWorkIdentityV1, TargetWfoWorkOutcomeV1, WfoWorkPublicationSinkV1};
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd)]
@@ -1399,12 +1401,21 @@ impl NativeWfoRuntimeV2 {
 
     pub fn work_runtime_id(&self) -> Result<u64, String> {
         let previous = self.work_runtime_id.load(Ordering::Acquire);
-        if previous != 0 { return Ok(previous); }
+        if previous != 0 {
+            return Ok(previous);
+        }
         let allocated = target_wfo_work::next_work_id()?;
-        Ok(match self.work_runtime_id.compare_exchange(0, allocated, Ordering::AcqRel, Ordering::Acquire) {
-            Ok(_) => allocated,
-            Err(existing) => existing,
-        })
+        Ok(
+            match self.work_runtime_id.compare_exchange(
+                0,
+                allocated,
+                Ordering::AcqRel,
+                Ordering::Acquire,
+            ) {
+                Ok(_) => allocated,
+                Err(existing) => existing,
+            },
+        )
     }
 
     /// Test-only fault injection. A real panic is also caught and causes the
@@ -1415,8 +1426,10 @@ impl NativeWfoRuntimeV2 {
     }
 
     pub fn reset(&self) -> Result<(), String> {
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native WFO runtime cannot reset/close while a score batch is active")?;
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native WFO runtime cannot reset/close while a score batch is active",
+        )?;
         if self.closed() {
             return Err("native WFO runtime is closed".to_owned());
         }
@@ -1444,8 +1457,11 @@ impl NativeWfoRuntimeV2 {
         self.run(batch, NativeOutputProfileV1::Score, None)
     }
 
-    pub fn score_observed(&self, batch: Arc<PreparedWfoSignalBatchV2>, capture: &TargetWfoWorkCaptureV1)
-        -> Result<NativeWfoMetricMatrixV2, String> {
+    pub fn score_observed(
+        &self,
+        batch: Arc<PreparedWfoSignalBatchV2>,
+        capture: &TargetWfoWorkCaptureV1,
+    ) -> Result<NativeWfoMetricMatrixV2, String> {
         self.run_with_capture(batch, NativeOutputProfileV1::Score, None, Some(capture))
     }
 
@@ -1458,15 +1474,28 @@ impl NativeWfoRuntimeV2 {
         self.audit_selected_inner(batch, candidate_ids, expected_intent_fingerprint, None)
     }
 
-    pub fn audit_selected_observed(&self, batch: Arc<PreparedWfoSignalBatchV2>, candidate_ids: &[u64],
-        expected_intent_fingerprint: [u8; 32], capture: &TargetWfoWorkCaptureV1)
-        -> Result<NativeWfoMetricMatrixV2, String> {
-        self.audit_selected_inner(batch, candidate_ids, expected_intent_fingerprint, Some(capture))
+    pub fn audit_selected_observed(
+        &self,
+        batch: Arc<PreparedWfoSignalBatchV2>,
+        candidate_ids: &[u64],
+        expected_intent_fingerprint: [u8; 32],
+        capture: &TargetWfoWorkCaptureV1,
+    ) -> Result<NativeWfoMetricMatrixV2, String> {
+        self.audit_selected_inner(
+            batch,
+            candidate_ids,
+            expected_intent_fingerprint,
+            Some(capture),
+        )
     }
 
-    fn audit_selected_inner(&self, batch: Arc<PreparedWfoSignalBatchV2>, candidate_ids: &[u64],
-        expected_intent_fingerprint: [u8; 32], capture: Option<&TargetWfoWorkCaptureV1>)
-        -> Result<NativeWfoMetricMatrixV2, String> {
+    fn audit_selected_inner(
+        &self,
+        batch: Arc<PreparedWfoSignalBatchV2>,
+        candidate_ids: &[u64],
+        expected_intent_fingerprint: [u8; 32],
+        capture: Option<&TargetWfoWorkCaptureV1>,
+    ) -> Result<NativeWfoMetricMatrixV2, String> {
         if batch.fingerprint() != expected_intent_fingerprint {
             return Err(
                 "native WFO audit batch fingerprint differs from the scored prepared intent"
@@ -1523,9 +1552,13 @@ impl NativeWfoRuntimeV2 {
         self.run_with_capture(batch, output, selected, None)
     }
 
-    fn run_with_capture(&self, batch: Arc<PreparedWfoSignalBatchV2>, output: NativeOutputProfileV1,
-        selected: Option<std::collections::BTreeSet<u64>>, capture: Option<&TargetWfoWorkCaptureV1>)
-        -> Result<NativeWfoMetricMatrixV2, String> {
+    fn run_with_capture(
+        &self,
+        batch: Arc<PreparedWfoSignalBatchV2>,
+        output: NativeOutputProfileV1,
+        selected: Option<std::collections::BTreeSet<u64>>,
+        capture: Option<&TargetWfoWorkCaptureV1>,
+    ) -> Result<NativeWfoMetricMatrixV2, String> {
         if self.closed() {
             return Err("native WFO runtime is closed".to_owned());
         }
@@ -1562,36 +1595,74 @@ impl NativeWfoRuntimeV2 {
                 .saturating_add(batch.ingest_bytes()),
             "native memory",
         )?;
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native WFO runtime already has an active score batch")?;
-        if self.closed() { return Err("native WFO runtime is closed".to_owned()); }
-        let work = match capture.map(|capture| {
-            if expected_rows > capture.max_rows() {
-                return Err("signal WFO work roster exceeds capture capacity before execution".to_owned());
-            }
-            let selected_ids = selected.as_ref();
-            let roster = self.plan.folds().iter().flat_map(|fold| {
-                let fold_id = fold.fold_id;
-                batch.candidate_ids.iter().copied().filter_map(move |candidate| {
-                    (!selected_ids.is_some_and(|ids| !ids.contains(&candidate)))
-                        .then_some((candidate, fold_id))
-                })
-            }).collect();
-            capture.begin(TargetWfoWorkIdentityV1 { runtime_id: self.work_runtime_id()?,
-                runtime_generation: self.generation(), plan_fingerprint: self.plan.fingerprint(),
-                intent_fingerprint: batch.fingerprint(), audit: output == NativeOutputProfileV1::Audit,
-                route: ExecutionWorkRouteV1::GenericExecution }, roster)
-        }).transpose() {
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native WFO runtime already has an active score batch",
+        )?;
+        if self.closed() {
+            return Err("native WFO runtime is closed".to_owned());
+        }
+        let work = match capture
+            .map(|capture| {
+                if expected_rows > capture.max_rows() {
+                    return Err(
+                        "signal WFO work roster exceeds capture capacity before execution"
+                            .to_owned(),
+                    );
+                }
+                let selected_ids = selected.as_ref();
+                let roster = self
+                    .plan
+                    .folds()
+                    .iter()
+                    .flat_map(|fold| {
+                        let fold_id = fold.fold_id;
+                        batch
+                            .candidate_ids
+                            .iter()
+                            .copied()
+                            .filter_map(move |candidate| {
+                                (!selected_ids.is_some_and(|ids| !ids.contains(&candidate)))
+                                    .then_some((candidate, fold_id))
+                            })
+                    })
+                    .collect();
+                capture.begin(
+                    TargetWfoWorkIdentityV1 {
+                        runtime_id: self.work_runtime_id()?,
+                        runtime_generation: self.generation(),
+                        plan_fingerprint: self.plan.fingerprint(),
+                        intent_fingerprint: batch.fingerprint(),
+                        audit: output == NativeOutputProfileV1::Audit,
+                        route: ExecutionWorkRouteV1::GenericExecution,
+                    },
+                    roster,
+                )
+            })
+            .transpose()
+        {
             Ok(work) => work,
             Err(error) => return Err(error),
         };
-        let mut result = self.run_active(batch, output, selected, work.as_ref().map(|work| work.sink()));
+        let mut result = self.run_active(
+            batch,
+            output,
+            selected,
+            work.as_ref().map(|work| work.sink()),
+        );
         if let Some(work) = work {
             if let Ok(matrix) = &result {
-                work.map_outputs(matrix.rows.iter().map(|row| (row.candidate_id, row.fold_id)));
+                work.map_outputs(
+                    matrix
+                        .rows
+                        .iter()
+                        .map(|row| (row.candidate_id, row.fold_id)),
+                );
             }
             let snapshot = work.finish(result.is_ok());
-            if let Ok(matrix) = &mut result { matrix.signal_actual_work = Some(snapshot); }
+            if let Ok(matrix) = &mut result {
+                matrix.signal_actual_work = Some(snapshot);
+            }
         }
         result
     }
@@ -1685,9 +1756,13 @@ impl NativeWfoRuntimeV2 {
         }
         for remaining in job.remaining_work() {
             if let Some(sink) = &job.work_sink {
-                sink.row(remaining.input_ordinal).nonexecution(if job.budget_exceeded.load(Ordering::Acquire) {
-                    TargetWfoWorkOutcomeV1::DeadlineExceeded
-                } else { TargetWfoWorkOutcomeV1::QueuedCanceled });
+                sink.row(remaining.input_ordinal).nonexecution(
+                    if job.budget_exceeded.load(Ordering::Acquire) {
+                        TargetWfoWorkOutcomeV1::DeadlineExceeded
+                    } else {
+                        TargetWfoWorkOutcomeV1::QueuedCanceled
+                    },
+                );
             }
             let constructor = if job.budget_exceeded.load(Ordering::Acquire) {
                 WfoCandidateMetricRowV2::budget_exceeded
@@ -1735,8 +1810,10 @@ impl NativeWfoRuntimeV2 {
     }
 
     pub fn close(&self) -> Result<(), String> {
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native WFO runtime cannot reset/close while a score batch is active")?;
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native WFO runtime cannot reset/close while a score batch is active",
+        )?;
         if self.closed.swap(true, Ordering::AcqRel) {
             return Ok(());
         }
@@ -1817,9 +1894,14 @@ fn native_wfo_worker_loop(
                     let Some(work) = job.next_work() else {
                         break;
                     };
-                    let mut row_work = job.work_sink.as_ref().map(|sink| sink.row(work.input_ordinal));
+                    let mut row_work = job
+                        .work_sink
+                        .as_ref()
+                        .map(|sink| sink.row(work.input_ordinal));
                     let row = if claim_injected_poison(&injected_poison) {
-                        if let Some(work) = &mut row_work { work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed); }
+                        if let Some(work) = &mut row_work {
+                            work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed);
+                        }
                         runners = plan.make_worker_runners().unwrap_or_default();
                         let slot = job
                             .error_slot("injected native WFO worker poison recovered".to_owned());
@@ -1834,7 +1916,13 @@ fn native_wfo_worker_loop(
                         )
                     } else {
                         match catch_unwind(AssertUnwindSafe(|| {
-                            execute_native_wfo_work(&plan, &mut runners, &job, work, row_work.as_mut())
+                            execute_native_wfo_work(
+                                &plan,
+                                &mut runners,
+                                &job,
+                                work,
+                                row_work.as_mut(),
+                            )
                         })) {
                             Ok(row) => row,
                             Err(_) => {
@@ -1907,7 +1995,9 @@ fn execute_native_wfo_work(
     let tape = match template.command_tape_for_input(input) {
         Ok(tape) => tape,
         Err(error) => {
-            if let Some(work) = &mut row_work { work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed); }
+            if let Some(work) = &mut row_work {
+                work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed);
+            }
             let slot = job.error_slot(error);
             return WfoCandidateMetricRowV2::failed(
                 candidate_id,
@@ -1927,7 +2017,9 @@ fn execute_native_wfo_work(
         (budget.max_fills, "fill upper-bound"),
     ] {
         if RuntimeBudgetV1::check_optional(limit, command_count, label).is_err() {
-            if let Some(work) = &mut row_work { work.nonexecution(TargetWfoWorkOutcomeV1::BudgetExceeded); }
+            if let Some(work) = &mut row_work {
+                work.nonexecution(TargetWfoWorkOutcomeV1::BudgetExceeded);
+            }
             return WfoCandidateMetricRowV2::budget_exceeded(candidate_id, fold.fold_id, 0);
         }
     }
@@ -1938,7 +2030,9 @@ fn execute_native_wfo_work(
     ) {
         Ok(request) => request,
         Err(error) => {
-            if let Some(work) = &mut row_work { work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed); }
+            if let Some(work) = &mut row_work {
+                work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed);
+            }
             let slot = job.error_slot(error);
             return WfoCandidateMetricRowV2::failed(
                 candidate_id,
@@ -1952,7 +2046,9 @@ fn execute_native_wfo_work(
     let runner = match runners.get_mut(work.fold_index) {
         Some(runner) => runner,
         None => {
-            if let Some(work) = &mut row_work { work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed); }
+            if let Some(work) = &mut row_work {
+                work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed);
+            }
             let slot = job.error_slot("native WFO worker has no fold session".to_owned());
             return WfoCandidateMetricRowV2::failed(
                 candidate_id,
@@ -1966,12 +2062,16 @@ fn execute_native_wfo_work(
     let result = if let Some(work) = row_work.as_deref_mut() {
         work.bind_request(request.fingerprint());
         runner.execute_request_observed(&request, work.probe())
-    } else { runner.execute_request(&request) };
+    } else {
+        runner.execute_request(&request)
+    };
     if let Some(work) = row_work {
         let snapshot = work.snapshot();
         if result.is_err() && snapshot.status == ExecutionWorkStatusV1::Ready {
             work.nonexecution(TargetWfoWorkOutcomeV1::ConstructionFailed);
-        } else { work.native(snapshot); }
+        } else {
+            work.native(snapshot);
+        }
     }
     match result {
         Ok(result) => {

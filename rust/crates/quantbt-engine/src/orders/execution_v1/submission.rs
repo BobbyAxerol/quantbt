@@ -16,12 +16,11 @@ use crate::{
 use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId, TimestampNs};
 use std::collections::BTreeMap;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct SubmittedCommandV1 {
     pub command: OrderCommandV1,
     pub requested_at: i64,
-    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    #[serde(with = "crate::checkpoint_codec::labels::optional")]
     pub early_rejection: Option<crate::checkpoint_codec::labels::Label>,
 }
 
@@ -69,7 +68,9 @@ impl OrderExecutionStateV1 {
             updates: BTreeMap::new(),
             next_priority: self.next_priority,
         };
-        let mut slots = policy.map(|policy| CampaignSlotPreview::from_orders(policy, self)).transpose()?;
+        let mut slots = policy
+            .map(|policy| CampaignSlotPreview::from_orders(policy, self))
+            .transpose()?;
         for command in commands {
             validate_command_shape(command)?;
             if let Some(old) = seen.insert(command.command_id, command) {
@@ -98,7 +99,9 @@ impl OrderExecutionStateV1 {
                 OrderCommandKindV1::Place(place) => {
                     if handle.is_some() || batch.updates.contains_key(&order_id) {
                         Some("ORDER_ID_ALREADY_USED")
-                    } else if let Some(reason) = slots.as_mut().and_then(|preview| preview.try_place(place)) {
+                    } else if let Some(reason) =
+                        slots.as_mut().and_then(|preview| preview.try_place(place))
+                    {
                         Some(reason)
                     } else {
                         let limits = HistoryLimitsV1 {
@@ -174,7 +177,10 @@ impl OrderExecutionStateV1 {
                                 ..
                             } = command.kind
                             {
-                                if policy.is_some() && order.place.reduce_only && total != order.place.demand {
+                                if policy.is_some()
+                                    && order.place.reduce_only
+                                    && total != order.place.demand
+                                {
                                     batch.commands.push(SubmittedCommandV1 {
                                         command: command.clone(),
                                         requested_at: at,

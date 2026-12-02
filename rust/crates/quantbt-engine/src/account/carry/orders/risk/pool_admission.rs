@@ -16,14 +16,12 @@ pub(super) fn pool_id(request: &RiskRequestV1, account: AccountId) -> Option<u64
     })
 }
 
-pub(super) fn find_pool(
-    snapshot: &RiskSnapshotV1,
-    id: u64,
-) -> FinancialResult<&RiskMarginPoolV1> {
-    snapshot.pools.iter().find(|pool| pool.pool_id == id)
-        .ok_or(crate::account::native_currency::FinancialErrorV1::InvalidInput(
+pub(super) fn find_pool(snapshot: &RiskSnapshotV1, id: u64) -> FinancialResult<&RiskMarginPoolV1> {
+    snapshot.pools.iter().find(|pool| pool.pool_id == id).ok_or(
+        crate::account::native_currency::FinancialErrorV1::InvalidInput(
             "missing shared collateral risk pool",
-        ))
+        ),
+    )
 }
 
 pub(super) fn check_pool_transition(
@@ -37,8 +35,12 @@ pub(super) fn check_pool_transition(
         return invalid("shared collateral pool membership changed");
     }
     let (Some(old_mm), Some(new_mm), Some(old_im), Some(new_im), Some(old_req), Some(new_req)) = (
-        old.maintenance_shortfall, new.maintenance_shortfall, old.initial_shortfall,
-        new.initial_shortfall, old.initial_margin, new.initial_margin,
+        old.maintenance_shortfall,
+        new.maintenance_shortfall,
+        old.initial_shortfall,
+        new.initial_shortfall,
+        old.initial_margin,
+        new.initial_margin,
     ) else {
         return invalid("shared collateral pool valuation unavailable");
     };

@@ -10,8 +10,7 @@ pub(super) struct BarTransaction {
     checkpoint: MutableBarCheckpoint,
 }
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(super) struct MutableBarCheckpoint {
     // Historical parent/ambiguity facts use per-bar undo journals, not this clone.
     causal_clock: Option<super::causal_clock::CausalClock>,
@@ -55,7 +54,13 @@ impl MutableBarCheckpoint {
     }
 
     pub(super) fn stream_account_values(&self) -> (f64, &[f64], bool, i64, i64) {
-        (self.equity, &self.positions, self.liquidated, self.liquidation_bar, self.liquidation_reason)
+        (
+            self.equity,
+            &self.positions,
+            self.liquidated,
+            self.liquidation_bar,
+            self.liquidation_reason,
+        )
     }
 
     pub(super) fn capture(session: &FullSession) -> Self {
@@ -63,7 +68,10 @@ impl MutableBarCheckpoint {
             causal_clock: session.causal_clock.clone(),
             chronology: session.chronology.clone(),
             executed_outcomes: session.outcome_checkpoint(),
-            owned_execution: session.owned_execution.as_ref().map(|state|state.checkpoint()),
+            owned_execution: session
+                .owned_execution
+                .as_ref()
+                .map(|state| state.checkpoint()),
             positions: session.positions.clone(),
             equity: session.equity,
             liquidated: session.liquidated,
@@ -103,7 +111,9 @@ impl MutableBarCheckpoint {
         session.chronology.clone_from(&self.chronology);
         if rollback {
             session.restore_outcome_checkpoint(self.executed_outcomes.as_ref());
-            if let (Some(state),Some(checkpoint))=(&mut session.owned_execution,&self.owned_execution) {
+            if let (Some(state), Some(checkpoint)) =
+                (&mut session.owned_execution, &self.owned_execution)
+            {
                 state.restore(checkpoint);
             }
         }
@@ -138,23 +148,53 @@ impl MutableBarCheckpoint {
         session.step_buffers.clear();
     }
 
-    pub(super) fn validate_committed_shape(&self,symbols:usize,bars:usize,watermark:Option<usize>)->Result<(),String> {
-        if self.last_bar!=watermark || watermark.is_some_and(|b|b>=bars)
-            || self.positions.len()!=symbols || self.positions.iter().any(|v|!v.is_finite())
-            || !self.equity.is_finite() || self.orders.iter().any(|(_,o)|o.symbol as usize>=symbols
-                || ![-1,1].contains(&o.side) || o.order_type>3 || o.tif>3
-                || [o.qty,o.price,o.trigger].iter().any(|v|!v.is_finite()) || o.qty<=0.0)
-        {return Err("invalid committed account shape or watermark".to_owned());}
-        self.orders.validate_checkpoint_layout().map_err(str::to_owned)?;
+    pub(super) fn validate_committed_shape(
+        &self,
+        symbols: usize,
+        bars: usize,
+        watermark: Option<usize>,
+    ) -> Result<(), String> {
+        if self.last_bar != watermark
+            || watermark.is_some_and(|b| b >= bars)
+            || self.positions.len() != symbols
+            || self.positions.iter().any(|v| !v.is_finite())
+            || !self.equity.is_finite()
+            || self.orders.iter().any(|(_, o)| {
+                o.symbol as usize >= symbols
+                    || ![-1, 1].contains(&o.side)
+                    || o.order_type > 3
+                    || o.tif > 3
+                    || [o.qty, o.price, o.trigger].iter().any(|v| !v.is_finite())
+                    || o.qty <= 0.0
+            })
+        {
+            return Err("invalid committed account shape or watermark".to_owned());
+        }
+        self.orders
+            .validate_checkpoint_layout()
+            .map_err(str::to_owned)?;
         self.liquidity_ledger.validate_checkpoint_shape(symbols)?;
-        self.lifecycle_indexes.validate(|h|self.orders.get(h).map(FullSession::order_index_state)).map_err(str::to_owned)?;
-        self.order_aliases.validate(|h|self.orders.contains(h)).map_err(str::to_owned)?;
-        let indexed=self.lifecycle_indexes.live_priority_iter().collect::<std::collections::HashSet<_>>();
-        if indexed.len()!=self.orders.len() || self.orders.iter().any(|(h,_)|!indexed.contains(&h)) {
+        self.lifecycle_indexes
+            .validate(|h| self.orders.get(h).map(FullSession::order_index_state))
+            .map_err(str::to_owned)?;
+        self.order_aliases
+            .validate(|h| self.orders.contains(h))
+            .map_err(str::to_owned)?;
+        let indexed = self
+            .lifecycle_indexes
+            .live_priority_iter()
+            .collect::<std::collections::HashSet<_>>();
+        if indexed.len() != self.orders.len()
+            || self.orders.iter().any(|(h, _)| !indexed.contains(&h))
+        {
             return Err("committed lifecycle index lost a live order".to_owned());
         }
-        if let Some(state)=&self.chronology {state.validate_checkpoint_shape(symbols,bars)?;}
-        if let Some(clock)=&self.causal_clock {clock.validate_checkpoint()?;}
+        if let Some(state) = &self.chronology {
+            state.validate_checkpoint_shape(symbols, bars)?;
+        }
+        if let Some(clock) = &self.causal_clock {
+            clock.validate_checkpoint()?;
+        }
         Ok(())
     }
 }

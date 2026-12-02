@@ -29,7 +29,9 @@ impl CarrySessionV1 {
             if let Some(template) = order.risk.as_deref() {
                 self.package_live_risk_v2(template, at, true)?
                     .map_or_else(|| template.frame.clone(), |request| request.frame)
-            } else { self.frame.clone() }
+            } else {
+                self.frame.clone()
+            }
         } else {
             order
                 .package_client_frame
@@ -245,7 +247,9 @@ impl CarrySessionV1 {
         let frame = if let Some(template) = order.risk.as_deref() {
             self.package_live_risk_v2(template, at, true)?
                 .map_or_else(|| template.frame.clone(), |request| request.frame)
-        } else { self.frame.clone() };
+        } else {
+            self.frame.clone()
+        };
         let mut end = i128::from(h.factor.economic_at) + i128::from(h.factor.maximum_age_ns) + 1;
         let mut price = |p: Option<FinancialPriceV1>| -> FinancialResult<()> {
             let p = p.ok_or(FinancialErrorV1::InvalidInput(

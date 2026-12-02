@@ -10,12 +10,16 @@ pub(super) const INTERNAL_SOURCE: u64 = 1 << 63;
 const ORDER_OPERATION_BASE: u64 = 1 << 61;
 
 fn external_order_source(action: &CarryActionV1) -> bool {
-    matches!(action, CarryActionV1::Order(
-        OrderActionV1::ConfigureBarController(_)
-        | OrderActionV1::ConfigureBarControllerV2 { .. }
-        | OrderActionV1::BarControllerOpen(_)
-        | OrderActionV1::BarControllerRange(_)
-        | OrderActionV1::MaintenanceCheck(_)))
+    matches!(
+        action,
+        CarryActionV1::Order(
+            OrderActionV1::ConfigureBarController(_)
+                | OrderActionV1::ConfigureBarControllerV2 { .. }
+                | OrderActionV1::BarControllerOpen(_)
+                | OrderActionV1::BarControllerRange(_)
+                | OrderActionV1::MaintenanceCheck(_)
+        )
+    )
 }
 
 fn permitted_source_action(action: &CarryActionV1) -> bool {
@@ -23,7 +27,10 @@ fn permitted_source_action(action: &CarryActionV1) -> bool {
 }
 
 pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
-    for event in events.iter_mut().filter(|event| external_order_source(&event.action)) {
+    for event in events
+        .iter_mut()
+        .filter(|event| external_order_source(&event.action))
+    {
         for dependency in dependencies {
             if !event.causes.contains(dependency) {
                 event.causes.push(*dependency);
@@ -102,7 +109,9 @@ pub(super) fn external_inputs(
     }
     if let Some(working) = working {
         if !working.matches_opening_reservations(&native.opening) {
-            return Err(error("opening reservation differs from the sealed native book"));
+            return Err(error(
+                "opening reservation differs from the sealed native book",
+            ));
         }
     } else {
         for value in native.opening.reservations.values() {

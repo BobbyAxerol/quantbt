@@ -10,7 +10,9 @@ use quantbt_engine::{
 };
 
 use crate::NativeExecutionTemplateCore;
-use crate::feedback_financial::{FinancialFeedbackOwner, SEALED_BATCH_FEEDBACK, SEQUENTIAL_FEEDBACK, delivery_policy};
+use crate::feedback_financial::{
+    FinancialFeedbackOwner, SEALED_BATCH_FEEDBACK, SEQUENTIAL_FEEDBACK, delivery_policy,
+};
 
 #[cfg(test)]
 mod work_tests;
@@ -210,38 +212,91 @@ impl NativeFeedbackSessionCore {
 impl NativeFeedbackSessionCore {
     #[classmethod]
     #[pyo3(signature=(request,before,imported_action_prefix=None,*,feedback_policy=None))]
-    fn from_financial_stream_v2(_cls:&Bound<'_,PyType>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
-        imported_action_prefix:Option<&Bound<'_,PyAny>>,feedback_policy:Option<&str>)->PyResult<Self> {
-        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(
-            request,before,imported_action_prefix,delivery_policy(feedback_policy)?)?)),buffers:StepBuffers::default()})
+    fn from_financial_stream_v2(
+        _cls: &Bound<'_, PyType>,
+        request: &Bound<'_, PyAny>,
+        before: &Bound<'_, PyAny>,
+        imported_action_prefix: Option<&Bound<'_, PyAny>>,
+        feedback_policy: Option<&str>,
+    ) -> PyResult<Self> {
+        Ok(Self {
+            session: Some(FeedbackOwner::Financial(
+                FinancialFeedbackOwner::new_stream_v2(
+                    request,
+                    before,
+                    imported_action_prefix,
+                    delivery_policy(feedback_policy)?,
+                )?,
+            )),
+            buffers: StepBuffers::default(),
+        })
     }
 
-    fn append_financial_inputs_v2<'py>(&mut self,py:Python<'py>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
-        financial_clocks:&Bound<'_,PyAny>,expected_generation:&Bound<'_,PyAny>)->PyResult<Bound<'py,PyDict>> {
+    fn append_financial_inputs_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+        request: &Bound<'_, PyAny>,
+        before: &Bound<'_, PyAny>,
+        financial_clocks: &Bound<'_, PyAny>,
+        expected_generation: &Bound<'_, PyAny>,
+    ) -> PyResult<Bound<'py, PyDict>> {
         if !expected_generation.is_exact_instance_of::<pyo3::types::PyInt>() {
-            return Err(PyValueError::new_err("stream generation requires exact uint64"));
+            return Err(PyValueError::new_err(
+                "stream generation requires exact uint64",
+            ));
         }
-        self.financial_mut()?.append_stream_v2(py,request,before,financial_clocks,expected_generation.extract()?)
+        self.financial_mut()?.append_stream_v2(
+            py,
+            request,
+            before,
+            financial_clocks,
+            expected_generation.extract()?,
+        )
     }
-    fn financial_stream_metadata_v2<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+    fn financial_stream_metadata_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+    ) -> PyResult<Bound<'py, PyDict>> {
         self.financial_mut()?.stream_metadata_v2(py)
     }
-    fn financial_stream_state_v2<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+    fn financial_stream_state_v2<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
         self.financial_mut()?.stream_state_v2(py)
     }
-    fn financial_stream_admission_v2<'py>(&mut self,py:Python<'py>,generation:&Bound<'_,PyAny>)->PyResult<Bound<'py,PyDict>> {
-        if !generation.is_exact_instance_of::<pyo3::types::PyInt>() {return Err(PyValueError::new_err("exact uint64 admission generation required"));}
-        self.financial_mut()?.stream_admission_v2(py,generation.extract()?)
+    fn financial_stream_admission_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+        generation: &Bound<'_, PyAny>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        if !generation.is_exact_instance_of::<pyo3::types::PyInt>() {
+            return Err(PyValueError::new_err(
+                "exact uint64 admission generation required",
+            ));
+        }
+        self.financial_mut()?
+            .stream_admission_v2(py, generation.extract()?)
     }
-    fn finalize_financial_stream_v2(&mut self,py:Python<'_>)->PyResult<()> {
+    fn finalize_financial_stream_v2(&mut self, py: Python<'_>) -> PyResult<()> {
         self.financial_mut()?.finalize_stream_v2(py)
     }
-    fn durable_financial_stream_checkpoint_v2<'py>(&mut self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,PyBytes>> {
-        let caller=CallerStateV1::new(caller_schema,caller_state.to_vec()).map_err(PyValueError::new_err)?;
-        self.financial_mut()?.durable_stream_v2(py,caller)
+    fn durable_financial_stream_checkpoint_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let caller = CallerStateV1::new(caller_schema, caller_state.to_vec())
+            .map_err(PyValueError::new_err)?;
+        self.financial_mut()?.durable_stream_v2(py, caller)
     }
-    fn restore_financial_stream_checkpoint_v2<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],expected_sha256:&[u8],caller_schema:&str)->PyResult<Bound<'py,PyBytes>> {
-        self.financial_mut()?.restore_stream_v2(py,checkpoint,expected_sha256,caller_schema)
+    fn restore_financial_stream_checkpoint_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        expected_sha256: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        self.financial_mut()?
+            .restore_stream_v2(py, checkpoint, expected_sha256, caller_schema)
     }
 
     #[classmethod]
@@ -410,32 +465,56 @@ impl NativeFeedbackSessionCore {
             .map_err(|error| PyValueError::new_err(error.to_string()))
     }
 
-    fn durable_checkpoint_v1<'py>(&self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,PyBytes>> {
-        let caller=CallerStateV1::new(caller_schema,caller_state.to_vec()).map_err(PyValueError::new_err)?;
-        if let Some(FeedbackOwner::Financial(owner))=&self.session {
-            return owner.durable_checkpoint_v1(py,caller);
+    fn durable_checkpoint_v1<'py>(
+        &self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let caller = CallerStateV1::new(caller_schema, caller_state.to_vec())
+            .map_err(PyValueError::new_err)?;
+        if let Some(FeedbackOwner::Financial(owner)) = &self.session {
+            return owner.durable_checkpoint_v1(py, caller);
         }
-        let checkpoint=self.open_ref()?.checkpoint_session(caller).map_err(|e|PyValueError::new_err(e.to_string()))?;
-        let bytes=checkpoint.durable_bytes().map_err(|e|PyValueError::new_err(e.to_string()))?;
-        Ok(PyBytes::new(py,&bytes))
+        let checkpoint = self
+            .open_ref()?
+            .checkpoint_session(caller)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        let bytes = checkpoint
+            .durable_bytes()
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(PyBytes::new(py, &bytes))
     }
 
-    fn restore_durable_checkpoint_v1<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],caller_schema:&str)->PyResult<Bound<'py,PyBytes>> {
-        if let Some(FeedbackOwner::Financial(owner))=&mut self.session {
-            return owner.restore_durable_checkpoint_v1(py,checkpoint,caller_schema);
+    fn restore_durable_checkpoint_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        if let Some(FeedbackOwner::Financial(owner)) = &mut self.session {
+            return owner.restore_durable_checkpoint_v1(py, checkpoint, caller_schema);
         }
-        let caller=self.open_mut()?.restore_durable_session(checkpoint,caller_schema)
-            .map_err(|e|PyValueError::new_err(e.to_string()))?;
-        self.buffers.clear();Ok(PyBytes::new(py,caller.bytes()))
+        let caller = self
+            .open_mut()?
+            .restore_durable_session(checkpoint, caller_schema)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.buffers.clear();
+        Ok(PyBytes::new(py, caller.bytes()))
     }
 
-    fn enable_financial_durable_checkpoints_v1(&mut self)->PyResult<()> {
+    fn enable_financial_durable_checkpoints_v1(&mut self) -> PyResult<()> {
         self.financial_mut()?.enable_durable_checkpoints_v1()
     }
-    fn pending_financial_decision_v1(&mut self)->PyResult<Option<crate::order_output::OrderDecisionCore>> {
+    fn pending_financial_decision_v1(
+        &mut self,
+    ) -> PyResult<Option<crate::order_output::OrderDecisionCore>> {
         self.financial_mut()?.pending_decision_v1()
     }
-    fn financial_continuation_work_v1<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+    fn financial_continuation_work_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+    ) -> PyResult<Bound<'py, PyDict>> {
         self.financial_mut()?.continuation_work_v1(py)
     }
 

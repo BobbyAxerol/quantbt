@@ -3,8 +3,7 @@ use super::*;
 
 type DispatchKey = (ClockInstantV1, u8, SourceIdV1, u64, EventIdV1);
 
-#[derive(Clone, Debug, Default, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct ReadyIndex {
     pub(super) ready: BTreeSet<DispatchKey>,
     waiting: BTreeMap<EventIdV1, usize>,
@@ -15,7 +14,13 @@ pub(super) struct ReadyIndex {
 
 fn key(entry: &EntryV1) -> DispatchKey {
     let event = &entry.event;
-    (event.at, entry.priority, event.source, event.source_sequence, event.id)
+    (
+        event.at,
+        entry.priority,
+        event.source,
+        event.source_sequence,
+        event.id,
+    )
 }
 
 impl ReadyIndex {
@@ -29,13 +34,18 @@ impl ReadyIndex {
 
     pub(super) fn insert(&mut self, entries: &BTreeMap<EventIdV1, EntryV1>, id: EventIdV1) {
         let entry = &entries[&id];
-        self.streams.insert((entry.event.source, entry.event.source_sequence), id);
+        self.streams
+            .insert((entry.event.source, entry.event.source_sequence), id);
         *self.timestamp_counts.entry(entry.event.at.ts).or_default() += 1;
         if entry.dispatched {
             return;
         }
-        let pending: BTreeSet<_> = entry.predecessors.iter().copied()
-            .filter(|parent| !entries[parent].dispatched).collect();
+        let pending: BTreeSet<_> = entry
+            .predecessors
+            .iter()
+            .copied()
+            .filter(|parent| !entries[parent].dispatched)
+            .collect();
         self.waiting.insert(id, pending.len());
         if pending.is_empty() {
             self.ready.insert(key(entry));
@@ -49,7 +59,10 @@ impl ReadyIndex {
         self.ready.remove(&key(&entries[&id]));
         self.waiting.remove(&id);
         for child in self.dependents.remove(&id).unwrap_or_default() {
-            let count = self.waiting.get_mut(&child).expect("pending dependency child");
+            let count = self
+                .waiting
+                .get_mut(&child)
+                .expect("pending dependency child");
             *count -= 1;
             if *count == 0 {
                 self.ready.insert(key(&entries[&child]));

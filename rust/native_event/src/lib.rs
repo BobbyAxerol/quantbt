@@ -9,48 +9,45 @@ use std::sync::Arc;
 mod bar_controller_output;
 mod bar_controller_request;
 mod cancel_creator_scope;
+mod capacity_closeout;
 mod carry_request;
 mod chronological_output;
 mod chronological_public_score;
 mod chronological_request;
-mod event_outcomes;
-mod forced_closeout;
-mod capacity_closeout;
-mod requested_quantity;
 mod command_ingress;
-mod session_checkpoint;
-mod session_bar_input;
-mod owned_execution;
+mod event_outcomes;
 mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
-mod financial_stream;
 mod feedback_session;
-mod financial_observations;
-mod financial_output;
-mod financial_audit_operations;
 mod financial_audit;
-mod financial_audit_request;
 mod financial_audit_account;
 mod financial_audit_carry;
+mod financial_audit_operations;
+mod financial_audit_request;
+mod financial_clock;
+mod financial_controller_work;
+mod financial_observations;
+mod financial_output;
 mod financial_replay;
 mod financial_request;
+mod financial_stream;
 mod financial_transport;
 mod financial_work;
-mod financial_controller_work;
+mod forced_closeout;
 mod intrabar_multi_tp;
 mod intrabar_outcomes;
+mod modeled_restatement;
 mod order_ambiguity;
+mod order_financial_revision;
 mod order_output;
 mod order_request;
+mod owned_execution;
 mod package_scenario_work;
-mod prepared_evaluation;
-mod product_output;
-mod product_fill_revision;
 mod pending_claim_revision;
-mod modeled_restatement;
-mod financial_clock;
-mod order_financial_revision;
+mod prepared_evaluation;
+mod product_fill_revision;
+mod product_output;
 mod product_request;
 #[cfg(feature = "qms-numeric-candidate")]
 mod qms_numeric;
@@ -59,8 +56,11 @@ mod reactive_numeric;
 mod reactive_score;
 #[cfg(test)]
 mod reactive_window_tests;
+mod requested_quantity;
 mod risk_output;
 mod risk_request;
+mod session_bar_input;
+mod session_checkpoint;
 mod session_chronology;
 mod session_physical_work;
 mod session_runtime;
@@ -2137,8 +2137,7 @@ struct SparseTapeOutput {
 }
 
 #[pyclass(frozen, skip_from_py_object)]
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 struct FullStepResultCore {
     #[pyo3(get)]
     equity: f64,
@@ -2354,7 +2353,7 @@ struct NativeIntrabarRequestCore {
 
 #[pymethods]
 impl NativeIntrabarRequestCore {
-    fn requested_quantity_rule_v2(&self)->Option<&'static str> {
+    fn requested_quantity_rule_v2(&self) -> Option<&'static str> {
         self.inner.requested_quantity_rule_v2()
     }
     #[staticmethod]
@@ -5387,10 +5386,15 @@ impl NativeExecutionRequestCore {
 
     fn with_order_ambiguity_capture_v1(&self, limit: &Bound<'_, PyAny>) -> PyResult<Self> {
         let limit = order_ambiguity::capture_limit(limit)?;
-        let inner = self.inner.as_ref().clone()
+        let inner = self
+            .inner
+            .as_ref()
+            .clone()
             .with_order_ambiguity_capture(limit)
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        Ok(Self { inner: Arc::new(inner) })
+        Ok(Self {
+            inner: Arc::new(inner),
+        })
     }
 
     #[getter]
@@ -6194,7 +6198,9 @@ struct NativeExecutionRunnerCore {
 impl NativeExecutionRunnerCore {
     fn take_runner(&mut self) -> PyResult<execution::NativeExecutionRunnerV1> {
         if self.closed {
-            return Err(pyo3::exceptions::PyRuntimeError::new_err("native execution runner is closed"));
+            return Err(pyo3::exceptions::PyRuntimeError::new_err(
+                "native execution runner is closed",
+            ));
         }
         self.runner.take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
@@ -6232,7 +6238,8 @@ impl NativeExecutionRunnerCore {
         let runner = self.runner.as_ref().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
         })?;
-        runner.order_ambiguity_snapshot()
+        runner
+            .order_ambiguity_snapshot()
             .map_err(pyo3::exceptions::PyValueError::new_err)?
             .map(|snapshot| order_ambiguity::emit(py, &snapshot))
             .transpose()
@@ -8081,22 +8088,47 @@ impl FullReactiveSessionCore {
     #[classmethod]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared_window_v1(
-        _cls: &Bound<'_, PyType>, py: Python<'_>, prepared: Py<FullPreparedMarketCore>,
-        start: &Bound<'_, PyAny>, end: &Bound<'_, PyAny>, contract_sizes: PyReadonlyArray1<'_, f64>,
-        leverages: PyReadonlyArray1<'_, f64>, fee_rates: PyReadonlyArray1<'_, f64>,
-        initial_capital: f64, maintenance_ratio: f64, slippage_rate: f64, use_funding: bool,
+        _cls: &Bound<'_, PyType>,
+        py: Python<'_>,
+        prepared: Py<FullPreparedMarketCore>,
+        start: &Bound<'_, PyAny>,
+        end: &Bound<'_, PyAny>,
+        contract_sizes: PyReadonlyArray1<'_, f64>,
+        leverages: PyReadonlyArray1<'_, f64>,
+        fee_rates: PyReadonlyArray1<'_, f64>,
+        initial_capital: f64,
+        maintenance_ratio: f64,
+        slippage_rate: f64,
+        use_funding: bool,
     ) -> PyResult<Self> {
         let start = order_ambiguity::window_bar(start)?;
         let end = order_ambiguity::window_bar(end)?;
-        let inner = FullSession::new_window(prepared.borrow(py).inner.clone(), start, end,
-            contract_sizes.as_slice()?.to_vec(), leverages.as_slice()?.to_vec(), fee_rates.as_slice()?.to_vec(),
-            initial_capital, maintenance_ratio, slippage_rate, use_funding)
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let inner = FullSession::new_window(
+            prepared.borrow(py).inner.clone(),
+            start,
+            end,
+            contract_sizes.as_slice()?.to_vec(),
+            leverages.as_slice()?.to_vec(),
+            fee_rates.as_slice()?.to_vec(),
+            initial_capital,
+            maintenance_ratio,
+            slippage_rate,
+            use_funding,
+        )
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(Self::wrap(inner))
     }
 
-    fn begin_bar_inputs_v1(&mut self, maximum_bars: &Bound<'_, PyAny>, maximum_market_cells: &Bound<'_, PyAny>) -> PyResult<()> {
-        session_bar_input::begin(self, order_ambiguity::window_bar(maximum_bars)?, order_ambiguity::window_bar(maximum_market_cells)?)
+    fn begin_bar_inputs_v1(
+        &mut self,
+        maximum_bars: &Bound<'_, PyAny>,
+        maximum_market_cells: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        session_bar_input::begin(
+            self,
+            order_ambiguity::window_bar(maximum_bars)?,
+            order_ambiguity::window_bar(maximum_market_cells)?,
+        )
     }
     fn bar_input_status_v1<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
         session_bar_input::status(self, py)
@@ -8106,23 +8138,54 @@ impl FullReactiveSessionCore {
     }
     #[pyo3(signature=(prepared,opening_ns,path,minimum_notionals,bundle_fingerprint,end,capacity,expected_generation))]
     #[allow(clippy::too_many_arguments)]
-    fn append_bar_inputs_v1(&mut self, py: Python<'_>, prepared: Py<FullPreparedMarketCore>,
-        opening_ns: PyReadonlyArray1<'_, i64>, path: &str, minimum_notionals: PyReadonlyArray1<'_, f64>,
-        bundle_fingerprint: &str, end: &Bound<'_, PyAny>, capacity: Option<PyReadonlyArray1<'_, f64>>, expected_generation: &Bound<'_, PyAny>,
+    fn append_bar_inputs_v1(
+        &mut self,
+        py: Python<'_>,
+        prepared: Py<FullPreparedMarketCore>,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+        end: &Bound<'_, PyAny>,
+        capacity: Option<PyReadonlyArray1<'_, f64>>,
+        expected_generation: &Bound<'_, PyAny>,
     ) -> PyResult<()> {
         let end = order_ambiguity::window_bar(end)?;
         let expected_generation = u64::try_from(order_ambiguity::window_bar(expected_generation)?)
-            .map_err(|_|pyo3::exceptions::PyValueError::new_err("bar input generation exceeds u64"))?;
-        session_bar_input::append(self, py, prepared, opening_ns, path, minimum_notionals,
-            bundle_fingerprint, end, capacity, expected_generation)
+            .map_err(|_| {
+                pyo3::exceptions::PyValueError::new_err("bar input generation exceeds u64")
+            })?;
+        session_bar_input::append(
+            self,
+            py,
+            prepared,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+            end,
+            capacity,
+            expected_generation,
+        )
     }
     fn finalize_bar_inputs_v1(&mut self) -> PyResult<()> {
         session_bar_input::finalize(self)
     }
-    fn bar_input_checkpoint_v1<'py>(&self, py: Python<'py>, caller_schema: String, caller_state: &[u8]) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+    fn bar_input_checkpoint_v1<'py>(
+        &self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
         session_bar_input::export(self, py, caller_schema, caller_state)
     }
-    fn restore_bar_input_checkpoint_v1<'py>(&mut self, py: Python<'py>, checkpoint: &[u8], expected_sha256: &[u8], caller_schema: &str) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+    fn restore_bar_input_checkpoint_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        expected_sha256: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
         session_bar_input::restore(self, py, checkpoint, expected_sha256, caller_schema)
     }
 
@@ -8156,15 +8219,28 @@ impl FullReactiveSessionCore {
         )
     }
 
-    fn set_close_ingress_ohlc_v1(&mut self,opening_ns:PyReadonlyArray1<'_,i64>,path:&str,
-        minimum_notionals:PyReadonlyArray1<'_,f64>,bundle_fingerprint:&str)->PyResult<()> {
+    fn set_close_ingress_ohlc_v1(
+        &mut self,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+    ) -> PyResult<()> {
         session_bar_input::require_unarmed(self)?;
-        session_chronology::configure_close(self,opening_ns,path,minimum_notionals,bundle_fingerprint)
+        session_chronology::configure_close(
+            self,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+        )
     }
 
     fn set_forced_closeout_v1(&mut self, additional_fee_rate: f64) -> PyResult<()> {
         session_bar_input::require_unarmed(self)?;
-        self.inner.set_forced_closeout_v1(additional_fee_rate).map_err(pyo3::exceptions::PyValueError::new_err)
+        self.inner
+            .set_forced_closeout_v1(additional_fee_rate)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     fn forced_closeout_witness_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
@@ -8173,45 +8249,69 @@ impl FullReactiveSessionCore {
 
     fn set_capacity_closeout_v2(&mut self, additional_fee_rate: f64) -> PyResult<()> {
         session_bar_input::require_unarmed(self)?;
-        self.inner.set_capacity_closeout_v2(additional_fee_rate).map_err(pyo3::exceptions::PyValueError::new_err)
+        self.inner
+            .set_capacity_closeout_v2(additional_fee_rate)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     fn capacity_closeout_witness_v2(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
         capacity_closeout::witness(self, py)
     }
 
-    fn command_ingress_witness_v1(&self, py:Python<'_>)->PyResult<Py<PyDict>> {
-        command_ingress::snapshot(self,py)
+    fn command_ingress_witness_v1(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        command_ingress::snapshot(self, py)
     }
 
-    fn durable_checkpoint_v1<'py>(&self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,pyo3::types::PyBytes>> {
-        session_checkpoint::export(self,py,caller_schema,caller_state)
+    fn durable_checkpoint_v1<'py>(
+        &self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_checkpoint::export(self, py, caller_schema, caller_state)
     }
 
-    fn restore_durable_checkpoint_v1<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],caller_schema:&str)->PyResult<Bound<'py,pyo3::types::PyBytes>> {
-        session_checkpoint::restore(self,py,checkpoint,caller_schema)
+    fn restore_durable_checkpoint_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_checkpoint::restore(self, py, checkpoint, caller_schema)
     }
 
     #[pyo3(signature=(steps,minima,capacity,retain,limit,fingerprint))]
     #[allow(clippy::too_many_arguments)]
-    fn set_owned_execution_v1(&mut self,steps:PyReadonlyArray1<'_,f64>,minima:PyReadonlyArray1<'_,f64>,
-        capacity:Option<PyReadonlyArray1<'_,f64>>,retain:bool,limit:usize,fingerprint:&str)->PyResult<()> {
+    fn set_owned_execution_v1(
+        &mut self,
+        steps: PyReadonlyArray1<'_, f64>,
+        minima: PyReadonlyArray1<'_, f64>,
+        capacity: Option<PyReadonlyArray1<'_, f64>>,
+        retain: bool,
+        limit: usize,
+        fingerprint: &str,
+    ) -> PyResult<()> {
         session_bar_input::require_unarmed(self)?;
-        owned_execution::configure(self,steps,minima,capacity,retain,limit,fingerprint)
+        owned_execution::configure(self, steps, minima, capacity, retain, limit, fingerprint)
     }
 
-    fn register_owned_commands_v1(&mut self,owners:usize,codes:PyReadonlyArray2<'_,i64>,
-        values:PyReadonlyArray2<'_,f64>,fingerprint:&str)->PyResult<()> {
-        owned_execution::register(self,owners,codes,values,fingerprint)
+    fn register_owned_commands_v1(
+        &mut self,
+        owners: usize,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        fingerprint: &str,
+    ) -> PyResult<()> {
+        owned_execution::register(self, owners, codes, values, fingerprint)
     }
 
     #[pyo3(signature=(details=false))]
-    fn owned_execution_snapshot_v1(&self,py:Python<'_>,details:bool)->PyResult<Py<PyDict>> {
-        owned_execution::snapshot(self,py,details)
+    fn owned_execution_snapshot_v1(&self, py: Python<'_>, details: bool) -> PyResult<Py<PyDict>> {
+        owned_execution::snapshot(self, py, details)
     }
 
-    fn owned_execution_binding_v1<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
-        owned_execution::binding(self,py)
+    fn owned_execution_binding_v1<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        owned_execution::binding(self, py)
     }
 
     #[pyo3(signature=(bar,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
@@ -8290,10 +8390,13 @@ impl FullReactiveSessionCore {
         end: &Bound<'_, PyAny>,
     ) -> PyResult<()> {
         session_bar_input::require_unarmed(self)?;
-        self.inner.set_order_ambiguity_capture_window(
-            order_ambiguity::capture_limit(limit)?,
-            order_ambiguity::window_bar(start)?, order_ambiguity::window_bar(end)?,
-        ).map_err(pyo3::exceptions::PyValueError::new_err)
+        self.inner
+            .set_order_ambiguity_capture_window(
+                order_ambiguity::capture_limit(limit)?,
+                order_ambiguity::window_bar(start)?,
+                order_ambiguity::window_bar(end)?,
+            )
+            .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
@@ -10527,16 +10630,46 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         session_chronology::event_chronology_descriptor_v1,
         module
     )?)?;
-    module.add_function(wrap_pyfunction!(session_chronology::event_close_ingress_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(owned_execution::owned_execution_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(forced_closeout::event_forced_closeout_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(capacity_closeout::event_capacity_closeout_descriptor_v2,module)?)?;
-    module.add_function(wrap_pyfunction!(requested_quantity::event_requested_quantity_descriptor_v2,module)?)?;
-    module.add_function(wrap_pyfunction!(requested_quantity::event_quantity_amendment_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(command_ingress::event_command_ingress_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(session_checkpoint::event_session_checkpoint_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(session_bar_input::event_bar_input_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(session_bar_input::inspect_bar_input_checkpoint_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(
+        session_chronology::event_close_ingress_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        owned_execution::owned_execution_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        forced_closeout::event_forced_closeout_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        capacity_closeout::event_capacity_closeout_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        requested_quantity::event_requested_quantity_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        requested_quantity::event_quantity_amendment_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        command_ingress::event_command_ingress_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_checkpoint::event_session_checkpoint_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_bar_input::event_bar_input_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_bar_input::inspect_bar_input_checkpoint_v1,
+        module
+    )?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(
         financial_replay::run_financial_account_v1,
@@ -10546,13 +10679,34 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         financial_transport::q121_boundary_descriptor,
         module
     )?)?;
-    module.add_function(wrap_pyfunction!(product_fill_revision::financial_product_fill_revision_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(pending_claim_revision::financial_product_claim_revision_descriptor_v2,module)?)?;
-    module.add_function(wrap_pyfunction!(modeled_restatement::financial_product_model_restatement_descriptor_v3,module)?)?;
-    module.add_function(wrap_pyfunction!(financial_clock::financial_actual_clock_descriptor_v2,module)?)?;
-    module.add_function(wrap_pyfunction!(financial_clock::financial_action_receipt_descriptor_v1,module)?)?;
-    module.add_function(wrap_pyfunction!(financial_stream::financial_input_stream_descriptor_v2,module)?)?;
-    module.add_function(wrap_pyfunction!(order_financial_revision::order_financial_correction_authority_descriptor_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(
+        product_fill_revision::financial_product_fill_revision_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        pending_claim_revision::financial_product_claim_revision_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        modeled_restatement::financial_product_model_restatement_descriptor_v3,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_clock::financial_actual_clock_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_clock::financial_action_receipt_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_stream::financial_input_stream_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        order_financial_revision::order_financial_correction_authority_descriptor_v1,
+        module
+    )?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     module.add_class::<financial_controller_work::FinancialBarControllerWorkCoreV1>()?;

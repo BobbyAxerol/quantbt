@@ -4,8 +4,7 @@ use crate::{
     orders::{algorithms_v1::TriggerSourceV1, execution_v1::*},
 };
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CloseAllStateV1 {
     pub(crate) output: CloseAllOutputV1,
 }

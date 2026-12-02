@@ -26,7 +26,12 @@ impl CarrySessionV1 {
                 fixing,
                 pending,
             }
-            | A::ExpiryRetireOrdersV1 { account, instrument, fixing, pending }
+            | A::ExpiryRetireOrdersV1 {
+                account,
+                instrument,
+                fixing,
+                pending,
+            }
             | A::Terminate {
                 account,
                 instrument,
@@ -91,7 +96,8 @@ impl CarrySessionV1 {
                     .get(&(*account, *instrument))
                     .copied()
                     .unwrap_or_default();
-                let count = payoff::settlement_count(d, &p, pos, f.value, close, self.spec(p.settlement)?)?;
+                let count =
+                    payoff::settlement_count(d, &p, pos, f.value, close, self.spec(p.settlement)?)?;
                 let price = decimal_float(f.value)?;
                 ops.push(Self::operation(
                     event,
@@ -201,8 +207,13 @@ impl CarrySessionV1 {
                 let claim = state.products.claims.get_mut(settlement).ok_or(
                     FinancialErrorV1::InvalidInput("unknown corrected settlement"),
                 )?;
-                if event.revision <= claim.revision || claim.remaining != 0
-                    || self.account().product_claim_total_revision_v3(*settlement).is_some() {
+                if event.revision <= claim.revision
+                    || claim.remaining != 0
+                    || self
+                        .account()
+                        .product_claim_total_revision_v3(*settlement)
+                        .is_some()
+                {
                     return Err(FinancialErrorV1::UnsupportedCorrection);
                 }
                 ops.push(Self::operation(
@@ -225,7 +236,10 @@ impl CarrySessionV1 {
                 row.amount = *count;
                 row.fixing = *settlement;
             }
-            A::ClaimRevisionV2 { settlement, revised_total } => {
+            A::ClaimRevisionV2 {
+                settlement,
+                revised_total,
+            } => {
                 self.revise_product_claim_v2(event, *settlement, *revised_total, state, ops, row)?;
             }
             _ => return Err(FinancialErrorV1::InvalidInput("product lifecycle action")),

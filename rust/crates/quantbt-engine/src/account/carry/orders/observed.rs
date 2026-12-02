@@ -17,8 +17,14 @@ impl CarrySessionV1 {
         admission: ReportAdmissionV1,
         operation: Option<&FinancialOperationV1>,
     ) -> FinancialResult<()> {
-        if self.order_execution.as_ref().is_some_and(|state| state.business_plan.is_some()) {
-            return Err(FinancialErrorV1::InvalidInput("recorded reports cannot mix with declared business responses"));
+        if self
+            .order_execution
+            .as_ref()
+            .is_some_and(|state| state.business_plan.is_some())
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded reports cannot mix with declared business responses",
+            ));
         }
         if self.order_execution.as_ref().is_some_and(|state| {
             !state.fee_rules.is_empty() || state.definition_history.len() != state.bindings.len()
@@ -56,7 +62,9 @@ impl CarrySessionV1 {
             ));
         }
         if admission == ReportAdmissionV1::CumulativeConfirmation {
-            return Err(FinancialErrorV1::InvalidInput("source cannot assign cumulative confirmation authority"));
+            return Err(FinancialErrorV1::InvalidInput(
+                "source cannot assign cumulative confirmation authority",
+            ));
         }
         let mut native_report = *report;
         let ordinal_source = admission.correction_target().unwrap_or(report.id);
@@ -70,10 +78,12 @@ impl CarrySessionV1 {
             None if event.economic_at == event.available_at => Some(self.order_ordinal()?),
             None => None,
         };
-        let admission = if admission == ReportAdmissionV1::Original && operation.is_none()
-            && previous.map_or_else(|| old.lifecycle.confirms_cumulative_total(&native_report),
-                |row| row.admission == ReportAdmissionV1::CumulativeConfirmation)
-        {
+        let admission = if admission == ReportAdmissionV1::Original
+            && operation.is_none()
+            && previous.map_or_else(
+                || old.lifecycle.confirms_cumulative_total(&native_report),
+                |row| row.admission == ReportAdmissionV1::CumulativeConfirmation,
+            ) {
             ReportAdmissionV1::CumulativeConfirmation
         } else {
             validate_recorded_revision_frontier(&old, &native_report)?;
@@ -122,15 +132,21 @@ impl CarrySessionV1 {
                 OrderInstrumentKindV1::Position { instrument }
                     if old.place.reduce_only
                         && self.account.plan.instruments[instrument.0 as usize].product
-                            == FinancialProductV1::Linear => Some(instrument),
-                _ => return Err(FinancialErrorV1::InvalidInput(
-                    "working-order correction requires qualified reserve/action reconciliation",
-                )),
+                            == FinancialProductV1::Linear =>
+                {
+                    Some(instrument)
+                }
+                _ => {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "working-order correction requires qualified reserve/action reconciliation",
+                    ));
+                }
             }
         } else {
             None
         };
-        let spot_reduction = working_correction && old.place.reduce_only && linear_reduction.is_none();
+        let spot_reduction =
+            working_correction && old.place.reduce_only && linear_reduction.is_none();
         next.actual_fill_lots = old
             .actual_fill_lots
             .checked_add(delta)
@@ -155,8 +171,16 @@ impl CarrySessionV1 {
             self.preflight_order_install(1, 0)?;
             self.preflight_order_report(event.event_id, &public)?;
             self.install_order(handle, next)?;
-            self.order_execution.as_mut().expect("order owner").execution_operations.insert(key, None);
-            return self.publish_order_report(event.event_id, public, super::emission::empty_effects());
+            self.order_execution
+                .as_mut()
+                .expect("order owner")
+                .execution_operations
+                .insert(key, None);
+            return self.publish_order_report(
+                event.event_id,
+                public,
+                super::emission::empty_effects(),
+            );
         }
         let mut operations = Vec::new();
         let mut link = None;
@@ -180,8 +204,16 @@ impl CarrySessionV1 {
         let mut packet =
             self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
         let held = if working_correction {
-            let reservation = old.reservation_id.map(|id| self.account.state().reservations.get(&id)
-                .ok_or(FinancialErrorV1::InvalidReservation)).transpose()?;
+            let reservation = old
+                .reservation_id
+                .map(|id| {
+                    self.account
+                        .state()
+                        .reservations
+                        .get(&id)
+                        .ok_or(FinancialErrorV1::InvalidReservation)
+                })
+                .transpose()?;
             if reservation.is_none() && linear_reduction.is_none() {
                 return Err(FinancialErrorV1::InvalidReservation);
             }
@@ -189,21 +221,25 @@ impl CarrySessionV1 {
         } else {
             None
         };
-        let projected_hold = held.map(|row| packet.preview.projected_reservation(&self.account, row.id))
-            .transpose()?.flatten();
+        let projected_hold = held
+            .map(|row| packet.preview.projected_reservation(&self.account, row.id))
+            .transpose()?
+            .flatten();
         // Restating an older price or fee can change a token even when the
         // final fill quantity is constant. Recheck the current obligation.
-        let resize_reserve = working_correction
-            && (delta != 0 || held != projected_hold.as_ref() || held.is_none());
+        let resize_reserve =
+            working_correction && (delta != 0 || held != projected_hold.as_ref() || held.is_none());
         if (resize_reserve || linear_reduction.is_some())
             && self.order_execution.as_ref().is_some_and(|state| {
-                let recorded_risk = linear_reduction.is_some() && state.risk_observations
-                    == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
+                let recorded_risk = linear_reduction.is_some()
+                    && state.risk_observations
+                        == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
                 state.liquidity.is_some()
                     || !state.algorithms.is_empty()
                     || !state.packages.is_empty()
                     || (spot_reduction && !state.close_all.is_empty())
-                    || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
+                    || (!recorded_risk
+                        && (state.risk.is_some() || state.risk_observations.is_some()))
             })
         {
             return Err(FinancialErrorV1::InvalidInput(
@@ -217,7 +253,10 @@ impl CarrySessionV1 {
         if let Some(instrument) = linear_reduction {
             let key = (old.place.account, instrument);
             let effects = packet.preview.effects(&self.account)?;
-            let position = effects.positions.iter().find(|effect| effect.key == key)
+            let position = effects
+                .positions
+                .iter()
+                .find(|effect| effect.key == key)
                 .map(|effect| effect.after)
                 .or_else(|| self.account.state().positions.get(&key).copied())
                 .unwrap_or_default();
@@ -238,7 +277,9 @@ impl CarrySessionV1 {
             };
             if let Some(projected) = projected_hold {
                 operations.push(self.order_operation(
-                    generated, &boundary, FinancialOperationKindV1::Release { id: projected.id },
+                    generated,
+                    &boundary,
+                    FinancialOperationKindV1::Release { id: projected.id },
                 )?);
                 generated += 1;
             }
@@ -246,7 +287,9 @@ impl CarrySessionV1 {
                 vec![]
             } else if spot_reduction {
                 self.order_required_resources_after_spot_reduction_correction(
-                    &next, &boundary, &operations[0],
+                    &next,
+                    &boundary,
+                    &operations[0],
                 )?
             } else if linear_reduction.is_some() {
                 self.order_required_resources_after(&next, &boundary, &operations[..1])?
@@ -263,7 +306,9 @@ impl CarrySessionV1 {
                     remaining,
                 };
                 let mut op = self.order_operation(
-                    generated, &boundary, FinancialOperationKindV1::Reserve(reserve),
+                    generated,
+                    &boundary,
+                    FinancialOperationKindV1::Reserve(reserve),
                 )?;
                 let FinancialOperationKindV1::Reserve(reservation) = &mut op.kind else {
                     unreachable!("reserve operation variant")
@@ -276,18 +321,25 @@ impl CarrySessionV1 {
             // A hold change must satisfy model spendability. When an ordinary
             // correction still requires zero resources, retain its fact preview.
             if generated != 0 || held.is_some() {
-                if self.modeled_correction_authority_v3(&operations[0])?.is_some() {
-                    packet.preview = self.account.extend_modeled_order_reservations_v3(
-                        packet.preview, &operations[1..],
-                    )?;
+                if self
+                    .modeled_correction_authority_v3(&operations[0])?
+                    .is_some()
+                {
+                    packet.preview = self
+                        .account
+                        .extend_modeled_order_reservations_v3(packet.preview, &operations[1..])?;
                 } else {
-                    packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+                    packet = self.prepare_order_financial(
+                        &operations,
+                        FinancialAdmissionV1::ModelProposal,
+                    )?;
                 }
             }
         }
         if correction {
             super::reports::validate_effect_account(
-                &public, &packet.preview.effects(&self.account)?,
+                &public,
+                &packet.preview.effects(&self.account)?,
             )?;
         }
         self.preflight_order_install(1, generated as usize)?;
@@ -312,7 +364,12 @@ impl CarrySessionV1 {
     }
 
     fn recorded_financial_link(&self, key: (u64, u64)) -> Option<(u64, u64)> {
-        self.order_execution.as_ref()?.execution_operations.get(&key).copied().flatten()
+        self.order_execution
+            .as_ref()?
+            .execution_operations
+            .get(&key)
+            .copied()
+            .flatten()
             .or_else(|| self.imported_correction()?.links.get(&key).copied())
     }
 

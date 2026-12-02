@@ -6,12 +6,18 @@ use std::sync::Arc;
 impl LiquidityStateV1 {
     /// Price-rule activation invalidates matching without erasing source facts.
     pub(crate) fn invalidate_symbol_at(&mut self, symbol: u32, at: i64) -> FinancialResult<()> {
-        let Some(book) = self.symbols.get_mut(&symbol) else { return Ok(()); };
+        let Some(book) = self.symbols.get_mut(&symbol) else {
+            return Ok(());
+        };
         if at < book.known_at {
             return invalid("liquidity query precedes current source frontier");
         }
         if book.valid {
-            let gaps = self.counters.gaps.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            let gaps = self
+                .counters
+                .gaps
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
             increment(&mut self.generation, 1)?;
             self.counters.gaps = gaps;
         }
@@ -60,7 +66,11 @@ impl LiquidityStateV1 {
         &mut self,
         event: &LiquidityBookEventV1,
         known_at: i64,
-        apply_new: impl FnOnce(&mut Self, &LiquidityBookEventV1, i64) -> FinancialResult<LiquidityApplyV1>,
+        apply_new: impl FnOnce(
+            &mut Self,
+            &LiquidityBookEventV1,
+            i64,
+        ) -> FinancialResult<LiquidityApplyV1>,
     ) -> FinancialResult<LiquidityApplyV1> {
         let key = (event.symbol, event.epoch, event.sequence);
         if let Some(previous) = self.identities.get(&key) {

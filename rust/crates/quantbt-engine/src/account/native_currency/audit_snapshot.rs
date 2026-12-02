@@ -462,8 +462,11 @@ impl FinancialAccountV1 {
                     instrument,
                     ..
                 }
-                | FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. }
-                    => posting.key == (account, instrument),
+                | FinancialOperationKindV1::ModeledSettlementRevisionV3 {
+                    account,
+                    instrument,
+                    ..
+                } => posting.key == (account, instrument),
                 FinancialOperationKindV1::Correction { .. } => true,
                 _ => false,
             };
@@ -498,7 +501,11 @@ impl FinancialAccountV1 {
                 instrument,
                 ..
             }
-            | FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. } = operation.kind
+            | FinancialOperationKindV1::ModeledSettlementRevisionV3 {
+                account,
+                instrument,
+                ..
+            } = operation.kind
                 && !position_members.contains_key(&(operation.operation_id, (account, instrument)))
             {
                 return Err(inconsistent_history());

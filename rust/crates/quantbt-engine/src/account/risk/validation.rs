@@ -19,8 +19,13 @@ pub fn validate_risk_request_v1(
         return Err(FinancialErrorV1::Capacity);
     }
     validate_frame(account, &request.frame)?;
-    if request.profiles.iter().any(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
-        && (!request.scenarios.is_empty() || request.planner.is_some() || !request.factor_bands.is_empty())
+    if request
+        .profiles
+        .iter()
+        .any(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
+        && (!request.scenarios.is_empty()
+            || request.planner.is_some()
+            || !request.factor_bands.is_empty())
     {
         return invalid("cross gross margin has no scenario, factor or recovery planner authority");
     }
@@ -61,8 +66,10 @@ pub fn validate_risk_request_v1(
         }
         let p = &profile.margin;
         if let RiskMethodV1::TieredGross(schedule) = &profile.method {
-            if p.maintenance_rate != 0.0 || p.maintenance_addon != 0.0
-                || !request.scenarios.is_empty() || request.planner.is_some()
+            if p.maintenance_rate != 0.0
+                || p.maintenance_addon != 0.0
+                || !request.scenarios.is_empty()
+                || request.planner.is_some()
                 || !request.factor_bands.is_empty()
             {
                 return invalid("tiered maintenance requires an unambiguous gross profile");

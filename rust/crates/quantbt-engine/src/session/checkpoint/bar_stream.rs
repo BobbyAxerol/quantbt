@@ -245,9 +245,7 @@ impl FullSession {
         let staged_audit_end = self
             .order_ambiguity
             .as_ref()
-            .map(|archive| {
-                archive.prepare_stream_end(self.n_bars(), data.range.1 - data.range.0)
-            })
+            .map(|archive| archive.prepare_stream_end(self.n_bars(), data.range.1 - data.range.0))
             .transpose()
             .map_err(invalid)?;
         let owner = fresh_owner(Some(stream.owner)).map_err(invalid)?;

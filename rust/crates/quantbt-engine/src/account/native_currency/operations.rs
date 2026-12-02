@@ -7,14 +7,24 @@ use std::collections::{BTreeMap, BTreeSet};
 
 impl FinancialOperationV1 {
     pub(crate) fn spot_reduction_debit(&self) -> Option<(BalanceKeyV1, i128)> {
-        let FinancialOperationKindV1::SpotFill { account, base, base_count, .. } = self.kind else {
+        let FinancialOperationKindV1::SpotFill {
+            account,
+            base,
+            base_count,
+            ..
+        } = self.kind
+        else {
             return None;
         };
         if base_count >= 0 {
             return None;
         }
-        let fees = self.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
-            .map(|fee| i128::from(fee.count)).sum::<i128>();
+        let fees = self
+            .fees
+            .iter()
+            .filter(|fee| fee.currency == base && fee.count > 0)
+            .map(|fee| i128::from(fee.count))
+            .sum::<i128>();
         Some(((account, base), fees - i128::from(base_count)))
     }
 }
@@ -132,30 +142,74 @@ impl FinancialAccountV1 {
                     output_credit.insert(amount.currency, amount.count);
                 }
             }
-            K::InventoryTransform { account, currency, available_delta, locked_delta } => {
+            K::InventoryTransform {
+                account,
+                currency,
+                available_delta,
+                locked_delta,
+            } => {
                 self.validate_key((*account, *currency))?;
-                journal.change(self, op, (*account, *currency), B::Available, *available_delta)?;
+                journal.change(
+                    self,
+                    op,
+                    (*account, *currency),
+                    B::Available,
+                    *available_delta,
+                )?;
                 journal.change(self, op, (*account, *currency), B::Locked, *locked_delta)?;
-                if journal.balance(self, (*account,*currency)).available < 0 {
-                    if mode==FinancialAdmissionV1::ModelProposal {return Err(FinancialErrorV1::InsufficientSpendable);}
-                    journal.discrepancies.push(FinancialDiscrepancyV1::CurrencyShortfall((*account,*currency)));
+                if journal.balance(self, (*account, *currency)).available < 0 {
+                    if mode == FinancialAdmissionV1::ModelProposal {
+                        return Err(FinancialErrorV1::InsufficientSpendable);
+                    }
+                    journal
+                        .discrepancies
+                        .push(FinancialDiscrepancyV1::CurrencyShortfall((
+                            *account, *currency,
+                        )));
                 }
-                if *available_delta > 0 { output_credit.insert(*currency, *available_delta); }
+                if *available_delta > 0 {
+                    output_credit.insert(*currency, *available_delta);
+                }
             }
-            K::AssetConversion { account, input, output, from_locked, to_receivable } => {
+            K::AssetConversion {
+                account,
+                input,
+                output,
+                from_locked,
+                to_receivable,
+            } => {
                 self.positive(*account, *input)?;
                 self.positive(*account, *output)?;
                 if input.currency == output.currency {
-                    return Err(FinancialErrorV1::InvalidInput("conversion assets must differ"));
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "conversion assets must differ",
+                    ));
                 }
                 if *from_locked {
-                    journal.change(self, op, (*account, input.currency), B::Locked, negate(input.count)?)?;
+                    journal.change(
+                        self,
+                        op,
+                        (*account, input.currency),
+                        B::Locked,
+                        negate(input.count)?,
+                    )?;
                 } else {
                     self.spend(journal, op, *account, *input, mode, false)?;
                 }
-                journal.change(self, op, (*account, output.currency),
-                    if *to_receivable { B::Receivable } else { B::Available }, output.count)?;
-                if !to_receivable { output_credit.insert(output.currency, output.count); }
+                journal.change(
+                    self,
+                    op,
+                    (*account, output.currency),
+                    if *to_receivable {
+                        B::Receivable
+                    } else {
+                        B::Available
+                    },
+                    output.count,
+                )?;
+                if !to_receivable {
+                    output_credit.insert(output.currency, output.count);
+                }
             }
             K::Capital { from, to, amount } => {
                 if from == to || (from.is_none() && to.is_none()) {
@@ -406,9 +460,13 @@ impl FinancialAccountV1 {
                     });
                 }
             }
-            K::PositionSettlement { payout, pending, .. } => {
-                self.stage_product_settlement(journal,op,mode)?;
-                if !pending && payout.count>0 {output_credit.insert(payout.currency,payout.count);}
+            K::PositionSettlement {
+                payout, pending, ..
+            } => {
+                self.stage_product_settlement(journal, op, mode)?;
+                if !pending && payout.count > 0 {
+                    output_credit.insert(payout.currency, payout.count);
+                }
             }
             K::PendingSettlementRevisionV2 { .. } | K::ModeledSettlementRevisionV3 { .. } => {
                 self.stage_pending_settlement_revision_v2(journal, op)?;
@@ -519,7 +577,9 @@ impl FinancialAccountV1 {
     }
 
     pub(crate) fn spot_reduction_funded(
-        &self, operation: &FinancialOperationV1, reservation_id: Option<u64>,
+        &self,
+        operation: &FinancialOperationV1,
+        reservation_id: Option<u64>,
     ) -> bool {
         let Some((key, debit)) = operation.spot_reduction_debit() else {
             return false;
@@ -697,14 +757,21 @@ impl FinancialAccountV1 {
 }
 
 pub(crate) fn spot_reduction_capacity(
-    balance: NativeBalanceV1, (account, base): BalanceKeyV1,
+    balance: NativeBalanceV1,
+    (account, base): BalanceKeyV1,
     reservation: Option<&FinancialReservationV1>,
 ) -> i128 {
     if balance.available < 0 {
         return 0;
     }
-    let held = reservation.filter(|reservation| reservation.account == account)
-        .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
+    let held = reservation
+        .filter(|reservation| reservation.account == account)
+        .and_then(|reservation| {
+            reservation
+                .remaining
+                .iter()
+                .find(|row| row.currency == base)
+        })
         .map_or(0, |row| row.count);
     let spendable = i128::from(balance.available) + i128::from(held);
     spendable.min(balance.settled_liquid_inventory()).max(0)

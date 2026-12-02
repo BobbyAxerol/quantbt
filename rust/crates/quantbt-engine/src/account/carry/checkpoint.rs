@@ -211,7 +211,9 @@ impl CarrySessionV1 {
         {
             return Err(invalid());
         }
-        let restored = packet.session.fork_durable_continuation_v1(packet.packet_sha256)?;
+        let restored = packet
+            .session
+            .fork_durable_continuation_v1(packet.packet_sha256)?;
         *self = restored;
         Ok(packet.caller)
     }

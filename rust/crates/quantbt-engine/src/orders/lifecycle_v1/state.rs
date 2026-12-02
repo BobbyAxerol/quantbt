@@ -5,8 +5,7 @@ use std::cmp::Ordering;
 
 /// One passive value suitable for the existing arena or specialized storage.
 /// Clone is an in-process checkpoint, not a second execution/account authority.
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct SingleOrderV1 {
     pub(super) order: OrderIdV1,
     pub(super) task: TaskIdV1,
@@ -22,12 +21,24 @@ pub struct SingleOrderV1 {
 
 impl SingleOrderV1 {
     pub(crate) fn validate_checkpoint(&self) -> Result<(), &'static str> {
-        if self.limits.commands==0 || self.limits.accepted_revisions==0 || self.limits.reports==0
-            || self.commands.len()>self.limits.commands || self.revisions.len()>self.limits.accepted_revisions
-            || self.reports.len()>self.limits.reports || self.pending.is_some_and(|i|i>=self.commands.len())
-            || QuantityStateV1::derive(self.quantities.original_total,self.quantities.accepted_total,
-                self.quantities.filled,self.lifecycle).ok()!=Some(self.quantities)
-        { return Err("invalid durable order lifecycle"); }
+        if self.limits.commands == 0
+            || self.limits.accepted_revisions == 0
+            || self.limits.reports == 0
+            || self.commands.len() > self.limits.commands
+            || self.revisions.len() > self.limits.accepted_revisions
+            || self.reports.len() > self.limits.reports
+            || self.pending.is_some_and(|i| i >= self.commands.len())
+            || QuantityStateV1::derive(
+                self.quantities.original_total,
+                self.quantities.accepted_total,
+                self.quantities.filled,
+                self.lifecycle,
+            )
+            .ok()
+                != Some(self.quantities)
+        {
+            return Err("invalid durable order lifecycle");
+        }
         Ok(())
     }
     pub fn new(

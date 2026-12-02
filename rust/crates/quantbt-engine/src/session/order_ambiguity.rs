@@ -6,8 +6,7 @@ use super::FullSession;
 
 pub const ORDER_AMBIGUITY_RECORD_LIMIT_V1: usize = 65_536;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderAmbiguityRecordV1 {
     pub sequence: u64,
     pub command_index: i64,
@@ -57,9 +56,19 @@ impl OrderAmbiguityArchiveV1 {
     }
 
     /// Contiguous owned input extends the capture window, not its row budget.
-    pub(super) fn prepare_stream_end(&self, old_bars: usize, new_bars: usize) -> Result<usize, String> {
-        if self.transaction_start.is_some() || self.start != 0 || self.end != old_bars || new_bars < old_bars {
-            return Err("bar stream order audit must cover its complete admitted window".to_owned());
+    pub(super) fn prepare_stream_end(
+        &self,
+        old_bars: usize,
+        new_bars: usize,
+    ) -> Result<usize, String> {
+        if self.transaction_start.is_some()
+            || self.start != 0
+            || self.end != old_bars
+            || new_bars < old_bars
+        {
+            return Err(
+                "bar stream order audit must cover its complete admitted window".to_owned(),
+            );
         }
         Ok(new_bars)
     }

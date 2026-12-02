@@ -58,7 +58,10 @@ pub(super) fn fee(currency: CurrencyId, basis: OrderFeeBasisV1, rate: &str) -> O
     }
 }
 
-pub(super) fn account(plan: &FinancialPlanV1, balances: &[(CurrencyId, i64)]) -> FinancialAccountV1 {
+pub(super) fn account(
+    plan: &FinancialPlanV1,
+    balances: &[(CurrencyId, i64)],
+) -> FinancialAccountV1 {
     FinancialAccountV1::new(
         Arc::new(plan.clone()),
         FinancialStateV1 {

@@ -247,11 +247,16 @@ fn durable_checkpoint_corruption_truncation_version_and_tail_refuse_without_muta
         );
     }
     // Even a correctly hashed old financial ABI must refuse before mutation.
-    for old_magic in [b"QBTSC001",b"QBTSC002"] {
-        let mut old_abi = bytes.clone();old_abi[..8].copy_from_slice(old_magic);
-        let end=old_abi.len()-32;let hash=crate::checkpoint_codec::digest(&old_abi[..end]);
+    for old_magic in [b"QBTSC001", b"QBTSC002"] {
+        let mut old_abi = bytes.clone();
+        old_abi[..8].copy_from_slice(old_magic);
+        let end = old_abi.len() - 32;
+        let hash = crate::checkpoint_codec::digest(&old_abi[..end]);
         old_abi[end..].copy_from_slice(&hash);
-        assert!(b.restore_durable_session(&old_abi,"history.fixture.v1").is_err());
+        assert!(
+            b.restore_durable_session(&old_abi, "history.fixture.v1")
+                .is_err()
+        );
     }
     let mut tail = bytes;
     tail.push(0);

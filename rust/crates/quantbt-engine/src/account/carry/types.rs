@@ -19,8 +19,7 @@ pub enum OrderFeedbackDeliveryV1 {
     SealedBatch,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RateLawV1 {
     PerPeriod,
     NominalApr,
@@ -40,8 +39,7 @@ impl RateLawV1 {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BorrowTermsV1 {
     pub rate: ExactDecimalV1,
     pub law: RateLawV1,
@@ -54,8 +52,7 @@ pub struct BorrowTermsV1 {
     pub minimum_accrual_count: i64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum CarryActionV1 {
     Order(crate::orders::execution_v1::OrderActionV1),
     Product(crate::account::products::ProductActionV1),
@@ -215,8 +212,7 @@ impl TryFrom<i64> for FxInvalidationReasonV1 {
 }
 
 /// Persistent source authority, including when the numeric FX is absent.
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct FxValidityV1 {
     pub asset: CurrencyId,
     pub event_id: u64,
@@ -229,8 +225,7 @@ pub struct FxValidityV1 {
     pub invalid_reason: Option<FxInvalidationReasonV1>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CarryEventV1 {
     pub event_id: u64,
     pub source_id: u64,
@@ -254,15 +249,13 @@ pub struct CarryBundleV1 {
     pub max_microstep: u32,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BorrowStateV1 {
     pub terms: BorrowTermsV1,
     pub accrued_through: i64,
     pub recalled: bool,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FundingEntitlementV1 {
     pub account: AccountId,
     pub instrument: InstrumentId,
@@ -271,22 +264,19 @@ pub struct FundingEntitlementV1 {
     pub reference: ExactDecimalV1,
     pub paid: bool,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct IncomeClaimV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
     pub remaining: i64,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FundingPaymentStateV1 {
     pub entitlement: u64,
     pub amount: i64,
     pub revision: u32,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RedemptionV1 {
     pub account: AccountId,
     pub asset: CurrencyId,
@@ -301,8 +291,7 @@ pub struct RedemptionV1 {
     pub capacity_remaining: i64,
     pub canceled: bool,
 }
-#[derive(Clone, Debug, Default, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CarryStateV1 {
     pub products: crate::account::products::ProductStateV1,
     pub borrow: BTreeMap<BalanceKeyV1, BorrowStateV1>,
@@ -315,8 +304,7 @@ pub struct CarryStateV1 {
     pub share_ratios: BTreeMap<CurrencyId, (CurrencyId, ExactDecimalV1, i64, u32)>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum CarryDispositionV1 {
     Applied,
     Observation,
@@ -324,8 +312,7 @@ pub enum CarryDispositionV1 {
     Rejected,
     Duplicate,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CarryTraceV1 {
     pub event_id: u64,
     pub economic_at: i64,
@@ -337,8 +324,7 @@ pub struct CarryTraceV1 {
     pub requested_count: i64,
     pub disposition: CarryDispositionV1,
 }
-#[derive(Clone, Debug, Default, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CarryReportV1 {
     pub bar_controller_work: Option<super::BarControllerWorkSnapshotV1>,
     pub command_work: Option<super::SubmittedCommandWorkV1>,

@@ -1,11 +1,11 @@
 //! Product metadata and fixed-state risk share the native financial authority.
-mod lifecycle;
-mod fill_revision;
 mod claim_revision;
-pub mod risk;
-pub mod residual;
-mod settlement;
-mod payoff;
+mod fill_revision;
+mod lifecycle;
 mod modeled_restatement;
+mod payoff;
+pub mod residual;
+pub mod risk;
+mod settlement;
 mod types;
 pub use types::*;

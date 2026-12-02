@@ -63,7 +63,9 @@ pub(super) fn merge(
         // A stream seals the whole authored plan with its root. The native
         // clock applies effects and releases feedback only at their own frontiers.
         let received = signed(&row, "received_at")?;
-        if signed(&row, "effective_at")? < started_at || final_horizon.is_some_and(|end| received > end) {
+        if signed(&row, "effective_at")? < started_at
+            || final_horizon.is_some_and(|end| received > end)
+        {
             return Err(error("business response outside financial horizon"));
         }
         let mut event = external(
@@ -76,7 +78,9 @@ pub(super) fn merge(
         )?;
         event.causes.push(BUSINESS_SETUP_ID);
         if optional_attr(&row, "maintenance_event_id")?.is_some() {
-            event.causes.push(bounded(&row, "maintenance_event_id", 1, SETUP_ID - 1)?);
+            event
+                .causes
+                .push(bounded(&row, "maintenance_event_id", 1, SETUP_ID - 1)?);
         }
         added.push(event);
     }

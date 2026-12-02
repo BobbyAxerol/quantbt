@@ -23,7 +23,9 @@ impl CarrySessionV1 {
                 continue;
             };
             if let CarryActionV1::Order(action) = &event.action {
-                let Some((package_id,quote_id,units))=action.package_atomic_parts() else {continue;};
+                let Some((package_id, quote_id, units)) = action.package_atomic_parts() else {
+                    continue;
+                };
                 output.entry(package_id).or_default().push(PackageMatchV1 {
                     source_event_id: id,
                     quote_id,

@@ -281,12 +281,25 @@ impl FullSession {
         }
         let result = match cancel_scopes {
             Some(scopes) => self.step_with_cancel_creator_scopes_retaining_commit(
-                bar, codes, values, expiry, command_count, output_mask,
-                materialize_rows, buffers, scopes,
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
+                scopes,
             ),
             None => self.step_with_buffers_retaining_commit(
-                bar, codes, values, expiry, command_count, output_mask,
-                materialize_rows, buffers,
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
             ),
         };
         let result = result?;

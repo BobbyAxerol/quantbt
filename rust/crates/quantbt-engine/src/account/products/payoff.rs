@@ -4,8 +4,12 @@ use crate::account::native_currency::*;
 use quantbt_domain::quantity_contract::ExactDecimalV1;
 
 pub(super) fn settlement_count(
-    d: &FinancialInstrumentV1, p: &ProductProfileV1, pos: FinancialPositionV1,
-    fixing: ExactDecimalV1, close: bool, spec: &NativeCurrencySpecV1,
+    d: &FinancialInstrumentV1,
+    p: &ProductProfileV1,
+    pos: FinancialPositionV1,
+    fixing: ExactDecimalV1,
+    close: bool,
+    spec: &NativeCurrencySpecV1,
 ) -> FinancialResult<i64> {
     let quantity = decimal_float(d.quantity_quantum.amount(pos.lots)?)?;
     let m = decimal_float(d.multiplier)?;

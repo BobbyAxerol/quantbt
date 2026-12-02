@@ -1,7 +1,6 @@
 use crate::orders::bar_controller_v1::*;
 
-#[derive(Clone, Debug)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(super) struct OpenState {
     pub input: BarOpenV1,
     pub at: i64,
@@ -13,8 +12,7 @@ pub(super) struct OpenState {
     pub range_finished: bool,
 }
 
-#[derive(Clone, Debug)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(super) struct Pending {
     pub id: u64,
     pub at: i64,
@@ -28,8 +26,7 @@ pub(super) struct Pending {
     pub ambiguous: bool,
 }
 
-#[derive(Clone, Debug)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(in crate::account::carry) struct BarControllerStateV1 {
     pub config: BarControllerConfigV1,
     pub id_limit: u64,
@@ -45,6 +42,8 @@ pub(in crate::account::carry) struct BarControllerStateV1 {
 
 impl BarControllerStateV1 {
     pub fn audit_limit(&self) -> usize {
-        self.audit_budget.as_ref().map_or(BAR_AUDIT_LIMIT_V1, |budget| budget.maximum_rows)
+        self.audit_budget
+            .as_ref()
+            .map_or(BAR_AUDIT_LIMIT_V1, |budget| budget.maximum_rows)
     }
 }

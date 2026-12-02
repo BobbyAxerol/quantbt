@@ -55,7 +55,11 @@ impl DriverState {
             chronology_last_batch: owner.chronology_last_batch.clone(),
         }
     }
-    pub(crate) fn validate(&self, owner: &FullReactiveSessionCore, schema: &str) -> Result<(), String> {
+    pub(crate) fn validate(
+        &self,
+        owner: &FullReactiveSessionCore,
+        schema: &str,
+    ) -> Result<(), String> {
         self.validate_driver_scalars()?;
         CallerStateV1::new(self.user.schema().to_owned(), self.user.bytes().to_vec())?;
         if self.user.schema() != schema
@@ -96,75 +100,178 @@ impl DriverState {
     }
 
     pub(crate) fn validate_driver_scalars(&self) -> Result<(), String> {
-        if [self.total_fee, self.total_turnover, self.total_funding].iter().any(|v|!v.is_finite())
-            || self.total_fee < 0.0 || self.total_turnover < 0.0 || self.total_rejected < 0 || self.total_canceled < 0
-            || self.last_positions.iter().any(|v|!v.is_finite()) {
+        if [self.total_fee, self.total_turnover, self.total_funding]
+            .iter()
+            .any(|v| !v.is_finite())
+            || self.total_fee < 0.0
+            || self.total_turnover < 0.0
+            || self.total_rejected < 0
+            || self.total_canceled < 0
+            || self.last_positions.iter().any(|v| !v.is_finite())
+        {
             return Err("native driver has invalid aggregate scalar values".into());
         }
         if let Some(base) = &self.chronology_last_base {
-            if [base.equity, base.fee, base.turnover, base.funding, base.initial_margin, base.maintenance_margin,
-                base.total_fee, base.total_turnover, base.total_funding].iter().any(|v|!v.is_finite())
-                || [base.fee, base.turnover, base.initial_margin, base.maintenance_margin, base.total_fee, base.total_turnover]
-                    .iter().any(|v|*v < 0.0)
-                || [base.fill_count, base.event_count, base.rejected_count, base.canceled_count, base.total_rejected, base.total_canceled]
-                    .iter().any(|v|*v < 0)
-                || base.total_rejected < base.rejected_count || base.total_canceled < base.canceled_count
-                || u64::try_from(base.fill_count).ok().and_then(|v|base.fill_begin.checked_add(v)) != Some(base.fill_end)
-                || u64::try_from(base.event_count).ok().and_then(|v|base.event_begin.checked_add(v)) != Some(base.event_end)
-                || base.order_delta_begin > base.order_delta_end || base.position_delta_begin > base.position_delta_end
-                || base.positions.as_ref().is_some_and(|v|v.iter().any(|v|!v.is_finite())) {
-                return Err("native driver has nonfinite, negative or inconsistent step scalars".into());
+            if [
+                base.equity,
+                base.fee,
+                base.turnover,
+                base.funding,
+                base.initial_margin,
+                base.maintenance_margin,
+                base.total_fee,
+                base.total_turnover,
+                base.total_funding,
+            ]
+            .iter()
+            .any(|v| !v.is_finite())
+                || [
+                    base.fee,
+                    base.turnover,
+                    base.initial_margin,
+                    base.maintenance_margin,
+                    base.total_fee,
+                    base.total_turnover,
+                ]
+                .iter()
+                .any(|v| *v < 0.0)
+                || [
+                    base.fill_count,
+                    base.event_count,
+                    base.rejected_count,
+                    base.canceled_count,
+                    base.total_rejected,
+                    base.total_canceled,
+                ]
+                .iter()
+                .any(|v| *v < 0)
+                || base.total_rejected < base.rejected_count
+                || base.total_canceled < base.canceled_count
+                || u64::try_from(base.fill_count)
+                    .ok()
+                    .and_then(|v| base.fill_begin.checked_add(v))
+                    != Some(base.fill_end)
+                || u64::try_from(base.event_count)
+                    .ok()
+                    .and_then(|v| base.event_begin.checked_add(v))
+                    != Some(base.event_end)
+                || base.order_delta_begin > base.order_delta_end
+                || base.position_delta_begin > base.position_delta_end
+                || base
+                    .positions
+                    .as_ref()
+                    .is_some_and(|v| v.iter().any(|v| !v.is_finite()))
+            {
+                return Err(
+                    "native driver has nonfinite, negative or inconsistent step scalars".into(),
+                );
             }
         }
         Ok(())
     }
 
-    pub(crate) fn validate_bar_projection(&self, owner: &FullReactiveSessionCore, checkpoint: &quantbt_engine::BarStreamCheckpointV1) -> Result<(), String> {
+    pub(crate) fn validate_bar_projection(
+        &self,
+        owner: &FullReactiveSessionCore,
+        checkpoint: &quantbt_engine::BarStreamCheckpointV1,
+    ) -> Result<(), String> {
         self.validate(owner, crate::session_bar_input::EMPTY_CALLER)?;
-        let (equity, positions, liquidated, liquidation_bar, liquidation_reason) = checkpoint.account_values();
+        let (equity, positions, liquidated, liquidation_bar, liquidation_reason) =
+            checkpoint.account_values();
         if !self.user.bytes().is_empty()
-            || self.last_positions.iter().map(|v|v.to_bits()).ne(positions.iter().map(|v|v.to_bits()))
+            || self
+                .last_positions
+                .iter()
+                .map(|v| v.to_bits())
+                .ne(positions.iter().map(|v| v.to_bits()))
             || checkpoint.cumulative_work().original_nonzero_fills != Some(self.fill_cursor)
         {
             return Err("bar driver projection/account identity mismatch".into());
         }
         let empty = |value: &full::StepBuffers| -> Result<bool, String> {
             use quantbt_engine::account::carry::encode_financial_owner_metadata_v2 as encode;
-            Ok(encode(value).map_err(|e|e.to_string())? == encode(&full::StepBuffers::default()).map_err(|e|e.to_string())?)
+            Ok(encode(value).map_err(|e| e.to_string())?
+                == encode(&full::StepBuffers::default()).map_err(|e| e.to_string())?)
         };
-        if checkpoint.committed_bar().is_none() && (!empty(&self.chronology_buffers)?
-            || !self.chronology_last_records.is_empty() || self.chronology_last_order_views.is_some()
-            || self.chronology_last_order_journal.is_some() || self.chronology_last_batch.is_some()) {
+        if checkpoint.committed_bar().is_none()
+            && (!empty(&self.chronology_buffers)?
+                || !self.chronology_last_records.is_empty()
+                || self.chronology_last_order_views.is_some()
+                || self.chronology_last_order_journal.is_some()
+                || self.chronology_last_batch.is_some())
+        {
             return Err("bar driver has output before its first committed bar".into());
         }
         if let Some(base) = &self.chronology_last_base {
-            session_chronology::validate_buffers_extended(&self.chronology_buffers, base,
-                owner.inner.output_mask, positions.len(), session_chronology::max_reject(owner))
-                .map_err(|e|e.to_string())?;
+            session_chronology::validate_buffers_extended(
+                &self.chronology_buffers,
+                base,
+                owner.inner.output_mask,
+                positions.len(),
+                session_chronology::max_reject(owner),
+            )
+            .map_err(|e| e.to_string())?;
             let projected_positions = match &base.positions {
-                Some(values) => owner.inner.output_mask & full::OUTPUT_POSITIONS != 0
-                    && values.iter().map(|v|v.to_bits()).eq(positions.iter().map(|v|v.to_bits())),
+                Some(values) => {
+                    owner.inner.output_mask & full::OUTPUT_POSITIONS != 0
+                        && values
+                            .iter()
+                            .map(|v| v.to_bits())
+                            .eq(positions.iter().map(|v| v.to_bits()))
+                }
                 None => owner.inner.output_mask & full::OUTPUT_POSITIONS == 0,
             };
-            if !projected_positions || base.fills.is_some() || base.events.is_some() || base.active_orders.is_some() {
-                return Err("bar driver projected base columns differ from their native mask/account".into());
+            if !projected_positions
+                || base.fills.is_some()
+                || base.events.is_some()
+                || base.active_orders.is_some()
+            {
+                return Err(
+                    "bar driver projected base columns differ from their native mask/account"
+                        .into(),
+                );
             }
         }
-        match (checkpoint.committed_bar(), &self.chronology_last_base, self.chronology_last_step) {
-            (None, None, None) if self.total_fee == 0.0 && self.total_turnover == 0.0 && self.total_funding == 0.0
-                && self.total_rejected == 0 && self.total_canceled == 0 && self.fill_cursor == 0
-                && self.event_cursor == 0 && self.order_delta_cursor == 0 && self.position_delta_cursor == 0
-                && self.chronology_semantic_cursor == 0 => Ok(()),
-            (Some(bar), Some(base), Some(step)) if
-                step.matches_committed(bar, owner.inner.output_mask, self.chronology_semantic_cursor)
-                && base.equity.to_bits() == equity.to_bits() && base.liquidated == liquidated
-                && base.liquidation_bar == liquidation_bar && base.liquidation_reason == liquidation_reason
-                && base.total_fee.to_bits() == self.total_fee.to_bits()
-                && base.total_turnover.to_bits() == self.total_turnover.to_bits()
-                && base.total_funding.to_bits() == self.total_funding.to_bits()
-                && base.total_rejected == self.total_rejected && base.total_canceled == self.total_canceled
-                && base.fill_end == self.fill_cursor && base.event_end == self.event_cursor
-                && base.order_delta_end == self.order_delta_cursor && base.position_delta_end == self.position_delta_cursor => Ok(()),
+        match (
+            checkpoint.committed_bar(),
+            &self.chronology_last_base,
+            self.chronology_last_step,
+        ) {
+            (None, None, None)
+                if self.total_fee == 0.0
+                    && self.total_turnover == 0.0
+                    && self.total_funding == 0.0
+                    && self.total_rejected == 0
+                    && self.total_canceled == 0
+                    && self.fill_cursor == 0
+                    && self.event_cursor == 0
+                    && self.order_delta_cursor == 0
+                    && self.position_delta_cursor == 0
+                    && self.chronology_semantic_cursor == 0 =>
+            {
+                Ok(())
+            }
+            (Some(bar), Some(base), Some(step))
+                if step.matches_committed(
+                    bar,
+                    owner.inner.output_mask,
+                    self.chronology_semantic_cursor,
+                ) && base.equity.to_bits() == equity.to_bits()
+                    && base.liquidated == liquidated
+                    && base.liquidation_bar == liquidation_bar
+                    && base.liquidation_reason == liquidation_reason
+                    && base.total_fee.to_bits() == self.total_fee.to_bits()
+                    && base.total_turnover.to_bits() == self.total_turnover.to_bits()
+                    && base.total_funding.to_bits() == self.total_funding.to_bits()
+                    && base.total_rejected == self.total_rejected
+                    && base.total_canceled == self.total_canceled
+                    && base.fill_end == self.fill_cursor
+                    && base.event_end == self.event_cursor
+                    && base.order_delta_end == self.order_delta_cursor
+                    && base.position_delta_end == self.position_delta_cursor =>
+            {
+                Ok(())
+            }
             _ => Err("bar driver committed output frontier/cursors mismatch".into()),
         }
     }
@@ -178,10 +285,11 @@ pub(crate) fn export<'py>(
 ) -> PyResult<Bound<'py, PyBytes>> {
     let user = CallerStateV1::new(schema, payload.to_vec()).map_err(PyValueError::new_err)?;
     let driver = DriverState::capture(owner, user);
-    driver.validate_driver_scalars().map_err(PyValueError::new_err)?;
-    let state =
-        encode_checkpoint_caller_v1(DRIVER_SCHEMA.to_owned(), &driver)
-            .map_err(PyValueError::new_err)?;
+    driver
+        .validate_driver_scalars()
+        .map_err(PyValueError::new_err)?;
+    let state = encode_checkpoint_caller_v1(DRIVER_SCHEMA.to_owned(), &driver)
+        .map_err(PyValueError::new_err)?;
     let checkpoint = owner
         .inner
         .checkpoint_session(state)
@@ -242,8 +350,11 @@ pub(crate) fn event_session_checkpoint_descriptor_v1(
     d.set_item("pristine_target_required", true)?;
     d.set_item("financial_replay", false)?;
     d.set_item("generic_financial_feedback_owner", true)?;
-    d.set_item("financial_liquidity_authority_rotation",true)?;
-    d.set_item("financial_state_schema",quantbt_engine::account::carry::FINANCIAL_CHECKPOINT_SCHEMA_V1)?;
-    d.set_item("financial_requires_explicit_arming_before_dispatch",true)?;
+    d.set_item("financial_liquidity_authority_rotation", true)?;
+    d.set_item(
+        "financial_state_schema",
+        quantbt_engine::account::carry::FINANCIAL_CHECKPOINT_SCHEMA_V1,
+    )?;
+    d.set_item("financial_requires_explicit_arming_before_dispatch", true)?;
     Ok(d)
 }

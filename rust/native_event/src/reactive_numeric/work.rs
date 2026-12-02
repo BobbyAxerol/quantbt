@@ -3,8 +3,8 @@
 use crate::reactive_score::work::ReducerWorkReceiptV1;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
-use quantbt_engine::session::InteractiveWorkSnapshotV1;
 use quantbt_domain::scoring_calendar_work::ScoringCalendarProbeV1;
+use quantbt_engine::session::InteractiveWorkSnapshotV1;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 mod calendar;
@@ -52,9 +52,9 @@ fn validate_reason(reason: Option<&str>) -> PyResult<()> {
     if reason.is_some_and(|value| {
         value.is_empty()
             || value.len() > 128
-            || !value.bytes().all(|byte| {
-                byte.is_ascii_uppercase() || byte.is_ascii_digit() || byte == b'_'
-            })
+            || !value
+                .bytes()
+                .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit() || byte == b'_')
     }) {
         return Err(pyo3::exceptions::PyValueError::new_err(
             "reactive reducer work requires bounded canonical ASCII reasons",
@@ -66,7 +66,9 @@ fn validate_reason(reason: Option<&str>) -> PyResult<()> {
 impl WorkState {
     fn scoring_status(&self) -> &'static str {
         if self.invalid_reason.is_some()
-            || self.score_receipt.is_some_and(|value| value.invalid_reason.is_some())
+            || self
+                .score_receipt
+                .is_some_and(|value| value.invalid_reason.is_some())
         {
             return "INVALID";
         }
@@ -139,7 +141,10 @@ impl WorkState {
         if let Some(receipt) = self.score_receipt {
             validate_reason(receipt.invalid_reason)?;
             if !self.scalar_metrics
-                || !matches!(receipt.selected_population, None | Some("bar_returns" | "daily_returns"))
+                || !matches!(
+                    receipt.selected_population,
+                    None | Some("bar_returns" | "daily_returns")
+                )
             {
                 return Err(pyo3::exceptions::PyValueError::new_err(
                     "reactive reducer work has an invalid scorer or population",
@@ -153,10 +158,16 @@ impl WorkState {
         result.set_item("role", self.role)?;
         result.set_item("status", self.status)?;
         result.set_item("candidate_index", self.candidate_index)?;
-        result.set_item("shared_callback_owner", self.shared_callback_owner.as_ref().map(hex))?;
+        result.set_item(
+            "shared_callback_owner",
+            self.shared_callback_owner.as_ref().map(hex),
+        )?;
         result.set_item("scoring_status", scoring_status)?;
         result.set_item("owner_invalid_reason", self.invalid_reason)?;
-        if let Some(receipt) = self.score_receipt.filter(|_| scoring_status != "NOT_OBSERVED") {
+        if let Some(receipt) = self
+            .score_receipt
+            .filter(|_| scoring_status != "NOT_OBSERVED")
+        {
             let value = PyDict::new(py);
             value.set_item("entered_marks", receipt.entered_marks)?;
             value.set_item("completed_marks", receipt.completed_marks)?;
@@ -316,7 +327,8 @@ impl ReactiveWorkV1 {
         if invalid_reason.is_some() {
             state.invalid_reason = invalid_reason;
         }
-        let calendar_succeeded = succeeded && state.invalid_reason.is_none() && state.calendar_error.is_none();
+        let calendar_succeeded =
+            succeeded && state.invalid_reason.is_none() && state.calendar_error.is_none();
         if let Some(calendar) = &mut state.scoring_calendar {
             calendar.finish(calendar_succeeded);
         }
@@ -450,7 +462,10 @@ impl super::ReactiveNumericRunnerCore {
         &self,
         py: Python<'py>,
     ) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.physical_work.as_ref().map(|work| work.scoring_payload(py)).transpose()
+        self.physical_work
+            .as_ref()
+            .map(|work| work.scoring_payload(py))
+            .transpose()
     }
 
     pub(super) fn start_physical_work(&mut self, fingerprint: &str) -> PyResult<()> {
@@ -502,12 +517,17 @@ impl super::ReactiveCandidateBatchRunnerCore {
         &self,
         py: Python<'py>,
     ) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.physical_work.as_ref().map(|work| {
-            work.batch_scoring_payload(
-                py,
-                self.candidates.iter().map(|candidate| candidate.core.physical_work.as_ref()),
-            )
-        }).transpose()
+        self.physical_work
+            .as_ref()
+            .map(|work| {
+                work.batch_scoring_payload(
+                    py,
+                    self.candidates
+                        .iter()
+                        .map(|candidate| candidate.core.physical_work.as_ref()),
+                )
+            })
+            .transpose()
     }
 
     pub(super) fn start_physical_work(
@@ -612,7 +632,8 @@ impl super::ReactiveCandidateBatchRunOutputCore {
                 "reactive reducer work output participant roster length mismatch",
             ));
         }
-        work.batch_scoring_payload(py, participants.iter().map(Option::as_ref)).map(Some)
+        work.batch_scoring_payload(py, participants.iter().map(Option::as_ref))
+            .map(Some)
     }
 
     pub(super) fn physical_work_payload<'py>(

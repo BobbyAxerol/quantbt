@@ -33,8 +33,7 @@ impl QueueTradePlanV1 {
 
 type PriceKey = (u32, i8, i64);
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 enum Segment {
     External(i64),
     Own {
@@ -45,8 +44,7 @@ enum Segment {
     },
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 struct Source {
     epoch: u64,
     known_at: i64,
@@ -57,8 +55,7 @@ struct Source {
 /// price, eligible aggressor prints can grant; there is no inferred sweep,
 /// probabilistic cancellation allocation or hidden quantity. The session owner
 /// applies submit/amend/effective-cancel latency and only rests eligible orders.
-#[derive(Clone, Debug, Default, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct QueueStateV1 {
     generation: u64,
     next_priority: u64,

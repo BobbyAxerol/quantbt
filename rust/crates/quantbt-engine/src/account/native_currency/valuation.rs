@@ -4,8 +4,7 @@ use super::{transaction::FinancialAccountV1, types::*};
 use quantbt_domain::ids::{AccountId, CurrencyId, InstrumentId};
 use std::collections::BTreeMap;
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialPriceV1 {
     pub value: f64,
     pub economic_at: i64,
@@ -13,8 +12,7 @@ pub struct FinancialPriceV1 {
     pub revision: u64,
     pub maximum_age_ns: i64,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationFrameV1 {
     pub as_of: i64,
     pub reporting_currency: CurrencyId,
@@ -24,8 +22,7 @@ pub struct FinancialValuationFrameV1 {
     pub locked_collateral_eligible: Vec<bool>,
     pub profile_revision: u64,
 }
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum FinancialValuationIssueV1 {
     MissingFx(CurrencyId),
     StaleFx(CurrencyId),
@@ -34,8 +31,7 @@ pub enum FinancialValuationIssueV1 {
     StaleMark(InstrumentId),
     UnavailableMark(InstrumentId),
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct NativeExposureV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
@@ -49,8 +45,7 @@ pub struct NativeExposureV1 {
     pub receivable: f64,
     pub payable: f64,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PositionExposureV1 {
     pub key: PositionKeyV1,
     pub quantity: f64,
@@ -58,8 +53,7 @@ pub struct PositionExposureV1 {
     pub economic_value_native: Option<f64>,
     pub settlement: CurrencyId,
 }
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationV1 {
     pub as_of: i64,
     pub reporting_currency: CurrencyId,
@@ -71,8 +65,7 @@ pub struct FinancialValuationV1 {
     pub issues: Vec<FinancialValuationIssueV1>,
 }
 
-#[derive(Clone, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 struct BalanceValueKey {
     balance: NativeBalanceV1,
     fx: FinancialPriceV1,
@@ -80,16 +73,14 @@ struct BalanceValueKey {
     locked: bool,
     profile: u64,
 }
-#[derive(Clone, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 struct PositionValueKey {
     position: FinancialPositionV1,
     mark: FinancialPriceV1,
     fx: FinancialPriceV1,
     profile: u64,
 }
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationCacheV1 {
     balances: BTreeMap<BalanceKeyV1, (BalanceValueKey, (f64, f64))>,
     positions: BTreeMap<PositionKeyV1, (PositionValueKey, f64)>,
@@ -264,10 +255,16 @@ impl FinancialAccountV1 {
                 FinancialValuationIssueV1::UnavailableFx(currency),
                 &mut issues,
             );
-            let native = mark.map(|mark| quantity * multiplier * match definition.product {
-                FinancialProductV1::Linear => mark.value-position.average_entry,
-                FinancialProductV1::Premium => mark.value,
-                FinancialProductV1::Inverse => 1.0/position.average_entry-1.0/mark.value,
+            let native = mark.map(|mark| {
+                quantity
+                    * multiplier
+                    * match definition.product {
+                        FinancialProductV1::Linear => mark.value - position.average_entry,
+                        FinancialProductV1::Premium => mark.value,
+                        FinancialProductV1::Inverse => {
+                            1.0 / position.average_entry - 1.0 / mark.value
+                        }
+                    }
             });
             positions.push(PositionExposureV1 {
                 key,

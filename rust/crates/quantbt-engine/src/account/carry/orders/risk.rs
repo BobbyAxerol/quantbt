@@ -66,7 +66,11 @@ impl CarrySessionV1 {
         // Native spendable/fee/reservation checks still run; one final joint
         // risk comparison is mandatory before the workspace can be promoted.
         if orders.package_atomic_preview && orders.risk.is_some() {
-            self.account.preview_batch(&operations,FinancialAdmissionV1::ModelProposal,FinancialFaultV1::None)?;
+            self.account.preview_batch(
+                &operations,
+                FinancialAdmissionV1::ModelProposal,
+                FinancialFaultV1::None,
+            )?;
             return Ok(());
         }
         let Some(template) = orders.risk.as_deref() else {
@@ -289,11 +293,16 @@ impl CarrySessionV1 {
             let after = completion(&report, mask | candidate_bit)?;
             if repriced_pending {
                 let standalone = pool.is_none();
-                let mut deficit = before.units.iter().filter(|unit| in_scope(unit.account)).any(|unit| {
-                    (standalone && (unit.initial_shortfall != Some(0.0)
-                        || unit.maintenance_shortfall != Some(0.0)))
-                        || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
-                });
+                let mut deficit = before
+                    .units
+                    .iter()
+                    .filter(|unit| in_scope(unit.account))
+                    .any(|unit| {
+                        (standalone
+                            && (unit.initial_shortfall != Some(0.0)
+                                || unit.maintenance_shortfall != Some(0.0)))
+                            || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
+                    });
                 if let Some(id) = pool {
                     let pooled = pool_admission::find_pool(before, id)?;
                     deficit |= pooled.initial_shortfall != Some(0.0)
@@ -320,10 +329,10 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 }
 
 mod completion;
-mod observations;
 mod live_v2;
 mod maintenance;
 mod maintenance_ingress;
+mod observations;
 mod pending;
 mod policy;
 mod pool_admission;
@@ -336,10 +345,10 @@ pub(in crate::account::carry) use maintenance_ingress::validate_maintenance_ingr
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 pub(super) use price::risk_price_rejection;
-use witness::OrderRiskCompletionWitness;
 use request::{
     candidate_account, candidate_depth_account, candidate_operations, order_risk_request,
 };
+use witness::OrderRiskCompletionWitness;
 
 #[cfg(test)]
 mod test_support;

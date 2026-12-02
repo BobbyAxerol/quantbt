@@ -18,14 +18,14 @@ use quantbt_execution::target::{
 };
 use quantbt_execution::{NativeExecutionTemplateV1, NativeOutputProfileV1};
 
+use super::target_wfo_work::{
+    TargetWfoRowWorkV1, TargetWfoWorkCallV1, TargetWfoWorkCaptureV1, TargetWfoWorkIdentityV1,
+    TargetWfoWorkOutcomeV1, next_work_id,
+};
+use super::wfo_activity::WfoActivityLease;
 use super::{
     CandidateStatusCodeV2, FoldPlan, NativeWfoMetricMatrixV2, RuntimeBudgetV1, StableFingerprint,
     WfoCandidateMetricRowV2, WfoErrorTable, hex_bytes,
-};
-use super::wfo_activity::WfoActivityLease;
-use super::target_wfo_work::{
-    TargetWfoRowWorkV1, TargetWfoWorkCallV1, TargetWfoWorkCaptureV1,
-    TargetWfoWorkIdentityV1, TargetWfoWorkOutcomeV1, next_work_id,
 };
 
 /// Version for the prepared direct-target WFO runtime.
@@ -565,17 +565,24 @@ impl NativeTargetWfoRuntimeV2 {
             return Ok(previous);
         }
         let allocated = next_work_id()?;
-        Ok(match self.work_runtime_id.compare_exchange(
-            0, allocated, Ordering::AcqRel, Ordering::Acquire,
-        ) {
-            Ok(_) => allocated,
-            Err(existing) => existing,
-        })
+        Ok(
+            match self.work_runtime_id.compare_exchange(
+                0,
+                allocated,
+                Ordering::AcqRel,
+                Ordering::Acquire,
+            ) {
+                Ok(_) => allocated,
+                Err(existing) => existing,
+            },
+        )
     }
 
     pub fn reset(&self) -> Result<(), String> {
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native target WFO runtime cannot reset during a score batch")?;
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native target WFO runtime cannot reset during a score batch",
+        )?;
         if self.closed() {
             return Err("native target WFO runtime is closed".to_owned());
         }
@@ -585,8 +592,10 @@ impl NativeTargetWfoRuntimeV2 {
     }
 
     pub fn close(&self) -> Result<(), String> {
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native target WFO runtime cannot close during a score batch")?;
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native target WFO runtime cannot close during a score batch",
+        )?;
         self.closed.store(true, Ordering::Release);
         Ok(())
     }
@@ -690,33 +699,55 @@ impl NativeTargetWfoRuntimeV2 {
                 .saturating_add(batch.ingest_bytes()),
             "native memory",
         )?;
-        let _activity = WfoActivityLease::acquire(&self.running,
-            "native target WFO runtime already has an active score batch")?;
-        if self.closed() { return Err("native target WFO runtime is closed".to_owned()); }
-        let work = match capture.map(|capture| {
-            if expected_rows > capture.max_rows() {
-                return Err("target WFO work roster exceeds capture capacity before execution".to_owned());
-            }
-            let selected_ids = selected.as_ref();
-            let roster = self.plan.folds().iter().flat_map(|fold| {
-                batch.candidate_ids.iter().copied().filter_map(move |candidate_id| {
-                    (!selected_ids.is_some_and(|ids| !ids.contains(&candidate_id)))
-                        .then_some((candidate_id, fold.fold_id))
-                })
-            }).collect();
-            capture.begin(TargetWfoWorkIdentityV1 {
-                runtime_id: self.work_runtime_id()?,
-                runtime_generation: self.generation(),
-                plan_fingerprint: self.plan.fingerprint(),
-                intent_fingerprint: batch.fingerprint(),
-                audit: output == NativeOutputProfileV1::Audit,
-                route: if self.plan.admission_policy.is_some() {
-                    ExecutionWorkRouteV1::SharedPortfolioTarget
-                } else {
-                    ExecutionWorkRouteV1::DirectTarget
-                },
-            }, roster)
-        }).transpose() {
+        let _activity = WfoActivityLease::acquire(
+            &self.running,
+            "native target WFO runtime already has an active score batch",
+        )?;
+        if self.closed() {
+            return Err("native target WFO runtime is closed".to_owned());
+        }
+        let work = match capture
+            .map(|capture| {
+                if expected_rows > capture.max_rows() {
+                    return Err(
+                        "target WFO work roster exceeds capture capacity before execution"
+                            .to_owned(),
+                    );
+                }
+                let selected_ids = selected.as_ref();
+                let roster = self
+                    .plan
+                    .folds()
+                    .iter()
+                    .flat_map(|fold| {
+                        batch
+                            .candidate_ids
+                            .iter()
+                            .copied()
+                            .filter_map(move |candidate_id| {
+                                (!selected_ids.is_some_and(|ids| !ids.contains(&candidate_id)))
+                                    .then_some((candidate_id, fold.fold_id))
+                            })
+                    })
+                    .collect();
+                capture.begin(
+                    TargetWfoWorkIdentityV1 {
+                        runtime_id: self.work_runtime_id()?,
+                        runtime_generation: self.generation(),
+                        plan_fingerprint: self.plan.fingerprint(),
+                        intent_fingerprint: batch.fingerprint(),
+                        audit: output == NativeOutputProfileV1::Audit,
+                        route: if self.plan.admission_policy.is_some() {
+                            ExecutionWorkRouteV1::SharedPortfolioTarget
+                        } else {
+                            ExecutionWorkRouteV1::DirectTarget
+                        },
+                    },
+                    roster,
+                )
+            })
+            .transpose()
+        {
             Ok(work) => work,
             Err(error) => return Err(error),
         };
@@ -873,7 +904,8 @@ impl NativeTargetWfoRuntimeV2 {
             TargetWfoRequestV1::Direct(request) => (match &mut work {
                 Some(work) => request.execute_observed(work.probe()),
                 None => request.execute(),
-            }).map(|result| {
+            })
+            .map(|result| {
                 let actual_work = work.as_ref().map(|work| work.snapshot());
                 let score = result.output.score();
                 let metrics = score.metrics_v2.as_ref();
@@ -898,7 +930,8 @@ impl NativeTargetWfoRuntimeV2 {
             TargetWfoRequestV1::Shared(request) => (match &mut work {
                 Some(work) => request.execute_observed(work.probe()),
                 None => request.execute(),
-            }).map(|result| {
+            })
+            .map(|result| {
                 let actual_work = work.as_ref().map(|work| work.snapshot());
                 let score = result.output.score();
                 let metrics = score.metrics_v2.as_ref();

@@ -36,7 +36,9 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let binding = state.bindings.get(&row.symbol)
+        let binding = state
+            .bindings
+            .get(&row.symbol)
             .ok_or(FinancialErrorV1::InvalidInput("liquidity symbol binding"))?;
         let mut book = state
             .liquidity
@@ -44,7 +46,8 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
         let applied = book.apply(row, event.available_at)?;
         if applied == LiquidityApplyV1::Applied {
-            DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol]).validate_source(row)?;
+            DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol])
+                .validate_source(row)?;
         }
         let mut queue = state.liquidity_queue.clone();
         if applied == LiquidityApplyV1::Gap {
@@ -222,7 +225,9 @@ impl CarrySessionV1 {
                 Err(FinancialErrorV1::InvalidInput(_)) => (Vec::new(), false),
                 Err(error) => return Err(error),
             };
-            if synthetic_stp && !order.place.post_only && available
+            if synthetic_stp
+                && !order.place.post_only
+                && available
                 && self.match_synthetic_stp(event, handle, &order, &levels)?
             {
                 continue;

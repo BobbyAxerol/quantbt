@@ -17,11 +17,15 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let received_at = if matches!(event.action,
-            CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })) {
+        let received_at = if matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })
+        ) {
             event.received_at
         } else {
-            event.available_at.checked_add(state.profile.feedback_latency_ns)
+            event
+                .available_at
+                .checked_add(state.profile.feedback_latency_ns)
                 .ok_or(FinancialErrorV1::Overflow)?
                 // A modeled child cannot reach the client before its cause.
                 .max(event.received_at)

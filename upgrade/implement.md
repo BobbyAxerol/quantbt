@@ -76102,11 +76102,34 @@ Rustfmt, strict Clippy and mandatory owner evidence remain open.
 
 ### Gói Goal nghiệm thu toàn bộ đến CI
 
-**Trạng thái.** Chờ maintainer duyệt gói. Nền hội tụ `2a061f8` đã có
-nghiệm thu theo đúng phạm vi local của `9550a02` và ba sửa đổi tiền CI.
-Chứng nhận chung vẫn mở ở Rustfmt, strict Clippy và các cổng bắt buộc của
-Q121, RI và OMA. Checklist A–E đối soát 714 ID gốc, giữ 16 phase Q121,
+**Trạng thái.** Maintainer đã duyệt và bật Goal. Nền hội tụ `2a061f8`
+đã có nghiệm thu theo đúng phạm vi local của `9550a02` và ba sửa đổi
+tiền CI. Checklist A–E đối soát 714 ID gốc, giữ 16 phase Q121,
 12 track RI, 12 track OMA và phase cleanup. Mỗi hạng mục có owner, phép
 thử chốt, bằng chứng chính xác, trạng thái và kế hoạch rerun đến CI.
 [Checklist duyệt một lần](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md) ·
 [Nội dung phê duyệt Goal](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#nội-dung-phê-duyệt-goal)
+
+#### C · Rustfmt và độ khớp mã sinh
+
+**PASS_SCOPED.** Owner hội tụ tái hiện lỗi định dạng trên `5c844a0`
+ở 284 file Rust rồi chạy lại `cargo fmt --all --check` toàn workspace
+với Rust 1.97.1. Lượt kiểm tra đầu sau format còn một match guard
+chuyển dòng. Lượt format tiếp theo đạt gate. Hai generator close ingress
+và owned execution xuất đúng cách xuống dòng; cả hai kiểm tra byte theo
+generator đều đạt, cùng với native registry và product contracts.
+JSON contract và Python binding giữ nguyên.
+
+Bằng chứng local trong `.maturin/convergence-acceptance/attempt-001/`
+bao gồm `admission.json`, `rustfmt-baseline.log`,
+`rustfmt-verified.log`, `rustfmt-second-pass.log` và
+`generated-contracts-verified.log`. SHA-256 lượt đạt Rustfmt là
+`88248fc481677817bca1751d655f8601f7e847248858f8410360d8604bc3a3c0`.
+Cleanup của lượt format xác nhận thư mục scratch rỗng và còn
+11.002.486.784 byte cùng 5.530.019 inode khả dụng. Giữ log lỗi cho
+cả hai lượt kiểm tra trước khi đạt.
+
+**Debt và exit tiếp.** Chạy strict Clippy, rà các thay đổi ảnh hưởng
+hợp đồng và khóa artifact mới trước khi dùng lại bằng chứng runtime.
+Owner hội tụ giữ gate Rust workspace và các owner Q121, RI, OMA giữ
+gate bằng chứng theo mục B. CI chung chờ đủ điều kiện ở mục D.

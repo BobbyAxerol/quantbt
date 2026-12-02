@@ -16,12 +16,17 @@ pub(super) fn bind(
         if risk.is_some() && id != SETUP_ID && id != risk_id {
             add(event, risk_id);
         }
-        if liquidity && id != SETUP_ID && id != LIQUIDITY_SETUP_ID
+        if liquidity
+            && id != SETUP_ID
+            && id != LIQUIDITY_SETUP_ID
             && !(risk.is_some() && id == risk_id)
         {
             add(event, LIQUIDITY_SETUP_ID);
         }
-        if algorithm && id != SETUP_ID && id != LIQUIDITY_SETUP_ID && id != ALGORITHM_SETUP_ID
+        if algorithm
+            && id != SETUP_ID
+            && id != LIQUIDITY_SETUP_ID
+            && id != ALGORITHM_SETUP_ID
             && !(risk.is_some() && id == risk_id)
         {
             add(event, ALGORITHM_SETUP_ID);
@@ -49,8 +54,12 @@ mod tests {
                     visited.insert(event.event_id);
                 }
             }
-            if visited.len() == events.len() { return true; }
-            if visited.len() == before { return false; }
+            if visited.len() == events.len() {
+                return true;
+            }
+            if visited.len() == before {
+                return false;
+            }
         }
     }
 
@@ -62,9 +71,21 @@ mod tests {
         assert_ne!(risk_id, package_id);
         let mut events = vec![
             internal(SETUP_ID, 7, OrderActionV1::Decision { decision_id: 0 }),
-            internal(risk_id, 7, OrderActionV1::ConfigureRiskObservations(source.unwrap())),
-            internal(LIQUIDITY_SETUP_ID, 7, OrderActionV1::Decision { decision_id: 1 }),
-            internal(ALGORITHM_SETUP_ID, 7, OrderActionV1::Decision { decision_id: 2 }),
+            internal(
+                risk_id,
+                7,
+                OrderActionV1::ConfigureRiskObservations(source.unwrap()),
+            ),
+            internal(
+                LIQUIDITY_SETUP_ID,
+                7,
+                OrderActionV1::Decision { decision_id: 1 },
+            ),
+            internal(
+                ALGORITHM_SETUP_ID,
+                7,
+                OrderActionV1::Decision { decision_id: 2 },
+            ),
             internal(package_id, 7, OrderActionV1::ConfigurePackages(Vec::new())),
             internal(10, 8, OrderActionV1::Decision { decision_id: 3 }),
         ];
@@ -79,9 +100,13 @@ mod tests {
         assert_eq!(events, once);
         assert!(acyclic(&events));
         for (before, after) in original.iter().zip(&events) {
-            let mut expected = after.clone(); expected.causes = before.causes.clone();
+            let mut expected = after.clone();
+            expected.causes = before.causes.clone();
             assert_eq!(*before, expected);
-            assert_eq!(after.causes.len(), after.causes.iter().collect::<BTreeSet<_>>().len());
+            assert_eq!(
+                after.causes.len(),
+                after.causes.iter().collect::<BTreeSet<_>>().len()
+            );
         }
         assert_eq!(events[1].causes, vec![SETUP_ID]);
     }
@@ -93,27 +118,44 @@ mod tests {
         assert_eq!(risk_id, SETUP_ID + (1 << 52));
         let mut events = vec![
             internal(SETUP_ID, 7, OrderActionV1::Decision { decision_id: 0 }),
-            internal(risk_id, 7, OrderActionV1::ConfigureRiskObservations(source.unwrap())),
+            internal(
+                risk_id,
+                7,
+                OrderActionV1::ConfigureRiskObservations(source.unwrap()),
+            ),
             internal(10, 8, OrderActionV1::Decision { decision_id: 1 }),
         ];
-        let mut expected = events.clone(); expected[2].causes.push(risk_id);
+        let mut expected = events.clone();
+        expected[2].causes.push(risk_id);
         bind(&mut events, source, false, false);
-        assert_eq!(events, expected); assert!(acyclic(&events));
+        assert_eq!(events, expected);
+        assert!(acyclic(&events));
     }
 
     #[test]
     fn absent_risk_does_not_relabel_existing_liquidity_algorithm_dependencies() {
         let mut events = vec![
             internal(SETUP_ID, 7, OrderActionV1::Decision { decision_id: 0 }),
-            internal(LIQUIDITY_SETUP_ID, 7, OrderActionV1::Decision { decision_id: 1 }),
-            internal(ALGORITHM_SETUP_ID, 7, OrderActionV1::Decision { decision_id: 2 }),
+            internal(
+                LIQUIDITY_SETUP_ID,
+                7,
+                OrderActionV1::Decision { decision_id: 1 },
+            ),
+            internal(
+                ALGORITHM_SETUP_ID,
+                7,
+                OrderActionV1::Decision { decision_id: 2 },
+            ),
             internal(10, 8, OrderActionV1::Decision { decision_id: 3 }),
         ];
         bind(&mut events, None, true, true);
         assert_eq!(events[0].causes, Vec::<u64>::new());
         assert_eq!(events[1].causes, vec![SETUP_ID]);
         assert_eq!(events[2].causes, vec![SETUP_ID, LIQUIDITY_SETUP_ID]);
-        assert_eq!(events[3].causes, vec![SETUP_ID, LIQUIDITY_SETUP_ID, ALGORITHM_SETUP_ID]);
+        assert_eq!(
+            events[3].causes,
+            vec![SETUP_ID, LIQUIDITY_SETUP_ID, ALGORITHM_SETUP_ID]
+        );
         assert!(acyclic(&events));
     }
 }

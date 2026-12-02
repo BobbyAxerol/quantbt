@@ -118,12 +118,21 @@ impl LiquidityStateV1 {
         self.owner = fresh.owner;
         self.generation = generation;
         if self.spec.fidelity == LiquidityFidelityV1::Synthetic {
-            self.halted_symbols = self.symbols.iter().filter_map(|(&symbol, book)| {
-                (!book.valid && self.identities
-                    .range((symbol, book.epoch, 0)..=(symbol, book.epoch, book.sequence))
-                    .rev().any(|(_, event)| matches!(event.kind, LiquidityEventKindV1::MarketHalt)))
-                .then_some(symbol)
-            }).collect();
+            self.halted_symbols = self
+                .symbols
+                .iter()
+                .filter_map(|(&symbol, book)| {
+                    (!book.valid
+                        && self
+                            .identities
+                            .range((symbol, book.epoch, 0)..=(symbol, book.epoch, book.sequence))
+                            .rev()
+                            .any(|(_, event)| {
+                                matches!(event.kind, LiquidityEventKindV1::MarketHalt)
+                            }))
+                    .then_some(symbol)
+                })
+                .collect();
         }
         Ok((old, self.owner))
     }

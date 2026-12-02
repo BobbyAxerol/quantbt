@@ -1,8 +1,8 @@
 //! Cold-path typed SoA adaptation; no Python audit dictionaries per posting.
 use numpy::{Element, PyArray1, PyArrayMethods};
 use pyo3::prelude::*;
+use quantbt_engine::account::carry::{CarryReportV1, LiquidityPointV1};
 use quantbt_engine::account::native_currency::*;
-use quantbt_engine::account::carry::{CarryReportV1,LiquidityPointV1};
 
 fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyArray1<T>> {
     let result = PyArray1::from_vec(py, values);
@@ -16,7 +16,8 @@ pub struct FinancialReplayOutputCore {
     pub(crate) audit_facts: Option<std::sync::Arc<crate::financial_audit::FinancialAuditOutputV1>>,
     pub(crate) actual_work: crate::financial_work::FinancialActualWorkCore,
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
-    bar_controller_snapshot: Option<quantbt_engine::orders::bar_controller_v1::BarControllerSnapshotV1>,
+    bar_controller_snapshot:
+        Option<quantbt_engine::orders::bar_controller_v1::BarControllerSnapshotV1>,
     #[pyo3(get)]
     pub schema_version: u32,
     #[pyo3(get)]
@@ -102,14 +103,26 @@ pub struct FinancialReplayOutputCore {
     pub product_risk_base_nav: Option<f64>,
     pub(crate) financial_risk: Option<quantbt_engine::account::risk::RiskReportV1>,
     pub(crate) financial_risk_uses_committed_prices: bool,
-    pub(crate) order_execution: Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
+    pub(crate) order_execution:
+        Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
 }
 
 impl FinancialReplayOutputCore {
-    pub(crate) fn attach_audit(&mut self, plan: crate::financial_audit_request::FinancialAuditPlanV1,
-        observed: crate::financial_audit::FinancialAuditObservationV1) -> Result<(), String> {
-        let packages = self.order_execution.as_ref().map(|orders| orders.packages.as_slice());
-        let facts = crate::financial_audit::FinancialAuditOutputV1::capture(plan, observed, packages, self.status);
+    pub(crate) fn attach_audit(
+        &mut self,
+        plan: crate::financial_audit_request::FinancialAuditPlanV1,
+        observed: crate::financial_audit::FinancialAuditObservationV1,
+    ) -> Result<(), String> {
+        let packages = self
+            .order_execution
+            .as_ref()
+            .map(|orders| orders.packages.as_slice());
+        let facts = crate::financial_audit::FinancialAuditOutputV1::capture(
+            plan,
+            observed,
+            packages,
+            self.status,
+        );
         let failure = (!facts.complete()).then(|| facts.failure_reason());
         self.audit_facts = Some(std::sync::Arc::new(facts));
         failure.map_or(Ok(()), Err)
@@ -125,7 +138,8 @@ impl FinancialReplayOutputCore {
             stream_observation: None,
             audit_facts: None,
             actual_work: crate::financial_work::FinancialActualWorkCore::new(
-                quantbt_engine::account::carry::FinancialWorkSnapshotV1::account_only(account)),
+                quantbt_engine::account::carry::FinancialWorkSnapshotV1::account_only(account),
+            ),
             observations: None,
             bar_controller_snapshot: None,
             schema_version: 1,
@@ -165,17 +179,38 @@ impl FinancialReplayOutputCore {
             position_realized_counts: Vec::new(),
             liquidity_counts: Vec::new(),
             transfer_claims: Vec::new(),
-            carry_visited:0,carry_trace_rows_v1:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
-            lifecycle_status:"NOT_REQUESTED",carry_outstanding:Vec::new(),carry_trace:Vec::new(),carry_liquidity:Vec::new(),
-            fx_validity_metadata:Vec::new(),
-            fx_validity_ids:Vec::new(),
-            product_trace_meta:vec![],product_trace_basis:vec![],product_claims:vec![],product_basis_keys:vec![],product_trade_basis:vec![],
-            product_risk_meta:vec![],product_risk_values:vec![],product_risk_valid:vec![],product_scenario_ids:vec![],product_scenario_values:vec![],product_scenario_valid:vec![],product_status:vec![],
-            product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
-            product_profile_meta:vec![],product_profile_strike:vec![],
-            financial_risk:None,
-            financial_risk_uses_committed_prices:false,
-            order_execution:None,
+            carry_visited: 0,
+            carry_trace_rows_v1: 0,
+            carry_observations: 0,
+            carry_shortfalls: 0,
+            carry_rejected: 0,
+            carry_pending_events: 0,
+            lifecycle_status: "NOT_REQUESTED",
+            carry_outstanding: Vec::new(),
+            carry_trace: Vec::new(),
+            carry_liquidity: Vec::new(),
+            fx_validity_metadata: Vec::new(),
+            fx_validity_ids: Vec::new(),
+            product_trace_meta: vec![],
+            product_trace_basis: vec![],
+            product_claims: vec![],
+            product_basis_keys: vec![],
+            product_trade_basis: vec![],
+            product_risk_meta: vec![],
+            product_risk_values: vec![],
+            product_risk_valid: vec![],
+            product_scenario_ids: vec![],
+            product_scenario_values: vec![],
+            product_scenario_valid: vec![],
+            product_status: vec![],
+            product_risk_as_of: None,
+            product_risk_event_id: None,
+            product_risk_base_nav: None,
+            product_profile_meta: vec![],
+            product_profile_strike: vec![],
+            financial_risk: None,
+            financial_risk_uses_committed_prices: false,
+            order_execution: None,
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -206,7 +241,12 @@ impl FinancialReplayOutputCore {
                 .push(position.realized_native_count);
         }
         for reservation in account.state().reservations.values() {
-            result.reservation_metadata_u64.extend([reservation.id, u64::from(reservation.account.0), reservation.parent_id, reservation.package_id]);
+            result.reservation_metadata_u64.extend([
+                reservation.id,
+                u64::from(reservation.account.0),
+                reservation.parent_id,
+                reservation.package_id,
+            ]);
             result.reservation_metadata.extend([
                 reservation.id as i64,
                 i64::from(reservation.account.0),
@@ -273,141 +313,328 @@ impl FinancialReplayOutputCore {
         result
     }
 
-    pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
-        self.actual_work = self.actual_work.clone().with_controller_work(report.bar_controller_work);
+    pub(crate) fn attach_carry(&mut self, report: CarryReportV1, ladder: Vec<LiquidityPointV1>) {
+        self.actual_work = self
+            .actual_work
+            .clone()
+            .with_controller_work(report.bar_controller_work);
         if let Some(value) = report.command_work {
-            self.actual_work = self.actual_work.clone().with_carry_commands(value,
-                report.work_order_contract, report.work_bar_controller_contract);
+            self.actual_work = self.actual_work.clone().with_carry_commands(
+                value,
+                report.work_order_contract,
+                report.work_bar_controller_contract,
+            );
         }
         self.bar_controller_snapshot = report.bar_controller.clone();
         for row in &report.fx_validity {
-            self.fx_validity_ids.extend([u64::from(row.asset.0), row.event_id,
-                row.source_id, row.source_sequence]);
+            self.fx_validity_ids.extend([
+                u64::from(row.asset.0),
+                row.event_id,
+                row.source_id,
+                row.source_sequence,
+            ]);
             self.fx_validity_metadata.extend([
-                row.economic_at, row.available_at,
-                row.received_at, i64::from(row.revision),
+                row.economic_at,
+                row.available_at,
+                row.received_at,
+                i64::from(row.revision),
                 row.invalid_reason.map_or(0, |reason| reason as i64),
             ]);
         }
         self.order_execution = report.order_execution.clone();
-        self.attach_product(&report.product_state,&report.product_trace);
-        self.carry_visited=report.visited;
-        self.carry_trace_rows_v1=report.trace.len();
-        self.carry_observations=report.observations;
-        self.carry_shortfalls=report.shortfalls;
-        self.carry_rejected=report.rejected;
-        self.carry_pending_events=report.pending_events;
-        self.lifecycle_status=if report.outstanding.is_empty() && report.pending_events==0 {"NO_OUTSTANDING_OBLIGATIONS"}else{"OUTSTANDING_OR_CENSORED"};
-        self.carry_outstanding=report.outstanding;
+        self.attach_product(&report.product_state, &report.product_trace);
+        self.carry_visited = report.visited;
+        self.carry_trace_rows_v1 = report.trace.len();
+        self.carry_observations = report.observations;
+        self.carry_shortfalls = report.shortfalls;
+        self.carry_rejected = report.rejected;
+        self.carry_pending_events = report.pending_events;
+        self.lifecycle_status = if report.outstanding.is_empty() && report.pending_events == 0 {
+            "NO_OUTSTANDING_OBLIGATIONS"
+        } else {
+            "OUTSTANDING_OR_CENSORED"
+        };
+        self.carry_outstanding = report.outstanding;
         for row in report.trace {
-            self.carry_trace.extend([row.event_id as i64,row.economic_at,row.available_at,row.account.map_or(-1,|a|i64::from(a.0)),
-                row.currency.map_or(-1,|c|i64::from(c.0)),row.eligible_count,row.amount_count,row.requested_count,row.disposition as i64]);
+            self.carry_trace.extend([
+                row.event_id as i64,
+                row.economic_at,
+                row.available_at,
+                row.account.map_or(-1, |a| i64::from(a.0)),
+                row.currency.map_or(-1, |c| i64::from(c.0)),
+                row.eligible_count,
+                row.amount_count,
+                row.requested_count,
+                row.disposition as i64,
+            ]);
         }
         for row in ladder {
-            self.carry_liquidity.extend([i64::from(row.account.0),i64::from(row.currency.0),row.available,row.reserved,row.locked,
-                row.receivable,row.principal,row.interest,i64::from(row.recalled),row.due_shortfall]);
+            self.carry_liquidity.extend([
+                i64::from(row.account.0),
+                i64::from(row.currency.0),
+                row.available,
+                row.reserved,
+                row.locked,
+                row.receivable,
+                row.principal,
+                row.interest,
+                i64::from(row.recalled),
+                row.due_shortfall,
+            ]);
         }
     }
 }
 
 #[pymethods]
 impl FinancialReplayOutputCore {
-    fn financial_stream_metadata_v2<'py>(&self,py:Python<'py>)->PyResult<Option<Bound<'py,pyo3::types::PyDict>>> {
-        self.stream_observation.as_ref().map(|value|value.dictionary(py)).transpose()
+    fn financial_stream_metadata_v2<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.stream_observation
+            .as_ref()
+            .map(|value| value.dictionary(py))
+            .transpose()
     }
-    fn financial_revised_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.audit_facts.as_ref().and_then(|facts| facts.revised()).map(|facts| facts.metadata(py)).transpose()
+    fn financial_revised_audit_metadata_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts
+            .as_ref()
+            .and_then(|facts| facts.revised())
+            .map(|facts| facts.metadata(py))
+            .transpose()
     }
-    fn financial_revised_audit_page_v1<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
-        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
-        self.audit_facts.as_ref().and_then(|facts| facts.revised())
-            .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("revised financial audit unavailable"))?
+    fn financial_revised_audit_page_v1<'py>(
+        &self,
+        py: Python<'py>,
+        section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>,
+        maximum_cells: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts
+            .as_ref()
+            .and_then(|facts| facts.revised())
+            .ok_or_else(|| {
+                pyo3::exceptions::PyValueError::new_err("revised financial audit unavailable")
+            })?
             .page(py, section, start, limit, maximum_cells)
     }
-    fn financial_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.audit_facts.as_ref().map(|facts| facts.metadata(py)).transpose()
+    fn financial_audit_metadata_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts
+            .as_ref()
+            .map(|facts| facts.metadata(py))
+            .transpose()
     }
-    fn financial_actual_clock_metadata_v2<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.audit_facts.as_ref().map_or(Ok(None),|facts|facts.actual_clock_metadata_v2(py))
+    fn financial_actual_clock_metadata_v2<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts
+            .as_ref()
+            .map_or(Ok(None), |facts| facts.actual_clock_metadata_v2(py))
     }
-    fn financial_action_receipt_frontier_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.audit_facts.as_ref().map_or(Ok(None), |facts| facts.action_receipt_frontier_v1(py))
+    fn financial_action_receipt_frontier_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts
+            .as_ref()
+            .map_or(Ok(None), |facts| facts.action_receipt_frontier_v1(py))
     }
-    fn financial_terminal_order_feedback_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+    fn financial_terminal_order_feedback_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         self.audit_facts.as_ref()?.terminal_order_feedback_v1(py)
     }
-    fn financial_working_order_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,Option<u64>,Option<u32>)>)> {
+    fn financial_working_order_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(
+        Bound<'py, pyo3::types::PyBytes>,
+        Vec<u64>,
+        Vec<u64>,
+        Vec<(u64, Option<u64>, Option<u32>)>,
+    )> {
         self.audit_facts.as_ref()?.working_order_handoff_v1(py)
     }
-    fn financial_imported_correction_handoff_v1<'py>(&self, py: Python<'py>) -> Option<Bound<'py, pyo3::types::PyBytes>> {
+    fn financial_imported_correction_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<Bound<'py, pyo3::types::PyBytes>> {
         self.audit_facts.as_ref()?.correction_handoff_v1(py)
     }
-    fn financial_imported_funding_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
+    fn financial_imported_funding_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
         self.audit_facts.as_ref()?.funding_handoff_v1(py)
     }
-    fn financial_imported_product_lifecycle_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
+    fn financial_imported_product_lifecycle_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
         self.audit_facts.as_ref()?.product_lifecycle_v1(py)
     }
-    fn financial_terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+    fn financial_terminal_correction_orders_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         self.audit_facts.as_ref()?.terminal_correction_orders_v1(py)
     }
-    fn financial_actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
-        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
-        self.audit_facts.as_ref().ok_or_else(||pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?
-            .actual_clock_page_v2(py,section,start,limit,maximum_cells)
+    fn financial_actual_clock_page_v2<'py>(
+        &self,
+        py: Python<'py>,
+        section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>,
+        maximum_cells: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts
+            .as_ref()
+            .ok_or_else(|| {
+                pyo3::exceptions::PyValueError::new_err("financial audit was not requested")
+            })?
+            .actual_clock_page_v2(py, section, start, limit, maximum_cells)
     }
-    fn financial_audit_page_v1<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
-        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
-        self.audit_facts.as_ref().ok_or_else(|| pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?
+    fn financial_audit_page_v1<'py>(
+        &self,
+        py: Python<'py>,
+        section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>,
+        maximum_cells: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts
+            .as_ref()
+            .ok_or_else(|| {
+                pyo3::exceptions::PyValueError::new_err("financial audit was not requested")
+            })?
             .page(py, section, start, limit, maximum_cells)
     }
     #[getter]
-    fn actual_work(&self) -> crate::financial_work::FinancialActualWorkCore { self.actual_work.clone() }
-    #[getter]
-    fn bar_controller<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.bar_controller_snapshot.as_ref().map(|value| crate::bar_controller_output::report(py, value)).transpose()
+    fn actual_work(&self) -> crate::financial_work::FinancialActualWorkCore {
+        self.actual_work.clone()
     }
     #[getter]
-    fn observation_history(&self) -> Option<crate::financial_observations::FinancialObservationOutputCore> {
-        self.observations.as_ref().map(crate::financial_observations::FinancialObservationOutputCore::adapt)
+    fn bar_controller<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.bar_controller_snapshot
+            .as_ref()
+            .map(|value| crate::bar_controller_output::report(py, value))
+            .transpose()
+    }
+    #[getter]
+    fn observation_history(
+        &self,
+    ) -> Option<crate::financial_observations::FinancialObservationOutputCore> {
+        self.observations
+            .as_ref()
+            .map(crate::financial_observations::FinancialObservationOutputCore::adapt)
     }
     #[getter]
     fn order_execution(&self) -> Option<crate::order_output::OrderExecutionOutputCore> {
-        self.order_execution.as_ref().map(crate::order_output::OrderExecutionOutputCore::adapt)
+        self.order_execution
+            .as_ref()
+            .map(crate::order_output::OrderExecutionOutputCore::adapt)
     }
     #[getter]
-    fn carry_trace<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_trace.clone())}
+    fn carry_trace<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.carry_trace.clone())
+    }
     #[getter]
-    fn fx_validity_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.fx_validity_metadata.clone())}
+    fn fx_validity_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.fx_validity_metadata.clone())
+    }
     #[getter]
-    fn fx_validity_ids<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u64>> {readonly(py,self.fx_validity_ids.clone())}
+    fn fx_validity_ids<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {
+        readonly(py, self.fx_validity_ids.clone())
+    }
     #[getter]
     fn fx_validity_schema(&self) -> Vec<(&'static str, &'static str, Vec<&'static str>)> {
         vec![
-            ("fx_validity_ids", "uint64", vec!["asset", "event_id", "source_id", "source_sequence"]),
-            ("fx_validity_metadata", "int64", vec!["economic_at", "available_at", "received_at", "revision", "invalid_reason"]),
+            (
+                "fx_validity_ids",
+                "uint64",
+                vec!["asset", "event_id", "source_id", "source_sequence"],
+            ),
+            (
+                "fx_validity_metadata",
+                "int64",
+                vec![
+                    "economic_at",
+                    "available_at",
+                    "received_at",
+                    "revision",
+                    "invalid_reason",
+                ],
+            ),
         ]
     }
-    #[getter] fn product_trace_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_trace_meta.clone())}
-    #[getter] fn product_trace_basis<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_trace_basis.clone())}
-    #[getter] fn product_pending_claims<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_claims.clone())}
-    #[getter] fn product_basis_keys<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u32>> {readonly(py,self.product_basis_keys.clone())}
-    #[getter] fn product_trade_basis<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_trade_basis.clone())}
-    #[getter] fn product_risk_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_risk_meta.clone())}
-    #[getter] fn product_risk_values<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_risk_values.clone())}
-    #[getter] fn product_risk_valid<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<bool>> {readonly(py,self.product_risk_valid.clone())}
-    #[getter] fn product_profile_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_profile_meta.clone())}
-    #[getter] fn product_profile_strike<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_profile_strike.clone())}
-    #[getter] fn product_scenario_ids<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u64>> {readonly(py,self.product_scenario_ids.clone())}
-    #[getter] fn product_scenario_values<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_scenario_values.clone())}
-    #[getter] fn product_scenario_valid<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<bool>> {readonly(py,self.product_scenario_valid.clone())}
     #[getter]
-    fn carry_liquidity<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_liquidity.clone())}
+    fn product_trace_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.product_trace_meta.clone())
+    }
+    #[getter]
+    fn product_trace_basis<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.product_trace_basis.clone())
+    }
+    #[getter]
+    fn product_pending_claims<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.product_claims.clone())
+    }
+    #[getter]
+    fn product_basis_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.product_basis_keys.clone())
+    }
+    #[getter]
+    fn product_trade_basis<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.product_trade_basis.clone())
+    }
+    #[getter]
+    fn product_risk_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.product_risk_meta.clone())
+    }
+    #[getter]
+    fn product_risk_values<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.product_risk_values.clone())
+    }
+    #[getter]
+    fn product_risk_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
+        readonly(py, self.product_risk_valid.clone())
+    }
+    #[getter]
+    fn product_profile_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.product_profile_meta.clone())
+    }
+    #[getter]
+    fn product_profile_strike<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.product_profile_strike.clone())
+    }
+    #[getter]
+    fn product_scenario_ids<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {
+        readonly(py, self.product_scenario_ids.clone())
+    }
+    #[getter]
+    fn product_scenario_values<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.product_scenario_values.clone())
+    }
+    #[getter]
+    fn product_scenario_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
+        readonly(py, self.product_scenario_valid.clone())
+    }
+    #[getter]
+    fn carry_liquidity<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.carry_liquidity.clone())
+    }
     #[getter]
     fn balance_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
         readonly(py, self.balance_keys.clone())
@@ -466,13 +693,21 @@ impl FinancialReplayOutputCore {
     }
     #[getter]
     fn reservation_metadata<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
-        if self.reservation_metadata_u64.iter().any(|id| *id > i64::MAX as u64) {
-            return Err(pyo3::exceptions::PyValueError::new_err("legacy signed reservation metadata cannot represent these IDs; use reservation_metadata_u64"));
+        if self
+            .reservation_metadata_u64
+            .iter()
+            .any(|id| *id > i64::MAX as u64)
+        {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "legacy signed reservation metadata cannot represent these IDs; use reservation_metadata_u64",
+            ));
         }
         Ok(readonly(py, self.reservation_metadata.clone()))
     }
     #[getter]
-    fn reservation_metadata_u64<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {readonly(py, self.reservation_metadata_u64.clone())}
+    fn reservation_metadata_u64<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {
+        readonly(py, self.reservation_metadata_u64.clone())
+    }
     #[getter]
     fn reservation_resources<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.reservation_resources.clone())
@@ -485,26 +720,57 @@ impl FinancialReplayOutputCore {
     fn liquidity_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.liquidity_counts.clone())
     }
-    fn risk_summary<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.financial_risk.as_ref().map(|risk| {
-            let report = crate::risk_output::report(py, risk)?;
-            if self.financial_risk_uses_committed_prices {
-                report.set_item("actual_price_basis", "committed_carry_prices_v2")?;
-            }
-            Ok(report)
-        }).transpose()
+    fn risk_summary<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.financial_risk
+            .as_ref()
+            .map(|risk| {
+                let report = crate::risk_output::report(py, risk)?;
+                if self.financial_risk_uses_committed_prices {
+                    report.set_item("actual_price_basis", "committed_carry_prices_v2")?;
+                }
+                Ok(report)
+            })
+            .transpose()
     }
     #[getter]
     fn risk_unit_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
-        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().map(|u| u.account.0).collect()))
+        readonly(
+            py,
+            self.financial_risk.as_ref().map_or_else(Vec::new, |r| {
+                r.actual.units.iter().map(|u| u.account.0).collect()
+            }),
+        )
     }
     #[getter]
     fn risk_unit_values<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
-        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().flat_map(crate::risk_output::unit_values).map(|v| v.unwrap_or(0.0)).collect()))
+        readonly(
+            py,
+            self.financial_risk.as_ref().map_or_else(Vec::new, |r| {
+                r.actual
+                    .units
+                    .iter()
+                    .flat_map(crate::risk_output::unit_values)
+                    .map(|v| v.unwrap_or(0.0))
+                    .collect()
+            }),
+        )
     }
     #[getter]
     fn risk_unit_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
-        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().flat_map(crate::risk_output::unit_values).map(|v| v.is_some()).collect()))
+        readonly(
+            py,
+            self.financial_risk.as_ref().map_or_else(Vec::new, |r| {
+                r.actual
+                    .units
+                    .iter()
+                    .flat_map(crate::risk_output::unit_values)
+                    .map(|v| v.is_some())
+                    .collect()
+            }),
+        )
     }
     #[getter]
     fn withdrawable_status(&self) -> &'static str {

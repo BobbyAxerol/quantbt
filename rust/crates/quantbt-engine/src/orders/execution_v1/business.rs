@@ -1,8 +1,7 @@
 //! Declared modeled venue responses: identities and clocks, never executions.
 use crate::account::native_currency::{FinancialErrorV1, FinancialResult};
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderBusinessOutcomeV1 {
     PlaceAccepted,
     PlaceRejected,
@@ -14,8 +13,7 @@ pub enum OrderBusinessOutcomeV1 {
     PlaceRateLimited,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderBusinessResponseV1 {
     pub event_id: u64,
     pub source_id: u64,
@@ -31,8 +29,7 @@ pub struct OrderBusinessResponseV1 {
     pub outcome: OrderBusinessOutcomeV1,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderBusinessResponsePlanV1 {
     pub responses: Vec<OrderBusinessResponseV1>,
     pub capture_frontiers: bool,

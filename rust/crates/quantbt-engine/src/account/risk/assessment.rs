@@ -118,7 +118,9 @@ pub(super) fn snapshot(
             });
         }
         let basis = match usable.map(|p| &p.method) {
-            Some(RiskMethodV1::Gross | RiskMethodV1::CrossGross(_) | RiskMethodV1::TieredGross(_)) => gross,
+            Some(
+                RiskMethodV1::Gross | RiskMethodV1::CrossGross(_) | RiskMethodV1::TieredGross(_),
+            ) => gross,
             Some(RiskMethodV1::Scenario) if scenario_results.is_empty() => {
                 issues.push(RiskIssueV1::MissingScenarios(physical));
                 None
@@ -144,13 +146,19 @@ pub(super) fn snapshot(
                         + im_charge,
                 )?;
                 let mm = match &profile.method {
-                    RiskMethodV1::TieredGross(schedule) => {
-                        super::tiered::maintenance(account, &base, &request.frame, physical, schedule)?
-                    }
+                    RiskMethodV1::TieredGross(schedule) => super::tiered::maintenance(
+                        account,
+                        &base,
+                        &request.frame,
+                        physical,
+                        schedule,
+                    )?,
                     _ => Some(finite(p.maintenance_rate * basis + p.maintenance_addon)?),
                 };
-                mm.map(|amount| finite(amount.max(p.maintenance_floor) + mm_charge).map(|mm| (im, mm)))
-                    .transpose()
+                mm.map(|amount| {
+                    finite(amount.max(p.maintenance_floor) + mm_charge).map(|mm| (im, mm))
+                })
+                .transpose()
             })
             .transpose()?
             .flatten();
@@ -276,10 +284,13 @@ pub(super) fn snapshot(
     let mut flags = RiskFlagsV1::default();
     for unit in &mut units {
         if let Some(RiskMethodV1::CrossGross(id)) = unit.method {
-            let pool = margin_pools.iter().find(|pool| pool.pool_id == id)
+            let pool = margin_pools
+                .iter()
+                .find(|pool| pool.pool_id == id)
                 .expect("every declared member was collected above");
             unit.flags.unavailable |= pool.nav.is_none()
-                || pool.initial_shortfall.is_none() || pool.maintenance_shortfall.is_none();
+                || pool.initial_shortfall.is_none()
+                || pool.maintenance_shortfall.is_none();
             unit.flags.negative_nav = pool.nav.is_some_and(|v| v < 0.0);
             unit.flags.margin_breach = pool.initial_shortfall.is_some_and(|v| v > 0.0)
                 || pool.maintenance_shortfall.is_some_and(|v| v > 0.0);
@@ -436,7 +447,7 @@ fn gross_exposure(
 ) -> FinancialResult<Option<f64>> {
     let mut gross = 0.0;
     for position in value.positions.iter().filter(|p| p.key.0 == physical) {
-        let index = position.key.1 .0 as usize;
+        let index = position.key.1.0 as usize;
         let Some(mark) = current_price(frame.instrument_marks[index], frame.as_of) else {
             return Ok(None);
         };

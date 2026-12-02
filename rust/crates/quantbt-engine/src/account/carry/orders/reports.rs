@@ -31,7 +31,10 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn preflight_joined_receipts(
-        &self, cause: u64, reports: &[OrderReportV1], account: Option<&ClockEventV1>,
+        &self,
+        cause: u64,
+        reports: &[OrderReportV1],
+        account: Option<&ClockEventV1>,
     ) -> FinancialResult<()> {
         let order = self
             .order_execution
@@ -44,7 +47,10 @@ impl CarrySessionV1 {
         if let Some(node) = account {
             nodes.push(node.clone());
             next_event += 1; // The account plan already validated this ID.
-            cursor.generation = cursor.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            cursor.generation = cursor
+                .generation
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
             cursor.additional_account_reports = 1;
         }
         let mut prospective = Vec::new();
@@ -431,7 +437,11 @@ struct OrderReportCursorV1<'a> {
 }
 
 impl<'a> OrderReportCursorV1<'a> {
-    fn new(state: &'a OrderExecutionStateV1, cause: u64, known: Option<&'a TerminalOrderFeedbackV1>) -> Self {
+    fn new(
+        state: &'a OrderExecutionStateV1,
+        cause: u64,
+        known: Option<&'a TerminalOrderFeedbackV1>,
+    ) -> Self {
         Self {
             state,
             known,
@@ -474,9 +484,16 @@ impl<'a> OrderReportCursorV1<'a> {
             .ok_or(FinancialErrorV1::Overflow)?;
         let ids = self.state.report_ids_by_order.get(&report.order_id);
         let touched = self.touched.get(&report.order_id);
-        let known = self.known.into_iter().flat_map(|packet| packet.rows.iter().filter(|row|
-            row.report.order_id == report.order_id && row.report.received_at <= packet.observed_at));
-        let count = touched.map_or_else(|| ids.map_or(0, Vec::len) + known.clone().count(), |row| row.count);
+        let known = self.known.into_iter().flat_map(|packet| {
+            packet.rows.iter().filter(|row| {
+                row.report.order_id == report.order_id
+                    && row.report.received_at <= packet.observed_at
+            })
+        });
+        let count = touched.map_or_else(
+            || ids.map_or(0, Vec::len) + known.clone().count(),
+            |row| row.count,
+        );
         let total = self
             .state
             .reports
@@ -494,10 +511,17 @@ impl<'a> OrderReportCursorV1<'a> {
         let previous = match touched {
             Some(row) => row.last_bound,
             None => {
-                let current = ids.into_iter().flatten().rev().map(|id| &self.state.reports[id].report)
+                let current = ids
+                    .into_iter()
+                    .flatten()
+                    .rev()
+                    .map(|id| &self.state.reports[id].report)
                     .find(|old| bound_identity(old));
                 let earlier = known.last().map(|row| &row.report);
-                current.into_iter().chain(earlier).max_by_key(|old| old.report_id)
+                current
+                    .into_iter()
+                    .chain(earlier)
+                    .max_by_key(|old| old.report_id)
                     .map(|old| OrderReportMetadataV1::new(old, old))
             }
         };
@@ -521,7 +545,10 @@ impl<'a> OrderReportCursorV1<'a> {
     }
 }
 
-pub(super) fn received_order_report(report: &OrderReportV1, complete: bool) -> ReceivedOrderReportV1 {
+pub(super) fn received_order_report(
+    report: &OrderReportV1,
+    complete: bool,
+) -> ReceivedOrderReportV1 {
     ReceivedOrderReportV1 {
         report_id: report.report_id,
         order_id: report.order_id,

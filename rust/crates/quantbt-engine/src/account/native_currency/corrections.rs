@@ -27,7 +27,9 @@ impl FinancialAccountV1 {
     ) -> FinancialResult<()> {
         // As-observed net effects are posted once on the final member of the
         // source group. Every original operation and replacement remains auditable.
-        let anchor = corrections.last().ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        let anchor = corrections
+            .last()
+            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
         let mut replacements: BTreeMap<u64, FinancialOperationV1> = BTreeMap::new();
         for operation in &self.history {
             if let FinancialOperationKindV1::Correction {
@@ -41,24 +43,40 @@ impl FinancialAccountV1 {
         let mut restated_positions = BTreeSet::new();
         let mut restated_spot_accounts = BTreeSet::new();
         for correction in corrections {
-            let FinancialOperationKindV1::Correction { target, replacement } = &correction.kind else {
+            let FinancialOperationKindV1::Correction {
+                target,
+                replacement,
+            } = &correction.kind
+            else {
                 return Err(FinancialErrorV1::UnsupportedCorrection);
             };
-            let original = self.applied.get(target).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            let original = self
+                .applied
+                .get(target)
+                .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
             let previous = replacements.get(target).unwrap_or(original);
-            if !correction.fees.is_empty() || correction.reservation.is_some()
+            if !correction.fees.is_empty()
+                || correction.reservation.is_some()
                 || replacement.operation_id != *target
                 || replacement.source_event_id != original.source_event_id
                 || replacement.economic_at != original.economic_at
                 || replacement.definition_revision != original.definition_revision
-                || replacement.revision != previous.revision.checked_add(1).ok_or(FinancialErrorV1::Overflow)?
+                || replacement.revision
+                    != previous
+                        .revision
+                        .checked_add(1)
+                        .ok_or(FinancialErrorV1::Overflow)?
                 || replacement.available_at != correction.available_at
                 || !same_fill_scope(&original.kind, &replacement.kind)
             {
                 return Err(FinancialErrorV1::UnsupportedCorrection);
             }
             match replacement.kind {
-                FinancialOperationKindV1::PositionFill { account, instrument, .. } => {
+                FinancialOperationKindV1::PositionFill {
+                    account,
+                    instrument,
+                    ..
+                } => {
                     restated_positions.insert((account, instrument));
                 }
                 FinancialOperationKindV1::SpotFill { account, .. }
@@ -69,11 +87,8 @@ impl FinancialAccountV1 {
             }
             replacements.insert(*target, replacement.as_ref().clone());
         }
-        let mut restated = FinancialAccountV1::new(
-            Arc::clone(&self.plan),
-            self.opening.clone(),
-            self.retention,
-        )?;
+        let mut restated =
+            FinancialAccountV1::new(Arc::clone(&self.plan), self.opening.clone(), self.retention)?;
         for original in &self.history {
             if matches!(original.kind, FinancialOperationKindV1::Correction { .. }) {
                 continue;
@@ -82,12 +97,25 @@ impl FinancialAccountV1 {
                 .get(&original.operation_id)
                 .unwrap_or(original)
                 .clone();
-            if let FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } = fact.kind
-                && lots != 0 && restated_positions.contains(&(account, instrument))
+            if let FinancialOperationKindV1::PositionFill {
+                account,
+                instrument,
+                lots,
+                ..
+            } = fact.kind
+                && lots != 0
+                && restated_positions.contains(&(account, instrument))
             {
                 let key = (account, instrument);
-                journal.restated_fill_positions.push((fact.clone(),
-                    restated.state.positions.get(&key).copied().unwrap_or_default()));
+                journal.restated_fill_positions.push((
+                    fact.clone(),
+                    restated
+                        .state
+                        .positions
+                        .get(&key)
+                        .copied()
+                        .unwrap_or_default(),
+                ));
             }
             // An authoritative corrected quantity of zero is a bust/void.
             // Any separately declared retained fee is still a real fee fact.
@@ -111,7 +139,10 @@ impl FinancialAccountV1 {
             fact.reservation = original.reservation.clone();
             if matches!(fact.kind, FinancialOperationKindV1::SpotFill { account, base_count, .. }
                 if restated_spot_accounts.contains(&account) && base_count < 0)
-                && !restated.spot_reduction_funded(&fact, fact.reservation.as_ref().map(|reservation| reservation.id))
+                && !restated.spot_reduction_funded(
+                    &fact,
+                    fact.reservation.as_ref().map(|reservation| reservation.id),
+                )
             {
                 journal.restated_unfunded_spot_fills.push(fact.operation_id);
             }
@@ -122,15 +153,36 @@ impl FinancialAccountV1 {
             // omitted only in this mathematical restatement lens, so a fact
             // caused by one must not be rejected as a new historical decision.
             fact.causation_id = None;
-            if let FinancialOperationKindV1::PositionSettlement { account, instrument, .. } = fact.kind
-                && journal.settlement_reprice_keys.contains(&(account, instrument))
+            if let FinancialOperationKindV1::PositionSettlement {
+                account,
+                instrument,
+                ..
+            } = fact.kind
+                && journal
+                    .settlement_reprice_keys
+                    .contains(&(account, instrument))
             {
-                journal.settlement_positions.push((original.operation_id,
-                    restated.state.positions.get(&(account, instrument)).copied().unwrap_or_default()));
+                journal.settlement_positions.push((
+                    original.operation_id,
+                    restated
+                        .state
+                        .positions
+                        .get(&(account, instrument))
+                        .copied()
+                        .unwrap_or_default(),
+                ));
             }
             let fact_key = match fact.kind {
-                FinancialOperationKindV1::PositionSettlement { account, instrument, .. }
-                | FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. } => Some((account, instrument)),
+                FinancialOperationKindV1::PositionSettlement {
+                    account,
+                    instrument,
+                    ..
+                }
+                | FinancialOperationKindV1::ModeledSettlementRevisionV3 {
+                    account,
+                    instrument,
+                    ..
+                } => Some((account, instrument)),
                 _ => None,
             };
             let modeled_key = fact_key.filter(|key| journal.settlement_reprice_keys.contains(key)
@@ -140,7 +192,11 @@ impl FinancialAccountV1 {
             if let Some(key) = modeled_key {
                 restated.restate_modeled_fact_v3(&fact, key)?;
             } else {
-                restated.apply(&[fact], FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None)?;
+                restated.apply(
+                    &[fact],
+                    FinancialAdmissionV1::RecordedFact,
+                    FinancialFaultV1::None,
+                )?;
             }
         }
         let balance_keys: BTreeSet<_> = self
@@ -223,12 +279,19 @@ impl FinancialAccountV1 {
                 .transfer_claims
                 .insert(*id, restated.state.transfer_claims.get(id).cloned());
         }
-        journal.discrepancies.extend(restated.discrepancies.iter().cloned());
+        journal
+            .discrepancies
+            .extend(restated.discrepancies.iter().cloned());
         if self.retention == FinancialRetentionV1::Audit {
             journal.revised_audit = Some(super::revised_audit::RevisedAuditStageV1 {
                 account: Box::new(restated),
-                starts: [suffix_start, journal.postings.len(),
-                    journal.position_postings.len(), journal.flows.len(), journal.discrepancies.len()],
+                starts: [
+                    suffix_start,
+                    journal.postings.len(),
+                    journal.position_postings.len(),
+                    journal.flows.len(),
+                    journal.discrepancies.len(),
+                ],
             });
         }
         Ok(())

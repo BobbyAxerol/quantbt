@@ -10,13 +10,13 @@ use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::generated_chronology_contracts::{
     CHRONOLOGY_BUNDLE_FINGERPRINT, CONTRACT_CODE, CONTRACT_ID,
 };
+use quantbt_engine::session::chronology::CapacityCloseoutProgressV2;
+use quantbt_engine::session::chronology::ForcedCloseoutWitnessV1;
 use quantbt_engine::session::chronology::{
     ChronologicalCommandDispositionV1, ChronologicalOHLCV1, ChronologicalOrderTransitionV1,
     ChronologyPhaseV1, ChronologyPointV1, ChronologyRecordV1, ModeledPathV1,
 };
 use std::collections::HashSet;
-use quantbt_engine::session::chronology::ForcedCloseoutWitnessV1;
-use quantbt_engine::session::chronology::CapacityCloseoutProgressV2;
 
 mod batch;
 #[cfg(test)]
@@ -31,15 +31,13 @@ const MAX_TUPLE_CELLS: usize = 100_000;
 const ORDER_VIEWS_SCHEMA: &str = "quantbt.native_event.chronology_order_views.v1";
 const ORDER_JOURNAL_SCHEMA: &str = "quantbt.native_event.chronology_order_journal.v1";
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) struct OrderJournalSnapshot {
     bar: usize,
     records: Vec<ChronologicalOrderTransitionV1>,
 }
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) struct OrderViewsSnapshot {
     bar: usize,
     active: full::ActiveOrderBuffer,
@@ -58,8 +56,7 @@ impl OrderViewsSnapshot {
     }
 }
 
-#[derive(Clone, Copy)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, serde::Serialize, serde::Deserialize)]
 pub(crate) struct SnapshotIdentity {
     bar: usize,
     output_mask: u8,
@@ -69,7 +66,9 @@ pub(crate) struct SnapshotIdentity {
 
 impl SnapshotIdentity {
     pub(crate) fn matches_committed(self, bar: usize, mask: u8, cursor: u64) -> bool {
-        self.bar == bar && self.output_mask == mask && self.semantic_begin <= self.semantic_end
+        self.bar == bar
+            && self.output_mask == mask
+            && self.semantic_begin <= self.semantic_end
             && self.semantic_end == cursor
     }
 }
@@ -103,32 +102,63 @@ pub(crate) fn configuration_path(path: &str, fingerprint: &str) -> PyResult<Mode
 }
 
 #[pyfunction]
-pub(crate) fn event_close_ingress_descriptor_v1(py:Python<'_>)->PyResult<Bound<'_,PyDict>> {
-    let d=event_chronology_descriptor_v1(py)?;
-    d.set_item("contract_id",quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID)?;
-    d.set_item("contract_code",quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE)?;
-    d.set_item("bundle_fingerprint",quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT)?;Ok(d)
+pub(crate) fn event_close_ingress_descriptor_v1(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
+    let d = event_chronology_descriptor_v1(py)?;
+    d.set_item(
+        "contract_id",
+        quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID,
+    )?;
+    d.set_item(
+        "contract_code",
+        quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE,
+    )?;
+    d.set_item(
+        "bundle_fingerprint",
+        quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT,
+    )?;
+    Ok(d)
 }
 
-pub(crate) fn configure_close(owner:&mut FullReactiveSessionCore,opening_ns:PyReadonlyArray1<'_,i64>,path:&str,
-    minima:PyReadonlyArray1<'_,f64>,fp:&str)->PyResult<()> {
-    if fp!=quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT {
+pub(crate) fn configure_close(
+    owner: &mut FullReactiveSessionCore,
+    opening_ns: PyReadonlyArray1<'_, i64>,
+    path: &str,
+    minima: PyReadonlyArray1<'_, f64>,
+    fp: &str,
+) -> PyResult<()> {
+    if fp != quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT {
         return Err(PyValueError::new_err("close ingress fingerprint mismatch"));
     }
-    let path=configuration_path(path,CHRONOLOGY_BUNDLE_FINGERPRINT)?;
-    owner.inner.set_chronological_ohlc(ChronologicalOHLCV1::new(opening_ns.as_slice()?.to_vec(),path).with_close_ingress(),
-        minima.as_slice()?.to_vec()).map_err(PyValueError::new_err)?;
-    owner.chronology_order_views_enabled=false;owner.chronology_last_order_views=None;
-    owner.chronology_last_order_journal=None;owner.chronology_last_batch=None;Ok(())
+    let path = configuration_path(path, CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    owner
+        .inner
+        .set_chronological_ohlc(
+            ChronologicalOHLCV1::new(opening_ns.as_slice()?.to_vec(), path).with_close_ingress(),
+            minima.as_slice()?.to_vec(),
+        )
+        .map_err(PyValueError::new_err)?;
+    owner.chronology_order_views_enabled = false;
+    owner.chronology_last_order_views = None;
+    owner.chronology_last_order_journal = None;
+    owner.chronology_last_batch = None;
+    Ok(())
 }
 
-fn contract_matches(owner:&FullReactiveSessionCore)->bool {
-    owner.inner.chronological_profile().is_some_and(|p|owner.inner.event_contract_code==p.contract_code())
+fn contract_matches(owner: &FullReactiveSessionCore) -> bool {
+    owner
+        .inner
+        .chronological_profile()
+        .is_some_and(|p| owner.inner.event_contract_code == p.contract_code())
 }
 
-pub(crate) fn max_reject(owner:&FullReactiveSessionCore)->i64 {
-    if owner.inner.capacity_closeout_fee_v2().is_some() {14}
-    else if owner.inner.owned_execution_view_v1().is_some() {13} else {8}
+pub(crate) fn max_reject(owner: &FullReactiveSessionCore) -> i64 {
+    if owner.inner.capacity_closeout_fee_v2().is_some() {
+        14
+    } else if owner.inner.owned_execution_view_v1().is_some() {
+        13
+    } else {
+        8
+    }
 }
 
 pub(crate) fn configure(
@@ -223,8 +253,7 @@ pub(crate) fn step_with_cancel_scopes(
     expiry: PyReadonlyArray1<'_, i64>,
     scopes: Option<&CancelCreatorScopeV1>,
 ) -> PyResult<Py<PyDict>> {
-    if !contract_matches(owner)
-    {
+    if !contract_matches(owner) {
         return Err(PyValueError::new_err(
             "configure the exact chronology bundle before stepping",
         ));
@@ -301,8 +330,16 @@ fn complete_native_step_with_cancel_scopes(
     let output_mask = mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS);
     let (result, boundary_error) = if let Some(input) = &mut owner.bar_input {
         owner.inner.step_bar_input_with_buffers_v1(
-            input, bar, codes, values, expiry, rows, output_mask, false,
-            &mut owner.chronology_work_buffers, scopes,
+            input,
+            bar,
+            codes,
+            values,
+            expiry,
+            rows,
+            output_mask,
+            false,
+            &mut owner.chronology_work_buffers,
+            scopes,
         )?
     } else if let Some(scopes) = scopes {
         owner
@@ -465,7 +502,8 @@ pub(crate) fn order_journal(
         opening,
         closing,
         owner.inner.market.n_symbols,
-        profile.bundle_fingerprint(),max_reject(owner),
+        profile.bundle_fingerprint(),
+        max_reject(owner),
     )
 }
 
@@ -480,12 +518,33 @@ fn emit_order_journal(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    emit_order_journal_extended(py,bar,records,events,fills,opening,closing,symbols,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+    emit_order_journal_extended(
+        py,
+        bar,
+        records,
+        events,
+        fills,
+        opening,
+        closing,
+        symbols,
+        CHRONOLOGY_BUNDLE_FINGERPRINT,
+        8,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
-fn emit_order_journal_extended(py:Python<'_>,bar:usize,records:Option<&[ChronologicalOrderTransitionV1]>,
-    events:i64,fills:i64,opening:i64,closing:i64,symbols:usize,bundle:&str,max_reject:i64)->PyResult<Py<PyDict>> {
+fn emit_order_journal_extended(
+    py: Python<'_>,
+    bar: usize,
+    records: Option<&[ChronologicalOrderTransitionV1]>,
+    events: i64,
+    fills: i64,
+    opening: i64,
+    closing: i64,
+    symbols: usize,
+    bundle: &str,
+    max_reject: i64,
+) -> PyResult<Py<PyDict>> {
     let bar = i64::try_from(bar)
         .map_err(|_| PyValueError::new_err("chronology order journal bar exceeds i64"))?;
     if events < 0 || fills < 0 {
@@ -649,7 +708,12 @@ pub(crate) fn order_views(
         retain_active,
         base.event_count,
         owner.inner.market.n_symbols,
-        owner.inner.chronological_profile().unwrap().bundle_fingerprint(),max_reject(owner),
+        owner
+            .inner
+            .chronological_profile()
+            .unwrap()
+            .bundle_fingerprint(),
+        max_reject(owner),
     )
 }
 
@@ -756,11 +820,26 @@ fn emit_order_views(
     legacy_event_count: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    emit_order_views_extended(py,views,retain_active,legacy_event_count,symbols,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+    emit_order_views_extended(
+        py,
+        views,
+        retain_active,
+        legacy_event_count,
+        symbols,
+        CHRONOLOGY_BUNDLE_FINGERPRINT,
+        8,
+    )
 }
 
-fn emit_order_views_extended(py:Python<'_>,views:&OrderViewsSnapshot,retain_active:bool,legacy_event_count:i64,
-    symbols:usize,bundle:&str,max_reject:i64)->PyResult<Py<PyDict>> {
+fn emit_order_views_extended(
+    py: Python<'_>,
+    views: &OrderViewsSnapshot,
+    retain_active: bool,
+    legacy_event_count: i64,
+    symbols: usize,
+    bundle: &str,
+    max_reject: i64,
+) -> PyResult<Py<PyDict>> {
     let bar = i64::try_from(views.bar)
         .map_err(|_| PyValueError::new_err("chronology order view bar exceeds i64"))?;
     if legacy_event_count < 0 {
@@ -873,10 +952,17 @@ pub(crate) fn snapshot(
             opening,
             closing,
             owner.inner.market.n_symbols,
-            profile.contract_id(),profile.bundle_fingerprint(),max_reject(owner),
-            owner.inner.forced_closeout_fee_v1(), owner.inner.forced_closeout_witness_v1(),
+            profile.contract_id(),
+            profile.bundle_fingerprint(),
+            max_reject(owner),
+            owner.inner.forced_closeout_fee_v1(),
+            owner.inner.forced_closeout_witness_v1(),
             owner.inner.capacity_closeout_fee_v2(),
-            owner.inner.capacity_closeout_progress_v2().map_err(PyValueError::new_err)?.as_ref(),
+            owner
+                .inner
+                .capacity_closeout_progress_v2()
+                .map_err(PyValueError::new_err)?
+                .as_ref(),
         )
     })();
     result.map_err(|error| output_error(owner, py, error))
@@ -991,10 +1077,16 @@ fn validate_buffers(
     mask: u8,
     symbols: usize,
 ) -> PyResult<()> {
-    validate_buffers_extended(buffers,base,mask,symbols,8)
+    validate_buffers_extended(buffers, base, mask, symbols, 8)
 }
 
-pub(crate) fn validate_buffers_extended(buffers:&full::StepBuffers,base:&FullStepResultCore,mask:u8,symbols:usize,max_reject:i64)->PyResult<()> {
+pub(crate) fn validate_buffers_extended(
+    buffers: &full::StepBuffers,
+    base: &FullStepResultCore,
+    mask: u8,
+    symbols: usize,
+    max_reject: i64,
+) -> PyResult<()> {
     let fills = &buffers.fills;
     let events = &buffers.events;
     let nf = fills.order_id.len();
@@ -1104,13 +1196,24 @@ fn validate(
     closing: i64,
     symbols: usize,
 ) -> PyResult<i64> {
-    validate_extended(base,buffers,records,identity,opening,closing,symbols,8,None,None)
+    validate_extended(
+        base, buffers, records, identity, opening, closing, symbols, 8, None, None,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
-fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
-    identity:SnapshotIdentity,opening:i64,closing:i64,symbols:usize,max_reject:i64,
-    closeout:Option<&ForcedCloseoutWitnessV1>,capacity:Option<&CapacityCloseoutProgressV2>)->PyResult<i64> {
+fn validate_extended(
+    base: &FullStepResultCore,
+    buffers: &full::StepBuffers,
+    records: &[ChronologyRecordV1],
+    identity: SnapshotIdentity,
+    opening: i64,
+    closing: i64,
+    symbols: usize,
+    max_reject: i64,
+    closeout: Option<&ForcedCloseoutWitnessV1>,
+    capacity: Option<&CapacityCloseoutProgressV2>,
+) -> PyResult<i64> {
     finite(&[
         base.equity,
         base.fee,
@@ -1173,7 +1276,7 @@ fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records
             "chronology snapshot has inconsistent counters, cursors or base projections",
         ));
     }
-    validate_buffers_extended(buffers, base, identity.output_mask, symbols,max_reject)?;
+    validate_buffers_extended(buffers, base, identity.output_mask, symbols, max_reject)?;
     let mut budget = TupleBudget::default();
     budget.add(43)?;
     if let Some(positions) = &base.positions {
@@ -1315,18 +1418,29 @@ fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records
     let halted_equity = if let Some(w) = closeout {
         crate::forced_closeout::validate(w, symbols)?;
         if !base.liquidated || base.liquidation_bar != w.bar as i64 || w.bar > identity.bar {
-            return Err(PyValueError::new_err("native closeout/step liquidation frontier mismatch"));
+            return Err(PyValueError::new_err(
+                "native closeout/step liquidation frontier mismatch",
+            ));
         }
         w.residual_equity
-    } else if let Some(progress)=capacity {
-        if base.liquidated!=progress.witness.completed_bar.is_some()
-            || base.equity!=progress.current_equity
-            || base.positions.as_ref().is_some_and(|q|q!=&progress.remaining_positions)
-            || (base.liquidated && progress.witness.completed_bar!=Some(base.liquidation_bar as usize)) {
-            return Err(PyValueError::new_err("capacity liquidation/step owner frontier mismatch"));
+    } else if let Some(progress) = capacity {
+        if base.liquidated != progress.witness.completed_bar.is_some()
+            || base.equity != progress.current_equity
+            || base
+                .positions
+                .as_ref()
+                .is_some_and(|q| q != &progress.remaining_positions)
+            || (base.liquidated
+                && progress.witness.completed_bar != Some(base.liquidation_bar as usize))
+        {
+            return Err(PyValueError::new_err(
+                "capacity liquidation/step owner frontier mismatch",
+            ));
         }
         progress.current_equity
-    } else { 0.0 };
+    } else {
+        0.0
+    };
     if funding.unwrap_or(0.0) != base.funding
         || liquidation.is_some() != current_liquidation
         || liquidation.is_some_and(|reason| reason != base.liquidation_reason)
@@ -1460,31 +1574,84 @@ fn emit(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8,None,None,None,None)
+    emit_extended(
+        py,
+        base,
+        buffers,
+        records,
+        identity,
+        path,
+        opening,
+        closing,
+        symbols,
+        CONTRACT_ID,
+        CHRONOLOGY_BUNDLE_FINGERPRINT,
+        8,
+        None,
+        None,
+        None,
+        None,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
-fn emit_extended(py:Python<'_>,base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
-    identity:SnapshotIdentity,path:ModeledPathV1,opening:i64,closing:i64,symbols:usize,contract_id:&str,bundle:&str,
-    max_reject:i64,forced_policy:Option<f64>,closeout:Option<&ForcedCloseoutWitnessV1>,
-    capacity_policy:Option<f64>,capacity:Option<&CapacityCloseoutProgressV2>)->PyResult<Py<PyDict>> {
+fn emit_extended(
+    py: Python<'_>,
+    base: &FullStepResultCore,
+    buffers: &full::StepBuffers,
+    records: &[ChronologyRecordV1],
+    identity: SnapshotIdentity,
+    path: ModeledPathV1,
+    opening: i64,
+    closing: i64,
+    symbols: usize,
+    contract_id: &str,
+    bundle: &str,
+    max_reject: i64,
+    forced_policy: Option<f64>,
+    closeout: Option<&ForcedCloseoutWitnessV1>,
+    capacity_policy: Option<f64>,
+    capacity: Option<&CapacityCloseoutProgressV2>,
+) -> PyResult<Py<PyDict>> {
     if (capacity_policy.is_some() && forced_policy.is_some())
-        || (capacity_policy.is_some() && base.liquidated && capacity.is_none()) {
-        return Err(PyValueError::new_err("ambiguous or missing native capacity liquidation authority"));
+        || (capacity_policy.is_some() && base.liquidated && capacity.is_none())
+    {
+        return Err(PyValueError::new_err(
+            "ambiguous or missing native capacity liquidation authority",
+        ));
     }
-    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject,closeout,capacity)?;
+    let count = validate_extended(
+        base, buffers, records, identity, opening, closing, symbols, max_reject, closeout, capacity,
+    )?;
     let chronology = PyDict::new(py);
-    chronology.set_item("schema", if capacity_policy.is_some() {crate::capacity_closeout::STEP_SCHEMA}
-        else if forced_policy.is_some() {crate::forced_closeout::STEP_SCHEMA} else {SNAPSHOT_SCHEMA})?;
+    chronology.set_item(
+        "schema",
+        if capacity_policy.is_some() {
+            crate::capacity_closeout::STEP_SCHEMA
+        } else if forced_policy.is_some() {
+            crate::forced_closeout::STEP_SCHEMA
+        } else {
+            SNAPSHOT_SCHEMA
+        },
+    )?;
     if let Some(rate) = forced_policy {
         chronology.set_item("closeout_fee_rate", rate)?;
-        if let Some(w) = closeout { chronology.set_item("closeout", crate::forced_closeout::encode(py,w)?)?; }
-        else { chronology.set_item("closeout", py.None())?; }
+        if let Some(w) = closeout {
+            chronology.set_item("closeout", crate::forced_closeout::encode(py, w)?)?;
+        } else {
+            chronology.set_item("closeout", py.None())?;
+        }
     }
-    if let Some(rate)=capacity_policy {
-        chronology.set_item("capacity_closeout_fee_rate",rate)?;
-        if let Some(progress)=capacity {chronology.set_item("capacity_closeout",crate::capacity_closeout::encode(py,progress)?)?;}
-        else {chronology.set_item("capacity_closeout",py.None())?;}
+    if let Some(rate) = capacity_policy {
+        chronology.set_item("capacity_closeout_fee_rate", rate)?;
+        if let Some(progress) = capacity {
+            chronology.set_item(
+                "capacity_closeout",
+                crate::capacity_closeout::encode(py, progress)?,
+            )?;
+        } else {
+            chronology.set_item("capacity_closeout", py.None())?;
+        }
     }
     chronology.set_item("bundle_fingerprint", bundle)?;
     chronology.set_item("contract_id", contract_id)?;

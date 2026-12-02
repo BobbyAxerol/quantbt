@@ -1,6 +1,6 @@
 //! Explicit full-session state, separate from arbitrary strategy/reducer codecs.
-use crate::checkpoint_codec::{Sha256, digest};
 use super::*;
+use crate::checkpoint_codec::{Sha256, digest};
 
 pub const DURABLE_SESSION_SCHEMA_V1: &str = "quantbt.full_session_checkpoint.v1";
 /// Quantity-rule V2 changes the financial continuation ABI; V1 bytes must not resume here.

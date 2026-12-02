@@ -6,23 +6,20 @@ use super::{
     FinancialPositionV1, FinancialPreviewV1, FinancialResult, NativeBalanceV1, PositionKeyV1,
 };
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialEffectsV1 {
     pub balances: Vec<FinancialBalanceEffectV1>,
     pub positions: Vec<FinancialPositionEffectV1>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialBalanceEffectV1 {
     pub key: BalanceKeyV1,
     pub before: NativeBalanceV1,
     pub after: NativeBalanceV1,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialPositionEffectV1 {
     pub key: PositionKeyV1,
     pub before: FinancialPositionV1,

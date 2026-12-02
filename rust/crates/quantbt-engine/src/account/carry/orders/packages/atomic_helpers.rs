@@ -36,7 +36,9 @@ pub(super) fn quote_eligible(state: &PackageStateV1, quote: &PackageQuoteV1, at:
 }
 
 impl CarrySessionV1 {
-    pub(in crate::account::carry::orders::packages) fn atomic_orders(&self) -> FinancialResult<&OrderExecutionStateV1> {
+    pub(in crate::account::carry::orders::packages) fn atomic_orders(
+        &self,
+    ) -> FinancialResult<&OrderExecutionStateV1> {
         self.order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))
@@ -50,7 +52,11 @@ impl CarrySessionV1 {
         if !state.spec.policy.uses_atomic_execution()
             || units <= 0
             || state.matched_units < 0
-            || units > state.parent_control.as_ref().map_or(state.spec.target_units,|p|p.accepted_target_units)
+            || units
+                > state
+                    .parent_control
+                    .as_ref()
+                    .map_or(state.spec.target_units, |p| p.accepted_target_units)
             || state.spec.hedge.is_some()
             || state.spec.sweep_currency.is_some()
         {
@@ -269,7 +275,9 @@ impl CarrySessionV1 {
             return Ok(None);
         };
         if let Some(request) = self.package_live_risk_v2(template, at, true)? {
-            return Ok(Some(assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual));
+            return Ok(Some(
+                assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual,
+            ));
         }
         let mut request: RiskRequestV1 = template.clone();
         if !request.commitments.is_empty()
@@ -350,8 +358,10 @@ impl CarrySessionV1 {
         success: bool,
         reason: Option<&'static str>,
     ) -> FinancialResult<()> {
-        if let CarryActionV1::Order(OrderActionV1::PackageAtomicControlled {token,..}) = &event.action {
-            return self.finish_controlled_atomic(event,id,units,*token,success,reason);
+        if let CarryActionV1::Order(OrderActionV1::PackageAtomicControlled { token, .. }) =
+            &event.action
+        {
+            return self.finish_controlled_atomic(event, id, units, *token, success, reason);
         }
         let orders = self.atomic_orders()?;
         let received = event

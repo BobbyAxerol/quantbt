@@ -36,12 +36,14 @@ pub(crate) fn interest_count(
         return Ok(0);
     }
     let count = match terms.law {
-        RateLawV1::PerPeriod | RateLawV1::NominalApr | RateLawV1::OrderQuotaPerPeriod { .. } => Ok(spec.quantum.product_ratio_count(
-            &[spec.quantum.amount(eligible)?, terms.rate],
-            dt,
-            terms.period_ns,
-            spec.rounding,
-        )?),
+        RateLawV1::PerPeriod | RateLawV1::NominalApr | RateLawV1::OrderQuotaPerPeriod { .. } => {
+            Ok(spec.quantum.product_ratio_count(
+                &[spec.quantum.amount(eligible)?, terms.rate],
+                dt,
+                terms.period_ns,
+                spec.rounding,
+            )?)
+        }
         RateLawV1::EffectiveApy => {
             let fraction = dt as f64 / terms.period_ns as f64;
             let growth = (1.0 + decimal_float(terms.rate)?).powf(fraction) - 1.0;

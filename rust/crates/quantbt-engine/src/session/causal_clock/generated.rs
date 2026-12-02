@@ -32,7 +32,9 @@ impl CausalClock {
     /// Immutable preflight for a financial owner before committing effects.
     /// Publication repeats the same bounded checks on the unchanged clock.
     pub(crate) fn preflight_generated_batch(
-        &self, by: ActorV1, events: &[ClockEventV1],
+        &self,
+        by: ActorV1,
+        events: &[ClockEventV1],
     ) -> Result<(), ClockErrorV1> {
         if events.is_empty() {
             return Ok(());

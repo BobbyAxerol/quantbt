@@ -14,8 +14,7 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct NativeOrderV1 {
     pub place: OrderPlaceV1,
     pub lifecycle: SingleOrderV1,
@@ -27,8 +26,7 @@ pub(crate) struct NativeOrderV1 {
     pub last_command_id: u64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct OpportunityStateV1 {
     pub opportunity: OrderOpportunityV1,
     pub available_at: i64,
@@ -43,8 +41,7 @@ impl OpportunityStateV1 {
     }
 }
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) struct PendingOrderReportV1 {
     pub report: OrderReportV1,
     pub effects: FinancialEffectsV1,
@@ -53,8 +50,7 @@ pub(crate) struct PendingOrderReportV1 {
     pub delivered: bool,
 }
 
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) struct PendingAccountReportV1 {
     pub report: ReceivedAccountReportV1,
     pub effects: FinancialEffectsV1,
@@ -65,8 +61,7 @@ pub(crate) struct PendingAccountReportV1 {
 /// There is no simultaneous FullSession order arena in this financial variant.
 /// Terminal records remain bounded here for late reports/corrections until the
 /// run ends; only active indexes participate in matching, never history scans.
-#[derive(Clone)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct OrderExecutionStateV1 {
     pub(crate) owner: u64,
     pub(crate) generation: u64,

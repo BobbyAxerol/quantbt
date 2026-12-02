@@ -20,8 +20,14 @@ fn compare(request: &NativeExecutionRequestV1, commands: u64, fills: u64) {
     assert_eq!(expected.execution_generation, actual.execution_generation);
     assert_eq!(expected.runner_run_count, actual.runner_run_count);
     assert_eq!(expected.header_v2, actual.header_v2);
-    assert_eq!(format!("{:?}", expected.output), format!("{:?}", actual.output));
-    assert_eq!(format!("{:?}", expected.workload_audit), format!("{:?}", actual.workload_audit));
+    assert_eq!(
+        format!("{:?}", expected.output),
+        format!("{:?}", actual.output)
+    );
+    assert_eq!(
+        format!("{:?}", expected.workload_audit),
+        format!("{:?}", actual.workload_audit)
+    );
     let work = probe.snapshot();
     assert_eq!(work.route, Some(ExecutionWorkRouteV1::GenericExecution));
     assert_eq!(
@@ -58,10 +64,15 @@ fn static_request_observer_keeps_every_profile_and_truncated_audit_identical() {
 
 #[test]
 fn dynamic_request_and_reused_runner_keep_independent_native_work() {
-    let template = Arc::new(NativeExecutionTemplateV1::new(
-        market(), instruments(), account(),
-        ExecutionContractV1::new(CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE).unwrap(),
-    ).unwrap());
+    let template = Arc::new(
+        NativeExecutionTemplateV1::new(
+            market(),
+            instruments(),
+            account(),
+            ExecutionContractV1::new(CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE).unwrap(),
+        )
+        .unwrap(),
+    );
     let request = NativeExecutionRequestV1::from_template_portfolio_target_market(
         template,
         NativeOutputProfileV1::Audit,

@@ -17,16 +17,24 @@ fn flag(value: i64) -> PyResult<bool> {
 }
 
 fn parse_order_quota_law(law: &str) -> PyResult<RateLawV1> {
-    let (digest, quantum) = law.strip_prefix("order_quota_per_period:")
+    let (digest, quantum) = law
+        .strip_prefix("order_quota_per_period:")
         .and_then(|value| value.split_once(':'))
-        .filter(|(value, _)| value.len() == 64 && value.bytes().all(|b|
-            b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
+        .filter(|(value, _)| {
+            value.len() == 64
+                && value
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        })
         .ok_or_else(|| error("unsupported rate law or order quota digest"))?;
     let mut bytes = [0; 32];
     for (index, byte) in bytes.iter_mut().enumerate() {
         *byte = u8::from_str_radix(&digest[index * 2..index * 2 + 2], 16).map_err(error)?;
     }
-    Ok(RateLawV1::OrderQuotaPerPeriod { digest: bytes, quantum: quantum.parse().map_err(error)? })
+    Ok(RateLawV1::OrderQuotaPerPeriod {
+        digest: bytes,
+        quantum: quantum.parse().map_err(error)?,
+    })
 }
 
 pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
@@ -207,7 +215,7 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 asset: currency(*c)?,
                 reason: FxInvalidationReasonV1::try_from(*reason).map_err(error)?,
             }
-        },
+        }
         ("mark", [i, age]) => A::MarkObservation {
             instrument: instrument(*i)?,
             value: reference.to_string().parse::<f64>().map_err(error)?,

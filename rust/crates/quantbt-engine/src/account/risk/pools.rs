@@ -80,7 +80,9 @@ mod tests {
         );
         let input = cross_request();
         let report = assess_risk_v1(&account, &input, &[]).unwrap();
-        let [pool] = report.actual.pools.as_slice() else { panic!("one pool required") };
+        let [pool] = report.actual.pools.as_slice() else {
+            panic!("one pool required")
+        };
         assert_eq!(pool.accounts, [A, B]);
         near(pool.gross_exposure, 500.0);
         near(pool.eligible_collateral, 500.0);

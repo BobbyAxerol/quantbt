@@ -113,10 +113,18 @@ impl CarrySessionV1 {
                         Err(error) => Err(error),
                         Ok(quota) => match self.order_completion_proposal(&next, event) {
                             Ok(operations) => match quota {
-                                Some(base) => self.preview_order_quota(operations, &next, base, event),
-                                None => self.check_order_risk(&next, &operations, event.available_at),
+                                Some(base) => {
+                                    self.preview_order_quota(operations, &next, base, event)
+                                }
+                                None => {
+                                    self.check_order_risk(&next, &operations, event.available_at)
+                                }
                             },
-                            Err(error) if quota.is_some() || super::risk::risk_price_rejection(&error) => Err(error),
+                            Err(error)
+                                if quota.is_some() || super::risk::risk_price_rejection(&error) =>
+                            {
+                                Err(error)
+                            }
                             Err(error) => return Err(error),
                         },
                     };
@@ -146,7 +154,8 @@ impl CarrySessionV1 {
                 }
                 Err(FinancialErrorV1::InsufficientSpendable) if maintenance_quote_ioc => {
                     next.reservation_id = None;
-                    let packet = self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
+                    let packet =
+                        self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
                     prepared = Some((packet, 0));
                 }
                 Err(FinancialErrorV1::InvalidInput(message @ "ORDER_QUOTA_UNSUPPORTED_DEBIT")) => {
@@ -295,7 +304,8 @@ impl CarrySessionV1 {
         if let Some(reason) = self.synthetic_stp_admission_rejection(order, binding.kind) {
             return Ok(Some(reason));
         }
-        if self.order_execution
+        if self
+            .order_execution
             .as_ref()
             .and_then(|state| state.liquidity.as_ref())
             .is_some_and(|book| book.market_halted(order.place.symbol))
@@ -315,7 +325,10 @@ impl CarrySessionV1 {
         {
             return Ok(Some("POST_ONLY_STYLE_TIF_UNSUPPORTED"));
         }
-        let multiple = self.order_execution.as_ref().expect("order owner")
+        let multiple = self
+            .order_execution
+            .as_ref()
+            .expect("order owner")
             .price_tick_multiples[&order.place.symbol];
         if let OrderStyleV1::Limit { price_ticks } = order.place.style {
             if price_ticks % multiple != 0 {
@@ -351,7 +364,9 @@ impl CarrySessionV1 {
             upper_bound
         };
         if order.reserve_price_ticks <= 0
-            || binding.lower_price_ticks.is_some_and(|lower| order.reserve_price_ticks < lower)
+            || binding
+                .lower_price_ticks
+                .is_some_and(|lower| order.reserve_price_ticks < lower)
         {
             return Ok(Some("NO_TRADABLE_PRICE_IN_BAND"));
         }
@@ -408,14 +423,26 @@ impl CarrySessionV1 {
         Ok(None)
     }
 
-    pub(in crate::account::carry) fn validate_modeled_price_grid_checkpoint(&self) -> FinancialResult<()> {
+    pub(in crate::account::carry) fn validate_modeled_price_grid_checkpoint(
+        &self,
+    ) -> FinancialResult<()> {
         if self.mode == FinancialAdmissionV1::ModelProposal
             && let Some(state) = &self.order_execution
-            && state.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()
-                && state.price_tick_multiples.get(&order.place.symbol).is_none_or(|&multiple|
-                    multiple <= 0 || order.reserve_price_ticks <= 0 || order.reserve_price_ticks % multiple != 0))
+            && state.orders.iter().any(|(_, order)| {
+                order.lifecycle.lifecycle().is_working()
+                    && state
+                        .price_tick_multiples
+                        .get(&order.place.symbol)
+                        .is_none_or(|&multiple| {
+                            multiple <= 0
+                                || order.reserve_price_ticks <= 0
+                                || order.reserve_price_ticks % multiple != 0
+                        })
+            })
         {
-            return Err(FinancialErrorV1::InvalidInput("modeled working order has an off-grid reservation price"));
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled working order has an off-grid reservation price",
+            ));
         }
         Ok(())
     }

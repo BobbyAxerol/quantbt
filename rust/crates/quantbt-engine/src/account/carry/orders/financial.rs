@@ -15,24 +15,36 @@ impl CarrySessionV1 {
     /// Raw account facts cannot bypass an actual order's source/lifecycle
     /// correction protocol. That protocol commits both owners together.
     pub(in crate::account::carry) fn validate_raw_order_correction(
-        &self, operation: &FinancialOperationV1,
+        &self,
+        operation: &FinancialOperationV1,
     ) -> FinancialResult<()> {
         if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
             && self.order_quota_active()
-            && self.account.applied.get(target).is_some_and(|operation| matches!(&operation.kind,
+            && self.account.applied.get(target).is_some_and(|operation| {
+                matches!(&operation.kind,
                 FinancialOperationKindV1::Borrow { account, amount }
                 | FinancialOperationKindV1::AccrueInterest { account, amount }
                 if self.state.borrow.get(&(*account, amount.currency))
-                    .is_some_and(|loan| loan.terms.law.order_quota().is_some())))
+                    .is_some_and(|loan| loan.terms.law.order_quota().is_some()))
+            })
         {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
-            && self.order_execution.as_ref().is_some_and(|owner|
-                owner.execution_operations.values().flatten()
+            && self.order_execution.as_ref().is_some_and(|owner| {
+                owner
+                    .execution_operations
+                    .values()
+                    .flatten()
                     .any(|(operation, root)| *target == *operation || *target == *root)
-                || self.imported_correction().is_some_and(|handoff| handoff.links.values()
-                    .any(|(operation, root)| *target == *operation || *target == *root))) {
+                    || self.imported_correction().is_some_and(|handoff| {
+                        handoff
+                            .links
+                            .values()
+                            .any(|(operation, root)| *target == *operation || *target == *root)
+                    })
+            })
+        {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         Ok(())
@@ -59,7 +71,12 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         key: BalanceKeyV1,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        self.prepare_order_financial_inner(operations, FinancialAdmissionV1::ModelProposal, false, Some(key))
+        self.prepare_order_financial_inner(
+            operations,
+            FinancialAdmissionV1::ModelProposal,
+            false,
+            Some(key),
+        )
     }
 
     fn prepare_order_financial_inner(
@@ -69,17 +86,36 @@ impl CarrySessionV1 {
         capture_effects: bool,
         quota: Option<BalanceKeyV1>,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        if operations.len() == 1 && self.modeled_correction_authority_v3(&operations[0])?.is_some() {
+        if operations.len() == 1
+            && self
+                .modeled_correction_authority_v3(&operations[0])?
+                .is_some()
+        {
             self.validate_financial_dependency(&operations[0])?;
-            if let Some(packet) = self.prepare_modeled_product_correction_v3(&operations[0], mode)? {
+            if let Some(packet) =
+                self.prepare_modeled_product_correction_v3(&operations[0], mode)?
+            {
                 let operation_effects = if capture_effects {
-                    vec![(operations[0].operation_id, packet.preview.effects(&self.account)?)]
-                } else { Vec::new() };
-                return Ok(PreparedOrderFinancialV1 { preview: packet.preview, operation_effects,
-                    state: packet.state, clock_dispatches: self.clock.dispatched_count() });
+                    vec![(
+                        operations[0].operation_id,
+                        packet.preview.effects(&self.account)?,
+                    )]
+                } else {
+                    Vec::new()
+                };
+                return Ok(PreparedOrderFinancialV1 {
+                    preview: packet.preview,
+                    operation_effects,
+                    state: packet.state,
+                    clock_dispatches: self.clock.dispatched_count(),
+                });
             }
-        } else if operations.len() > 1 && operations.iter().any(|op|
-            self.modeled_correction_authority_v3(op).map_or(true, |authority| authority.is_some())) {
+        } else if operations.len() > 1
+            && operations.iter().any(|op| {
+                self.modeled_correction_authority_v3(op)
+                    .map_or(true, |authority| authority.is_some())
+            })
+        {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         let mut state = self.state.clone();
@@ -93,11 +129,16 @@ impl CarrySessionV1 {
                 | FinancialOperationKindV1::Fee { .. }
                 | FinancialOperationKindV1::Correction { .. } => (),
                 FinancialOperationKindV1::AccrueInterest { account, amount }
-                    if quota == Some((account, amount.currency)) => (),
+                    if quota == Some((account, amount.currency)) =>
+                {
+                    ()
+                }
                 FinancialOperationKindV1::Borrow { account, amount }
                     if quota == Some((account, amount.currency)) =>
                 {
-                    let loan = state.borrow.get_mut(&(account, amount.currency))
+                    let loan = state
+                        .borrow
+                        .get_mut(&(account, amount.currency))
                         .filter(|loan| loan.terms.law.order_quota().is_some())
                         .ok_or(FinancialErrorV1::BorrowCapacity)?;
                     loan.accrued_through = operation.economic_at;
@@ -120,8 +161,14 @@ impl CarrySessionV1 {
             self.validate_financial_dependency(operation)?;
         }
         let mut operation_effects = Vec::new();
-        let has_correction = operations.iter().any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. }));
-        let inherited = if has_correction { self.correction_account()? } else { None };
+        let has_correction = operations
+            .iter()
+            .any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. }));
+        let inherited = if has_correction {
+            self.correction_account()?
+        } else {
+            None
+        };
         let account = inherited.as_ref().unwrap_or(&self.account);
         let preview = if capture_effects || repeated_position {
             account.preview_batch_observed(
@@ -157,7 +204,11 @@ impl CarrySessionV1 {
             }
             account.preview_batch(operations, mode, FinancialFaultV1::None)?
         };
-        let preview = if inherited.is_some() { self.local_correction_preview(account, preview)? } else { preview };
+        let preview = if inherited.is_some() {
+            self.local_correction_preview(account, preview)?
+        } else {
+            preview
+        };
         if has_correction {
             let projected = preview.effects(&self.account)?;
             self.bind_corrected_product_trade_basis(&mut state, operations, Some(&projected));
@@ -186,24 +237,37 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn prepare_order_correction_group(
-        &self, corrections: &[FinancialOperationV1], reservations: &[FinancialOperationV1],
+        &self,
+        corrections: &[FinancialOperationV1],
+        reservations: &[FinancialOperationV1],
     ) -> FinancialResult<PreparedOrderFinancialV1> {
         for operation in corrections.iter().chain(reservations) {
             self.validate_financial_dependency(operation)?;
         }
-        let (preview, mut state) = match self.prepare_modeled_product_correction_group_v3(corrections, reservations)? {
-            Some(prepared) => prepared,
-            None => {
-                let inherited = self.correction_account()?;
-                let account = inherited.as_ref().unwrap_or(&self.account);
-                let preview = account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?;
-                (self.local_correction_preview(account, preview)?, self.state.clone())
-            },
-        };
+        let (preview, mut state) =
+            match self.prepare_modeled_product_correction_group_v3(corrections, reservations)? {
+                Some(prepared) => prepared,
+                None => {
+                    let inherited = self.correction_account()?;
+                    let account = inherited.as_ref().unwrap_or(&self.account);
+                    let preview = account.preview_correction_group(
+                        corrections,
+                        reservations,
+                        FinancialFaultV1::None,
+                    )?;
+                    (
+                        self.local_correction_preview(account, preview)?,
+                        self.state.clone(),
+                    )
+                }
+            };
         let projected = preview.effects(&self.account)?;
         self.bind_corrected_product_trade_basis(&mut state, corrections, Some(&projected));
         Ok(PreparedOrderFinancialV1 {
-            preview, operation_effects: Vec::new(), state, clock_dispatches: self.clock.dispatched_count(),
+            preview,
+            operation_effects: Vec::new(),
+            state,
+            clock_dispatches: self.clock.dispatched_count(),
         })
     }
 }

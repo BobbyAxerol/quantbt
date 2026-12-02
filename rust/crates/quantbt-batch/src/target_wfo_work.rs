@@ -5,8 +5,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use quantbt_domain::execution_work::{
-    EXECUTION_WORK_SCHEMA_V1, ExecutionWorkProbeV1,
-    ExecutionWorkRouteV1, ExecutionWorkSnapshotV1, ExecutionWorkStatusV1,
+    EXECUTION_WORK_SCHEMA_V1, ExecutionWorkProbeV1, ExecutionWorkRouteV1, ExecutionWorkSnapshotV1,
+    ExecutionWorkStatusV1,
 };
 
 pub const TARGET_WFO_WORK_SCHEMA_V1: &str = "quantbt.target_wfo.actual_work_capture.v1";
@@ -45,7 +45,13 @@ pub enum TargetWfoWorkOutcomeV1 {
 impl TargetWfoWorkOutcomeV1 {
     #[must_use]
     pub const fn nonexecution(self) -> bool {
-        matches!(self, Self::QueuedCanceled | Self::DeadlineExceeded | Self::ConstructionFailed | Self::BudgetExceeded)
+        matches!(
+            self,
+            Self::QueuedCanceled
+                | Self::DeadlineExceeded
+                | Self::ConstructionFailed
+                | Self::BudgetExceeded
+        )
     }
 }
 
@@ -67,7 +73,10 @@ impl TargetWfoWorkRowV1 {
         if !self.received || (require_mapping && self.output_ordinal.is_none()) {
             return false;
         }
-        if self.outcome.is_some_and(TargetWfoWorkOutcomeV1::nonexecution) {
+        if self
+            .outcome
+            .is_some_and(TargetWfoWorkOutcomeV1::nonexecution)
+        {
             return self.request_fingerprint.is_none() && self.native_work.is_none();
         }
         self.native_work.as_ref().is_some_and(|probe| {
@@ -79,8 +88,13 @@ impl TargetWfoWorkRowV1 {
                 && Some(probe.request_fingerprint) == self.request_fingerprint
                 && matches!(
                     (self.outcome, probe.status),
-                    (Some(TargetWfoWorkOutcomeV1::NativeSuccess), ExecutionWorkStatusV1::Complete)
-                        | (Some(TargetWfoWorkOutcomeV1::NativeFailed), ExecutionWorkStatusV1::Failed)
+                    (
+                        Some(TargetWfoWorkOutcomeV1::NativeSuccess),
+                        ExecutionWorkStatusV1::Complete
+                    ) | (
+                        Some(TargetWfoWorkOutcomeV1::NativeFailed),
+                        ExecutionWorkStatusV1::Failed
+                    )
                 )
         })
     }
@@ -139,7 +153,10 @@ impl TargetWfoWorkCaptureV1 {
         if !(1..=MAX_TARGET_WFO_WORK_ROWS).contains(&max_rows) {
             return Err("target WFO work max_rows must be in 1..=65536".to_owned());
         }
-        Ok(Self { max_rows, state: Arc::new(Mutex::new(CaptureState::Ready)) })
+        Ok(Self {
+            max_rows,
+            state: Arc::new(Mutex::new(CaptureState::Ready)),
+        })
     }
 
     #[must_use]
@@ -168,24 +185,43 @@ impl TargetWfoWorkCaptureV1 {
             return Err("target WFO work requires a fresh capture".to_owned());
         }
         if roster.is_empty() || roster.len() > self.max_rows {
-            return Err("target WFO work roster exceeds capture capacity before execution".to_owned());
+            return Err(
+                "target WFO work roster exceeds capture capacity before execution".to_owned(),
+            );
         }
-        let unique = roster.iter().copied().collect::<std::collections::BTreeSet<_>>();
+        let unique = roster
+            .iter()
+            .copied()
+            .collect::<std::collections::BTreeSet<_>>();
         if unique.len() != roster.len() {
             return Err("target WFO work roster requires unique physical rows".to_owned());
         }
         *state = CaptureState::Active(ActiveCapture {
             call_id: next_work_id()?,
             identity,
-            rows: roster.into_iter().enumerate().map(|(input_ordinal, (candidate_id, fold_id))| {
-                TargetWfoWorkRowV1 {
-                    input_ordinal, output_ordinal: None, candidate_id, fold_id, scenario_id: 0,
-                    request_fingerprint: None, received: false, outcome: None, native_work: None,
-                }
-            }).collect(),
+            rows: roster
+                .into_iter()
+                .enumerate()
+                .map(
+                    |(input_ordinal, (candidate_id, fold_id))| TargetWfoWorkRowV1 {
+                        input_ordinal,
+                        output_ordinal: None,
+                        candidate_id,
+                        fold_id,
+                        scenario_id: 0,
+                        request_fingerprint: None,
+                        received: false,
+                        outcome: None,
+                        native_work: None,
+                    },
+                )
+                .collect(),
             invalid_reason: None,
         });
-        Ok(TargetWfoWorkCallV1 { capture: self, finished: false })
+        Ok(TargetWfoWorkCallV1 {
+            capture: self,
+            finished: false,
+        })
     }
 
     fn freeze(&self, call_status: &'static str) -> Arc<TargetWfoWorkSnapshotV1> {
@@ -207,7 +243,9 @@ impl TargetWfoWorkCaptureV1 {
             call_status,
             identity: active.identity.clone(),
             capture_complete: active.invalid_reason.is_none()
-                && rows.iter().all(|row| row.complete(&active.identity, call_status == "COMPLETE")),
+                && rows
+                    .iter()
+                    .all(|row| row.complete(&active.identity, call_status == "COMPLETE")),
             invalid_reason: active.invalid_reason,
             rows,
         });
@@ -227,15 +265,21 @@ impl TargetWfoWorkCallV1<'_> {
     }
 
     pub(crate) fn sink(&self) -> WfoWorkPublicationSinkV1 {
-        WfoWorkPublicationSinkV1 { state: Arc::clone(&self.capture.state) }
+        WfoWorkPublicationSinkV1 {
+            state: Arc::clone(&self.capture.state),
+        }
     }
 
     pub(crate) fn map_outputs(&self, keys: impl Iterator<Item = (u64, u32)>) {
         let mut state = self.capture.lock();
-        let CaptureState::Active(active) = &mut *state else { return; };
-        let inputs = active.rows.iter().map(|row| {
-            ((row.candidate_id, row.fold_id), row.input_ordinal)
-        }).collect::<BTreeMap<_, _>>();
+        let CaptureState::Active(active) = &mut *state else {
+            return;
+        };
+        let inputs = active
+            .rows
+            .iter()
+            .map(|row| ((row.candidate_id, row.fold_id), row.input_ordinal))
+            .collect::<BTreeMap<_, _>>();
         for (output_ordinal, key) in keys.enumerate() {
             let Some(input_ordinal) = inputs.get(&key).copied() else {
                 active.invalid_reason.get_or_insert("FOREIGN_OUTPUT_ROW");
@@ -243,7 +287,9 @@ impl TargetWfoWorkCallV1<'_> {
             };
             let row = &mut active.rows[input_ordinal];
             if !row.received || row.output_ordinal.is_some() {
-                active.invalid_reason.get_or_insert("INVALID_OUTPUT_MAPPING");
+                active
+                    .invalid_reason
+                    .get_or_insert("INVALID_OUTPUT_MAPPING");
             } else {
                 row.output_ordinal = Some(output_ordinal);
             }
@@ -251,7 +297,9 @@ impl TargetWfoWorkCallV1<'_> {
     }
 
     pub(crate) fn finish(mut self, succeeded: bool) -> Arc<TargetWfoWorkSnapshotV1> {
-        let snapshot = self.capture.freeze(if succeeded { "COMPLETE" } else { "FAILED" });
+        let snapshot = self
+            .capture
+            .freeze(if succeeded { "COMPLETE" } else { "FAILED" });
         self.finished = true;
         snapshot
     }
@@ -260,7 +308,11 @@ impl TargetWfoWorkCallV1<'_> {
 impl Drop for TargetWfoWorkCallV1<'_> {
     fn drop(&mut self) {
         if !self.finished {
-            self.capture.freeze(if std::thread::panicking() { "UNWOUND" } else { "ABANDONED" });
+            self.capture.freeze(if std::thread::panicking() {
+                "UNWOUND"
+            } else {
+                "ABANDONED"
+            });
         }
     }
 }
@@ -275,17 +327,28 @@ impl WfoWorkPublicationSinkV1 {
         TargetWfoRowWorkV1::new(self.clone(), ordinal)
     }
 
-    fn record(&self, ordinal: usize, outcome: TargetWfoWorkOutcomeV1,
-              request_fingerprint: Option<[u8; 32]>, native_work: Option<ExecutionWorkSnapshotV1>) {
+    fn record(
+        &self,
+        ordinal: usize,
+        outcome: TargetWfoWorkOutcomeV1,
+        request_fingerprint: Option<[u8; 32]>,
+        native_work: Option<ExecutionWorkSnapshotV1>,
+    ) {
         let mut state = lock_state(&self.state);
         // Late workers cannot reopen a failed caller's frozen prefix.
-        let CaptureState::Active(active) = &mut *state else { return; };
+        let CaptureState::Active(active) = &mut *state else {
+            return;
+        };
         let Some(row) = active.rows.get_mut(ordinal) else {
-            active.invalid_reason.get_or_insert("ROW_ORDINAL_OUT_OF_RANGE");
+            active
+                .invalid_reason
+                .get_or_insert("ROW_ORDINAL_OUT_OF_RANGE");
             return;
         };
         if row.received {
-            active.invalid_reason.get_or_insert("DUPLICATE_ROW_PUBLICATION");
+            active
+                .invalid_reason
+                .get_or_insert("DUPLICATE_ROW_PUBLICATION");
             return;
         }
         row.request_fingerprint = request_fingerprint;
@@ -305,8 +368,13 @@ pub(crate) struct TargetWfoRowWorkV1 {
 
 impl TargetWfoRowWorkV1 {
     fn new(sink: WfoWorkPublicationSinkV1, ordinal: usize) -> Self {
-        Self { sink, ordinal, request_fingerprint: None,
-            probe: ExecutionWorkProbeV1::new(), published: false }
+        Self {
+            sink,
+            ordinal,
+            request_fingerprint: None,
+            probe: ExecutionWorkProbeV1::new(),
+            published: false,
+        }
     }
     pub(crate) fn bind_request(&mut self, fingerprint: [u8; 32]) {
         self.request_fingerprint = Some(fingerprint);
@@ -332,7 +400,12 @@ impl TargetWfoRowWorkV1 {
             ExecutionWorkStatusV1::Unwound => TargetWfoWorkOutcomeV1::NativeUnwound,
             _ => TargetWfoWorkOutcomeV1::NativeAbandoned,
         };
-        self.sink.record(self.ordinal, outcome, self.request_fingerprint, Some(snapshot));
+        self.sink.record(
+            self.ordinal,
+            outcome,
+            self.request_fingerprint,
+            Some(snapshot),
+        );
         self.published = true;
     }
 }

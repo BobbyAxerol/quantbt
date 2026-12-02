@@ -15,6 +15,8 @@ pub use types::*;
 pub use validation::validate_risk_request_v1;
 
 #[cfg(test)]
+mod test_boundaries;
+#[cfg(test)]
 mod test_cache;
 #[cfg(test)]
 mod test_planner;
@@ -22,5 +24,3 @@ mod test_planner;
 mod test_support;
 #[cfg(test)]
 mod tests;
-#[cfg(test)]
-mod test_boundaries;

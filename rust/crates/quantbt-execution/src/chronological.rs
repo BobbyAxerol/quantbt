@@ -23,15 +23,29 @@ pub const NATIVE_CHRONOLOGICAL_TEMPLATE_VERSION_V2: u16 = 2;
 pub const NATIVE_CHRONOLOGICAL_TEMPLATE_SCHEMA_V2: &str = "native-chronological-template-v2";
 
 /// New source binding; historical V4 template fingerprints remain exact.
-pub fn owned_outcome_scope_v2(template:&NativeChronologicalTemplateV2,
-    state:&quantbt_engine::session::owned_execution::NativeOwnedExecutionV1)->String {
-    let mut hash=FingerprintWriter::new();hash.bytes(b"native-owned-outcome-scope-v2");
-    hash.bytes(&template.fingerprint());hash.bytes(quantbt_domain::generated_owned_execution_contracts::OWNED_EXECUTION_FINGERPRINT.as_bytes());
-    for values in [state.quantity_steps(),state.minimum_quantities()] {
-        hash.usize(values.len());for value in values {hash.f64(*value);}
+pub fn owned_outcome_scope_v2(
+    template: &NativeChronologicalTemplateV2,
+    state: &quantbt_engine::session::owned_execution::NativeOwnedExecutionV1,
+) -> String {
+    let mut hash = FingerprintWriter::new();
+    hash.bytes(b"native-owned-outcome-scope-v2");
+    hash.bytes(&template.fingerprint());
+    hash.bytes(
+        quantbt_domain::generated_owned_execution_contracts::OWNED_EXECUTION_FINGERPRINT.as_bytes(),
+    );
+    for values in [state.quantity_steps(), state.minimum_quantities()] {
+        hash.usize(values.len());
+        for value in values {
+            hash.f64(*value);
+        }
     }
     hash.bool(state.capacity_values().is_some());
-    if let Some(values)=state.capacity_values() {hash.usize(values.len());for value in values {hash.f64(*value);}}
+    if let Some(values) = state.capacity_values() {
+        hash.usize(values.len());
+        for value in values {
+            hash.f64(*value);
+        }
+    }
     hex_fingerprint(hash.finish())
 }
 
@@ -39,14 +53,16 @@ pub fn owned_outcome_scope_v2(template:&NativeChronologicalTemplateV2,
 pub fn forced_closeout_outcome_scope_v1(previous: &str, additional_fee_rate: f64) -> String {
     let mut hash = FingerprintWriter::new();
     hash.bytes(b"native-actual-forced-closeout-outcome-scope-v1");
-    hash.bytes(previous.as_bytes()); hash.f64(additional_fee_rate);
+    hash.bytes(previous.as_bytes());
+    hash.f64(additional_fee_rate);
     hex_fingerprint(hash.finish())
 }
 
 pub fn capacity_closeout_outcome_scope_v2(previous: &str, additional_fee_rate: f64) -> String {
-    let mut hash=FingerprintWriter::new();
+    let mut hash = FingerprintWriter::new();
     hash.bytes(b"native-continuing-capacity-closeout-outcome-scope-v2");
-    hash.bytes(previous.as_bytes());hash.f64(additional_fee_rate);
+    hash.bytes(previous.as_bytes());
+    hash.f64(additional_fee_rate);
     hex_fingerprint(hash.finish())
 }
 
@@ -247,8 +263,9 @@ fn policy_fingerprint(
     hash.u16(NATIVE_CHRONOLOGICAL_TEMPLATE_VERSION_V2);
     hash.u16(NATIVE_EXECUTION_PROTOCOL_VERSION_V1);
     hash.bytes(CHRONOLOGY_BUNDLE_FINGERPRINT.as_bytes());
-    if profile.contract_code()!=4 {
-        hash.bytes(b"additive-command-ingress-v1");hash.i64(profile.contract_code());
+    if profile.contract_code() != 4 {
+        hash.bytes(b"additive-command-ingress-v1");
+        hash.i64(profile.contract_code());
         hash.bytes(profile.bundle_fingerprint().as_bytes());
     }
     hash.u8(match profile.path() {

@@ -109,7 +109,11 @@ impl CarrySessionV1 {
             (spot_reduction, fill.spot_reduction_debit())
         {
             if debit > capacity {
-                return self.terminate_order(event, old.place.order_id, "INSUFFICIENT_NATIVE_CURRENCY");
+                return self.terminate_order(
+                    event,
+                    old.place.order_id,
+                    "INSUFFICIENT_NATIVE_CURRENCY",
+                );
             }
             debit == capacity
         } else {
@@ -118,7 +122,14 @@ impl CarrySessionV1 {
         let quota = self.order_quota_base(&old)?;
         let (quota_owned_left, quota_draw) = if let Some(base) = quota {
             let owned = self.order_quota_owned(&old, base)?;
-            let (spent, draw) = match self.append_order_quota_draw(&mut operations, &old, base, event, &fill, owned) {
+            let (spent, draw) = match self.append_order_quota_draw(
+                &mut operations,
+                &old,
+                base,
+                event,
+                &fill,
+                owned,
+            ) {
                 Ok(counts) => counts,
                 Err(error) => match business_error(&error) {
                     Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
@@ -147,10 +158,19 @@ impl CarrySessionV1 {
         let resources = if next.lifecycle.lifecycle().is_working() {
             let required = self.order_required_resources_after(&next, event, &operations)?;
             if let Some(base) = quota {
-                match self.order_quota_reservation(&next, base, required, quota_owned_left, quota_draw, event.available_at) {
+                match self.order_quota_reservation(
+                    &next,
+                    base,
+                    required,
+                    quota_owned_left,
+                    quota_draw,
+                    event.available_at,
+                ) {
                     Ok(resources) => resources,
                     Err(error) => match business_error(&error) {
-                        Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
+                        Some(reason) => {
+                            return self.terminate_order(event, old.place.order_id, reason);
+                        }
                         None => return Err(error),
                     },
                 }
@@ -182,7 +202,9 @@ impl CarrySessionV1 {
             )?);
             next.reservation_id = Some(reservation_id);
         }
-        if quota.is_none() && let Err(error) = self.check_order_risk(&old, &operations, event.available_at) {
+        if quota.is_none()
+            && let Err(error) = self.check_order_risk(&old, &operations, event.available_at)
+        {
             return match error {
                 FinancialErrorV1::InvalidInput(reason) => {
                     self.terminate_order(event, old.place.order_id, reason)
@@ -198,14 +220,13 @@ impl CarrySessionV1 {
         } else {
             self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)
         };
-        let prepared =
-            match packet {
-                Ok(value) => value,
-                Err(error) => match business_error(&error) {
-                    Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
-                    None => return Err(error),
-                },
-            };
+        let prepared = match packet {
+            Ok(value) => value,
+            Err(error) => match business_error(&error) {
+                Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
+                None => return Err(error),
+            },
+        };
         let terminal_reason = terminate.then_some(if reduce_finished {
             "REDUCE_ONLY_REMAINDER_CANCELED"
         } else {
@@ -219,13 +240,20 @@ impl CarrySessionV1 {
             && let Some(budget) = next.quote_budget
             && budget.remaining()? > 0
         {
-            let residual_binding = self.order_binding_with_volume(
-                &old, next_volume.as_ref().map(|(_, volume)| volume),
-            )?;
+            let residual_binding = self
+                .order_binding_with_volume(&old, next_volume.as_ref().map(|(_, volume)| volume))?;
             if self.quote_residual_affordable(
-                &residual_binding, opportunity.role, old.place.side, budget, [opportunity.price_ticks],
+                &residual_binding,
+                opportunity.role,
+                old.place.side,
+                budget,
+                [opportunity.price_ticks],
             )? {
-                return self.terminate_order(event, old.place.order_id, "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY");
+                return self.terminate_order(
+                    event,
+                    old.place.order_id,
+                    "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY",
+                );
             }
         }
         // No liquidity, order or money changes until all native accounting

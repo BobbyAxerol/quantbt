@@ -52,29 +52,40 @@ pub(crate) fn profile(v: &Bound<'_, PyAny>) -> PyResult<ProductProfileV1> {
         allow_early_termination: v.getattr("allow_early_termination")?.extract()?,
     })
 }
-pub(crate) fn factor(row: &Bound<'_, PyAny>, currencies: usize, instruments: usize) -> PyResult<ProductFactorV1> {
-        for (name, size) in [("fx_d1", currencies), ("fx_d2", currencies), ("mark_d1", instruments), ("mark_d2", instruments)] {
-            if row.getattr(name)?.len()? != size { return Err(err("risk factor dimensions")); }
+pub(crate) fn factor(
+    row: &Bound<'_, PyAny>,
+    currencies: usize,
+    instruments: usize,
+) -> PyResult<ProductFactorV1> {
+    for (name, size) in [
+        ("fx_d1", currencies),
+        ("fx_d2", currencies),
+        ("mark_d1", instruments),
+        ("mark_d2", instruments),
+    ] {
+        if row.getattr(name)?.len()? != size {
+            return Err(err("risk factor dimensions"));
         }
-        let unit = match row.getattr("unit")?.extract::<String>()?.as_str() {
-            "price" => 0,
-            "volatility" => 1,
-            "time_year" => 2,
-            "fx" => 3,
-            _ => return Err(err("unknown factor unit")),
-        };
-        Ok(ProductFactorV1 {
-            factor_id: unsigned(int_attr(&row, "factor_id")?)?,
-            unit,
-            economic_at: int_attr(&row, "economic_at")?,
-            available_at: int_attr(&row, "available_at")?,
-            maximum_age_ns: int_attr(&row, "maximum_age_ns")?,
-            smooth: row.getattr("smooth")?.extract()?,
-            fx_d1: row.getattr("fx_d1")?.extract()?,
-            fx_d2: row.getattr("fx_d2")?.extract()?,
-            mark_d1: row.getattr("mark_d1")?.extract()?,
-            mark_d2: row.getattr("mark_d2")?.extract()?,
-        })
+    }
+    let unit = match row.getattr("unit")?.extract::<String>()?.as_str() {
+        "price" => 0,
+        "volatility" => 1,
+        "time_year" => 2,
+        "fx" => 3,
+        _ => return Err(err("unknown factor unit")),
+    };
+    Ok(ProductFactorV1 {
+        factor_id: unsigned(int_attr(&row, "factor_id")?)?,
+        unit,
+        economic_at: int_attr(&row, "economic_at")?,
+        available_at: int_attr(&row, "available_at")?,
+        maximum_age_ns: int_attr(&row, "maximum_age_ns")?,
+        smooth: row.getattr("smooth")?.extract()?,
+        fx_d1: row.getattr("fx_d1")?.extract()?,
+        fx_d2: row.getattr("fx_d2")?.extract()?,
+        mark_d1: row.getattr("mark_d1")?.extract()?,
+        mark_d2: row.getattr("mark_d2")?.extract()?,
+    })
 }
 fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<ProductRiskRequestV1> {
     if v.getattr("source_role")?.extract::<String>()? != "supplied_or_model_fixed_state_v1" {
@@ -86,7 +97,11 @@ fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<Pro
         if factors.len() >= PRODUCT_RISK_MAX_FACTORS_V1 {
             return Err(err("risk factor capacity"));
         }
-        factors.push(factor(&row?, frame.fx_to_reporting.len(), frame.instrument_marks.len())?);
+        factors.push(factor(
+            &row?,
+            frame.fx_to_reporting.len(),
+            frame.instrument_marks.len(),
+        )?);
     }
     for row in v.getattr("scenarios")?.try_iter()? {
         let row = row?;
@@ -181,9 +196,14 @@ pub(crate) fn merge(
                 fixing: unsigned(*f)?,
                 pending: flag(*pending)?,
             },
-            ("expiry_retire_orders_v1", [a, i, f, pending]) => ProductActionV1::ExpiryRetireOrdersV1 {
-                account: physical(*a)?, instrument: instrument(*i)?, fixing: unsigned(*f)?, pending: flag(*pending)?,
-            },
+            ("expiry_retire_orders_v1", [a, i, f, pending]) => {
+                ProductActionV1::ExpiryRetireOrdersV1 {
+                    account: physical(*a)?,
+                    instrument: instrument(*i)?,
+                    fixing: unsigned(*f)?,
+                    pending: flag(*pending)?,
+                }
+            }
             ("terminate", [a, i, f, pending]) => ProductActionV1::Terminate {
                 account: physical(*a)?,
                 instrument: instrument(*i)?,
@@ -202,9 +222,11 @@ pub(crate) fn merge(
                 settlement: unsigned(*id)?,
                 count: *n,
             },
-            ("authorize_fill_restatement_v3", [id]) => ProductActionV1::AuthorizeFillRestatementV3 {
-                correction_operation_id: unsigned(*id)?,
-            },
+            ("authorize_fill_restatement_v3", [id]) => {
+                ProductActionV1::AuthorizeFillRestatementV3 {
+                    correction_operation_id: unsigned(*id)?,
+                }
+            }
             ("claim_revision_v2", [id, total]) => ProductActionV1::ClaimRevisionV2 {
                 settlement: unsigned(*id)?,
                 revised_total: *total,

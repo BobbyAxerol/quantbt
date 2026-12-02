@@ -1,6 +1,6 @@
 //! Bounded cold lowering into the shared financial risk contract.
 use crate::financial_request::{
-    currency, exact, int_attr, integer, instrument, operation, physical, price, unsigned,
+    currency, exact, instrument, int_attr, integer, operation, physical, price, unsigned,
 };
 use pyo3::{exceptions::PyValueError, prelude::*, types::PyInt};
 use quantbt_engine::account::{
@@ -83,13 +83,15 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "gross" => RiskMethodV1::Gross,
         "scenario" => RiskMethodV1::Scenario,
         "venue_exact" => RiskMethodV1::VenueExact,
-        "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(
-            maintenance_schedule(&v.getattr("maintenance_schedule")?)?,
-        )),
+        "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(maintenance_schedule(
+            &v.getattr("maintenance_schedule")?,
+        )?)),
         "cross_gross" => {
             let id = v.getattr("pool_id")?;
             if !id.is_exact_instance_of::<PyInt>() {
-                return Err(error("cross margin pool_id must be an exact unsigned integer"));
+                return Err(error(
+                    "cross margin pool_id must be an exact unsigned integer",
+                ));
             }
             RiskMethodV1::CrossGross(id.extract()?)
         }

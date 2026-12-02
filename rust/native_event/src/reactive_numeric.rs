@@ -1813,8 +1813,13 @@ fn put_bool(
 
 #[pymethods]
 impl ReactiveNumericRunOutputCore {
-    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.physical_work.as_ref().map_or(Ok(None), |work| work.calendar_payload(py))
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work
+            .as_ref()
+            .map_or(Ok(None), |work| work.calendar_payload(py))
     }
 
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
@@ -1825,7 +1830,10 @@ impl ReactiveNumericRunOutputCore {
     }
 
     fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.physical_work.as_ref().map(|work| work.scoring_payload(py)).transpose()
+        self.physical_work
+            .as_ref()
+            .map(|work| work.scoring_payload(py))
+            .transpose()
     }
 
     #[getter]
@@ -3996,7 +4004,13 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
-        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -4121,7 +4135,13 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
-        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -4267,7 +4287,13 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
-        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -4279,7 +4305,10 @@ impl ReactiveNumericRunnerCore {
         self.enable_scoring_calendar_work()
     }
 
-    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.scoring_calendar_payload(py)
     }
 
@@ -4720,7 +4749,10 @@ pub(crate) struct ReactiveCandidateBatchRunOutputCore {
 
 #[pymethods]
 impl ReactiveCandidateBatchRunOutputCore {
-    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.scoring_calendar_payload(py)
     }
 
@@ -5170,9 +5202,13 @@ impl ReactiveCandidateBatchRunnerCore {
                 output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
             }
             if candidate.error_code == 0 {
-                candidate
-                    .core
-                    .complete_terminal_score_calendar(py, release_between_callbacks, output, start_bar, end_bar)?;
+                candidate.core.complete_terminal_score_calendar(
+                    py,
+                    release_between_callbacks,
+                    output,
+                    start_bar,
+                    end_bar,
+                )?;
             }
             candidate.core.finish_run_output(output);
             candidate.core.run_completed = candidate.error_code == 0;
@@ -5213,7 +5249,10 @@ impl ReactiveCandidateBatchRunnerCore {
         self.enable_scoring_calendar_work()
     }
 
-    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.scoring_calendar_payload(py)
     }
 

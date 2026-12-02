@@ -116,23 +116,52 @@ fn inner<'py>(value: &Bound<'py, PyDict>) -> Bound<'py, PyDict> {
 }
 
 const SCORING_FIELDS: [&str; 11] = [
-    "schema", "request_fingerprint", "role", "status", "candidate_index",
-    "shared_callback_owner", "scoring_status", "owner_invalid_reason", "receipt",
-    "scored_bars", "six_counter_complete",
+    "schema",
+    "request_fingerprint",
+    "role",
+    "status",
+    "candidate_index",
+    "shared_callback_owner",
+    "scoring_status",
+    "owner_invalid_reason",
+    "receipt",
+    "scored_bars",
+    "six_counter_complete",
 ];
 const RECEIPT_FIELDS: [&str; 9] = [
-    "entered_marks", "completed_marks", "bar_samples", "daily_samples",
-    "finalization_attempts", "finalized", "selected_population", "selected_samples",
+    "entered_marks",
+    "completed_marks",
+    "bar_samples",
+    "daily_samples",
+    "finalization_attempts",
+    "finalized",
+    "selected_population",
+    "selected_samples",
     "invalid_reason",
 ];
 
 fn assert_fields(value: &Bound<'_, PyDict>, fields: &[&str]) {
-    let keys = value.keys().iter().map(|key| key.extract::<String>().unwrap()).collect::<Vec<_>>();
-    assert_eq!(keys, fields.iter().map(|key| (*key).to_owned()).collect::<Vec<_>>());
+    let keys = value
+        .keys()
+        .iter()
+        .map(|key| key.extract::<String>().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        keys,
+        fields
+            .iter()
+            .map(|key| (*key).to_owned())
+            .collect::<Vec<_>>()
+    );
 }
 
 fn receipt<'py>(value: &Bound<'py, PyDict>) -> Bound<'py, PyDict> {
-    let result = value.get_item("receipt").unwrap().unwrap().cast_into::<PyDict>().unwrap();
+    let result = value
+        .get_item("receipt")
+        .unwrap()
+        .unwrap()
+        .cast_into::<PyDict>()
+        .unwrap();
     assert_fields(&result, &RECEIPT_FIELDS);
     result
 }
@@ -151,7 +180,12 @@ fn scoring_shape(value: &Bound<'_, PyDict>, batch: bool) {
 }
 
 fn json(py: Python<'_>, value: &Bound<'_, PyDict>) -> String {
-    py.import("json").unwrap().call_method1("dumps", (value,)).unwrap().extract().unwrap()
+    py.import("json")
+        .unwrap()
+        .call_method1("dumps", (value,))
+        .unwrap()
+        .extract()
+        .unwrap()
 }
 
 fn assert_finance(left: &ReactiveRunData, right: &ReactiveRunData) {
@@ -253,7 +287,10 @@ fn whole_batch_callback_failure_retains_each_account_and_one_dispatch_prefix() {
         assert_eq!(text(&root, "status"), "FAILED");
         let scoring = value.scoring_work_snapshot(py).unwrap().unwrap();
         assert_eq!(text(&scoring, "status"), "FAILED");
-        assert_eq!(text(&scoring, "scoring_status"), "NOT_APPLICABLE_CALLBACK_ONLY_OWNER");
+        assert_eq!(
+            text(&scoring, "scoring_status"),
+            "NOT_APPLICABLE_CALLBACK_ONLY_OWNER"
+        );
         for candidate in &value.candidates {
             let work = candidate.core.physical_work_snapshot(py).unwrap().unwrap();
             assert_eq!(text(&work, "status"), "FAILED");
@@ -284,12 +321,21 @@ fn single_real_dispatch_and_metric_observations_match_financial_capture_off() {
             assert_eq!(uint(&inner(&initial), "account_starts"), Some(0));
             let initial_scoring = on.scoring_work_snapshot(py).unwrap().unwrap();
             scoring_shape(&initial_scoring, false);
-            assert_eq!(text(&initial_scoring, "scoring_status"), if scalar {
-                "NOT_OBSERVED"
-            } else {
-                "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"
-            });
-            assert!(initial_scoring.get_item("receipt").unwrap().unwrap().is_none());
+            assert_eq!(
+                text(&initial_scoring, "scoring_status"),
+                if scalar {
+                    "NOT_OBSERVED"
+                } else {
+                    "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"
+                }
+            );
+            assert!(
+                initial_scoring
+                    .get_item("receipt")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
             let a = off
                 .run(py, model(py, EVERY_BAR), "held_for_session")
                 .unwrap();
@@ -304,12 +350,21 @@ fn single_real_dispatch_and_metric_observations_match_financial_capture_off() {
             let physical_json = json(py, &work);
             let scoring = on.scoring_work_snapshot(py).unwrap().unwrap();
             scoring_shape(&scoring, false);
-            assert_eq!(json(py, &scoring), json(py, &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()));
-            assert_eq!(text(&scoring, "scoring_status"), if scalar {
-                "FINALIZED"
-            } else {
-                "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"
-            });
+            assert_eq!(
+                json(py, &scoring),
+                json(
+                    py,
+                    &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()
+                )
+            );
+            assert_eq!(
+                text(&scoring, "scoring_status"),
+                if scalar {
+                    "FINALIZED"
+                } else {
+                    "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"
+                }
+            );
             if scalar {
                 let value = receipt(&scoring);
                 assert_eq!(uint(&value, "finalization_attempts"), Some(1));
@@ -320,8 +375,14 @@ fn single_real_dispatch_and_metric_observations_match_financial_capture_off() {
             if scalar {
                 receipt(&scoring).set_item("completed_marks", 999).unwrap();
             }
-            assert_eq!(json(py, &on.scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
-            assert_eq!(json(py, &on.physical_work_snapshot(py).unwrap().unwrap()), physical_json);
+            assert_eq!(
+                json(py, &on.scoring_work_snapshot(py).unwrap().unwrap()),
+                scoring_json
+            );
+            assert_eq!(
+                json(py, &on.physical_work_snapshot(py).unwrap().unwrap()),
+                physical_json
+            );
             assert_eq!(text(&work, "status"), "COMPLETE");
             let receipt = on.physical_work.as_ref().unwrap().score_receipt();
             assert_eq!(receipt.is_some(), scalar);
@@ -351,17 +412,47 @@ fn single_real_dispatch_and_metric_observations_match_financial_capture_off() {
                     .is_none()
             );
             let consumed = b.borrow_mut(py).consume(py).unwrap();
-            assert!(consumed.bind(py).get_item("physical_work").unwrap().is_some());
-            assert!(consumed.bind(py).get_item("scoring_work").unwrap().is_none());
+            assert!(
+                consumed
+                    .bind(py)
+                    .get_item("physical_work")
+                    .unwrap()
+                    .is_some()
+            );
+            assert!(
+                consumed
+                    .bind(py)
+                    .get_item("scoring_work")
+                    .unwrap()
+                    .is_none()
+            );
             assert!(consumed.bind(py).get_item("receipt").unwrap().is_none());
             assert!(b.borrow(py).consumed());
             on.reset(py).unwrap();
             assert!(on.physical_work_snapshot(py).unwrap().is_none());
             assert!(on.scoring_work_snapshot(py).unwrap().is_none());
-            assert_eq!(json(py, &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
+            assert_eq!(
+                json(
+                    py,
+                    &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()
+                ),
+                scoring_json
+            );
             on.begin_physical_work_capture(&"60".repeat(32)).unwrap();
-            assert_eq!(text(&on.scoring_work_snapshot(py).unwrap().unwrap(), "request_fingerprint"), "60".repeat(32));
-            assert_eq!(json(py, &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
+            assert_eq!(
+                text(
+                    &on.scoring_work_snapshot(py).unwrap().unwrap(),
+                    "request_fingerprint"
+                ),
+                "60".repeat(32)
+            );
+            assert_eq!(
+                json(
+                    py,
+                    &b.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()
+                ),
+                scoring_json
+            );
             assert_eq!(text(&initial_scoring, "status"), "ACTIVE");
             assert_eq!(
                 uint(
@@ -441,9 +532,18 @@ fn raised_callback_retains_original_type_and_committed_prefix_after_local_output
         assert_eq!(text(&scoring, "scoring_status"), "PREFIX");
         assert_eq!(uint(&receipt(&scoring), "completed_marks"), Some(2));
         assert_eq!(uint(&receipt(&scoring), "finalization_attempts"), Some(0));
-        assert!(receipt(&scoring).get_item("selected_samples").unwrap().unwrap().is_none());
+        assert!(
+            receipt(&scoring)
+                .get_item("selected_samples")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         let scoring_json = json(py, &scoring);
-        assert_eq!(json(py, &value.scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
+        assert_eq!(
+            json(py, &value.scoring_work_snapshot(py).unwrap().unwrap()),
+            scoring_json
+        );
         value.reset(py).unwrap();
         assert!(value.scoring_work_snapshot(py).unwrap().is_none());
         assert_eq!(json(py, &scoring), scoring_json);
@@ -500,9 +600,17 @@ fn one_batch_dispatch_has_one_owner_and_never_multiplies_by_candidate_count() {
         let scoring = value.scoring_work_snapshot(py).unwrap().unwrap();
         scoring_shape(&scoring, true);
         assert_eq!(text(&scoring, "role"), "SHARED_BATCH_CALLBACK_OWNER");
-        assert_eq!(text(&scoring, "scoring_status"), "NOT_APPLICABLE_CALLBACK_ONLY_OWNER");
+        assert_eq!(
+            text(&scoring, "scoring_status"),
+            "NOT_APPLICABLE_CALLBACK_ONLY_OWNER"
+        );
         assert!(scoring.get_item("receipt").unwrap().unwrap().is_none());
-        let parts = scoring.get_item("candidate_work").unwrap().unwrap().cast_into::<PyList>().unwrap();
+        let parts = scoring
+            .get_item("candidate_work")
+            .unwrap()
+            .unwrap()
+            .cast_into::<PyList>()
+            .unwrap();
         assert_eq!(parts.len(), 2);
         for (index, part) in parts.iter().enumerate() {
             let part = part.cast_into::<PyDict>().unwrap();
@@ -511,14 +619,39 @@ fn one_batch_dispatch_has_one_owner_and_never_multiplies_by_candidate_count() {
             assert_eq!(text(&part, "scoring_status"), "FINALIZED");
             assert_eq!(uint(&part, "candidate_index"), Some(index as u64));
             assert_eq!(text(&part, "shared_callback_owner"), "66".repeat(32));
-            assert_eq!(text(&part, "request_fingerprint"), if index == 0 { "67".repeat(32) } else { "68".repeat(32) });
+            assert_eq!(
+                text(&part, "request_fingerprint"),
+                if index == 0 {
+                    "67".repeat(32)
+                } else {
+                    "68".repeat(32)
+                }
+            );
             assert_eq!(uint(&receipt(&part), "completed_marks"), Some(6));
         }
         let scoring_json = json(py, &scoring);
-        assert_eq!(json(py, &output.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
-        receipt(&parts.get_item(0).unwrap().cast_into::<PyDict>().unwrap()).set_item("completed_marks", 999).unwrap();
-        assert_eq!(json(py, &value.scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
-        assert_eq!(json(py, &value.physical_work_snapshot(py).unwrap().unwrap()), physical_json);
+        assert_eq!(
+            json(
+                py,
+                &output
+                    .borrow(py)
+                    .scoring_work_snapshot(py)
+                    .unwrap()
+                    .unwrap()
+            ),
+            scoring_json
+        );
+        receipt(&parts.get_item(0).unwrap().cast_into::<PyDict>().unwrap())
+            .set_item("completed_marks", 999)
+            .unwrap();
+        assert_eq!(
+            json(py, &value.scoring_work_snapshot(py).unwrap().unwrap()),
+            scoring_json
+        );
+        assert_eq!(
+            json(py, &value.physical_work_snapshot(py).unwrap().unwrap()),
+            physical_json
+        );
         assert_eq!(uint(&work, "python_callback_dispatches"), Some(6));
         assert_eq!(uint(&work, "metric_observations_completed"), None);
         let data = output.borrow(py);
@@ -543,12 +676,28 @@ fn one_batch_dispatch_has_one_owner_and_never_multiplies_by_candidate_count() {
         }
         drop(data);
         let consumed = output.borrow_mut(py).consume(py).unwrap();
-        assert!(consumed.bind(py).get_item("scoring_work").unwrap().is_none());
+        assert!(
+            consumed
+                .bind(py)
+                .get_item("scoring_work")
+                .unwrap()
+                .is_none()
+        );
         value.reset(py).unwrap();
         assert!(value.physical_work_snapshot(py).unwrap().is_none());
         assert!(value.scoring_work_snapshot(py).unwrap().is_none());
         assert!(output.borrow(py).consumed());
-        assert_eq!(json(py, &output.borrow(py).scoring_work_snapshot(py).unwrap().unwrap()), scoring_json);
+        assert_eq!(
+            json(
+                py,
+                &output
+                    .borrow(py)
+                    .scoring_work_snapshot(py)
+                    .unwrap()
+                    .unwrap()
+            ),
+            scoring_json
+        );
         assert_eq!(
             uint(
                 &output
@@ -596,9 +745,15 @@ fn batch_candidate_local_failure_preserves_its_shorter_measured_prefix() {
         assert_eq!(uint(&inner(&failed), "committed_steps"), Some(1));
         for (index, candidate) in value.candidates.iter().enumerate() {
             let scoring = candidate.core.scoring_work_snapshot(py).unwrap().unwrap();
-            assert_eq!(text(&scoring, "status"), if index == 0 { "COMPLETE" } else { "FAILED" });
+            assert_eq!(
+                text(&scoring, "status"),
+                if index == 0 { "COMPLETE" } else { "FAILED" }
+            );
             assert_eq!(text(&scoring, "scoring_status"), "FINALIZED");
-            assert_eq!(uint(&receipt(&scoring), "completed_marks"), Some(if index == 0 { 6 } else { 1 }));
+            assert_eq!(
+                uint(&receipt(&scoring), "completed_marks"),
+                Some(if index == 0 { 6 } else { 1 })
+            );
         }
     });
 }
@@ -679,7 +834,10 @@ fn reducer_receipt_prefix_survives_shared_owner_drop_without_finalization() {
     drop(reducer);
     drop(owner);
     let saved_receipt = retained.score_receipt().unwrap();
-    assert_eq!((saved_receipt.entered_marks, saved_receipt.completed_marks), (2, 1));
+    assert_eq!(
+        (saved_receipt.entered_marks, saved_receipt.completed_marks),
+        (2, 1)
+    );
     assert!(!saved_receipt.finalized);
     assert_eq!(saved_receipt.selected_population, None);
     Python::initialize();
@@ -688,16 +846,33 @@ fn reducer_receipt_prefix_survives_shared_owner_drop_without_finalization() {
         scoring_shape(&value, false);
         assert_eq!(text(&value, "status"), "FAILED");
         assert_eq!(text(&value, "scoring_status"), "PREFIX");
-        let payload = value.get_item("receipt").unwrap().unwrap().cast_into::<PyDict>().unwrap();
+        let payload = value
+            .get_item("receipt")
+            .unwrap()
+            .unwrap()
+            .cast_into::<PyDict>()
+            .unwrap();
         assert_fields(&payload, &RECEIPT_FIELDS);
         assert_eq!(uint(&payload, "entered_marks"), Some(2));
         assert_eq!(uint(&payload, "completed_marks"), Some(1));
         assert_eq!(uint(&payload, "bar_samples"), Some(1));
         assert_eq!(uint(&payload, "finalization_attempts"), Some(0));
-        assert!(payload.get_item("selected_samples").unwrap().unwrap().is_none());
+        assert!(
+            payload
+                .get_item("selected_samples")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         payload.set_item("completed_marks", 900).unwrap();
         assert_eq!(retained.score_receipt(), Some(saved_receipt));
-        assert_eq!(uint(&receipt(&retained.scoring_payload(py).unwrap()), "completed_marks"), Some(1));
+        assert_eq!(
+            uint(
+                &receipt(&retained.scoring_payload(py).unwrap()),
+                "completed_marks"
+            ),
+            Some(1)
+        );
     });
 }
 
@@ -706,9 +881,18 @@ fn callback_only_and_scoring_disabled_owners_do_not_gain_score_receipts() {
     Python::initialize();
     Python::attach(|py| {
         for (owner, status) in [
-            (ReactiveWorkV1::single([4; 32], false), "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"),
-            (ReactiveWorkV1::participant([6; 32], false, 0, [5; 32]), "NOT_APPLICABLE_SCALAR_METRICS_DISABLED"),
-            (ReactiveWorkV1::batch([5; 32]), "NOT_APPLICABLE_CALLBACK_ONLY_OWNER"),
+            (
+                ReactiveWorkV1::single([4; 32], false),
+                "NOT_APPLICABLE_SCALAR_METRICS_DISABLED",
+            ),
+            (
+                ReactiveWorkV1::participant([6; 32], false, 0, [5; 32]),
+                "NOT_APPLICABLE_SCALAR_METRICS_DISABLED",
+            ),
+            (
+                ReactiveWorkV1::batch([5; 32]),
+                "NOT_APPLICABLE_CALLBACK_ONLY_OWNER",
+            ),
         ] {
             owner.record_score_receipt(Some(ReducerWorkReceiptV1::default()));
             assert!(owner.score_receipt().is_none());
@@ -743,19 +927,39 @@ fn reducer_getter_preserves_exact_uint64_fields_and_detached_prefix() {
         assert_eq!(text(&value, "request_fingerprint"), "81".repeat(32));
         assert_eq!(text(&value, "role"), "SINGLE_RUN");
         assert_eq!(text(&value, "scoring_status"), "PREFIX");
-        assert!(value.get_item("candidate_index").unwrap().unwrap().is_none());
-        assert!(value.get_item("shared_callback_owner").unwrap().unwrap().is_none());
+        assert!(
+            value
+                .get_item("candidate_index")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
+        assert!(
+            value
+                .get_item("shared_callback_owner")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         let prefix = receipt(&value);
         for (key, expected) in [
-            ("entered_marks", u64::MAX), ("completed_marks", u64::MAX),
-            ("bar_samples", u64::MAX), ("daily_samples", u64::MAX),
+            ("entered_marks", u64::MAX),
+            ("completed_marks", u64::MAX),
+            ("bar_samples", u64::MAX),
+            ("daily_samples", u64::MAX),
             ("finalization_attempts", 0),
         ] {
             let count = prefix.get_item(key).unwrap().unwrap();
             assert!(count.is_exact_instance_of::<pyo3::types::PyInt>());
             assert_eq!(count.extract::<u64>().unwrap(), expected);
         }
-        assert!(prefix.get_item("finalized").unwrap().unwrap().is_exact_instance_of::<pyo3::types::PyBool>());
+        assert!(
+            prefix
+                .get_item("finalized")
+                .unwrap()
+                .unwrap()
+                .is_exact_instance_of::<pyo3::types::PyBool>()
+        );
         let before = json(py, &value);
         prefix.set_item("entered_marks", true).unwrap();
         value.set_item("schema", "forged").unwrap();
@@ -773,9 +977,19 @@ fn reducer_getter_distinguishes_not_observed_and_invalid_owner_or_receipt() {
         assert_eq!(text(&initial, "scoring_status"), "NOT_OBSERVED");
         assert!(initial.get_item("receipt").unwrap().unwrap().is_none());
         owner.record_score_receipt(Some(ReducerWorkReceiptV1::default()));
-        assert!(owner.scoring_payload(py).unwrap().get_item("receipt").unwrap().unwrap().is_none());
+        assert!(
+            owner
+                .scoring_payload(py)
+                .unwrap()
+                .get_item("receipt")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         let invalid = ReducerWorkReceiptV1 {
-            entered_marks: 2, completed_marks: 1, bar_samples: 1,
+            entered_marks: 2,
+            completed_marks: 1,
+            bar_samples: 1,
             invalid_reason: Some("COUNTER_OVERFLOW"),
             ..Default::default()
         };
@@ -786,7 +1000,10 @@ fn reducer_getter_distinguishes_not_observed_and_invalid_owner_or_receipt() {
         assert_eq!(uint(&receipt(&value), "completed_marks"), Some(1));
         owner.lock().invalid_reason = Some("OBSERVATION_COMPLETION_MISMATCH");
         let value = owner.scoring_payload(py).unwrap();
-        assert_eq!(text(&value, "owner_invalid_reason"), "OBSERVATION_COMPLETION_MISMATCH");
+        assert_eq!(
+            text(&value, "owner_invalid_reason"),
+            "OBSERVATION_COMPLETION_MISMATCH"
+        );
         assert_eq!(owner.score_receipt(), Some(invalid));
         let missing = ReactiveWorkV1::single([0x83; 32], true);
         missing.enter_observation(0);
@@ -821,17 +1038,26 @@ fn reducer_getter_rejects_unknown_protocol_values_and_unbounded_reasons() {
             "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
         );
-        for reason in ["", "lowercase", "BAD REASON", "BAD\nREASON", "\u{e9}", LONG_REASON] {
+        for reason in [
+            "",
+            "lowercase",
+            "BAD REASON",
+            "BAD\nREASON",
+            "\u{e9}",
+            LONG_REASON,
+        ] {
             owner.lock().invalid_reason = Some(reason);
             assert!(owner.scoring_payload(py).is_err());
             owner.lock().invalid_reason = None;
             owner.record_score_receipt(Some(ReducerWorkReceiptV1 {
-                invalid_reason: Some(reason), ..Default::default()
+                invalid_reason: Some(reason),
+                ..Default::default()
             }));
             assert!(owner.scoring_payload(py).is_err());
         }
         owner.record_score_receipt(Some(ReducerWorkReceiptV1 {
-            selected_population: Some("account_pnl"), ..Default::default()
+            selected_population: Some("account_pnl"),
+            ..Default::default()
         }));
         assert!(owner.scoring_payload(py).is_err());
         let disabled = ReactiveWorkV1::single([0x86; 32], false);
@@ -849,28 +1075,69 @@ fn reducer_getter_marks_inconsistent_terminal_receipts_invalid_without_repair() 
     Python::attach(|py| {
         let owner = ReactiveWorkV1::single([0x89; 32], true);
         let valid = ReducerWorkReceiptV1 {
-            entered_marks: 5, completed_marks: 5, bar_samples: 5, daily_samples: 2,
-            finalization_attempts: 1, finalized: true,
-            selected_population: Some("daily_returns"), selected_samples: Some(2),
+            entered_marks: 5,
+            completed_marks: 5,
+            bar_samples: 5,
+            daily_samples: 2,
+            finalization_attempts: 1,
+            finalized: true,
+            selected_population: Some("daily_returns"),
+            selected_samples: Some(2),
             invalid_reason: None,
         };
         for invalid in [
-            ReducerWorkReceiptV1 { finalization_attempts: 2, ..valid },
-            ReducerWorkReceiptV1 { finalization_attempts: 0, ..valid },
-            ReducerWorkReceiptV1 { completed_marks: 4, ..valid },
-            ReducerWorkReceiptV1 { completed_marks: 6, ..valid },
-            ReducerWorkReceiptV1 { selected_samples: Some(5), ..valid },
-            ReducerWorkReceiptV1 { selected_samples: None, ..valid },
-            ReducerWorkReceiptV1 { selected_population: None, ..valid },
-            ReducerWorkReceiptV1 { finalized: false, ..valid },
+            ReducerWorkReceiptV1 {
+                finalization_attempts: 2,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                finalization_attempts: 0,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                completed_marks: 4,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                completed_marks: 6,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                selected_samples: Some(5),
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                selected_samples: None,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                selected_population: None,
+                ..valid
+            },
+            ReducerWorkReceiptV1 {
+                finalized: false,
+                ..valid
+            },
         ] {
             owner.record_score_receipt(Some(invalid));
             let value = owner.scoring_payload(py).unwrap();
             assert_eq!(text(&value, "scoring_status"), "INVALID");
-            assert_eq!(uint(&receipt(&value), "entered_marks"), Some(invalid.entered_marks));
-            assert_eq!(uint(&receipt(&value), "completed_marks"), Some(invalid.completed_marks));
-            assert_eq!(uint(&receipt(&value), "finalization_attempts"), Some(invalid.finalization_attempts));
-            assert_eq!(uint(&receipt(&value), "selected_samples"), invalid.selected_samples);
+            assert_eq!(
+                uint(&receipt(&value), "entered_marks"),
+                Some(invalid.entered_marks)
+            );
+            assert_eq!(
+                uint(&receipt(&value), "completed_marks"),
+                Some(invalid.completed_marks)
+            );
+            assert_eq!(
+                uint(&receipt(&value), "finalization_attempts"),
+                Some(invalid.finalization_attempts)
+            );
+            assert_eq!(
+                uint(&receipt(&value), "selected_samples"),
+                invalid.selected_samples
+            );
             assert_eq!(owner.score_receipt(), Some(invalid));
         }
         owner.record_score_receipt(Some(valid));
@@ -888,11 +1155,27 @@ fn reducer_getter_selects_real_bar_and_daily_populations_without_scored_bars() {
     Python::attach(|py| {
         for (stamps, population, samples) in [
             (vec![0, 1, 2], "bar_returns", 3),
-            (vec![0, 1, 86_400_000_000_000, 86_400_000_000_001, 172_800_000_000_000], "daily_returns", 2),
+            (
+                vec![
+                    0,
+                    1,
+                    86_400_000_000_000,
+                    86_400_000_000_001,
+                    172_800_000_000_000,
+                ],
+                "daily_returns",
+                2,
+            ),
         ] {
             let mut reducer = crate::reactive_score::ReactiveOnlineScoreV1::new(
-                1000., 1, 365, 8760., 0, 3 * 86_400_000_000_000,
-            ).unwrap();
+                1000.,
+                1,
+                365,
+                8760.,
+                0,
+                3 * 86_400_000_000_000,
+            )
+            .unwrap();
             reducer.enable_work_capture();
             let owner = ReactiveWorkV1::single([0x90; 32], true);
             for &stamp in &stamps {
@@ -902,7 +1185,13 @@ fn reducer_getter_selects_real_bar_and_daily_populations_without_scored_bars() {
             let prefix = owner.scoring_payload(py).unwrap();
             assert_eq!(text(&prefix, "scoring_status"), "PREFIX");
             assert_eq!(uint(&receipt(&prefix), "finalization_attempts"), Some(0));
-            assert!(receipt(&prefix).get_item("selected_population").unwrap().unwrap().is_none());
+            assert!(
+                receipt(&prefix)
+                    .get_item("selected_population")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
             reducer.finish();
             owner.record_score_receipt(reducer.work_snapshot());
             owner.finish(true, None, None);
@@ -912,8 +1201,14 @@ fn reducer_getter_selects_real_bar_and_daily_populations_without_scored_bars() {
             assert_eq!(text(&value, "scoring_status"), "FINALIZED");
             assert_eq!(text(&receipt(&value), "selected_population"), population);
             assert_eq!(uint(&receipt(&value), "selected_samples"), Some(samples));
-            assert_eq!(uint(&receipt(&value), "completed_marks"), Some(stamps.len() as u64));
-            assert_eq!(uint(&receipt(&value), "bar_samples"), Some(stamps.len() as u64));
+            assert_eq!(
+                uint(&receipt(&value), "completed_marks"),
+                Some(stamps.len() as u64)
+            );
+            assert_eq!(
+                uint(&receipt(&value), "bar_samples"),
+                Some(stamps.len() as u64)
+            );
             assert_eq!(uint(&receipt(&value), "finalization_attempts"), Some(1));
             assert_eq!(uint(&receipt(&prefix), "finalization_attempts"), Some(0));
         }
@@ -930,39 +1225,68 @@ fn batch_reducer_getter_enforces_order_custody_and_its_separate_size_bound() {
         );
         let root = ReactiveWorkV1::batch([0x91; 32]);
         root.lock().invalid_reason = Some(REASON);
-        let owners = (0..64).map(|index| {
-            let owner = ReactiveWorkV1::participant([0x92; 32], true, index, [0x91; 32]);
-            owner.lock().invalid_reason = Some(REASON);
-            owner.record_score_receipt(Some(ReducerWorkReceiptV1 {
-                entered_marks: u64::MAX, completed_marks: u64::MAX,
-                bar_samples: u64::MAX, daily_samples: u64::MAX,
-                finalization_attempts: u64::MAX, finalized: true,
-                selected_population: Some("daily_returns"), selected_samples: Some(u64::MAX),
-                invalid_reason: Some(REASON),
-            }));
-            owner
-        }).collect::<Vec<_>>();
-        let value = root.batch_scoring_payload(py, owners.iter().map(Some)).unwrap();
+        let owners = (0..64)
+            .map(|index| {
+                let owner = ReactiveWorkV1::participant([0x92; 32], true, index, [0x91; 32]);
+                owner.lock().invalid_reason = Some(REASON);
+                owner.record_score_receipt(Some(ReducerWorkReceiptV1 {
+                    entered_marks: u64::MAX,
+                    completed_marks: u64::MAX,
+                    bar_samples: u64::MAX,
+                    daily_samples: u64::MAX,
+                    finalization_attempts: u64::MAX,
+                    finalized: true,
+                    selected_population: Some("daily_returns"),
+                    selected_samples: Some(u64::MAX),
+                    invalid_reason: Some(REASON),
+                }));
+                owner
+            })
+            .collect::<Vec<_>>();
+        let value = root
+            .batch_scoring_payload(py, owners.iter().map(Some))
+            .unwrap();
         scoring_shape(&value, true);
-        let parts = value.get_item("candidate_work").unwrap().unwrap().cast_into::<PyList>().unwrap();
+        let parts = value
+            .get_item("candidate_work")
+            .unwrap()
+            .unwrap()
+            .cast_into::<PyList>()
+            .unwrap();
         assert_eq!(parts.len(), 64);
         for (index, part) in parts.iter().enumerate() {
-            assert_eq!(uint(&part.cast_into::<PyDict>().unwrap(), "candidate_index"), Some(index as u64));
+            assert_eq!(
+                uint(&part.cast_into::<PyDict>().unwrap(), "candidate_index"),
+                Some(index as u64)
+            );
         }
         assert!(json(py, &value).len() < 128 * 1024);
-        let oversized = (0..65).map(|index|
-            ReactiveWorkV1::participant([index as u8; 32], true, index, [0x91; 32])
-        ).collect::<Vec<_>>();
-        assert!(root.batch_scoring_payload(py, oversized.iter().map(Some)).is_err());
-        assert!(root.batch_scoring_payload(py, [Some(&owners[1]), Some(&owners[0])].into_iter()).is_err());
+        let oversized = (0..65)
+            .map(|index| ReactiveWorkV1::participant([index as u8; 32], true, index, [0x91; 32]))
+            .collect::<Vec<_>>();
+        assert!(
+            root.batch_scoring_payload(py, oversized.iter().map(Some))
+                .is_err()
+        );
+        assert!(
+            root.batch_scoring_payload(py, [Some(&owners[1]), Some(&owners[0])].into_iter())
+                .is_err()
+        );
         assert!(root.batch_scoring_payload(py, [None].into_iter()).is_err());
         owners[0].lock().shared_callback_owner = Some([0x93; 32]);
-        assert!(root.batch_scoring_payload(py, owners.iter().map(Some)).is_err());
+        assert!(
+            root.batch_scoring_payload(py, owners.iter().map(Some))
+                .is_err()
+        );
         assert_eq!(text(&root.payload(py, None).unwrap(), "schema"), SCHEMA);
         let mut output = ReactiveCandidateBatchRunOutputCore {
-            data: None, physical_work: Some(root), participant_work: None,
-            candidate_ids: vec![0], candidate_error_codes: vec![0],
-            batch_callback_count: 0, batch_callback_bar: Vec::new(),
+            data: None,
+            physical_work: Some(root),
+            participant_work: None,
+            candidate_ids: vec![0],
+            candidate_error_codes: vec![0],
+            batch_callback_count: 0,
+            batch_callback_bar: Vec::new(),
             batch_callback_candidate_count: Vec::new(),
         };
         assert!(output.scoring_work_snapshot(py).is_err());
@@ -978,26 +1302,84 @@ fn reducer_schema_marker_and_all_four_python_getters_are_exported() {
     Python::attach(|py| {
         let module = PyModule::new(py, "_quantbt_native").unwrap();
         crate::_quantbt_native(&module).unwrap();
-        assert_eq!(module.getattr("REACTIVE_REDUCER_WORK_SCHEMA_V1").unwrap().extract::<String>().unwrap(), REDUCER_SCHEMA);
-        assert_eq!(module.getattr("REACTIVE_PHYSICAL_WORK_SCHEMA_V1").unwrap().extract::<String>().unwrap(), SCHEMA);
+        assert_eq!(
+            module
+                .getattr("REACTIVE_REDUCER_WORK_SCHEMA_V1")
+                .unwrap()
+                .extract::<String>()
+                .unwrap(),
+            REDUCER_SCHEMA
+        );
+        assert_eq!(
+            module
+                .getattr("REACTIVE_PHYSICAL_WORK_SCHEMA_V1")
+                .unwrap()
+                .extract::<String>()
+                .unwrap(),
+            SCHEMA
+        );
         for name in [
-            "ReactiveNumericRunnerCore", "ReactiveNumericRunOutputV1",
-            "ReactiveCandidateBatchRunnerCore", "ReactiveCandidateBatchRunOutputV1",
+            "ReactiveNumericRunnerCore",
+            "ReactiveNumericRunOutputV1",
+            "ReactiveCandidateBatchRunnerCore",
+            "ReactiveCandidateBatchRunOutputV1",
         ] {
-            assert!(module.getattr(name).unwrap().hasattr("scoring_work_snapshot").unwrap());
+            assert!(
+                module
+                    .getattr(name)
+                    .unwrap()
+                    .hasattr("scoring_work_snapshot")
+                    .unwrap()
+            );
         }
         let owner = Py::new(py, runner(py, true)).unwrap();
-        assert!(owner.bind(py).call_method0("scoring_work_snapshot").unwrap().is_none());
-        let output = Py::new(py, ReactiveNumericRunOutputCore::from_data(ReactiveRunData::default())).unwrap();
-        assert!(output.bind(py).call_method0("scoring_work_snapshot").unwrap().is_none());
+        assert!(
+            owner
+                .bind(py)
+                .call_method0("scoring_work_snapshot")
+                .unwrap()
+                .is_none()
+        );
+        let output = Py::new(
+            py,
+            ReactiveNumericRunOutputCore::from_data(ReactiveRunData::default()),
+        )
+        .unwrap();
+        assert!(
+            output
+                .bind(py)
+                .call_method0("scoring_work_snapshot")
+                .unwrap()
+                .is_none()
+        );
         let batch_owner = Py::new(py, batch(py, true)).unwrap();
-        assert!(batch_owner.bind(py).call_method0("scoring_work_snapshot").unwrap().is_none());
-        let batch_output = Py::new(py, ReactiveCandidateBatchRunOutputCore {
-            data: None, physical_work: None, participant_work: None,
-            candidate_ids: Vec::new(), candidate_error_codes: Vec::new(),
-            batch_callback_count: 0, batch_callback_bar: Vec::new(),
-            batch_callback_candidate_count: Vec::new(),
-        }).unwrap();
-        assert!(batch_output.bind(py).call_method0("scoring_work_snapshot").unwrap().is_none());
+        assert!(
+            batch_owner
+                .bind(py)
+                .call_method0("scoring_work_snapshot")
+                .unwrap()
+                .is_none()
+        );
+        let batch_output = Py::new(
+            py,
+            ReactiveCandidateBatchRunOutputCore {
+                data: None,
+                physical_work: None,
+                participant_work: None,
+                candidate_ids: Vec::new(),
+                candidate_error_codes: Vec::new(),
+                batch_callback_count: 0,
+                batch_callback_bar: Vec::new(),
+                batch_callback_candidate_count: Vec::new(),
+            },
+        )
+        .unwrap();
+        assert!(
+            batch_output
+                .bind(py)
+                .call_method0("scoring_work_snapshot")
+                .unwrap()
+                .is_none()
+        );
     });
 }

@@ -66,9 +66,16 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     d.set_item("factors", factors)?;
     d.set_item("profile_id", u.profile_id)?;
     d.set_item("profile_revision", u.profile_revision)?;
-    d.set_item("method", u.method.as_ref().map(|m| {
-        if matches!(m, RiskMethodV1::TieredGross(_)) { "TieredGross".to_owned() } else { format!("{m:?}") }
-    }))?;
+    d.set_item(
+        "method",
+        u.method.as_ref().map(|m| {
+            if matches!(m, RiskMethodV1::TieredGross(_)) {
+                "TieredGross".to_owned()
+            } else {
+                format!("{m:?}")
+            }
+        }),
+    )?;
     if let Some(RiskMethodV1::TieredGross(schedule)) = &u.method {
         d.set_item("margin_manifest_sha256", &schedule.manifest_sha256)?;
         d.set_item("margin_resolved_sha256", &schedule.resolved_sha256)?;
@@ -158,7 +165,10 @@ fn snapshot<'py>(py: Python<'py>, s: &RiskSnapshotV1) -> PyResult<Bound<'py, PyD
         for pool in &s.pools {
             let row = PyDict::new(py);
             row.set_item("pool_id", pool.pool_id)?;
-            row.set_item("physical_accounts", pool.accounts.iter().map(|a| a.0).collect::<Vec<_>>())?;
+            row.set_item(
+                "physical_accounts",
+                pool.accounts.iter().map(|a| a.0).collect::<Vec<_>>(),
+            )?;
             for (name, value) in [
                 ("nav", pool.nav),
                 ("eligible_collateral", pool.eligible_collateral),

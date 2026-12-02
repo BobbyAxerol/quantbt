@@ -50,14 +50,19 @@ impl CarrySessionV1 {
         Ok(session)
     }
 
-    pub fn new(
-        request: FinancialReplayRequestV1,
-        bundle: CarryBundleV1,
-    ) -> FinancialResult<Self> {
+    pub fn new(request: FinancialReplayRequestV1, bundle: CarryBundleV1) -> FinancialResult<Self> {
         let super::inputs::PreparedCarryInputsV1 {
-            request, mut clock, financial, economic, events, duplicates,
-            product_managed, liquidity_retries, fx_invalidation_enabled,
-            work_order_contract, work_bar_controller_contract,
+            request,
+            mut clock,
+            financial,
+            economic,
+            events,
+            duplicates,
+            product_managed,
+            liquidity_retries,
+            fx_invalidation_enabled,
+            work_order_contract,
+            work_bar_controller_contract,
         } = super::inputs::prepare_carry_inputs_v1(request, bundle)?;
         clock
             .admit_batch(&events)
@@ -302,9 +307,15 @@ impl CarrySessionV1 {
         report.bar_controller_work = self.bar_controller_actual_work_snapshot();
         report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {
-            let receipt_source = self.inherited_terminal_order_feedback()
+            let receipt_source = self
+                .inherited_terminal_order_feedback()
                 .map(|_| crate::orders::execution_v1::IMPORTED_RECEIPT_SETUP_ID);
-            match orders.output_with_receipt_source(&self.account, self.retention, self.frame.as_of, receipt_source) {
+            match orders.output_with_receipt_source(
+                &self.account,
+                self.retention,
+                self.frame.as_of,
+                receipt_source,
+            ) {
                 Ok(mut output) => {
                     let mut matches = self.package_match_sources();
                     for row in &mut output.packages {
@@ -636,9 +647,14 @@ impl CarrySessionV1 {
             fee.fees = event.fees.clone();
             operations.push(fee);
         }
-        if let CarryActionV1::Product(crate::account::products::ProductActionV1::ExpiryRetireOrdersV1 {
-            account, instrument, ..
-        }) = event.action {
+        if let CarryActionV1::Product(
+            crate::account::products::ProductActionV1::ExpiryRetireOrdersV1 {
+                account,
+                instrument,
+                ..
+            },
+        ) = event.action
+        {
             self.commit_product_expiry_and_orders(event, account, instrument, &mut operations)?;
         } else if !operations.is_empty() {
             self.commit_account_effects(
@@ -691,11 +707,11 @@ impl CarrySessionV1 {
 }
 
 #[cfg(test)]
-#[path = "price_observation_tests.rs"]
-mod price_observation_tests;
-#[cfg(test)]
 #[path = "final_observer_tests.rs"]
 mod final_observer_tests;
+#[cfg(test)]
+#[path = "price_observation_tests.rs"]
+mod price_observation_tests;
 
 #[derive(Debug)]
 pub struct CarryReplayFailureV1 {
@@ -763,7 +779,14 @@ pub fn run_financial_carry_with_final_observer_v1<T, F>(
     observations: Option<FinancialObservationPlan>,
     observe: F,
 ) -> (
-    Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1>,
+    Result<
+        (
+            FinancialReplayOutputV1,
+            CarryReportV1,
+            Vec<LiquidityPointV1>,
+        ),
+        CarryReplayFailureV1,
+    >,
     Option<T>,
 )
 where
@@ -818,15 +841,18 @@ where
     };
     let captured = observe(&session);
     let accepted_operations = session.account.operation_count();
-    (Ok((
-        FinancialReplayOutputV1 {
-            account: session.account,
-            valuation,
-            accepted_operations,
-            duplicate_operations: report.duplicates,
-            observations: session.observations,
-        },
-        report,
-        ladder,
-    )), Some(captured))
+    (
+        Ok((
+            FinancialReplayOutputV1 {
+                account: session.account,
+                valuation,
+                accepted_operations,
+                duplicate_operations: report.duplicates,
+                observations: session.observations,
+            },
+            report,
+            ladder,
+        )),
+        Some(captured),
+    )
 }

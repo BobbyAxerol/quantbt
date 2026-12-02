@@ -44,8 +44,8 @@ pub use algorithms::AlgorithmExecutionCore;
 pub use decision::OrderDecisionCore;
 pub use execution::OrderExecutionOutputCore;
 pub use frontiers::OrderReportFrontierCore;
-pub use packages::PackageExecutionCore;
 pub use package_parent::PackageParentControlCore;
+pub use packages::PackageExecutionCore;
 
 type ArraySchema = (String, &'static str, usize, Vec<&'static str>);
 type EnumSchema = (&'static str, Vec<(u8, &'static str)>);

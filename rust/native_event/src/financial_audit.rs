@@ -50,17 +50,28 @@ impl FinancialAuditPlanV1 {
             });
         FinancialAuditObservationV1 {
             account: captured,
-            revised: account.capture_revised_audit_snapshot_v1(self.as_of, self.budget)
-                .map_err(|e| e.to_string()).map(|capture| capture.map(|capture| match capture {
-                    FinancialAuditCaptureV1::Complete(snapshot) => Ok(Arc::new(snapshot)),
-                    FinancialAuditCaptureV1::Omitted { .. } => Err("revised audit omitted".into()),
-                })).unwrap_or_else(|e| Some(Err(e))),
+            revised: account
+                .capture_revised_audit_snapshot_v1(self.as_of, self.budget)
+                .map_err(|e| e.to_string())
+                .map(|capture| {
+                    capture.map(|capture| match capture {
+                        FinancialAuditCaptureV1::Complete(snapshot) => Ok(Arc::new(snapshot)),
+                        FinancialAuditCaptureV1::Omitted { .. } => {
+                            Err("revised audit omitted".into())
+                        }
+                    })
+                })
+                .unwrap_or_else(|e| Some(Err(e))),
             carry: None,
             clock: None,
         }
     }
 
-    pub(crate) fn observe_session(self, session: &CarrySessionV1, recorded_stream: bool) -> FinancialAuditObservationV1 {
+    pub(crate) fn observe_session(
+        self,
+        session: &CarrySessionV1,
+        recorded_stream: bool,
+    ) -> FinancialAuditObservationV1 {
         let mut captured = self.observe_account(session.account());
         captured.carry = Some(
             session
@@ -73,8 +84,13 @@ impl FinancialAuditPlanV1 {
                     }
                 }),
         );
-        let remaining = captured.carry.as_ref().and_then(|value| value.as_ref().ok())
-            .map_or(0, |value| self.maximum_auxiliary_rows.saturating_sub(value.rows()));
+        let remaining = captured
+            .carry
+            .as_ref()
+            .and_then(|value| value.as_ref().ok())
+            .map_or(0, |value| {
+                self.maximum_auxiliary_rows.saturating_sub(value.rows())
+            });
         let clock = if self.modeled_working_handoff {
             session.capture_execution_clock_with_modeled_working_v1(self.as_of, remaining)
         } else if self.modeled_terminal_handoff {
@@ -82,13 +98,19 @@ impl FinancialAuditPlanV1 {
         } else if self.modeled_action_receipts {
             session.capture_execution_clock_with_modeled_receipts_v1(self.as_of, remaining)
         } else if recorded_stream {
-            session.capture_execution_clock_with_recorded_stream_v1(self.opening_at, self.as_of, remaining)
+            session.capture_execution_clock_with_recorded_stream_v1(
+                self.opening_at,
+                self.as_of,
+                remaining,
+            )
         } else {
             session.capture_execution_clock_v2(self.as_of, remaining)
         };
-        captured.clock = Some(clock
-            .map_err(|error| error.to_string()).and_then(|value|
-                value.map(Arc::new).ok_or_else(|| "actual financial clock omitted by retention".into())));
+        captured.clock = Some(clock.map_err(|error| error.to_string()).and_then(|value| {
+            value
+                .map(Arc::new)
+                .ok_or_else(|| "actual financial clock omitted by retention".into())
+        }));
         captured
     }
 }
@@ -100,8 +122,19 @@ impl FinancialAuditOutputV1 {
         packages: Option<&[PackageExecutionOutputV1]>,
         request_status: &'static str,
     ) -> Self {
-        let revised = observed.revised.clone().map(|account| Box::new(Self::capture(plan,
-            FinancialAuditObservationV1 { account, revised: None, carry: None, clock: None }, None, request_status)));
+        let revised = observed.revised.clone().map(|account| {
+            Box::new(Self::capture(
+                plan,
+                FinancialAuditObservationV1 {
+                    account,
+                    revised: None,
+                    carry: None,
+                    clock: None,
+                },
+                None,
+                request_status,
+            ))
+        });
         let account = observed.account.clone().and_then(|snapshot| {
             FinancialAccountPagesV1::capture(snapshot).map_err(|e| e.to_string())
         });
@@ -125,87 +158,182 @@ impl FinancialAuditOutputV1 {
         self.account.is_ok() && self.carry.as_ref().is_none_or(Result::is_ok)
     }
 
-    pub(crate) fn revised(&self) -> Option<&Self> { self.revised.as_deref() }
+    pub(crate) fn revised(&self) -> Option<&Self> {
+        self.revised.as_deref()
+    }
 
     fn expiry_state_only(&self) -> bool {
-        self.request_status == "UNPRICEABLE" && self.complete()
-            && self.observed.clock.as_ref().and_then(|value| value.as_ref().ok()).is_some_and(|clock| {
-                clock.complete_owner && clock.product_lifecycle.as_ref().is_some_and(|row| row.has_unbooked_expiry())
-            })
+        self.request_status == "UNPRICEABLE"
+            && self.complete()
+            && self
+                .observed
+                .clock
+                .as_ref()
+                .and_then(|value| value.as_ref().ok())
+                .is_some_and(|clock| {
+                    clock.complete_owner
+                        && clock
+                            .product_lifecycle
+                            .as_ref()
+                            .is_some_and(|row| row.has_unbooked_expiry())
+                })
     }
 
     fn action_clock(&self) -> Option<&quantbt_engine::account::carry::FinancialExecutionClockV2> {
-        self.observed.clock.as_ref()?.as_ref().ok().map(Arc::as_ref).filter(|clock| {
-            clock.complete_owner && (self.request_status == "COMPLETE" || self.expiry_state_only())
+        self.observed
+            .clock
+            .as_ref()?
+            .as_ref()
+            .ok()
+            .map(Arc::as_ref)
+            .filter(|clock| {
+                clock.complete_owner
+                    && (self.request_status == "COMPLETE" || self.expiry_state_only())
+            })
+    }
+
+    pub(crate) fn actual_clock_metadata_v2<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.observed
+            .clock
+            .as_ref()
+            .map(|value| {
+                crate::financial_clock::metadata(
+                    py,
+                    value,
+                    self.request_status,
+                    self.plan.maximum_auxiliary_rows,
+                    self.expiry_state_only(),
+                )
+            })
+            .transpose()
+    }
+
+    pub(crate) fn action_receipt_frontier_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.action_clock().map_or(Ok(None), |clock| {
+            crate::financial_clock::action_receipt_frontier_v1(py, clock)
         })
     }
 
-    pub(crate) fn actual_clock_metadata_v2<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.observed.clock.as_ref().map(|value|
-            crate::financial_clock::metadata(py,value,self.request_status,self.plan.maximum_auxiliary_rows,self.expiry_state_only())).transpose()
-    }
-
-    pub(crate) fn action_receipt_frontier_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
-        self.action_clock().map_or(Ok(None), |clock| crate::financial_clock::action_receipt_frontier_v1(py, clock))
-    }
-
-    pub(crate) fn terminal_order_feedback_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+    pub(crate) fn terminal_order_feedback_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         let clock = self.action_clock()?;
         let feedback = clock.terminal_order_feedback.as_ref()?;
-        Some((pyo3::types::PyBytes::new(py, &feedback.encode()?), feedback.pending_event_ids().collect()))
+        Some((
+            pyo3::types::PyBytes::new(py, &feedback.encode()?),
+            feedback.pending_event_ids().collect(),
+        ))
     }
 
-    pub(crate) fn working_order_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,Option<u64>,Option<u32>)>)> {
+    pub(crate) fn working_order_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(
+        Bound<'py, pyo3::types::PyBytes>,
+        Vec<u64>,
+        Vec<u64>,
+        Vec<(u64, Option<u64>, Option<u32>)>,
+    )> {
         let clock = self.action_clock()?;
         if let Some(handoff) = clock.modeled_working_order_handoff.as_ref() {
-            return Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.book.feedback.pending_event_ids().collect(),
-                handoff.working_ids().collect(), handoff.scheduled_owners()));
+            return Some((
+                pyo3::types::PyBytes::new(py, &handoff.encode()?),
+                handoff.book.feedback.pending_event_ids().collect(),
+                handoff.working_ids().collect(),
+                handoff.scheduled_owners(),
+            ));
         }
         let handoff = clock.working_order_handoff.as_ref()?;
-        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.feedback.pending_event_ids().collect(),
-              handoff.working_ids().collect(), handoff.scheduled_owners()))
+        Some((
+            pyo3::types::PyBytes::new(py, &handoff.encode()?),
+            handoff.feedback.pending_event_ids().collect(),
+            handoff.working_ids().collect(),
+            handoff.scheduled_owners(),
+        ))
     }
 
-    pub(crate) fn correction_handoff_v1<'py>(&self, py: Python<'py>) -> Option<Bound<'py, pyo3::types::PyBytes>> {
+    pub(crate) fn correction_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<Bound<'py, pyo3::types::PyBytes>> {
         let clock = self.action_clock()?;
-        Some(pyo3::types::PyBytes::new(py, &clock.correction_handoff.as_ref()?.encode()?))
+        Some(pyo3::types::PyBytes::new(
+            py,
+            &clock.correction_handoff.as_ref()?.encode()?,
+        ))
     }
 
-    pub(crate) fn funding_handoff_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
+    pub(crate) fn funding_handoff_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
         let clock = self.action_clock()?;
         let handoff = clock.funding_handoff.as_ref()?;
-        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.scheduled_owners()?))
+        Some((
+            pyo3::types::PyBytes::new(py, &handoff.encode()?),
+            handoff.scheduled_owners()?,
+        ))
     }
 
-    pub(crate) fn product_lifecycle_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
+    pub(crate) fn product_lifecycle_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
         let clock = self.action_clock()?;
         let handoff = clock.product_lifecycle.as_ref()?;
-        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.scheduled_owners()))
+        Some((
+            pyo3::types::PyBytes::new(py, &handoff.encode()?),
+            handoff.scheduled_owners(),
+        ))
     }
 
-    pub(crate) fn terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
-        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+    pub(crate) fn terminal_correction_orders_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         let clock = self.action_clock()?;
         let handoff = clock.terminal_correction_orders.as_ref()?;
-        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.feedback.pending_event_ids().collect()))
+        Some((
+            pyo3::types::PyBytes::new(py, &handoff.encode()?),
+            handoff.feedback.pending_event_ids().collect(),
+        ))
     }
 
-    pub(crate) fn actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>,
-        start: &Bound<'py, PyAny>, limit: &Bound<'py, PyAny>, cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyDict>> {
-        let (section,start,limit,cells)=crate::financial_audit_request::page_arguments(section,start,limit,cells,self.plan)?;
-        let value=self.observed.clock.as_ref().ok_or_else(||PyValueError::new_err("actual financial clock not captured"))?
-            .as_ref().map_err(|reason|PyValueError::new_err(reason.clone()))?;
-        crate::financial_clock::page(py,value,&section,start,limit,cells)
+    pub(crate) fn actual_clock_page_v2<'py>(
+        &self,
+        py: Python<'py>,
+        section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>,
+        cells: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let (section, start, limit, cells) = crate::financial_audit_request::page_arguments(
+            section, start, limit, cells, self.plan,
+        )?;
+        let value = self
+            .observed
+            .clock
+            .as_ref()
+            .ok_or_else(|| PyValueError::new_err("actual financial clock not captured"))?
+            .as_ref()
+            .map_err(|reason| PyValueError::new_err(reason.clone()))?;
+        crate::financial_clock::page(py, value, &section, start, limit, cells)
     }
 
     pub(crate) fn failure_reason(&self) -> String {
         [
             self.account.as_ref().err().map(|s| format!("account: {s}")),
-            self.revised.as_ref().filter(|r| !r.complete()).map(|r| format!("revised: {}", r.failure_reason())),
+            self.revised
+                .as_ref()
+                .filter(|r| !r.complete())
+                .map(|r| format!("revised: {}", r.failure_reason())),
             self.carry
                 .as_ref()
                 .and_then(|c| c.as_ref().err())

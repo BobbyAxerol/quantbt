@@ -1,9 +1,9 @@
 //! Package orchestration emits commands into the existing financial session.
 mod adverse;
 mod atomic;
-mod budgets;
 #[cfg(test)]
 mod atomic_tests;
+mod budgets;
 mod financial;
 mod hedge;
 mod lifecycle;

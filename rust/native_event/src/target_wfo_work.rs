@@ -5,12 +5,12 @@ use std::sync::Arc;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyModule};
-use quantbt_domain::execution_work::{
-    EXECUTION_WORK_SCHEMA_V1, ExecutionWorkRouteV1, ExecutionWorkSnapshotV1, ExecutionWorkStatusV1,
-};
 use quantbt_batch::target_wfo_work::{
     MAX_TARGET_WFO_WORK_ROWS, TARGET_WFO_WORK_SCHEMA_V1, TargetWfoWorkCaptureV1,
     TargetWfoWorkOutcomeV1, TargetWfoWorkSnapshotV1,
+};
+use quantbt_domain::execution_work::{
+    EXECUTION_WORK_SCHEMA_V1, ExecutionWorkRouteV1, ExecutionWorkSnapshotV1, ExecutionWorkStatusV1,
 };
 
 #[pyclass(name = "NativeTargetWfoWorkCaptureV1", module = "_quantbt_native")]
@@ -23,7 +23,9 @@ impl NativeTargetWfoWorkCaptureCore {
     #[new]
     #[pyo3(signature = (max_rows=MAX_TARGET_WFO_WORK_ROWS))]
     fn new(max_rows: usize) -> PyResult<Self> {
-        Ok(Self { inner: TargetWfoWorkCaptureV1::new(max_rows).map_err(PyValueError::new_err)? })
+        Ok(Self {
+            inner: TargetWfoWorkCaptureV1::new(max_rows).map_err(PyValueError::new_err)?,
+        })
     }
 
     #[getter]
@@ -38,7 +40,12 @@ impl NativeTargetWfoWorkCaptureCore {
     }
 }
 
-#[pyclass(frozen, from_py_object, name = "NativeTargetWfoWorkSnapshotV1", module = "_quantbt_native")]
+#[pyclass(
+    frozen,
+    from_py_object,
+    name = "NativeTargetWfoWorkSnapshotV1",
+    module = "_quantbt_native"
+)]
 #[derive(Clone)]
 pub(crate) struct NativeTargetWfoWorkSnapshotCore {
     pub(crate) inner: Arc<TargetWfoWorkSnapshotV1>,
@@ -66,24 +73,36 @@ fn outcome_name(outcome: TargetWfoWorkOutcomeV1) -> &'static str {
     }
 }
 
-fn probe_dict<'py>(py: Python<'py>, probe: &ExecutionWorkSnapshotV1) -> PyResult<Bound<'py, PyDict>> {
+fn probe_dict<'py>(
+    py: Python<'py>,
+    probe: &ExecutionWorkSnapshotV1,
+) -> PyResult<Bound<'py, PyDict>> {
     let value = PyDict::new(py);
     value.set_item("schema", probe.schema)?;
     value.set_item("route", probe.route.map(route_name))?;
-    value.set_item("request_fingerprint", super::hex_fingerprint(&probe.request_fingerprint))?;
+    value.set_item(
+        "request_fingerprint",
+        super::hex_fingerprint(&probe.request_fingerprint),
+    )?;
     value.set_item("scoring_unit", probe.scoring_unit)?;
-    value.set_item("status", match probe.status {
-        ExecutionWorkStatusV1::Ready => "READY",
-        ExecutionWorkStatusV1::Active => "ACTIVE",
-        ExecutionWorkStatusV1::Complete => "COMPLETE",
-        ExecutionWorkStatusV1::Failed => "FAILED",
-        ExecutionWorkStatusV1::Unwound => "UNWOUND",
-        ExecutionWorkStatusV1::Abandoned => "ABANDONED",
-    })?;
+    value.set_item(
+        "status",
+        match probe.status {
+            ExecutionWorkStatusV1::Ready => "READY",
+            ExecutionWorkStatusV1::Active => "ACTIVE",
+            ExecutionWorkStatusV1::Complete => "COMPLETE",
+            ExecutionWorkStatusV1::Failed => "FAILED",
+            ExecutionWorkStatusV1::Unwound => "UNWOUND",
+            ExecutionWorkStatusV1::Abandoned => "ABANDONED",
+        },
+    )?;
     value.set_item("account_starts", probe.account_starts)?;
     value.set_item("entered_scoring_bars", probe.entered_scoring_bars)?;
     value.set_item("scored_bars", probe.scored_bars)?;
-    value.set_item("opening_baseline_observations", probe.opening_baseline_observations)?;
+    value.set_item(
+        "opening_baseline_observations",
+        probe.opening_baseline_observations,
+    )?;
     value.set_item("commands", probe.commands)?;
     value.set_item("fills", probe.fills)?;
     value.set_item("last_entered_bar", probe.last_entered_bar)?;
@@ -118,14 +137,27 @@ pub(crate) fn snapshot_dict<'py>(
     value.set_item("call_status", snapshot.call_status)?;
     value.set_item("runtime_id", identity.runtime_id)?;
     value.set_item("runtime_generation", identity.runtime_generation)?;
-    value.set_item("plan_fingerprint", super::hex_fingerprint(&identity.plan_fingerprint))?;
-    value.set_item("intent_fingerprint", super::hex_fingerprint(&identity.intent_fingerprint))?;
+    value.set_item(
+        "plan_fingerprint",
+        super::hex_fingerprint(&identity.plan_fingerprint),
+    )?;
+    value.set_item(
+        "intent_fingerprint",
+        super::hex_fingerprint(&identity.intent_fingerprint),
+    )?;
     value.set_item("retention", if identity.audit { "audit" } else { "score" })?;
     value.set_item("route", route_name(identity.route))?;
     value.set_item("capture_complete", snapshot.capture_complete)?;
-    value.set_item("capture_status", if snapshot.invalid_reason.is_some() {
-        "INVALID"
-    } else if snapshot.capture_complete { "COMPLETE" } else { "INCOMPLETE" })?;
+    value.set_item(
+        "capture_status",
+        if snapshot.invalid_reason.is_some() {
+            "INVALID"
+        } else if snapshot.capture_complete {
+            "COMPLETE"
+        } else {
+            "INCOMPLETE"
+        },
+    )?;
     value.set_item("invalid_reason", snapshot.invalid_reason)?;
     value.set_item("expected_rows", snapshot.rows.len())?;
     value.set_item("received_rows", snapshot.received_rows())?;
@@ -137,10 +169,20 @@ pub(crate) fn snapshot_dict<'py>(
         item.set_item("candidate_id", row.candidate_id)?;
         item.set_item("fold_id", row.fold_id)?;
         item.set_item("scenario_id", row.scenario_id)?;
-        item.set_item("request_fingerprint", row.request_fingerprint.map(|hash| super::hex_fingerprint(&hash)))?;
+        item.set_item(
+            "request_fingerprint",
+            row.request_fingerprint
+                .map(|hash| super::hex_fingerprint(&hash)),
+        )?;
         item.set_item("received", row.received)?;
         item.set_item("outcome", row.outcome.map(outcome_name))?;
-        item.set_item("native_work", row.native_work.as_ref().map(|probe| probe_dict(py, probe)).transpose()?)?;
+        item.set_item(
+            "native_work",
+            row.native_work
+                .as_ref()
+                .map(|probe| probe_dict(py, probe))
+                .transpose()?,
+        )?;
         rows.append(item)?;
     }
     value.set_item("rows", rows)?;

@@ -13,9 +13,9 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
-pub mod input_stream;
 mod chronological_tape;
 pub mod chronology;
+pub mod input_stream;
 pub mod owned_execution;
 pub use chronological_tape::{
     ChronologicalAuditV1, ChronologicalBarAuditV1, NativeChronologicalOutputV1,
@@ -25,8 +25,8 @@ use chronological_tape::{CommandExpiryV1, CommandExpiryValueV1};
 mod chronology_preparation_tests;
 #[cfg(test)]
 mod chronology_tests;
-mod executed_outcomes;
 mod committed_fill;
+mod executed_outcomes;
 mod execution_work;
 pub use executed_outcomes::{
     EVENT_OUTCOME_ROW_LIMIT_V1, EventOutcomeFactV1, EventOutcomeSnapshotV1,
@@ -44,8 +44,12 @@ mod parent_outcome_tests;
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
-pub use checkpoint::{CallerStateV1, SessionCheckpointV1, BarStreamCheckpointV1, BarStreamInspectionV1, inspect_bar_input_stream_checkpoint_v1, DURABLE_BAR_STREAM_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
-    encode_checkpoint_caller_v1, decode_checkpoint_caller_v1};
+pub use checkpoint::{
+    BarStreamCheckpointV1, BarStreamInspectionV1, CallerStateV1, DURABLE_BAR_STREAM_SCHEMA_V1,
+    DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
+    SessionCheckpointV1, decode_checkpoint_caller_v1, encode_checkpoint_caller_v1,
+    inspect_bar_input_stream_checkpoint_v1,
+};
 pub use chronology::{
     ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
     validate_chronological_preparation_v1,
@@ -278,8 +282,7 @@ pub struct StepCounters {
     pub last_reject_code: i64,
 }
 
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct FillBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -347,8 +350,7 @@ impl FillBuffer {
     }
 }
 
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct EventBuffer {
     pub kind: Vec<i64>,
     pub status: Vec<i64>,
@@ -403,8 +405,7 @@ impl EventBuffer {
     }
 }
 
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct ActiveOrderBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -488,8 +489,7 @@ impl ActiveOrderBuffer {
     }
 }
 
-#[derive(Clone, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct StepBuffers {
     pub fills: FillBuffer,
     pub events: EventBuffer,
@@ -757,8 +757,7 @@ impl FullMarketData {
     }
 }
 
-#[derive(Clone, Copy)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, serde::Serialize, serde::Deserialize)]
 struct OrderState {
     command_index: i64,
     /// Output-only static slot identity. It never participates in matching.
@@ -962,8 +961,7 @@ pub struct PreCommandAccountProjectionV1 {
 /// reuse this cache under broader semantics.  Every mutation also invalidates
 /// the cache directly; the version vector is provenance and a debug oracle,
 /// not the only protection against stale data.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountVersionsV1 {
     pub mark: u64,
     pub position: u64,
@@ -981,8 +979,7 @@ pub struct DerivedAccountVersionsV1 {
 /// package admission uses [`PreCommandAccountProjectionV1`] because it must
 /// value the account before command acceptance; conflating the two phases
 /// would introduce a same-bar look-ahead error.
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountSnapshotV1 {
     pub bar: usize,
     pub equity: f64,
@@ -993,8 +990,7 @@ pub struct DerivedAccountSnapshotV1 {
     pub versions: DerivedAccountVersionsV1,
 }
 
-#[derive(Clone, Copy, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Default, serde::Serialize, serde::Deserialize)]
 struct DerivedAccountCacheV1 {
     snapshot: Option<DerivedAccountSnapshotV1>,
 }
@@ -1013,8 +1009,7 @@ struct DerivedAccountInvalidationV1 {
     instrument: bool,
 }
 
-#[derive(Clone, Copy, Default)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Default, serde::Serialize, serde::Deserialize)]
 struct MarginCache {
     bar: usize,
     initial_margin: f64,
@@ -1986,7 +1981,7 @@ impl FullSession {
         worst_maintenance > 0.0 && worst_equity <= worst_maintenance
     }
 
-    fn liquidate(&mut self, bar: usize, reason: i64) -> Result<(),String> {
+    fn liquidate(&mut self, bar: usize, reason: i64) -> Result<(), String> {
         self.owned_observe_termination(bar)?;
         self.observe_non_fill_liquidation(bar);
         self.liquidated = true;
@@ -2068,7 +2063,7 @@ impl FullSession {
             .ok_or_else(|| "arena lost freshly inserted order".to_owned())?;
         self.lifecycle_indexes.insert(handle, state);
         self.order_aliases.bind_all(handle, aliases);
-        self.owned_accept_order(handle,aliases)?;
+        self.owned_accept_order(handle, aliases)?;
         if let Some(archive) = &mut self.order_ambiguity {
             archive.register(sequence, order.command_index, order.order_id);
         }
@@ -2601,7 +2596,7 @@ impl FullSession {
                 && sibling.oco_id == oco_id
                 && sibling.status == STATUS_PENDING
                 && (sibling.active || sibling.waiting_parent)
-                && self.owned_oco_allows(filled_source,&sibling)
+                && self.owned_oco_allows(filled_source, &sibling)
             {
                 self.release_order_observed(
                     handle,
@@ -3135,110 +3130,40 @@ impl FullSession {
                 capture.current_slot = Some(capture.next_slot);
                 capture.next_slot += 1;
             }
-            let owned_reject=self.owned_command_reject(code);
-            if owned_reject!=0 {
-                rejected+=1;
-                Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,order_id,target_id,code[1],owned_reject);
-                if let Some(capture)=self.terminal_capture.as_mut() {capture.finish_command(action,true,owned_reject,0);}
-                self.finish_chronological_command(command_index,code,false,owned_reject,
-                    canceled-chronology_canceled_before,chronology_event_start,chronology::counts(sink).0)?;
+            let owned_reject = self.owned_command_reject(code);
+            if owned_reject != 0 {
+                rejected += 1;
+                Self::add_event_with_reject(
+                    &mut sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order_id,
+                    target_id,
+                    code[1],
+                    owned_reject,
+                );
+                if let Some(capture) = self.terminal_capture.as_mut() {
+                    capture.finish_command(action, true, owned_reject, 0);
+                }
+                self.finish_chronological_command(
+                    command_index,
+                    code,
+                    false,
+                    owned_reject,
+                    canceled - chronology_canceled_before,
+                    chronology_event_start,
+                    chronology::counts(sink).0,
+                )?;
                 continue;
             }
-            let owned_policy_amend=self.owned_policy_amend(code,sink)?;
+            let owned_policy_amend = self.owned_policy_amend(code, sink)?;
             if !owned_policy_amend {
-            match action {
-                ACTION_PLACE => {
-                    if !Self::valid_order(code, value)
-                        || code[1] < 0
-                        || code[1] >= self.market.n_symbols as i64
-                    {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            order_id,
-                            -1,
-                            code[1],
-                            REJECT_UNSUPPORTED_ORDER_TYPE,
-                        );
-                        if let Some(capture) = self.terminal_capture.as_mut() {
-                            capture.finish_command(action, true, REJECT_UNSUPPORTED_ORDER_TYPE, 0);
-                        }
-                        self.finish_chronological_command(
-                            command_index,
-                            code,
-                            false,
-                            REJECT_UNSUPPORTED_ORDER_TYPE,
-                            canceled - chronology_canceled_before,
-                            chronology_event_start,
-                            chronology::counts(sink).0,
-                        )?;
-                        continue;
-                    }
-                    let mut order =
-                        self.build_request_order(code, value, expiry.at(command_index))?;
-                    let activation_parent =
-                        match self.admit_parent_attachment(&mut order, &[order_id]) {
-                            Ok(parent) => parent,
-                            Err(reject_code) => {
-                                rejected += 1;
-                                Self::add_event_with_reject(
-                                    &mut sink,
-                                    EVENT_REJECT,
-                                    STATUS_REJECTED,
-                                    order_id,
-                                    -1,
-                                    code[1],
-                                    reject_code,
-                                );
-                                if let Some(capture) = self.terminal_capture.as_mut() {
-                                    capture.finish_command(action, true, reject_code, 0);
-                                }
-                                self.finish_chronological_command(
-                                    command_index,
-                                    code,
-                                    false,
-                                    reject_code,
-                                    canceled - chronology_canceled_before,
-                                    chronology_event_start,
-                                    chronology::counts(sink).0,
-                                )?;
-                                continue;
-                            }
-                        };
-                    match self.insert_order(order, &[order_id])? {
-                        Some(handle) => {
-                            self.record_chronological_order_handle(
-                                handle,
-                                chronology::counts(sink),
-                                EVENT_PLACE,
-                            );
-                            Self::add_event(
-                                &mut sink,
-                                EVENT_PLACE,
-                                STATUS_PENDING,
-                                order_id,
-                                -1,
-                                code[1],
-                            );
-                            if let Some(parent_id) = activation_parent {
-                                self.record_chronological_order_handle(
-                                    handle,
-                                    chronology::counts(sink),
-                                    EVENT_ACTIVATE,
-                                );
-                                Self::add_event(
-                                    &mut sink,
-                                    EVENT_ACTIVATE,
-                                    STATUS_PENDING,
-                                    order_id,
-                                    parent_id,
-                                    code[1],
-                                );
-                            }
-                        }
-                        None => {
+                match action {
+                    ACTION_PLACE => {
+                        if !Self::valid_order(code, value)
+                            || code[1] < 0
+                            || code[1] >= self.market.n_symbols as i64
+                        {
                             rejected += 1;
                             Self::add_event_with_reject(
                                 &mut sink,
@@ -3247,122 +3172,31 @@ impl FullSession {
                                 order_id,
                                 -1,
                                 code[1],
-                                REJECT_INSUFFICIENT_MARGIN,
+                                REJECT_UNSUPPORTED_ORDER_TYPE,
                             );
-                        }
-                    }
-                }
-                ACTION_CANCEL => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        let Some(order) = self.release_order_observed(
-                            handle,
-                            STATUS_CANCELED,
-                            EVENT_CANCEL,
-                            0.0,
-                            0,
-                            chronology::counts(sink),
-                        )?
-                        else {
+                            if let Some(capture) = self.terminal_capture.as_mut() {
+                                capture.finish_command(
+                                    action,
+                                    true,
+                                    REJECT_UNSUPPORTED_ORDER_TYPE,
+                                    0,
+                                );
+                            }
                             self.finish_chronological_command(
                                 command_index,
                                 code,
-                                true,
-                                0,
+                                false,
+                                REJECT_UNSUPPORTED_ORDER_TYPE,
                                 canceled - chronology_canceled_before,
                                 chronology_event_start,
                                 chronology::counts(sink).0,
                             )?;
                             continue;
-                        };
-                        canceled += 1;
-                        Self::add_event(
-                            &mut sink,
-                            EVENT_CANCEL,
-                            STATUS_FILLED,
-                            -1,
-                            order.order_id,
-                            order.symbol as i64,
-                        );
-                    } else {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            -1,
-                            target_id,
-                            code[1],
-                            REJECT_UNKNOWN_ORDER,
-                        );
-                    }
-                }
-                ACTION_AMEND => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        let target=*self.orders.get(handle).ok_or_else(|| "order handle became stale during amend".to_owned())?;
-                        let quantity=if self.chronology.is_some() && value[0]>0.0 {
-                            self.owned_requested_amendment(&target,value[0])
-                        } else {Ok(value[0])};
-                        if let Ok(quantity)=quantity {
-                        let (resolved_target_id, symbol) = {
-                            let order = self.orders.get_mut(handle).ok_or_else(|| {
-                                "order handle became stale during amend".to_owned()
-                            })?;
-                            if value[0] > 0.0 {
-                                order.qty = quantity;
-                            }
-                            if value[1] > 0.0 {
-                                order.price = value[1];
-                            }
-                            if value[2] > 0.0 {
-                                order.trigger = value[2];
-                            }
-                            (order.order_id, order.symbol as i64)
-                        };
-                        self.record_chronological_order_handle(
-                            handle,
-                            chronology::counts(sink),
-                            EVENT_AMEND,
-                        );
-                        Self::add_event(
-                            &mut sink,
-                            EVENT_AMEND,
-                            STATUS_FILLED,
-                            -1,
-                            resolved_target_id,
-                            symbol,
-                        );
-                        } else {
-                            rejected+=1;
-                            Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,
-                                -1,target_id,i64::from(target.symbol),REJECT_INVALID_AMEND);
                         }
-                    } else {
-                        rejected+=1;
-                        Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,
-                            -1,target_id,code[1],REJECT_UNKNOWN_ORDER);
-                    }
-                }
-                ACTION_REPLACE => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        // Preserve every historical external ID resolving to
-                        // the target before terminal release removes stale
-                        // entries. The reverse index makes this O(aliases of
-                        // this order), preserving `a -> b -> c` chains
-                        // without scanning all live aliases.
-                        let mut aliases = self.order_aliases.aliases_for(handle);
-                        if !aliases.contains(&target_id) {
-                            aliases.push(target_id);
-                        }
-                        if !aliases.contains(&order_id) {
-                            aliases.push(order_id);
-                        }
-                        let valid = Self::valid_order(code, value)
-                            && code[1] >= 0
-                            && code[1] < self.market.n_symbols as i64;
                         let mut order =
                             self.build_request_order(code, value, expiry.at(command_index))?;
-                        let activation_parent = if valid {
-                            match self.admit_parent_attachment(&mut order, &aliases) {
+                        let activation_parent =
+                            match self.admit_parent_attachment(&mut order, &[order_id]) {
                                 Ok(parent) => parent,
                                 Err(reject_code) => {
                                     rejected += 1;
@@ -3371,7 +3205,7 @@ impl FullSession {
                                         EVENT_REJECT,
                                         STATUS_REJECTED,
                                         order_id,
-                                        target_id,
+                                        -1,
                                         code[1],
                                         reject_code,
                                     );
@@ -3389,22 +3223,280 @@ impl FullSession {
                                     )?;
                                     continue;
                                 }
+                            };
+                        match self.insert_order(order, &[order_id])? {
+                            Some(handle) => {
+                                self.record_chronological_order_handle(
+                                    handle,
+                                    chronology::counts(sink),
+                                    EVENT_PLACE,
+                                );
+                                Self::add_event(
+                                    &mut sink,
+                                    EVENT_PLACE,
+                                    STATUS_PENDING,
+                                    order_id,
+                                    -1,
+                                    code[1],
+                                );
+                                if let Some(parent_id) = activation_parent {
+                                    self.record_chronological_order_handle(
+                                        handle,
+                                        chronology::counts(sink),
+                                        EVENT_ACTIVATE,
+                                    );
+                                    Self::add_event(
+                                        &mut sink,
+                                        EVENT_ACTIVATE,
+                                        STATUS_PENDING,
+                                        order_id,
+                                        parent_id,
+                                        code[1],
+                                    );
+                                }
+                            }
+                            None => {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    &mut sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    order_id,
+                                    -1,
+                                    code[1],
+                                    REJECT_INSUFFICIENT_MARGIN,
+                                );
+                            }
+                        }
+                    }
+                    ACTION_CANCEL => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            let Some(order) = self.release_order_observed(
+                                handle,
+                                STATUS_CANCELED,
+                                EVENT_CANCEL,
+                                0.0,
+                                0,
+                                chronology::counts(sink),
+                            )?
+                            else {
+                                self.finish_chronological_command(
+                                    command_index,
+                                    code,
+                                    true,
+                                    0,
+                                    canceled - chronology_canceled_before,
+                                    chronology_event_start,
+                                    chronology::counts(sink).0,
+                                )?;
+                                continue;
+                            };
+                            canceled += 1;
+                            Self::add_event(
+                                &mut sink,
+                                EVENT_CANCEL,
+                                STATUS_FILLED,
+                                -1,
+                                order.order_id,
+                                order.symbol as i64,
+                            );
+                        } else {
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                &mut sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                -1,
+                                target_id,
+                                code[1],
+                                REJECT_UNKNOWN_ORDER,
+                            );
+                        }
+                    }
+                    ACTION_AMEND => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            let target = *self.orders.get(handle).ok_or_else(|| {
+                                "order handle became stale during amend".to_owned()
+                            })?;
+                            let quantity = if self.chronology.is_some() && value[0] > 0.0 {
+                                self.owned_requested_amendment(&target, value[0])
+                            } else {
+                                Ok(value[0])
+                            };
+                            if let Ok(quantity) = quantity {
+                                let (resolved_target_id, symbol) = {
+                                    let order = self.orders.get_mut(handle).ok_or_else(|| {
+                                        "order handle became stale during amend".to_owned()
+                                    })?;
+                                    if value[0] > 0.0 {
+                                        order.qty = quantity;
+                                    }
+                                    if value[1] > 0.0 {
+                                        order.price = value[1];
+                                    }
+                                    if value[2] > 0.0 {
+                                        order.trigger = value[2];
+                                    }
+                                    (order.order_id, order.symbol as i64)
+                                };
+                                self.record_chronological_order_handle(
+                                    handle,
+                                    chronology::counts(sink),
+                                    EVENT_AMEND,
+                                );
+                                Self::add_event(
+                                    &mut sink,
+                                    EVENT_AMEND,
+                                    STATUS_FILLED,
+                                    -1,
+                                    resolved_target_id,
+                                    symbol,
+                                );
+                            } else {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    &mut sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    -1,
+                                    target_id,
+                                    i64::from(target.symbol),
+                                    REJECT_INVALID_AMEND,
+                                );
                             }
                         } else {
-                            None
-                        };
-                        if valid {
-                            self.check_order_ambiguity_capacity()?;
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                &mut sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                -1,
+                                target_id,
+                                code[1],
+                                REJECT_UNKNOWN_ORDER,
+                            );
                         }
-                        self.release_order_observed(
-                            handle,
-                            STATUS_CANCELED,
-                            EVENT_REPLACE,
-                            0.0,
-                            0,
-                            chronology::counts(sink),
-                        )?;
-                        if !valid {
+                    }
+                    ACTION_REPLACE => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            // Preserve every historical external ID resolving to
+                            // the target before terminal release removes stale
+                            // entries. The reverse index makes this O(aliases of
+                            // this order), preserving `a -> b -> c` chains
+                            // without scanning all live aliases.
+                            let mut aliases = self.order_aliases.aliases_for(handle);
+                            if !aliases.contains(&target_id) {
+                                aliases.push(target_id);
+                            }
+                            if !aliases.contains(&order_id) {
+                                aliases.push(order_id);
+                            }
+                            let valid = Self::valid_order(code, value)
+                                && code[1] >= 0
+                                && code[1] < self.market.n_symbols as i64;
+                            let mut order =
+                                self.build_request_order(code, value, expiry.at(command_index))?;
+                            let activation_parent = if valid {
+                                match self.admit_parent_attachment(&mut order, &aliases) {
+                                    Ok(parent) => parent,
+                                    Err(reject_code) => {
+                                        rejected += 1;
+                                        Self::add_event_with_reject(
+                                            &mut sink,
+                                            EVENT_REJECT,
+                                            STATUS_REJECTED,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                            reject_code,
+                                        );
+                                        if let Some(capture) = self.terminal_capture.as_mut() {
+                                            capture.finish_command(action, true, reject_code, 0);
+                                        }
+                                        self.finish_chronological_command(
+                                            command_index,
+                                            code,
+                                            false,
+                                            reject_code,
+                                            canceled - chronology_canceled_before,
+                                            chronology_event_start,
+                                            chronology::counts(sink).0,
+                                        )?;
+                                        continue;
+                                    }
+                                }
+                            } else {
+                                None
+                            };
+                            if valid {
+                                self.check_order_ambiguity_capacity()?;
+                            }
+                            self.release_order_observed(
+                                handle,
+                                STATUS_CANCELED,
+                                EVENT_REPLACE,
+                                0.0,
+                                0,
+                                chronology::counts(sink),
+                            )?;
+                            if !valid {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    &mut sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    order_id,
+                                    target_id,
+                                    code[1],
+                                    REJECT_UNSUPPORTED_ORDER_TYPE,
+                                );
+                            } else {
+                                match self.insert_order(order, &aliases)? {
+                                    Some(handle) => {
+                                        self.record_chronological_order_handle(
+                                            handle,
+                                            chronology::counts(sink),
+                                            EVENT_REPLACE,
+                                        );
+                                        Self::add_event(
+                                            &mut sink,
+                                            EVENT_REPLACE,
+                                            STATUS_PENDING,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                        );
+                                        if let Some(parent_id) = activation_parent {
+                                            self.record_chronological_order_handle(
+                                                handle,
+                                                chronology::counts(sink),
+                                                EVENT_ACTIVATE,
+                                            );
+                                            Self::add_event(
+                                                &mut sink,
+                                                EVENT_ACTIVATE,
+                                                STATUS_PENDING,
+                                                order_id,
+                                                parent_id,
+                                                code[1],
+                                            );
+                                        }
+                                    }
+                                    None => {
+                                        rejected += 1;
+                                        Self::add_event_with_reject(
+                                            &mut sink,
+                                            EVENT_REJECT,
+                                            STATUS_REJECTED,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                            REJECT_INSUFFICIENT_MARGIN,
+                                        );
+                                    }
+                                }
+                            }
+                        } else {
                             rejected += 1;
                             Self::add_event_with_reject(
                                 &mut sink,
@@ -3413,55 +3505,67 @@ impl FullSession {
                                 order_id,
                                 target_id,
                                 code[1],
-                                REJECT_UNSUPPORTED_ORDER_TYPE,
+                                REJECT_UNKNOWN_ORDER,
                             );
-                        } else {
-                            match self.insert_order(order, &aliases)? {
-                                Some(handle) => {
-                                    self.record_chronological_order_handle(
-                                        handle,
-                                        chronology::counts(sink),
-                                        EVENT_REPLACE,
-                                    );
-                                    Self::add_event(
-                                        &mut sink,
-                                        EVENT_REPLACE,
-                                        STATUS_PENDING,
-                                        order_id,
-                                        target_id,
-                                        code[1],
-                                    );
-                                    if let Some(parent_id) = activation_parent {
-                                        self.record_chronological_order_handle(
-                                            handle,
-                                            chronology::counts(sink),
-                                            EVENT_ACTIVATE,
-                                        );
-                                        Self::add_event(
-                                            &mut sink,
-                                            EVENT_ACTIVATE,
-                                            STATUS_PENDING,
-                                            order_id,
-                                            parent_id,
-                                            code[1],
-                                        );
-                                    }
-                                }
-                                None => {
-                                    rejected += 1;
-                                    Self::add_event_with_reject(
-                                        &mut sink,
-                                        EVENT_REJECT,
-                                        STATUS_REJECTED,
-                                        order_id,
-                                        target_id,
-                                        code[1],
-                                        REJECT_INSUFFICIENT_MARGIN,
-                                    );
-                                }
+                        }
+                    }
+                    ACTION_CANCEL_ALL => {
+                        self.lifecycle_candidates.clear();
+                        self.lifecycle_indexes
+                            .append_live_priority_handles(&mut self.lifecycle_candidates);
+                        self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
+                        let candidate_count = self.lifecycle_candidates.len();
+                        let mut retained = 0;
+                        for candidate_index in 0..candidate_count {
+                            let handle = self.lifecycle_candidates[candidate_index];
+                            let Some(order) = self.orders.get(handle) else {
+                                continue;
+                            };
+                            let matches =
+                                (order.active || order.waiting_parent || order.policy_disabled)
+                                    && order.status == STATUS_PENDING
+                                    && (code[1] < 0 || code[1] == order.symbol as i64)
+                                    && (code[2] == 0 || code[2] == order.side as i64)
+                                    && (code[3] < 0 || code[3] == order.order_type as i64)
+                                    && (code[8] < 0 || code[8] == order.parent_id)
+                                    && (code[9] < 0 || code[9] == order.group_id)
+                                    && (code[10] < 0 || code[10] == order.oco_id)
+                                    && cancel_scopes.is_none_or(|scope| {
+                                        scope.allows(code[12], order.command_index)
+                                    })
+                                    && self.owned_cancel_all_allows(code[12], order);
+                            if matches {
+                                self.lifecycle_candidates[retained] = handle;
+                                retained += 1;
                             }
                         }
-                    } else {
+                        self.lifecycle_candidates.truncate(retained);
+                        for candidate_index in 0..retained {
+                            let handle = self.lifecycle_candidates[candidate_index];
+                            if self
+                                .release_order_observed(
+                                    handle,
+                                    STATUS_CANCELED,
+                                    EVENT_CANCEL,
+                                    0.0,
+                                    0,
+                                    chronology::counts(sink),
+                                )?
+                                .is_some()
+                            {
+                                canceled += 1;
+                            }
+                        }
+                        Self::add_event(
+                            &mut sink,
+                            EVENT_CANCEL,
+                            STATUS_FILLED,
+                            order_id,
+                            -1,
+                            code[1],
+                        );
+                    }
+                    _ => {
                         rejected += 1;
                         Self::add_event_with_reject(
                             &mut sink,
@@ -3470,79 +3574,12 @@ impl FullSession {
                             order_id,
                             target_id,
                             code[1],
-                            REJECT_UNKNOWN_ORDER,
+                            REJECT_UNSUPPORTED_ACTION,
                         );
                     }
                 }
-                ACTION_CANCEL_ALL => {
-                    self.lifecycle_candidates.clear();
-                    self.lifecycle_indexes
-                        .append_live_priority_handles(&mut self.lifecycle_candidates);
-                    self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
-                    let candidate_count = self.lifecycle_candidates.len();
-                    let mut retained = 0;
-                    for candidate_index in 0..candidate_count {
-                        let handle = self.lifecycle_candidates[candidate_index];
-                        let Some(order) = self.orders.get(handle) else {
-                            continue;
-                        };
-                        let matches = (order.active || order.waiting_parent || order.policy_disabled)
-                            && order.status == STATUS_PENDING
-                            && (code[1] < 0 || code[1] == order.symbol as i64)
-                            && (code[2] == 0 || code[2] == order.side as i64)
-                            && (code[3] < 0 || code[3] == order.order_type as i64)
-                            && (code[8] < 0 || code[8] == order.parent_id)
-                            && (code[9] < 0 || code[9] == order.group_id)
-                            && (code[10] < 0 || code[10] == order.oco_id)
-                            && cancel_scopes
-                                .is_none_or(|scope| scope.allows(code[12], order.command_index))
-                            && self.owned_cancel_all_allows(code[12],order);
-                        if matches {
-                            self.lifecycle_candidates[retained] = handle;
-                            retained += 1;
-                        }
-                    }
-                    self.lifecycle_candidates.truncate(retained);
-                    for candidate_index in 0..retained {
-                        let handle = self.lifecycle_candidates[candidate_index];
-                        if self
-                            .release_order_observed(
-                                handle,
-                                STATUS_CANCELED,
-                                EVENT_CANCEL,
-                                0.0,
-                                0,
-                                chronology::counts(sink),
-                            )?
-                            .is_some()
-                        {
-                            canceled += 1;
-                        }
-                    }
-                    Self::add_event(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_FILLED,
-                        order_id,
-                        -1,
-                        code[1],
-                    );
-                }
-                _ => {
-                    rejected += 1;
-                    Self::add_event_with_reject(
-                        &mut sink,
-                        EVENT_REJECT,
-                        STATUS_REJECTED,
-                        order_id,
-                        target_id,
-                        code[1],
-                        REJECT_UNSUPPORTED_ACTION,
-                    );
-                }
             }
-            }
-            canceled+=self.owned_synchronize(sink)?;
+            canceled += self.owned_synchronize(sink)?;
             if let Some(capture) = self.terminal_capture.as_mut() {
                 let canceled_slots = capture.output.canceled_orders_by_bar[bar] - canceled_before;
                 capture.finish_command(
@@ -3593,15 +3630,36 @@ impl FullSession {
                 cursor += 1;
                 continue;
             }
-            if !self.owned_resolve_target(bar,handle,sink)? {
-                canceled+=1;cursor+=1;continue;
+            if !self.owned_resolve_target(bar, handle, sink)? {
+                canceled += 1;
+                cursor += 1;
+                continue;
             }
-            let Some(order)=self.orders.get(handle).copied() else {cursor+=1;continue;};
+            let Some(order) = self.orders.get(handle).copied() else {
+                cursor += 1;
+                continue;
+            };
             if !self.owned_ready_to_fill(&order) {
-                self.release_order_observed(handle,STATUS_REJECTED,EVENT_REJECT,0.0,12,chronology::counts(sink))?;
-                rejected+=1;
-                Self::add_event_with_reject(sink,EVENT_REJECT,STATUS_REJECTED,order.order_id,-1,i64::from(order.symbol),12);
-                cursor+=1;continue;
+                self.release_order_observed(
+                    handle,
+                    STATUS_REJECTED,
+                    EVENT_REJECT,
+                    0.0,
+                    12,
+                    chronology::counts(sink),
+                )?;
+                rejected += 1;
+                Self::add_event_with_reject(
+                    sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                    12,
+                );
+                cursor += 1;
+                continue;
             }
             let decision = self.fill_decision(&order, bar);
             if let Some(archive) = &mut self.order_ambiguity {
@@ -3609,7 +3667,9 @@ impl FullSession {
             }
             if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
                 self.record_chronological_trigger(order.order_id, chronology::counts(&sink));
-                if self.owned_managed(&order) {canceled+=self.owned_entries_stop(&order,sink)?;}
+                if self.owned_managed(&order) {
+                    canceled += self.owned_entries_stop(&order, sink)?;
+                }
             }
             if let Some(order_mut) = self.orders.get_mut(handle) {
                 order_mut.trigger_armed = decision.triggered;
@@ -3650,7 +3710,7 @@ impl FullSession {
             let mut qty = order.qty;
             let current = self.positions[order.symbol as usize];
             if order.reduce_only() {
-                let entitled=self.owned_reduction_position(&order,current);
+                let entitled = self.owned_reduction_position(&order, current);
                 if entitled == 0.0
                     || (entitled > 0.0 && order.side as i64 == SIDE_BUY)
                     || (entitled < 0.0 && order.side as i64 == SIDE_SELL)
@@ -3678,27 +3738,75 @@ impl FullSession {
                 }
                 qty = qty.min(entitled.abs());
             }
-            qty=self.owned_executable_quantity(&order,qty)?;
-            if qty<=0.0 {
-                if matches!(i64::from(order.tif),TIF_IOC|TIF_FOK) {
-                    self.release_order_observed(handle,STATUS_CANCELED,EVENT_CANCEL,0.0,0,chronology::counts(sink))?;
-                    canceled+=1;
-                    Self::add_event(&mut sink,EVENT_CANCEL,STATUS_CANCELED,order.order_id,-1,i64::from(order.symbol));
+            qty = self.owned_executable_quantity(&order, qty)?;
+            if qty <= 0.0 {
+                if matches!(i64::from(order.tif), TIF_IOC | TIF_FOK) {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event(
+                        &mut sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        i64::from(order.symbol),
+                    );
                 }
-                cursor+=1;continue;
+                cursor += 1;
+                continue;
             }
-            if self.owned_execution.is_some() && i64::from(order.tif)==TIF_FOK
-                && qty<self.owned_normalize_quantity(order.qty,order.symbol as usize)? {
-                self.release_order_observed(handle,STATUS_CANCELED,EVENT_CANCEL,0.0,0,chronology::counts(sink))?;
-                canceled+=1;
-                Self::add_event(sink,EVENT_CANCEL,STATUS_CANCELED,order.order_id,-1,i64::from(order.symbol));
-                cursor+=1;continue;
+            if self.owned_execution.is_some()
+                && i64::from(order.tif) == TIF_FOK
+                && qty < self.owned_normalize_quantity(order.qty, order.symbol as usize)?
+            {
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
+                canceled += 1;
+                Self::add_event(
+                    sink,
+                    EVENT_CANCEL,
+                    STATUS_CANCELED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                );
+                cursor += 1;
+                continue;
             }
-            if self.owned_below_minimum(&order,qty) {
-                self.release_order_observed(handle,STATUS_REJECTED,EVENT_REJECT,0.0,13,chronology::counts(sink))?;
-                rejected+=1;
-                Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,order.order_id,-1,i64::from(order.symbol),13);
-                cursor+=1;continue;
+            if self.owned_below_minimum(&order, qty) {
+                self.release_order_observed(
+                    handle,
+                    STATUS_REJECTED,
+                    EVENT_REJECT,
+                    0.0,
+                    13,
+                    chronology::counts(sink),
+                )?;
+                rejected += 1;
+                Self::add_event_with_reject(
+                    &mut sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                    13,
+                );
+                cursor += 1;
+                continue;
             }
             let symbol = order.symbol as usize;
             let cs = self.contract_sizes[symbol];
@@ -3741,9 +3849,12 @@ impl FullSession {
             };
             // Completion uses accepted leaves, not the reduce-only clipped preview.
             let partial = if self.owned_execution.is_some() {
-                fill.quantity<self.owned_normalize_quantity(order.qty,order.symbol as usize)?
-            } else {fill.quantity + 1e-12 < order.qty};
-            let retain_partial_leaves=!self.execution_model.is_legacy_equivalent() || self.owned_has_capacity();
+                fill.quantity < self.owned_normalize_quantity(order.qty, order.symbol as usize)?
+            } else {
+                fill.quantity + 1e-12 < order.qty
+            };
+            let retain_partial_leaves =
+                !self.execution_model.is_legacy_equivalent() || self.owned_has_capacity();
             // FOK must not reserve/consume partial synthetic liquidity.
             if order.tif as i64 == TIF_FOK && partial {
                 self.release_order_observed(
@@ -3852,12 +3963,18 @@ impl FullSession {
             );
             self.activate_children(handle, order.order_id, !partial, &mut sink);
             if !self.owned_keep_oco_after_partial(&order) {
-                canceled += self.cancel_oco_siblings(order.oco_id, order.order_id,order.command_index, &mut sink)?;
+                canceled += self.cancel_oco_siblings(
+                    order.oco_id,
+                    order.order_id,
+                    order.command_index,
+                    &mut sink,
+                )?;
             }
             // Legacy BarTouch fills a reduce-only order once at its clipped
             // quantity. Explicit cost/participation models retain accepted leaves.
             if partial && retain_partial_leaves {
-                let reduce_flat=order.reduce_only() && self.owned_reduction_position(&order,self.positions[symbol])==0.0;
+                let reduce_flat = order.reduce_only()
+                    && self.owned_reduction_position(&order, self.positions[symbol]) == 0.0;
                 if order.tif as i64 == TIF_IOC || reduce_flat {
                     self.release_order_observed(
                         handle,
@@ -3877,20 +3994,32 @@ impl FullSession {
                         order.symbol as i64,
                     );
                 } else {
-                    let remaining=self.owned_normalize_quantity((order.qty-qty).max(0.0),symbol)?;
+                    let remaining =
+                        self.owned_normalize_quantity((order.qty - qty).max(0.0), symbol)?;
                     if let Some(order_mut) = self.orders.get_mut(handle) {
-                    order_mut.qty = remaining;
-                    order_mut.trigger_armed = decision.triggered;
+                        order_mut.qty = remaining;
+                        order_mut.trigger_armed = decision.triggered;
                     }
                     if self.chronology.is_some() {
-                        self.record_chronological_order_handle(handle,chronology::counts(sink),EVENT_AMEND);
-                        Self::add_event(sink,EVENT_AMEND,STATUS_PENDING,order.order_id,-1,i64::from(order.symbol));
+                        self.record_chronological_order_handle(
+                            handle,
+                            chronology::counts(sink),
+                            EVENT_AMEND,
+                        );
+                        Self::add_event(
+                            sink,
+                            EVENT_AMEND,
+                            STATUS_PENDING,
+                            order.order_id,
+                            -1,
+                            i64::from(order.symbol),
+                        );
                     }
                 }
             } else {
                 self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0)?;
             }
-            canceled+=self.owned_after_fill(&order,sink)?;
+            canceled += self.owned_after_fill(&order, sink)?;
             if self.chronology.is_some()
                 && self.chronological_risk(bar, LIQ_AFTER_ORDER, &mut sink, &mut canceled)?
             {
@@ -3899,7 +4028,7 @@ impl FullSession {
             cursor += 1;
         }
 
-        canceled+=self.owned_synchronize(sink)?;
+        canceled += self.owned_synchronize(sink)?;
         Ok((fee_total, turnover, rejected, canceled))
     }
 

@@ -3,8 +3,7 @@
 use crate::account::native_currency::{FinancialErrorV1, FinancialResult, NativeCurrencySpecV1};
 use quantbt_domain::quantity_contract::{DecimalQuantumV1, ExactDecimalV1, RoundingMode};
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderFeeBasisV1 {
     QuoteNotional,
     BaseQuantity,
@@ -12,8 +11,7 @@ pub enum OrderFeeBasisV1 {
     NativePerLot,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderFeeRuleV1 {
     pub currency: u32,
     pub basis: OrderFeeBasisV1,
@@ -43,15 +41,13 @@ pub struct OrderFillAmountsV1 {
     pub quote_fee_debit_count: i64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum OrderQuoteBudgetModeV1 {
     TradeNotional,
     FeeInclusive,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct OrderQuoteBudgetV1 {
     pub target_count: i64,
     pub spent_notional_count: i64,
@@ -179,7 +175,10 @@ impl OrderFillMathV1 {
     }
 
     fn fee_count(
-        &self, fee: &OrderFeeRuleV1, lots: i64, price: ExactDecimalV1,
+        &self,
+        fee: &OrderFeeRuleV1,
+        lots: i64,
+        price: ExactDecimalV1,
     ) -> FinancialResult<i64> {
         let currency = &self.currencies[fee.currency as usize];
         let quantity = self.quantity_quantum.step();
@@ -188,21 +187,39 @@ impl OrderFillMathV1 {
             OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
             OrderFeeBasisV1::NativePerLot => vec![fee.rate],
         };
-        let raw = currency.quantum.product_ratio_count(&factors, lots, 1, currency.rounding)?;
-        Ok(if fee.rate.coefficient() < 0 { raw.min(-fee.minimum_count) } else { raw.max(fee.minimum_count) })
+        let raw = currency
+            .quantum
+            .product_ratio_count(&factors, lots, 1, currency.rounding)?;
+        Ok(if fee.rate.coefficient() < 0 {
+            raw.min(-fee.minimum_count)
+        } else {
+            raw.max(fee.minimum_count)
+        })
     }
 
     pub(crate) fn funded_spot_sell_lots(
-        &self, base: u32, price: ExactDecimalV1, lots: i64, capacity: i128, split_reserve: bool,
+        &self,
+        base: u32,
+        price: ExactDecimalV1,
+        lots: i64,
+        capacity: i128,
+        split_reserve: bool,
     ) -> FinancialResult<i64> {
         if lots == 0 || capacity <= 0 {
             return Ok(0);
         }
         let spec = &self.currencies[base as usize];
-        let per_lot = i128::from(spec.quantum.count(self.quantity_quantum.step(), RoundingMode::Exact)?);
+        let per_lot = i128::from(
+            spec.quantum
+                .count(self.quantity_quantum.step(), RoundingMode::Exact)?,
+        );
         let step = self.exact_lot_multiple(price)?;
         let principal_bound = (capacity / per_lot).min(i128::from(lots)) as i64 / step;
-        if !self.fees.iter().any(|fee| fee.currency == base && fee.rate.coefficient() >= 0) {
+        if !self
+            .fees
+            .iter()
+            .any(|fee| fee.currency == base && fee.rate.coefficient() >= 0)
+        {
             return Ok(principal_bound * step);
         }
         let (mut low, mut high) = (0, principal_bound);
@@ -210,11 +227,20 @@ impl OrderFillMathV1 {
             let middle = high - (high - low) / 2;
             let quantity = middle * step;
             let fee = if split_reserve {
-                self.split_fee_debit_bounds(quantity, price).map(|bounds| bounds.into_iter()
-                    .filter(|(currency, _)| *currency == base).map(|(_, count)| i128::from(count)).sum::<i128>())
+                self.split_fee_debit_bounds(quantity, price).map(|bounds| {
+                    bounds
+                        .into_iter()
+                        .filter(|(currency, _)| *currency == base)
+                        .map(|(_, count)| i128::from(count))
+                        .sum::<i128>()
+                })
             } else {
-                self.fees.iter().filter(|fee| fee.currency == base && fee.rate.coefficient() >= 0)
-                    .try_fold(0_i128, |sum, fee| Ok(sum + i128::from(self.fee_count(fee, quantity, price)?)))
+                self.fees
+                    .iter()
+                    .filter(|fee| fee.currency == base && fee.rate.coefficient() >= 0)
+                    .try_fold(0_i128, |sum, fee| {
+                        Ok(sum + i128::from(self.fee_count(fee, quantity, price)?))
+                    })
             };
             match fee {
                 Ok(fee) if i128::from(quantity) * per_lot + fee <= capacity => low = middle,

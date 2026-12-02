@@ -13,8 +13,7 @@ pub const BAR_AUDIT_LIMIT_V1: usize = 16_384;
 pub const BAR_AUDIT_MAXIMUM_V2: usize = 200_000;
 pub const BAR_AUDIT_CAPABILITY_V2: &str = "financial_ohlc_controller_audit_v2";
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarControllerAuditBudgetV2 {
     pub maximum_rows: usize,
 }
@@ -22,14 +21,15 @@ pub struct BarControllerAuditBudgetV2 {
 impl BarControllerAuditBudgetV2 {
     pub fn validate(&self) -> FinancialResult<()> {
         if self.maximum_rows == 0 || self.maximum_rows > BAR_AUDIT_MAXIMUM_V2 {
-            return Err(Error::InvalidInput("controller audit budget v2 requires 1..200000 rows"));
+            return Err(Error::InvalidInput(
+                "controller audit budget v2 requires 1..200000 rows",
+            ));
         }
         Ok(())
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarControllerConfigV1 {
     pub policy_id: u64,
     pub account: AccountId,
@@ -39,8 +39,7 @@ pub struct BarControllerConfigV1 {
     pub command_id_base: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarOpenV1 {
     pub policy_id: u64,
     /// Unix-nanosecond start of an aligned one-hour bar, not a row ordinal.
@@ -53,8 +52,7 @@ pub struct BarOpenV1 {
     pub capacity_lots: i64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarRangeV1 {
     pub policy_id: u64,
     pub bar_id: u64,
@@ -65,12 +63,16 @@ pub struct BarRangeV1 {
     pub capacity_lots: i64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
-pub enum BarOrderReasonV1 { Entry, ReversalExit, ResidualExit, Stop, TakeProfit }
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum BarOrderReasonV1 {
+    Entry,
+    ReversalExit,
+    ResidualExit,
+    Stop,
+    TakeProfit,
+}
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarControllerAuditV1 {
     pub bar_id: u64,
     pub source_event_id: u64,
@@ -90,15 +92,14 @@ pub struct BarControllerAuditV1 {
     pub raw_take_numerator: Option<i128>,
     pub level_denominator: Option<i128>,
     pub ambiguous: bool,
-    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    #[serde(with = "crate::checkpoint_codec::labels::required")]
     pub status: crate::checkpoint_codec::labels::Label,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BarControllerSnapshotV1 {
     pub config: BarControllerConfigV1,
-    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    #[serde(with = "crate::checkpoint_codec::labels::required")]
     pub product: crate::checkpoint_codec::labels::Label,
     pub bar_id: Option<u64>,
     pub position_lots: i64,
@@ -112,8 +113,7 @@ pub struct BarControllerSnapshotV1 {
     pub audit_budget: Option<BarControllerAuditBudgetV2>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct BarLevelsV1 {
     pub side: i8,
     pub stop: i64,
@@ -130,20 +130,44 @@ pub(crate) fn levels(entry_ticks: i64, side: i8, n: i64, d: i64) -> FinancialRes
 /// FinancialPositionV1 owns the binary average. Interpret its shortest decimal
 /// representation exactly from here onward; this is not rational fill VWAP.
 /// Only final protective prices are quantized, never the average itself.
-pub(crate) fn levels_from_native_average(average: f64, side: i8, n: i64, d: i64) -> FinancialResult<BarLevelsV1> {
+pub(crate) fn levels_from_native_average(
+    average: f64,
+    side: i8,
+    n: i64,
+    d: i64,
+) -> FinancialResult<BarLevelsV1> {
     use quantbt_domain::quantity_contract::ExactDecimalV1;
-    if !average.is_finite() || average <= 0.0 { return Err(Error::InvalidInput("bar native average unavailable")); }
+    if !average.is_finite() || average <= 0.0 {
+        return Err(Error::InvalidInput("bar native average unavailable"));
+    }
     let decimal: ExactDecimalV1 = average.to_string().parse()?;
-    let numerator = decimal.coefficient().checked_mul(100).ok_or(Error::Overflow)?;
-    let denominator = 10_i128.checked_pow(decimal.scale()).ok_or(Error::Overflow)?;
+    let numerator = decimal
+        .coefficient()
+        .checked_mul(100)
+        .ok_or(Error::Overflow)?;
+    let denominator = 10_i128
+        .checked_pow(decimal.scale())
+        .ok_or(Error::Overflow)?;
     rational_levels(numerator, denominator, side, n, d)
 }
 
-fn rational_levels(entry_numerator: i128, entry_denominator: i128, side: i8, n: i64, d: i64) -> FinancialResult<BarLevelsV1> {
-    if entry_numerator <= 0 || entry_denominator <= 0 || !matches!(side, -1 | 1) || n <= 0 || d <= 0 {
+fn rational_levels(
+    entry_numerator: i128,
+    entry_denominator: i128,
+    side: i8,
+    n: i64,
+    d: i64,
+) -> FinancialResult<BarLevelsV1> {
+    if entry_numerator <= 0 || entry_denominator <= 0 || !matches!(side, -1 | 1) || n <= 0 || d <= 0
+    {
         return Err(Error::InvalidInput("bar controller entry/distance"));
     }
-    let (p, n, d, side128) = (entry_numerator, i128::from(n), i128::from(d), i128::from(side));
+    let (p, n, d, side128) = (
+        entry_numerator,
+        i128::from(n),
+        i128::from(d),
+        i128::from(side),
+    );
     let denominator = entry_denominator.checked_mul(d).ok_or(Error::Overflow)?;
     let raw_stop = p.checked_mul(d - side128 * n).ok_or(Error::Overflow)?;
     let raw_take = p.checked_mul(d + side128 * 2 * n).ok_or(Error::Overflow)?;
@@ -155,26 +179,48 @@ fn rational_levels(entry_numerator: i128, entry_denominator: i128, side: i8, n: 
         i64::try_from(rounded).map_err(|_| Error::Overflow)
     };
     let (stop, take) = (round(raw_stop)?, round(raw_take)?);
-    let stop_at_entry_scale = i128::from(stop).checked_mul(entry_denominator).ok_or(Error::Overflow)?;
-    let take_at_entry_scale = i128::from(take).checked_mul(entry_denominator).ok_or(Error::Overflow)?;
-    if !(if side == 1 { stop_at_entry_scale < entry_numerator && entry_numerator < take_at_entry_scale }
-         else { take_at_entry_scale < entry_numerator && entry_numerator < stop_at_entry_scale }) {
+    let stop_at_entry_scale = i128::from(stop)
+        .checked_mul(entry_denominator)
+        .ok_or(Error::Overflow)?;
+    let take_at_entry_scale = i128::from(take)
+        .checked_mul(entry_denominator)
+        .ok_or(Error::Overflow)?;
+    if !(if side == 1 {
+        stop_at_entry_scale < entry_numerator && entry_numerator < take_at_entry_scale
+    } else {
+        take_at_entry_scale < entry_numerator && entry_numerator < stop_at_entry_scale
+    }) {
         return Err(Error::InvalidInput("bar controller collapsed protection"));
     }
-    Ok(BarLevelsV1 { side, stop, take, raw_stop, raw_take, denominator })
+    Ok(BarLevelsV1 {
+        side,
+        stop,
+        take,
+        raw_stop,
+        raw_take,
+        denominator,
+    })
 }
 
-pub(crate) fn range_exit(level: BarLevelsV1, bar: &BarRangeV1) -> Option<(BarOrderReasonV1, i64, bool)> {
+pub(crate) fn range_exit(
+    level: BarLevelsV1,
+    bar: &BarRangeV1,
+) -> Option<(BarOrderReasonV1, i64, bool)> {
     let (stop, take) = if level.side == 1 {
         (bar.low_ticks <= level.stop, bar.high_ticks >= level.take)
     } else {
         (bar.high_ticks >= level.stop, bar.low_ticks <= level.take)
     };
     if stop {
-        let price = if level.side == 1 { bar.open_ticks.min(level.stop) }
-                    else { bar.open_ticks.max(level.stop) };
+        let price = if level.side == 1 {
+            bar.open_ticks.min(level.stop)
+        } else {
+            bar.open_ticks.max(level.stop)
+        };
         Some((BarOrderReasonV1::Stop, price, take))
     } else if take {
         Some((BarOrderReasonV1::TakeProfit, level.take, false))
-    } else { None }
+    } else {
+        None
+    }
 }

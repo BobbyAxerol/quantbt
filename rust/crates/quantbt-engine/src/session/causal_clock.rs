@@ -13,25 +13,26 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use quantbt_domain::ids::TimestampNs;
 
+mod append;
 mod generated;
 mod ready;
-mod append;
 use ready::ReadyIndex;
 
 pub const CAUSAL_CLOCK_VERSION_V1: u16 = 1;
 
 /// Assigned from semantic identity, never an alias, worker, or admission index.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, serde::Serialize, serde::Deserialize,
+)]
 pub struct EventIdV1(pub u64);
 
 /// One ordered stream. Different transports/loci need distinct stable IDs.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, serde::Serialize, serde::Deserialize,
+)]
 pub struct SourceIdV1(pub u64);
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ActorV1 {
     Exchange,
     Native,
@@ -48,8 +49,9 @@ impl ActorV1 {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, serde::Serialize, serde::Deserialize,
+)]
 pub struct ClockInstantV1 {
     pub ts: TimestampNs,
     pub microstep: u32,
@@ -59,8 +61,7 @@ pub struct ClockInstantV1 {
 /// it, and corrections may become available long after it. `available` is the
 /// local exchange/native publication frontier; `received` is the client frontier.
 /// Private observations still require owner-side audience/locus authorization.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct EventTimesV1 {
     pub economic: TimestampNs,
     pub available: TimestampNs,
@@ -77,8 +78,7 @@ impl EventTimesV1 {
 }
 
 #[repr(u16)]
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ClockPhaseV1 {
     Observation = 1,
     Scheduled = 2,
@@ -131,8 +131,7 @@ impl TryFrom<u16> for ClockPhaseV1 {
 }
 
 #[repr(u16)]
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum PhasePolicyIdV1 {
     /// Explicit modeled policy, not a universal claim about venue chronology.
     /// Source/cause constraints override this list within a logical instant.
@@ -167,8 +166,7 @@ impl PhasePolicyIdV1 {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ClockConfigV1 {
     pub phase_policy: PhasePolicyIdV1,
     /// Includes dispatched metadata, to bound loops even when time advances.
@@ -179,8 +177,7 @@ pub struct ClockConfigV1 {
     pub max_microstep: u32,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ClockEventV1 {
     pub id: EventIdV1,
     pub source: SourceIdV1,
@@ -196,8 +193,7 @@ pub struct ClockEventV1 {
 
 /// Append-only observation metadata. Filtering never replaces an original with
 /// its later correction, nor removes an already-announced future-effective row.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ObservationV1 {
     pub id: EventIdV1,
     pub times: EventTimesV1,
@@ -259,8 +255,7 @@ impl std::fmt::Display for ClockErrorV1 {
 
 impl std::error::Error for ClockErrorV1 {}
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 struct EntryV1 {
     event: ClockEventV1,
     predecessors: Vec<EventIdV1>,
@@ -271,8 +266,7 @@ struct EntryV1 {
 
 /// No locks, callbacks, ledger, RNG, or worker lifecycle. Clones share no mutable
 /// state. The existing session owns this optional primitive and its lifetime.
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CausalClock {
     config: ClockConfigV1,
     entries: BTreeMap<EventIdV1, EntryV1>,
@@ -285,16 +279,24 @@ pub struct CausalClock {
 }
 
 impl CausalClock {
-    pub(crate) fn validate_checkpoint(&self)->Result<(),String> {
-        if self.entries.len()>self.config.max_events || self.config.max_events==0
-            || self.config.max_causes_per_event==0 || self.config.max_events_per_timestamp==0
-            || self.entries.iter().any(|(id,e)|*id!=e.event.id || e.event.causes.len()>self.config.max_causes_per_event)
-            || self.dispatched_count!=self.entries.values().filter(|e|e.dispatched).count()
-        {return Err("invalid committed causal clock".to_owned());}
-        let mut copy=self.clone();copy.validate_graph().map_err(|e|e.to_string())?;
-        if copy.entries!=self.entries || ReadyIndex::from_entries(&copy.entries)!=self.index {
+    pub(crate) fn validate_checkpoint(&self) -> Result<(), String> {
+        if self.entries.len() > self.config.max_events
+            || self.config.max_events == 0
+            || self.config.max_causes_per_event == 0
+            || self.config.max_events_per_timestamp == 0
+            || self.entries.iter().any(|(id, e)| {
+                *id != e.event.id || e.event.causes.len() > self.config.max_causes_per_event
+            })
+            || self.dispatched_count != self.entries.values().filter(|e| e.dispatched).count()
+        {
+            return Err("invalid committed causal clock".to_owned());
+        }
+        let mut copy = self.clone();
+        copy.validate_graph().map_err(|e| e.to_string())?;
+        if copy.entries != self.entries || ReadyIndex::from_entries(&copy.entries) != self.index {
             return Err("committed causal clock index/history mismatch".to_owned());
-        } Ok(())
+        }
+        Ok(())
     }
 
     pub fn new(config: ClockConfigV1) -> Result<Self, ClockErrorV1> {
@@ -346,15 +348,22 @@ impl CausalClock {
     /// Borrow actual completed dispatches; consumers apply their own capture
     /// budget before copying scalar metadata. No ordering is reconstructed.
     pub(crate) fn dispatched_events_v2(&self) -> impl Iterator<Item = (usize, &ClockEventV1)> {
-        self.entries.values().filter(|entry| entry.dispatched)
+        self.entries
+            .values()
+            .filter(|entry| entry.dispatched)
             .map(|entry| (entry.dispatch_order, &entry.event))
     }
 
-    pub(crate) fn registered_event_count_v2(&self) -> usize { self.entries.len() }
+    pub(crate) fn registered_event_count_v2(&self) -> usize {
+        self.entries.len()
+    }
 
     pub(crate) fn registered_dispatch_v1(&self, id: u64) -> Option<(&ClockEventV1, Option<usize>)> {
         self.entries.get(&EventIdV1(id)).map(|entry| {
-            (&entry.event, entry.dispatched.then_some(entry.dispatch_order))
+            (
+                &entry.event,
+                entry.dispatched.then_some(entry.dispatch_order),
+            )
         })
     }
 
@@ -425,14 +434,18 @@ impl CausalClock {
         #[cfg(feature = "runtime-profiling")]
         let _profile = crate::runtime_profile::Span::new("clock.pop", self.entries.len());
         let cutoff = self.sealed_through.ok_or(ClockErrorV1::UnsealedClock)?;
-        let next = self.index.ready.first()
+        let next = self
+            .index
+            .ready
+            .first()
             .filter(|key| key.0.ts <= cutoff)
             .map(|key| self.entries[&key.4].event.clone());
         let Some(event) = next else {
-            if self.pending_len() != 0 && self
-                .entries
-                .values()
-                .any(|entry| !entry.dispatched && entry.event.at.ts <= cutoff)
+            if self.pending_len() != 0
+                && self
+                    .entries
+                    .values()
+                    .any(|entry| !entry.dispatched && entry.event.at.ts <= cutoff)
             {
                 return Err(ClockErrorV1::Cycle);
             }
@@ -466,7 +479,11 @@ impl CausalClock {
         self.admit_full(events)
     }
 
-    fn validate_admission_header(&self, events: &[ClockEventV1], generated: bool) -> Result<(), ClockErrorV1> {
+    fn validate_admission_header(
+        &self,
+        events: &[ClockEventV1],
+        generated: bool,
+    ) -> Result<(), ClockErrorV1> {
         if events.len() > self.config.max_events.saturating_sub(self.entries.len()) {
             return Err(ClockErrorV1::CapacityExceeded);
         }
@@ -506,7 +523,8 @@ impl CausalClock {
         // before publication, including edges involving already-dispatched rows.
         let mut staged = {
             #[cfg(feature = "runtime-profiling")]
-            let _profile = crate::runtime_profile::Span::new("clock.admit_clone", self.entries.len());
+            let _profile =
+                crate::runtime_profile::Span::new("clock.admit_clone", self.entries.len());
             self.clone()
         };
         for event in events {
@@ -532,7 +550,8 @@ impl CausalClock {
 
     fn validate_graph(&mut self) -> Result<(), ClockErrorV1> {
         #[cfg(feature = "runtime-profiling")]
-        let _profile = crate::runtime_profile::Span::new("clock.validate_graph", self.entries.len());
+        let _profile =
+            crate::runtime_profile::Span::new("clock.validate_graph", self.entries.len());
         let mut streams = BTreeMap::new();
         let mut timestamp_counts = BTreeMap::new();
         for entry in self.entries.values_mut() {

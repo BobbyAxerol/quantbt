@@ -19,27 +19,50 @@ pub(super) fn snapshot(
         .map(|snapshot| {
             let (scope, calendar) =
                 binding(owner).map_err(pyo3::exceptions::PyValueError::new_err)?;
-            let payload=emit(py, snapshot, &scope, &calendar)?;
+            let payload = emit(py, snapshot, &scope, &calendar)?;
             if owner.inner.owned_execution_view_v1().is_some() {
-                let bound=payload.bind(py).get_item("header")?.unwrap().cast_into::<PyDict>()?;
-                let binding=crate::owned_execution::binding(owner,py)?;
+                let bound = payload
+                    .bind(py)
+                    .get_item("header")?
+                    .unwrap()
+                    .cast_into::<PyDict>()?;
+                let binding = crate::owned_execution::binding(owner, py)?;
                 bound.update(binding.as_mapping())?;
             }
             if let Some(rate) = owner.inner.forced_closeout_fee_v1() {
-                let bound=payload.bind(py).get_item("header")?.unwrap().cast_into::<PyDict>()?;
-                bound.set_item("schema",crate::forced_closeout::OUTCOME_SCHEMA)?;
-                bound.set_item("closeout_fee_rate",rate)?;
-                if let Some(w)=owner.inner.forced_closeout_witness_v1() {
-                    crate::forced_closeout::validate(w,owner.inner.market.n_symbols)?;
-                    bound.set_item("closeout",crate::forced_closeout::encode(py,w)?)?;
-                } else {bound.set_item("closeout",py.None())?;}
-            } else if let Some(rate)=owner.inner.capacity_closeout_fee_v2() {
-                let bound=payload.bind(py).get_item("header")?.unwrap().cast_into::<PyDict>()?;
-                bound.set_item("schema",crate::capacity_closeout::OUTCOME_SCHEMA)?;
-                bound.set_item("capacity_closeout_fee_rate",rate)?;
-                if let Some(progress)=owner.inner.capacity_closeout_progress_v2().map_err(pyo3::exceptions::PyValueError::new_err)? {
-                    bound.set_item("capacity_closeout",crate::capacity_closeout::encode(py,&progress)?)?;
-                } else {bound.set_item("capacity_closeout",py.None())?;}
+                let bound = payload
+                    .bind(py)
+                    .get_item("header")?
+                    .unwrap()
+                    .cast_into::<PyDict>()?;
+                bound.set_item("schema", crate::forced_closeout::OUTCOME_SCHEMA)?;
+                bound.set_item("closeout_fee_rate", rate)?;
+                if let Some(w) = owner.inner.forced_closeout_witness_v1() {
+                    crate::forced_closeout::validate(w, owner.inner.market.n_symbols)?;
+                    bound.set_item("closeout", crate::forced_closeout::encode(py, w)?)?;
+                } else {
+                    bound.set_item("closeout", py.None())?;
+                }
+            } else if let Some(rate) = owner.inner.capacity_closeout_fee_v2() {
+                let bound = payload
+                    .bind(py)
+                    .get_item("header")?
+                    .unwrap()
+                    .cast_into::<PyDict>()?;
+                bound.set_item("schema", crate::capacity_closeout::OUTCOME_SCHEMA)?;
+                bound.set_item("capacity_closeout_fee_rate", rate)?;
+                if let Some(progress) = owner
+                    .inner
+                    .capacity_closeout_progress_v2()
+                    .map_err(pyo3::exceptions::PyValueError::new_err)?
+                {
+                    bound.set_item(
+                        "capacity_closeout",
+                        crate::capacity_closeout::encode(py, &progress)?,
+                    )?;
+                } else {
+                    bound.set_item("capacity_closeout", py.None())?;
+                }
             }
             Ok(payload)
         })
@@ -80,12 +103,20 @@ pub(super) fn binding(owner: &FullReactiveSessionCore) -> Result<(String, String
         &session.market.timestamps_ns[start..end],
     )
     .hex();
-    let scope=session.owned_execution_view_v1().map_or_else(||template.fingerprint_hex(),
-        |state|quantbt_execution::chronological::owned_outcome_scope_v2(&template,state));
-    let scope=session.forced_closeout_fee_v1().map_or(scope.clone(), |rate|
-        quantbt_execution::chronological::forced_closeout_outcome_scope_v1(&scope,rate));
-    let scope=session.capacity_closeout_fee_v2().map_or(scope.clone(), |rate|
-        quantbt_execution::chronological::capacity_closeout_outcome_scope_v2(&scope,rate));
+    let scope = session.owned_execution_view_v1().map_or_else(
+        || template.fingerprint_hex(),
+        |state| quantbt_execution::chronological::owned_outcome_scope_v2(&template, state),
+    );
+    let scope = session
+        .forced_closeout_fee_v1()
+        .map_or(scope.clone(), |rate| {
+            quantbt_execution::chronological::forced_closeout_outcome_scope_v1(&scope, rate)
+        });
+    let scope = session
+        .capacity_closeout_fee_v2()
+        .map_or(scope.clone(), |rate| {
+            quantbt_execution::chronological::capacity_closeout_outcome_scope_v2(&scope, rate)
+        });
     Ok((scope, calendar))
 }
 

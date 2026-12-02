@@ -15,7 +15,8 @@ impl CarrySessionV1 {
         match action {
             OrderActionV1::ConfigureAlgorithms(_)
             | OrderActionV1::ConfigurePackages(_)
-            | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::ConfigurePackagesBudgeted { .. }
+            | OrderActionV1::ConfigurePackagesControlled { .. }
+            | OrderActionV1::ConfigurePackagesBudgeted { .. }
             | OrderActionV1::ConfigurePackageParentControls(_)
             | OrderActionV1::ConfigureBarController(_)
             | OrderActionV1::ConfigureBarControllerV2 { .. }

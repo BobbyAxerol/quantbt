@@ -365,7 +365,9 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput(
                 "package borrowing requires configured account risk",
             ))?;
-        if let Some(request) = self.package_live_risk_v2(template, at, true)? { return Ok(request); }
+        if let Some(request) = self.package_live_risk_v2(template, at, true)? {
+            return Ok(request);
+        }
         let mut request = template.clone();
         let original_at = request.frame.as_of;
         if original_at > at {

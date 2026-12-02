@@ -79,7 +79,8 @@ fn observation(
 
 fn correction_group_event(id: u64, price: i64, fee: i64, through: u64) -> CarryEventV1 {
     let members = [(100, 0, 2, price, fee), (101, 1, 0, 1000, 2)]
-        .into_iter().map(|(prior, offset, lots, ticks, fee)| {
+        .into_iter()
+        .map(|(prior, offset, lots, ticks, fee)| {
             let at = 10 + offset as i64;
             let mut report = report(prior, at, 29, true, 2);
             report.id = ReportIdV1(110 + offset);
@@ -89,65 +90,147 @@ fn correction_group_event(id: u64, price: i64, fee: i64, through: u64) -> CarryE
             let mut replacement = fact(root, at, lots, ticks);
             replacement.available_at = 20;
             replacement.revision = 1;
-            replacement.fees.push(FinancialFeeV1 { currency: QUOTE, count: fee, source_id: 17 });
+            replacement.fees.push(FinancialFeeV1 {
+                currency: QUOTE,
+                count: fee,
+                source_id: 17,
+            });
             let operation = FinancialOperationV1 {
-                operation_id: 1200 + offset, source_event_id: root, revision: 1, available_at: 20,
-                kind: FinancialOperationKindV1::Correction { target: root, replacement: Box::new(replacement) },
+                operation_id: 1200 + offset,
+                source_event_id: root,
+                revision: 1,
+                available_at: 20,
+                kind: FinancialOperationKindV1::Correction {
+                    target: root,
+                    replacement: Box::new(replacement),
+                },
                 ..fact(root, at, 0, ticks)
             };
-            RecordedCorrectionMemberV1 { report, previous: ReportIdV1(prior), operation }
-        }).collect();
-    let mut row = event(id, 11, OrderActionV1::ObservedCorrectionGroup(RecordedCorrectionGroupV1 {
-        frontier: CumulativeCorrectionFrontierV1 { through: ReportIdV1(through), quantity: 2 },
-        members,
-    }));
+            RecordedCorrectionMemberV1 {
+                report,
+                previous: ReportIdV1(prior),
+                operation,
+            }
+        })
+        .collect();
+    let mut row = event(
+        id,
+        11,
+        OrderActionV1::ObservedCorrectionGroup(RecordedCorrectionGroupV1 {
+            frontier: CumulativeCorrectionFrontierV1 {
+                through: ReportIdV1(through),
+                quantity: 2,
+            },
+            members,
+        }),
+    );
     row.available_at = 20;
     row.received_at = 29;
     row
 }
 
 fn correction_group_session(
-    accepted: i64, cash: i64, corrections: Vec<CarryEventV1>, retention: FinancialRetentionV1,
+    accepted: i64,
+    cash: i64,
+    corrections: Vec<CarryEventV1>,
+    retention: FinancialRetentionV1,
 ) -> CarrySessionV1 {
     let mut p = profile();
     p.report_mode = ReportModeV1::Cumulative;
     let events = [
-        event(2, 1, OrderActionV1::Submit(place(10, accepted, OrderTimeInForceV1::Gtc))),
-        observation(3, report(100, 10, 12, true, 1), Some(fact(1000, 10, 1, 1000)), ReportAdmissionV1::Original),
-        observation(4, report(101, 11, 13, true, 2), Some(fact(1001, 11, 1, 1000)), ReportAdmissionV1::Original),
+        event(
+            2,
+            1,
+            OrderActionV1::Submit(place(10, accepted, OrderTimeInForceV1::Gtc)),
+        ),
+        observation(
+            3,
+            report(100, 10, 12, true, 1),
+            Some(fact(1000, 10, 1, 1000)),
+            ReportAdmissionV1::Original,
+        ),
+        observation(
+            4,
+            report(101, 11, 13, true, 2),
+            Some(fact(1001, 11, 1, 1000)),
+            ReportAdmissionV1::Original,
+        ),
     ];
-    custom_session(events.into_iter().chain(corrections).collect(), retention, p, binding(), cash)
+    custom_session(
+        events.into_iter().chain(corrections).collect(),
+        retention,
+        p,
+        binding(),
+        cash,
+    )
 }
 
 #[test]
 fn recorded_group_commits_one_order_transition_with_the_actual_root_and_reserve() {
     for (total, cash, reserved) in [(2, 98194, 0), (3, 97194, 1000)] {
-        let mut s = correction_group_session(total, 100000, vec![
-            correction_group_event(7, 900, 4, 101), correction_group_event(8, 900, 4, 101),
-        ], FinancialRetentionV1::Audit);
+        let mut s = correction_group_session(
+            total,
+            100000,
+            vec![
+                correction_group_event(7, 900, 4, 101),
+                correction_group_event(8, 900, 4, 101),
+            ],
+            FinancialRetentionV1::Audit,
+        );
         s.enable_durable_checkpoints_v1().unwrap();
         s.advance_through(20).unwrap();
         let state = s.account().state();
         assert_eq!(state.balances[&(A, QUOTE)].available, cash);
         assert_eq!(state.balances[&(A, QUOTE)].reserved, reserved);
         assert_eq!(state.balances[&(A, BASE)].available, 200);
-        let receipt = reports(&s).into_iter().filter(|r| r.kind == OrderReportKindV1::Corrected).collect::<Vec<_>>();
-        let [receipt] = receipt.as_slice() else { panic!("expected one actual group receipt"); };
-        assert_eq!((receipt.filled_count, receipt.working_count, receipt.fill_delta_lots), (2, total - 2, 0));
+        let receipt = reports(&s)
+            .into_iter()
+            .filter(|r| r.kind == OrderReportKindV1::Corrected)
+            .collect::<Vec<_>>();
+        let [receipt] = receipt.as_slice() else {
+            panic!("expected one actual group receipt");
+        };
+        assert_eq!(
+            (
+                receipt.filled_count,
+                receipt.working_count,
+                receipt.fill_delta_lots
+            ),
+            (2, total - 2, 0)
+        );
         assert_eq!(receipt.fill_price_ticks, None);
         assert_eq!(receipt.fees, [(QUOTE, 6)]);
         assert_eq!(receipt.received_at, 29);
         let clock = s.capture_execution_clock_v2(20, 1000).unwrap().unwrap();
-        let relevant = clock.roots.iter().filter(|root| root.kind == "Correction")
-            .map(|root| (root.operation_id, root.event_id, root.binding)).collect::<Vec<_>>();
-        assert_eq!(relevant, [(1200, Some(7), "RECORDED_REPORT"), (1201, Some(7), "RECORDED_REPORT")]);
+        let relevant = clock
+            .roots
+            .iter()
+            .filter(|root| root.kind == "Correction")
+            .map(|root| (root.operation_id, root.event_id, root.binding))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            relevant,
+            [
+                (1200, Some(7), "RECORDED_REPORT"),
+                (1201, Some(7), "RECORDED_REPORT")
+            ]
+        );
         assert_eq!(s.account().original_nonzero_fill_count(), Some(2));
-        let caller = quantbt_engine::session::CallerStateV1::new("group.v1".into(), vec![9]).unwrap();
+        let caller =
+            quantbt_engine::session::CallerStateV1::new("group.v1".into(), vec![9]).unwrap();
         let packet = s.durable_checkpoint_v1(caller).unwrap();
-        let mut target = correction_group_session(total, 100000, vec![
-            correction_group_event(7, 900, 4, 101), correction_group_event(8, 900, 4, 101),
-        ], FinancialRetentionV1::Audit);
-        target.restore_durable_checkpoint_v1(&packet, "group.v1").unwrap();
+        let mut target = correction_group_session(
+            total,
+            100000,
+            vec![
+                correction_group_event(7, 900, 4, 101),
+                correction_group_event(8, 900, 4, 101),
+            ],
+            FinancialRetentionV1::Audit,
+        );
+        target
+            .restore_durable_checkpoint_v1(&packet, "group.v1")
+            .unwrap();
         target.advance_through(29).unwrap();
         assert_eq!(target.account().state(), state);
         assert_eq!(target.account().original_nonzero_fill_count(), Some(2));
@@ -157,9 +240,17 @@ fn recorded_group_commits_one_order_transition_with_the_actual_root_and_reserve(
 
 #[test]
 fn recorded_group_rejects_bad_source_price_or_cash_without_committing_either_root() {
-    for (cash, ticks, fee, through) in [(100000, 900, 4, 701), (100000, 1100, 4, 101), (3000, 900, 350, 101)] {
-        let mut s = correction_group_session(3, cash, vec![correction_group_event(7, ticks, fee, through)],
-            FinancialRetentionV1::Audit);
+    for (cash, ticks, fee, through) in [
+        (100000, 900, 4, 701),
+        (100000, 1100, 4, 101),
+        (3000, 900, 350, 101),
+    ] {
+        let mut s = correction_group_session(
+            3,
+            cash,
+            vec![correction_group_event(7, ticks, fee, through)],
+            FinancialRetentionV1::Audit,
+        );
         s.advance_through(19).unwrap();
         let before = s.account().state().clone();
         let rows = reports(&s);

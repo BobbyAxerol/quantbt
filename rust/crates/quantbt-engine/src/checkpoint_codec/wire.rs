@@ -3,6 +3,7 @@
 //! Float values retain all bits. Maps sort their encoded keys so process-local
 //! HashMap seeds do not change durable identity. This format is schema-specific;
 //! it is not a general-purpose untrusted object deserializer.
+use serde::Serialize;
 use serde::de::{
     self, DeserializeOwned, DeserializeSeed, EnumAccess, IntoDeserializer, MapAccess, SeqAccess,
     VariantAccess, Visitor,
@@ -11,7 +12,6 @@ use serde::ser::{
     self, SerializeMap, SerializeSeq, SerializeStruct, SerializeStructVariant, SerializeTuple,
     SerializeTupleStruct, SerializeTupleVariant,
 };
-use serde::Serialize;
 use std::fmt;
 
 pub(crate) const MAX_BYTES: usize = 32 * 1024 * 1024;
@@ -447,7 +447,9 @@ impl<'de> de::Deserializer<'de> for &mut Decoder<'de> {
         // Sequences, maps and strings keep their existing item limits.
         let n = u64::from_le_bytes(self.take(8)?.try_into().unwrap());
         let n = usize::try_from(n).map_err(|_| fail("checkpoint byte length overflow"))?;
-        if n > MAX_BYTES { return Err(fail("checkpoint byte limit exceeded")); }
+        if n > MAX_BYTES {
+            return Err(fail("checkpoint byte limit exceeded"));
+        }
         v.visit_borrowed_bytes(self.take(n)?)
     }
     fn deserialize_byte_buf<V: Visitor<'de>>(self, v: V) -> Result<V::Value, Error> {

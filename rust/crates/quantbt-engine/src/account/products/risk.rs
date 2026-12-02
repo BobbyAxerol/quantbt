@@ -3,8 +3,8 @@
 //! lives here. Option mark derivatives and shocked marks come from the caller's
 //! declared model/source (for example the existing Python Black76 model).
 
-use std::collections::BTreeSet;
 use quantbt_domain::ids::AccountId;
+use std::collections::BTreeSet;
 
 use crate::account::native_currency::{
     FinancialAccountV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
@@ -25,8 +25,7 @@ pub const PRODUCT_RISK_STATUS_NONDIFFERENTIABLE_V1: u8 = 4;
 pub const PRODUCT_RISK_MAX_FACTORS_V1: usize = 64;
 pub const PRODUCT_RISK_MAX_SCENARIOS_V1: usize = 1024;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductFactorV1 {
     pub factor_id: u64,
     /// 0: price unit, 1: absolute volatility unit, 2: year, 3: FX-rate unit.
@@ -46,8 +45,7 @@ pub struct ProductFactorV1 {
     pub mark_d2: Vec<Option<f64>>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductRiskRequestV1 {
     pub factors: Vec<ProductFactorV1>,
     /// Full hypothetical frames at the same knowledge frontier and numeraire.
@@ -55,8 +53,7 @@ pub struct ProductRiskRequestV1 {
     pub scenarios: Vec<(u64, FinancialValuationFrameV1)>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductFactorResultV1 {
     pub factor_id: u64,
     pub unit: u8,
@@ -67,8 +64,7 @@ pub struct ProductFactorResultV1 {
     pub status: u8,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ProductRiskOutputV1 {
     pub base_nav: Option<f64>,
     pub factors: Vec<ProductFactorResultV1>,
@@ -103,7 +99,9 @@ pub fn evaluate_account_product_risk_v1(
     request: &ProductRiskRequestV1,
     physical: AccountId,
 ) -> FinancialResult<ProductRiskOutputV1> {
-    if !account.plan.accounts.contains(&physical) { return Err(FinancialErrorV1::UnknownAccount); }
+    if !account.plan.accounts.contains(&physical) {
+        return Err(FinancialErrorV1::UnknownAccount);
+    }
     evaluate_scoped_risk(account, frame, request, Some(physical))
 }
 
@@ -123,7 +121,10 @@ fn evaluate_scoped_risk(
     let mut scenarios = Vec::with_capacity(request.scenarios.len());
     for (id, scenario) in &request.scenarios {
         let value = account.full_valuation(scenario)?;
-        scenarios.push((*id, physical.map_or(value.nav, |p| value.accounts.get(&p).copied().flatten())));
+        scenarios.push((
+            *id,
+            physical.map_or(value.nav, |p| value.accounts.get(&p).copied().flatten()),
+        ));
     }
     let mut factors = Vec::with_capacity(request.factors.len());
     for factor in &request.factors {

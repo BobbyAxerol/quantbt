@@ -18,32 +18,51 @@ fn position_fact(operation: &FinancialOperationV1) -> bool {
     use FinancialOperationKindV1 as Kind;
     match &operation.kind {
         Kind::PositionFill { .. } | Kind::PositionSettlement { close: true, .. } => true,
-        Kind::Correction { replacement, .. } => matches!(replacement.kind, Kind::PositionFill { .. }),
+        Kind::Correction { replacement, .. } => {
+            matches!(replacement.kind, Kind::PositionFill { .. })
+        }
         _ => false,
     }
 }
 
 fn nonzero_lots(state: &super::FinancialStateV1) -> BTreeMap<PositionKeyV1, i64> {
-    state.positions.iter().filter_map(|(key, row)| (row.lots != 0).then_some((*key, row.lots))).collect()
+    state
+        .positions
+        .iter()
+        .filter_map(|(key, row)| (row.lots != 0).then_some((*key, row.lots)))
+        .collect()
 }
 
 impl FundingPositionHistoryV1 {
     pub(crate) fn capture(
-        account: &FinancialAccountV1, prior: Option<&Self>, opening_at: i64, observed_at: i64, budget: usize,
+        account: &FinancialAccountV1,
+        prior: Option<&Self>,
+        opening_at: i64,
+        observed_at: i64,
+        budget: usize,
     ) -> Option<Self> {
-        if account.retention != FinancialRetentionV1::Audit || account.poisoned
-            || !account.complete_position_journal() || account.last_available_at.is_some_and(|at| at > observed_at)
+        if account.retention != FinancialRetentionV1::Audit
+            || account.poisoned
+            || !account.complete_position_journal()
+            || account.last_available_at.is_some_and(|at| at > observed_at)
             || prior.is_some_and(|row| row.observed_at != opening_at || !row.matches(account))
         {
             return None;
         }
         let inherited = prior.map_or(&[][..], |row| row.operations.as_slice());
-        let operations: Vec<_> = inherited.iter().chain(account.history.iter().filter(|row| position_fact(row)))
-            .take(budget.saturating_add(1)).cloned().collect();
+        let operations: Vec<_> = inherited
+            .iter()
+            .chain(account.history.iter().filter(|row| position_fact(row)))
+            .take(budget.saturating_add(1))
+            .cloned()
+            .collect();
         let history = Self {
-            opening_at: prior.map_or(opening_at, |row| row.opening_at), observed_at,
-            opening: prior.map_or_else(|| nonzero_lots(&account.opening), |row| row.opening.clone()),
-            terminal: nonzero_lots(&account.state), operations,
+            opening_at: prior.map_or(opening_at, |row| row.opening_at),
+            observed_at,
+            opening: prior
+                .map_or_else(|| nonzero_lots(&account.opening), |row| row.opening.clone()),
+            terminal: nonzero_lots(&account.state),
+            operations,
         };
         (history.rows() <= budget && history.valid()).then_some(history)
     }
@@ -77,17 +96,26 @@ impl FundingPositionHistoryV1 {
 
     pub(crate) fn matches(&self, account: &FinancialAccountV1) -> bool {
         self.terminal == nonzero_lots(&account.opening)
-            && self.opening.keys().all(|&(account_id, instrument)| account.validate_position(account_id, instrument).is_ok())
+            && self.opening.keys().all(|&(account_id, instrument)| {
+                account.validate_position(account_id, instrument).is_ok()
+            })
     }
 }
 
 impl FinancialAccountV1 {
     /// Latest known canonical kind, without applying an operation or changing a book.
-    pub(crate) fn effective_operation_kind_v1(&self, target: u64) -> Option<&FinancialOperationKindV1> {
+    pub(crate) fn effective_operation_kind_v1(
+        &self,
+        target: u64,
+    ) -> Option<&FinancialOperationKindV1> {
         let mut kind = &self.applied.get(&target)?.kind;
         for operation in &self.history {
-            if let FinancialOperationKindV1::Correction { target: id, replacement } = &operation.kind
-                && *id == target {
+            if let FinancialOperationKindV1::Correction {
+                target: id,
+                replacement,
+            } = &operation.kind
+                && *id == target
+            {
                 kind = &replacement.kind;
             }
         }
@@ -95,10 +123,16 @@ impl FinancialAccountV1 {
     }
 
     /// Read the canonical committed journal; no monetary operations are applied.
-    pub(crate) fn has_position_settlement_v1(&self, account: AccountId, instrument: InstrumentId) -> bool {
-        self.history.iter().any(|operation| matches!(operation.kind,
+    pub(crate) fn has_position_settlement_v1(
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+    ) -> bool {
+        self.history.iter().any(|operation| {
+            matches!(operation.kind,
             FinancialOperationKindV1::PositionSettlement { account: a, instrument: i, .. }
-                if (a, i) == (account, instrument)))
+                if (a, i) == (account, instrument))
+        })
     }
 
     pub(crate) fn position_lots_before(
@@ -113,12 +147,25 @@ impl FinancialAccountV1 {
 
     fn complete_position_journal(&self) -> bool {
         self.history.len() == self.applied.len()
-            && self.history.iter().all(|op| self.applied.get(&op.operation_id) == Some(op))
-            && self.history.iter().map(|op| op.operation_id).collect::<BTreeSet<_>>().len() == self.history.len()
+            && self
+                .history
+                .iter()
+                .all(|op| self.applied.get(&op.operation_id) == Some(op))
+            && self
+                .history
+                .iter()
+                .map(|op| op.operation_id)
+                .collect::<BTreeSet<_>>()
+                .len()
+                == self.history.len()
     }
 
     pub(crate) fn position_lots_before_with_history(
-        &self, account: AccountId, instrument: InstrumentId, economic_at: i64, known_at: i64,
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+        economic_at: i64,
+        known_at: i64,
         prefix: Option<&FundingPositionHistoryV1>,
     ) -> FinancialResult<i64> {
         self.validate_position(account, instrument)?;
@@ -135,20 +182,40 @@ impl FinancialAccountV1 {
                 "incomplete canonical position history",
             ));
         }
-        let mut lots = self.opening.positions.get(&(account, instrument)).map_or(0, |p| p.lots);
+        let mut lots = self
+            .opening
+            .positions
+            .get(&(account, instrument))
+            .map_or(0, |p| p.lots);
         let inherited = match prefix {
-            Some(row) if row.opening_at < economic_at && row.observed_at <= known_at && row.matches(self) => {
-                lots = row.opening.get(&(account, instrument)).copied().unwrap_or(0);
+            Some(row)
+                if row.opening_at < economic_at
+                    && row.observed_at <= known_at
+                    && row.matches(self) =>
+            {
+                lots = row
+                    .opening
+                    .get(&(account, instrument))
+                    .copied()
+                    .unwrap_or(0);
                 row.operations.as_slice()
             }
-            Some(_) => return Err(FinancialErrorV1::InvalidInput("late funding entitlement requires original position history")),
+            Some(_) => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "late funding entitlement requires original position history",
+                ));
+            }
             None => &[],
         };
-        if !inherited.is_empty() && inherited.iter().chain(&self.history).any({
-            let mut ids = BTreeSet::new();
-            move |op| !ids.insert(op.operation_id)
-        }) {
-            return Err(FinancialErrorV1::InvalidInput("duplicate operation in inherited position history"));
+        if !inherited.is_empty()
+            && inherited.iter().chain(&self.history).any({
+                let mut ids = BTreeSet::new();
+                move |op| !ids.insert(op.operation_id)
+            })
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "duplicate operation in inherited position history",
+            ));
         }
         let operations = inherited.iter().chain(&self.history);
         // Corrections known before sealing revise the original fill, not the
