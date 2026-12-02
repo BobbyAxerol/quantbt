@@ -78763,3 +78763,23 @@ Dự phòng 5 GiB và 10.000 inode. Inventory chỉ gồm staging build, backend
 offline tạm, hai consumer và cache thuộc lane mới. Giữ cả ba artifact,
 native nguyên bản, log, FAIL và các receipt. So A047/A125/A128 theo
 profile và rerun C1.1, resolver, information, SDK/default và feedback.
+
+#### C1.1 · Installed public producer và continuation A182C
+
+Core build trên `4d79c7e` ghim direct wheel, sdist và rebuilt wheel.
+Rust giữ seal A090 và hai consumer dùng chính ELF đó. Lượt A182
+giữ artifact hợp lệ và log của guard khi đang cài hai site. A182B
+giữ 279 PASS và hai FAIL child import ở direct. A182C sửa launcher
+test để dùng đúng origin cài đặt và chạy tuần tự từng site.
+
+A182C đạt **281/281 mỗi wheel** với 846 core member, gồm hai ca
+cold khác tiến trình trên từng wheel. Kiểm root/plan/packet/caller,
+append trước và sau fill, cutoff client và cash. Staging và consumer
+đã dọn. Các bước cleanup quan sát thu hồi 269.807.616 byte và
+8.780 inode. Source runtime của hai wheel giữ đúng `4d79c7e`.
+[Biên nhận A182C](../docs/upgrades/oma/convergence-a182c-close-stream-installed.json)
+
+Public execution và warm/cold đạt trên các fixture cùng clock và
+oracle C1.1 đã đăng ký. Lượt cuối kiểm thêm đúng bytes A047/A125 cũ
+để khóa lineage và đối chiếu với A128/A130B. Full BAR1M tiếp tục
+default-off. [Tài liệu API](../docs/ohlcv_execution.md#modeled-bar1m-cash-spot-close)

@@ -274,3 +274,42 @@ See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 [execution clocks](contracts/v1_1_execution_clock.md),
 [intrabar assumptions](fast_intrabar.md) and
 [candidate migration](upgrades/q121-16/migration.md).
+
+## Modeled BAR1M cash-spot close
+
+`Bar1MCloseInputsV1` from `quantbt.contracts.bar1m` selects the modeled
+cash-spot C1.1 route. It accepts the qualified parent signal, the minute
+coverage of that parent and the separate trade minute immediately after
+the parent closes. Declare the UTC clock origin, asset basis, participation
+and receipt assumptions. The audited financial request supplies the spot
+account, integer tick/lot grid, order policy and clock horizon.
+
+```python
+endpoint = QuantBTEndpoint.event_driven(
+    input_mode="strategy", backend="rust", profile="audit",
+    accounting_backend="native_currency_v1",
+)
+result = endpoint.simulate(
+    financial_request=spot_request,
+    market_inputs=qualified_close_inputs,
+    strategy=actor,
+    feedback_policy="SEALED_BATCH_FEEDBACK",
+)
+```
+
+In `on_order_event`, `context.parent_bar_close(instrument_id)` returns the
+parent selection when visible at the received clock. The trade minute is
+used by the native matcher at its own close. Participation caps using integer
+lots, order arrival and client feedback use the existing native owner. The
+result retains the execution plan and the separate source fingerprints.
+
+For continuation, `quantbt.planning.bar1m.prepare_bar1m_close` prepares the
+same plan for `Bar1MCloseStreamV1` in `quantbt.backends.bar1m_stream_adapter`.
+Use an audited request with an explicit empty `CarryBundle`, admit cumulative
+horizons through the stream, and persist `checkpoint.manifest()` alongside
+`checkpoint.packet` and its expected seal. Restore checks the plan, native
+progress and caller bytes before the next callback.
+
+This opt-in covers one modeled cash-spot instrument and one trade minute.
+Leaving `market_inputs` unset skips minute preparation. See the
+[C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json).

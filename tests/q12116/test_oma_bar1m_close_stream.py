@@ -165,8 +165,10 @@ def test_manifest_and_native_packet_restore_in_a_separate_process(feedback_polic
     record = dict(manifest=checkpoint.manifest(), seal=checkpoint.fingerprint, feedback=feedback_policy,
         packet=base64.b64encode(checkpoint.packet).decode("ascii"), core=str(Path(quantbt.__file__).resolve()),
         native=str(Path(native.__file__).resolve()))
-    entry = f"import sys; sys.path[:] = {sys.path!r}; from {__name__} import detached_reader; detached_reader()"
-    worker = subprocess.run([sys.executable, "-I", "-B", "-c", entry], input=json.dumps(record),
+    admitted_paths = [str(Path(record[field]).parents[1]) for field in ("core", "native")]
+    child_path = list(dict.fromkeys([*admitted_paths, *sys.path]))
+    entry = f"import sys; sys.path[:] = {child_path!r}; from {__name__} import detached_reader; detached_reader()"
+    worker = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", entry], input=json.dumps(record),
         text=True, capture_output=True, timeout=45, check=False)
     assert worker.returncode == 0, worker.stderr
     confirmation = json.loads(worker.stdout)

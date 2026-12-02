@@ -814,6 +814,12 @@ stream trên source, trong đó có hai tiến trình cold tách riêng.
 Exit còn phép kiểm installed trên hai core wheel của ứng viên C1.1.
 [Biên nhận A181B](../docs/upgrades/oma/convergence-a181-close-stream-source.json)
 
+A182C đạt 281/281 trên mỗi wheel. Hai tiến trình cold mỗi vai trò
+xác minh đúng origin cài đặt cùng packet và caller. Đã giữ hai kết
+quả không đạt của A182/A182B và dọn hết staging của lượt này. Còn
+đối chiếu replay bằng đúng bytes A047/A125 đã lưu, trên cùng plan.
+[Biên nhận A182C](../docs/upgrades/oma/convergence-a182c-close-stream-installed.json)
+
 ### C2 · Nautilus SRC-07 và VAL-02
 
 Đề xuất runner fixture-only dùng public BacktestEngine
@@ -845,6 +851,12 @@ OMA và reviewer ký scope kết quả sau khi đối chiếu hai phía.
 [Wheel và attestation trên PyPI](https://pypi.org/project/nautilus_trader/1.230.0/#files) ·
 [Tag nguồn](https://github.com/nautechsystems/nautilus_trader/releases/tag/v1.230.0) ·
 [Sổ comparator và trace QuantBT](../docs/upgrades/oma/oma-12-owner-gate-audit.json)
+
+Đọc danh mục ZIP của wheel đã ghim ngày 02-12-2026 cho thấy 764
+member và 579.936.175 byte khi giải nén. Bản wheel nguyên và bản cài
+cần tối thiểu 762.545.091 byte trước dependencies và log. Headroom
+trên dự phòng 5 GiB của workspace lúc rà khoảng 470 MB. C2 cần
+thêm dung lượng hoặc một cặp wheel/site đúng pin và có quyền sử dụng.
 
 ## Câu duyệt phần local
 
