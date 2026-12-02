@@ -77643,3 +77643,17 @@ cần chốt route/clock. Lượt build core hai vai trò cần
 forecast riêng và reuse native chỉ khi manifest giữ nguyên.
 Giữ các exit full path, ambiguity, capacity và reader V2.
 [Gói C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)
+
+#### D · A122/A122B guard archive và lịch built-in
+
+A122 trực tiếp đạt 16/17. Đối chứng JSON dương yêu cầu
+origin của cây source trong khi lượt này nạp từ wheel.
+A122B đổi riêng expected origin thành đúng bản cài,
+giữ test identity và no-pickle. Hai wheel đạt 15 API-04
+và hai CAU-11. Hai lịch built-in chưa hỗ trợ giữ refusal.
+
+Lượt đạt chạy 9,31 giây, đỉnh RSS theo cây 193.675.264
+byte. Cleanup rà 184 tiến trình, kiểm 15 tệp và thu hồi
+946.176 byte cùng 225 inode. Giữ cả archive lỗi A122,
+adapter và raw hai bản cài A122B.
+[Biên nhận A122/A122B](../docs/upgrades/q121-16/convergence-a122-installed-guards.json)

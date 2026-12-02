@@ -1,0 +1,132 @@
+{
+  "schema": "quantbt.convergence.q121-a122-installed-guards.v1",
+  "status": "PASS_SCOPED_API04_AND_CAU11_GUARD_A122B_BOTH_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "prior_failed_control": {
+    "archive": {
+      "path": ".maturin/convergence-acceptance/attempt-122/raw-evidence.tar.xz",
+      "sha256": "61e3385b9be7b11bf4ffa52da6a06928ac949cc7de68bf7b0db7de19becf35f0",
+      "bytes": 8736
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-122/cleanup.json",
+      "sha256": "4670da3b48ced9f01e890bb536195bec1d5a448cf845ffc2ccb1c826c0291c5d",
+      "bytes": 419
+    },
+    "cleanup_observed": {
+      "archive_sha256": "61e3385b9be7b11bf4ffa52da6a06928ac949cc7de68bf7b0db7de19becf35f0",
+      "execution_status": "FAIL_RETAINED",
+      "free_byte_delta": 491520,
+      "free_inode_delta": 115,
+      "host_processes_checked": 171,
+      "raw_files_verified": 8,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-122/scratch",
+      "status": "PASS_CUSTODY"
+    },
+    "status": "FAIL_RETAINED",
+    "passes": 16,
+    "failed_control": "test_json_positive_control_uses_current_reader_and_same_public_route",
+    "first_divergence": "Source-only test hardcoded src/quantbt reader path; observed reader correctly loaded from direct A090 install."
+  },
+  "successor": {
+    "archive": {
+      "path": ".maturin/convergence-acceptance/attempt-122b/raw-evidence.tar.xz",
+      "sha256": "11f4e1c7cde6042c399dc5ab5a7844d63e0689cccc42bbbe6c0eb5e8bac9b3fb",
+      "bytes": 10968
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-122b/cleanup.json",
+      "sha256": "791d261e21232517e58fc6dd4c94bf2a0f74f1633615b29164401f7f08fb2424",
+      "bytes": 463
+    },
+    "cleanup_observed": {
+      "archive_sha256": "11f4e1c7cde6042c399dc5ab5a7844d63e0689cccc42bbbe6c0eb5e8bac9b3fb",
+      "execution_status": "PASS_SCOPED_API04_AND_CAU11_GUARD_A122B_BOTH_A090_ROLES",
+      "free_byte_delta": 946176,
+      "free_inode_delta": 225,
+      "host_processes_checked": 184,
+      "raw_files_verified": 15,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-122b/scratch",
+      "status": "PASS_CUSTODY"
+    },
+    "terminal": {
+      "elapsed_s": 9.306309851352125,
+      "entry_sha256": "3b5f9ca871f5e8cb1b589daf58dce8dc5e9394179032ef176e27bb217221e104",
+      "error": null,
+      "roles": {
+        "direct": {
+          "API-04": 15,
+          "CAU-11": 2,
+          "adaptation_sha256": "0d58f1e965ecf2e5e06cda56aa455d4098b9a2bba03404925dcc76cc6299fe65",
+          "junit_sha256": "4c3c41120cb5ccc4f5e77696c8e991d98c2f287196fe847452e5f80abc1ab4db",
+          "log_sha256": "058c5cc61c07949770ec1ae10594da4aca406fa03c073fd8bf914ea37404b0e2"
+        },
+        "rebuilt": {
+          "API-04": 15,
+          "CAU-11": 2,
+          "adaptation_sha256": "dba7331633ee5ea4770598e9dca3a35202da496ba69e9b1c1b95086bbb77ed6a",
+          "junit_sha256": "8d41a749ffd618c3bf1d889408a4daa0957d4be8c89abf5f5f135e4da46ac1ae",
+          "log_sha256": "e5ca99dac52437b3da8a627c6fe5131b25569183edfec1d471d321644316bec6"
+        }
+      },
+      "scope": "Installed APF archive guards and explicit refusal of unsupported built-in schedules",
+      "status": "PASS_SCOPED_API04_AND_CAU11_GUARD_A122B_BOTH_A090_ROLES"
+    },
+    "cases_both_roles": [
+      "tests.apf_q12113.test_archive_format_rejection::test_json_positive_control_uses_current_reader_and_same_public_route",
+      "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[npz]",
+      "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[parquet]",
+      "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[pickle]",
+      "tests.apf_q12113.test_archive_format_rejection::test_pickle_payload_labeled_json_is_not_unpickled",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[../outside.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[./x.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[/tmp/outside.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[file:///tmp/x.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[https://example.invalid/x]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables/../x.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables//x.json]",
+      "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables\\\\x.json]",
+      "tests.apf_q12113.test_sources::test_parent_symlink_swap_at_open_cannot_escape",
+      "tests.apf_q12113.test_sources::test_symlink_root_parent_and_table_parent_are_rejected",
+      "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[dynamic_refit]",
+      "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[namespace_only]"
+    ],
+    "adaptations": {
+      "direct": {
+        "after_ast_sha256": "3347ddbc5035ed88b74247ce7967399994cef74d643dbd265fef75480fed1f95",
+        "before_ast_sha256": "aaf082e1be0a3ead62c754da6a453c340e4fd765c16a5c2aa9a8945919a44947",
+        "expected_reader_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/sources.py",
+        "node": "tests/apf_q12113/test_archive_format_rejection.py::test_json_positive_control_uses_current_reader_and_same_public_route",
+        "observed_reader_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/sources.py",
+        "reader_sha256": "1c39855e22e658f5887a43084ed216082d112de4e1a2443d95b08e0314443ae6",
+        "sole_replacement": [
+          "current",
+          "Path(__file__).resolve().parents[2] / \"src/quantbt/diagnostics/apf/sources.py\"",
+          "Path('/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/sources.py')"
+        ],
+        "test_source_sha256": "dde24e3eb4723ccdb8e8724d6e7f59d857011fdc4292bf22d4dc0ac23254278e"
+      },
+      "rebuilt": {
+        "after_ast_sha256": "67bafdbfd235f8d5ba08e2cf7638e02faa44937861da927045a4e520abe95520",
+        "before_ast_sha256": "aaf082e1be0a3ead62c754da6a453c340e4fd765c16a5c2aa9a8945919a44947",
+        "expected_reader_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/sources.py",
+        "node": "tests/apf_q12113/test_archive_format_rejection.py::test_json_positive_control_uses_current_reader_and_same_public_route",
+        "observed_reader_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/sources.py",
+        "reader_sha256": "1c39855e22e658f5887a43084ed216082d112de4e1a2443d95b08e0314443ae6",
+        "sole_replacement": [
+          "current",
+          "Path(__file__).resolve().parents[2] / \"src/quantbt/diagnostics/apf/sources.py\"",
+          "Path('/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/sources.py')"
+        ],
+        "test_source_sha256": "dde24e3eb4723ccdb8e8724d6e7f59d857011fdc4292bf22d4dc0ac23254278e"
+      }
+    },
+    "peak_tree_rss_bytes": 193675264
+  },
+  "scope": "The sole adapter substitution is the expected reader module path of the one JSON positive control. The original JSON identity and no-pickle assertions and all other case assertions remain.",
+  "remaining": "CAU-11 covers explicit refusal for the registered unsupported built-in schedules. The suite does not qualify their execution.",
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

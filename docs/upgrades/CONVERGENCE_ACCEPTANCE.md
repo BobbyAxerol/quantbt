@@ -1291,6 +1291,22 @@ Cleanup rà 174 tiến trình, kiểm 1.192 hash và thu hồi
 28.672 byte. Giữ 4.259.840 byte cho lane.
 [Biên nhận A120](q121-16/convergence-a120-native-compound.json)
 
+### A122/A122B · Archive safe I/O và guard lịch không hỗ trợ
+
+A122 direct đạt 16 ca. Đối chứng JSON dương dừng vì test
+source-only yêu cầu đường dẫn `src/quantbt` trong khi reader
+được nạp từ wheel. A122B chỉ thay kỳ vọng đường dẫn ở đúng
+đối chứng này. Giữ nguyên kiểm tra identity và yêu cầu
+không gọi pickle. Reader cài đặt khớp byte với source.
+
+Hai wheel cùng đạt 17 ca. API-04 kiểm 15 ca đường dẫn,
+symlink, định dạng archive và JSON hợp lệ. CAU-11 từ
+chối `dynamic_refit` và `namespace_only` theo guard.
+Lượt đạt chạy 9,31 giây. Cleanup rà 184 tiến trình,
+kiểm 15 tệp raw và thu hồi 946.176 byte. Giữ A122 fail
+cùng biên nhận riêng và A122B archive/adapter.
+[Biên nhận A122/A122B](q121-16/convergence-a122-installed-guards.json)
+
 ### A123 · Cache rủi ro và reset sau lỗi callback
 
 Hai wheel cùng đạt 10 ca R121-09 và một ca R121-05.
