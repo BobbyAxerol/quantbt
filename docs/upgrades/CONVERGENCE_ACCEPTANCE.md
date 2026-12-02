@@ -1887,3 +1887,20 @@ cùng 259 inode. Bổ sung signoff 20/28 theo scope
 tổng hợp. Production custody, Original và chữ ký
 RI giữ điều kiện trong bảng signoff.
 [Biên nhận A137](ri/convergence-a137-installed-cli-transport.json)
+
+### Q121 · Gắn bằng chứng A127–A135 theo từng field
+
+Đã đọc lại 74 tham chiếu file và khớp bốn field với
+dòng guide, pointer của sổ hiện hành và hai wheel A090.
+A121-17 ghép đúng ca contribution công khai với các
+đối chứng ngưỡng. A121-24 gắn tính bất biến và số liệu
+renderer APF. R121-16 và ACC-08 gắn giới hạn sở hữu
+hữu hạn cùng checkpoint committed của StudySink khi
+ghi lỗi. Hai field tài nguyên dùng chung biên nhận
+A132 và chỉ tính ca thực thi một lần.
+
+Sổ giữ nguyên 310 clause, 734 field, 96 work package
+và 19 follow-up. Cổng đầy đủ ACC-09/12, so sánh
+portal/score, profile OOM và R07 soak vẫn theo scope
+đã đăng ký. R05 giữ INCONCLUSIVE_BENCHMARK.
+[Đối chiếu bốn field](q121-16/convergence-a127-a135-field-attachments.json)

@@ -77955,3 +77955,14 @@ trước/sau trong archive. Đính signoff 20/28 local.
 kiểm 656 hash, thu hồi 1.404.928 byte và 259 inode.
 Production grant, Original và signoff owner còn mở.
 [Biên nhận A137](../docs/upgrades/ri/convergence-a137-installed-cli-transport.json)
+
+#### A/D · Gắn A127–A135 vào sổ field Q121
+
+Khớp bốn expected-result field với dòng guide và
+pointer gốc. Đọc lại 74 hash bằng chứng trên A090.
+A121-17 giữ cả helper và public contribution. A121-24
+gắn public APF renderer, PNG/SVG/PDF và oracle no-fill.
+R121-16/ACC-08 chia sẻ một roster tài nguyên A132
+hữu hạn, gồm lỗi commit và bảo toàn prefix.
+Giữ census gốc và các exit đầy đủ ACC-09/12, R05/R07.
+[Đối chiếu bốn field](../docs/upgrades/q121-16/convergence-a127-a135-field-attachments.json)

@@ -1,0 +1,174 @@
+{
+  "schema": "quantbt.convergence.q121-a127-a135-field-attachments.v1",
+  "status": "FOUR_SCOPED_FIELDS_BOUND_TO_EXACT_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "guide": {
+    "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+    "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+    "bytes": 569485
+  },
+  "source_register": {
+    "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+    "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+    "bytes": 2914723
+  },
+  "initial_field_join": {
+    "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+    "bytes": 213492
+  },
+  "prior_attachment": {
+    "path": "docs/upgrades/q121-16/convergence-a118-a124-field-attachments.json",
+    "sha256": "b16285de28c632ba354a75128f31b8dc76def795cf473d1c737630c8c57a1b2c",
+    "bytes": 18363
+  },
+  "preserved_census": {
+    "clauses": 310,
+    "expected_fields": 734,
+    "behavioral_followups": 19,
+    "prior_group_counts": {
+      "CURRENT_NAMED_SCOPE": 50,
+      "HISTORICAL_REQUIRES_DEPENDENCY_JOIN": 127,
+      "MISSING_SPECIFIC_WITNESS": 2
+    }
+  },
+  "receipts": {
+    "A127": {
+      "path": "docs/upgrades/q121-16/convergence-a127-materiality-audit.json",
+      "sha256": "3e5033249da253f55cda78849de301369c1e805950c3ceaa98c20db54384ba08",
+      "bytes": 13226
+    },
+    "A131": {
+      "path": "docs/upgrades/q121-16/convergence-a131-public-contribution-crossing.json",
+      "sha256": "55c361864bebb8636cb1e6c5465f820280f6e88a6149af347f90c3de2366d7cc",
+      "bytes": 5078
+    },
+    "A132": {
+      "path": "docs/upgrades/q121-16/convergence-a132-resource-lifetime.json",
+      "sha256": "0d9dc45c6886ed24b3be8233a13342403226dcd76cd5028529c8bc00a753556a",
+      "bytes": 6471
+    },
+    "A133": {
+      "path": "docs/upgrades/convergence-a133-render-and-opportunity.json",
+      "sha256": "b7fc6777761250ce18c1d3767677e504c02c17ccb6c042b13c66c25792756d09",
+      "bytes": 12751
+    },
+    "A135": {
+      "path": "docs/upgrades/q121-16/convergence-a135-apf-vector-exports.json",
+      "sha256": "affe976c91a36742e75a7a4a764974479f2a063778a41223bc40cb23b77162ff",
+      "bytes": 12481
+    }
+  },
+  "artifact_reference_hash_checks": {
+    "A127": 20,
+    "A131": 4,
+    "A132": 11,
+    "A133": 16,
+    "A135": 23
+  },
+  "attached_fields": [
+    {
+      "id": "Q121:A121-17",
+      "guide_line": 6146,
+      "register_pointer": "/rows/222/fields/2",
+      "owner_phases": [
+        "Q121-14"
+      ],
+      "expected": "No automatic no-edge; registered threshold enforced, hindsight revision marked exploratory.",
+      "observed_scope": "A127 held fixed thresholds and literal helper controls. A131 public contribution at size 0.1 retained the same interval across the 0.00005 threshold and zero. Only weights changed; inconclusive and exploratory status were preserved.",
+      "evidence_pointers": {
+        "A127": [
+          "/role_receipts/direct",
+          "/role_receipts/rebuilt"
+        ],
+        "A131": [
+          "/roles/direct",
+          "/roles/rebuilt",
+          "/archive"
+        ]
+      },
+      "remaining": "This composes the exact registered synthetic contribution. Candidate cohort adoption and report-wide ACC-09/12 review remain scoped owner work.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:A121-24",
+      "guide_line": 6153,
+      "register_pointer": "/rows/229/fields/2",
+      "owner_phases": [
+        "Q121-13",
+        "Q121-14",
+        "Q121-15",
+        "Q121-16"
+      ],
+      "expected": "No source mutation, no QBTS formula change, no capital/live writes; reproducible summaries.",
+      "observed_scope": "A133 used both themes and checked five installed result-to-artist cases. A135 validated the public immutable result, SVG/PDF structure, artist values, no-fill carry and overwrite refusal.",
+      "evidence_pointers": {
+        "A133": [
+          "/roles/direct/m07-render",
+          "/roles/rebuilt/m07-render",
+          "/image_archive"
+        ],
+        "A135": [
+          "/roles/direct/cases",
+          "/roles/rebuilt/cases"
+        ]
+      },
+      "remaining": "Portal and folder comparison on the same score inputs, other financial/WFO families, and score formula invariance on the full route remain separate.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:R121-16",
+      "guide_line": 6124,
+      "register_pointer": "/rows/205/fields/2",
+      "owner_phases": [
+        "Q121-01",
+        "Q121-03",
+        "Q121-09",
+        "Q121-13",
+        "Q121-15",
+        "Q121-16"
+      ],
+      "expected": "Bounded memory, truthful incomplete status, commit marker only after durable artifacts.",
+      "observed_scope": "Both installed roles tested oversized APF input ownership, StudySink finite record caps, finalization and prefix retention after failed commit, plus 42 Native Event score invocations per role.",
+      "evidence_pointers": {
+        "A132": [
+          "/roles/direct",
+          "/roles/rebuilt",
+          "/coverage"
+        ]
+      },
+      "remaining": "Evidence covers measured finite owners. R07 sustained plateau, backend concurrency and missing malformed/aborted/worker-fault profiles stay in the main ledger.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:ACC-08",
+      "guide_line": 7386,
+      "register_pointer": "/rows/305/fields/0",
+      "owner_phases": [
+        "Q121-03",
+        "Q121-15",
+        "Q121-16"
+      ],
+      "expected": "Deadline/OOM/slow audit/cancellation: partial receipts, bounded memory, no success before required commit.",
+      "observed_scope": "On both installed roles the failed StudySink commit preserved the last committed prefix. The bounded-record path emitted one explicit unjournaled descriptor.",
+      "evidence_pointers": {
+        "A132": [
+          "/roles/direct/apf_study_owner",
+          "/roles/rebuilt/apf_study_owner"
+        ]
+      },
+      "remaining": "Timeout, OOM, slow audit and cancellation require their exact registered routes. A132 does not classify those failures.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    }
+  ],
+  "universal_acc09": false,
+  "acc12_owner_scope_signed": false,
+  "r05": "INCONCLUSIVE_BENCHMARK",
+  "new_runtime_executions": 0
+}
