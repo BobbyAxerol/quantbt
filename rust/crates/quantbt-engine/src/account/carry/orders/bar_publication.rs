@@ -168,6 +168,73 @@ impl CarrySessionV1 {
             .fold(nominal, |received, cutoff| received.max(*cutoff))
     }
 
+    // Rebuild the applicable hold at a dispatched effect. A later client
+    // receipt may have outlived the live cache by the time we restore.
+    pub(super) fn bar_failure_receipt(
+        &self,
+        place: &OrderPlaceV1,
+        effect: i64,
+        failure_dispatch: usize,
+        nominal: i64,
+    ) -> FinancialResult<i64> {
+        let prior_dispatch = |id| {
+            self.clock
+                .registered_dispatch_v1(id)
+                .is_some_and(|(_, serial)| serial.is_some_and(|serial| serial < failure_dispatch))
+        };
+        let mut publication = nominal;
+        for event in self.economic.values() {
+            let (source_id, exposed) = match &event.action {
+                CarryActionV1::Order(
+                    OrderActionV1::BarLiquidityFeedback {
+                        source_event_id,
+                        exposed_accounts,
+                    }
+                    | OrderActionV1::BarLiquidityFeedbackV2 {
+                        source_event_id,
+                        exposed_accounts,
+                    },
+                ) => (*source_event_id, exposed_accounts),
+                _ => continue,
+            };
+            let Some(source) = self
+                .economic
+                .get(&source_id)
+                .filter(|_| prior_dispatch(source_id))
+            else {
+                continue;
+            };
+            let CarryActionV1::Order(OrderActionV1::Liquidity(row)) = &source.action else {
+                continue;
+            };
+            if self.modeled_delayed_bar(source)
+                && source.available_at <= effect
+                && (exposed.contains(&place.account)
+                    || (place.post_only && place.symbol == row.symbol))
+            {
+                publication = publication.max(self.nominal_model_receipt(source)?);
+            }
+        }
+        if let Some(order) = &self.order_execution {
+            for pending in order
+                .reports
+                .values()
+                .filter(|pending| prior_dispatch(pending.cause))
+            {
+                if let Some((account, until)) =
+                    self.delayed_bar_response_scope(pending.cause, &pending.report)?
+                    && until > publication
+                    && self
+                        .bar_resource_scope(&BTreeSet::from([account]))
+                        .contains(&place.account)
+                {
+                    publication = until;
+                }
+            }
+        }
+        Ok(publication)
+    }
+
     // A market-dependent admission can change a previously independent
     // account's reservations. Later orders on that account inherit this hold.
     // The committed report and its physical cause are the durable witness.

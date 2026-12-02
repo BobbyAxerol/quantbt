@@ -180,8 +180,16 @@ impl CarrySessionV1 {
             }
         });
         if let Err(error) = result {
-            self.poisoned = true;
             self.failed_event = Some(node.id.0);
+            if delivery != OrderFeedbackDeliveryV1::Legacy
+                && error == super::orders::bar_terminal::BUSINESS_PENDING_REQUIRED
+                && self.bar_terminal_publication(node.id.0).is_some()
+            {
+                // Keep the actual failed cause, without running the success path.
+                self.frontier = Some(node.at.ts.0);
+                return Ok(());
+            }
+            self.poisoned = true;
             return Err(error);
         }
         self.account.complete_external_cause(node.id.0);
@@ -243,7 +251,7 @@ impl CarrySessionV1 {
             liquidity_retries: self.liquidity_retries.clone(),
             bar_publication: self.bar_publication.clone(),
             poisoned: false,
-            failed_event: None,
+            failed_event: self.failed_event,
             uncertain_event: None,
             observations: self.observations.clone(),
             fx_invalidation_enabled: self.fx_invalidation_enabled,

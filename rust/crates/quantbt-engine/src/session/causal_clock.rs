@@ -411,6 +411,21 @@ impl CausalClock {
         self.index.ready.first().map(|key| key.0.ts)
     }
 
+    /// A terminal owner can project ready client receipts without consuming
+    /// the blocked economic nodes or making their dependants ready.
+    pub(crate) fn first_ready_matching(
+        &self,
+        through: TimestampNs,
+        eligible: impl Fn(&ClockEventV1) -> bool,
+    ) -> Option<(EventIdV1, TimestampNs)> {
+        self.index
+            .ready
+            .iter()
+            .take_while(|key| key.0.ts <= through)
+            .find(|key| eligible(&self.entries[&key.4].event))
+            .map(|key| (key.4, key.0.ts))
+    }
+
     /// Exact original metadata for prefix validation; never pops or replays it.
     pub(crate) fn registered_event_v2(&self, id: EventIdV1) -> Option<&ClockEventV1> {
         self.entries.get(&id).map(|entry| &entry.event)
@@ -439,8 +454,8 @@ impl CausalClock {
             .ready
             .first()
             .filter(|key| key.0.ts <= cutoff)
-            .map(|key| self.entries[&key.4].event.clone());
-        let Some(event) = next else {
+            .map(|key| key.4);
+        let Some(id) = next else {
             if self.pending_len() != 0
                 && self
                     .entries
@@ -451,6 +466,12 @@ impl CausalClock {
             }
             return Ok(None);
         };
+        self.dispatch_ready(id).map(Some)
+    }
+
+    // Both callers select IDs directly from the dependency-ready index.
+    pub(crate) fn dispatch_ready(&mut self, id: EventIdV1) -> Result<ClockEventV1, ClockErrorV1> {
+        let event = self.entries[&id].event.clone();
         if self.last.is_some_and(|last| event.at < last) {
             return Err(ClockErrorV1::RetrogradeInsertion(event.id));
         }
@@ -465,7 +486,7 @@ impl CausalClock {
         self.actor_frontiers[event.actor.index()] = Some(event.at);
         self.actor_knowledge_watermarks[event.actor.index()] = self.dispatched_count;
         self.index.dispatched(&self.entries, event.id);
-        Ok(Some(event))
+        Ok(event)
     }
 
     fn admit(&mut self, events: &[ClockEventV1], generated: bool) -> Result<(), ClockErrorV1> {

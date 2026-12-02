@@ -360,6 +360,7 @@ impl FinancialFeedbackOwner {
                 .as_ref()
                 .is_none_or(|stream| stream.metadata.finalized)
         {
+            self.check_bar_finalization()?;
             self.session
                 .finish_observations(self.horizon)
                 .map_err(|error| self.error_with_partial(py, error))?;
@@ -437,6 +438,15 @@ impl FinancialFeedbackOwner {
             }
         }
         Ok(output)
+    }
+
+    fn check_bar_finalization(&self) -> PyResult<()> {
+        if self.feedback_delivery == OrderFeedbackDeliveryV1::Legacy {
+            return Ok(());
+        }
+        self.session
+            .require_bar_cancel_publication_for_finalization(self.horizon)
+            .map_err(|error| PyValueError::new_err(error.to_string()))
     }
 
     fn error_with_partial(&self, py: Python<'_>, error: FinancialErrorV1) -> PyErr {

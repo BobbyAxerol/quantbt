@@ -64,12 +64,24 @@ impl CarrySessionV1 {
         self.clock
             .seal_through(TimestampNs(horizon))
             .map_err(|_| FinancialErrorV1::InvalidInput("order input horizon"))?;
-        while let Some(node) = self
-            .clock
-            .pop_next()
-            .map_err(|_| FinancialErrorV1::InvalidInput("order clock dispatch"))?
-        {
+        loop {
+            if let Some(id) = self.failed_event {
+                let publication = self
+                    .bar_terminal_publication(id)
+                    .ok_or(FinancialErrorV1::Poisoned)?;
+                return self.advance_pending_bar_terminal(horizon, publication, delivery);
+            }
+            let Some(node) = self
+                .clock
+                .pop_next()
+                .map_err(|_| FinancialErrorV1::InvalidInput("order clock dispatch"))?
+            else {
+                break;
+            };
             self.dispatch_node_with_feedback(&node, delivery)?;
+            if self.failed_event.is_some() {
+                continue;
+            }
             if self
                 .order_execution
                 .as_ref()
@@ -118,6 +130,15 @@ impl CarrySessionV1 {
         let (_, at) = order
             .last_decision
             .ok_or(FinancialErrorV1::InvalidInput("missing decision frontier"))?;
+        if self.failed_event.is_some() {
+            // The adapter has validated the shape. Keep the callback boundary
+            // without admitting work against a terminal economic owner.
+            self.order_execution
+                .as_mut()
+                .expect("configured order owner")
+                .paused_for_callback = false;
+            return Ok(());
+        }
         self.preflight_frontier_capacity()?;
         self.stage_order_commands(event, commands, at)?;
         let cause = self

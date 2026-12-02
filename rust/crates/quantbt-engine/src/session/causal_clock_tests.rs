@@ -902,3 +902,24 @@ fn reset_is_fresh_and_cloned_pending_queues_and_actor_frontiers_are_isolated() {
     assert_eq!(drain(&mut clock), vec![999]);
     assert_eq!(checkpoint.pending_len(), 125);
 }
+
+#[test]
+fn terminal_projection_neither_dispatches_blocked_work_nor_releases_its_dependants() {
+    let attempted_credit = event(1, 1, 0, 10, ClockPhaseV1::Execution);
+    let mut dependant = event(2, 2, 0, 14, ClockPhaseV1::Feedback);
+    dependant.actor = ActorV1::Client;
+    dependant.causes = vec![attempted_credit.id];
+    let mut timer = event(3, 3, 0, 19, ClockPhaseV1::Decision);
+    timer.actor = ActorV1::Client;
+    let mut clock = loaded(&[attempted_credit, dependant, timer], 20);
+    let client = |node: &ClockEventV1| node.actor == ActorV1::Client;
+    assert_eq!(clock.first_ready_matching(TimestampNs(18), client), None);
+    let (id, at) = clock.first_ready_matching(TimestampNs(19), client).unwrap();
+    assert_eq!((id, at), (EventIdV1(3), TimestampNs(19)));
+    assert_eq!(clock.dispatch_ready(id).unwrap().id, id);
+    assert_eq!(clock.dispatched_count(), 1);
+    assert_eq!(clock.registered_dispatch_v1(1).unwrap().1, None);
+    assert_eq!(clock.registered_dispatch_v1(2).unwrap().1, None);
+    assert_eq!(clock.first_ready_matching(TimestampNs(20), client), None);
+    clock.validate_checkpoint().unwrap();
+}

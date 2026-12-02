@@ -1063,6 +1063,9 @@ impl FinancialFeedbackOwner {
         if stream.metadata.finalized {
             return Ok(());
         }
+        // A bounded chunk can still append to the common public horizon.
+        // This admission error must not terminate either comparison arm.
+        self.check_bar_finalization()?;
         if let Err(failure) = self.session.finish_observations(self.horizon) {
             self.failed = true;
             return Err(self.error_with_partial(py, failure));

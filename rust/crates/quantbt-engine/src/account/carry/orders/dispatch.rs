@@ -134,9 +134,7 @@ impl CarrySessionV1 {
                 self.check_algorithm_definition(&definition.binding)?;
                 self.replace_order_definition(event, definition, *price_tick_multiple)?;
             }
-            OrderActionV1::Decision { decision_id } => {
-                self.record_order_decision(event, *decision_id)?
-            }
+            OrderActionV1::Decision { .. } => self.project_order_feedback(event, delivery)?,
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureCampaignEntrySlots(policy) => {
@@ -273,13 +271,11 @@ impl CarrySessionV1 {
             OrderActionV1::LiquidityPrint { source_event_id } => {
                 self.execute_liquidity_print(event, *source_event_id)?
             }
-            OrderActionV1::LiquidityFeedback { source_event_id }
-            | OrderActionV1::BarLiquidityFeedback {
-                source_event_id, ..
+            OrderActionV1::LiquidityFeedback { .. }
+            | OrderActionV1::BarLiquidityFeedback { .. }
+            | OrderActionV1::BarLiquidityFeedbackV2 { .. } => {
+                self.project_order_feedback(event, delivery)?
             }
-            | OrderActionV1::BarLiquidityFeedbackV2 {
-                source_event_id, ..
-            } => self.receive_liquidity(event, *source_event_id)?,
             OrderActionV1::Opportunity(opportunity) => {
                 self.order_opportunity(event, opportunity)?
             }
@@ -287,13 +283,8 @@ impl CarrySessionV1 {
             OrderActionV1::Expire { order_id } => {
                 self.terminate_order(event, *order_id, "GTD_EXPIRED")?
             }
-            OrderActionV1::Feedback { report_id } => {
-                self.receive_order_report(*report_id, event)?;
-                self.wake_for_order_receipt(event, delivery)?;
-            }
-            OrderActionV1::AccountFeedback { report_id } => {
-                self.receive_account_report(*report_id, event)?;
-                self.wake_for_order_receipt(event, delivery)?;
+            OrderActionV1::Feedback { .. } | OrderActionV1::AccountFeedback { .. } => {
+                self.project_order_feedback(event, delivery)?
             }
             OrderActionV1::ObservedReport {
                 report,
@@ -315,6 +306,41 @@ impl CarrySessionV1 {
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
         Ok(())
+    }
+
+    pub(super) fn project_order_feedback(
+        &mut self,
+        event: &CarryEventV1,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<()> {
+        match &event.action {
+            CarryActionV1::Order(action) => match action {
+                OrderActionV1::Decision { decision_id } => {
+                    self.record_order_decision(event, *decision_id)
+                }
+                OrderActionV1::LiquidityFeedback { source_event_id }
+                | OrderActionV1::BarLiquidityFeedback {
+                    source_event_id, ..
+                }
+                | OrderActionV1::BarLiquidityFeedbackV2 {
+                    source_event_id, ..
+                } => self.receive_liquidity(event, *source_event_id),
+                OrderActionV1::Feedback { report_id } => {
+                    self.receive_order_report(*report_id, event)?;
+                    self.wake_for_order_receipt(event, delivery)
+                }
+                OrderActionV1::AccountFeedback { report_id } => {
+                    self.receive_account_report(*report_id, event)?;
+                    self.wake_for_order_receipt(event, delivery)
+                }
+                _ => Err(FinancialErrorV1::InvalidInput(
+                    "order feedback projection action",
+                )),
+            },
+            _ => Err(FinancialErrorV1::InvalidInput(
+                "order feedback projection action",
+            )),
+        }
     }
 
     fn wake_for_order_receipt(

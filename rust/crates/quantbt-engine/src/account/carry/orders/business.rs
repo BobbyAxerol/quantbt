@@ -1,5 +1,5 @@
 //! Identified modeled business responses over the canonical command lifecycle.
-use super::{emission::empty_effects, metadata::*};
+use super::{bar_terminal::BUSINESS_PENDING_REQUIRED, emission::empty_effects, metadata::*};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, lifecycle_v1::*},
@@ -191,9 +191,7 @@ impl CarrySessionV1 {
                 // An authored answer cannot revive a command refused by local admission.
                 return Ok(());
             }
-            return Err(FinancialErrorV1::InvalidInput(
-                "business response requires locally admitted pending command",
-            ));
+            return Err(BUSINESS_PENDING_REQUIRED);
         }
         let command = command
             .ok_or(FinancialErrorV1::InvalidInput(

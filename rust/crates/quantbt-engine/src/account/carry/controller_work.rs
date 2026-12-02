@@ -164,7 +164,7 @@ impl CarrySessionV1 {
             last_open_bar_id: work.last_open_bar_id,
             last_range_bar_id: work.last_range_bar_id,
             last_completed_bar_id: work.last_completed_bar_id,
-            failed_event: self.failed_event,
+            failed_event: self.failed_event.filter(|_| self.poisoned),
             uncertain_event: self.uncertain_event,
             capture_complete: work.complete()
                 && self.uncertain_event.is_none()

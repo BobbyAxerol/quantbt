@@ -241,7 +241,9 @@ impl CarrySessionV1 {
         // account or capture financial audit rows on every ordinary append.
         if self.poisoned
             || self.account.poisoned()
-            || self.failed_event.is_some()
+            || self
+                .failed_event
+                .is_some_and(|id| self.bar_terminal_publication(id).is_none())
             || self.uncertain_event.is_some()
             || stream.owner != self.account.owner
             || self.durable_identity != Some(stream.root_identity)

@@ -317,11 +317,7 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn validate_durable_state(&self) -> FinancialResult<()> {
-        if self.poisoned
-            || self.failed_event.is_some()
-            || self.uncertain_event.is_some()
-            || self.account.poisoned()
-        {
+        if self.poisoned || self.uncertain_event.is_some() || self.account.poisoned() {
             return Err(invalid());
         }
         self.clock.validate_checkpoint().map_err(|_| invalid())?;
@@ -336,6 +332,9 @@ impl CarrySessionV1 {
         }
         if let Some(order) = &self.order_execution {
             self.checkpoint_bar_publication()?;
+            if !self.validate_bar_terminal_history() {
+                return Err(invalid());
+            }
             order.validate_durable_checkpoint(&self.account)?;
             self.validate_recorded_confirmations()?;
             self.validate_modeled_price_grid_checkpoint()?;
@@ -345,6 +344,8 @@ impl CarrySessionV1 {
             if order.paused_for_callback {
                 self.order_decision_view()?;
             }
+        } else if self.failed_event.is_some() {
+            return Err(invalid());
         }
         Ok(())
     }
