@@ -1259,6 +1259,22 @@ byte cho lane. Unwind và các compound venue rộng hơn tiếp
 tục theo scope riêng.
 [Biên nhận A118](q121-16/convergence-a118-leg05-leg09-installed.json)
 
+### A119 · APF và báo cáo public trên hai wheel
+
+Cả hai bản cài A090 giữ bốn segment riêng và cảnh báo chống
+stitch. Overlap có 32 quan sát chung, bốn block và một lineage.
+Với 64 mẫu cash phẳng, Pearson, Spearman và Sharpe trả null.
+A121-17 giữ trọng số đăng ký và trọng số sửa ở hai field audit,
+gắn nhãn `EXPLORATORY_POST_OUTCOME_REVISION` và giữ quyết định
+canonical trùng nhau qua API và CLI. Đối chứng materiality có
+ngưỡng khai báo riêng giữ bằng chứng lịch sử.
+
+Lượt 10,58 giây, đỉnh RSS 189.493.248 byte. Cleanup kiểm 149
+tệp raw, rà 173 tiến trình và thu hồi thực đo 2.863.104 byte.
+Giữ archive và biên nhận cleanup. Cash ký số và phân bổ từ
+native ledger có exit riêng.
+[Biên nhận A119](q121-16/convergence-a119-public-followups.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,

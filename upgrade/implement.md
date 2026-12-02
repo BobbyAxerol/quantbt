@@ -77569,3 +77569,17 @@ Một worker, 19,48 giây, đỉnh RSS theo cây tiến trình
 và thu hồi thực đo 12.288 byte. Giữ 126.976 byte cho lane.
 Exit mới thuộc fixture đã ghim, giữ scope rộng và owner.
 [Biên nhận A118](../docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json)
+
+#### D · A119 APF và báo cáo public trên hai bản cài A090
+
+Năm ca mỗi vai trò đạt ENVIRONMENTS, OVERLAP, CASH,
+METRIC_FLAT_S1 và A121-17. Giữ riêng bốn segment,
+32 quan sát overlap, null đúng hợp đồng và nhãn revision
+exploratory với API/CLI cho cùng verdict canonical.
+Ngưỡng materiality khai báo riêng giữ bằng chứng lịch sử.
+Signed cash và phân bổ ledger vẫn chờ producer/custodian.
+
+Một worker, 10,58 giây, đỉnh RSS 189.493.248 byte.
+Cleanup kiểm 149 tệp raw, rà 173 tiến trình, thu hồi
+2.863.104 byte và 180 inode. Giữ archive raw và receipt.
+[Biên nhận A119](../docs/upgrades/q121-16/convergence-a119-public-followups.json)

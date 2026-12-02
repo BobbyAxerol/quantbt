@@ -55,6 +55,11 @@ A118 đã đạt lượt 1 trên cả hai vai trò. Giữ hai scope đã
 chạy và các exit rộng còn mở trong sổ nghiệm thu.
 [Biên nhận A118](../docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json)
 
+A119 đã đạt lượt 2 trên cả hai vai trò. Lưu kết quả APF API/CLI,
+oracles báo cáo và bốn đối chứng lỗi. Giữ bằng chứng riêng cho
+ngưỡng materiality khai báo và signed native cash.
+[Biên nhận A119](../docs/upgrades/q121-16/convergence-a119-public-followups.json)
+
 ## B · Hồ sơ owner cần bàn giao
 
 | Hàng | Đầu vào và phép kiểm chốt |
