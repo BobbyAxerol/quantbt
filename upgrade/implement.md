@@ -77246,3 +77246,20 @@ thu hồi 12.288 byte và ba inode. Không mở gate CI hay
 đổi scope venue/Original.
 [Receipt A115](../docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json) ·
 [Gate OMA-11](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
+
+
+#### D · A114 R121-05 qua callback thành công và callback lỗi
+
+Một test append-only chạy trên cả hai bản cài A090. Nhánh
+đối chứng giữ đúng một business reject và một fill. Nhánh
+callback lỗi giữ cùng fill 1 @ 110, phí 0,11, equity 1.009,89
+và vị thế 1 qua bar 2, loại một staged row. Giữ exception và
+trạng thái incomplete. Chứng cứ gắn với FFI tổng hợp; scope
+cross-route, authority và CI còn theo các gate tương ứng.
+
+Budget một worker, 59 giây, 2 GiB RSS, 31 MiB scratch và
+112 KiB retained cho lane trong trần 512 MiB. Cleanup kiểm
+34 hash và thu hồi 12.288 byte, ba inode. Đối chiếu độc lập
+hash của toàn bộ preimage, một định nghĩa test mới và hai
+JUnit chính xác.
+[Receipt A114](../docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json)

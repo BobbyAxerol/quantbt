@@ -1151,6 +1151,24 @@ mở claim full producer. Full BAR1M và 23 authority ID giữ
 điều kiện ở sổ owner.
 [Cổng OMA-11](../../upgrade/QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
 
+### A114 · R121-05 qua callback thành công rồi lỗi
+
+Một test mới trên FFI `ReactiveNumericRunnerCore` chạy hai
+nhánh trên cùng owner, có reset giữa hai nhánh. Đối chứng
+giữ `[false, true]` cho batch ban đầu. Cả hai nhánh thấy cùng
+fill 1 @ 110, phí 0,11 và cùng chuỗi trạng thái đến bar 2.
+Nhánh lỗi giữ nguyên exception, equity 1.009,89 và vị thế 1.
+Lệnh mới chưa gửi bị loại, không còn pending hay scheduled
+row và phiên giữ `poisoned` và incomplete.
+
+Node mới đạt trên cả hai bản cài. Các byte test cũ giữ nguyên;
+đối chiếu AST xác nhận đúng một test được nối thêm. Runtime
+và đầu vào build giữ artifact `74afa05`. Bằng chứng này thuộc
+FFI tổng hợp R121-05; các route công khai khác còn theo sổ.
+Tổng 9,20 giây. Cleanup kiểm 34 hash, thu hồi 12.288 byte,
+ba inode. Toàn gói giữ 536.829.952 byte dưới trần 512 MiB.
+[Receipt A114](q121-16/convergence-r12105-compound-callback-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

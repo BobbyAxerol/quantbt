@@ -474,3 +474,57 @@ def test_q12103_callback_thread_reentry_and_cancellation_are_process_bounded():
 
 if __name__ == "__main__" and sys.argv[1:] == ["--ffi-thread-check"]:
     _bounded_callback_thread_check()
+
+
+def test_q12103_business_rejection_then_later_callback_fault_preserves_fill():
+    class CallbackError(RuntimeError):
+        pass
+
+    sentinel = CallbackError("fault after the accepted sibling filled")
+
+    class Mixed:
+        def __init__(self, failure=None):
+            self.failure = failure
+            self.prefix = []
+
+        def on_bar_close(self, context, out):
+            bar = context.bar_index
+            if bar <= 2:
+                fills = tuple((context.fill_qty(index), context.fill_price(index), context.fill_fee(index))
+                              for index in range(context.new_fill_count))
+                self.prefix.append((bar, context.position_qty(0), fills))
+            if bar == 0:
+                out.market(0, 1, 0.1)
+                out.market(0, 1, 1.0)
+            if bar == 2 and self.failure is not None:
+                out.market(0, 1, 2.0)
+                raise self.failure
+
+    runner = _runner()
+    normal = Mixed()
+    payload = runner.run(normal).consume()
+    np.testing.assert_array_equal(payload["command_accepted"], [False, True])
+    assert payload["command_rows_dropped"] == payload["fill_count"] == 1
+    assert payload["total_fee"] == pytest.approx(0.11)
+    assert payload["final_equity"] == pytest.approx(1039.89)
+    assert runner.session_diagnostics()["run_completed"]
+
+    runner.reset()
+    fault = Mixed(sentinel)
+    with pytest.raises(CallbackError) as caught:
+        runner.run(fault)
+    assert caught.value is sentinel
+    assert fault.prefix == normal.prefix
+    assert [(bar, position) for bar, position, _ in normal.prefix] == [(0, 0.0), (1, 1.0), (2, 1.0)]
+    fills = [fill for _, _, rows in normal.prefix for fill in rows]
+    assert fills == [pytest.approx((1.0, 110.0, 0.11))]
+
+    status = caught.value.quantbt_session_diagnostics
+    assert status["last_failure_kind"] == "callback"
+    assert status["poisoned"] and not status["run_completed"]
+    assert status["committed_bar"] == 2 and status["next_bar"] == 3
+    assert status["committed_timestamp_ns"] == _START_NS + 2 * _HOUR_NS
+    np.testing.assert_array_equal(status["positions"], [1.0])
+    assert status["equity"] == pytest.approx(1009.89)
+    assert status["pending_orders"] == status["scheduled_command_rows"] == 0
+    assert status["last_callback_staged_rows_discarded"] == 1
