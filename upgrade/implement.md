@@ -76133,3 +76133,25 @@ cả hai lượt kiểm tra trước khi đạt.
 hợp đồng và khóa artifact mới trước khi dùng lại bằng chứng runtime.
 Owner hội tụ giữ gate Rust workspace và các owner Q121, RI, OMA giữ
 gate bằng chứng theo mục B. CI chung chờ đủ điều kiện ở mục D.
+
+#### A · Đối soát sổ nghiệm thu theo owner
+
+**PASS_SCOPED.** Kiểm khớp từng ID với sổ nguồn ghim trên `5c844a0`.
+Ma trận thực thi gồm 714 ID duy nhất, 734 điều khoản Q121, 29 signoff RI
+và 10 nhóm owner OMA. Giữ các bằng chứng cũ theo đúng tuple `9550a02`
+đến `5c844a0`. Các trường kết quả, artifact và chứng nhận ứng viên mới
+chờ lần chạy trên SHA mới. [Biên nhận sổ nghiệm thu](../docs/upgrades/convergence-acceptance-intake.json)
+
+- Q121 đã chỉ định ba composition chạy lại bằng hai file test công khai
+  trên source và artifact theo vai trò. Phase 16.7–16.8 mở ở các phép
+  thử và điều khoản còn thiếu. R05 giữ `INCONCLUSIVE` và disposition
+  local có điều kiện của owner.
+- RI đã phân chặng cho 29 signoff. Cần custodian đối chiếu 15.988 path
+  thiếu và ba path đổi hash, cùng owner xác nhận nguồn, thành viên,
+  signed native cash và cutoff. RI-F vẫn có zero looks và RI-10
+  production vẫn `PLAN_ONLY`.
+- OMA giữ 23 ID `AUTHORITY_OPEN`. Q121 đã tiếp nhận retirement guard
+  và đã có kiểm chứng ghép theo phạm vi local. Owner vẫn cần chốt
+  Original, các profile, full BAR1M, representative WFO, Nautilus và
+  signed RI/APF cash. Roster bổ sung hai bài kiểm portfolio risk và
+  scenario/path trên tuple cuối theo scope synthetic đã cấp.

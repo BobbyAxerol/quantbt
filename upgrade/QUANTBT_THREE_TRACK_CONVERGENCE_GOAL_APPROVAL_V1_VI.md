@@ -1,7 +1,7 @@
 # Gói Goal nghiệm thu hội tụ Q121, RI và OMA đến CI
 
 - **Goal đề xuất** `q121-ri-oma-convergence-full-acceptance-ci`
-- **Trạng thái** `AWAITING_MAINTAINER_APPROVAL`
+- **Trạng thái** `APPROVED_ACTIVE`
 - **Worktree** `upgrade/local/q121-ri-oma-convergence` trên `integration/q121-ri-oma-convergence`
 
 Mục tiêu là chốt từng yêu cầu áp dụng của ba guide, sửa gap thuộc quyền, nghiệm thu một cặp artifact hội tụ và chạy CI chung đến kết quả terminal. Q121 giữ 16 phase, RI giữ 12 track, OMA giữ 12 track và phase thu hồi tài nguyên. Gói kết thúc ở CI và hồ sơ chứng nhận. Quyết định release, tag, xuất bản và merge vào nhánh được bảo vệ giữ gate riêng.
@@ -22,7 +22,7 @@ Gói dùng fixture và nguồn đã có quyền, hỗ trợ tiếp nhận đầu
 
 ## A · Đối soát 714 ID và khóa ma trận thực thi
 
-- [ ] Nhập 310 ID Q121, 216 ID RI và 188 ID OMA với namespace riêng vào sổ thực thi. Kiểm số lượng, uniqueness và mọi ID gốc. Giữ 734 field và 96 work package Q121, 29 signoff RI, 10 nhóm owner OMA. Giữ nguyên các testcase/ref gặp nhau giữa hai guide.
+- [x] Nhập 310 ID Q121, 216 ID RI và 188 ID OMA với namespace riêng vào sổ thực thi. Tập ID trùng khớp nguồn, 734 field và 96 work package Q121, 29 signoff RI, 10 nhóm owner OMA. Giữ riêng tuple bằng chứng lịch sử và phép thử phải chạy lại trên artifact mới. [Biên nhận đối soát](../docs/upgrades/convergence-acceptance-intake.json)
 - [ ] Mỗi clause có guide line, route, source/symbol, owner, clock/capability, profile, nguồn/grant, expected/actual, exact artifact, test ID, trạng thái và closing test. So dependency closure để xác định scope nào được kế thừa, scope nào phải rerun và scope nào thiếu đầu vào.
 - [ ] Chốt list kỹ thuật, list witness còn thiếu và list quyết định của owner theo cùng ID. Q121 có 179 nhóm join trong sổ hiện hành, gồm 127 historical dependency joins, 50 current named scopes và 2 nhóm thiếu witness cụ thể. Rà cả 19 behavioral follow-up và ba composition có tên `T03/E121-03`, `T40`, `CAU-04`. Các tập có thể giao nhau. Các mốc đếm selected/OPEN trong journal có chênh lệch. Đối soát bằng pointer và ID trước khi xuất tổng mới.
 - [ ] Seal source tree hiện tại, delta file/symbol/contract, fixture roster, đầu vào và phiên bản toolchain. Xác nhận `2a061f8` giữ cùng runtime/build inputs với `9550a02`. Giữ các biên nhận đã có với đúng tuple và đóng băng bản copy số liệu. Baseline có 1.105 direct, 540 rebuilt, 179 source, 1.096 Rust đạt và 12 ignored. Nghiệm thu cuối tính bằng các ID và phạm vi thực chạy hoặc được chứng minh tương đương.

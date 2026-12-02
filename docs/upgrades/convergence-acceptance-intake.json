@@ -1,0 +1,83 @@
+{
+  "closing_requirements": {
+    "OMA": {
+      "authority_open": 23,
+      "owner": "OMA contract owners, Q121 producer and RI/APF reader",
+      "required": [
+        "Original, venue and native slots",
+        "Firm quote/finality and special settlement",
+        "Full BAR1M",
+        "Representative WFO",
+        "Nautilus authority and common semantics",
+        "Signed RI/APF cash, membership and receipt cutoff"
+      ],
+      "scoped_producer_adoption": "f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d",
+      "targeted_additional_tests": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py",
+        "tests/risk_q12107/test_scenarios_and_paths.py"
+      ]
+    },
+    "Q121": {
+      "deterministic_final_witnesses": [
+        "tests/q12116/test_public_clause_inputs.py",
+        "tests/q12116/test_public_clause_native.py"
+      ],
+      "owner": "Q121 producer and runtime acceptance",
+      "r05": "INCONCLUSIVE; conditional historical local disposition only, other gates remain open",
+      "working_scope": [
+        "Phase 16.7 and 16.8",
+        "T03/E121-03",
+        "T40",
+        "CAU-04",
+        "ACC-01",
+        "ACC-09",
+        "ACC-12"
+      ]
+    },
+    "RI": {
+      "archive_changed_paths": 3,
+      "archive_missing_paths": 15988,
+      "final_signoffs_open": 29,
+      "holdout_looks": 0,
+      "holdout_outcomes_read": 0,
+      "owner": "RI reader, producer, account/portfolio and archive custodian",
+      "production_ri10": "PLAN_ONLY",
+      "required": [
+        "Original receipts or separately signed dispositions",
+        "Native signed cash, participant membership and receipt cutoff",
+        "Exact post-CI and release signoffs"
+      ]
+    }
+  },
+  "counts": {
+    "oma": 188,
+    "oma_authority_open": 23,
+    "oma_owner_groups": 10,
+    "q121": 310,
+    "q121_fields": 734,
+    "q121_historical_join_groups": 179,
+    "q121_work_packages": 96,
+    "requirements": 714,
+    "ri": 216,
+    "ri_signoffs": 29
+  },
+  "final_certification": "OPEN",
+  "input_sha256": {
+    ".maturin/convergence-acceptance/attempt-001/oma-owner-desk.json": "668ff6d8d981437e4a9a491e925ae599952955aade958aa179148a21521a766e",
+    ".maturin/convergence-acceptance/attempt-001/q121-owner-desk.json": "be51d6985d12f8a7397251fc18cc4a860ccf8ae98214677fbad8206c13355f67",
+    ".maturin/convergence-acceptance/attempt-001/ri-owner-desk.json": "25116fdce18b932e0ab0d4f554d9eda6900be2cce134fe2226e04e5254c07c81",
+    "docs/upgrades/oma/oma-12-current-review-inputs.json": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee",
+    "docs/upgrades/q121-16/acceptance_closure_v1_4.json": "4f6841b27b9226c1b25ba478895b28390523edb658d3791f1d975a503763b933",
+    "docs/upgrades/ri/ri_coverage_matrix.json": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4"
+  },
+  "matrix": {
+    "bytes": 1526074,
+    "path": ".maturin/convergence-acceptance/attempt-001/acceptance-matrix.json",
+    "sha256": "c2b0ac155292377465b9d7b3ae3d5e6a7dde6651a46220e93d570764b35f3975"
+  },
+  "remote_ci": "NOT_STARTED",
+  "runtime_baseline_sha": "9550a02fc4fada6be89c16929c16e93c268072bd",
+  "schema": "quantbt.convergence.acceptance-intake-receipt.v1",
+  "source_sha": "5c844a00c238f1a28919b12508cf3881a92cb6a2",
+  "status": "PASS_SCOPED_REGISTER_IMPORT"
+}
