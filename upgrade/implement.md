@@ -77990,3 +77990,17 @@ Một worker, 48,24 giây, peak tree RSS 337.223.680 byte.
 Zero producer mới. Cleanup kiểm 84 hash, thu hồi
 53.248 byte. Producer WFO như scope cuối giữ exit riêng.
 [Biên nhận A138](../docs/upgrades/q121-16/convergence-a138-cold-result-renderer.json)
+
+#### D · A139 Q121 signed cents và RI cohort
+
+Hai ca native trên từng wheel A090 giữ PnL +0,01
+sau cancellation giữa +1 tỷ và −1 tỷ với số dư
+1.600 → 1.601 cent, full và carry-in. RI dùng case
+riêng giữ campaign dở và guard bỏ sót thành viên.
+Gắn signoff 04/19 theo từng fixture. Same-account
+signed cash và FX cần đúng owner và custody.
+
+23,46 giây, peak RSS 206.733.312 byte, một worker.
+Giữ JUnit, batch call count và origin, cleanup kiểm
+635 hash và thu hồi 20.480 byte.
+[Biên nhận A139](../docs/upgrades/ri/convergence-a139-native-cents-and-ri-cohort.json)

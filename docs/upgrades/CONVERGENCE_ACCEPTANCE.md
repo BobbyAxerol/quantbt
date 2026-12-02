@@ -1942,3 +1942,22 @@ Zero native import, tài khoản mới và optimizer. Giữ
 JSON artist, provenance và log, cleanup kiểm 84 hash
 và thu hồi 53.248 byte.
 [Biên nhận A138](q121-16/convergence-a138-cold-result-renderer.json)
+
+### A139 · PnL native theo cent và census cohort RI
+
+Mỗi wheel đạt hai ca fill_replay công khai trên account
+tổng hợp. Sáu fill tạo ba episode +1 tỷ, +0,01 và −1 tỷ.
+Cả cửa sổ full và carry-in giữ PnL ròng 0,01, số dư
+available 1.600 → 1.601 cent và hai trên ba episode
+thắng. Profiler đếm đúng hai native batch mỗi role.
+
+Tiến trình RI riêng dùng reducer canonical giữ campaign
+chưa hoàn tất và từ chối cohort thiếu thành viên đã đăng ký.
+Đính hai phạm vi kỹ thuật vào signoff 04/19. Chứng cứ
+same-account signed cash, FX và census thực tế vẫn cần
+hồ sơ của ledger owner và custodian.
+
+23,46 giây với một worker tuần tự, RSS cao nhất
+206.733.312 byte. Giữ JUnit và origin/call receipts.
+Cleanup kiểm 635 hash, thu hồi 20.480 byte và năm inode.
+[Biên nhận A139](ri/convergence-a139-native-cents-and-ri-cohort.json)
