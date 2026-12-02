@@ -77180,3 +77180,21 @@ APF; ghi note và giữ pin trong receipt trước khi sửa thành
 `attribution.py`.
 [Bằng chứng theo 29 signoff](../docs/upgrades/ri/convergence-current-signoff-attachments.json) ·
 [Receipt A121-21](../docs/upgrades/q121-16/convergence-a12121-supplied-attribution-receipt.json)
+
+
+#### D · A110/A111 retirement guard và thành phần OMA hiện hành
+
+A110 đạt 12 ca request thiếu retirement authority cho mỗi
+bản cài A090. Phạm vi bare/typed/mapping, isolated/pooled
+cross, thiếu order bundle/risk plan. Import spy hoạt động ở
+lúc gửi request; worker nạp ELF để xác minh danh tính trước
+ca test. A111 gắn group 10 với guard producer Q121 và đọc
+lạnh owned-spot tổng hợp, group 4 với ca 6:3 modeled, group 7
+với phần producer còn thiếu, group 9 với pin comparator và tape.
+23 hàng authority và 10 nhóm giữ điều kiện đóng theo mục B.
+
+Budget A110 một worker, 59 giây, 2 GiB RSS, 31 MiB scratch,
+256 KiB retained và 5 GiB dự phòng. Cleanup kiểm 42 hash và
+thu hồi 12.288 byte, ba inode. Ghim adapter dọn dùng đúng
+đường dẫn đo A110. A111 là readback tĩnh với scratch rỗng.
+[Receipt A110/A111](../docs/upgrades/oma/convergence-current-owner-component-bindings.json)
