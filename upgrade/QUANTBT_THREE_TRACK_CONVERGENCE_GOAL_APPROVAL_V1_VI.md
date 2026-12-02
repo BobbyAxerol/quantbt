@@ -163,6 +163,15 @@ END-06/08 với cùng native account, fill, mark muộn và feedback.
 R05, Original và signed authority, full BAR1M giữ gate trước E.
 [Biên nhận exact checkout và owner](../docs/upgrades/convergence-current-native-owner-receipt.json)
 
+Checkout `421f9f7` bảo vệ clock native bar close và đọc
+Quick V2 theo chuỗi gốc. Hồi quy ba vai trò 2.141 ID mỗi vai
+trò. Restore/rollback 14 lệnh trên cặp core mới. Q121 có đối
+chứng shared scenario margin. OMA có gross admission với mark
+đúng hạn và đến muộn trên hai chế độ feedback. RI có Quick
+catalog trên archive V2. R05, Original, signed owner, full BAR1M
+và các chứng cứ ngoài fixture vẫn giữ gate theo sổ.
+[Biên nhận checkpoint trước CI](../docs/upgrades/convergence-bar-ingress-owner-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.

@@ -429,6 +429,89 @@ quyền và vai trò dữ liệu. Full BAR1M còn cần producer nối parent
 signal, intraminute path, risk và feedback trên đường public.
 [Biên nhận cùng tài khoản và clock](convergence-current-native-owner-receipt.json)
 
+### Clock của bar close và đối soát cash theo owner
+
+Q121 sở hữu admission và thanh khoản native. OMA sở hữu phạm vi
+clock và feedback của mô phỏng. RI đọc tiền và membership theo
+outcome owner. Ba tip bàn giao vẫn ở `95d4679`, `3000958` và
+`26aaa56`. Kiểm overlap theo file, symbol và hợp đồng trước khi
+sửa trên nhánh hội tụ. Giữ thứ tự Q121 → OMA → RI/APF.
+
+**PASS_SCOPED · Bar close.** `native_financial_module` chặn
+`bar_conditional` với `available_at` khác `economic_at` trước
+khi gọi native. Bốn tổ hợp route và envelope tái hiện vấn đề
+trước bản sửa. Hai bar liền nhau có client receipt đến sau
+close vẫn khớp 2 lot tại 100 và 3 lot tại 101, ở clock 10/20.
+Report tới client ở 17/27 và lệnh mới chỉ dùng capacity của bar
+thứ hai. 366 ca source đạt cùng native ELF đã ghim. Lượt đầu có
+một lỗi oracle fixture vì cột thứ ba của view là `available_at`.
+Giữ log cũ, sửa expected theo schema và chạy lại đối chứng.
+Request mới và append V2 đi qua gate. Restore kiểm root đã cấp.
+Khả năng xác minh lại clock của suffix trong packet V2 cũ còn
+mở cho phiên bản producer hỗ trợ hai clock. Full BAR1M và path nội phút
+giữ gate riêng.
+[Hướng dẫn thanh khoản native](q121-09/usage.md)
+
+Phần hai clock còn mở nằm ở parser Rust, hàng `BarFact` và
+checkpoint codec. Q121 sở hữu phiên bản giữ đủ clock dưới
+matching. OMA sở hữu source binding từ minute plan và hợp đồng
+parent signal/path. Exit cần bar liền nhau với availability
+lệch close, kiểm eligibility của lệnh đến giữa hai mốc, giữ
+freshness và đọc lại packet qua codec đã ghim. Sau đó mới dùng
+path nội phút và feedback trên cùng owner để kiểm full BAR1M.
+
+**PASS_SCOPED · Q121 shared scenario margin.** `I72-16` và phần
+shared scenario của `A121-19` có ba tài khoản mô phỏng cùng
+tổng vốn. Tài khoản chung có 50.000 quote counts và NAV 5, khớp
+hai chân đối ứng với vị thế +1/−1 và matched units 1. Hai tài
+khoản tách riêng có 25.000 counts, NAV 2,5 mỗi tài khoản và đều
+bị `ATOMIC_FINAL_RISK_SHORTFALL_WORSENED`. Chúng giữ nguyên cash,
+không tạo fill hoặc posting. Lượt đầu harness yêu cầu metadata
+V1 trên route legacy. Giữ FAIL, khôi phục phép kiểm từ capture
+của tài khoản chung và chạy đúng hai tài khoản còn lại. Q121/APF
+còn mapping cash giữa các sleeve và ledger authority cho
+`A121-21`. R05 giữ `INCONCLUSIVE`.
+
+**PASS_SCOPED · OMA active gross risk.** Bốn ca trên cùng nguồn
+hai phút đã ghim và hai chế độ feedback kiểm lệnh mua +1 lot.
+Mark đến muộn khiến native từ chối, giữ +1 và cash 20.000, với
+zero fee, reserve và posting. Mark đúng hạn ghi reserve phí 1,
+fill +1 ở phút hai, report sau 20 ns, cash 19.999 và vị thế +2
+giá vốn 100. Mark 90 cho NAV 19.979. Phép thử giữ prefix trước
+khi báo cáo đến và dùng chung một ledger. Full BAR1M cần thêm
+đường giá nội phút, parent signal và clock đầy đủ. Liquidation
+cần phép thử và scope riêng theo sổ.
+
+**PASS_SCOPED · RI Quick cash và archive.** `421f9f7` nhận
+`original_stream_requests` cho V2 owned-spot đã finalize. Từng
+request phải khớp đúng thứ tự admission của native. V1 tiếp tục
+đọc theo hợp đồng hiện hành. Reader từ chối tham số chuỗi trên V1,
+request sai nguồn, chuỗi thiếu hoặc đảo thứ tự, stream đang mở
+và công bố sớm. Trên hai package 91/92, sổ native
+ghi bốn fill, bốn fee và quote cash 1.996. Tại cutoff 21, giao
+dịch cuối đã posting vật lý và Quick giữ package 92 mở tới
+receipt 24. Hai kết quả đóng là +18/−22. Append liền và cold
+restore từ packet cho cùng sự kiện kinh tế với execution identity
+riêng. Quick đọc kết quả đã giữ và kiểm publication cutoff trên
+archive mở lại từ đĩa, gồm case package bị giới hạn cash. Lượt
+hồi quy tập trung đạt 15 ca. Hai lượt harness thăm dò exit 1 được
+giữ cùng các kết quả theo vai trò. Lượt đầu so sai loại lỗi của
+request parser. Lượt sau đòi đồng nhất execution identity giữa
+owner gốc và owner được restore. Phạm vi này là owned-spot mô
+phỏng. Hồ sơ signed actual cash, Original và 29 signoff vẫn theo
+sổ RI.
+
+Checkout `421f9f7` dựng offline hai core wheel trùng byte
+và cùng native ELF. Cả source, direct và rebuilt đạt cùng 2.141
+ID. Hai lượt cài độc lập kiểm 843 member, nguồn import và API 0.4.
+Cặp core mới đã qua restore và rollback trên 14 lệnh. Mỗi
+vai trò direct và rebuilt đọc lại 16 packet Q121 và một OMA
+seeded. Rebuilt kiểm slot và legacy-root refusal. Cặp `/147` đọc bốn packet rollback tương thích đã ghim. Rà
+độc lập xác nhận gate bar, scope Quick và ABI inputs.
+Cleanup đóng các lượt đúng inventory, giữ fixture, log và exact
+artifact. Lượt package thu hồi 150.966.272 byte quan sát được.
+[Biên nhận exact artifact, restore và owner](convergence-bar-ingress-owner-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

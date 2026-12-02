@@ -76720,3 +76720,38 @@ tiến trình và 227 hash, thu hồi quan sát 137.383.936 byte và 3.146
 inode. Giữ lần cài lỗi đầu, log, fixture và checkpoint. Cổng
 owner và phê duyệt CI riêng giữ theo mục E.
 [Biên nhận nghiệm thu và cleanup](../docs/upgrades/convergence-current-native-owner-receipt.json)
+
+
+#### D · Native bar close, gross admission và Quick V2 archive
+
+**PASS_SCOPED · Source và scope.** Ba tip owner ghim `95d4679`,
+`3000958`, `26aaa56`. Q121 sở hữu thanh khoản, matching và native
+ledger. OMA sở hữu chính sách dữ liệu và feedback. RI giữ phép
+giảm read-only qua outcome owner. Kiểm giao ở file, symbol và
+hợp đồng. Tích hợp trên nhánh hội tụ theo thứ tự producer, policy
+và reader, với guide đã ghim và test bị ảnh hưởng trên artifact
+mới.
+[Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide RI V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md)
+
+| Owner | Exit phạm vi local | Debt và exit còn mở |
+| --- | --- | --- |
+| Q121/APF | Ba account cùng tổng vốn chứng minh shared scenario cho I72-16 và phần shared của A121-19. Xác minh vết native, nguyên trạng cash khi từ chối và hai fill ở account chung. | A121-21 cần mapping cash và cutoff do ledger owner cấp. 16.7–16.8 giữ các điều khoản ngoài scope. R05 cần comparator có bộ đếm cùng work hoặc disposition theo guide. |
+| RI/custodian | V2 owned-spot kiểm chuỗi admission, membership và thời điểm receipt trên one-shot, append, cold restore và archive từ đĩa. Reader đối chiếu bốn fill, bốn fee và hai package đã đóng với +18/−22. | Signed actual cash, Original và 29 signoff thuộc sổ riêng. Các cửa sổ cấp quyền và RI-F giữ policy hiện hành. |
+| OMA/Q121 | Gate từ chối delayed availability trước native. Hai bar liền nhau vẫn khớp đúng với receipt muộn. Bốn ca gross admission dùng cùng nguồn mark và hai feedback policy. | Full producer BAR1M, liquidation, đường giá nội phút và xác minh suffix của checkpoint V2 cũ còn mở. Exact venue, WFO đại diện và Nautilus theo 23 ID của 10 nhóm owner. |
+
+Checkout `421f9f7` dựng offline hai core wheel trùng byte
+và cùng native ELF. Cả source, direct và rebuilt đạt cùng 2.141
+ID. Hai lượt cài độc lập kiểm 843 member, nguồn import và API 0.4.
+Cặp core mới đã qua restore và rollback trên 14 lệnh. Mỗi
+vai trò direct và rebuilt đọc lại 16 packet Q121 và một OMA
+seeded. Rebuilt kiểm slot và legacy-root refusal. Cặp `/147` đọc bốn packet rollback tương thích đã ghim. Rà
+độc lập xác nhận gate bar, scope Quick và ABI inputs.
+Cleanup đóng các lượt đúng inventory, giữ fixture, log và exact
+artifact. Lượt package thu hồi 150.966.272 byte quan sát được. Giữ fail của harness và đối chứng trước sửa trong receipt.
+Ngân sách package 512 MiB scratch, 2,5 GiB RSS, một worker, 5 GiB
+và 10.000 inode dự phòng. Mục E chỉ được gửi sau exit kỹ thuật,
+đủ disposition owner và phê duyệt riêng cho exact SHA/tree.
+[Biên nhận chứng cứ, test và cleanup](../docs/upgrades/convergence-bar-ingress-owner-receipt.json) ·
+[Điều kiện CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

@@ -115,6 +115,14 @@ actions. Posted fees and pending obligation identifiers are diagnostic ledger
 facts. The delivered-fill roster uses the client receipt clock. The same
 inventory and cutoff apply to the registered archive.
 
+For a finalized native V2 stream, pass its exact original request tuple as
+`original_stream_requests` to `freeze_quick_report_populations`. Use
+`(request,)` for one admission and `(root, suffix, ...)` in admission order
+after append or cold restore. The reader verifies each admitted request against
+the native witness and uses the restored owner's own result identity. It
+publishes the same inventory schema and keeps physical postings and client
+receipts at their separate clocks.
+
 This profile only provides `REPORT_CLOSED_ACTION`. Its archive grant binds the
 exact bytes, role and clocks approved by the custodian. A grant for a different
 artifact requires a new custody decision. Use only the reviewed archive digest
