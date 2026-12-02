@@ -1245,6 +1245,21 @@ guard đối với schedule chưa hỗ trợ. Từng hàng có pointer
 gốc, phạm vi và exit còn lại. ACC-09/12 vẫn mở.
 [Bảng 19 follow-up](q121-16/convergence-19-behavioral-followups-status.json)
 
+### Q121 · Parent control và clock nguồn BAR
+
+ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,
+retry và client commit tới sau hủy. Ca hủy giữ ba unit đã
+khớp, kết thúc bảy unit còn lại. C02/C04/C07 vẫn giữ biên
+nhận public trên ELF cũ. Còn tổ hợp installed A090 và
+kiểm live owner release của C02 trong fixture mô phỏng.
+
+G-DATA-AXES có ba ca native cho clock nguồn và một ca
+preflight mỗi wheel. Với BAR close 20, availability 21
+bị từ chối ở root, append và durable validation. Append
+hợp lệ giữ receipt 25. Observed integration và empirical
+calibration vẫn cần nguồn được cấp quyền.
+[Biên nhận ATM-10 và clock nguồn](q121-16/convergence-parent-and-source-clock-attachments.json)
+
 ### R07 · Đối chiếu 12 phạm vi tài nguyên
 
 Đã nối 12 hàng RC01–RC12 với thẻ gốc và biên nhận hiện

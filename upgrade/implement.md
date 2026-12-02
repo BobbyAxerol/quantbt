@@ -77525,3 +77525,16 @@ Owner Q121/APF giữ phần chưa đủ ở từng field, nhất là compound
 native/public, allocation có thẩm quyền và ACC-09/12.
 Đọc lại archived JUnit và receipt, không chạy thêm test.
 [Bảng 19 follow-up](../docs/upgrades/q121-16/convergence-19-behavioral-followups-status.json)
+
+#### D · Gắn ATM-10 và clock nguồn BAR vào scope A090
+
+ATM-10 ghim bốn ca Rust hiện hành theo log. C02/C04/C07
+giữ scope public ELF cũ và C02 còn live owner release.
+BAR nguồn ghim ba ca Rust và preflight trên hai wheel.
+Native từ chối availability 21 cho close 20, giữ
+generation sau từ chối và giữ receipt 25 khi append hợp lệ.
+
+Scope là conformance mô phỏng. Q121 và OMA giữ observed
+integration, calibration và producer full BAR1M theo gate.
+Đọc lại source, log và JUnit đã lưu, không có lượt chạy mới.
+[Biên nhận ATM-10 và clock nguồn](../docs/upgrades/q121-16/convergence-parent-and-source-clock-attachments.json)
