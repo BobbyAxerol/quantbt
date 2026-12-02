@@ -1275,6 +1275,22 @@ Giữ archive và biên nhận cleanup. Cash ký số và phân bổ từ
 native ledger có exit riêng.
 [Biên nhận A119](q121-16/convergence-a119-public-followups.json)
 
+### A120 · Compound native HDA-03/05/06 và LEG-06
+
+Hai vai trò khớp bytes request đã ghim và cùng đạt 18 ca.
+Claim chuyển receivable 200.000 → 120.000 → 0 theo hai lần
+trả. Hai đối chứng thiếu spendable dừng ở operation
+3000/3001 và giữ trạng thái `INCOMPLETE` với NAV cuối null.
+Inverse giữ basis 100 và đối chiếu lượng base cùng realized
+cash. Hai option kink giữ NAV 1.000 với Greeks không có
+nghiệm duy nhất. LEG-06 khớp phí, minimum và làm tròn về zero.
+
+Cold readback xác minh 114 manifest mỗi vai trò với zero
+lượt gọi native mới. 40 lệnh hoàn tất trong 176,48 giây.
+Cleanup rà 174 tiến trình, kiểm 1.192 hash và thu hồi
+28.672 byte. Giữ 4.259.840 byte cho lane.
+[Biên nhận A120](q121-16/convergence-a120-native-compound.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,

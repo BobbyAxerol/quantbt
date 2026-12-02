@@ -60,6 +60,11 @@ oracles báo cáo và bốn đối chứng lỗi. Giữ bằng chứng riêng ch
 ngưỡng materiality khai báo và signed native cash.
 [Biên nhận A119](../docs/upgrades/q121-16/convergence-a119-public-followups.json)
 
+A120 đã đạt HDA-03/05/06 và LEG-06 của lượt 3. Hai vai trò
+cùng đạt 18 ca, gồm hai đối chứng thiếu spendable có chủ
+đích. Cold readback giữ số gọi native mới bằng zero.
+[Biên nhận A120](../docs/upgrades/q121-16/convergence-a120-native-compound.json)
+
 ## B · Hồ sơ owner cần bàn giao
 
 | Hàng | Đầu vào và phép kiểm chốt |

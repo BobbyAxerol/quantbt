@@ -77583,3 +77583,19 @@ Một worker, 10,58 giây, đỉnh RSS 189.493.248 byte.
 Cleanup kiểm 149 tệp raw, rà 173 tiến trình, thu hồi
 2.863.104 byte và 180 inode. Giữ archive raw và receipt.
 [Biên nhận A119](../docs/upgrades/q121-16/convergence-a119-public-followups.json)
+
+#### D · A120 native compound trên hai bản cài A090
+
+Ghim 18 request gốc mỗi wheel. Preflight khớp bytes trước
+khi chạy. HDA-03/05/06 giữ claim qua payout, inverse
+trước/sau settle và hai option kink. LEG-06 giữ bảy ca
+phí, minimum và rounding. Hai đối chứng `INCOMPLETE`
+mỗi wheel giữ operation 3000/3001 và NAV cuối null.
+Cold readback kiểm 114 manifest mỗi vai trò và gọi native 0 lần.
+
+Một worker, 176,48 giây, đỉnh RSS 201.375.744 byte.
+Cleanup rà 174 tiến trình, kiểm 1.192 hash, thu hồi
+28.672 byte và ba inode. Giữ 4.259.840 byte và toàn bộ
+request, output và đối chứng. Các profile rộng hơn
+giữ exit theo owner.
+[Biên nhận A120](../docs/upgrades/q121-16/convergence-a120-native-compound.json)

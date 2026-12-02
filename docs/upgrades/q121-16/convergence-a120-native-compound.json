@@ -1,0 +1,111 @@
+{
+  "schema": "quantbt.convergence.q121-a120-native-compound.v1",
+  "status": "PASS_SCOPED_A090_HDA03_HDA05_HDA06_LEG06_18_CASES_BOTH_ROLES",
+  "candidate": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "checkout": "fd18a7147a2806e963f24aceed09ce50573f28ff",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "native_debits_observed": 36,
+  "elapsed": 176.48161807795987,
+  "new_builds": 0,
+  "optimizer_proposals": 0,
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-120/entry.json",
+    "sha256": "a0be06be4baf418c7c789c9d57be554ddb0a43bbbd7ff8f43a0bf39177d4e017",
+    "bytes": 72883
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-120/run/execution-receipt.json",
+    "sha256": "79345ab0e9213395175c35fa851629602dbd4e8a945351945fd779a66b574fae",
+    "bytes": 198927
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-120/run/cleanup-receipt.json",
+    "sha256": "0a9db5bbafc582f001c7e68b4e0a7802a9d8f51e5ef7f107664d7c7b01286fed",
+    "bytes": 459
+  },
+  "role_receipts": {
+    "direct": {
+      "cases": 18,
+      "cold_result_sha256": "7d8df18031e8dfb4ded287c00697c4ddfa2c743df24025305e76f13bd2330a65",
+      "planned_incomplete": 2,
+      "cold_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-120/run/direct/cold-result.json",
+        "sha256": "7d8df18031e8dfb4ded287c00697c4ddfa2c743df24025305e76f13bd2330a65",
+        "bytes": 14843
+      },
+      "cold_manifests": 114,
+      "case_ids": [
+        "CALL_KINK",
+        "CLAIM_ACCRUED",
+        "CLAIM_LOCKED_BLOCK",
+        "CLAIM_PAID",
+        "CLAIM_PAID_RESERVE",
+        "CLAIM_PARTIAL",
+        "CLAIM_PRE",
+        "CLAIM_UNPAID_BLOCK",
+        "INV_POST",
+        "INV_PRE",
+        "PUT_KINK",
+        "input_fee_lots",
+        "minimum_lot_refusal",
+        "minimum_notional_refusal",
+        "output_fee",
+        "quote_fee_inclusive",
+        "third_currency_fee",
+        "zero_after_rounding"
+      ]
+    },
+    "rebuilt": {
+      "cases": 18,
+      "cold_result_sha256": "0b370c1fc47fd59fe1bfbb9289dd6161681206ad1e02955f1e7dcd763fbf852a",
+      "planned_incomplete": 2,
+      "cold_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-120/run/rebuilt/cold-result.json",
+        "sha256": "0b370c1fc47fd59fe1bfbb9289dd6161681206ad1e02955f1e7dcd763fbf852a",
+        "bytes": 14844
+      },
+      "cold_manifests": 114,
+      "case_ids": [
+        "CALL_KINK",
+        "CLAIM_ACCRUED",
+        "CLAIM_LOCKED_BLOCK",
+        "CLAIM_PAID",
+        "CLAIM_PAID_RESERVE",
+        "CLAIM_PARTIAL",
+        "CLAIM_PRE",
+        "CLAIM_UNPAID_BLOCK",
+        "INV_POST",
+        "INV_PRE",
+        "PUT_KINK",
+        "input_fee_lots",
+        "minimum_lot_refusal",
+        "minimum_notional_refusal",
+        "output_fee",
+        "quote_fee_inclusive",
+        "third_currency_fee",
+        "zero_after_rounding"
+      ]
+    }
+  },
+  "raw_files_verified": 840,
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 28672,
+    "actual_free_inodes_delta": 3,
+    "execution_status": "PASS_SCOPED_A090_HDA03_HDA05_HDA06_LEG06_18_CASES_BOTH_ROLES",
+    "global_retained_bytes": 541425664,
+    "processes_reviewed": 174,
+    "protected_hash_count": 1192,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-120/scratch",
+    "retained_bytes": 4259840,
+    "status": "PASS_CUSTODY"
+  },
+  "peak_tree_rss_bytes": 201375744,
+  "planned_incomplete": {
+    "CLAIM_UNPAID_BLOCK": "InsufficientSpendable operation 3000",
+    "CLAIM_LOCKED_BLOCK": "InsufficientSpendable operation 3001"
+  },
+  "scope": "Current exact installed HDA-03/05/06 claim, inverse and option kink and LEG-06 fee, minimum and rounding cases. Cold readback added no native invocations.",
+  "remaining": "Broader compound exchange/account scopes need their own evidence and authority. Planned insufficient-spendable prefixes carry no final NAV.",
+  "hosted_ci_runs": 0
+}
