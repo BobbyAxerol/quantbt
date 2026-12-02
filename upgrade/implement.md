@@ -77976,3 +77976,17 @@ nhánh hội tụ khớp hash A117, có input commit/tree và
 giữ CPython 3.11–3.13. Cổng E vẫn chờ exit A–D và
 duyệt exact pin. Hosted dispatch giữ 0 lượt.
 [Biên nhận đọc ref](../docs/upgrades/convergence-ci-ref-readback.json)
+
+#### D · A138 M07 renderer financial terminal và WFO
+
+Hai wheel A090 đọc đúng CLAIM_PAID từ A120. Public
+quick_plot giữ số dư và vị thế, NAV 218, collateral
+−382, TWR không khả dụng, 10 trang/role. Renderer WFO
+đọc graph lịch sử ghim đủ 2 fold × 19 trường, hai
+theme và hai kích thước, 14 trang/role.
+Artist, dữ kiện và geometry khớp giữa hai role.
+
+Một worker, 48,24 giây, peak tree RSS 337.223.680 byte.
+Zero producer mới. Cleanup kiểm 84 hash, thu hồi
+53.248 byte. Producer WFO như scope cuối giữ exit riêng.
+[Biên nhận A138](../docs/upgrades/q121-16/convergence-a138-cold-result-renderer.json)

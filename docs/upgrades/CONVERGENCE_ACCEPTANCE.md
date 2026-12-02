@@ -1920,3 +1920,25 @@ hai workflow hoạt động trên đúng ref sẽ duyệt, rồi giữ
 metadata và checkout receipt của sáu job. Lượt này chỉ
 đọc ref qua Git. Hosted CI có 0 lượt dispatch.
 [Biên nhận ref](convergence-ci-ref-readback.json) · [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) · [Tham số dispatch](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+
+### A138 · Financial terminal và WFO qua renderer cài đặt
+
+Cả hai wheel đọc packet CLAIM_PAID đã niêm phong của
+A120 và chạy quick_plot. NAV 218, giá trị sau điều chỉnh
+collateral −382, các số dư theo currency, vị thế, nghĩa
+vụ đã trả và receivable bằng 0 khớp dữ kiện gốc.
+Biểu đồ giữ trạng thái TWR không khả dụng vì packet
+thiếu panel lợi suất. Một ca financial có 10 trang mỗi role.
+
+Hai bản cài cũng render graph WFO lịch sử 2 × 19 ở hai
+theme và hai kích thước, 14 trang mỗi role. Đã kiểm
+fold, tham số và giá trị IS/OOS/decay, artist, bảng và
+geometry. Dữ kiện artist khớp từng byte giữa hai role.
+Graph vẫn thuộc producer lịch sử. Cần riêng chứng cứ
+producer WFO trên artifact cuối theo scope chứng nhận.
+
+Một worker, 48,24 giây, peak tree RSS 337.223.680 byte.
+Zero native import, tài khoản mới và optimizer. Giữ
+JSON artist, provenance và log, cleanup kiểm 84 hash
+và thu hồi 53.248 byte.
+[Biên nhận A138](q121-16/convergence-a138-cold-result-renderer.json)

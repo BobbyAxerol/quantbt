@@ -1,0 +1,113 @@
+{
+  "status": "PASS_SCOPED_A138_FINANCIAL_TERMINAL_AND_HISTORICAL_WFO_A090_CONSUMERS",
+  "checkout": "7a9588960eb15c10cffb670958e8218e56600d66",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-138/entry.json",
+    "sha256": "35f09c233d59b1fcf52414890b9a58ff457f80fec9c3d399665779316e46e502",
+    "bytes": 17714
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-138/run/execution-receipt.json",
+    "sha256": "0df3d973b346d0d80f7c7de4a7016c6a90b1af5e50f401e1a5cf35db8e709f47",
+    "bytes": 4603
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-138/run/cleanup-receipt.json",
+    "sha256": "c2707c44577239774f716dea9c11935dd788837408f6eb034665278d61646256",
+    "bytes": 465
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 53248,
+    "actual_free_inodes_delta": 3,
+    "execution_status": "PASS_SCOPED_A138_FINANCIAL_TERMINAL_AND_HISTORICAL_WFO_A090_CONSUMERS",
+    "global_retained_bytes": 549101568,
+    "processes_reviewed": 174,
+    "protected_hash_count": 84,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-138/scratch",
+    "retained_bytes": 249856,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 48.239370819646865,
+  "peak_observed_tree_rss_bytes": 337223680,
+  "command_terminals": {
+    "direct": {
+      "path": ".maturin/convergence-acceptance/attempt-138/run/commands/direct/receipt.json",
+      "sha256": "17a6ac5fa37533648730c2bef97c6c91d7f32bb7706729027e226005a259f133",
+      "bytes": 498
+    },
+    "rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-138/run/commands/rebuilt/receipt.json",
+      "sha256": "caa349a5e5e8f7ccdef7e02b4eb55563a7a6491f9c4f7eb47592472495ea413b",
+      "bytes": 499
+    }
+  },
+  "schema": "quantbt.convergence.q121-a138-cold-result-renderer.v1",
+  "roles": {
+    "direct": {
+      "files": {
+        "artists": {
+          "path": ".maturin/convergence-acceptance/attempt-138/run/direct-artists.json",
+          "sha256": "039645cf8cb25cddd1c12f53fd1020dec3909f6b800c23a00f59a192a6da6d96",
+          "bytes": 68556
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-138/run/direct-identity.json",
+          "sha256": "6fa4c90c61e9928c3e76ba7c81125e734d3cc4128debdd1d3f3cc21137024785",
+          "bytes": 712
+        }
+      },
+      "financial_pages": 10,
+      "wfo_pages": 14,
+      "view_hashes": [
+        "acffbc378f83d9ac4fde0cc924933147250510a72fc54d7ef1758d3d2bac39f2",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33"
+      ],
+      "wfo_producer_raw_sha256": "3c72d25734f5fdb1a66ddc2783a72b43a8e0004c15263ac0f200d095a274de76"
+    },
+    "rebuilt": {
+      "files": {
+        "artists": {
+          "path": ".maturin/convergence-acceptance/attempt-138/run/rebuilt-artists.json",
+          "sha256": "039645cf8cb25cddd1c12f53fd1020dec3909f6b800c23a00f59a192a6da6d96",
+          "bytes": 68556
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-138/run/rebuilt-identity.json",
+          "sha256": "9c5986da714bd04f614b8f7e6c5e6912b4771c7e27aedb6b957383eec0b5cd32",
+          "bytes": 714
+        }
+      },
+      "financial_pages": 10,
+      "wfo_pages": 14,
+      "view_hashes": [
+        "acffbc378f83d9ac4fde0cc924933147250510a72fc54d7ef1758d3d2bac39f2",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33",
+        "6e6a249c8ae238512ffe3867ed9542c45a07ba31096f6149b51a1aa0c0e53f33"
+      ],
+      "wfo_producer_raw_sha256": "3c72d25734f5fdb1a66ddc2783a72b43a8e0004c15263ac0f200d095a274de76"
+    }
+  },
+  "scope": {
+    "requirement": "Q121-16-W03/M07",
+    "financial": "public quick_plot reading exact current A120 result bytes; terminal wallets and risk facts, TWR unavailable",
+    "wfo": "installed public domain renderer on an older pinned WFO producer, with explicit incomplete fields",
+    "confirmations": {
+      "new_native_calls": 0,
+      "new_optimizer_proposals": 0,
+      "observed_venue_claim": false
+    },
+    "remaining": [
+      "full final-pair producer WFO result and other required representations",
+      "remaining M07/16.8 signoff"
+    ]
+  }
+}
