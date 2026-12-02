@@ -34,6 +34,8 @@ runs:
         [[ "${#core[@]}" == 1 && "${#sdist[@]}" == 1 && "${#native[@]}" == 1 ]]
         checked_out="$(git rev-parse HEAD)"
         [[ "$checked_out" == "$GITHUB_SHA" ]]
+        git diff --quiet HEAD --
+        [[ -z "$(git ls-files --others --exclude-standard -- src rust tests tools benchmarks .github setup.py setup.cfg)" ]]
         mkdir ci-gate-evidence
         cp "$GATE_STAGED_REPORT" ci-gate-evidence/staged-verification.json
         cp "$GATE_NATIVE_REPORT" ci-gate-evidence/native-identity.json

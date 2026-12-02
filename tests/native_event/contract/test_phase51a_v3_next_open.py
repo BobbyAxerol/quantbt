@@ -345,7 +345,9 @@ def test_one_bar_and_empty_tape_boundaries_are_deterministic() -> None:
 @pytest.mark.parametrize(
     ("backend", "expected"),
     [
-        ("python", (4, 4, 1)),
+        # Four post-initialization bars scan the command slot; the eligible
+        # market order is visited once more from the frozen matching queue.
+        ("python", (4, 5, 1)),
         # Phase 53A's Rust arena indexes count only handles actually visited:
         # no GTD order is due, one market order is matched, and no parent/OCO
         # relationship is traversed. Accounting/output parity is checked above.

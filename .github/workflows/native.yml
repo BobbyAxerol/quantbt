@@ -23,6 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Verify exact dispatch checkout before setup
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -132,7 +138,7 @@ jobs:
       # The P0 contracts execute explicit-Rust oracle paths. Keep this clean
       # CI environment aligned with the staged-pair gate before running them.
       - name: Install native wheel into core test environment
-        run: uv pip install --python .venv/bin/python --no-deps dist/native/quantbt_native-*.whl
+        run: uv pip install --python .venv/bin/python --reinstall --no-deps dist/native/quantbt_native-*.whl
 
       - name: Verify installed native wheel identity for certification
         if: github.event_name == 'workflow_dispatch'

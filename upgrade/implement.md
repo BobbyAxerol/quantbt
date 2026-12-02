@@ -76481,3 +76481,91 @@ Lỗi gọi sai constructor keyword-only của fixture ở lượt đầu
 nhau. Giữ hai consumer để chạy tiếp các ca RI/Q121 đã đăng ký.
 Đối chứng, source gate và JUnit ở
 `.maturin/convergence-acceptance/attempt-013/`.
+
+#### D · Nối literal Q121 và native population của RI
+
+**RUNNING.** Cặp wheel `6c7ccd3` giữ bytes bằng nhau. RI đối chiếu
+ALC-05 bằng cohort mô phỏng /144 đã ghim và dùng native order,
+receipt, operation, position và mark để kiểm lát V11-16. Quy mô
+tối đa bốn lượt native nhỏ trên mỗi role cùng các refusal độc lập.
+Giữ actor receipt và physical expiry ở các clock khác nhau.
+
+Q121 nối lại ATM-10 qua ba request gốc C02 TOTAL, C04 retry và C07
+late feedback sau khi đối chiếu cold 18 hồ sơ lịch sử. Oracle kiểm
+literal cash, fills, parent conservation, receipt và snapshot detach.
+Cả hai role kiểm bytes/ABI. Direct thực thi ba account khi hai
+wheel đã chứng minh trùng byte. Budget Q121 là 120 giây, 512 MiB
+RSS, 16 MiB scratch và 16 MiB evidence. RI độc lập 90 giây mỗi
+role, 512 MiB RSS và tối đa 2 MiB output tổng. Hai runtime lane
+chạy lần lượt, dùng site role 013 chỉ đọc và giữ log lỗi.
+Giữ owner scope Original/production và ATM-10 rộng; R05 vẫn theo
+đúng comparator và disposition trong guide.
+[Đối chiếu exact J01/J03](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_INTEGRATION_REPORT.md) ·
+[Checkpoint RI](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md)
+
+**PASS_SCOPED.** RI ALC-05 giữ cùng vốn và đủ bảy origin trên hai
+arm, cả source và hai role. Origin 32 hết hạn physical ở 23 và
+receipt 26 nằm ngoài cutoff 25. V11-16 nối campaign 101/202 với
+fill và position posting, dư 10 lots, PnL thực hiện −100 và margin
+200/50. Mark stale trả margin null. V11-01 gắn lại 29 module và
+47 symbol trên wheel/sdist của `6c7ccd3`. Bằng chứng signed Original
+và các gate bắt buộc của RI giữ disposition theo owner.
+
+Q121 ATM-10 qua ba request đúng bytes. C02/C04/C07 khớp lần lượt
+8/8, 5/10 và 3/10 lots. C02 dùng kết quả native đã lưu để kiểm lại
+bằng oracle hiệu chỉnh, giữ log dừng do lẫn namespace ở oracle cũ.
+C04/C07 kiểm được ownership trực tiếp, lấy snapshot có buffer readonly,
+giữ bản tách riêng và giải phóng owner. Các log trước debit được
+giữ nguyên và ba ca có đúng ba tài khoản đã chạy. ATM-10 rộng, C01
+ownership và R05 giữ cổng nhận bằng chứng riêng.
+
+**Cleanup các lane con.** RI giữ 27 pin và thu hồi 40.960 byte.
+Q121 kiểm 175 tiến trình host và 2.657 file mỗi lượt rehash, thu hồi
+20.480 byte. Cả hai giữ site 013 cho lượt Native Event local.
+
+#### C · Rà độc lập checkout CI và sửa hai fixture Native Event
+
+**PASS_SCOPED.** Review yêu cầu xác nhận working tree đúng Git
+trước build và trước giữ artifact. Native Gate buộc cài lại wheel
+vừa build cùng phiên bản rồi dùng verifier ELF. Fixture Git local
+từ chối file tracked bị sửa và source untracked ở cả hai thời
+điểm, rồi giữ đủ sáu hash trên cây sạch. Hồ sơ và cleanup ở
+`.maturin/convergence-acceptance/attempt-014/`.
+
+P0 đạt 30 ca. Lượt kiểm closure và v3 cũ lộ funding sau khi
+vị thế đã đóng và thiếu một lần dequeue trong bộ đếm Python.
+Sửa fixture đặt OCO sau funding và kiểm literal funding 0,2045,
+thứ tự fill cùng vị thế. Bộ đếm Python có bốn lần quét slot
+và một dequeue. Lượt cuối qua 40 ID. Giữ cả lỗi tên cột của
+lượt sửa trung gian, log đầu và JUnit. Cặp artifact không đổi.
+
+Native toàn bộ 1.173 ID chưa có kết quả terminal PASS. Lượt 180
+giây dừng sau 143 ID tại ca 10.000 bar về V3 multisymbol. Lượt
+cô lập 75 giây ghi stack trong `compare_canonical_traces` gần
+serializer từng ô. Giữ nguyên schedule, output và gate 10.000
+bar để xử lý đúng đường so trace. Đây là scope parity local theo
+CPython 3.12, R05 giữ comparator đã đăng ký và CI theo mục E.
+
+**Cleanup.** Lượt 013 giữ 1.158 fixture output OMA và 333 fixture
+Native Event, kèm tất cả log, JUnit và package. Quét 172 tiến
+trình và thu hồi 199.098.368 byte, 8.833 inodes. Lượt 014 giữ
+Git fixture và 32 pin, thu hồi 16.384 byte sau khi kiểm 191 tiến
+trình. Cần cài sạch site trước lần chạy mới.
+
+#### D · Chốt nguồn valuation V1 và so trace ngoài vòng lặp pandas
+
+**RUNNING.** Review độc lập của RI xác nhận 860 ID cùng các
+negative đúng phạm vi và bảo toàn chứng cứ restore V2. Review
+phát hiện việc thay cả history và digest trong metadata wrapper
+vẫn có thể qua gate V1. Dùng dấu nguồn riêng chỉ gắn khi adapter
+đọc native owner, giữ fallback rehash từ native cho wrapper
+lịch sử và detached, và kiểm ca thay đồng thời hai trường.
+V2 và phiên bản ABI không đổi.
+
+So trace V3 10.000 bar dùng cùng serializer, field order, first
+divergence và fingerprint. Loại bỏ tra từng ô qua pandas trong
+vòng so sánh. Nghiệm thu cùng tape và check tập canonical trace
+bị ảnh hưởng. Không suy rộng thành R05. Owner OMA/Q121 giữ sản
+xuất và đọc, RI rà riêng nguồn. Một runtime worker, tối đa 180
+giây mỗi lệnh, scratch tối đa 512 MiB, giữ ≤96 MiB bằng chứng,
+5 GiB và 10.000 inodes dự phòng.

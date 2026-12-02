@@ -27,6 +27,12 @@ jobs:
           # Qualification verifies the recorded candidate is an ancestor of HEAD.
           fetch-depth: 0
 
+      - name: Verify exact dispatch checkout before setup
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
