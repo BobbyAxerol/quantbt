@@ -77161,3 +77161,22 @@ tại local. E vẫn cần đủ disposition và phê duyệt riêng.
 Kiểm tĩnh, inventory scratch rỗng. Hai lần dừng do giả định
 kiểu trường trong verifier được giữ cùng receipt đã sửa.
 [Receipt A108](../docs/upgrades/convergence-ci-input-binding-receipt.json)
+
+
+#### D · A109 nối RI signoff và APF A121-21 theo ID
+
+Đối chiếu 29 hàng RI, 18 module tham chiếu và đúng tập ID
+trên hai bản cài A090. Gắn receipt hiện hành cho tám signoff
+có thành phần kỹ thuật local. Giữ cột pre-CI, phần đính exact
+CI và release theo register gốc. Cả 29 chữ ký và quyền sử dụng
+Original vẫn mở. RI-F giữ 0 first look.
+
+Q121 A121-21 thêm một trường conformance theo tám ID A106,
+oracle PnL, phí, residual và mutation. Không phát sinh account
+hay optimizer. Claim signed shared-sleeve, observed integration,
+calibration và ACC-09/12 toàn bộ giữ gate gốc. Kiểm tĩnh, không
+tạo scratch chạy test. Lượt đầu của verifier gọi nhầm tên module
+APF; ghi note và giữ pin trong receipt trước khi sửa thành
+`attribution.py`.
+[Bằng chứng theo 29 signoff](../docs/upgrades/ri/convergence-current-signoff-attachments.json) ·
+[Receipt A121-21](../docs/upgrades/q121-16/convergence-a12121-supplied-attribution-receipt.json)

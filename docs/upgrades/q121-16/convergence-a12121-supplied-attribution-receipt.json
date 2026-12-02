@@ -1,0 +1,156 @@
+{
+  "acc09_whole_mandatory_pass": false,
+  "acc12": {
+    "added_scoped_conformance_clauses": 1,
+    "calibration_witnesses_added": 0,
+    "gap_axes": {
+      "actual_signed_ledger": "OPEN",
+      "owner_scope": "OPEN"
+    },
+    "matched_distinct_case_ids": 8,
+    "observed_integration_witnesses_added": 0,
+    "pointer": "/rows/309/fields/0"
+  },
+  "clause": {
+    "field_expected": "Ledger reconciles +unallocated residual; no double fee or fabricated savings attribution.",
+    "id": "A121-21",
+    "pointer": "/rows/226/fields/2",
+    "previous_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN",
+    "public_route": [
+      "APFAccountAttribution.from_dict",
+      "QuantBTDiagnostics.compare_joint_replays"
+    ],
+    "scope": "Supplied synthetic attribution, remainder and no double debit. Execution authority remains open."
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "a097_immutable": {
+      "bytes": 213492,
+      "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+      "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d"
+    },
+    "a106_admission": {
+      "bytes": 185206,
+      "path": ".maturin/convergence-acceptance/attempt-106/admission.json",
+      "sha256": "8a153dd1b5ff5519217f406696d4d293540c8aeaa868957b47e989fe5469c0ac"
+    },
+    "a106_qualification": {
+      "bytes": 5659,
+      "path": ".maturin/convergence-acceptance/attempt-106/qualification.json",
+      "sha256": "4f211ef38371b0ac034e5be0b6014a1a28047a76f915f4c42c91b4c8297f2ff0"
+    },
+    "fixture": {
+      "bytes": 32725,
+      "path": "tests/apf_q12114/test_attribution.py",
+      "sha256": "cefb57094ac37d5ff903e802e7b6da2b08264dbc5359492e5e9f9675a0852fe4"
+    },
+    "register": {
+      "bytes": 2914723,
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8"
+    },
+    "roles": {
+      "direct": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+        "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+      },
+      "rebuilt": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+        "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+      }
+    },
+    "runtime_modules": {
+      "__init__": {
+        "bytes": 2173,
+        "path": "src/quantbt/diagnostics/apf/__init__.py",
+        "sha256": "e2aee18b8c1594ac7ef0ef0d0124fd434ae2a5a80f6a6cd9658b5370ca4e18b6"
+      },
+      "attribution": {
+        "bytes": 5971,
+        "path": "src/quantbt/diagnostics/apf/attribution.py",
+        "sha256": "2bec864463a360007aa9fa1d33ce74c9fa9be6b8ba2e7b0ea12827675be480cc"
+      },
+      "attribution_contracts": {
+        "bytes": 6712,
+        "path": "src/quantbt/diagnostics/apf/attribution_contracts.py",
+        "sha256": "d35f516ef56ab22cf8187ac142002166869551ce15dd91063dd0e21f17c19f90"
+      },
+      "joint_replay": {
+        "bytes": 10258,
+        "path": "src/quantbt/diagnostics/apf/joint_replay.py",
+        "sha256": "36f5acc12e97464d4a586a8c99430dc427ed0c7bb28ba7fa1c79e595f5f31d53"
+      },
+      "replay_contracts": {
+        "bytes": 3941,
+        "path": "src/quantbt/diagnostics/apf/replay_contracts.py",
+        "sha256": "970b17c2fd11e151bdf1d14b3ade0eccc8ac73ccdc57e6cce8cda741915893b9"
+      },
+      "service": {
+        "bytes": 21541,
+        "path": "src/quantbt/diagnostics/apf/service.py",
+        "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+      }
+    }
+  },
+  "execution_verified": false,
+  "expected_literals": {
+    "allocated_fees": [
+      9,
+      -5,
+      4
+    ],
+    "first_account_assigned": 75,
+    "first_account_pnl": 80,
+    "first_account_residual": 5,
+    "native_fees": [
+      11,
+      -7,
+      13
+    ],
+    "resource_support_residuals": [
+      15,
+      5,
+      0
+    ],
+    "unallocated_fees": [
+      2,
+      -2,
+      9
+    ]
+  },
+  "financial_replays": 0,
+  "new_runtime_executions": 0,
+  "node_ids_per_role": [
+    "tests/apf_q12114/test_attribution.py::test_attribution_must_bind_exact_replay_window_currency_and_knowledge[request]",
+    "tests/apf_q12114/test_attribution.py::test_exact_fields_reject_missing_binding_and_extra_savings_claims[extra_claim-resource]",
+    "tests/apf_q12114/test_attribution.py::test_explicit_roles_are_supplied_provenance_not_execution_certification[supplied_execution_audit]",
+    "tests/apf_q12114/test_attribution.py::test_fees_retain_native_counts_rebates_and_unallocated_rows_without_second_pnl_charge",
+    "tests/apf_q12114/test_attribution.py::test_literal_five_account_pnl_and_signed_residual_are_not_return_weights",
+    "tests/apf_q12114/test_attribution.py::test_native_fee_quantum_identity_sign_and_exact_count_validation[overallocated]",
+    "tests/apf_q12114/test_attribution.py::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[overallocated]",
+    "tests/apf_q12114/test_attribution.py::test_resource_observations_remain_nonadditive_support_not_netting_or_collateral_savings"
+  ],
+  "readback_first_handling_error": [
+    {
+      "bytes": 16252,
+      "path": ".maturin/convergence-acceptance/attempt-109/first-check.py",
+      "sha256": "7dba921375e5f933f931390192e642fd73c95935832df2e5d6a57c282e8ef2d1"
+    },
+    {
+      "bytes": 162,
+      "path": ".maturin/convergence-acceptance/attempt-109/first-check-note.txt",
+      "sha256": "2677c102b593d7c33a3b506efe7445faddcc71b9f72aaf5e5cbe4bcdf7858878"
+    }
+  ],
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.apf_supplied_attribution_current_clause.v1",
+  "status": "PASS_SCOPED_SUPPLIED_ATTRIBUTION_LITERAL_AND_MUTATION",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "verifier": {
+    "bytes": 16264,
+    "path": ".maturin/convergence-acceptance/attempt-109/attach_scope.py",
+    "sha256": "795860ac8f2cdf8e7673443a86328fd9672cfc557ed16cc2ae4bdd1a9d474ee1"
+  }
+}

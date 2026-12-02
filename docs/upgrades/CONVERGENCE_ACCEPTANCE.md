@@ -1036,6 +1036,30 @@ Biên nhận artifact chứng nhận hiện được tạo ở lượt dispatch.
 Kiểm tĩnh, 0 build, 0 chạy runtime, 0 thao tác remote.
 [Receipt A108](convergence-ci-input-binding-receipt.json)
 
+### A109 · Gắn bằng chứng hiện hành vào signoff RI và A121-21
+
+Đã đối chiếu cả 29 hàng RI với register gốc. Cả 18 module
+tham chiếu trong sổ đều có tập ID đạt giống nhau trên hai
+bản cài. Gắn thêm receipt theo phạm vi kỹ thuật cho signoff
+01, 11, 12, 19, 20, 27, 28 và 29. A100 chỉ đóng phần đọc lại
+owned-spot closed action theo clock. 501 ID installed mỗi
+vai trò và 130 ID source-only giữ đúng nguồn chứng cứ. Mọi
+trạng thái authority và release được giữ với từng hàng. Bảy
+mục cần đính CI có cột riêng. Cả 29 chữ ký vẫn mở.
+[Bảng đính bằng chứng RI](ri/convergence-current-signoff-attachments.json)
+
+A106 đã chạy đúng tám ca `A121-21` trên từng bản cài A090
+qua `APFAccountAttribution.from_dict` và
+`QuantBTDiagnostics.compare_joint_replays`. Oracle đối chiếu
+PnL 80, phân bổ 75, phần dư 5. Phí giữ nguyên số lượng có dấu,
+phần chưa phân bổ và không bị trừ hai lần khỏi PnL. Bộ ca
+bắt phân bổ vượt mức, sai request và khai báo tiết kiệm thiếu
+căn cứ. Ghim sáu module từ source vào cả hai site và giữ
+0 lượt chạy mới. Điều khoản này bổ sung phạm vi conformance
+cho ACC-09/12. Signed shared-sleeve ledger, dữ liệu quan sát,
+hiệu chuẩn và scope review vẫn mở.
+[Receipt A121-21](q121-16/convergence-a12121-supplied-attribution-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

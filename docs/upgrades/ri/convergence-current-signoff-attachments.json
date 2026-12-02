@@ -1,0 +1,1120 @@
+{
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "component_refs": {
+      "a090": {
+        "available_pointers": [
+          "/artifact",
+          "/evidence/package",
+          "/evidence/native",
+          "/current_q121_restore",
+          "/evidence/current_restore",
+          "/evidence/current_restore_cleanup"
+        ],
+        "bytes": 12225,
+        "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+        "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1"
+      },
+      "a096": {
+        "available_pointers": [
+          "/historical",
+          "/supplemental_quick",
+          "/roles"
+        ],
+        "bytes": 23045,
+        "path": "docs/upgrades/ri/convergence-v11-01-readback-receipt.json",
+        "sha256": "d433b6043bde0d92523ec8003f0237861f49f555dcd479b9dae934a9a273e5a2"
+      },
+      "a100": {
+        "available_pointers": [
+          "/scope",
+          "/role_evidence"
+        ],
+        "bytes": 5701,
+        "path": "docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json",
+        "sha256": "555d41a472f8aa32c338f82a86a12500d899c6a29899804b0999e565ceb61974"
+      },
+      "a101": {
+        "available_pointers": [
+          "/roles",
+          "/tests_by_module"
+        ],
+        "bytes": 8457,
+        "path": "docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json",
+        "sha256": "b097d6bc184305883c0fb035d7e27e9194fc9d68abac2fb4104de87f320510c5"
+      },
+      "a108": {
+        "available_pointers": [
+          "/artifacts/roles",
+          "/artifacts/sdist_payload"
+        ],
+        "bytes": 7878,
+        "path": "docs/upgrades/convergence-ci-input-binding-receipt.json",
+        "sha256": "1c893273dce5c6ef6d6ef09376ea5d49d42e1f539a5f5dd7609b1841d38453db"
+      },
+      "installed_roster": {
+        "available_pointers": [
+          "/installed_partition_by_role",
+          "/source_partition"
+        ],
+        "bytes": 5253,
+        "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+        "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4"
+      },
+      "source_archive": {
+        "available_pointers": [
+          "/scope",
+          "/path_trees_identical"
+        ],
+        "bytes": 2251,
+        "path": "docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json",
+        "sha256": "6e23101b8a883d593c977490cad5dbbe260ce4dbe5e1cafc47c20251c14c0a76"
+      }
+    },
+    "guide": {
+      "bytes": 339528,
+      "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "matrix": {
+      "bytes": 818410,
+      "path": "docs/upgrades/ri/ri_coverage_matrix.json",
+      "sha256": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4"
+    },
+    "original_owner_join": {
+      "bytes": 488656,
+      "path": "docs/upgrades/convergence-owner-evidence-join.json",
+      "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+    },
+    "register": {
+      "bytes": 22262,
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+      "sha256": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d"
+    },
+    "role_junit_refs": {
+      "direct": {
+        "a088_business": {
+          "bytes": 9074,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/business/pytest.xml",
+          "sha256": "f6c278bbca90fdaae5ce38342878876421b90a6cadb213ddd1c4caef92a600cb"
+        },
+        "a088_combined": {
+          "bytes": 1057,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/combined.json",
+          "sha256": "316dcb47e23e834bc3a7936fe2d993b7186833ae88c7451949eaef8158937fb4"
+        },
+        "a088_inherited": {
+          "bytes": 381052,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml",
+          "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b"
+        },
+        "a088_order-controls": {
+          "bytes": 9294,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/order-controls/pytest.xml",
+          "sha256": "8fbec1735b2536d26b026d2966143ddd72f002e139f8dcca017f5b08ba6c49b7"
+        },
+        "a101_qualification": {
+          "bytes": 4427,
+          "path": ".maturin/convergence-acceptance/attempt-101/qualification.json",
+          "sha256": "696b4596c33f49c47815aac980f72e1e0a9341a5721a83c717193d2a8204c47c"
+        },
+        "a101_xml": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.xml",
+          "sha256": "74ac230497c135b717687ed6bc7dd2a1b708c7c2d75077892bd1e980b57bcae1"
+        },
+        "a106_native": {
+          "bytes": 43111,
+          "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+          "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0"
+        },
+        "a106_qualification": {
+          "bytes": 5659,
+          "path": ".maturin/convergence-acceptance/attempt-106/qualification.json",
+          "sha256": "4f211ef38371b0ac034e5be0b6014a1a28047a76f915f4c42c91b4c8297f2ff0"
+        },
+        "a106_reader": {
+          "bytes": 32914,
+          "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+          "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+        }
+      },
+      "rebuilt": {
+        "a088_business": {
+          "bytes": 9075,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/business/pytest.xml",
+          "sha256": "f21b0cc78daf757fb1d03c0c39af806608381fcf990f0ae16c26c8aabae3080d"
+        },
+        "a088_combined": {
+          "bytes": 1061,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/combined.json",
+          "sha256": "6363eab929e096f3f8424774305e400d2fad6887e98386217286613b3fc6370d"
+        },
+        "a088_inherited": {
+          "bytes": 381052,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml",
+          "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3"
+        },
+        "a088_order-controls": {
+          "bytes": 9294,
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/order-controls/pytest.xml",
+          "sha256": "4346d116116063daf4d9063697f429b9eb6039d1b2f1b5eb2722cb4e1588513c"
+        },
+        "a101_qualification": {
+          "bytes": 4427,
+          "path": ".maturin/convergence-acceptance/attempt-101/qualification.json",
+          "sha256": "696b4596c33f49c47815aac980f72e1e0a9341a5721a83c717193d2a8204c47c"
+        },
+        "a101_xml": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.xml",
+          "sha256": "245324ff36bc00d07942f8c2b52e805526f539e9eaf6c33d0c8070e7ec724648"
+        },
+        "a106_native": {
+          "bytes": 43111,
+          "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+          "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b"
+        },
+        "a106_qualification": {
+          "bytes": 5659,
+          "path": ".maturin/convergence-acceptance/attempt-106/qualification.json",
+          "sha256": "4f211ef38371b0ac034e5be0b6014a1a28047a76f915f4c42c91b4c8297f2ff0"
+        },
+        "a106_reader": {
+          "bytes": 32914,
+          "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+          "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+        }
+      }
+    }
+  },
+  "final_signoffs_open": 29,
+  "matrix_conformance_status_counts": {
+    "NOT_ESTABLISHED": 6,
+    "SCOPED": 210
+  },
+  "new_runtime_executions": 0,
+  "observed_exact_case_inventory_per_role": 2759,
+  "post_ci_attach_exact_run": [
+    "RI:SIGNOFF-01",
+    "RI:SIGNOFF-11",
+    "RI:SIGNOFF-12",
+    "RI:SIGNOFF-19",
+    "RI:SIGNOFF-27",
+    "RI:SIGNOFF-28",
+    "RI:SIGNOFF-29"
+  ],
+  "pre_ci_original_authority_open": true,
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.ri_current_signoff_attachments.v1",
+  "scope_module_inventory": {
+    "test_async_action_completion": {
+      "classnames": [
+        "tests.q12116.test_async_action_completion"
+      ],
+      "paired_role_case_sha256": "b6a65ea74368f1c1d007ff8ed3aed9ed8185ca7b66a1b234bf1bb26e155acf1d",
+      "unique_ids_per_role": 96
+    },
+    "test_attribution": {
+      "classnames": [
+        "tests.apf_q12114.test_attribution"
+      ],
+      "paired_role_case_sha256": "93ab56dced3d486244658d333f8640b675e4f447955af0c35bba0e92d83e402c",
+      "unique_ids_per_role": 132
+    },
+    "test_executed_position_outcomes": {
+      "classnames": [
+        "tests.q12116.test_executed_position_outcomes"
+      ],
+      "paired_role_case_sha256": "ab171fef04a42cabb2688d05c568b4fd75a75bf879877468c1cae7baa3a85564",
+      "unique_ids_per_role": 24
+    },
+    "test_execution_stages": {
+      "classnames": [
+        "tests.apf_q12114.test_execution_stages"
+      ],
+      "paired_role_case_sha256": "4cd74f120bc884d6ced2ba5c7999a6adde7d35bd7d5e4ea256d12055276de6d5",
+      "unique_ids_per_role": 7
+    },
+    "test_financial_action_funding": {
+      "classnames": [
+        "tests.q12116.test_financial_action_funding"
+      ],
+      "paired_role_case_sha256": "1d4954511bf04c8753ef4e3342cd0833a73b7be571dc9a3e14d85a06889a4564",
+      "unique_ids_per_role": 48
+    },
+    "test_financial_order_outcome_projection": {
+      "classnames": [
+        "tests.q12116.test_financial_order_outcome_projection"
+      ],
+      "paired_role_case_sha256": "6cc988ba2633f6a946a7620e2f1b6a88dcca1cbf98d4885951d559168e9b7170",
+      "unique_ids_per_role": 110
+    },
+    "test_imported_cash_receipts": {
+      "classnames": [
+        "tests.q12116.test_imported_cash_receipts"
+      ],
+      "paired_role_case_sha256": "39d0f8976194f24faf666c858205260cd7ac76ca8ccfe19152198e0c5dd722d4",
+      "unique_ids_per_role": 11
+    },
+    "test_physical_action_durable_receipts": {
+      "classnames": [
+        "tests.q12116.test_physical_action_durable_receipts"
+      ],
+      "paired_role_case_sha256": "9cdade4584f921c55371338eda0172e678e89f7b25e475ee8007986de5e0fa5a",
+      "unique_ids_per_role": 6
+    },
+    "test_policy_migration": {
+      "classnames": [
+        "tests.diagnostics.test_policy_migration"
+      ],
+      "paired_role_case_sha256": "d4c3688cd904ba0d995951feefb932995f8fab1c19cd4a5c7db7a7d780367331",
+      "unique_ids_per_role": 8
+    },
+    "test_quick_preflight": {
+      "classnames": [
+        "tests.diagnostics.test_quick_preflight"
+      ],
+      "paired_role_case_sha256": "e258e99f589ea37b2e10926db015508d5afad9f8decb46a1a0acd428860189c8",
+      "unique_ids_per_role": 25
+    },
+    "test_regime_dossier": {
+      "classnames": [
+        "tests.apf_q12114.test_regime_dossier"
+      ],
+      "paired_role_case_sha256": "375c3f29a1d6389d4171c6eaae32f1d5aedb76232e752c0eb4818aec07f823f1",
+      "unique_ids_per_role": 5
+    },
+    "test_regime_mechanism": {
+      "classnames": [
+        "tests.diagnostics.test_regime_mechanism"
+      ],
+      "paired_role_case_sha256": "703f9f35bbff408f9e55f33738f19c70052e713f5b7a1a67336f6a3334995a8b",
+      "unique_ids_per_role": 13
+    },
+    "test_regime_native_evidence": {
+      "classnames": [
+        "tests.diagnostics.test_regime_native_evidence"
+      ],
+      "paired_role_case_sha256": "dc571d9be597a9b102ee65e1d242adc571c84c3c2b33d36fa4a2d339a8197240",
+      "unique_ids_per_role": 2
+    },
+    "test_regime_native_lifecycle_budget": {
+      "classnames": [
+        "tests.diagnostics.test_regime_native_lifecycle_budget"
+      ],
+      "paired_role_case_sha256": "9ee79a9378c1c0fe63e509c6ad58f1190ce6579dc8c4346c50f4d92d4443dbcf",
+      "unique_ids_per_role": 3
+    },
+    "test_regime_native_panel": {
+      "classnames": [
+        "tests.diagnostics.test_regime_native_panel"
+      ],
+      "paired_role_case_sha256": "eaa50de36ba24c0ee5ae37f8668026a7e632fbc351ad05c6b33da29951556c64",
+      "unique_ids_per_role": 1
+    },
+    "test_regime_native_transition": {
+      "classnames": [
+        "tests.diagnostics.test_regime_native_transition"
+      ],
+      "paired_role_case_sha256": "0e733d5697f7458d598b45c2d7071db8dd5af63d133f97a03eb9b5bcca05e26a",
+      "unique_ids_per_role": 2
+    },
+    "test_regime_provider_vintages": {
+      "classnames": [
+        "tests.diagnostics.test_regime_provider_vintages"
+      ],
+      "paired_role_case_sha256": "6424e9d2d7cf48f2393b698ffbec53760be86f1d6afc8fc1c87a52a723a85fc2",
+      "unique_ids_per_role": 4
+    },
+    "test_ri_mode4_regime_gate": {
+      "classnames": [
+        "tests.meta_selection.test_ri_mode4_regime_gate"
+      ],
+      "paired_role_case_sha256": "47136cbb3af33b42d1f369d007fd64dd92b113a7a8c2b85362139822c85f17c3",
+      "unique_ids_per_role": 4
+    }
+  },
+  "signoffs": [
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3247,
+      "id": "RI:SIGNOFF-01",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Current local source, package, role and native identity. Final producer scope and approval remain open.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a090": [
+            "/evidence/native"
+          ],
+          "a096": [
+            "/roles"
+          ],
+          "a108": [
+            "/artifacts/roles",
+            "/artifacts/sdist_payload"
+          ]
+        },
+        "original_status": "EXACT_LOCAL_COMPONENT_JOINED",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/0",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3248,
+      "id": "RI:SIGNOFF-02",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/1",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3249,
+      "id": "RI:SIGNOFF-03",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_provider_vintages",
+          "test_execution_stages",
+          "test_quick_preflight"
+        ]
+      },
+      "register_pointer": "/delivery_checks/2",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3250,
+      "id": "RI:SIGNOFF-04",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_financial_action_funding",
+          "test_imported_cash_receipts",
+          "test_executed_position_outcomes",
+          "test_attribution"
+        ]
+      },
+      "register_pointer": "/delivery_checks/3",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3251,
+      "id": "RI:SIGNOFF-05",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_native_evidence",
+          "test_regime_mechanism"
+        ]
+      },
+      "register_pointer": "/delivery_checks/4",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3252,
+      "id": "RI:SIGNOFF-06",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_native_evidence",
+          "test_regime_native_panel"
+        ]
+      },
+      "register_pointer": "/delivery_checks/5",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3253,
+      "id": "RI:SIGNOFF-07",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_execution_stages",
+          "test_regime_provider_vintages",
+          "test_policy_migration"
+        ]
+      },
+      "register_pointer": "/delivery_checks/6",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3254,
+      "id": "RI:SIGNOFF-08",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_ri_mode4_regime_gate",
+          "test_policy_migration"
+        ]
+      },
+      "register_pointer": "/delivery_checks/7",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3255,
+      "id": "RI:SIGNOFF-09",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_imported_cash_receipts",
+          "test_financial_order_outcome_projection",
+          "test_regime_native_lifecycle_budget"
+        ]
+      },
+      "register_pointer": "/delivery_checks/8",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3256,
+      "id": "RI:SIGNOFF-10",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_dossier",
+          "test_quick_preflight"
+        ]
+      },
+      "register_pointer": "/delivery_checks/9",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3257,
+      "id": "RI:SIGNOFF-11",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Exact frozen packets, predecessor detached restore and synthetic imported cash. Profile and performance keep their original gates.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a090": [
+            "/current_q121_restore",
+            "/evidence/current_restore",
+            "/evidence/current_restore_cleanup"
+          ],
+          "a100": [
+            "/scope",
+            "/role_evidence"
+          ],
+          "a101": [
+            "/tests_by_module"
+          ]
+        },
+        "original_status": "EXACT_LOCAL_RESTORE_COMPONENT_JOINED_PROFILE_AND_PERFORMANCE_OPEN",
+        "scoped_modules": [
+          "test_physical_action_durable_receipts",
+          "test_imported_cash_receipts"
+        ]
+      },
+      "register_pointer": "/delivery_checks/10",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3258,
+      "id": "RI:SIGNOFF-12",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Exact local package/ABI, symbol and roster attachments. Mandatory scope and authority remain open.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a096": [
+            "/historical",
+            "/roles"
+          ],
+          "a108": [
+            "/artifacts/roles"
+          ],
+          "installed_roster": [
+            "/installed_partition_by_role",
+            "/source_partition"
+          ]
+        },
+        "original_status": "MANDATORY_PRECI_SCOPE_AND_AUTHORITY_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/11",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3262,
+      "id": "RI:SIGNOFF-13",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_mechanism",
+          "test_attribution"
+        ]
+      },
+      "register_pointer": "/delivery_checks/12",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3263,
+      "id": "RI:SIGNOFF-14",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/13",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3264,
+      "id": "RI:SIGNOFF-15",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/14",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3265,
+      "id": "RI:SIGNOFF-16",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_policy_migration",
+          "test_execution_stages"
+        ]
+      },
+      "register_pointer": "/delivery_checks/15",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3266,
+      "id": "RI:SIGNOFF-17",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/16",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3267,
+      "id": "RI:SIGNOFF-18",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "AUTHENTICATED_INDEPENDENT_REVIEW_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/17",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3273,
+      "id": "RI:SIGNOFF-19",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Synthetic cash and owned-spot closed-action membership. Use clocks 21/24/25 for A100; actual signed cash remains open.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a100": [
+            "/scope"
+          ],
+          "a101": [
+            "/roles",
+            "/tests_by_module"
+          ]
+        },
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_financial_order_outcome_projection",
+          "test_regime_native_evidence",
+          "test_imported_cash_receipts"
+        ]
+      },
+      "register_pointer": "/delivery_checks/18",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3274,
+      "id": "RI:SIGNOFF-20",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Synthetic reader controls for grant/cutoff/digest/tamper; transport and rights remain scoped.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a100": [
+            "/scope",
+            "/role_evidence"
+          ]
+        },
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_quick_preflight",
+          "test_regime_native_lifecycle_budget",
+          "test_execution_stages"
+        ]
+      },
+      "register_pointer": "/delivery_checks/19",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3275,
+      "id": "RI:SIGNOFF-21",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_executed_position_outcomes",
+          "test_async_action_completion",
+          "test_attribution"
+        ]
+      },
+      "register_pointer": "/delivery_checks/20",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3276,
+      "id": "RI:SIGNOFF-22",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/21",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3277,
+      "id": "RI:SIGNOFF-23",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "PROTECTED_ZERO_LOOKS_NO_OUTCOMES",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/22",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3278,
+      "id": "RI:SIGNOFF-24",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_native_transition",
+          "test_regime_native_lifecycle_budget",
+          "test_async_action_completion"
+        ]
+      },
+      "register_pointer": "/delivery_checks/23",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3279,
+      "id": "RI:SIGNOFF-25",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "OWNER_SCOPE_ORIGINAL_OR_ADMITTED_WORKLOAD_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/24",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3280,
+      "id": "RI:SIGNOFF-26",
+      "post_ci": {
+        "attach_exact_ci": false,
+        "closing_test": "No CI-dependent scientific claim. Attach affected technical results after CI if applicable and keep the owner gate.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": null,
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {},
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_policy_migration",
+          "test_financial_order_outcome_projection"
+        ]
+      },
+      "register_pointer": "/delivery_checks/25",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3281,
+      "id": "RI:SIGNOFF-27",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Provider vintage and lifecycle budget on the registered local fixtures.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "installed_roster": [
+            "/installed_partition_by_role"
+          ]
+        },
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_provider_vintages",
+          "test_regime_native_lifecycle_budget"
+        ]
+      },
+      "register_pointer": "/delivery_checks/26",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3282,
+      "id": "RI:SIGNOFF-28",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Local dossier and Quick controls, plus owned-spot closed-action archive. Production transports and pilots remain open.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a096": [
+            "/supplemental_quick"
+          ],
+          "a100": [
+            "/scope"
+          ]
+        },
+        "original_status": "SCOPED_EXACT_LOCAL_SUPPORT_OWNER_SCOPE_OPEN",
+        "scoped_modules": [
+          "test_regime_dossier",
+          "test_quick_preflight"
+        ]
+      },
+      "register_pointer": "/delivery_checks/27",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    },
+    {
+      "final_signoff": "OPEN",
+      "guide_line": 3283,
+      "id": "RI:SIGNOFF-29",
+      "post_ci": {
+        "attach_exact_ci": true,
+        "closing_test": "Record exact CI run/job/SHA/tree, immutable artifacts and review result; no substitution for missing Original, authority or first look.",
+        "status": "PENDING_EXACT_CI_WHERE_APPLICABLE"
+      },
+      "pre_ci": {
+        "attachment_scope": "Exact local installed roster and separately inherited source archive. Promotion review and scope remain open.",
+        "authority_or_disposition_preserved": true,
+        "exact_current_local_attachments": {
+          "a096": [
+            "/historical",
+            "/roles"
+          ],
+          "installed_roster": [
+            "/installed_partition_by_role"
+          ],
+          "source_archive": [
+            "/scope",
+            "/path_trees_identical"
+          ]
+        },
+        "original_status": "PREPROMOTION_64_V12_REVIEW_OPEN",
+        "scoped_modules": []
+      },
+      "register_pointer": "/delivery_checks/28",
+      "release": {
+        "closing_test": "Authorized exact scope owner closes own gate with evidence/disposition; protected merge, version, tag and publication stay separate.",
+        "status": "OPEN_OWNER_DISPOSITION"
+      }
+    }
+  ],
+  "status": "SCOPED_LOCAL_COMPONENTS_ATTACHED_ALL_SIGNOFFS_OPEN",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "verifier": {
+    "bytes": 16264,
+    "path": ".maturin/convergence-acceptance/attempt-109/attach_scope.py",
+    "sha256": "795860ac8f2cdf8e7673443a86328fd9672cfc557ed16cc2ae4bdd1a9d474ee1"
+  }
+}
