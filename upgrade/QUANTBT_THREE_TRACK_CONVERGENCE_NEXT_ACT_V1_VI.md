@@ -458,6 +458,37 @@ thẩm quyền, chốt từng witness còn áp dụng và review exact
 candidate trước khi trình gói CI riêng.
 [Hồ sơ RI:INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
 
+#### Tiến độ Goal B6 · A170–A172
+
+Checkpoint rà `afc59e3d027d81ec77fd4d18fec962fd0a1c5e29`,
+tree `7579923ab4037cf60a5c42720bab1506fc50fee6`. Đối chiếu
+lại ba handoff, candidate A151, ELF A090 và hai workflow. Phạm
+vi và điều kiện của mỗi claim vẫn theo B4. [Hồ sơ A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json)
+
+| Phần | Kết quả và điều kiện chốt |
+| --- | --- |
+| **Q121 · A170** | 2/2 ca trên mỗi wheel A151. Oracle lưới T03/E121-03 xác nhận 0,30 hợp lệ, dư 0,20, 5/3 lot và từ chối 0,40 trong helper trước execution. Ca lệnh cha T39/E121-36 giữ 40 lot đã khớp, 30 pending và 30 chưa phát hành, 3.000 reserve. Fill cũ đến muộn được tính một lần và giữ kết quả 90/10 lot cuối. Các ca này gắn theo từng phần của clause, với ACC-01/09/12 và các điều kiện hiệu năng theo sổ. [A170](../docs/upgrades/q121-16/convergence-a170-lattice-parent-reserve-a151.json) |
+| **RI · A171** | Chạy lại đúng 130 ID source archive của A002/A080, namespace cô lập và zero native import. Đối chiếu đủ 501 ID installed mỗi role, gồm bốn ca chịu ảnh hưởng đã đạt lại trên A151 ở A152 và 497 ca giữ bằng chứng A090 theo đúng route. Giữ ba partition và trạng thái chính xác theo từng lượt. [A171](../docs/upgrades/ri/convergence-a171-rerun-partition.json) |
+| **OMA · Review A172** | Reviewer kỹ thuật tách khỏi người viết worker A167 và người lập sổ OMA. Xác minh 27 mục, 32 COR/SDK, ảnh hưởng trong 156 yêu cầu đã đăng ký, artifact, V4/V2, default-off và rollback theo bằng chứng từng lượt. Phạm vi mô phỏng B4 đạt review kỹ thuật trên tuple được ghi. Cả 23 ID và 10 nhóm authority giữ điều kiện. Ghim lại review khi xuất ứng viên cuối. [Sổ OMA](../docs/upgrades/oma/convergence-b6-final-scope-review.json) · [Review A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) |
+
+Hai cleanup A170 thu hồi quan sát 87.359.488 byte và 1.828
+inode. Cleanup A171 thu hồi 3.235.840 byte và 856 inode, giữ
+517 tệp fixture. Lỗi chuyển danh sách ID cũ trong trình lập
+chỉ mục A171 đã được lưu và sửa. A172 ghim lại 277 tham
+chiếu, không có scratch. [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Điều kiện xuất gói CI.** Hai workflow và sáu job theo
+ma trận Python 3.11–3.13 đã được định danh từ checkout local.
+Guard nhận đúng checkpoint và từ chối bốn pin sai. Hồ sơ A172
+để trống SHA/tree trình duyệt E đến khi tất cả exit A–D áp dụng
+và quyết định owner đã được chốt. RI INT-02 còn 0/4 nguồn
+hợp lệ. Giữ V11-16/ALC-05 Original và các trục cash/FX,
+membership, archive theo thẩm quyền khi áp dụng. Bảy hàng
+Step 58 cần kết quả run đã có vị trí nhận biên nhận. Gate E
+và quyết định release giữ nguyên quyền duyệt.
+[Hồ sơ INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

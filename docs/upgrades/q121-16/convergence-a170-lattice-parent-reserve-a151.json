@@ -1,0 +1,512 @@
+{
+  "schema": "quantbt.q121.b6.a170.lattice_and_modeled_parent_reserve.v1",
+  "status": "PASS_SCOPED_BOTH_A151_ROLES",
+  "source": {
+    "checkout": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+    "checkout_tree": "7579923ab4037cf60a5c42720bab1506fc50fee6",
+    "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "artifact": {
+    "core_wheel_sha256_each_role": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "canonical_sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    },
+    "installer": "Offline, no cache, no dependencies. Fresh role sites."
+  },
+  "authorization_scope": "B6 exact two fixed previously registered tests. No new workload, profile, market data or production changes.",
+  "selector_groups": {
+    "Q121_OMA_modeled_parent_reserve": [
+      "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder"
+    ],
+    "Q121_common_lattice_preflight": [
+      "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable"
+    ]
+  },
+  "distinct_selectors": 2,
+  "successful_checks_both_roles": 4,
+  "predecessor": {
+    "admission": {
+      "path": ".maturin/convergence-acceptance/attempt-002/admission.json",
+      "bytes": 12529,
+      "sha256": "b603ed56cf81ec378f120754afb68e186e6b8a83b5850b0923b48ee4cc95a6ee"
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-002/cleanup-receipt.json",
+      "bytes": 65224,
+      "sha256": "c95f8cd6b81bc91bb6ace32ced77f5003e871713ab0981a620b2bc90539976d1"
+    },
+    "historical_exact_junit": [
+      {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-q121-public-clauses.xml",
+          "bytes": 1827,
+          "sha256": "14970bafd11ef180b019d263acd81ff4c5cb3f1137453cfccaac27c1749e4b7d"
+        },
+        "predecessor_role": "direct",
+        "suite": "q121-public-clauses",
+        "group": "Q121_common_lattice_preflight",
+        "exact_selected_ids": [
+          "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable"
+        ]
+      },
+      {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-q121-public-clauses.xml",
+          "bytes": 1827,
+          "sha256": "9f2509422137b70db0e23f9ea99601e2bf172190ed05914ff2c3d3ad974dd5d6"
+        },
+        "predecessor_role": "rebuilt",
+        "suite": "q121-public-clauses",
+        "group": "Q121_common_lattice_preflight",
+        "exact_selected_ids": [
+          "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable"
+        ]
+      },
+      {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-oma-public.xml",
+          "bytes": 19113,
+          "sha256": "109be18dbb41e12f8540b61e4b4056c48ce0b57c2a1eab7424b8d2c87166f57e"
+        },
+        "predecessor_role": "direct",
+        "suite": "oma-public",
+        "group": "Q121_OMA_modeled_parent_reserve",
+        "exact_selected_ids": [
+          "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder"
+        ]
+      },
+      {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-oma-public.xml",
+          "bytes": 19113,
+          "sha256": "b7901fc9973c691ab64d926b1b7185a0031f688ee3e83bace40ab3a77fdc8905"
+        },
+        "predecessor_role": "rebuilt",
+        "suite": "oma-public",
+        "group": "Q121_OMA_modeled_parent_reserve",
+        "exact_selected_ids": [
+          "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder"
+        ]
+      }
+    ],
+    "source": "75f1fba3c26241e45dbee4f2b6ffb66825fac58e",
+    "scope": "Same authored A002 test IDs and test module bytes. Candidate artifact and runtime verified independently."
+  },
+  "support": {
+    "Q121_B6_crosswalk": {
+      "path": "docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json",
+      "bytes": 80459,
+      "sha256": "86096e38a1b48aa9defb7055427df242ae6462aff2a21cca61cf350d4fa421ec"
+    },
+    "A168_C01_unequal_multiplier": {
+      "path": "docs/upgrades/q121-16/convergence-a168-public-clause-campaign-a151.json",
+      "bytes": 22097,
+      "sha256": "f34082580177b2d562aaebb0aa76419cc0698bea60eb6cdd2203aa496141efb0"
+    },
+    "A163B_visible_slicing": {
+      "path": "docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json",
+      "bytes": 15047,
+      "sha256": "dfdf4aba85c43fad03ea8252feca4632f9d5221486834d3302c07fe732a0f4e7"
+    }
+  },
+  "roles": {
+    "direct": {
+      "status": "PASS_SCOPED",
+      "installed_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "4f7508bce2f9dfd7de2ea011aa36b263c411d562846078b6b537a85ff1a23e96"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "exact_passed_ids": [
+        "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder",
+        "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-170/direct.xml",
+        "bytes": 550,
+        "sha256": "62b2cf0cb3d95aa4e2cb34222613dbefca59504e1a9540bcdfbd34c9dd8a3e8a"
+      },
+      "origins": {
+        "path": ".maturin/convergence-acceptance/attempt-170/direct-origins.json",
+        "bytes": 746,
+        "sha256": "9b6c3397974797ac64531d4bed8cbbc66261846f9d507c426b22ed80dc7634d3"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-170/direct-cleanup.json",
+        "bytes": 300,
+        "sha256": "30d98afbe53216d95d73adbbddcc937bf61b62bcb4ecd1bb30a291e4c27bd4a0"
+      },
+      "cleanup_readback": {
+        "freed_role_allocated_bytes": 43679744,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43679744,
+        "observed_freed_inodes": 914,
+        "retained_files_rehashed": 15,
+        "reviewed_processes": 190,
+        "status": "PASS_CUSTODY"
+      },
+      "processes": {
+        "install": {
+          "receipt": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct-install.process.json",
+            "bytes": 1175,
+            "sha256": "7c9b7a3c31c2281d3342474f876d803d1212dae283e69df568b7443c55bae4aa"
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct-install.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct-install.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct-install.time",
+            "bytes": 1401,
+            "sha256": "ef84831b0ee23435fcdad3f36d13c734338eba9b4c02129d5ddf4dfa7c9f92c4"
+          },
+          "rss_kib": 30296,
+          "scratch_bytes": 54554624,
+          "seconds": 0.619,
+          "free_last": {
+            "free": 5450956800,
+            "inodes": 5476754
+          }
+        },
+        "pytest": {
+          "receipt": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct.process.json",
+            "bytes": 874,
+            "sha256": "d60c9363361f3de259550f57b43d44b7f19659f65e4f08b083a3b4389c341c96"
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct.stdout",
+            "bytes": 98,
+            "sha256": "e1e71eb0e3cd8721b67d163689daf005ce81017cd03e5b7382a3760fcff7da3b"
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "path": ".maturin/convergence-acceptance/attempt-170/direct.time",
+            "bytes": 1167,
+            "sha256": "f61eb3c9c21199680b6844b4824bf429a3c360423065a14fddd69ac026dd5ccf"
+          },
+          "rss_kib": 215464,
+          "scratch_bytes": 43683840,
+          "seconds": 4.066,
+          "free_last": {
+            "free": 5492822016,
+            "inodes": 5477511
+          }
+        }
+      }
+    },
+    "rebuilt": {
+      "status": "PASS_SCOPED",
+      "installed_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "b42772bc8f61a92a01ad6616fe0c02a6a0adbb44be4ff4f0b04fa028546d9b4a"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "exact_passed_ids": [
+        "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder",
+        "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-170/rebuilt.xml",
+        "bytes": 550,
+        "sha256": "eed42e43c44bc05ba24570d83c47f1ca0ccb21e46eeebe8d333f0c515ac5e36c"
+      },
+      "origins": {
+        "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-origins.json",
+        "bytes": 750,
+        "sha256": "fbf6592c4d6e819428776bbc3cfb8c187f6d0b0afc17587bc96a02edb10f7bfd"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-cleanup.json",
+        "bytes": 300,
+        "sha256": "d0f13d3c2c08320359b1aefa3a667da57075c55a5f7bd6f32d91e1b621f3b485"
+      },
+      "cleanup_readback": {
+        "freed_role_allocated_bytes": 43679744,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43679744,
+        "observed_freed_inodes": 914,
+        "retained_files_rehashed": 26,
+        "reviewed_processes": 190,
+        "status": "PASS_CUSTODY"
+      },
+      "processes": {
+        "install": {
+          "receipt": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-install.process.json",
+            "bytes": 1184,
+            "sha256": "7b0c42bd46ec271f1fae15967f5635e27b8c656399a3edc445df3eaf039cd6de"
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-install.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-install.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt-install.time",
+            "bytes": 1409,
+            "sha256": "4890864de9be1b475fd765fa24c75e3066e617bac8c74cfb97d8adaf637e37bf"
+          },
+          "rss_kib": 31508,
+          "scratch_bytes": 86515712,
+          "seconds": 0.614,
+          "free_last": {
+            "free": 5451280384,
+            "inodes": 5476773
+          }
+        },
+        "pytest": {
+          "receipt": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt.process.json",
+            "bytes": 878,
+            "sha256": "568698e134aab4b1dd763b9367bb458405b8730c72bdacce95c06007bcee0d48"
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt.stdout",
+            "bytes": 98,
+            "sha256": "a19de940ee1161f7b864e19072a57cfe4e83c15e9f50ca486c06e286dff9165b"
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "path": ".maturin/convergence-acceptance/attempt-170/rebuilt.time",
+            "bytes": 1170,
+            "sha256": "89a8f7168649cb7436cebdc57bd98b695e947f648dc1e179d9c07662e6584534"
+          },
+          "rss_kib": 214976,
+          "scratch_bytes": 43683840,
+          "seconds": 4.112,
+          "free_last": {
+            "free": 5492408320,
+            "inodes": 5477500
+          }
+        }
+      }
+    }
+  },
+  "observations": {
+    "Q121_common_lattice_preflight": {
+      "clause_pointers": {
+        "T03": "/rows/2/fields/1",
+        "E121-03": "/rows/144/fields/2"
+      },
+      "oracle": {
+        "path": "tests/q12116/test_public_clause_inputs.py",
+        "bytes": 3309,
+        "sha256": "0bdb36ed3943f07425aa994a8b28643de6874b1fe1196fdb35b2ca9035a0ade2"
+      },
+      "fixture": {
+        "path": "tests/q12116/public_clause_fixtures.py",
+        "bytes": 5797,
+        "sha256": "86d24ce35572958bf71a4605131fce636619ec83ac60aafb62b3d08943d3f5e7"
+      },
+      "per_leg_steps": [
+        "0.06",
+        "0.10"
+      ],
+      "capacity": "0.50",
+      "common_and_feasible": "0.30",
+      "residual": "0.20",
+      "counts": [
+        5,
+        3
+      ],
+      "sequential_floor": "0.40",
+      "guard": "ValueError from exact grid helper",
+      "scope": "Pure numeric preflight; fixture prohibits the public financial runner. Installed process loads native for the separate modeled case. No native rejection claim for the numeric helper."
+    },
+    "Q121_OMA_modeled_parent_reserve": {
+      "clause_pointers": {
+        "T39": "/rows/38/fields/1",
+        "E121-36": "/rows/177/fields/2"
+      },
+      "oracle": {
+        "path": "tests/q12116/test_oma_parent_lot_budget.py",
+        "bytes": 2185,
+        "sha256": "100f756a04aa38846d5daa782276d803c2c6ce8c22e4df6d3a5ef894b0f1b7ce"
+      },
+      "fixture": {
+        "path": "tests/algorithms_q12110/test_q12110_public.py",
+        "bytes": 30486,
+        "sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef"
+      },
+      "route": "Same public endpoint simulate financial-request helper for independent prefix and suffix per role.",
+      "prefix": {
+        "as_of_ns": 8,
+        "parent_target_lots": 100,
+        "actual_filled_lots": 40,
+        "actual_pending_lots": 30,
+        "actual_unreleased_lots": 30,
+        "available_quote_counts": 13000,
+        "reserved_quote_counts": 3000,
+        "first_child_order_id": 100,
+        "first_child_demand_lots": 70,
+        "cancel_requested_ns": 7
+      },
+      "suffix": {
+        "fills": [
+          [
+            3,
+            100,
+            40
+          ],
+          [
+            10,
+            100,
+            30
+          ],
+          [
+            19,
+            101,
+            20
+          ]
+        ],
+        "fill_fields": [
+          "economic_at_ns",
+          "order_id",
+          "lots"
+        ],
+        "late_old_child_fill_at_ns": 10,
+        "cancel_effective_cannot_precede_ns": 12,
+        "replacement_not_before_ns": 12,
+        "replacement_demand_lots": 30,
+        "terminal_filled_lots": 90,
+        "terminal_unfilled_lots": 10,
+        "quote_counts": 11000,
+        "base_counts": 90
+      },
+      "scope": "Visible modeled slicing and parent reserve reconciliation on these two prefixes. Hidden reserve, venue atomic execution, broader lifecycle convergence and observed data keep separate applicability."
+    }
+  },
+  "resources": {
+    "limits": {
+      "free_bytes": 5368709120,
+      "free_inodes": 10000,
+      "pytest_role_seconds": 65,
+      "retained_bytes": 1048576,
+      "role_seconds": 90,
+      "rss_kib": 524288,
+      "scratch_bytes": 134217728,
+      "seconds": 180
+    },
+    "serialized_workers": 1,
+    "entry_capacity": {
+      "free": 5536710656,
+      "inodes": 5478425
+    },
+    "projected_padded_site_bytes": 43429888,
+    "measured_owner_wall_seconds": 12.394,
+    "peak_rss_kib": 215464,
+    "peak_allocated_scratch_bytes": 86515712,
+    "retained_allocated_bytes": 110592
+  },
+  "cleanup": {
+    "status": "PASS_CUSTODY",
+    "outstanding_scratch_roots": 0,
+    "observed_recovered_bytes": 87359488,
+    "observed_recovered_inodes": 1828
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-170/ADMISSION.md",
+      "bytes": 1329,
+      "sha256": "2aed4833d8b5371116e3cc89cf7db18d6ceabb0326b9d333774428563f885bf6"
+    },
+    "entry.json": {
+      "path": ".maturin/convergence-acceptance/attempt-170/entry.json",
+      "bytes": 11084,
+      "sha256": "bbae2d8babcd0e628665d30cdf1ebebcab458ca2c60572e1b4c0f573b6eb7c97"
+    },
+    "execution.json": {
+      "path": ".maturin/convergence-acceptance/attempt-170/execution.json",
+      "bytes": 2807,
+      "sha256": "20b4a687940247c4247618f3a90ff0c27fce6fad38334e892968fff49da367a3"
+    },
+    "selectors.json": {
+      "path": ".maturin/convergence-acceptance/attempt-170/selectors.json",
+      "bytes": 330,
+      "sha256": "9450de2f3d020bbd55fc1b7d29ad36d8bed436a77aac2b314ed31d63b3ae8ac1"
+    },
+    "run.py": {
+      "path": ".maturin/convergence-acceptance/attempt-170/run.py",
+      "bytes": 16373,
+      "sha256": "dac9bcfffa36fc00e60f90ab8ea940e5985344e7aaf7e484bce1d015cc0a519f"
+    },
+    "worker.py": {
+      "path": ".maturin/convergence-acceptance/attempt-170/worker.py",
+      "bytes": 2179,
+      "sha256": "dce518bcf81e75a176e0d13ae6a58a5fb0a6bc5ebe9daa22c81fa880a3761786"
+    }
+  },
+  "whole_requirement_pass": false,
+  "new_builds": 0,
+  "new_data": 0,
+  "optimizer_calls": 0,
+  "benchmark_calls": 0,
+  "hosted_ci": 0,
+  "release": false
+}

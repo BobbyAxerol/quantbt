@@ -2414,3 +2414,28 @@ applicable A–D closure and a separately approved exact SHA/tree.
 [Q121](q121-16/convergence-b6-q121-issue-clause-join.json) ·
 [OMA](oma/convergence-b6-final-scope-review.json) ·
 [RI](ri/convergence-b6-a166-signoff-successor.json)
+
+
+### A170–A172 · Bounded clause tests, RI partition and local handoff
+
+Both A151 wheels passed the registered common-lattice helper and
+parent-reserve controls in A170. The former refuses the 0.40
+sequential rounding before execution. The latter retains the 3,000
+reserve and the late-fill and replacement facts through 90 filled
+and 10 terminal unfilled lots. A170 cleanup recovered 87,359,488
+bytes and 1,828 inodes. [A170](q121-16/convergence-a170-lattice-parent-reserve-a151.json)
+
+A171 passed the 130 exact source-only archive IDs with a fresh
+isolated source process and zero native imports. It reconciles the
+501-ID installed roster per role, including four A152 checks affected
+by A151 ingress changes and 497 predecessor observations within
+their named paths. A171 cleanup recovered 3,235,840 bytes and 856
+inodes. [A171](ri/convergence-a171-rerun-partition.json)
+
+A172 records the internal OMA modeled review, revalidates 277 evidence
+references and binds both workflow matrices and retained artifact
+metadata. The exact approval target remains pending A–D closure.
+RI INT-02 has zero of four admitted source dispositions and other
+applicable owner requirements remain tracked. Gate E and release
+require their respective decisions.
+[A172 dossier](convergence-a172-pre-ci-dossier.json)

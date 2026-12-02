@@ -78540,3 +78540,30 @@ Gate E chờ các quyết định và exit A–D còn áp dụng.
 [OMA](../docs/upgrades/oma/convergence-b6-final-scope-review.json) ·
 [RI](../docs/upgrades/ri/convergence-b6-a166-signoff-successor.json) ·
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a168a169)
+
+#### D · A170–A172 · Chốt ca lưới, reserve và phân vùng RI
+
+Tại `afc59e3` / tree `7579923`, A170 đạt hai ca mỗi wheel
+A151. Giữ đúng oracle T03/E121-03 trước execution và
+reserve/late fill T39/E121-36 trên lệnh cha mô phỏng. Hai
+cleanup thu hồi 87.359.488 byte và 1.828 inode.
+[A170](../docs/upgrades/q121-16/convergence-a170-lattice-parent-reserve-a151.json)
+
+A171 chạy lại 130 ID archive bằng source, namespace cô lập
+và zero native import. Rà đủ 501 ID installed mỗi role. Ghi
+bốn ca delta A152 trên A151 và 497 ca theo route A090.
+Giữ 517 tệp fixture và lỗi chỉ mục ban đầu. Cleanup thu hồi
+3.235.840 byte và 856 inode. Scope Original và RI-F theo
+quyền hiện có, zero lượt đọc.
+[A171](../docs/upgrades/ri/convergence-a171-rerun-partition.json)
+
+A172 ghim artefact, nguồn, review OMA B4 và cổng checkout
+local cho hai workflow, trên checkpoint được rà. Dossier
+có 277 tham chiếu kiểm hash, giữ original tuple của từng
+receipt và bảy vị trí nhận kết quả CI RI. Guard đạt một
+ca exact và bốn đối chứng bị từ chối. A172 giữ ngân sách
+60 giây, 256 MiB RSS, 512 KiB evidence và không có scratch.
+INT-02 còn 0/4 hồ sơ hợp lệ. Các exit A–D còn áp dụng và
+phê duyệt exact SHA/tree vẫn là điều kiện trước CI.
+[A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a170a172)
