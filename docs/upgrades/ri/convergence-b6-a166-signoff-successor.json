@@ -1,0 +1,1220 @@
+{
+  "schema": "quantbt.ri.convergence-b6-a166-applied-gates-successor.v1",
+  "status": "SCOPED_A166_A168_A169_COMPONENTS_ATTACHED_MANDATORY_AUTHORITY_OPEN",
+  "review_primary_checkout": {
+    "commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+    "tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a"
+  },
+  "current_runtime": {
+    "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "indexes": {
+    "previous_b6": {
+      "path": "docs/upgrades/ri/convergence-b6-applied-gates.json",
+      "sha256": "8a4bc20b20911493e41027a21bd566dbbe19217e0e334e99738ad789294f0750"
+    },
+    "step58": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+      "sha256": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d"
+    },
+    "guide": {
+      "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "coverage_matrix": {
+      "path": "docs/upgrades/ri/ri_coverage_matrix.json",
+      "sha256": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4"
+    },
+    "latest_b6_scope": {
+      "git_commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+      "path": "upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md",
+      "sha256": "0bb45180c1a800d78f40de74c4f740a5922b98a03c26f51e534c66cd7eec9cdc"
+    },
+    "a158": {
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3"
+    },
+    "int02": {
+      "path": "docs/upgrades/ri/convergence-int02-source-intake.json",
+      "sha256": "1b2bed6563625a2f10859ba4b5e4537fac1229b45ab71b4b25f685f3c2474902"
+    },
+    "a165": {
+      "path": "docs/upgrades/q121-16/convergence-a165-foreign-debt-a151.json",
+      "sha256": "6fb0918a28bbd61b57009a232ff0bd32a644c9a4547ee71e5f59fdc10db867f1"
+    },
+    "a166": {
+      "path": "docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json",
+      "sha256": "aaab74df8eefddf77b4d3155eb4bcc8aa63dc3461f9745afabe5342fbf3f695f"
+    },
+    "a163": {
+      "path": "docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json",
+      "sha256": "dfdf4aba85c43fad03ea8252feca4632f9d5221486834d3302c07fe732a0f4e7"
+    },
+    "a142": {
+      "path": "docs/upgrades/q121-16/convergence-a142-native-apf-funding.json",
+      "sha256": "6ba1293a4b4c64581eb78258ac63c19a5f327ff7a493cbb626048519fd39b26f"
+    },
+    "a168": {
+      "path": "docs/upgrades/q121-16/convergence-a168-public-clause-campaign-a151.json"
+    },
+    "a169_a113": {
+      "path": "docs/upgrades/convergence-a169-candidate-input-audit.json",
+      "pointer": "/cross_scope_a113"
+    }
+  },
+  "requirement_provenance": {
+    "matrix_pointer": "/requirements",
+    "hash_of_ordered_id_and_guide_line_tsv": "8d660188e6fb31f77266cc9f9bb7ab548131da7c887a736e484ec6a6f25d8116",
+    "verified_unique_exact_guide_ids": 216,
+    "edition_counts": {
+      "V1": 112,
+      "V1.1": 40,
+      "V1.2": 64
+    },
+    "v12_matrix_index_range_inclusive": [
+      152,
+      215
+    ],
+    "v12_guide_line_range_inclusive": [
+      2570,
+      2633
+    ],
+    "first_last_v12": [
+      "V12-01",
+      "V12-64"
+    ],
+    "inherited_scope_counts": {
+      "SCOPED": 210,
+      "NOT_ESTABLISHED": 6
+    },
+    "extra_checks_do_not_change_requirement_or_release_counts": true
+  },
+  "a166": {
+    "checkout_and_runtime": {
+      "checkout": "dcf490cc17bbef53452ce6e3ebb03f1510bd46cc",
+      "checkout_tree": "584044c45895b6f3d9674f3d48db7333b9da0cb7",
+      "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+      "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+    },
+    "artifact": {
+      "core_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+      "native": {
+        "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+        "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      },
+      "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+    },
+    "verified_equal_runtime_source_at_review_checkout": true,
+    "exact_cases_per_role": 119,
+    "four_boundary_checks": [
+      {
+        "selector": "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "kind": "APF_NATIVE_RECORDED_FUNDING",
+        "oracle": "Typed public fill-replay capture has terminal NAV 1000.2 at ns 30 and flat native position. Recorded evidence preserves terminal source identity; APF leaves financial reconciliation and policy rerun false.",
+        "related_requirements": [
+          "V12-01",
+          "V12-62",
+          "V12-63"
+        ],
+        "boundaries": [
+          "Recorded modeled account only",
+          "APF emits terminal NAV for this route",
+          "Historical A142 separately seals entitlement and funding amounts"
+        ],
+        "related_requirement_pointers": {
+          "V12-01": {
+            "pointer": "/requirements/152",
+            "guide_line": 2570
+          },
+          "V12-62": {
+            "pointer": "/requirements/213",
+            "guide_line": 2631
+          },
+          "V12-63": {
+            "pointer": "/requirements/214",
+            "guide_line": 2632
+          }
+        }
+      },
+      {
+        "selector": "tests/apf_q12114/test_native_replay.py::test_later_native_nav_cannot_be_backdated_with_an_unrelated_request",
+        "kind": "APF_NATIVE_REQUEST_IDENTITY_NEGATIVE",
+        "oracle": "APF publishes terminal NAV 1000.2 at the original as-of ns 30. Direct witness construction and rebinding the captured result to an unrelated earlier request both raise TypeError.",
+        "related_requirements": [
+          "V12-01",
+          "V12-08",
+          "V12-62"
+        ],
+        "boundaries": [
+          "Request/result capture identity",
+          "Source grant and broader ledger authority have separate evidence"
+        ],
+        "related_requirement_pointers": {
+          "V12-01": {
+            "pointer": "/requirements/152",
+            "guide_line": 2570
+          },
+          "V12-08": {
+            "pointer": "/requirements/159",
+            "guide_line": 2577
+          },
+          "V12-62": {
+            "pointer": "/requirements/213",
+            "guide_line": 2631
+          }
+        }
+      },
+      {
+        "selector": "tests/diagnostics/test_quick_flow_fx.py::test_deposit_withdrawal_and_fx_share_the_same_public_account[None-None]",
+        "kind": "QUICK_FLOW_FX_AND_TERMINAL",
+        "oracle": "Quick memory/directory and canonical reducer agree. Physical equity 187/229.5/0, reporting flows +62.5/-20.4/0 and monetary PnL 24.5/62.9/-229.5. Terminal simple return -1 and log null with reason. Dossier keeps analysis and zero producer replay.",
+        "related_requirements": [
+          "V12-03",
+          "V12-07",
+          "V12-10",
+          "V12-60"
+        ],
+        "boundaries": [
+          "Authored EUR→USD single-account reader fixture",
+          "Native FX/debt and actual signed grants use different sources"
+        ],
+        "related_requirement_pointers": {
+          "V12-03": {
+            "pointer": "/requirements/154",
+            "guide_line": 2572
+          },
+          "V12-07": {
+            "pointer": "/requirements/158",
+            "guide_line": 2576
+          },
+          "V12-10": {
+            "pointer": "/requirements/161",
+            "guide_line": 2579
+          },
+          "V12-60": {
+            "pointer": "/requirements/211",
+            "guide_line": 2629
+          }
+        }
+      },
+      {
+        "selector": "tests/diagnostics/test_quick_flow_fx.py::test_deposit_withdrawal_and_fx_share_the_same_public_account[late-FX_MISSING_OR_STALE]",
+        "kind": "QUICK_FLOW_FX_LATE_NEGATIVE",
+        "oracle": "Second-period late withdrawal fixing blocks normalized return and monetary PnL with FX_MISSING_OR_STALE while physical equity stays 229.5. Later invalid period stays unavailable. Memory/directory agree and execute zero financial replay.",
+        "related_requirements": [
+          "V12-03",
+          "V12-07",
+          "V12-60"
+        ],
+        "boundaries": [
+          "Authored FX availability control",
+          "No evidence for owner-signed actual account or native FX from this fixture"
+        ],
+        "related_requirement_pointers": {
+          "V12-03": {
+            "pointer": "/requirements/154",
+            "guide_line": 2572
+          },
+          "V12-07": {
+            "pointer": "/requirements/158",
+            "guide_line": 2576
+          },
+          "V12-60": {
+            "pointer": "/requirements/211",
+            "guide_line": 2629
+          }
+        }
+      }
+    ],
+    "role_receipts": {
+      "direct": {
+        "exact_junit_cases": 119,
+        "named_boundary_cases_passed": 4,
+        "failures_errors_skips": [
+          0,
+          0,
+          0
+        ],
+        "origin": {
+          "bytes": 747,
+          "path": ".maturin/convergence-acceptance/attempt-166/direct-origins.json",
+          "sha256": "3ab8da8bb52e07b40746c6664a462ea520e4e0d0c02c7c458e587eafb0aae8da"
+        },
+        "junit": {
+          "bytes": 20240,
+          "path": ".maturin/convergence-acceptance/attempt-166/direct.xml",
+          "sha256": "017e86efef668e668312e7940b0d44c116bbdb7524c6681ec99c95ce04c10edb"
+        },
+        "fixture_inventory": {
+          "bytes": 7850,
+          "path": ".maturin/convergence-acceptance/attempt-166/direct-fixture-members.json",
+          "sha256": "fef42fa4e77fc67ea079793059cbf47de4bbe29a544f6429972594d8f5151392"
+        },
+        "quick_fx_archive_members": [
+          "test_deposit_withdrawal_and_fx0/evidence/COMMITTED",
+          "test_deposit_withdrawal_and_fx0/evidence/cashflows.json",
+          "test_deposit_withdrawal_and_fx0/evidence/economic_path.json",
+          "test_deposit_withdrawal_and_fx0/evidence/fx.json",
+          "test_deposit_withdrawal_and_fx0/evidence/manifest.json",
+          "test_deposit_withdrawal_and_fx1/evidence/COMMITTED",
+          "test_deposit_withdrawal_and_fx1/evidence/cashflows.json",
+          "test_deposit_withdrawal_and_fx1/evidence/economic_path.json",
+          "test_deposit_withdrawal_and_fx1/evidence/fx.json",
+          "test_deposit_withdrawal_and_fx1/evidence/manifest.json"
+        ],
+        "cleanup": {
+          "bytes": 455,
+          "path": ".maturin/convergence-acceptance/attempt-166/direct-cleanup.json",
+          "sha256": "a1b943a918eb47e11cdb69e4128a285c0a7bbd0f2f530d89865b5fb65165d2b2"
+        }
+      },
+      "rebuilt": {
+        "exact_junit_cases": 119,
+        "named_boundary_cases_passed": 4,
+        "failures_errors_skips": [
+          0,
+          0,
+          0
+        ],
+        "origin": {
+          "bytes": 751,
+          "path": ".maturin/convergence-acceptance/attempt-166/rebuilt-origins.json",
+          "sha256": "0c18572a71d50f8722cac1eaa0faddebb4aeb7332162e8d1ac383584e3a00d36"
+        },
+        "junit": {
+          "bytes": 20240,
+          "path": ".maturin/convergence-acceptance/attempt-166/rebuilt.xml",
+          "sha256": "2a6d644d216f32682e72eb1da04436740e54d6d14dd479bb3a5cf34c55712095"
+        },
+        "fixture_inventory": {
+          "bytes": 7854,
+          "path": ".maturin/convergence-acceptance/attempt-166/rebuilt-fixture-members.json",
+          "sha256": "58ea662d467284eb6b91be5f261f57a3dc298f779489eb57ece4911b89449b0f"
+        },
+        "quick_fx_archive_members": [
+          "test_deposit_withdrawal_and_fx0/evidence/COMMITTED",
+          "test_deposit_withdrawal_and_fx0/evidence/cashflows.json",
+          "test_deposit_withdrawal_and_fx0/evidence/economic_path.json",
+          "test_deposit_withdrawal_and_fx0/evidence/fx.json",
+          "test_deposit_withdrawal_and_fx0/evidence/manifest.json",
+          "test_deposit_withdrawal_and_fx1/evidence/COMMITTED",
+          "test_deposit_withdrawal_and_fx1/evidence/cashflows.json",
+          "test_deposit_withdrawal_and_fx1/evidence/economic_path.json",
+          "test_deposit_withdrawal_and_fx1/evidence/fx.json",
+          "test_deposit_withdrawal_and_fx1/evidence/manifest.json"
+        ],
+        "cleanup": {
+          "bytes": 457,
+          "path": ".maturin/convergence-acceptance/attempt-166/rebuilt-cleanup.json",
+          "sha256": "8177a7b5ee0bd5301e8c47b3c250f9fc387a1aae4bb8fa155273eb4c6e9e33df"
+        }
+      }
+    },
+    "cross_scope_limits": [
+      "A163 retains same-account modeled Quick native-cash/membership archive provenance. A165 retains modeled native debt/FX producer lineage. A166 APF and Quick use separate inputs and windows.",
+      "Full same-account actual signed ledger/cash/FX and authorized complete membership/publication still require producer and custodian proof.",
+      "A166 reported 96,206,848 bytes and 2,122 inodes recovery jointly with A167. This successor performs a metadata check."
+    ]
+  },
+  "authority": {
+    "metadata_only": true,
+    "int02": "PENDING_AUTHORITY",
+    "registered_input_refs_rehashed": [
+      {
+        "path": "docs/upgrades/convergence-owner-evidence-join.json",
+        "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-full-closure-p02-originals.json",
+        "sha256": "480a336d303d6beb2a6753454c15641fea54ac79081da6eabd63fa51f07499d9"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+        "sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c"
+      },
+      {
+        "path": "docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md",
+        "sha256": "78b62312beab99c99f0a925d0c7435188309010be9ee6917d78a8b4375b502ff"
+      }
+    ],
+    "accepted_sources": 0,
+    "new_grants_or_signed_path_dispositions": 0,
+    "original_payload_reads": 0,
+    "ri_f_looks": 0,
+    "ri_f_outcomes": 0,
+    "v11_01_b4_status": "ADOPTED_READBACK_ONLY",
+    "int02_sources": {
+      "A01": {
+        "intake_pointer": "/sources/A01",
+        "a158_pointer": "/ri_int02/source_dispositions/A01",
+        "status": "NEEDS_REPRO",
+        "blocked_reason": "ORIGINAL_PREPARED_FEE_ALIAS_AND_SAME_FILL_NOT_ADMITTED",
+        "authority_received": false,
+        "custodians": [
+          "original prepared request and fill/account custodian"
+        ],
+        "oracle": "Reconcile notional 2000, one-way rate 4 bps and fee 0.8 on the matched original fill. Preserve the existing affected selection regression where applicable."
+      },
+      "A04": {
+        "intake_pointer": "/sources/A04",
+        "a158_pointer": "/ri_int02/source_dispositions/A04",
+        "status": "NEEDS_REPRO",
+        "blocked_reason": "ORIGINAL_CORRECTIVE_EXIT_AND_MATCHED_CLIENT_FEEDBACK_NOT_ADMITTED",
+        "authority_received": false,
+        "custodians": [
+          "original corrective-exit trace and historical account/venue custodian"
+        ],
+        "oracle": "Reconcile each actual lifecycle state and client-visible feedback to the intended corrective exit on the same trace."
+      },
+      "A06": {
+        "intake_pointer": "/sources/A06",
+        "a158_pointer": "/ri_int02/source_dispositions/A06",
+        "status": "NEEDS_REPRO",
+        "blocked_reason": "ORIGINAL_SHARED_DIRECT_PREPARED_ROUTE_AND_EXECUTION_FACTS_NOT_ADMITTED",
+        "authority_received": false,
+        "custodians": [
+          "original market data and route/config custodian"
+        ],
+        "oracle": "On the matched original inputs, reconcile resolution/fidelity, availability and execution clocks, funding, sizing and filled quantity across direct and prepared."
+      },
+      "Regime Lab": {
+        "intake_pointer": "/sources/Regime Lab",
+        "a158_pointer": "/ri_int02/source_dispositions/Regime Lab",
+        "status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE",
+        "blocked_reason": "REGISTERED_ARCHIVE_DIGESTS_WITHOUT_ADMITTED_LOCATOR_OR_GRANT",
+        "authority_received": false,
+        "custodians": [
+          "Regime Lab archive custodian"
+        ],
+        "oracle": "Verify the authorized L05 locator and exact SHA-256. If L07 is relied upon, verify its separate digest, allowed member and scope. Map exposed findings to the existing regressions by source and claim."
+      }
+    },
+    "int02_exit": "All four admitted current-grant/reproducer or accepted path-specific signed dispositions. A158 limited scope adoption excluded Original claims and left this gate open."
+  },
+  "original_only_dependencies": {
+    "RI:V11-16": {
+      "step58_rows": [
+        "05",
+        "09"
+      ],
+      "guide": {
+        "section": "12.2",
+        "line": 2197,
+        "matrix_pointer": "/requirements/127"
+      },
+      "retained_synthetic_receipt": {
+        "path": "docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json",
+        "sha256": "d4ac5748ee56831761d2e8e7e0b8c5ec536f1d9fe16a4c959209544c2c127007"
+      },
+      "retained_synthetic_literal": {
+        "continuous_extrema": "UNAVAILABLE",
+        "cutoffs": [
+          5,
+          8,
+          20,
+          21,
+          25
+        ],
+        "eligible_margin_pairs": [
+          [
+            200,
+            50
+          ],
+          [
+            400,
+            100
+          ],
+          [
+            200,
+            50
+          ]
+        ],
+        "lots": [
+          10,
+          20,
+          10,
+          10,
+          10
+        ],
+        "original_reads": 0,
+        "ri_f_looks": 0,
+        "stale_cutoffs": [
+          21,
+          25
+        ]
+      },
+      "fixed_fact_fallback": {
+        "path": "docs/upgrades/ri/convergence-v11-16-fixed-fact-and-risk-attachments.json",
+        "sha256": "cfb93d6b815e9b8a7b7c44a5a68c4c2a723dfdeb4ed3e96f4a09fb6b8d273910"
+      },
+      "actual_gate": "Same native physical account, venue, campaign, layer, order/fill and signed native IM/MM with provenance/freshness, actual 250 USD fill (0.25 lot under its own contract) and complete cutoff-24 actor frontier. RI-05, strategy/account, observer/custodian and Q121 verify source rights and exact clock. A113 continuous extrema unavailable.",
+      "retained_dependency_readback": "/a169_a113_direct_dependency_readback"
+    },
+    "RI:ALC-05": {
+      "step58_rows": [
+        "09",
+        "17",
+        "26"
+      ],
+      "guide": {
+        "section": "12.1",
+        "line": 1779,
+        "matrix_pointer": "/requirements/86"
+      },
+      "retained_synthetic_receipt": {
+        "path": "docs/upgrades/convergence-ri-oma-technical-attachments.json",
+        "sha256": "ea17b29dd9bd6d328f99f100a39d93811243f2f443a2f9bcc6cf111ea2f25b18",
+        "pointer": "/RI:ALC-05"
+      },
+      "retained_historical_literal": {
+        "caps": [
+          2,
+          1
+        ],
+        "origins_per_arm": 7,
+        "native_expiry": 23,
+        "actor_cutoff": 25,
+        "scheduled_receipt": 26,
+        "suffix_fills": 0
+      },
+      "actual_gate": "Matched Original slot pair with same capital, tape, horizon, costs and entitlement. All opportunity origins preserve deny/miss/expiry/partial and no early feedback or mid-trade boarding, including protective reduction. RI-09/10, Q121 and portfolio/resource owners need actual roster, clock and signed authority. Production RI-10 remains PLAN_ONLY.",
+      "current_local_scope": "/a168_synthetic_slot_delta"
+    }
+  },
+  "counts": {
+    "step58_rows": 29,
+    "final_release_signoffs_open": 29,
+    "e_dependency_rows": [
+      "01",
+      "11",
+      "12",
+      "19",
+      "27",
+      "28",
+      "29"
+    ],
+    "rows_with_a166_attachment": [
+      "04",
+      "09",
+      "10",
+      "11",
+      "12",
+      "19",
+      "20",
+      "21",
+      "28",
+      "29"
+    ],
+    "rows_with_a168_attachment": [
+      "09",
+      "17",
+      "26"
+    ],
+    "rows_with_a169_a113_attachment": [
+      "05",
+      "09"
+    ]
+  },
+  "rows": [
+    {
+      "id": "RI:SIGNOFF-01",
+      "guide_line": 3247,
+      "step58_pointer": "/delivery_checks/0",
+      "previous_ledger_pointer": "/rows/0",
+      "ad_classification": "MANDATORY_B6",
+      "ad_status": "LOCAL_COMPONENT_MET_FINAL_TUPLE_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Checkout SHA/tree, package source parity and installed native/core consumer logs."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/12 and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-02",
+      "guide_line": 3248,
+      "step58_pointer": "/delivery_checks/1",
+      "previous_ledger_pointer": "/rows/1",
+      "ad_classification": "MANDATORY_B6",
+      "ad_status": "BLOCKED_SOURCE_AUTHORITY",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/02, Q121 and archive custodians"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-03",
+      "guide_line": 3249,
+      "step58_pointer": "/delivery_checks/2",
+      "previous_ledger_pointer": "/rows/2",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_EXACT_JOIN_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03 and market data owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-04",
+      "guide_line": 3250,
+      "step58_pointer": "/delivery_checks/3",
+      "previous_ledger_pointer": "/rows/3",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+      "a166_scope_delta": "Positive/late EUR-to-USD flow and valuation under the same modeled Quick account.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04 and Q121 account/valuation"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-05",
+      "guide_line": 3251,
+      "step58_pointer": "/delivery_checks/4",
+      "previous_ledger_pointer": "/rows/4",
+      "ad_classification": "MANDATORY_B6_V11_16",
+      "ad_status": "BLOCKED_ORIGINAL_WITNESS",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05 and strategy/account owners"
+      },
+      "scoped_additions_after_a166": [
+        {
+          "pointer": "/a169_a113_direct_dependency_readback",
+          "scope": "Historical five-cutoff direct synthetic stream. No current installed run or authority change."
+        }
+      ]
+    },
+    {
+      "id": "RI:SIGNOFF-06",
+      "guide_line": 3252,
+      "step58_pointer": "/delivery_checks/5",
+      "previous_ledger_pointer": "/rows/5",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06 and WFO/Mode 5"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-07",
+      "guide_line": 3253,
+      "step58_pointer": "/delivery_checks/6",
+      "previous_ledger_pointer": "/rows/6",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07/08, QMS and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-08",
+      "guide_line": 3254,
+      "step58_pointer": "/delivery_checks/7",
+      "previous_ledger_pointer": "/rows/7",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_ROUTE_AND_WORKLOAD_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-08/12, WFO and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-09",
+      "guide_line": 3255,
+      "step58_pointer": "/delivery_checks/8",
+      "previous_ledger_pointer": "/rows/8",
+      "ad_classification": "MANDATORY_B6_ALC05_V11_16",
+      "ad_status": "BLOCKED_ORIGINAL_AND_SIGNED_AUTHORITY",
+      "a166_scope_delta": "APF modeled recorded native NAV and request-binding negative only; ALC-05, V11-16 and signed populations retain the Original blocker.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1"
+      ],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10, portfolio and Q121"
+      },
+      "scoped_additions_after_a166": [
+        {
+          "pointer": "/a168_synthetic_slot_delta",
+          "scope": "Two named synthetic slot tests on current A151 direct/rebuilt. Actual ALC-05 and cohort authority stay open."
+        },
+        {
+          "pointer": "/a169_a113_direct_dependency_readback",
+          "scope": "Historical five-cutoff direct synthetic stream. No current installed run or authority change."
+        }
+      ]
+    },
+    {
+      "id": "RI:SIGNOFF-10",
+      "guide_line": 3256,
+      "step58_pointer": "/delivery_checks/9",
+      "previous_ledger_pointer": "/rows/9",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_TRANSPORT_DELTA_OPEN",
+      "a166_scope_delta": "Quick memory/directory numeric parity and positive dossier readback. Headless chart and broader surfaces use separate receipts.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11 and presentation owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-11",
+      "guide_line": 3257,
+      "step58_pointer": "/delivery_checks/10",
+      "previous_ledger_pointer": "/rows/10",
+      "ad_classification": "MANDATORY_B6",
+      "ad_status": "LOCAL_COMPONENT_MET_APPLICABLE_EXIT_OPEN",
+      "a166_scope_delta": "All four exact affected current installed package cases passed on both roles. Exact final tuple, wider regressions and rollback retain the base actions.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1",
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Native/Rust/ABI and clean-consumer artifacts; attach only executed restore/performance cases."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12, Q121 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-12",
+      "guide_line": 3258,
+      "step58_pointer": "/delivery_checks/11",
+      "previous_ledger_pointer": "/rows/11",
+      "ad_classification": "MANDATORY_B6",
+      "ad_status": "BLOCKED_ON_APPLIED_AD_AND_AUTHORITY",
+      "a166_scope_delta": "Retain four admitted technical controls in the independent final review packet. Mandatory source and producer gates persist.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1",
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Both approved workflow runs, six job/CPython receipts and artifact review for exact SHA/tree."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12 and release owner"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-13",
+      "guide_line": 3262,
+      "step58_pointer": "/delivery_checks/12",
+      "previous_ledger_pointer": "/rows/12",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04/05 and original account owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-14",
+      "guide_line": 3263,
+      "step58_pointer": "/delivery_checks/13",
+      "previous_ledger_pointer": "/rows/13",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "BLOCKED_ORIGINAL_PILOT_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05/11 and strategy owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-15",
+      "guide_line": 3264,
+      "step58_pointer": "/delivery_checks/14",
+      "previous_ledger_pointer": "/rows/14",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "BLOCKED_ELIGIBLE_BANK_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06/07 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-16",
+      "guide_line": 3265,
+      "step58_pointer": "/delivery_checks/15",
+      "previous_ledger_pointer": "/rows/15",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "BLOCKED_MATCHED_ACTUAL_POLICY_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07/08 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-17",
+      "guide_line": 3266,
+      "step58_pointer": "/delivery_checks/16",
+      "previous_ledger_pointer": "/rows/16",
+      "ad_classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+      "ad_status": "BLOCKED_ACTUAL_COHORT_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10 and portfolio owners"
+      },
+      "scoped_additions_after_a166": [
+        {
+          "pointer": "/a168_synthetic_slot_delta",
+          "scope": "Two named synthetic slot tests on current A151 direct/rebuilt. Actual ALC-05 and cohort authority stay open."
+        }
+      ]
+    },
+    {
+      "id": "RI:SIGNOFF-18",
+      "guide_line": 3267,
+      "step58_pointer": "/delivery_checks/17",
+      "previous_ledger_pointer": "/rows/17",
+      "ad_classification": "PROFILE_CONDITIONAL_SCIENTIFIC_USABILITY",
+      "ad_status": "BLOCKED_AUTHENTICATED_REVIEW_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11, strategy owners and independent reviewer"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-19",
+      "guide_line": 3273,
+      "step58_pointer": "/delivery_checks/18",
+      "previous_ledger_pointer": "/rows/18",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+      "a166_scope_delta": "Typed native capture->APF terminal NAV and Quick canonical flow normalization on independent admissible fixtures.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1",
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Canonical producer, typed consumer/case roster and clean installed artifact receipt."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-01/02/04/12 and Q121"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-20",
+      "guide_line": 3274,
+      "step58_pointer": "/delivery_checks/19",
+      "previous_ledger_pointer": "/rows/19",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_ACTUAL_ARCHIVE_AUTHORITY_OPEN",
+      "a166_scope_delta": "Quick archive directory readback and late-FX parity for exact synthetic inputs. No expansion to grant revalidation or actual archive authority.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03/09/12 and dossier owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-21",
+      "guide_line": 3275,
+      "step58_pointer": "/delivery_checks/20",
+      "previous_ledger_pointer": "/rows/20",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "SCOPED_LOCAL_ACCOUNT_PROFILE_OPEN",
+      "a166_scope_delta": "Terminal simple -1/log unavailable, missing late-FX return and preserved physical equity in the modeled reporting flow.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-04 and Q121 account owner"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-22",
+      "guide_line": 3276,
+      "step58_pointer": "/delivery_checks/21",
+      "previous_ledger_pointer": "/rows/21",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "BLOCKED_ESTIMATOR_SCOPE_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-06/07 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-23",
+      "guide_line": 3277,
+      "step58_pointer": "/delivery_checks/22",
+      "previous_ledger_pointer": "/rows/22",
+      "ad_classification": "PROTECTED_RI_F",
+      "ad_status": "ZERO_LOOKS_ZERO_OUTCOMES",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11, access and data owners, operator and independent reviewer"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-24",
+      "guide_line": 3278,
+      "step58_pointer": "/delivery_checks/23",
+      "previous_ledger_pointer": "/rows/23",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_ORIGINAL_LIFECYCLE_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-05/11 and Q121 evidence owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-25",
+      "guide_line": 3279,
+      "step58_pointer": "/delivery_checks/24",
+      "previous_ledger_pointer": "/rows/24",
+      "ad_classification": "PROFILE_CONDITIONAL",
+      "ad_status": "BLOCKED_ACTUAL_SCENARIO_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-07 and portfolio risk owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-26",
+      "guide_line": 3280,
+      "step58_pointer": "/delivery_checks/25",
+      "previous_ledger_pointer": "/rows/25",
+      "ad_classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+      "ad_status": "BLOCKED_ORIGINAL_DISPLACEMENT_IF_CLAIMED",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "attach": null
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-09/10, portfolio and Q121"
+      },
+      "scoped_additions_after_a166": [
+        {
+          "pointer": "/a168_synthetic_slot_delta",
+          "scope": "Two named synthetic slot tests on current A151 direct/rebuilt. Actual ALC-05 and cohort authority stay open."
+        }
+      ]
+    },
+    {
+      "id": "RI:SIGNOFF-27",
+      "guide_line": 3281,
+      "step58_pointer": "/delivery_checks/26",
+      "previous_ledger_pointer": "/rows/26",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_PROVIDER_SCOPE_OPEN",
+      "a166_scope_delta": null,
+      "a166_case_pointers": [],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Provider test jobs/raw roster, archive, and exact checkout/artifact hashes."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-02/03/12 and WFO"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-28",
+      "guide_line": 3282,
+      "step58_pointer": "/delivery_checks/27",
+      "previous_ledger_pointer": "/rows/27",
+      "ad_classification": "RETAINED_PROFILE_CONTROLS",
+      "ad_status": "SCOPED_LOCAL_SLICE_AND_TRANSPORT_OPEN",
+      "a166_scope_delta": "APF recorded-fill and Quick flow slice increments. Separate Research and Forward slice evidence stays pinned.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1",
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Exact package/smoke and the slice/dossier cases actually included, with artifact hashes."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-11/12 and strategy owners"
+      }
+    },
+    {
+      "id": "RI:SIGNOFF-29",
+      "guide_line": 3283,
+      "step58_pointer": "/delivery_checks/28",
+      "previous_ledger_pointer": "/rows/28",
+      "ad_classification": "MANDATORY_B6",
+      "ad_status": "LOCAL_COMPONENT_MET_FINAL_TRACEABILITY_OPEN",
+      "a166_scope_delta": "Four exact V1.2-related installed subcontrols attach to the 216-ID dossier with finite scope and named oracle. The 64 declarations and historical dispositions remain intact.",
+      "a166_case_pointers": [
+        "/a166/four_boundary_checks/0",
+        "/a166/four_boundary_checks/1",
+        "/a166/four_boundary_checks/2",
+        "/a166/four_boundary_checks/3"
+      ],
+      "e": {
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "attach": "Both workflows and six jobs, per-job archive/hash and final review, rollback and release-dossier references."
+      },
+      "release": {
+        "status": "OPEN",
+        "responsible_owners": "RI-12, Q121, WFO and release owner"
+      }
+    }
+  ],
+  "a168_synthetic_slot_delta": {
+    "status": "PASS_SCOPED_TWO_CURRENT_INSTALLED_SLOT_CASES_PER_ROLE",
+    "source": {
+      "checkout": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+      "checkout_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+      "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+      "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+    },
+    "selector_manifest": {
+      "path": ".maturin/convergence-acceptance/attempt-168/selectors.json",
+      "sha256": "8f9adb093a58ef60e649840cf9da90bfa3963183fc4c6bf38ecf17f7fc2d0ba3",
+      "bytes": 805
+    },
+    "entry_receipt": {
+      "path": ".maturin/convergence-acceptance/attempt-168/entry.json",
+      "sha256": "ea8cc4f32ef92ca00c0a49580b8fbb24366592c1fc05c10782e3d7a227a8ecda",
+      "bytes": 15193
+    },
+    "execution_receipt": {
+      "path": ".maturin/convergence-acceptance/attempt-168/execution.json",
+      "sha256": "50fb44df367f8f07480f0da580e7c9768fa248843620c7d4e4432d2b8c9b7021",
+      "bytes": 2809
+    },
+    "historical_rebind_selector_ids": [
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission"
+    ],
+    "per_role": {
+      "direct": {
+        "pass_count_in_combined_role_suite": 6,
+        "ri_slot_pass_count": 2,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-168/direct.xml",
+          "sha256": "ba4235933d4eaf64bcd55d7a915bccf6da778350bf7f7c9c220d34b5a7e122a3",
+          "bytes": 1157
+        },
+        "origins": {
+          "path": ".maturin/convergence-acceptance/attempt-168/direct-origins.json",
+          "sha256": "13ef0deff411c1bcbbc3946b94d6f652314ef77f5551fe53b216e2d8596760d7",
+          "bytes": 746
+        },
+        "cleanup": {
+          "path": ".maturin/convergence-acceptance/attempt-168/direct-cleanup.json",
+          "sha256": "dae88194c41c5f95eea8a7fae471c2cf21521f138feb8b06b726b8a9140168cf",
+          "bytes": 300
+        },
+        "observed_freed_bytes": 43679744,
+        "observed_freed_inodes": 914
+      },
+      "rebuilt": {
+        "pass_count_in_combined_role_suite": 6,
+        "ri_slot_pass_count": 2,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-168/rebuilt.xml",
+          "sha256": "844c1b3c8ea7e460672dd43762e5a92202365b2fd64ef9a17f09fca3568a8e5e",
+          "bytes": 1157
+        },
+        "origins": {
+          "path": ".maturin/convergence-acceptance/attempt-168/rebuilt-origins.json",
+          "sha256": "3c1fd0951daa07dc989be45a2d4d5a860b3ffb8a6702a627df9668913b654afa",
+          "bytes": 750
+        },
+        "cleanup": {
+          "path": ".maturin/convergence-acceptance/attempt-168/rebuilt-cleanup.json",
+          "sha256": "59668f51fbbf18be78572cbfb2aeb4bfb99ffd639112ad6b8f4c817e32b4ebab",
+          "bytes": 300
+        },
+        "observed_freed_bytes": 43679744,
+        "observed_freed_inodes": 914
+      }
+    },
+    "scope": [
+      "The capped arm admits orders 1 and 2, fills 20 lots and denies orders 3–15. The uncapped arm admits order 3 as well and fills 30 lots.",
+      "Restored session preserves caller state, effective cancel ns 9, client receipt ns 12, blocked orders 30/31 and later eligible order 32.",
+      "Combining both roles is four test executions across two named RI cases. The broader combined lane ran six selectors per role.",
+      "Original matched slot pair, rights and independently authenticated resource/participant population retain the ALC-05 gate."
+    ]
+  },
+  "a169_a113_direct_dependency_readback": {
+    "status": "PREDECESSOR_EXECUTED_NAMED_DIRECT_DEPENDENCIES_MATCH",
+    "dependency_metadata": {
+      "bytes": 5906,
+      "path": ".maturin/convergence-acceptance/attempt-169b/a113-dependency-readback.json",
+      "sha256": "663003c9d380c173ab0d8c90397679f5a79cee582fae34a75b4689dc50529051"
+    },
+    "historical_role_count": 2,
+    "readback_source_records": 16,
+    "identical_consumer_source_paths": 8,
+    "identical_test_helpers": 4,
+    "identical_rust_tree": true,
+    "current_artifact_executions": 0,
+    "decision": "Keep the modeled direct stream evidence at A113, with no new A151 run requested for the same route under the current dependency seal.",
+    "scope": "Historical A090 modeled direct-stream predecessor scope with unchanged named dependencies. V11-16 Original, physical authority, complete frontier and wider paths retain their own gates."
+  },
+  "resolved_scoped_technical_candidates": [
+    {
+      "lane": "A115 exact slot pair current rebind",
+      "disposition": "QUALIFIED_SCOPED_A168_BOTH_ROLES",
+      "receipt": "/a168_synthetic_slot_delta"
+    },
+    {
+      "lane": "A113 bounded five-cutoff dependency readback",
+      "disposition": "RETAIN_PREDECESSOR_DIRECT_SCOPE_A169",
+      "receipt": "/a169_a113_direct_dependency_readback"
+    }
+  ]
+}

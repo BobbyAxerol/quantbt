@@ -430,6 +430,34 @@ và grant nguồn mới theo gate riêng của B6.
 > và commit local. Tiếp nhận hồ sơ từ đúng owner. Khi đạt đủ exit,
 > trình một gói duyệt CI riêng trên đúng SHA/tree.
 
+#### Tiến độ Goal B6 · A168–A169
+
+**Checkpoint được kiểm** `5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4`,
+tree `2e82b627eb75671dccdbf91f248c9bbd095deb5a`. Cặp A151/A090
+giữ nguồn thực thi và ELF đã ghim. Mọi biên nhận tiền nhiệm còn
+giữ đúng tuple. [Kiểm source, package và register](../docs/upgrades/convergence-a169-candidate-input-audit.json)
+
+| Phần | Tiến độ và exit còn mở |
+| --- | --- |
+| **Q121 · W04, W03/P3 và P2** | Gắn 45 selector W04 vào 105 ID A166, gồm #68–#72 và các hồi quy #30/#41, giữ 10 ID W03/P3 và bốn ID APF/RI riêng. A165 nhập phần P2 nợ và FX đúng fixture. Đối chiếu 19 follow-up, 179 nhóm tồn và ba cổng ACC-01/09/12 theo nguồn, oracle và phạm vi từng phần. Các mục chỉ có witness hoặc disposition một phần giữ trạng thái mở. [Sổ Q121](../docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json) |
+| **Q121/RI/OMA · A168** | 6/6 ca trên mỗi wheel A151. Hai ca sizing C01Q/E giữ phí và cash với multiplier khác nhau. C02 giữ một fill ở 3 ns, 1/5 lot mục tiêu và `DEADLINE_INCOMPLETE` với hạn 17 ns, thuộc T40. Hai ca slot mô phỏng kiểm cap admission, hủy có hiệu lực và report đến sau restore. Ca V2 native static kiểm ABI 0.5, đường typed session và các oracle hiện có. Giữ riêng lattice đã đăng ký, T39/E121-36, Original và điều kiện của mỗi claim. [Biên nhận A168](../docs/upgrades/q121-16/convergence-a168-public-clause-campaign-a151.json) |
+| **OMA · §19.4–19.5** | Ghi 27 mục checklist, 32 COR/SDK và 156 yêu cầu kế thừa theo ID và bằng chứng có thật. Giữ 23 ID trong 10 nhóm authority theo B4. A169 đọc độc lập A167 và tám valuation của A149B. A149B giữ attribution trên core `076a486` và source match ở các dependency trực tiếp. Gắn A168 ở hai hàng CLK-04/END-02. Review đủ scope trên ứng viên cuối vẫn là một exit A–D. [Sổ OMA](../docs/upgrades/oma/convergence-b6-final-scope-review.json) |
+| **RI · 29 hàng Step 58** | Kiểm đủ 216 ID, gồm 64 mục V1.2, và gắn bốn ca A166 funding/APF và Quick FX theo từng hàng. A168 bổ sung hai ca slot mô phỏng hiện hành. A113 giữ năm cutoff theo A090, với request, oracle và các dependency trực tiếp đã được đối chiếu. INT-02 vẫn `PENDING_AUTHORITY` với 0/4 hồ sơ. ALC-05/V11-16 và nguồn signed thực giữ điều kiện owner. Bảy phụ thuộc CI và 29 signoff phát hành theo sổ. [Sổ RI](../docs/upgrades/ri/convergence-b6-a166-signoff-successor.json) |
+
+A168 chạy một worker, hai role cài tuần tự. Hai cleanup thu hồi
+quan sát 87.359.488 byte và 1.828 inode. A169B kiểm lại 875 hash
+đầu vào, gồm 843 tệp package với cả wheel direct, sdist và wheel
+dựng lại. Cổng checkout local nhận đúng commit/event/tree
+và từ chối bốn đối chứng. A169 giữ hai lỗi trình kiểm về
+phân loại directory sdist và số mẫu NAV của ca zero-volume.
+Hai sửa đổi chỉ ở trình kiểm. Zero scratch của bước rà tĩnh.
+[Biên nhận A169](../docs/upgrades/convergence-a169-candidate-input-audit.json)
+
+Cổng E tiếp tục chờ đủ A–D. Tiếp nhận bốn hồ sơ RI đúng
+thẩm quyền, chốt từng witness còn áp dụng và review exact
+candidate trước khi trình gói CI riêng.
+[Hồ sơ RI:INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

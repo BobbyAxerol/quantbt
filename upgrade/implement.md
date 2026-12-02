@@ -78510,3 +78510,33 @@ Hai role chạy tuần tự. Cùng hai cleanup thu hồi 96.206.848 byte
 và 2.122 inode quan sát, gồm cả scratch A167 và tính một lần.
 Giữ nguyên runtime và đầu vào build. Tiếp tục đối chiếu
 per-clause, exact review và nhận hồ sơ bắt buộc trước Gate E.
+
+#### D · A168–A169 · Chốt bằng chứng theo clause và kiểm ứng viên
+
+Checkpoint `5d9f4b0`, tree `2e82b62`, runtime A151 và
+ELF A090. A168 đạt sáu ca mỗi wheel gồm sizing,
+TWAP, hai ca cap/cancel slot và native static V2 ABI 0.5.
+Giữ hai cảnh báo mô phỏng OHLCV mỗi role. Một worker tuần
+tự và hai cleanup đã xác minh. Thu hồi quan sát 87.359.488
+byte và 1.828 inode. Kết quả giữ đúng các fixture tổng hợp.
+[Biên nhận A168](../docs/upgrades/q121-16/convergence-a168-public-clause-campaign-a151.json)
+
+A169 đối chiếu 714 ID, 734 field Q121, ba source guide và
+review dấu niêm phong 875 đầu vào. Kiểm 843 package member
+giữa source, core direct, sdist và core dựng lại. ELF A090
+khớp từ wheel. Kiểm đúng SHA/tree theo hai workflow của
+Gate E ở local, gồm bốn đối chứng bị từ chối. Giữ hai lỗi
+trình kiểm và kết quả sửa trên đúng artifact. Không có scratch
+của kiểm tĩnh. Bằng chứng độc lập A167 được đối chiếu từ raw
+SDK. A149B và A113 giữ kết quả tiền nhiệm, clock và ghi chú
+dependency theo route.
+[Biên nhận A169](../docs/upgrades/convergence-a169-candidate-input-audit.json)
+
+Ba sổ kế nhiệm gắn issue/test, guide, owner, phạm vi claim
+và điều kiện chốt. INT-02 còn 0/4 nguồn đủ thẩm quyền,
+RI-F 0 looks và RI-10 production `PLAN_ONLY`.
+Gate E chờ các quyết định và exit A–D còn áp dụng.
+[Q121](../docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json) ·
+[OMA](../docs/upgrades/oma/convergence-b6-final-scope-review.json) ·
+[RI](../docs/upgrades/ri/convergence-b6-a166-signoff-successor.json) ·
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a168a169)

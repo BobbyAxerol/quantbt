@@ -1,0 +1,1602 @@
+{
+  "schema": "quantbt.q121.b6.successor.issue_clause_join.v1",
+  "status": "LOCAL_SCOPED_JOIN_REVIEWED; WHOLE_ACCEPTANCE_OPEN",
+  "review_entry_checkout": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+  "review_entry_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+  "artifact_runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+  "artifact_runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198",
+  "artifact": {
+    "core_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    },
+    "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+  },
+  "same_runtime_inputs_since_artifact_checked": [
+    "src",
+    "rust",
+    "contracts",
+    "pyproject.toml",
+    "MANIFEST.in"
+  ],
+  "sources": {
+    "issue_resolution_register.json": {
+      "path": "docs/upgrades/q121-16/issue_resolution_register.json",
+      "sha256": "b3087b49e64b345602d557ab37350a30ad0eda4d28baddfd320e33ec22a4fca2",
+      "bytes": 89973
+    },
+    "current_acceptance_integration.json": {
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+      "bytes": 2914723
+    },
+    "convergence-a166-issues-examples-a151.json": {
+      "path": "docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json",
+      "sha256": "aaab74df8eefddf77b4d3155eb4bcc8aa63dc3461f9745afabe5342fbf3f695f",
+      "bytes": 18813
+    },
+    "convergence-a165-foreign-debt-a151.json": {
+      "path": "docs/upgrades/q121-16/convergence-a165-foreign-debt-a151.json",
+      "sha256": "6fb0918a28bbd61b57009a232ff0bd32a644c9a4547ee71e5f59fdc10db867f1",
+      "bytes": 12232
+    },
+    "convergence-w04-w03-p3-final-applicability.json": {
+      "path": "docs/upgrades/q121-16/convergence-w04-w03-p3-final-applicability.json",
+      "sha256": "09fca8e88f911d3724beb2c3fa11a95fc12e2abcb318f6e0df2f6a7050f49557",
+      "bytes": 26022
+    },
+    "convergence-w04-w03-p3-a116-receipt.json": {
+      "path": "docs/upgrades/q121-16/convergence-w04-w03-p3-a116-receipt.json",
+      "sha256": "c75a200f49a737a3d2908358152482f041280f98f1edeb251952a1bcc00891f2",
+      "bytes": 2810
+    },
+    "convergence-acc01-manifest-binding-receipt.json": {
+      "path": "docs/upgrades/q121-16/convergence-acc01-manifest-binding-receipt.json",
+      "sha256": "8487778bd51c2a0ab022d80d671d40ffd46b14db1b825c3c49cf531338df86e3",
+      "bytes": 8043
+    },
+    "convergence-19-behavioral-followups-status.json": {
+      "path": "docs/upgrades/q121-16/convergence-19-behavioral-followups-status.json",
+      "sha256": "d836184da648f5dd0a382f811ddbbe90ef5f301a71e85cae1ac6bdd57fba972c",
+      "bytes": 29172
+    },
+    "convergence-r07-resource-dispositions.json": {
+      "path": "docs/upgrades/q121-16/convergence-r07-resource-dispositions.json",
+      "sha256": "663308509863caec316962e471bdab568cfe732d9effb6e6a4a0d73ef224931b",
+      "bytes": 17899
+    },
+    "convergence-a118-a124-field-attachments.json": {
+      "path": "docs/upgrades/q121-16/convergence-a118-a124-field-attachments.json",
+      "sha256": "b16285de28c632ba354a75128f31b8dc76def795cf473d1c737630c8c57a1b2c",
+      "bytes": 18363
+    },
+    "convergence-a127-a135-field-attachments.json": {
+      "path": "docs/upgrades/q121-16/convergence-a127-a135-field-attachments.json",
+      "sha256": "1c875e84aeaba495f009883a034f028a86f7ea7f78b54114e671ce2e21b96d1b",
+      "bytes": 6751
+    },
+    "CONVERGENCE_B6_APPLICABILITY.md": {
+      "path": "docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md",
+      "sha256": "0ac66dfd02b50025c8a1d4fec08fd509b65f6a4c41be726a294dd8ca46fc5c4b",
+      "bytes": 13556
+    },
+    "CONVERGENCE_PRE_CI_Q121_REVIEW.md": {
+      "path": "docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md",
+      "sha256": "076a180b01686fc4a38798fa8677cc00cc3b2fba734f289578325a0cacb78a8d",
+      "bytes": 15797
+    },
+    "FINAL_WORK_AND_OWNER_RECONCILIATION.md": {
+      "path": "docs/upgrades/q121-16/FINAL_WORK_AND_OWNER_RECONCILIATION.md",
+      "sha256": "be33806f92195cb730f0d044af05e5a9b8d3c7538e255e6c3e9dfa2b198b8390",
+      "bytes": 5084
+    },
+    "convergence-a143-mode4-producer.json": {
+      "path": "docs/upgrades/q121-16/convergence-a143-mode4-producer.json",
+      "sha256": "bbcb4a57499672de49a89a3ca6f185c4d5b59389670acd3cfe3c7feb2f94ef4b",
+      "bytes": 2720
+    },
+    "convergence-a160-paid-expiry-readback.json": {
+      "path": "docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json",
+      "sha256": "d6f7de65a950f9528d4b720f70221f07fa201c1827cd17d655091067c2838899",
+      "bytes": 15602
+    },
+    "convergence-a152-retirement-delta.json": {
+      "path": "docs/upgrades/convergence-a152-retirement-delta.json",
+      "sha256": "7daf1ea538891f8d807a4416f724b381a15329079e3b1b033e0640dfa77e611b",
+      "bytes": 5356
+    },
+    "convergence-a153-v3-roster.json": {
+      "path": "docs/upgrades/convergence-a153-v3-roster.json",
+      "sha256": "ccb673a7889db242d963f62257228a3e6122e2b86754bceca09106ea05dbbd9c",
+      "bytes": 21182
+    },
+    "convergence-a156-acc09-sdk15-installed.json": {
+      "path": "docs/upgrades/convergence-a156-acc09-sdk15-installed.json",
+      "sha256": "b72d96d92c6771cefe36a36f59685ee9b692930cdd6891fc3a4b9d06e2885fec",
+      "bytes": 12915
+    },
+    "convergence-a158-owner-scope-dispositions.json": {
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3",
+      "bytes": 7828
+    },
+    "ri/convergence-a155-v11-01-installed-readback.json": {
+      "path": "docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json",
+      "sha256": "7476bc7d0293b0dfabe6deb6132a7708a9524265f8080443e864fff62028b6d4",
+      "bytes": 11481
+    },
+    "oma/convergence-a164-modeled-policy-coarse-sdk.json": {
+      "path": "docs/upgrades/oma/convergence-a164-modeled-policy-coarse-sdk.json",
+      "sha256": "b9b50c1da502c92c060a5535545eb26a291358add7eb698837c8bc7b32d299c4",
+      "bytes": 13113
+    },
+    "convergence-a163-p1-quick-installed.json": {
+      "path": "docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json",
+      "sha256": "dfdf4aba85c43fad03ea8252feca4632f9d5221486834d3302c07fe732a0f4e7",
+      "bytes": 15047
+    }
+  },
+  "historical_a116_archive": {
+    "path": ".maturin/convergence-acceptance/attempt-116/raw-evidence.tar.xz",
+    "sha256": "1681f64f039033e6852dcfb771c4572a5230930665b5b6f796e77167332ac4b0",
+    "bytes": 17116
+  },
+  "a166_role_raw": {
+    "direct": {
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-166/direct.xml",
+        "sha256": "017e86efef668e668312e7940b0d44c116bbdb7524c6681ec99c95ce04c10edb",
+        "bytes": 20240
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-166/direct-cleanup.json",
+        "sha256": "a1b943a918eb47e11cdb69e4128a285c0a7bbd0f2f530d89865b5fb65165d2b2",
+        "bytes": 455
+      },
+      "verified_successful_ids": 119
+    },
+    "rebuilt": {
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-166/rebuilt.xml",
+        "sha256": "2a6d644d216f32682e72eb1da04436740e54d6d14dd479bb3a5cf34c55712095",
+        "bytes": 20240
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-166/rebuilt-cleanup.json",
+        "sha256": "8177a7b5ee0bd5301e8c47b3c250f9fc387a1aae4bb8fa155273eb4c6e9e33df",
+        "bytes": 457
+      },
+      "verified_successful_ids": 119
+    }
+  },
+  "W04": {
+    "issue_count": 8,
+    "register_test_pointer_count": 45,
+    "distinct_exact_cases_per_role": 105,
+    "successful_checks_across_roles": 210,
+    "issues": [
+      {
+        "id": "ISS68",
+        "issue_number": 68,
+        "register_pointer": "/issues/0",
+        "original_disposition": "RETAINED_DECLARED_CONTRACT_FIX; FINAL_PAIR_PENDING",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/0/expected_actual",
+        "first_divergence_pointer": "/issues/0/first_divergence",
+        "route_pointer": "/issues/0/actual_public_routes",
+        "scope_review": "Declared package/capability rejection, modeled native versus reference numerics, and causality guards apply to the authored routes. The separate A166 recorded-fill APF witness is joined under APF/FX. Edited forecast and DailyEquivalence inputs remain conditional.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/0/test_nodes/0",
+            "selector": "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding",
+            "a166_exact_ids_both_roles": [
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates0-native_event]",
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates0-native_vectorized]",
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates1-native_event]",
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates1-native_vectorized]",
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates2-native_event]",
+              "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding[rates2-native_vectorized]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/0/test_nodes/1",
+            "selector": "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks",
+            "a166_exact_ids_both_roles": [
+              "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[RENAMED-PERP-h]",
+              "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[RENAMED-PERP-min]",
+              "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[UNRELATED-INSTRUMENT-h]",
+              "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks[UNRELATED-INSTRUMENT-min]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/0/test_nodes/2",
+            "selector": "tests/test_q12105_funding_clock.py::test_public_exact_events_use_actual_quantized_carried_quantity_before_rebalance",
+            "a166_exact_ids_both_roles": [
+              "tests/test_q12105_funding_clock.py::test_public_exact_events_use_actual_quantized_carried_quantity_before_rebalance"
+            ]
+          },
+          {
+            "register_pointer": "/issues/0/test_nodes/3",
+            "selector": "tests/families_q12112/test_public_families.py::test_unknown_extra_funding_alias_is_not_dropped",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_public_families.py::test_unknown_extra_funding_alias_is_not_dropped"
+            ]
+          },
+          {
+            "register_pointer": "/issues/0/test_nodes/4",
+            "selector": "tests/families_q12112/test_late_entitlement.py::test_public_spot_perp_entitlement_published_after_exit_uses_actual_past_two",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_late_entitlement.py::test_public_spot_perp_entitlement_published_after_exit_uses_actual_past_two"
+            ]
+          },
+          {
+            "register_pointer": "/issues/0/test_nodes/5",
+            "selector": "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding[audit]",
+              "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding[compact]",
+              "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding[score]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS69",
+        "issue_number": 69,
+        "register_pointer": "/issues/1",
+        "original_disposition": "LEGACY_PROXY_REJECTED; RETAINED_NATIVE_DEBT_CONFORMANCE; FINAL_PAIR_PENDING",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/1/expected_actual",
+        "first_divergence_pointer": "/issues/1/first_divergence",
+        "route_pointer": "/issues/1/actual_public_routes",
+        "scope_review": "The funded native paired-route witness and explicit legacy linear-proxy refusal are different assertions. Venue borrowing rights and observed debt remain outside this synthetic fixture.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/1/test_nodes/0",
+            "selector": "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[native_event]",
+              "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[native_vectorized]",
+              "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl[nautilus]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/1/test_nodes/1",
+            "selector": "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-audit]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-compact]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[basis_no_funding-score]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-audit]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-compact]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-score]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-audit]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-compact]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_negative-score]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-audit]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-compact]",
+              "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[financed_positive-score]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/1/test_nodes/2",
+            "selector": "tests/families_q12112/test_funding_calendar.py::test_w01_flat_market_inventory_does_not_erase_debt_before_repayment",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_funding_calendar.py::test_w01_flat_market_inventory_does_not_erase_debt_before_repayment"
+            ]
+          },
+          {
+            "register_pointer": "/issues/1/test_nodes/3",
+            "selector": "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[basis-<lambda>-991.8-4-None]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[calendar_spread-<lambda>-1007.0-4-None]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[european_options_hedge-<lambda>-999.8-2-options]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[funding-carry_round_trip-992.0-4-None]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[index_basket-partial_basket-149.2-2-None]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[receipt_debt_hedge-<lambda>-1045.846-5-None]",
+              "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner[spot_perp_cash_carry-<lambda>-988.0-4-None]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS70",
+        "issue_number": 70,
+        "register_pointer": "/issues/2",
+        "original_disposition": "RETAINED_PUBLIC_MODELED_EXECUTION; NOT_VENUE_ATOMIC; FINAL_PAIR_PENDING",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/2/expected_actual",
+        "first_divergence_pointer": "/issues/2/first_divergence",
+        "route_pointer": "/issues/2/actual_public_routes",
+        "scope_review": "Triangular and generic modeled portfolio routes exercise transfer/settlement guards, net currency outputs and the registered independent arithmetic. Atomic venue execution and all other route families remain unqualified.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/2/test_nodes/0",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-audit]",
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-compact]",
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[False-score]",
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-audit]",
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-compact]",
+              "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-score]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/2/test_nodes/1",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_independent_fraction_reference_preserves_fees_and_first_divergence"
+            ]
+          },
+          {
+            "register_pointer": "/issues/2/test_nodes/2",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust"
+            ]
+          },
+          {
+            "register_pointer": "/issues/2/test_nodes/3",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[0-base_quantity-110-0-200]",
+              "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[1-quote_notional-100-0-180]",
+              "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[2-native_per_lot-100-10-200]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/2/test_nodes/4",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_primary_fill_cannot_prefund_the_other_venue_instantly",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_primary_fill_cannot_prefund_the_other_venue_instantly"
+            ]
+          },
+          {
+            "register_pointer": "/issues/2/test_nodes/5",
+            "selector": "tests/families_q12112/test_triangle_venues.py::test_transfer_requires_actual_finality_and_received_full_balance",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_triangle_venues.py::test_transfer_requires_actual_finality_and_received_full_balance"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS71A",
+        "issue_number": 71,
+        "register_pointer": "/issues/3",
+        "original_disposition": "RETAINED_GENERIC_RECEIPT_CONFORMANCE; PRIVATE_REPORTER_NOT_REPRODUCED",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/3/expected_actual",
+        "first_divergence_pointer": "/issues/3/first_divergence",
+        "route_pointer": "/issues/3/actual_public_routes",
+        "scope_review": "Generic modeled receipt, rebase and share semantics including typed rejection remain named; the private reporter reproduction and external data rights remain open.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/3/test_nodes/0",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[18-8999000--200-999.9-0.0-share]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[21-7999000--200-1049.9-1.0-share]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[36-8998500--300-1045.85--0.08-share]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure[60-8998460--292-1045.846-0.0-share]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/3/test_nodes/1",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[share]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/3/test_nodes/2",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[share]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/3/test_nodes/3",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[audit-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[audit-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[audit-share]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[compact-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[compact-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[compact-share]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[score-distribution]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[score-rebase]",
+              "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics[score-share]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS71B",
+        "issue_number": 71,
+        "register_pointer": "/issues/4",
+        "original_disposition": "RETAINED_SCENARIO_CONFORMANCE; NO_UNIVERSAL_REALIZED_LIQUIDATION_FIX_CLAIM",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/4/expected_actual",
+        "first_divergence_pointer": "/issues/4/first_divergence",
+        "route_pointer": "/issues/4/actual_public_routes",
+        "scope_review": "RiskRequest scenario and the actual modeled position-close path retain separate oracles. The scenario carries fixed modeled assumptions; observed portfolio-margin and realized-liquidation generalization remain open.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/4/test_nodes/0",
+            "selector": "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock",
+            "a166_exact_ids_both_roles": [
+              "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock"
+            ]
+          },
+          {
+            "register_pointer": "/issues/4/test_nodes/1",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed[False]",
+              "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed[True]"
+            ]
+          },
+          {
+            "register_pointer": "/issues/4/test_nodes/2",
+            "selector": "tests/families_q12112/test_receipt_options.py::test_option_local_zero_delta_retains_nonzero_finite_shock_and_expiry_residual",
+            "a166_exact_ids_both_roles": [
+              "tests/families_q12112/test_receipt_options.py::test_option_local_zero_delta_retains_nonzero_finite_shock_and_expiry_residual"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS72",
+        "issue_number": 72,
+        "register_pointer": "/issues/5",
+        "original_disposition": "RETAINED_PUBLIC_APF_SOURCE_SCOPE_IMPLEMENTED; FINAL_PAIR_AND_OBSERVED_ARCHIVES_PENDING",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/5/expected_actual",
+        "first_divergence_pointer": "/issues/5/first_divergence",
+        "route_pointer": "/issues/5/actual_public_routes",
+        "scope_review": "APF literal scoring/normalization and synthetic public/account replay remain distinct. The issue intake is title-only; observed portfolio archives and client evidence require their own authority.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/5/test_nodes/0",
+            "selector": "tests/apf_q12114/test_dependence.py::test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_dependence.py::test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/1",
+            "selector": "tests/apf_q12114/test_research.py::test_mixture_uses_simple_returns_and_existing_metric_authority",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_research.py::test_mixture_uses_simple_returns_and_existing_metric_authority"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/2",
+            "selector": "tests/apf_q12114/test_research.py::test_cash_dilution_is_not_candidate_edge",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_research.py::test_cash_dilution_is_not_candidate_edge"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/3",
+            "selector": "tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/4",
+            "selector": "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/5",
+            "selector": "tests/apf_q12114/test_review_regressions.py::test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_review_regressions.py::test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/6",
+            "selector": "tests/apf_q12114/test_review_regressions.py::test_terminal_bankruptcy_only_blocks_logs_not_solvent_simple_portfolio",
+            "a166_exact_ids_both_roles": [
+              "tests/apf_q12114/test_review_regressions.py::test_terminal_bankruptcy_only_blocks_logs_not_solvent_simple_portfolio"
+            ]
+          },
+          {
+            "register_pointer": "/issues/5/test_nodes/7",
+            "selector": "tests/q12116/test_independent_returns.py::test_strictly_positive_nav_ratio_underflow_does_not_invent_bankruptcy",
+            "a166_exact_ids_both_roles": [
+              "tests/q12116/test_independent_returns.py::test_strictly_positive_nav_ratio_underflow_does_not_invent_bankruptcy"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS30",
+        "issue_number": 30,
+        "register_pointer": "/issues/6",
+        "original_disposition": "PRESERVE_CLOSED_SNAPSHOT; SELECTED_HISTORICAL_REGRESSION_EVIDENCE_ONLY",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/6/expected_actual",
+        "first_divergence_pointer": "/issues/6/first_divergence",
+        "route_pointer": "/issues/6/actual_public_routes",
+        "scope_review": "Six exact selected cases give current regression coverage. The Nautilus package transport uses an in-test receiver stub; this verifies dispatch payload only. Historical closed repository state is inherited as intake metadata.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/6/test_nodes/0",
+            "selector": "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_lifecycle_accepts_order_commands",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_lifecycle_accepts_order_commands"
+            ]
+          },
+          {
+            "register_pointer": "/issues/6/test_nodes/1",
+            "selector": "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_v2_converts_legacy_intents_to_lifecycle_place_commands",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_v2_converts_legacy_intents_to_lifecycle_place_commands"
+            ]
+          },
+          {
+            "register_pointer": "/issues/6/test_nodes/2",
+            "selector": "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_bracket_uses_parent_oco_lifecycle",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_bracket_uses_parent_oco_lifecycle"
+            ]
+          },
+          {
+            "register_pointer": "/issues/6/test_nodes/3",
+            "selector": "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_nautilus_accepts_order_commands_via_package_payload",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_nautilus_accepts_order_commands_via_package_payload"
+            ]
+          },
+          {
+            "register_pointer": "/issues/6/test_nodes/4",
+            "selector": "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_replace_cancels_old_slot_and_fills_replacement",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_replace_cancels_old_slot_and_fills_replacement"
+            ]
+          },
+          {
+            "register_pointer": "/issues/6/test_nodes/5",
+            "selector": "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_clips_to_existing_position_size",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_clips_to_existing_position_size"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISS41",
+        "issue_number": 41,
+        "register_pointer": "/issues/7",
+        "original_disposition": "PRESERVE_CLOSED_SNAPSHOT; HISTORICAL_SUBSET_AND_CURRENT_TEST_DEFINITIONS_NOT_BLANKET_PASS",
+        "github_action": "NONE",
+        "current_status": "PASS_SCOPED_A151_FOR_AUTHORED_SELECTED_CASES",
+        "independent_oracle_pointer": "/issues/7/expected_actual",
+        "first_divergence_pointer": "/issues/7/first_divergence",
+        "route_pointer": "/issues/7/actual_public_routes",
+        "scope_review": "Eight exact selected cases give current regression coverage of the registered paths. Formal comment body remains unavailable. Historical closed repository state is inherited as intake metadata.",
+        "selectors": [
+          {
+            "register_pointer": "/issues/7/test_nodes/0",
+            "selector": "tests/test_portfolio_account_review_fixes.py::test_opposite_side_execution_fees_match_actual_leg_prices",
+            "a166_exact_ids_both_roles": [
+              "tests/test_portfolio_account_review_fixes.py::test_opposite_side_execution_fees_match_actual_leg_prices"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/1",
+            "selector": "tests/test_portfolio_account_review_fixes.py::test_partial_reduction_below_im_is_accepted_above_maintenance",
+            "a166_exact_ids_both_roles": [
+              "tests/test_portfolio_account_review_fixes.py::test_partial_reduction_below_im_is_accepted_above_maintenance"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/2",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_turnover_uses_traded_delta_for_reversals",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_turnover_uses_traded_delta_for_reversals"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/3",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_slippage_is_charged_for_all_trade_directions",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_slippage_is_charged_for_all_trade_directions"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/4",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reversal_gate_includes_post_cost_equity_even_when_gross_unchanged",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reversal_gate_includes_post_cost_equity_even_when_gross_unchanged"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/5",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_risk_parity_has_causal_warmup_without_backward_fill",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_risk_parity_has_causal_warmup_without_backward_fill"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/6",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason"
+            ]
+          },
+          {
+            "register_pointer": "/issues/7/test_nodes/7",
+            "selector": "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reconciliation_report_balances_costs_positions_and_pnl",
+            "a166_exact_ids_both_roles": [
+              "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reconciliation_report_balances_costs_positions_and_pnl"
+            ]
+          }
+        ]
+      }
+    ],
+    "mandatory_gap_pointer_prefix": "issue_resolution_register.json#/mandatory_gaps_to_parent",
+    "gap_scope": {
+      "M01": "A151 test source/API binding checked for the exact selected cases.",
+      "M02": "Two locally installed A151 role cases passed; portable production ABI and hosted platform qualification remain separate.",
+      "M03": "Per-case authored assertions are verified; a complete independence/mutation matrix for all claims remains open.",
+      "M04": "Modeled/account/guard/adapter evidence classes remain separate; broader external differential authority is still necessary where claimed.",
+      "M05": "Six #30 and eight #41 exact A151 regression cases now have raw installed evidence, keeping original issue close state and external restrictions.",
+      "M06": "Original data/owner gaps remain. No private issue reproductions or observed inputs were newly admitted.",
+      "M07": "Exact current W03 examples and W04 scope advanced. A135 APF vector exports, A138 cold financial plotting and A143C Mode 4 carry narrow earlier evidence classes.",
+      "M08": "Handoff remains scoped and release qualification awaits the converged exit and Gate E."
+    }
+  },
+  "W03_P3": {
+    "exact_ids_both_roles": [
+      "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[deposit]",
+      "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[negative]",
+      "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[plain]",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_missing_daily_valuation_or_funding_blocks_not_zero_or_stale_proxy",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_no_callback_at_close_and_fresh_strategy_per_candidate",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[audit]",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[compact]",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[score]",
+      "tests/financial_wfo_q121163/test_public_carry.py::test_retention_preserves_actual_native_account_and_all_daily_observations",
+      "tests/q12116/test_u08_consumer166_service.py::test_all_transports_cli_markdown_and_notebook_table_use_same_facts"
+    ],
+    "distinct": 10,
+    "successful_checks_across_roles": 20,
+    "groups": {
+      "A166_public_APF_wrappers": 3,
+      "A166_financial_WFO_carry_score_audit_retention": 6,
+      "A166_Q121_transports_CLI_markdown_notebook": 1
+    },
+    "scope": "Same canonical facts through named wrappers/CLI/notebook, synthetic fixed native-carry fixtures, freshness and no-close-callback guards, and retention-specific daily observations. These cases do not spend the original WFO proposal budget.",
+    "remaining": [
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "applicable owner report/oracle dispositions"
+    ]
+  },
+  "A165_P2": {
+    "selector_ids_both_roles": [
+      "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_foreign_principal_and_interest_keep_original_fixings_across_restore[isolated]",
+      "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_foreign_principal_and_interest_keep_original_fixings_across_restore[cross]",
+      "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_stale_foreign_quote_does_not_reprice_accrued_interest_from_the_future",
+      "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_scope_rounds_each_owners_net_foreign_cash_without_rounding_the_debt_twice"
+    ],
+    "distinct": 4,
+    "successful_checks_across_roles": 8,
+    "asserted_literals": {
+      "native_accrued_interest": 4,
+      "native_paid_interest": 4,
+      "native_principal_borrowed": 20,
+      "native_principal_repaid": 20,
+      "reported_net_count": {
+        "Alpha": 111,
+        "Beta": -99
+      },
+      "reported_net_total": 12,
+      "reporting_interest_at_accrual": 8,
+      "reporting_interest_at_payment": 4,
+      "scoped_opening_counts": {
+        "available": 890,
+        "debt": 72,
+        "equity": 818
+      },
+      "single_rounding_scope": {
+        "available": 436,
+        "debt": 24,
+        "equity": 412
+      },
+      "stale_quote_error_type": "OutcomeUnavailable",
+      "stale_quote_message": "FX fixing observation is stale at actual dispatch",
+      "terminal_receipts_ns": {
+        "Alpha": 36,
+        "Beta": 33
+      },
+      "terminal_suffix_fills": 0
+    },
+    "scope": {
+      "complete_p2": false,
+      "evidence_axis": "CONTRACT_CONFORMANCE",
+      "limitation": "In-process restore compatibility. A145 detached restores remain separately pinned to A090. No custodian FX or account rights established.",
+      "phase": "Q121 16.7 P2 and 16.8 W01/W02",
+      "profile": "Existing priced synthetic V6 foreign currency debt under isolated and pooled cross gross margin",
+      "route": "Recorded-report imported NativeFinancialStreamSessionV2 with owned action history and fixed-point FX basis",
+      "whole_acc09": false,
+      "whole_acc12": false
+    },
+    "reserved": "Observed FX/debt authority and broader checkpoint/version compatibility retain their respective qualifiers."
+  },
+  "A166_APF_FX": {
+    "selector_ids_both_roles": [
+      "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+      "tests/apf_q12114/test_native_replay.py::test_later_native_nav_cannot_be_backdated_with_an_unrelated_request",
+      "tests/diagnostics/test_quick_flow_fx.py::test_deposit_withdrawal_and_fx_share_the_same_public_account[None-None]",
+      "tests/diagnostics/test_quick_flow_fx.py::test_deposit_withdrawal_and_fx_share_the_same_public_account[late-FX_MISSING_OR_STALE]"
+    ],
+    "distinct": 4,
+    "successful_checks_across_roles": 8,
+    "asserted_literals": {
+      "apf_recorded_funding": "FillReplay native requested NAV 1000.2, flat position and correct original economic cutoff. Unrelated earlier request and direct witness construction refused.",
+      "ri_quick_fx": "Memory/directory agree. Deposit 62.5, withdrawal -20.4 and NAV 187,229.5,0. Late FX makes normalized return/PnL null and keeps physical equity 229.5. Zero financial replays in this Quick fixture."
+    },
+    "economic_scope": "APF actual recorded native FillReplay plus an unrelated-cutoff negative; RI Quick normalization and stale-FX guard on fixed facts. Ledger-wide observed reconciliation remains separate."
+  },
+  "phases": {
+    "16.7": {
+      "P0": "A152/A153/A155/A156 runtime/capability, V3 historical routing and named A151 guards. A168 one selected public default V2 static ABI 0.5 continuity control.",
+      "P1": "A163B six exact command/report lifecycle cases plus three distinct RI archive/provenance cases on both A151 roles.",
+      "P2": "A160 paid-expiry two producer packets across two A151 roles; A164 selected modeled policy and exact typed refusals; A165 recorded V6 foreign debt. A168 unequal multiplier, TWAP deadline and two campaign-capacity/restore witnesses.",
+      "P3": "A166 ten named W03/P3; retain R04/R05/R06/R07 below."
+    },
+    "16.8": {
+      "W01": "Source/artifact pins and per-clause authority frozen for current modeled package.",
+      "W02": "ACC-01 metadata and scoped ACC-09/12 by named oracle; global inferences stay blocked.",
+      "W03": "A166 consumer and synthetic carry suite on both A151 roles, with output/authority classes intact.",
+      "W04": "A166 exact 45 pointers / 105 successful IDs per role, no issue promotion.",
+      "W05": "A160 A151 paid-expiry forward readback and predecessor status preserved; A161/A162C narrow OMA reverse/rollback plus historical Q121 A045.",
+      "W06": "A158 local owner-scope, named residuals, signed ledger/empirical/performance inputs remain; Gate E depends on separate approval."
+    }
+  },
+  "acceptance": {
+    "ACC-01": {
+      "pointer": "/rows/298/fields/0",
+      "status": "METADATA_READBACK_PASS_SCOPED_CURRENT_SYNTHETIC_DATA",
+      "files_rehashed": 15,
+      "manifests": {
+        "acceptance_coverage_matrix": {
+          "stages": {
+            "frozen": {
+              "path": "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+              "sha256": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c",
+              "bytes": 492872
+            },
+            "historical/final": {
+              "path": "docs/upgrades/q121-16/final_coverage_overlay.json",
+              "sha256": "c4cb6cc1822e5a74c0175526ff643b27eb1e1b40d98d15aca959fd8cf1514693",
+              "bytes": 320189
+            },
+            "historical/snapshot": {
+              "path": "docs/upgrades/q121-16/acceptance_closure_v1_4.json",
+              "sha256": "4f6841b27b9226c1b25ba478895b28390523edb658d3791f1d975a503763b933",
+              "bytes": 1409602
+            }
+          },
+          "preserved_gap_names": [
+            "G-ALL-ROWS",
+            "G-AFFECTED-APF"
+          ]
+        },
+        "acceptance_data_manifest": {
+          "stages": {
+            "frozen": {
+              "path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+              "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7",
+              "bytes": 9707
+            },
+            "historical/snapshot": {
+              "path": "docs/upgrades/q121-16/acceptance_data_manifest.json",
+              "sha256": "8a7d0ae63f9ad19392ef94872c8dcc781b521de7c30ef27451f7611ffa6ae7d5",
+              "bytes": 117109
+            },
+            "current_scoped_final_binding": {
+              "path": "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+              "sha256": "a3cdaab131caf8411da08ef3aee698e7e96d66d7b5b373ac934cbd322962ac3d",
+              "bytes": 13534
+            }
+          },
+          "preserved_gap_names": [
+            "G-DATA-FINAL",
+            "G-DATA-AXES"
+          ]
+        },
+        "certification_scope_matrix": {
+          "stages": {
+            "frozen": {
+              "path": "docs/upgrades/q121-01/evidence/certification_scope_matrix.json",
+              "sha256": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0",
+              "bytes": 5447
+            },
+            "historical/final": {
+              "path": "docs/upgrades/q121-16/release_capability_matrix.json",
+              "sha256": "7df197406dbfe1c099aa8f9dc96e8a95fc0d9ebadfad4b2bdce23a419c81de6d",
+              "bytes": 26654
+            },
+            "historical/snapshot": {
+              "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+              "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38",
+              "bytes": 120686
+            }
+          },
+          "preserved_gap_names": [
+            "G-ALL-ROWS",
+            "G-AFFECTED-APF",
+            "G-DATA-AXES"
+          ]
+        },
+        "real_strategy_pilot_registry": {
+          "stages": {
+            "frozen": {
+              "path": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+              "sha256": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6",
+              "bytes": 5922
+            },
+            "historical/final": {
+              "path": "docs/upgrades/q121-16/documentation_example_results.json",
+              "sha256": "c84bb6d4b3d4ca46969252f0d2dccb4e8b59ea8c7ecfcc251015b48e2701e39f",
+              "bytes": 15855
+            },
+            "historical/snapshot": {
+              "path": "docs/upgrades/q121-16/real_strategy_pilot_registry.json",
+              "sha256": "96a96925be19fe6289d8cc8cedf513cc6b2bf624507683995804074363a59ad8",
+              "bytes": 100307
+            }
+          },
+          "preserved_gap_names": [
+            "G-PILOT",
+            "G-PRESETS",
+            "G-AFFECTED-APF"
+          ]
+        },
+        "test_execution_plan": {
+          "stages": {
+            "frozen": {
+              "path": "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+              "sha256": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78",
+              "bytes": 1689
+            },
+            "historical/actual": {
+              "path": "docs/upgrades/q121-16/full_test_and_mutation_index.json",
+              "sha256": "630b39844e49109a7b35b99518d7095f0ff12d592b5a53498d43f91678fe2aed",
+              "bytes": 61801
+            },
+            "historical/plan": {
+              "path": "docs/upgrades/q121-16/test_execution_plan.json",
+              "sha256": "e76deefa37eafb641ef066aa29e8f4923d1c04934497401210c657424a953f47",
+              "bytes": 1492
+            }
+          },
+          "preserved_gap_names": [
+            "G-ALL-ROWS",
+            "G-MUTATION-ROSTER"
+          ]
+        }
+      },
+      "whole_requirement_pass": false,
+      "remaining": "Whole applicable coverage/APF and data axes, pilot/presets, and preregistered mutation completion remain distinct from manifest availability."
+    },
+    "ACC-09": {
+      "pointer": "/rows/306/fields/0",
+      "status": "NAMED_CURRENT_ROUTE_ATTACHMENTS_ONLY",
+      "local_attachments": [
+        "A156/A157 exact fail-closed and current A151 clauses",
+        "A165 typed foreign-debt/FX literals",
+        "A166 exact issue, consumer, APF cutoff, and RI late-FX suites",
+        "A168 C01Q/C01E/C02 scope, two campaign capacity/restore controls and one legacy default continuity control. See latest_a168."
+      ],
+      "whole_requirement_pass": false,
+      "remaining": "Per-applicable-clause public green, independent literal/differential oracles, and caught semantic mutants are required where claimed. Actual producer/custodian inputs remain distinct from synthetic conformance."
+    },
+    "ACC-12": {
+      "pointer": "/rows/309/fields/0",
+      "status": "OWNER_SCOPE_READBACK_PASS_COMPONENT_ONLY",
+      "local_attachments": [
+        "A158 A151 per-axis owner-scope readback",
+        "A165 fixed modeled V6 FX/debt",
+        "A166 fixed modeled/report/archive evidence"
+      ],
+      "whole_requirement_pass": false,
+      "remaining": "Signed shared ledger and netting, observed/calibration rights and oracles, and applicable W05/W06 final dispositions remain. Explicit guard and FAIL examples retain their own statuses."
+    }
+  },
+  "performance_decisions": {
+    "R04": {
+      "status": "PARTIAL_CURRENT_REPORT_PROVENANCE; ORIGINAL_SHADOW_WORK_UNKNOWN",
+      "present": "Four measured arm reductions include 14 refusals before task per arm; A105 one cold external-metric attribution; A166 named carry/report transport.",
+      "owner_input": "Original first-shadow work/draw/return ledger for 144 slots or WFO/work custodian authority disposition preserving UNKNOWN. Report candidate-independent work separately."
+    },
+    "R05": {
+      "status": "INCONCLUSIVE_BENCHMARK; ADOPTED_NARROW_SCOPE",
+      "owner_input": "Matched public Mode 1 same-work, speedup and performance certification lie outside adopted release scope. Maintainer disposition is scoped and scientific result remains inconclusive."
+    },
+    "R06": {
+      "status": "PARTIAL_CURRENT_REPORT_CARRY_AND_REBUILT_COLD_MODE4",
+      "present": "A166 named publisher/carry surfaces; earlier A143C rebuilt current V2 cold fold/render recovery is qualified on its registered fixed study.",
+      "owner_input": "Full direct/rebuilt public result parity and live render of original Mode 4 results remain open where claimed. External-studies and historical failures carry their exact authority limits."
+    },
+    "R07": {
+      "status": "FINITE_NAMED_RECEIPTS; WHOLE_PLATEAU_OPEN",
+      "record": "docs/upgrades/q121-16/convergence-r07-resource-dispositions.json",
+      "resource_controls": {
+        "RC01": {
+          "pointer": "/rows/RC01",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC02": {
+          "pointer": "/rows/RC02",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC03": {
+          "pointer": "/rows/RC03",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC04": {
+          "pointer": "/rows/RC04",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC05": {
+          "pointer": "/rows/RC05",
+          "current_disposition": "SCOPED_CURRENT_LIFECYCLE_CORROBORATION_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC06": {
+          "pointer": "/rows/RC06",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC07": {
+          "pointer": "/rows/RC07",
+          "current_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DIRECT",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC08": {
+          "pointer": "/rows/RC08",
+          "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC09": {
+          "pointer": "/rows/RC09",
+          "current_disposition": "SCOPED_CURRENT_STATIC_REPORT_AND_FINITE_ACCRUAL_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC10": {
+          "pointer": "/rows/RC10",
+          "current_disposition": "PASS_SCOPED_CURRENT_NATIVE_SIX_CUTS_AND_INSTALLED_PACKETS",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC11": {
+          "pointer": "/rows/RC11",
+          "current_disposition": "PASS_SCOPED_CURRENT_CACHE_ATTRIBUTION_COMPATIBILITY",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        },
+        "RC12": {
+          "pointer": "/rows/RC12",
+          "current_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DEPENDENT_SCOPE",
+          "remaining": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+        }
+      },
+      "owner_input": "Operational soak/steady-state plateau and constructor/killed-worker/OOM trace on any certified profile retain registered measurement and custody gates."
+    }
+  },
+  "frozen_19_followups": {
+    "count": 19,
+    "original_status_counts": {
+      "EXACT_CURRENT_SCOPED": 6,
+      "HISTORICAL_SCOPE_PENDING_CURRENT": 7,
+      "PARTIAL_CURRENT": 4,
+      "GUARDED_UNSUPPORTED_SCOPE": 1,
+      "EXACT_REUSED_CORE_SCOPED": 1
+    },
+    "rows": [
+      {
+        "original_index_pointer": "/followups/0",
+        "id": "Q121:I72-02",
+        "clause_pointer": "/rows/81/fields/0",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A112",
+        "whole_requirement_pass": false
+      },
+      {
+        "original_index_pointer": "/followups/1",
+        "id": "Q121:API-29",
+        "clause_pointer": "/rows/130/fields/0",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_env_overlap",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A119 finite environments/overlap; scoped fixture only.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/2",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/2",
+        "id": "Q121:R121-07",
+        "clause_pointer": "/rows/196/fields/2",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A107_A114_exact",
+        "whole_requirement_pass": false,
+        "a157_pointer": "docs/upgrades/convergence-a156-acc09-sdk15-installed.json"
+      },
+      {
+        "original_index_pointer": "/followups/3",
+        "id": "Q121:HDA-03",
+        "clause_pointer": "/rows/232/fields/0",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_claim_fee",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A120 recorded claim/fee terminal public units; terminal-only scope.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/6",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/4",
+        "id": "Q121:HDA-05",
+        "clause_pointer": "/rows/234/fields/0",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_inverse_risk",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A120 registered inverse risk behavior; continuous or full PM remains outside.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/7",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/5",
+        "id": "Q121:HDA-06",
+        "clause_pointer": "/rows/235/fields/0",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_inverse_risk",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A120 registered inverse risk behavior; field-specific guard stays.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/8",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/6",
+        "id": "Q121:LEG-09",
+        "clause_pointer": "/rows/254/fields/0",
+        "original_status": "PARTIAL_CURRENT",
+        "prior_evidence": "A116",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A118 authored due and outside-step, including no lookahead.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/1",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/7",
+        "id": "Q121:ACC-04",
+        "clause_pointer": "/rows/301/fields/0",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A112",
+        "whole_requirement_pass": false
+      },
+      {
+        "original_index_pointer": "/followups/8",
+        "id": "Q121:R121-05",
+        "clause_pointer": "/rows/194/fields/2",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A107_A114_exact",
+        "whole_requirement_pass": false,
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/13",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/9",
+        "id": "Q121:API-21",
+        "clause_pointer": "/rows/122/fields/0",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A112",
+        "whole_requirement_pass": false
+      },
+      {
+        "original_index_pointer": "/followups/10",
+        "id": "Q121:A121-08",
+        "clause_pointer": "/rows/213/fields/2",
+        "original_status": "EXACT_CURRENT_SCOPED",
+        "prior_evidence": "A112",
+        "whole_requirement_pass": false
+      },
+      {
+        "original_index_pointer": "/followups/11",
+        "id": "Q121:A121-12",
+        "clause_pointer": "/rows/217/fields/2",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_env_overlap",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A119 finite environments/overlap on the original fixture.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/3",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/12",
+        "id": "Q121:A121-17",
+        "clause_pointer": "/rows/222/fields/2",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "historical_weights",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A119/A127/A131 named weights and fixed non-null threshold; A131 deterministic no-fit interval crossing on its own fixed cases.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/5",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          },
+          {
+            "source": "convergence-a127-a135-field-attachments.json",
+            "pointer": "/attached_fields/0",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/13",
+        "id": "Q121:A121-21",
+        "clause_pointer": "/rows/226/fields/2",
+        "original_status": "PARTIAL_CURRENT",
+        "prior_evidence": "A106_supplement",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A158 classification preserves supplied-attribution data conformance and signed ledger authority gap."
+      },
+      {
+        "original_index_pointer": "/followups/14",
+        "id": "Q121:CAU-11",
+        "clause_pointer": "/rows/280/fields/0",
+        "original_status": "GUARDED_UNSUPPORTED_SCOPE",
+        "prior_evidence": "schedule",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A122B installed safety/closed controls; unsupported schedule remains guarded.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/12",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/15",
+        "id": "Q121:LEG-05",
+        "clause_pointer": "/rows/250/fields/0",
+        "original_status": "PARTIAL_CURRENT",
+        "prior_evidence": "A116",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A118 same-roster public transfer/identifier and guards.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/0",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/16",
+        "id": "Q121:LEG-06",
+        "clause_pointer": "/rows/251/fields/0",
+        "original_status": "PARTIAL_CURRENT",
+        "prior_evidence": "A116",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A120 actual public paid-claim/crossing scope.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/9",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      },
+      {
+        "original_index_pointer": "/followups/17",
+        "id": "Q121:API-06",
+        "clause_pointer": "/rows/107/fields/0",
+        "original_status": "EXACT_REUSED_CORE_SCOPED",
+        "prior_evidence": "A049",
+        "whole_requirement_pass": false
+      },
+      {
+        "original_index_pointer": "/followups/18",
+        "id": "Q121:API-14",
+        "clause_pointer": "/rows/115/fields/0",
+        "original_status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+        "prior_evidence": "A030",
+        "whole_requirement_pass": false,
+        "later_named_attachment": "A119 finite static/timed variance and tiny-cash witness, preserving the original route boundaries.",
+        "exact_scoped_attachments": [
+          {
+            "source": "convergence-a118-a124-field-attachments.json",
+            "pointer": "/attached_fields/4",
+            "evidence_class": "CONFORMANCE_SYNTHETIC"
+          }
+        ]
+      }
+    ],
+    "classification_changed": false,
+    "additional_related_clauses": {
+      "LEG-07": "A124 four-leaf public graph, transfer and guards on fixed cases, outside frozen 19.",
+      "ATM-10": "A121 exact compound OMA receipt, typed application/cutoff scope; outside frozen 19."
+    }
+  },
+  "original_179_groups": {
+    "original_row_count": 310,
+    "original_field_count": 734,
+    "original_work_packages": 96,
+    "json_pointer_prefix": "/remaining_required_join_groups/",
+    "classification_indices": {
+      "HISTORICAL_REQUIRES_DEPENDENCY_JOIN": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        23,
+        25,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        66,
+        70,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        109,
+        110,
+        112,
+        114,
+        115,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        130,
+        131,
+        132,
+        134,
+        135,
+        136,
+        137,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174
+      ],
+      "CURRENT_NAMED_SCOPE": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        22,
+        24,
+        26,
+        30,
+        57,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        75,
+        76,
+        100,
+        108,
+        111,
+        113,
+        116,
+        129,
+        133,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        155,
+        156,
+        157,
+        158,
+        175,
+        176,
+        177,
+        178
+      ],
+      "MISSING_SPECIFIC_WITNESS": [
+        153,
+        154
+      ]
+    },
+    "dispositions_changed": false,
+    "current_proposed_scope_links": {
+      "/remaining_required_join_groups/13": "A163B both A151 roles prove selected modeled visible slicing with actual late fill while an old child cancellation is pending, then receipt-gated replenishment and bounded parent total. Hidden venue reserve and the separate quantitative reservation-prefix oracle keep their own scope.",
+      "/remaining_required_join_groups/177": "T40 C02 exact deadline/quantity witness passed on both A151 roles. The underfilled no-replacement fixture is scoped.",
+      "/remaining_required_join_groups/153": "ACC-01/09 metadata plus named current proofs; whole acceptance open.",
+      "/remaining_required_join_groups/154": "ACC-12 owner-scope readback plus modeled proofs; authority axes remain open."
+    },
+    "classification_counts": {
+      "HISTORICAL_REQUIRES_DEPENDENCY_JOIN": 127,
+      "CURRENT_NAMED_SCOPE": 50,
+      "MISSING_SPECIFIC_WITNESS": 2
+    },
+    "pointer_binding_verification": "Each affected id/clause index and role resolves on the frozen 310-row register. Indices retain the source classification and preserve original rerun authority.",
+    "T39_E121_36_current_exact_scope": {
+      "receipt": "convergence-a163-p1-quick-installed.json",
+      "result_pointers": [
+        "/rows/38/fields/1",
+        "/rows/177/fields/2"
+      ],
+      "selector": "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice",
+      "fixture": {
+        "path": "tests/algorithms_q12110/test_q12110_public.py",
+        "sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+        "bytes": 30486
+      },
+      "raw_roles": {
+        "direct": {
+          "bytes": 1692,
+          "path": ".maturin/convergence-acceptance/attempt-163b/direct.xml",
+          "sha256": "caeadca7ef3066c1ee0e9e5619be533c90d3ebd3318cf3fce5cd5efd4773556d"
+        },
+        "rebuilt": {
+          "bytes": 1692,
+          "path": ".maturin/convergence-acceptance/attempt-163b/rebuilt.xml",
+          "sha256": "dc7637406f10e0f1a88355f40143112de70d0794f4a3ea47720b2a57eebf6d84"
+        }
+      },
+      "literal": {
+        "economics_ns_and_lots": [
+          [
+            3,
+            1
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "old_child_cancel_pending_at_ns": 14,
+        "replacement_requested_at_or_after_ns": 16,
+        "total_actual_filled_lots": 5,
+        "quote_counts": 19500,
+        "base_counts": 5
+      },
+      "scope": "One modeled visible-slicing actual fill, clock, parent total and money witness."
+    }
+  },
+  "next_local_exit": {
+    "scope": "Existing preregistered fixed synthetic sizing/TWAP and two campaign capacity/restore cases on A151, with shared A090 ELF. No new study or data.",
+    "status": "A168 complete. Select any additional exact retained scope only after verifying its required oracle and prior applicability.",
+    "bounded_existing_candidates": [
+      {
+        "id": "Q121:T03/E121-03",
+        "selector": "tests/q12116/test_public_clause_inputs.py::test_common_lattice_and_sequential_floor_are_not_interchangeable",
+        "source": {
+          "path": "tests/q12116/test_public_clause_inputs.py",
+          "sha256": "0bdb36ed3943f07425aa994a8b28643de6874b1fe1196fdb35b2ca9035a0ade2",
+          "bytes": 3309
+        },
+        "expected": "Pure public numeric helper: common/feasible 0.30, residual 0.20, lots 5/3, sequential 0.40 rejected before account construction.",
+        "standing": "Original public-clause A002 roles retained in lane; A168 C01Q revalidates literal 5/3 native execution. Negative exact preflight is a separate assertion if a current explicit witness is required."
+      },
+      {
+        "id": "Q121:T39/E121-36",
+        "selector": "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder",
+        "source": {
+          "path": "tests/q12116/test_oma_parent_lot_budget.py",
+          "sha256": "100f756a04aa38846d5daa782276d803c2c6ce8c22e4df6d3a5ef894b0f1b7ce",
+          "bytes": 2185
+        },
+        "expected": "Synthetic prefix actual 40/100, pending/unreleased 30/30, available/reserved 13000/3000; old child fills remaining 30 then replacement demand 30, actual terminal filled/unfilled 90/10 and quote/base 11000/90.",
+        "standing": "A163B current visible-slicing no-double-use already covered. This fixture adds explicit prefix reserve and live-parent quantity reconciliation if those exact counters are required."
+      }
+    ]
+  },
+  "whole_phase_pass": false,
+  "whole_requirements_pass": false,
+  "issue_dispositions_promoted": false,
+  "new_runtime_executions": 0,
+  "hosted_ci_dispatched": false,
+  "release": false,
+  "latest_a168": {
+    "path": "docs/upgrades/q121-16/convergence-a168-public-clause-campaign-a151.json",
+    "status": "PASS_SCOPED_BOTH_A151_ROLES",
+    "exact_ids_per_role": 6,
+    "successful_checks_both_roles": 12,
+    "register_joins": {
+      "/rows/144/fields/2": "E121-03 unequal-multiplier component.",
+      "/rows/39/fields/1": "T40 underfilled TWAP at horizon without replacement."
+    },
+    "separate_current_lanes": [
+      "RI:ALC-05 synthetic campaign cap and durable restore",
+      "OMA legacy/default static V2 ABI 0.5"
+    ]
+  }
+}

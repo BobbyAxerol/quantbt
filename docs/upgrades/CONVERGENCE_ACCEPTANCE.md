@@ -2387,3 +2387,30 @@ one staged site per role kept the offline install count at two.
 Both executions use `dcf490c` and A151/A090. The remaining B6
 checklist records scope and owner authority before E.
 [Unified plan and B6 exit](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#danh-sách-chốt-b6-trước-khi-trình-ci)
+
+
+### A168–A169 · Exact installed delta and candidate evidence join
+
+A168 passed the same six selected tests on both A151 wheels with the
+A090 ELF. It qualifies the named multiplier cases, TWAP deadline, two
+modeled campaign cap/restore controls and the V2 static ABI-0.5
+endpoint path. The current scope excludes whole-clause promotion from
+those fixtures. The two exact host cleanups recovered 87,359,488 bytes
+and 1,828 inodes. [A168](q121-16/convergence-a168-public-clause-campaign-a151.json)
+
+A169 audited all 714 namespaced guide entries and 734 Q121 field
+pointers. All 843 source members match the exact wheel/sdist artifacts.
+The old A159 Bash guard accepted the checked local commit/tree and
+refused four wrong pins with identical workflow input hashes. The
+independent A167 review normalized the retained SDK results only in
+the approved timing default. A149B and A113 keep their recorded
+predecessor tuples and named direct dependency evidence.
+[Candidate readback](convergence-a169-candidate-input-audit.json)
+
+The Q121, OMA and RI successors bind the latest tests to their clause
+and claim scope, with explicit missing authority and release conditions.
+RI INT-02 has zero of four sources admitted. Gate E remains gated on
+applicable A–D closure and a separately approved exact SHA/tree.
+[Q121](q121-16/convergence-b6-q121-issue-clause-join.json) ·
+[OMA](oma/convergence-b6-final-scope-review.json) ·
+[RI](ri/convergence-b6-a166-signoff-successor.json)
