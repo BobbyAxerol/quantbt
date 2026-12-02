@@ -78075,3 +78075,18 @@ Cleanup kiểm 662 hash, thu hồi 32.768 byte và tám
 inode. Scope recorded V6 đạt khả năng đọc packet /79.
 Signed RI/APF và các profile khác giữ exit riêng.
 [Biên nhận A145](../docs/upgrades/q121-16/convergence-a145-foreign-debt-detached-compatibility.json)
+
+#### D · A144/A144B foreign debt, stale FX và rounding
+
+A144 timeout ở 65 giây mỗi role với profile hook,
+chưa có JUnit. Giữ FAIL cùng biên nhận cleanup.
+A144B đạt bốn selector /79 trên mỗi wheel A090
+với cùng fixture và assertion. Chạy lại gỡ profiler,
+giữ exact origin. Hai luật margin, stale FX và
+net rounding 436 − 24 = 412 đều đạt.
+
+56,71 giây, peak RSS 221.626.368 byte. Cleanup kiểm
+87 hash và thu hồi 4.096 byte. Actual per-call chưa
+đo lại trong A144B. A145 giữ đo detached riêng.
+Signed RI/APF và profile rộng còn gate owner.
+[Biên nhận A144/A144B](../docs/upgrades/q121-16/convergence-a144b-foreign-debt-causal-fx.json)

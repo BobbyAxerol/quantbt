@@ -1,0 +1,146 @@
+{
+  "status": "PASS_SCOPED_A144B_A090_IMPORTED_V6_FOREIGN_DEBT_AND_CAUSAL_FX",
+  "checkout": "28bccec4b670e22521663f65f3ba6034b3e365d2",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-144b/entry.json",
+    "sha256": "56601254c5dff3c98e9d3d2848bf8cc8985b3680a0239f3f1c9ce440b12290c3",
+    "bytes": 17906
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-144b/run/execution-receipt.json",
+    "sha256": "65c425b92dbebbe8536aa915fe587a054819ff15be22230166e836870fabae1e",
+    "bytes": 6722
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-144b/run/cleanup-receipt.json",
+    "sha256": "570496614f68dfa8bf145221c67f9d8512516fc180a440501e075a18d92d4d09",
+    "bytes": 457
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 4096,
+    "actual_free_inodes_delta": 1,
+    "execution_status": "PASS_SCOPED_A144B_A090_IMPORTED_V6_FOREIGN_DEBT_AND_CAUSAL_FX",
+    "global_retained_bytes": 551297024,
+    "processes_reviewed": 171,
+    "protected_hash_count": 87,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-144b/scratch",
+    "retained_bytes": 114688,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 56.707267209887505,
+  "peak_observed_tree_rss_bytes": 221626368,
+  "command_terminals": {
+    "direct": {
+      "path": ".maturin/convergence-acceptance/attempt-144b/run/commands/direct/receipt.json",
+      "sha256": "12c5768070f0ad2a02f4bcda6721abce2327d879ae3d815adf0c845b3a63b0fd",
+      "bytes": 493
+    },
+    "rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-144b/run/commands/rebuilt/receipt.json",
+      "sha256": "37cc2681e843cef487656f88492acce8d1c152d78eef26afc50f046dcdd860a0",
+      "bytes": 494
+    }
+  },
+  "schema": "quantbt.convergence.q121-a144b-foreign-debt-causal-fx.v1",
+  "roles": {
+    "direct": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/direct.xml",
+        "sha256": "bf63107b4571c44c38d654da1e9f0027ff19364a98193758e01224cbbc0cf428",
+        "bytes": 964
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/direct-raw.json",
+        "sha256": "ebc2937a587f4a779afa8078b231353092b06582fcb266bd150f81918b023fd3",
+        "bytes": 1109
+      },
+      "exact_node_ids": [
+        "test_foreign_principal_and_interest_keep_original_fixings_across_restore[isolated]",
+        "test_foreign_principal_and_interest_keep_original_fixings_across_restore[cross]",
+        "test_stale_foreign_quote_does_not_reprice_accrued_interest_from_the_future",
+        "test_scope_rounds_each_owners_net_foreign_cash_without_rounding_the_debt_twice"
+      ]
+    },
+    "rebuilt": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/rebuilt.xml",
+        "sha256": "4699500f06e1a0c2deb53c26f1ab26d01836f94bcb7b9d103813a81da648840b",
+        "bytes": 964
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/rebuilt-raw.json",
+        "sha256": "e60f773e6299e72db2ee4f7773a7fbd900b453477c12cb5a0834f26cf3a4c9cd",
+        "bytes": 1111
+      },
+      "exact_node_ids": [
+        "test_foreign_principal_and_interest_keep_original_fixings_across_restore[isolated]",
+        "test_foreign_principal_and_interest_keep_original_fixings_across_restore[cross]",
+        "test_stale_foreign_quote_does_not_reprice_accrued_interest_from_the_future",
+        "test_scope_rounds_each_owners_net_foreign_cash_without_rounding_the_debt_twice"
+      ]
+    }
+  },
+  "failed_initial": {
+    "entry": {
+      "path": ".maturin/convergence-acceptance/attempt-144/entry.json",
+      "sha256": "a19b3ebc912fc2ae60b12f913edd1cf80ed98ac63b3f19bb5cd9561aad54462c",
+      "bytes": 15508
+    },
+    "execution": {
+      "path": ".maturin/convergence-acceptance/attempt-144/run/execution-receipt.json",
+      "sha256": "24629766f3a0ae127e0ef4530b3e9a23af8c7316486a92991285c1e6faf470f3",
+      "bytes": 4440
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-144/run/cleanup-receipt.json",
+      "sha256": "7c2aafa09bc780756a62dd00493374e0ef437401c69ed3c7a951e0674f40b5d6",
+      "bytes": 407
+    },
+    "commands": {
+      "direct": {
+        "receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-144/run/commands/direct/receipt.json",
+          "sha256": "426051e2bb0fe70f9fd4734f0a22df0dddb1e53871ff2c26a8a2d35a92b67754",
+          "bytes": 511
+        },
+        "wall_seconds": 65.20076869800687,
+        "live_tree_rss_bytes": 220033024
+      },
+      "rebuilt": {
+        "receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-144/run/commands/rebuilt/receipt.json",
+          "sha256": "f3fb261ba5b3ff21c1ae99a6f11bf2271e2b778a7b89632a1d7512e06fdbbac7",
+          "bytes": 511
+        },
+        "wall_seconds": 65.03197323810309,
+        "live_tree_rss_bytes": 220323840
+      }
+    },
+    "outcome": "Both profiled workers exceeded their 65-second wall limit before JUnit."
+  },
+  "recovery": "Repeat the exact fixture roster with whole-process profiling removed and replay guards retained.",
+  "related_detached_scope": {
+    "path": "docs/upgrades/q121-16/convergence-a145-foreign-debt-detached-compatibility.json",
+    "sha256": "d9950d870563836d834eb3f280a3a76cba80f670f8a86222cbdab1e6ed175501",
+    "bytes": 9960
+  },
+  "scope": {
+    "route": "recorded imported V6, synthetic foreign principal/interest and causal FX",
+    "checks": [
+      "isolated restore",
+      "pooled-cross restore",
+      "stale original FX must refuse future repricing",
+      "FX scope 436 - 24 = 412 with once-only net rounding"
+    ],
+    "actual_invocation_counts": "NOT_CAPTURED on A144B; original call bounds and test IDs sealed",
+    "remaining": [
+      "other native fork/async/margin/FX profiles",
+      "same-account signed RI/APF production attestation",
+      "release and exact hosted CI"
+    ]
+  }
+}

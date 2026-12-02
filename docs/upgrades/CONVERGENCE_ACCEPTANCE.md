@@ -2059,3 +2059,26 @@ account và các profile khác vẫn cần hồ sơ owner.
 Cleanup rà 173 PID, kiểm 662 hash, thu hồi 32.768 byte
 và tám inode. Biên nhận giữ nguyên packet và receipt.
 [Biên nhận A145](q121-16/convergence-a145-foreign-debt-detached-compatibility.json)
+
+### A144/A144B · Nợ ngoại tệ và FX trên route public
+
+A144 chạm giới hạn 65 giây ở mỗi wheel với profiler
+toàn tiến trình, trước khi có JUnit. Đã giữ cả hai
+biên nhận timeout và cleanup. A144B giữ nguyên bốn
+selector, fixture và assertion, gỡ profiler và thêm
+stack trace có timeout. Cả hai wheel đạt đủ bốn ca.
+Lần chạy lại ghi giới hạn call theo fixture, chưa đo
+lại từng invocation. A145 giữ số đo detached riêng.
+
+Hai ca restore giữ phụ thuộc giữa principal, interest,
+FX vintage và clock nhận payment trên isolated/pooled
+cross. Ca FX stale từ chối dùng quote tương lai cho
+accrual cũ. Ca rounding dùng đúng holding ròng theo
+currency và giữ available 436, debt 24, baseline 412.
+Điều kiện ký RI/APF cùng tài khoản và tuple venue thực
+tiếp tục theo hồ sơ owner.
+
+56,71 giây, peak RSS 221.626.368 byte, một worker.
+Cleanup A144B kiểm 87 hash, thu hồi 4.096 byte và
+một inode. Giữ JUnit, origin, log và các receipt lỗi.
+[Biên nhận A144/A144B](q121-16/convergence-a144b-foreign-debt-causal-fx.json)
