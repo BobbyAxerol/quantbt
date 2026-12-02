@@ -2135,3 +2135,40 @@ A090, gồm ca exchange hợp lệ và hai ca từ chối sai
 clock. Exact A134 từ checkpoint trên hai wheel mới
 và adoption phía owner giữ biên nhận riêng.
 [Source A147B](oma/convergence-a147-a134-source-reader.json)
+
+### A143–C · Mode 4 cùng fixture và kết quả đọc lại
+
+Hai vai trò A090 chạy đúng một lần trên 366 bars tổng hợp,
+hai fold, hai đề xuất mỗi fold. Tổng 8 đề xuất. Direct lưu
+bảng fold, lineage và công việc thực đo. Codec chưa lưu hai
+alias của cùng research audit artifact. Rebuilt giữ toàn bộ
+graph có typed artifact, rồi worker dừng trước render vì
+decoder nhận tuple từ object thay vì list từ JSON. Giữ cả
+hai lỗi trong biên nhận. A143C nạp đúng gzip JSON có hash,
+khôi phục identity của hai alias và 10 bảng audit. Bảng fold,
+work và ba trang artist khớp phần direct đọc lại được. Các
+lượt đọc lạnh ghi zero lượt WFO hoặc đề xuất mới. Chứng cứ
+direct chưa đủ cho parity toàn object và render trên object
+đang sống. Giới hạn fixture Mode 4 giữ riêng với R05 Mode 1.
+[Biên nhận A143–C](q121-16/convergence-a143-mode4-producer.json)
+
+### A149 · Core mới và restore A134 trên artifact
+
+Ứng viên source `076a486`, tree `3d5df51`. Hai core
+wheel giống từng byte, 843 tệp package, 848 RECORD
+mỗi wheel. Sdist trực tiếp là nguồn của wheel dựng lại.
+Giữ thêm sdist phụ do hook cũ tạo. ELF A090 và ABI giữ
+theo pin. Lượt build đầu thiếu setuptools. Đã dùng
+đúng backend offline từng được ghim ở A090. Hai wheel
+đạt 104 ca installed mỗi vai trò.
+
+A149 lưu 8 raw restore trước khi trùng tên file ghi
+valuation. A149B dùng output riêng, giữ FAIL cũ và đạt 8
+restore trên đúng packet, hai feedback mode, zero fresh
+root. NAV dương 20.000 → 19.997 ở hai microstep tại C3
+với receipt đến C3+20. Zero volume giữ 20.000. Chain,
+grid và finalization sai giữ typed refusal. Đã thu hồi
+145.063.936 byte và 6.398 inode ở cleanup parent. Các
+consumer tạm cần cài lại khi kiểm tiếp. C1.1 và Original
+giữ exit riêng.
+[Biên nhận A149/A149B](oma/convergence-a149-a134-installed-reader.json)

@@ -78140,3 +78140,34 @@ A147B đạt 85 ca với A090 ELF. Commit source, rồi build
 hai core wheel mới và nối 8 checkpoint A134 để chốt
 installed. Quyền dữ liệu Original, C1.1 và ký source
 teams theo sổ riêng. [Source A147B](../docs/upgrades/oma/convergence-a147-a134-source-reader.json)
+
+#### D · A143 Mode 4 và đăng ký đối chứng R05
+
+Lượt A143 đã dùng đúng tám đề xuất trên hai wheel A090.
+A143C xác minh canonical fold table, sampler, actual native
+work và renderer đọc archive. Direct thiếu hai alias audit,
+hai lượt đầu giữ FAIL. Scope fixture Mode 4 đạt ở phần
+đọc lại. Q121 giữ 16.7–16.8 và R05 cho Mode 1.
+[Biên nhận A143–C](../docs/upgrades/q121-16/convergence-a143-mode4-producer.json)
+
+R05 đã có fixture, wheel/ELF đối chứng gốc có WorkCapture,
+counters và tiêu chí. Performance owner cần chốt claim
+native component hay exact package và envelope cho hai
+lượt eligibility trước timing. Không thay verdict B0/ENTRY.
+[Phạm vi R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md)
+
+#### D · A149 installed A134 và điểm giao còn mở
+
+A149 dựng core trực tiếp và từ sdist trên `076a486`,
+ELF A090, qua 104 ca mỗi wheel. A149B khôi phục tám
+checkpoint, hai chế độ feedback, giữ ledger và clock như
+A134C/D. Kiểm NAV 20.000→19.997, receipt tại C3+20 ns,
+zero volume 20.000 và typed refusal. Cleanup parent thu
+hồi 145.063.936 byte, giữ archive và hai lỗi harness/build.
+A134 đạt scoped local installed. [Biên nhận A149](../docs/upgrades/oma/convergence-a149-a134-installed-reader.json)
+
+| Owner | Hạng mục mở và xử lý |
+| --- | --- |
+| RI và custodian | V11-01 có hồ sơ kỹ thuật chờ scope adoption. Original, actual signed cash/FX, membership và archive cần các file, grant và chữ ký đúng account/cutoff. 29 signoff mở, bảy mục phụ thuộc CI khi áp dụng. [Hồ sơ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| Endpoint/Q121, OMA và RI/data | C1.1 chốt source binding, còn typed preparation, parent close projection và public plan/checkpoint binding. Full BAR1M và 23 ID/10 nhóm giữ gate riêng. [C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--source-binding-trên-nhánh-hội-tụ) |
+| Maintainer | Gate E cần ứng viên đúng SHA/tree và dispositions mandatory. CI và release chờ biên nhận theo từng cổng. [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) |

@@ -91,7 +91,8 @@ hiện hành có cả archive, cleanup và phần owner còn mở.
 
 [Điều kiện mở R05](../docs/upgrades/q121-16/convergence-r05-comparator-admission.json) ·
 [Handoff RI](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md) ·
-[Sổ owner của cả ba nhánh](../docs/upgrades/convergence-owner-evidence-join.json)
+[Sổ owner của cả ba nhánh](../docs/upgrades/convergence-owner-evidence-join.json) ·
+[Đối chứng R05 có actual work](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md)
 
 ## C · Hai quyết định thiết kế và comparator OMA
 
@@ -205,6 +206,22 @@ accounts. Producer cần chạy lại hai cutoff với
 [Native capacity](../rust/crates/quantbt-engine/src/orders/liquidity_v1/events.rs) ·
 [Native arrival eligibility](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs) ·
 [Native receipt clock](../rust/crates/quantbt-engine/src/account/carry/orders/bar_publication.rs)
+
+##### C1.1 · Source binding trên nhánh hội tụ
+
+| Phần giao | Route, symbol và tiêu chí giữ |
+| --- | --- |
+| RI/data → Endpoint | `resolve_minute_data(..., known_at_ns=C2)` xác minh parent A047. Chiếu close 110 thành một fact dành riêng cho client qua `InformationViewV1.bind_client` và `FinancialOrderContext.information`. `InformationKind` hiện thiếu loại close của BAR. Cần thêm kind có type và kiểm từ chối trước receipt; fact tín hiệu cần nguồn riêng với feed trigger. |
+| RI/data → Q121 native | `QualifiedMiniBundle.confirmed_minute_bars` xác minh suffix C2–C3 đã ghim ở C3 với role `trade_price/execution_observation`. Lower theo Decimal/lattice vào `LiquidityExecutionEvent(bar)`. Giữ assumption receipt C2/C3+20 trong fingerprint vì input có receipt null; không dùng suffix làm callback data. |
+| Endpoint/Q121 → OMA | `QuantBTEndpoint.simulate` rẽ sớm ở nhánh `native_currency_v1`, từ chối trộn bar/tape input và bỏ qua resolver plan chung. Bind tùy chọn typed tại preparation của nhánh này trước `prepare_financial_action`, giữ sole authority của input. `PreparedExecutionPlanV2` hiện cần generic market/instrument handles. Giữ envelope native của `FinancialExecutionRequestV1`; bound plan thuộc Python preparation. |
+| OMA/Q121 → RI readback | Dùng cùng matcher/ledger/receipt và `NativeFinancialStreamSessionV2.append/checkpoint/restore`. Ghim plan, digest nguồn và phần đã công bố cho client. Từ chối caller/plan sai trước đọc native. Oracle giữ arrival C2+1, 3@101 tại C3, report C3+20 ở hai chế độ feedback; đối chứng zero/100.000 ppm, IOC/FOK, lỗi role/unit và sửa suffix trong tương lai. |
+
+Status `SOURCE_BINDING_READY / PUBLIC_PRODUCER_OPEN`. Các phép
+A125B/A128/A130B cấp đầu vào, oracle thủ công và checkpoint trong đúng scope.
+Cần Endpoint/Q121, OMA và RI/data xác nhận typed projection/plan trên lane
+hội tụ trước shared producer edit. Chạy public, warm/cold, default-off và
+reader gates của C1.1 trên hai core wheel đã ghim. C1.1 chưa cấp quyền với
+full BAR1M, actual venue, signed RI/APF và Original.
 
 ### C2 · Nautilus SRC-07 và VAL-02
 
