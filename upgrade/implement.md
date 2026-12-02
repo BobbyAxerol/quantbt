@@ -77011,3 +77011,20 @@ Budget một worker, 45 giây và 512 MiB RSS mỗi vai trò,
 kiểm 1.874 hash và thu hồi 36.864 byte, 9 inode.
 [Receipt A095 và A098](../docs/upgrades/oma/convergence-empty-carry-episode-boundary.json) ·
 [Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1)
+
+
+#### D · RI restore tiền nhiệm và archive core-only trên A090
+
+A100 chạy cùng packet QBTFC002 36.356 byte của `312f15e`
+trên direct và sdist-built. Ledger giữ bốn fill kế thừa và
+0 fill mới. Bút toán bán tại 21 ns, receipt 24 ns, archive
+publish 25 ns. Hai membership có net `+18/−22` và phí
+`2/2`. Process core-only mở cả hai archive ngoài native
+và qua bốn đối chứng quyền, cutoff, digest và đổi byte.
+Điều kiện Original, signed cash thực và signoff giữ ở mục B.
+
+Budget một worker, 75 giây, 1 GiB RSS, 48 MiB scratch,
+16 MiB retained và 5 GiB dự phòng. Cleanup kiểm 29 pin
+và thu hồi 11.583.488 byte, 914 inode. Lưu lần gọi wrapper
+bị từ chối vì sai định dạng SHA và receipt chạy đã sửa.
+[Receipt A100](../docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json)

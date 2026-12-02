@@ -849,6 +849,25 @@ tối đa 203.772 KiB RSS. Cleanup kiểm 1.874 hash và thu hồi
 đầu vào theo sổ OMA.
 [Biên nhận A095 và A098](oma/convergence-empty-carry-episode-boundary.json)
 
+### Khôi phục checkpoint RI tiền nhiệm và đọc archive độc lập
+
+A100 mở cùng checkpoint QBTFC002 36.356 byte từ `312f15e`
+trên cả hai bản cài A090. Bút toán bán đã có tại 21 ns và client
+nhận đúng receipt tại 24 ns. Hai vai trò giữ bốn fill kế thừa,
+0 fill mới và công bố account cùng membership ở 25 ns. Hai nhóm
+owned-spot giữ net `+18/−22` và phí `2/2`.
+
+Process mới dùng core-only đọc cả hai archive. Đối chứng
+từ chối grant thiếu, cutoff sớm, digest sai và sửa byte cùng
+kích thước. Reader ghi 0 replay, 0 chuẩn hóa và 0 lần import
+native. Lượt gọi wrapper đầu bị chặn trước runtime do truyền
+cả dòng thông báo thay cho SHA của admission. Lượt đo
+đúng SHA chạy bốn lệnh trong 14,219 giây, đỉnh 212.824 KiB.
+Cleanup giữ 29 pin trực tiếp và thu hồi 11.583.488 byte,
+914 inode. Phạm vi là synthetic owned-spot; Original, signed
+cash thực và 29 signoff theo sổ owner.
+[Biên nhận RI A100](ri/convergence-predecessor-archive-readback-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
