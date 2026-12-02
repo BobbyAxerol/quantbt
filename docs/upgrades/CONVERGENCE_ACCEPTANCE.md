@@ -2028,4 +2028,8 @@ authority riêng.
 Archive giữ nguyên byte của raw JSON và checkpoint
 sau giải nén. Cleanup rà 177 tiến trình, kiểm 655 hash
 và thu hồi 3.162.112 byte cùng 36 inode.
+Reviewer RI kiểm độc lập 19 archive và 47 file đã bảo
+vệ. Tám packet mới trùng hash packet A060 tương ứng,
+16 kết quả detached khớp theo cặp. Các bucket nợ trong
+fixture đều bằng 0, nên debt/FX có cổng scope riêng.
 [Biên nhận A141](oma/convergence-a141-hedge-funding-and-restore.json)

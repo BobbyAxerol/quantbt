@@ -315,5 +315,21 @@
       "other portfolio profiles and collateral debt/FX authority",
       "same-account signed RI/APF"
     ]
+  },
+  "independent_review": {
+    "scope": "A141 retained evidence only",
+    "status": "PASS_SCOPED_REVIEW_CONFIRMED",
+    "reviewer": "RI acceptance subagent",
+    "verified_compressed_and_raw_archives": 19,
+    "verified_protected_files": 47,
+    "same_name_packet_hashes_current_equals_a060": 8,
+    "detached_review_rows": 16,
+    "same_schedule_physical_and_report_parity": true,
+    "nonzero_debt_observed": false,
+    "remaining": [
+      "full owner-backed shared RI/APF readback on this tape",
+      "nonzero debt and FX scopes",
+      "independent final certification candidate review"
+    ]
   }
 }

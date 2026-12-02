@@ -78046,6 +78046,8 @@ A060 trên PID riêng. Giữ đúng fill, tiền và clock.
 
 Một worker, 53,75 giây, peak RSS 224.604.160 byte.
 Archive nguyên byte sau giải nén. Cleanup kiểm
-655 hash, thu hồi 3.162.112 byte. Debt/FX và signed
+655 hash, thu hồi 3.162.112 byte. Reviewer RI đọc lại
+19 archive, 47 hash và 16 kết quả detached, xác nhận
+tám packet mới trùng hash A060. Debt/FX và signed
 RI/APF cùng account còn theo gate authority.
 [Biên nhận A141](../docs/upgrades/oma/convergence-a141-hedge-funding-and-restore.json)
