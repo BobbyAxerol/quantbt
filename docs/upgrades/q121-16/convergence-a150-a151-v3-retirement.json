@@ -1,0 +1,120 @@
+{
+  "ancillary_sdist": {
+    "path": ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1.tar.gz",
+    "sha256": "e88811fd53a7f9d0a8d4d85a6eb3b51da44f1df36a21f2190016827e265ba62d"
+  },
+  "artifact_hashes": {
+    ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1.tar.gz": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+    ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+  },
+  "evidence": [
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/ADMISSION.md",
+      "sha256": "c158e1595ca713f35f61d385cccba3b485d87097297935edc66109724612a670"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/source.xml",
+      "sha256": "39316afc4f4949e2b86d5d291dc7bbd3c83360b2092118c3d20d8bb1e75fdf1f"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/source.log",
+      "sha256": "409e2250453960f457addc876d72e1259e9498a9579859a5d328d0374d284620"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/final.xml",
+      "sha256": "5dd3b51b84b9c66cc140540741bd13977c641c99406d14e8ac4eb4f61111347a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/v4.xml",
+      "sha256": "40a0338715336e3c4fa448610616310ca0bf55c08d9815c3b2f32dc47ba51ee6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/final-admission.xml",
+      "sha256": "4161a0d72f9ff480b6402540fdeb37b585c611aa64adc00d08cfafb117b84be3"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/final-inputs.sha256",
+      "sha256": "60d4550de705fe0d50fbd6d6bacb26c8c72814c3d470d6dd71192ae1d641b556"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-150/cleanup.json",
+      "sha256": "531063d6867d48534c193e82f675be55a131f4449b266339edc1349929ab801d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/ADMISSION.md",
+      "sha256": "d6e7088ae5b0d201e2a90fe5fb6d2f6d5c4ebccf23b310485bf994ddede6d966"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/source.json",
+      "sha256": "96ee5bc94d80dae6fbd164eb3304ef344346da9176f683559209a4b322de1bf3"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/core-artifacts.json",
+      "sha256": "064810690bf12f7bbb9bb31fee68ebe7733ee66dfa6f541b8f79cad35de3cf05"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/build.log",
+      "sha256": "3c4153cfb38a0493f9ba36e4b06932b882369046bdca6f9421cde4eb2b325eb9"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/build.time",
+      "sha256": "5b92d3de5ddfbd5ae53349630c4e2bd300bad374db8931a1633979d307525a75"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/installed-wheel.json",
+      "sha256": "b3d6d9b024e677b1f6ef96675476302ea66d6c9f406e2381f12c12fe59e2440d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/installed-sdist-wheel.json",
+      "sha256": "c4995c079adc88f71e7b0958f3f2e621da2b00f91be8ba4eea6c91c7a50ea378"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/wheel-raw.jsonl",
+      "sha256": "9b22de5b27d62b8158a3d8c1002432b5b413eda6afe6f627bb34e6581856b7d8"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/sdist-wheel-raw.jsonl",
+      "sha256": "9b22de5b27d62b8158a3d8c1002432b5b413eda6afe6f627bb34e6581856b7d8"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/wheel.time",
+      "sha256": "a33dbf6e469699095e9c33fcedf5ab66625a0f2b5347c930e28f53765d26dad7"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/sdist-wheel.time",
+      "sha256": "aec982855f8c96898be4edd68065d8b56c823ee65bf1935f3e036978f39b33f1"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-151/cleanup-package.json",
+      "sha256": "a1ec104739ff4279643fa68069ffa05aaac3ede4cdc121b4ac866ed99893b84f"
+    }
+  ],
+  "hosted_ci": false,
+  "installed_cases_per_role": {
+    "v3_refusal": 4,
+    "v4_matching": 10
+  },
+  "native_elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "native_wheel": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "raw_role_parity": true,
+  "release": false,
+  "removed_free_bytes": 133668864,
+  "retirement_reason": "EVENT_V3_RETIRED",
+  "scope_limits": [
+    "SDK and planning guard",
+    "Native bundle and raw ABI retained",
+    "Recorded V3 suites need historical runner or explicit migration before full CI"
+  ],
+  "source": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+  "source_member_count": 843,
+  "source_runs": {
+    "final_ingress_archive_and_e08": 29,
+    "initial": "FAIL_RETAINED",
+    "sdk_prepared": 62,
+    "v4_python": 5
+  },
+  "status": "PASS_SCOPED_V3_SDK_RETIREMENT_AND_V4_MIGRATION",
+  "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198",
+  "unchanged_historical_wire_identity": true
+}

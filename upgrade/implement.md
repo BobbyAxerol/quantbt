@@ -78198,3 +78198,10 @@ và links đạt. Cleanup giữ JUnit và FAIL. A151 ghim hai
 wheel mới với A090 ELF để kiểm installed. Bộ test/benchmark
 lịch sử dùng V3 cần phân loại khi quay lại nghiệm thu CI.
 Hosted CI/release và raw native protocol giữ cổng riêng.
+
+A151 exit đạt trên core `06aa0eb` / tree `89d2948`,
+hai wheel byte-identical, 4 V3 refusal và 10 V4 ledger
+mỗi vai trò. Cleanup thu hồi 133.668.864 byte, giữ pin
+old/new và FAIL A150. Gate E cần phân loại selector
+V3-only và kiểm trên exact candidate theo release scope.
+[Biên nhận A150/A151](../docs/upgrades/q121-16/convergence-a150-a151-v3-retirement.json)

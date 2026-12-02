@@ -2172,3 +2172,22 @@ grid và finalization sai giữ typed refusal. Đã thu hồi
 consumer tạm cần cài lại khi kiểm tiếp. C1.1 và Original
 giữ exit riêng.
 [Biên nhận A149/A149B](oma/convergence-a149-a134-installed-reader.json)
+
+### A150/A151 · Retire V3 tại SDK và planning
+
+Ứng viên `06aa0eb`, A090 ELF. V3 canonical, alias,
+engine version, numeric/typed clock trả `EVENT_V3_RETIRED`.
+V2 vẫn là close mặc định đã công bố. V4 dùng profile
+với giờ mở UTC và OHLC/OLHC khai báo. Archive V3 còn
+đọc được đúng identity và chuyển tape qua công cụ hiện có.
+
+Source A150 đạt 62 ca SDK/prepared và 5 ca V4, hóa đơn
+cuối 29 ca gồm E08. Giữ lượt đầu lỗi. A151 dựng hai
+wheel giống từng byte. Mỗi vai trò đạt 4 từ chối ngay
+tại facade và 10 ca khớp V4, gồm open exit, true open
+maintenance và OCO. JSONL hai vai trò trùng byte.
+Thu hồi 133.668.864 byte và 5.506 inode, giữ artifact,
+raw, FAIL và dependency. Hosted CI và release còn gate
+riêng. Các selector V3 lịch sử sẽ được phân loại theo
+migration hoặc artifact gốc khi chốt CI.
+[Biên nhận A150/A151](q121-16/convergence-a150-a151-v3-retirement.json)
