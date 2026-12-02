@@ -78904,3 +78904,26 @@ Giữ report literal, work/cost và checksum. Bằng chứng này đóng
 đối chiếu tính đúng và chi phí trong fixture; phần workload thực
 đại diện, fine path và claim hiệu năng rộng giữ exit nhóm 8.
 [Biên nhận A188B](../docs/upgrades/oma/convergence-a188b-fixed-wfo-roles.json)
+
+#### C1.3 · Installed A189 và đọc lại packet A183 ở A190
+
+A189B dựng hai core wheel trùng byte và sdist trên `447a6d9`.
+A189 kiểm 418/418 ca trên mỗi vai trò với ELF A186C. Mỗi wheel
+bao gồm bốn ca cold C1.3 tách tiến trình và tám ca RI/APF
+chịu ảnh hưởng, gồm V6 cross/restore. Hai policy giữ đúng fill
+đã ghi, seal và clock client; kiểm terminal tại đúng C4+20 và
+không phát sinh fill mới khi nối từ C4+19. Giữ bản sao đúng byte
+của archive Quick và packet cash từ cả hai consumer.
+
+A190 đọc trực tiếp hai packet A183 positive đã niêm phong mỗi
+wheel. Cả bốn restore giữ một fill kế thừa 3@101, không tạo lại
+fill, NAV 19.997 và callback đúng C3+20. Ledger và plan lưu trữ
+khớp. A189 build lỗi do file staging biến mất khi đo được giữ
+cùng A189B đúng artifact. Tổng cleanup của hai staging và bốn
+consumer quan sát thu 281.059.328 byte, 12.279 inode.
+
+C1.3 đạt exit local cho cash-spot GTC có revision nhận trước open.
+Các điều kiện suffix động, bảo vệ native, risk, ambiguity và route
+đầy đủ vẫn ở §10.7. Full BAR1M tiếp tục default-off. Step 58 giữ
+29 signoff theo phạm vi và bảy phần cần kết quả hosted khi áp dụng.
+[Biên nhận A189/A190](../docs/upgrades/oma/convergence-a189-a190-modeled-path-installed.json)

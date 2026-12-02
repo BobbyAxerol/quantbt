@@ -332,6 +332,7 @@ The audit getter `result.native.modeled_bar_path_fills_v1()` links a
 fill to the native operation, source interval, path segment and distance
 in ticks. Segment and distance describe the assumed path. A pending
 terminal execution error is published at the same frontier and leaves
-committed facts available in the partial audit. The path extension has
-source qualification with a dedicated native build. Installed and
-broader BAR1M gates are tracked separately. [C1.3 receipt](upgrades/oma/convergence-a186c-modeled-path-source.json)
+committed facts available in the partial audit. This path scope has
+local qualification on both core roles with the dedicated native build.
+The full BAR1M capability remains opt-in and its coverage is tracked
+in the OMA guide. [C1.3 installed result](upgrades/oma/convergence-a189-a190-modeled-path-installed.json)

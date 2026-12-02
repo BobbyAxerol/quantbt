@@ -119,3 +119,9 @@ core wheel và ELF hội tụ, chạy lại các ca chịu ảnh hưởng đã g
 bổ sung V6 paid history/restore và đối chiếu packet A183 trước promotion.
 29 signoff vẫn theo từng hàng ở trên, với bảy phần đính hosted CI
 khi áp dụng. [Biên nhận A186C](../oma/convergence-a186c-modeled-path-source.json)
+
+A189 chạy tám ca chịu ảnh hưởng trên mỗi core wheel với ELF A186C,
+gồm V6 cross/restore và các ca A186C. A190 dùng chính packet
+A183 tiền nhiệm để kiểm một fill kế thừa và receipt đúng C3+20.
+Các ca này bổ sung bằng chứng local cho candidate đang làm và giữ
+phạm vi 29 hàng theo sổ. [Biên nhận A189/A190](../oma/convergence-a189-a190-modeled-path-installed.json)

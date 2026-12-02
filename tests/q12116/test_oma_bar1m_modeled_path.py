@@ -1,7 +1,14 @@
 """Public path oracle for native matching of pre-open cash-spot limits."""
 
+import base64
 from dataclasses import replace
 from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,7 +19,7 @@ from quantbt.contracts.data import DataIntervalV1
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import FEEDBACK_POLICIES, OrderExecutionFee
 from quantbt.planning.bar1m import prepare_bar1m_close
-from tests.algorithms_q12110.test_q12110_public import balances, reports
+from tests.algorithms_q12110.test_q12110_public import balances, commands, reports
 from tests.contracts.test_oma_minute_resolution import START, bundle, row
 from tests.liquidity_q12109.test_public_depth import place
 from tests.q12116.test_oma_bar1m_close_stream import CALLER, actor_bytes, facts, resume_actor
@@ -144,6 +151,122 @@ def test_modeled_path_checkpoint_and_mutation_keep_client_receipt_frontier(feedb
             assert result.native.modeled_bar_path_fills_v1() == whole.native.modeled_bar_path_fills_v1()
             assert actor.trace == whole_actor.trace
             assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 1 - generation
+
+
+def detached_path_plan(feedback, *, terminal):
+    request = cash_spot_request()
+    if terminal:
+        component = request.financial
+        orders = component.order_bundle
+        request = replace(request, financial=replace(component, order_bundle=replace(
+            orders, profile=replace(orders.profile, maximum_reports_per_order=1))))
+    return prepare_bar1m_close(request, range_inputs("OLHC"), feedback_policy=feedback)
+
+
+def detached_path_reader():
+    from _quantbt_native import _quantbt_native as native
+    import quantbt
+
+    payload = json.load(sys.stdin)
+    assert str(Path(quantbt.__file__).resolve()) == payload["core"]
+    assert str(Path(native.__file__).resolve()) == payload["native"]
+    terminal = payload["terminal"]
+    prepared = detached_path_plan(payload["feedback"], terminal=terminal)
+    assert prepared.plan.plan_fingerprint == payload["plan"]
+    assert prepared.plan.projection_fingerprint == payload["projection"]
+    checkpoint = Bar1MCloseCheckpointV1.from_manifest(
+        payload["manifest"], base64.b64decode(payload["packet"], validate=True))
+    cold, caller = Bar1MCloseStreamV1.restore(prepared, checkpoint, expected_sha256=payload["seal"], caller_schema=CALLER)
+    expected_fills = [] if terminal else [(30, C4, C4, C4+20, 95, 1)]
+    expected_balances = {
+        (0, 0): (19_905, 95 if terminal else 0, 0, 0, 0, 0, 0),
+        (0, 1): (0 if terminal else 1, 1, 0, 0, 0, 0, 0),
+    }
+    with cold:
+        assert cold.state() == payload["state"]
+        assert (checkpoint.progress.generation, checkpoint.progress.horizon, checkpoint.progress.finalized) == (1, C4+19, False)
+        assert caller == base64.b64decode(payload["caller"], validate=True)
+        work = cold.continuation_work()
+        assert work["restored"] and work["inherited_nonzero_fills"] == len(expected_fills)
+        assert work["physical_suffix"].original_nonzero_fills == 0
+        prefix = cold.result()
+        assert fill_facts(prefix) == expected_fills and balances(prefix) == expected_balances
+        assert prefix.metadata["execution_plan"] == prepared.plan.to_dict()
+        assert prefix.metadata["bar1m_close_v1"] == dict(prepared.provenance)
+        assert prefix.metadata["information_snapshot_fingerprint"] == prepared.information.fingerprint
+        prefix_touch = prefix.native.modeled_bar_path_fills_v1()
+
+        saved = resume_actor(caller)
+        actor = PathActor()
+        actor.trace, actor.submitted = saved.trace, saved.submitted
+        assert actor.submitted and actor.trace[-1] == (C4+19, None, 0)
+        prefix_count = len(actor.trace)
+        cold.append(C4+20 if terminal else END, expected_generation=1)
+        if terminal:
+            with pytest.raises(ValueError, match="MODELED_BAR_PATH_EXECUTION_TERMINAL") as fault:
+                cold.drain(actor)
+            result = SimpleNamespace(native=fault.value.quantbt_financial_partial)
+            assert cold.state()["horizon"] == C4+20 and not cold.state()["finalized"]
+            assert prefix_touch["rows"] == [] and len(actor.trace) == prefix_count
+        else:
+            cold.drain(actor)
+            result = cold.result(finalize=True)
+            assert cold.state()["finalized"] and result.nav == 20_105
+            assert actor.trace[prefix_count:] == [(C4+20, None, 1)]
+            touch, = prefix_touch["rows"]
+            assert prefix_touch["schema"] == "quantbt.modeled_bar_path_fills.v1"
+            assert prefix_touch["evidence_class"] == "modeled_path"
+            assert (touch["source_id"], touch["source_event_id"], touch["source_sequence"]) == (1, 3, 3)
+            assert (touch["bar_open_at"], touch["bar_close_at"], touch["path"], touch["segment"],
+                    touch["distance_ticks"], touch["price_ticks"]) == (C3, C4, "OLHC", 0, 5, 95)
+            fill, = [row for row in reports(result) if row["report_kind"] == 3]
+            assert fill["report_id"] == touch["report_id"]
+            operation, = [row for row in result.financial_audit_page("account.operations", 0)["rows"]
+                          if row["operation_id"] == touch["operation_id"]]
+            assert (operation["kind"], operation["correlation_id"], operation["economic_at"]) == ("SpotFill", 30, C4)
+
+        assert result.native.modeled_bar_path_fills_v1() == prefix_touch
+        assert fill_facts(result) == expected_fills and balances(result) == expected_balances
+        assert [(row["order_id"], row["requested_at"]) for row in commands(result)] == [(30, C2), (31, C2)]
+        assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 0
+    print(json.dumps({"pid": os.getpid(), "plan": prepared.plan.plan_fingerprint, "seal": checkpoint.fingerprint}))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("terminal", (False, True), ids=("committed-touch", "pending-terminal"))
+def test_modeled_path_restores_before_publication_in_a_separate_process(feedback, terminal):
+    from _quantbt_native import _quantbt_native as native
+    import quantbt
+
+    prepared = detached_path_plan(feedback, terminal=terminal)
+    actor = PathActor()
+    with Bar1MCloseStreamV1(prepared, horizon=C3+20) as warm:
+        warm.drain(actor)
+        warm.append(C4+19, expected_generation=0)
+        warm.drain(actor)
+        caller = actor_bytes(actor)
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=caller)
+        state = warm.state()
+    record = {
+        "manifest": checkpoint.manifest(), "seal": checkpoint.fingerprint, "state": state,
+        "caller": base64.b64encode(caller).decode("ascii"),
+        "packet": base64.b64encode(checkpoint.packet).decode("ascii"),
+        "feedback": feedback, "terminal": terminal, "plan": prepared.plan.plan_fingerprint,
+        "projection": prepared.plan.projection_fingerprint,
+        "core": str(Path(quantbt.__file__).resolve()), "native": str(Path(native.__file__).resolve()),
+    }
+    admitted_paths = [str(Path(record[field]).parents[1]) for field in ("core", "native")]
+    child_path = list(dict.fromkeys([*admitted_paths, *sys.path]))
+    entry = (
+        f"import sys; sys.path[:] = {child_path!r}; "
+        f"from {__name__} import detached_path_reader; detached_path_reader()"
+    )
+    worker = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", entry], input=json.dumps(record),
+        text=True, capture_output=True, timeout=45, check=False)
+    assert worker.returncode == 0, worker.stderr
+    confirmation = json.loads(worker.stdout)
+    assert confirmation["pid"] != os.getpid()
+    assert (confirmation["plan"], confirmation["seal"]) == (prepared.plan.plan_fingerprint, checkpoint.fingerprint)
 
 
 def test_modeled_path_rejects_non_gtc_before_order_admission():
