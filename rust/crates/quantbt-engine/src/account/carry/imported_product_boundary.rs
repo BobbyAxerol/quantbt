@@ -213,7 +213,7 @@ impl ImportedProductBoundaryV1 {
         Ok(())
     }
 
-    fn payment<'a>(&self, event: &'a CarryEventV1) -> FinancialResult<Option<(u64, i64)>> {
+    fn payment(&self, event: &CarryEventV1) -> FinancialResult<Option<(u64, i64)>> {
         use ProductActionV1 as A;
         match &event.action {
             CarryActionV1::Product(A::Payment { settlement, count })
@@ -375,7 +375,7 @@ impl ImportedProductBoundaryV1 {
             || (claim.amount, claim.remaining) != (previous_total, previous_remaining)
             || operation.revision != claim.revision.checked_add(1).ok_or_else(invalid)?
             || !matches!(source.kind, Kind::Correction { .. })
-            || session.account.applied.get(&source.operation_id).is_none()
+            || !session.account.applied.contains_key(&source.operation_id)
             || (operation.economic_at, operation.available_at)
                 != (source.available_at, source.available_at)
             || !matches!(original.kind, Kind::PositionSettlement { account:a, instrument:i, payout, .. }
@@ -617,13 +617,12 @@ impl ImportedProductBoundaryV1 {
             if self.claims.contains_key(&event.event_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
-            if let Some((settlement, count)) = self.payment(event)? {
-                if let Some((prior, _, _)) =
+            if let Some((settlement, count)) = self.payment(event)?
+                && let Some((prior, _, _)) =
                     payments.insert(event.event_id, (event, settlement, count))
-                    && prior != event
-                {
-                    return Err(FinancialErrorV1::DuplicateConflict);
-                }
+                && prior != event
+            {
+                return Err(FinancialErrorV1::DuplicateConflict);
             }
             match &event.action {
                 CarryActionV1::Order(

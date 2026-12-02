@@ -81,17 +81,16 @@ pub(super) fn validate(packet: &Packet) -> Result<(), RuntimeFailureV1> {
             return Err(invalid("native owner input dimensions differ"));
         }
     }
-    if let Some((config, records)) = &data.order_ambiguity {
-        if config.1 != 0
+    if let Some((config, records)) = &data.order_ambiguity
+        && (config.1 != 0
             || config.2 != bars
             || config.0 == 0
             || records.len() > config.0
             || records.iter().enumerate().any(|(i, row)| {
                 row.sequence != i as u64 || row.first_bar.is_some_and(|bar| bar >= bars)
-            })
-        {
-            return Err(invalid("native order audit window/records differ"));
-        }
+            }))
+    {
+        return Err(invalid("native order audit window/records differ"));
     }
     let config = BarImmutableConfigurationV1 {
         contract_sizes: &data.contract_sizes,

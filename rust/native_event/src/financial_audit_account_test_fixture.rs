@@ -1,9 +1,9 @@
-use super::*;
 use quantbt_domain::{
     ids::{AccountId, CurrencyId, InstrumentId},
-    quantity_contract::DecimalQuantumV1,
+    quantity_contract::{DecimalQuantumV1, PriceDomain, RoundingMode},
 };
-use std::collections::BTreeMap;
+use quantbt_engine::account::native_currency::*;
+use std::{collections::BTreeMap, sync::Arc};
 
 pub(super) const A: AccountId = AccountId(7);
 pub(super) const B: AccountId = AccountId(1);

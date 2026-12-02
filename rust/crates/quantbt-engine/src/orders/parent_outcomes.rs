@@ -352,10 +352,10 @@ impl ParentOutcomeStoreV1 {
         if self.flags.capacity() > max_capacity {
             self.flags.shrink_to(max_capacity);
         }
-        if let Some(basis) = self.fill_basis.as_mut() {
-            if basis.capacity() > max_capacity {
-                basis.shrink_to(max_capacity);
-            }
+        if let Some(basis) = self.fill_basis.as_mut()
+            && basis.capacity() > max_capacity
+        {
+            basis.shrink_to(max_capacity);
         }
         if self.aliases.capacity() > max_capacity {
             self.aliases.shrink_to(max_capacity);

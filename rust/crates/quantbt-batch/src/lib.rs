@@ -1602,7 +1602,7 @@ impl NativeWfoRuntimeV2 {
         if self.closed() {
             return Err("native WFO runtime is closed".to_owned());
         }
-        let work = match capture
+        let work = capture
             .map(|capture| {
                 if expected_rows > capture.max_rows() {
                     return Err(
@@ -1639,11 +1639,7 @@ impl NativeWfoRuntimeV2 {
                     roster,
                 )
             })
-            .transpose()
-        {
-            Ok(work) => work,
-            Err(error) => return Err(error),
-        };
+            .transpose()?;
         let mut result = self.run_active(
             batch,
             output,

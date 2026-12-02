@@ -7,6 +7,11 @@ use crate::{
 };
 use quantbt_domain::ids::OrderHandle;
 
+pub(super) struct DepthFillPolicy {
+    pub(super) consume_book: bool,
+    pub(super) cancel_remainder: Option<&'static str>,
+}
+
 struct StagedLevel {
     order: NativeOrderV1,
     report: OrderReportV1,
@@ -27,7 +32,17 @@ impl CarrySessionV1 {
         role: OrderLiquidityRoleV1,
         consume_book: bool,
     ) -> FinancialResult<bool> {
-        self.fill_depth_order_with_remainder(event, handle, old, levels, role, consume_book, None)
+        self.fill_depth_order_with_remainder(
+            event,
+            handle,
+            old,
+            levels,
+            role,
+            DepthFillPolicy {
+                consume_book,
+                cancel_remainder: None,
+            },
+        )
     }
 
     pub(super) fn fill_depth_order_with_remainder(
@@ -37,9 +52,12 @@ impl CarrySessionV1 {
         old: NativeOrderV1,
         levels: &[BookLevelV1],
         role: OrderLiquidityRoleV1,
-        consume_book: bool,
-        cancel_remainder: Option<&'static str>,
+        policy: DepthFillPolicy,
     ) -> FinancialResult<bool> {
+        let DepthFillPolicy {
+            consume_book,
+            cancel_remainder,
+        } = policy;
         let immediate = cancel_remainder.is_some()
             || matches!(
                 old.place.tif,

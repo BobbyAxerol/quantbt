@@ -113,14 +113,13 @@ impl LiquidityStateV1 {
                     return Err(FinancialErrorV1::Capacity);
                 }
             }
-            LiquidityEventKindV1::Bar { open_at, .. } => {
+            LiquidityEventKindV1::Bar { open_at, .. }
                 if !self
                     .bars
                     .contains_key(&(event.symbol, event.epoch, *open_at))
-                    && self.bars.len() >= MAXIMUM_RETAINED_IDENTITIES_V1
-                {
-                    return Err(FinancialErrorV1::Capacity);
-                }
+                    && self.bars.len() >= MAXIMUM_RETAINED_IDENTITIES_V1 =>
+            {
+                return Err(FinancialErrorV1::Capacity);
             }
             _ => {}
         }
@@ -153,13 +152,13 @@ impl LiquidityStateV1 {
 
     fn conflict<T>(&mut self, symbol: u32, known_at: i64) -> FinancialResult<T> {
         let mut next = self.clone();
-        if let Some(book) = next.symbols.get_mut(&symbol) {
-            if book.valid {
-                book.valid = false;
-                book.invalidated_at = Some(known_at.max(book.known_at));
-                increment(&mut next.counters.gaps, 1)?;
-                increment(&mut next.generation, 1)?;
-            }
+        if let Some(book) = next.symbols.get_mut(&symbol)
+            && book.valid
+        {
+            book.valid = false;
+            book.invalidated_at = Some(known_at.max(book.known_at));
+            increment(&mut next.counters.gaps, 1)?;
+            increment(&mut next.generation, 1)?;
         }
         *self = next;
         Err(FinancialErrorV1::DuplicateConflict)

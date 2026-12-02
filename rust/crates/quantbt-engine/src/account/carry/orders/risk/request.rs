@@ -56,16 +56,16 @@ pub(super) fn candidate_operations(
         })
         .collect();
     for operation in &mut operations {
-        if let Some(use_) = &operation.reservation {
-            if !account.state().reservations.contains_key(&use_.id) && !staged.contains(&use_.id) {
-                if candidate.reservation_id != Some(use_.id) || !use_.required_remainder.is_empty()
-                {
-                    return Err(FinancialErrorV1::InvalidReservation);
-                }
-                // Admission precedes reserve commit. A prospective token is not
-                // money; spend actual available balances in the envelope.
-                operation.reservation = None;
+        if let Some(use_) = &operation.reservation
+            && !account.state().reservations.contains_key(&use_.id)
+            && !staged.contains(&use_.id)
+        {
+            if candidate.reservation_id != Some(use_.id) || !use_.required_remainder.is_empty() {
+                return Err(FinancialErrorV1::InvalidReservation);
             }
+            // Admission precedes reserve commit. A prospective token is not
+            // money; spend actual available balances in the envelope.
+            operation.reservation = None;
         }
     }
     Ok(operations)
@@ -114,7 +114,7 @@ fn candidate_account_inner(
                 instrument,
                 lots,
                 ..
-            } => Some((account, 1_u8, u32::from(instrument.0), 0_u32, lots.signum())),
+            } => Some((account, 1_u8, instrument.0, 0_u32, lots.signum())),
             FinancialOperationKindV1::SpotFill {
                 account,
                 base,

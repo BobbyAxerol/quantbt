@@ -2,6 +2,8 @@
 mod adverse;
 mod atomic;
 #[cfg(test)]
+mod atomic_test_support;
+#[cfg(test)]
 mod atomic_tests;
 mod budgets;
 mod financial;

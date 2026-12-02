@@ -1,11 +1,9 @@
 use super::*;
-use crate::financial_output::FinancialReplayOutputCore;
+use crate::{
+    financial_audit_account_test_fixture as fixture, financial_output::FinancialReplayOutputCore,
+};
 use pyo3::types::PyInt;
-use quantbt_domain::quantity_contract::{PriceDomain, RoundingMode};
 use quantbt_engine::account::native_currency::*;
-
-#[path = "financial_audit_account_test_fixture.rs"]
-mod fixture;
 
 fn plan() -> FinancialAuditPlanV1 {
     FinancialAuditPlanV1 {

@@ -112,21 +112,20 @@ fn assert_complete_output_equal(left: &NativeExecutionOutputV1, right: &NativeEx
     let (mut left, mut right) = (left.clone(), right.clone());
     if let (NativeExecutionOutputV1::Audit(left), NativeExecutionOutputV1::Audit(right)) =
         (&mut left, &mut right)
+        && let (Some(left), Some(right)) = (&mut left.terminal_state, &mut right.terminal_state)
     {
-        if let (Some(left), Some(right)) = (&mut left.terminal_state, &mut right.terminal_state) {
-            for (left, right) in [
-                (&mut left.qty, &mut right.qty),
-                (&mut left.remaining_qty, &mut right.remaining_qty),
-                (&mut left.price, &mut right.price),
-                (&mut left.trigger, &mut right.trigger),
-            ] {
-                assert_eq!(
-                    left.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
-                    right.iter().map(|v| v.to_bits()).collect::<Vec<_>>()
-                );
-                left.fill(0.0);
-                right.fill(0.0);
-            }
+        for (left, right) in [
+            (&mut left.qty, &mut right.qty),
+            (&mut left.remaining_qty, &mut right.remaining_qty),
+            (&mut left.price, &mut right.price),
+            (&mut left.trigger, &mut right.trigger),
+        ] {
+            assert_eq!(
+                left.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
+                right.iter().map(|v| v.to_bits()).collect::<Vec<_>>()
+            );
+            left.fill(0.0);
+            right.fill(0.0);
         }
     }
     assert_eq!(left, right);

@@ -1,3 +1,4 @@
+use super::super::scheduling::SubmissionActor;
 use super::*;
 use crate::orders::{
     algorithms_v1::TriggerSourceV1,
@@ -188,8 +189,10 @@ impl CarrySessionV1 {
             event.event_id,
             &commands,
             at,
-            ActorV1::Native,
-            true,
+            SubmissionActor {
+                by: ActorV1::Native,
+                local: true,
+            },
             Vec::new(),
             CommandWorkOriginV1::Algorithm,
         )?;

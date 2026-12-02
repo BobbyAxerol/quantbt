@@ -62,12 +62,11 @@ impl CarrySessionV1 {
             .economic
             .get(&response.event_id)
             .and_then(|reply| self.maintenance_source(reply, command.command_id))
+            && self.maintenance_source(event, command.command_id) != Some(mandate)
         {
-            if self.maintenance_source(event, command.command_id) != Some(mandate) {
-                return Err(FinancialErrorV1::InvalidInput(
-                    "maintenance business response requires its native mandate",
-                ));
-            }
+            return Err(FinancialErrorV1::InvalidInput(
+                "maintenance business response requires its native mandate",
+            ));
         }
         let (order_id, revision, compatible) = match command.kind {
             OrderCommandKindV1::Place(ref place) => (

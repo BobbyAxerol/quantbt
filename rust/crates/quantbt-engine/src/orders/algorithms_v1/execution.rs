@@ -6,6 +6,13 @@ use super::{
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
 
+struct DecisionContext<'market, 'output> {
+    at: i64,
+    levels: &'market [LiquidityLevelViewV1],
+    multiple: i64,
+    commands: &'output mut Vec<OrderCommandV1>,
+}
+
 impl AlgorithmStateV1 {
     pub(super) fn decide_inner(
         &mut self,
@@ -65,33 +72,35 @@ impl AlgorithmStateV1 {
                     ..
                 } => {
                     self.slicing(
-                        at,
-                        levels,
-                        multiple,
+                        DecisionContext {
+                            at,
+                            levels,
+                            multiple,
+                            commands: &mut commands,
+                        },
                         reference,
                         child_count,
                         minimum_child_count,
                         cadence_ns,
                         twap,
-                        &mut commands,
                     )?;
                 }
                 _ if self.children.is_empty() => {
                     let style = self.initial_style(at, levels, multiple)?;
-                    if let Some(style) = style {
-                        if self.place_child(
+                    if let Some(style) = style
+                        && self.place_child(
                             AlgorithmChildRoleV1::Entry,
                             self.spec.template.demand,
                             style,
                             at,
                             &mut commands,
-                        )? {
-                            self.attempts = 1;
-                            self.initial_price = price(style);
-                            if let AlgorithmPolicyV1::Chase { cadence_ns, .. } = self.spec.policy {
-                                self.next_release =
-                                    at.checked_add(cadence_ns).ok_or(Error::Overflow)?;
-                            }
+                        )?
+                    {
+                        self.attempts = 1;
+                        self.initial_price = price(style);
+                        if let AlgorithmPolicyV1::Chase { cadence_ns, .. } = self.spec.policy {
+                            self.next_release =
+                                at.checked_add(cadence_ns).ok_or(Error::Overflow)?;
                         }
                     }
                 }
@@ -102,14 +111,16 @@ impl AlgorithmStateV1 {
                     max_distance_ticks,
                 } => {
                     self.chase(
-                        at,
-                        levels,
-                        multiple,
+                        DecisionContext {
+                            at,
+                            levels,
+                            multiple,
+                            commands: &mut commands,
+                        },
                         reference,
                         cadence_ns,
                         max_attempts,
                         max_distance_ticks,
-                        &mut commands,
                     )?;
                 }
                 _ => {}
@@ -190,15 +201,18 @@ impl AlgorithmStateV1 {
 
     fn chase(
         &mut self,
-        at: i64,
-        levels: &[LiquidityLevelViewV1],
-        multiple: i64,
+        context: DecisionContext<'_, '_>,
         reference: BboReferenceV1,
         cadence: i64,
         max_attempts: usize,
         max_distance: i64,
-        commands: &mut Vec<OrderCommandV1>,
     ) -> FinancialResult<()> {
+        let DecisionContext {
+            at,
+            levels,
+            multiple,
+            commands,
+        } = context;
         if at < self.next_release
             || self.children[0].terminal
             || self.children[0].pending.is_some()
@@ -270,16 +284,19 @@ impl AlgorithmStateV1 {
 
     fn slicing(
         &mut self,
-        at: i64,
-        levels: &[LiquidityLevelViewV1],
-        multiple: i64,
+        context: DecisionContext<'_, '_>,
         reference: Option<BboReferenceV1>,
         maximum: i64,
         minimum: i64,
         cadence: i64,
         twap: bool,
-        commands: &mut Vec<OrderCommandV1>,
     ) -> FinancialResult<()> {
+        let DecisionContext {
+            at,
+            levels,
+            multiple,
+            commands,
+        } = context;
         if at < self.next_release {
             return Ok(());
         }

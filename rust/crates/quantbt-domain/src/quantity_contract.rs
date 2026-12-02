@@ -1008,9 +1008,9 @@ mod tests {
                     RoundingMode::TowardZero,
                     RoundingMode::HalfEven,
                 ] {
-                    let candidates = -20_i64..=20;
+                    let mut candidates = -20_i64..=20;
                     let expected = match mode {
-                        RoundingMode::Exact => candidates.filter(|n| n * step == raw).next(),
+                        RoundingMode::Exact => candidates.find(|n| n * step == raw),
                         RoundingMode::Floor => candidates.filter(|n| n * step <= raw).max(),
                         RoundingMode::Ceiling => candidates.filter(|n| n * step >= raw).min(),
                         RoundingMode::TowardZero => candidates

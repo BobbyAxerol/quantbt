@@ -481,10 +481,10 @@ impl FullSession {
         position: f64,
         cost: f64,
     ) {
-        if let Some(journal) = &mut self.executed_outcomes {
-            if position != 0.0 || cost != 0.0 {
-                journal.funding(bar, symbol, position, cost);
-            }
+        if let Some(journal) = &mut self.executed_outcomes
+            && (position != 0.0 || cost != 0.0)
+        {
+            journal.funding(bar, symbol, position, cost);
         }
     }
 

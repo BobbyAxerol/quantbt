@@ -86,10 +86,7 @@ fn notice(
     child: usize,
     id: u64,
     kind: OrderReportKindV1,
-    filled: i64,
-    lots: i64,
-    working: i64,
-    terminal: i64,
+    [filled, lots, working, terminal]: [i64; 4],
     at: i64,
 ) -> OrderReportV1 {
     let child = &state.children[child];
@@ -140,13 +137,10 @@ fn report(
     child: usize,
     id: u64,
     kind: OrderReportKindV1,
-    filled: i64,
-    lots: i64,
-    working: i64,
-    terminal: i64,
+    counts: [i64; 4],
     at: i64,
 ) {
-    let report = notice(state, child, id, kind, filled, lots, working, terminal, at);
+    let report = notice(state, child, id, kind, counts, at);
     state.on_report(&report).unwrap();
 }
 
@@ -229,7 +223,14 @@ fn default_protection_gtd_is_parent_deadline_for_every_entry_tif() {
         value.template.tif = tif;
         let mut state = state(value);
         assert_eq!(placed(&decide(&mut state, 0, 100), 0).tif, tif);
-        report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+        report(
+            &mut state,
+            0,
+            1,
+            OrderReportKindV1::Filled,
+            [10, 10, 0, 0],
+            1,
+        );
         state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
         let tp = decide(&mut state, 2, 100);
         assert_eq!(
@@ -251,14 +252,28 @@ fn accepted_then_expired_stop(locus: AlgorithmLocusV1, maximum_actions: usize) -
     value.maximum_actions = maximum_actions;
     let mut state = state(value);
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     let tp = decide(&mut state, 2, 100);
     assert_eq!(
         placed(&tp, 0).tif,
         OrderTimeInForceV1::Gtd { expires_at: 100 }
     );
-    report(&mut state, 1, 2, OrderReportKindV1::Accepted, 0, 0, 4, 0, 2);
+    report(
+        &mut state,
+        1,
+        2,
+        OrderReportKindV1::Accepted,
+        [0, 0, 4, 0],
+        2,
+    );
     state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
     let stop = decide(&mut state, 4, 100);
     assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(6));
@@ -266,8 +281,22 @@ fn accepted_then_expired_stop(locus: AlgorithmLocusV1, maximum_actions: usize) -
         placed(&stop, 0).tif,
         OrderTimeInForceV1::Gtd { expires_at: 5 }
     );
-    report(&mut state, 2, 3, OrderReportKindV1::Accepted, 0, 0, 6, 0, 4);
-    report(&mut state, 2, 4, OrderReportKindV1::Expired, 0, 0, 0, 6, 5);
+    report(
+        &mut state,
+        2,
+        3,
+        OrderReportKindV1::Accepted,
+        [0, 0, 6, 0],
+        4,
+    );
+    report(
+        &mut state,
+        2,
+        4,
+        OrderReportKindV1::Expired,
+        [0, 0, 0, 6],
+        5,
+    );
     state
 }
 
@@ -335,10 +364,7 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
                         child,
                         id,
                         OrderReportKindV1::Rejected,
-                        0,
-                        0,
-                        0,
-                        6,
+                        [0, 0, 0, 6],
                         5,
                     );
                     rejected.accepted_count = 0;
@@ -374,10 +400,7 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
             1,
             20,
             OrderReportKindV1::Canceled,
-            0,
-            0,
-            0,
-            4,
+            [0, 0, 0, 4],
             6,
         );
         assert_eq!(state.output().exit_committed_lots, 0);
@@ -389,10 +412,17 @@ fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded
 fn pre_expiry_stop_rejection_still_retries_with_the_same_child_expiry() {
     let mut state = state(bracket_expiring_at(Some(5)));
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
     decide(&mut state, 2, 100);
-    let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, 0, 0, 0, 10, 3);
+    let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, [0, 0, 0, 10], 3);
     rejected.accepted_count = 0;
     state.on_report(&rejected).unwrap();
     let retry = decide(&mut state, 3, 100);
@@ -579,9 +609,9 @@ fn exact_report_retries_conflict_and_catchup_never_regress_quantities() {
     value.locus = AlgorithmLocusV1::Client;
     let mut state = state(value);
     decide(&mut state, 0, 100);
-    let accepted = notice(&state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 10, 0, 1);
+    let accepted = notice(&state, 0, 1, OrderReportKindV1::Accepted, [0, 0, 10, 0], 1);
     state.on_report(&accepted).unwrap();
-    report(&mut state, 0, 3, OrderReportKindV1::Filled, 3, 3, 7, 0, 3);
+    report(&mut state, 0, 3, OrderReportKindV1::Filled, [3, 3, 7, 0], 3);
     let before = state.clone();
     state.on_report(&accepted).unwrap();
     assert_eq!(state, before);
@@ -605,7 +635,7 @@ fn exact_report_retries_conflict_and_catchup_never_regress_quantities() {
 fn business_place_rejection_keeps_original_terminal_demand() {
     let mut state = state(bbo());
     decide(&mut state, 0, 100);
-    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, 0, 0, 0, 10, 1);
+    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, [0, 0, 0, 10], 1);
     rejected.accepted_count = 0;
     state.on_report(&rejected).unwrap();
     assert_eq!(state.output().terminal_unfilled_count, 10);
@@ -616,7 +646,7 @@ fn business_place_rejection_keeps_original_terminal_demand() {
 fn external_cancel_after_place_rejection_preserves_terminal_demand() {
     let mut state = state(bbo());
     decide(&mut state, 0, 100);
-    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, 0, 0, 0, 10, 1);
+    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, [0, 0, 0, 10], 1);
     rejected.accepted_count = 0;
     state.on_report(&rejected).unwrap();
     let cancel = OrderCommandV1 {
@@ -655,10 +685,7 @@ fn chase_waits_for_effective_ack_and_rejection_keeps_old_price() {
         0,
         1,
         OrderReportKindV1::Accepted,
-        0,
-        0,
-        10,
-        0,
+        [0, 0, 10, 0],
         1,
     );
     assert!(matches!(
@@ -675,10 +702,7 @@ fn chase_waits_for_effective_ack_and_rejection_keeps_old_price() {
         0,
         2,
         OrderReportKindV1::Rejected,
-        0,
-        0,
-        10,
-        0,
+        [0, 0, 10, 0],
         12,
     );
     assert_eq!(state.output().children[0].accepted_price_ticks, Some(100));
@@ -688,10 +712,7 @@ fn chase_waits_for_effective_ack_and_rejection_keeps_old_price() {
         0,
         3,
         OrderReportKindV1::Amended,
-        0,
-        0,
-        10,
-        0,
+        [0, 0, 10, 0],
         21,
     );
     assert_eq!(state.output().children[0].accepted_price_ticks, Some(103));
@@ -718,10 +739,7 @@ fn chase_distance_never_escalates_to_market() {
         0,
         1,
         OrderReportKindV1::Accepted,
-        0,
-        0,
-        10,
-        0,
+        [0, 0, 10, 0],
         1,
     );
     let decision = decide(&mut state, 10, 103);
@@ -758,12 +776,26 @@ fn cancel_pending_and_late_fill_do_not_reuse_slice_budget() {
         placed(&decide(&mut state, 0, 100), 0).demand,
         OrderDemandV1::Lots(4)
     );
-    report(&mut state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 4, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 4, 0],
+        1,
+    );
     assert!(matches!(
         decide(&mut state, 10, 100).commands[0].kind,
         OrderCommandKindV1::Cancel { .. }
     ));
-    report(&mut state, 0, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 11);
+    report(
+        &mut state,
+        0,
+        2,
+        OrderReportKindV1::Filled,
+        [2, 2, 2, 0],
+        11,
+    );
     assert!(decide(&mut state, 11, 100).commands.is_empty());
     assert_eq!(
         (
@@ -778,10 +810,7 @@ fn cancel_pending_and_late_fill_do_not_reuse_slice_budget() {
         0,
         3,
         OrderReportKindV1::Canceled,
-        3,
-        3,
-        0,
-        1,
+        [3, 3, 0, 1],
         12,
     );
     let replacement = decide(&mut state, 12, 100);
@@ -807,10 +836,7 @@ fn quote_slices_keep_original_budget_unit_and_actual_lots_separate() {
         0,
         1,
         OrderReportKindV1::Accepted,
-        0,
-        0,
-        40,
-        0,
+        [0, 0, 40, 0],
         1,
     );
     decide(&mut state, 10, 100);
@@ -819,10 +845,7 @@ fn quote_slices_keep_original_budget_unit_and_actual_lots_separate() {
         0,
         2,
         OrderReportKindV1::Canceled,
-        35,
-        3,
-        0,
-        5,
+        [35, 3, 0, 5],
         12,
     );
     let decision = decide(&mut state, 12, 100);
@@ -879,7 +902,7 @@ fn client_deadline_is_known_incomplete_until_late_terminal_feedback() {
     spec.deadline_at = 5;
     let mut state = state(spec);
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 2, 2, 8, 0, 1);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, [2, 2, 8, 0], 1);
     let cancel = decide(&mut state, 5, 100);
     assert_eq!(cancel.commands.len(), 1);
     assert_eq!(
@@ -891,7 +914,14 @@ fn client_deadline_is_known_incomplete_until_late_terminal_feedback() {
     );
     assert_eq!(state.output().knowledge, AlgorithmKnowledgeV1::ActorKnown);
     assert!(decide(&mut state, 6, 100).commands.is_empty());
-    report(&mut state, 0, 2, OrderReportKindV1::Canceled, 3, 3, 0, 7, 8);
+    report(
+        &mut state,
+        0,
+        2,
+        OrderReportKindV1::Canceled,
+        [3, 3, 0, 7],
+        8,
+    );
     assert_eq!(
         (
             state.output().filled_count,
@@ -909,12 +939,19 @@ fn fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill() {
         ProtectionActivationV1::PartialFill,
     ));
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     let tp = decide(&mut state, 2, 100);
     assert_eq!(placed(&tp, 0).demand, OrderDemandV1::Lots(4));
     assert!(placed(&tp, 0).reduce_only);
-    report(&mut state, 1, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 3);
+    report(&mut state, 1, 2, OrderReportKindV1::Filled, [2, 2, 2, 0], 3);
     state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
     let stop = decide(&mut state, 4, 100);
     assert_eq!(stop.commands.len(), 1);
@@ -924,7 +961,7 @@ fn fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill() {
         OrderStyleV1::Limit { price_ticks: 94 }
     );
     assert_eq!(state.output().pending_protection_lots, 2);
-    report(&mut state, 2, 3, OrderReportKindV1::Filled, 3, 3, 3, 0, 5);
+    report(&mut state, 2, 3, OrderReportKindV1::Filled, [3, 3, 3, 0], 5);
     let oco = decide(&mut state, 5, 100);
     assert_eq!(oco.commands.len(), 1);
     assert!(matches!(
@@ -935,7 +972,14 @@ fn fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill() {
         state.output().children[1].cancel_cause,
         Some(AlgorithmCancelCauseV1::OcoFill)
     );
-    report(&mut state, 1, 4, OrderReportKindV1::Canceled, 3, 3, 0, 1, 6);
+    report(
+        &mut state,
+        1,
+        4,
+        OrderReportKindV1::Canceled,
+        [3, 3, 0, 1],
+        6,
+    );
     let replacement = decide(&mut state, 6, 100);
     assert_eq!(placed(&replacement, 0).demand, OrderDemandV1::Lots(1));
     let out = state.output();
@@ -956,7 +1000,14 @@ fn fully_committed_tp_leaves_stop_waiting_not_fabricated_protection() {
         ProtectionActivationV1::PartialFill,
     ));
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 120, 2).unwrap();
     assert_eq!(decide(&mut state, 2, 100).commands.len(), 2);
     state.on_observation(TriggerSourceV1::Last, 90, 3).unwrap();
@@ -984,10 +1035,17 @@ fn trigger_oco_rearms_remaining_stop_after_partial_tp_actual_knowledge() {
         ProtectionActivationV1::PartialFill,
     ));
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     decide(&mut state, 2, 100);
-    report(&mut state, 1, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 3);
+    report(&mut state, 1, 2, OrderReportKindV1::Filled, [2, 2, 2, 0], 3);
     assert_eq!(state.output().protection_revision, 1);
     state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
     let stop = decide(&mut state, 4, 100);
@@ -1008,7 +1066,7 @@ fn prior_known_price_triggers_only_when_partial_entry_becomes_known() {
     decide(&mut state, 0, 100);
     state.on_observation(TriggerSourceV1::Last, 90, 1).unwrap();
     assert!(!state.output().stop_triggered);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 5);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, [3, 3, 7, 0], 5);
     assert!(state.output().stop_triggered);
     let decision = decide(&mut state, 5, 100);
     assert_eq!(placed(&decision, 0).demand, OrderDemandV1::Lots(3));
@@ -1034,14 +1092,11 @@ fn newly_unmasked_quantity_snapshot_uses_gap_closure_not_old_receipt_time() {
         0,
         1,
         OrderReportKindV1::Accepted,
-        0,
-        0,
-        10,
-        0,
+        [0, 0, 10, 0],
         1,
     );
     state.on_observation(TriggerSourceV1::Last, 90, 13).unwrap();
-    let mut now_usable = notice(&state, 0, 2, OrderReportKindV1::Filled, 3, 3, 7, 0, 10);
+    let mut now_usable = notice(&state, 0, 2, OrderReportKindV1::Filled, [3, 3, 7, 0], 10);
     now_usable.received_at = 12;
     state.establish_frontier(30).unwrap();
     state.on_report(&now_usable).unwrap();
@@ -1074,10 +1129,17 @@ fn activation_variants_never_protect_unfilled_entry_quantity() {
     ] {
         let mut state = state(bracket(OcoCancelV1::Fill, activation));
         decide(&mut state, 0, 100);
-        report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 1);
+        report(&mut state, 0, 1, OrderReportKindV1::Filled, [3, 3, 7, 0], 1);
         state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
         assert!(!state.output().protection_activated);
-        report(&mut state, 0, 2, OrderReportKindV1::Canceled, 3, 3, 0, 7, 3);
+        report(
+            &mut state,
+            0,
+            2,
+            OrderReportKindV1::Canceled,
+            [3, 3, 0, 7],
+            3,
+        );
         assert_eq!(
             state.output().protection_activated,
             activation == ProtectionActivationV1::ParentTerminalWithFill
@@ -1100,7 +1162,14 @@ fn ordered_trailing_selected_source_and_gap_trigger_do_not_invent_a_fill() {
         stop_limit_offset_ticks: Some(2),
     }));
     decide(&mut state, 0, 100);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
     state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     state
         .on_observation(TriggerSourceV1::Index, 200, 3)
@@ -1140,7 +1209,7 @@ fn trailing_can_activate_from_a_price_known_before_fill_receipt() {
     }));
     decide(&mut state, 0, 100);
     state.on_observation(TriggerSourceV1::Mark, 111, 1).unwrap();
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 5);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, [3, 3, 7, 0], 5);
     assert_eq!(
         (
             state.output().trailing_extreme_ticks,
@@ -1156,7 +1225,7 @@ fn audit_suppression_and_bounded_trace_do_not_change_report_identity() {
     let mut state = state(bbo());
     state.set_audit(false);
     decide(&mut state, 0, 100);
-    let report = notice(&state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 10, 0, 1);
+    let report = notice(&state, 0, 1, OrderReportKindV1::Accepted, [0, 0, 10, 0], 1);
     state.on_report(&report).unwrap();
     let before = state.clone();
     state.on_report(&report).unwrap();

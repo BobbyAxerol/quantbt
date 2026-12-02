@@ -501,7 +501,8 @@ fn hooks_outside_active_guard_invalidate_capture_and_prevent_fresh_reuse() {
 
 #[test]
 fn invalid_account_and_bar_sequences_cannot_be_repaired_into_complete_capture() {
-    let cases: [(&str, fn(&mut ExecutionWorkProbeV1)); 10] = [
+    type InvalidSequence = (&'static str, fn(&mut ExecutionWorkProbeV1));
+    let cases: [InvalidSequence; 10] = [
         ("bar before account start", |probe| {
             probe.enter_scoring_bar(0)
         }),

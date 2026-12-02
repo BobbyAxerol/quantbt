@@ -338,8 +338,7 @@ fn favorable_open_gap_then_stop_touch_uses_stop_at_range_availability() {
     let owner = s.order_execution().unwrap();
     let fill = (1..owner.next_report_id())
         .filter_map(|id| owner.order_report(id))
-        .filter(|r| r.kind == OrderReportKindV1::Filled)
-        .last()
+        .rfind(|r| r.kind == OrderReportKindV1::Filled)
         .unwrap();
     assert_eq!(fill.fill_price_ticks, Some(9000));
     assert_eq!(fill.economic_at, 2 * BAR_HOUR_NS_V1 + BAR_RANGE_DELAY_NS_V1);

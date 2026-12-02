@@ -62,10 +62,10 @@ pub(super) fn merge(
         {
             return Err(error("parent package/account/atomic policy"));
         }
-        if let Some(old) = logical.insert(command.command_id, command.clone()) {
-            if old != command {
-                return Err(error("conflicting logical parent command"));
-            }
+        if let Some(old) = logical.insert(command.command_id, command.clone())
+            && old != command
+        {
+            return Err(error("conflicting logical parent command"));
         }
         let mut event = super::super::external(
             &row,

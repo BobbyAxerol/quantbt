@@ -202,10 +202,10 @@ fn exactly_one_child_and_two_commands_are_reserved_not_neighboring_order_ids() {
         place(700, 1, 1, OrderTimeInForceV1::Ioc),
         place(30, 1, 1, OrderTimeInForceV1::Ioc),
     ] {
-        if let OrderCommandKindV1::Place(p) = &mut command.kind {
-            if p.order_id == 30 {
-                p.task_id = 70;
-            }
+        if let OrderCommandKindV1::Place(p) = &mut command.kind
+            && p.order_id == 30
+        {
+            p.task_id = 70;
         }
         assert!(
             validate_ingress(

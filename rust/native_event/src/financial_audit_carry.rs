@@ -81,7 +81,7 @@ struct Section {
 
 #[derive(Debug)]
 pub(crate) struct FinancialCarryPagesV1 {
-    snapshot: Arc<CarryAuditSnapshotV1>,
+    _snapshot: Arc<CarryAuditSnapshotV1>,
     sections: Vec<Section>,
     // Aggregate charged source rows, excluding the three fixed headers.
     source_rows: usize,
@@ -130,7 +130,7 @@ impl FinancialCarryPagesV1 {
         }
         index_packages(&mut sections, packages);
         Ok(Self {
-            snapshot,
+            _snapshot: snapshot,
             sections,
             source_rows,
         })
@@ -138,7 +138,7 @@ impl FinancialCarryPagesV1 {
 
     #[cfg(test)]
     pub(crate) fn snapshot(&self) -> &CarryAuditSnapshotV1 {
-        &self.snapshot
+        &self._snapshot
     }
 
     pub(crate) fn sections(&self) -> Vec<(&'static str, usize)> {
@@ -294,8 +294,7 @@ fn page<'py>(
         |error| pyo3::exceptions::PyValueError::new_err(format!("audit carry page: {error}"));
     if limit == 0
         || limit > MAX_PAGE_ROWS
-        || maximum_cells < PAGE_HEADER_CELLS
-        || maximum_cells > MAX_PAGE_CELLS
+        || !(PAGE_HEADER_CELLS..=MAX_PAGE_CELLS).contains(&maximum_cells)
     {
         return Err(invalid(FinancialErrorV1::InvalidInput("page budget")));
     }

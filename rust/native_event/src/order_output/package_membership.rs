@@ -3,6 +3,7 @@ use pyo3::{
     prelude::*,
     types::{PyDict, PyList},
 };
+#[cfg(test)]
 use quantbt_engine::orders::execution_v1::package_output::PackageExecutionOutputV1;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -41,6 +42,7 @@ struct NodeRow {
 }
 
 impl PackageAuditMembershipV1 {
+    #[cfg(test)]
     pub(super) fn capture(rows: &[PackageExecutionOutputV1]) -> Option<Self> {
         // Refuse a partial audit projection, even when only a later row omitted audit.
         if rows.iter().any(|row| !row.audit) {

@@ -4,7 +4,11 @@ use crate::{
     financial_audit_account::FinancialAccountPagesV1, financial_audit_carry::FinancialCarryPagesV1,
     financial_audit_request::FinancialAuditPlanV1,
 };
-use pyo3::{exceptions::PyValueError, prelude::*, types::PyDict};
+use pyo3::{
+    exceptions::PyValueError,
+    prelude::*,
+    types::{PyBytes, PyDict},
+};
 use quantbt_engine::{
     account::{
         carry::{CarryAuditCaptureV1, CarryAuditSnapshotV1, CarrySessionV1},
@@ -16,6 +20,14 @@ use std::sync::Arc;
 
 type AccountCapture = Result<Arc<FinancialAuditSnapshotV1>, String>;
 type CarryCapture = Result<Arc<CarryAuditSnapshotV1>, String>;
+pub(crate) type WorkingOrderHandoffTuple<'py> = (
+    Bound<'py, PyBytes>,
+    Vec<u64>,
+    Vec<u64>,
+    Vec<(u64, Option<u64>, Option<u32>)>,
+);
+pub(crate) type FundingHandoffTuple<'py> = (Bound<'py, PyBytes>, Vec<(u64, u32)>);
+pub(crate) type ProductLifecycleHandoffTuple<'py> = (Bound<'py, PyBytes>, Vec<(u64, Vec<u32>)>);
 
 #[derive(Clone)]
 pub(crate) struct FinancialAuditObservationV1 {
@@ -235,12 +247,7 @@ impl FinancialAuditOutputV1 {
     pub(crate) fn working_order_handoff_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(
-        Bound<'py, pyo3::types::PyBytes>,
-        Vec<u64>,
-        Vec<u64>,
-        Vec<(u64, Option<u64>, Option<u32>)>,
-    )> {
+    ) -> Option<WorkingOrderHandoffTuple<'py>> {
         let clock = self.action_clock()?;
         if let Some(handoff) = clock.modeled_working_order_handoff.as_ref() {
             return Some((
@@ -273,7 +280,7 @@ impl FinancialAuditOutputV1 {
     pub(crate) fn funding_handoff_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
+    ) -> Option<FundingHandoffTuple<'py>> {
         let clock = self.action_clock()?;
         let handoff = clock.funding_handoff.as_ref()?;
         Some((
@@ -285,7 +292,7 @@ impl FinancialAuditOutputV1 {
     pub(crate) fn product_lifecycle_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
+    ) -> Option<ProductLifecycleHandoffTuple<'py>> {
         let clock = self.action_clock()?;
         let handoff = clock.product_lifecycle.as_ref()?;
         Some((

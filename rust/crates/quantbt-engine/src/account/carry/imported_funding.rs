@@ -151,10 +151,10 @@ impl ImportedFundingHandoffV1 {
                         return None;
                     }
                 }
-                CarryActionV1::FundingPayment { entitlement, .. } => {
-                    if payments.insert(row.event_id, entitlement).is_some() {
-                        return None;
-                    }
+                CarryActionV1::FundingPayment { entitlement, .. }
+                    if payments.insert(row.event_id, entitlement).is_some() =>
+                {
+                    return None;
                 }
                 _ => {}
             }

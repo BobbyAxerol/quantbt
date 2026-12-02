@@ -1071,15 +1071,6 @@ fn validate_witness(
     budget.add(prices.len())
 }
 
-fn validate_buffers(
-    buffers: &full::StepBuffers,
-    base: &FullStepResultCore,
-    mask: u8,
-    symbols: usize,
-) -> PyResult<()> {
-    validate_buffers_extended(buffers, base, mask, symbols, 8)
-}
-
 pub(crate) fn validate_buffers_extended(
     buffers: &full::StepBuffers,
     base: &FullStepResultCore,
@@ -1186,6 +1177,7 @@ pub(crate) fn validate_buffers_extended(
     Ok(())
 }
 
+#[cfg(test)]
 #[allow(clippy::too_many_arguments)]
 fn validate(
     base: &FullStepResultCore,
@@ -1868,8 +1860,17 @@ mod tests {
         Python::attach(|py| {
             let valid = order_journal_record();
             assert!(
-                emit_order_journal(py, 1, Some(&[valid.clone()]), 1, 0, OPENING, CLOSING, 1)
-                    .is_ok()
+                emit_order_journal(
+                    py,
+                    1,
+                    Some(std::slice::from_ref(&valid)),
+                    1,
+                    0,
+                    OPENING,
+                    CLOSING,
+                    1
+                )
+                .is_ok()
             );
             let mut invalids = Vec::new();
             let mut bad = valid.clone();

@@ -66,13 +66,12 @@ impl ImportedFxBoundaryV1 {
     ) -> FinancialResult<()> {
         let mut observations = BTreeMap::new();
         for event in events {
-            if let Some(row) = FxValidityV1::from_event(event) {
-                if observations
+            if let Some(row) = FxValidityV1::from_event(event)
+                && observations
                     .insert(row.event_id, (event, row))
                     .is_some_and(|(prior, _)| prior != event)
-                {
-                    return Err(FinancialErrorV1::DuplicateConflict);
-                }
+            {
+                return Err(FinancialErrorV1::DuplicateConflict);
             }
         }
         let mut observations: Vec<_> = observations.into_values().collect();

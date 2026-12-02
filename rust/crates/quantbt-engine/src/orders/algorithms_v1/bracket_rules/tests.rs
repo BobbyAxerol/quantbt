@@ -64,10 +64,7 @@ fn notice(
     state: &AlgorithmStateV1,
     child: usize,
     id: u64,
-    filled: i64,
-    working: i64,
-    terminal: i64,
-    delta: i64,
+    [filled, working, terminal, delta]: [i64; 4],
     price: Option<i64>,
     at: i64,
     kind: OrderReportKindV1,
@@ -117,9 +114,7 @@ fn fill(
     state: &mut AlgorithmStateV1,
     child: usize,
     id: u64,
-    filled: i64,
-    working: i64,
-    delta: i64,
+    [filled, working, delta]: [i64; 3],
     price: i64,
     at: i64,
 ) {
@@ -127,10 +122,7 @@ fn fill(
         state,
         child,
         id,
-        filled,
-        working,
-        0,
-        delta,
+        [filled, working, 0, delta],
         Some(price),
         at,
         OrderReportKindV1::Filled,
@@ -151,7 +143,7 @@ fn first_and_full_activation_use_actual_prefix_and_frozen_cumulative_quota_basis
         let mut first = state(side, ProtectionActivationV1::PartialFill);
         let mut full = state(side, ProtectionActivationV1::FullFill);
         for value in [&mut first, &mut full] {
-            fill(value, 0, 1, 4, 6, 4, 100, 1);
+            fill(value, 0, 1, [4, 6, 4], 100, 1);
         }
         assert!(first.output().protection_activated);
         assert!(!full.output().protection_activated);
@@ -168,7 +160,7 @@ fn first_and_full_activation_use_actual_prefix_and_frozen_cumulative_quota_basis
                 .all(|t| t.lots == 0)
         );
         for value in [&mut first, &mut full] {
-            fill(value, 0, 2, 10, 0, 6, 110, 2);
+            fill(value, 0, 2, [10, 0, 6], 110, 2);
         }
         let fixed = first.output().fill_bracket.unwrap();
         let weighted = full.output().fill_bracket.unwrap();
@@ -193,13 +185,13 @@ fn first_and_full_activation_use_actual_prefix_and_frozen_cumulative_quota_basis
 #[test]
 fn late_parent_fill_extends_only_unfilled_target_quota_and_preserves_prior_commands() {
     let mut value = state(1, ProtectionActivationV1::PartialFill);
-    fill(&mut value, 0, 1, 6, 4, 6, 100, 1);
+    fill(&mut value, 0, 1, [6, 4, 6], 100, 1);
     value.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     let first = value.decide(2, &[], 1).unwrap();
     assert_eq!(place(&first, 0).demand, OrderDemandV1::Lots(1));
-    fill(&mut value, 1, 2, 1, 0, 1, 110, 3);
+    fill(&mut value, 1, 2, [1, 0, 1], 110, 3);
     let prior = value.commands.clone();
-    fill(&mut value, 0, 3, 10, 0, 4, 110, 4);
+    fill(&mut value, 0, 3, [10, 0, 4], 110, 4);
     let next = value.decide(4, &[], 1).unwrap();
     assert_eq!(place(&next, 0).demand, OrderDemandV1::Lots(1));
     assert_eq!(value.commands[..prior.len()], prior);
@@ -215,11 +207,11 @@ fn late_parent_fill_extends_only_unfilled_target_quota_and_preserves_prior_comma
 #[test]
 fn pending_target_is_not_released_to_stop_or_reissued_as_full_new_quota() {
     let mut value = state(1, ProtectionActivationV1::PartialFill);
-    fill(&mut value, 0, 1, 6, 4, 6, 100, 1);
+    fill(&mut value, 0, 1, [6, 4, 6], 100, 1);
     value.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
     value.decide(2, &[], 1).unwrap();
     assert!(value.decide(3, &[], 1).unwrap().commands.is_empty());
-    fill(&mut value, 0, 2, 10, 0, 4, 110, 4);
+    fill(&mut value, 0, 2, [10, 0, 4], 110, 4);
     let more = value.decide(4, &[], 1).unwrap();
     assert_eq!(place(&more, 0).demand, OrderDemandV1::Lots(1));
     value.on_observation(TriggerSourceV1::Last, 90, 5).unwrap();
@@ -245,15 +237,12 @@ fn terminal_partial_activation_and_late_fill_do_not_become_strict_full_or_repric
     let mut terminal = state(1, ProtectionActivationV1::ParentTerminalWithFill);
     let mut full = state(1, ProtectionActivationV1::FullFill);
     for value in [&mut terminal, &mut full] {
-        fill(value, 0, 1, 4, 6, 4, 100, 1);
+        fill(value, 0, 1, [4, 6, 4], 100, 1);
         let report = notice(
             value,
             0,
             2,
-            4,
-            0,
-            6,
-            0,
+            [4, 0, 6, 0],
             None,
             2,
             OrderReportKindV1::Canceled,
@@ -267,10 +256,7 @@ fn terminal_partial_activation_and_late_fill_do_not_become_strict_full_or_repric
         &terminal,
         0,
         3,
-        7,
-        0,
-        3,
-        3,
+        [7, 0, 3, 3],
         Some(110),
         3,
         OrderReportKindV1::Filled,
@@ -296,7 +282,15 @@ fn terminal_partial_activation_and_late_fill_do_not_become_strict_full_or_repric
 #[test]
 fn missing_detail_price_never_activates_from_requested_price_and_retry_conflict_is_atomic() {
     let mut value = state(1, ProtectionActivationV1::PartialFill);
-    let mut report = notice(&value, 0, 1, 4, 6, 0, 4, None, 1, OrderReportKindV1::Filled);
+    let mut report = notice(
+        &value,
+        0,
+        1,
+        [4, 6, 0, 4],
+        None,
+        1,
+        OrderReportKindV1::Filled,
+    );
     value.on_report(&report).unwrap();
     let before = value.clone();
     assert!(!before.output().protection_activated);
@@ -309,7 +303,7 @@ fn missing_detail_price_never_activates_from_requested_price_and_retry_conflict_
 #[test]
 fn incompatible_later_grid_rejects_without_changing_frozen_state_or_commands() {
     let mut value = state(1, ProtectionActivationV1::PartialFill);
-    fill(&mut value, 0, 1, 4, 6, 4, 100, 1);
+    fill(&mut value, 0, 1, [4, 6, 4], 100, 1);
     let before = value.clone();
     assert!(value.decide(2, &[], 5).is_err());
     assert_eq!(value, before);

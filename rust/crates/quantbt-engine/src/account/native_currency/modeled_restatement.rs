@@ -3,6 +3,9 @@
 use super::{transaction::FinancialJournalV1, *};
 use std::collections::{BTreeMap, BTreeSet};
 
+type RestatedFill = (FinancialOperationV1, FinancialPositionV1);
+type RestatedReductionEvidence<'p> = (&'p [RestatedFill], &'p [u64]);
+
 impl FinancialAccountV1 {
     pub(crate) fn preview_modeled_correction_v3(
         &self,
@@ -71,7 +74,7 @@ impl FinancialAccountV1 {
     pub(crate) fn modeled_fill_positions_v3<'p>(
         &self,
         preview: &'p FinancialPreviewV1,
-    ) -> FinancialResult<&'p [(FinancialOperationV1, FinancialPositionV1)]> {
+    ) -> FinancialResult<&'p [RestatedFill]> {
         self.check_modeled_preview_v3(preview)?;
         Ok(&preview.journal.restated_fill_positions)
     }
@@ -79,7 +82,7 @@ impl FinancialAccountV1 {
     pub(crate) fn restated_reduction_evidence<'p>(
         &self,
         preview: &'p FinancialPreviewV1,
-    ) -> FinancialResult<(&'p [(FinancialOperationV1, FinancialPositionV1)], &'p [u64])> {
+    ) -> FinancialResult<RestatedReductionEvidence<'p>> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }

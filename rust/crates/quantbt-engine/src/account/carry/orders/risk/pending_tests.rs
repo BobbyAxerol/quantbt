@@ -534,7 +534,7 @@ fn repriced_eth_remainder_is_checked_as_a_fresh_candidate_not_cached_noop() {
     assert_eq!(
         read_only(&session, || session.check_order_risk(
             &candidate,
-            &[operation.clone()],
+            std::slice::from_ref(&operation),
             101
         )),
         Ok(())

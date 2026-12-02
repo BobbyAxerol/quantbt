@@ -96,19 +96,19 @@ impl FullSession {
 
     pub(super) fn record_execution_work_command(&mut self) {
         self.interactive_work_command();
-        if self.execution_work_step_active {
-            if let Some(probe) = self.execution_work.as_mut() {
-                probe.record_commands(1);
-            }
+        if self.execution_work_step_active
+            && let Some(probe) = self.execution_work.as_mut()
+        {
+            probe.record_commands(1);
         }
     }
 
     pub(super) fn record_execution_work_fills(&mut self, count: u64) {
         self.interactive_work_fills(count);
-        if self.execution_work_step_active {
-            if let Some(probe) = self.execution_work.as_mut() {
-                probe.record_fills(count);
-            }
+        if self.execution_work_step_active
+            && let Some(probe) = self.execution_work.as_mut()
+        {
+            probe.record_fills(count);
         }
     }
 

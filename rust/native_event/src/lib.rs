@@ -22,6 +22,8 @@ mod feedback_financial;
 mod feedback_session;
 mod financial_audit;
 mod financial_audit_account;
+#[cfg(test)]
+mod financial_audit_account_test_fixture;
 mod financial_audit_carry;
 mod financial_audit_operations;
 mod financial_audit_request;

@@ -107,10 +107,10 @@ impl QueueStateV1 {
             .generation
             .checked_add(1)
             .ok_or(FinancialErrorV1::Overflow)?;
-        if let Some(cursor) = &mut self.active_cursor {
-            if let Some(token) = &mut cursor.qualified {
-                token.rebind_checkpoint_owner(old, new)?;
-            }
+        if let Some(cursor) = &mut self.active_cursor
+            && let Some(token) = &mut cursor.qualified
+        {
+            token.rebind_checkpoint_owner(old, new)?;
         }
         self.generation = generation;
         Ok(())

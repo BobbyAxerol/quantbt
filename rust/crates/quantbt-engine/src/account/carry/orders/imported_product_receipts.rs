@@ -719,14 +719,13 @@ impl CarrySessionV1 {
             {
                 return Err(invalid());
             }
-            if let WorkingReceiptHandoff::Modeled(row) = working {
-                if row
+            if let WorkingReceiptHandoff::Modeled(row) = working
+                && (row
                     .inherited_business_events()
                     .any(|event| self.economic.get(&event.event_id) != Some(&event))
-                    || order.business_plan != row.business_plan
-                {
-                    return Err(invalid());
-                }
+                    || order.business_plan != row.business_plan)
+            {
+                return Err(invalid());
             }
         }
         let mut delivered = BTreeMap::new();

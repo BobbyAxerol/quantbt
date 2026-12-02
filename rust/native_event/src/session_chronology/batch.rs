@@ -198,12 +198,12 @@ impl NativeChronologyBatch {
 }
 
 fn attach_batch(owner: &FullReactiveSessionCore, py: Python<'_>, error: PyErr) -> PyErr {
-    if let Some(batch) = &owner.chronology_last_batch {
-        if let Ok(payload) = batch.emit(py) {
-            let _ = error
-                .value(py)
-                .setattr("quantbt_chronology_batch_snapshot", payload);
-        }
+    if let Some(batch) = &owner.chronology_last_batch
+        && let Ok(payload) = batch.emit(py)
+    {
+        let _ = error
+            .value(py)
+            .setattr("quantbt_chronology_batch_snapshot", payload);
     }
     attach_order_outputs(owner, py, error)
 }

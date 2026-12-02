@@ -200,11 +200,10 @@ fn bounded_binary_search_matches_exhaustive_integer_oracle() {
         let mut b = budget(OrderQuoteBudgetModeV1::FeeInclusive);
         b.target_count = total;
         let expected = (1..=100)
-            .filter(|lots| {
+            .rfind(|lots| {
                 m.amounts(*lots, decimal("0.37"))
                     .is_ok_and(|fill| b.consumed_by(&fill).unwrap() <= total)
             })
-            .last()
             .unwrap_or(0);
         assert_eq!(
             m.affordable_lots(b, 100, decimal("0.37")).unwrap(),

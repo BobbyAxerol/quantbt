@@ -3106,7 +3106,7 @@ impl FullSession {
         values: &[f64],
         expiry: CommandExpiryV1<'_>,
         command_count: usize,
-        mut sink: &mut DetailSink<'_>,
+        sink: &mut DetailSink<'_>,
         cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<(i64, i64), String> {
         let mut rejected = 0_i64;
@@ -3134,7 +3134,7 @@ impl FullSession {
             if owned_reject != 0 {
                 rejected += 1;
                 Self::add_event_with_reject(
-                    &mut sink,
+                    sink,
                     EVENT_REJECT,
                     STATUS_REJECTED,
                     order_id,
@@ -3166,7 +3166,7 @@ impl FullSession {
                         {
                             rejected += 1;
                             Self::add_event_with_reject(
-                                &mut sink,
+                                sink,
                                 EVENT_REJECT,
                                 STATUS_REJECTED,
                                 order_id,
@@ -3201,7 +3201,7 @@ impl FullSession {
                                 Err(reject_code) => {
                                     rejected += 1;
                                     Self::add_event_with_reject(
-                                        &mut sink,
+                                        sink,
                                         EVENT_REJECT,
                                         STATUS_REJECTED,
                                         order_id,
@@ -3232,7 +3232,7 @@ impl FullSession {
                                     EVENT_PLACE,
                                 );
                                 Self::add_event(
-                                    &mut sink,
+                                    sink,
                                     EVENT_PLACE,
                                     STATUS_PENDING,
                                     order_id,
@@ -3246,7 +3246,7 @@ impl FullSession {
                                         EVENT_ACTIVATE,
                                     );
                                     Self::add_event(
-                                        &mut sink,
+                                        sink,
                                         EVENT_ACTIVATE,
                                         STATUS_PENDING,
                                         order_id,
@@ -3258,7 +3258,7 @@ impl FullSession {
                             None => {
                                 rejected += 1;
                                 Self::add_event_with_reject(
-                                    &mut sink,
+                                    sink,
                                     EVENT_REJECT,
                                     STATUS_REJECTED,
                                     order_id,
@@ -3293,7 +3293,7 @@ impl FullSession {
                             };
                             canceled += 1;
                             Self::add_event(
-                                &mut sink,
+                                sink,
                                 EVENT_CANCEL,
                                 STATUS_FILLED,
                                 -1,
@@ -3303,7 +3303,7 @@ impl FullSession {
                         } else {
                             rejected += 1;
                             Self::add_event_with_reject(
-                                &mut sink,
+                                sink,
                                 EVENT_REJECT,
                                 STATUS_REJECTED,
                                 -1,
@@ -3345,7 +3345,7 @@ impl FullSession {
                                     EVENT_AMEND,
                                 );
                                 Self::add_event(
-                                    &mut sink,
+                                    sink,
                                     EVENT_AMEND,
                                     STATUS_FILLED,
                                     -1,
@@ -3355,7 +3355,7 @@ impl FullSession {
                             } else {
                                 rejected += 1;
                                 Self::add_event_with_reject(
-                                    &mut sink,
+                                    sink,
                                     EVENT_REJECT,
                                     STATUS_REJECTED,
                                     -1,
@@ -3367,7 +3367,7 @@ impl FullSession {
                         } else {
                             rejected += 1;
                             Self::add_event_with_reject(
-                                &mut sink,
+                                sink,
                                 EVENT_REJECT,
                                 STATUS_REJECTED,
                                 -1,
@@ -3402,7 +3402,7 @@ impl FullSession {
                                     Err(reject_code) => {
                                         rejected += 1;
                                         Self::add_event_with_reject(
-                                            &mut sink,
+                                            sink,
                                             EVENT_REJECT,
                                             STATUS_REJECTED,
                                             order_id,
@@ -3442,7 +3442,7 @@ impl FullSession {
                             if !valid {
                                 rejected += 1;
                                 Self::add_event_with_reject(
-                                    &mut sink,
+                                    sink,
                                     EVENT_REJECT,
                                     STATUS_REJECTED,
                                     order_id,
@@ -3459,7 +3459,7 @@ impl FullSession {
                                             EVENT_REPLACE,
                                         );
                                         Self::add_event(
-                                            &mut sink,
+                                            sink,
                                             EVENT_REPLACE,
                                             STATUS_PENDING,
                                             order_id,
@@ -3473,7 +3473,7 @@ impl FullSession {
                                                 EVENT_ACTIVATE,
                                             );
                                             Self::add_event(
-                                                &mut sink,
+                                                sink,
                                                 EVENT_ACTIVATE,
                                                 STATUS_PENDING,
                                                 order_id,
@@ -3485,7 +3485,7 @@ impl FullSession {
                                     None => {
                                         rejected += 1;
                                         Self::add_event_with_reject(
-                                            &mut sink,
+                                            sink,
                                             EVENT_REJECT,
                                             STATUS_REJECTED,
                                             order_id,
@@ -3499,7 +3499,7 @@ impl FullSession {
                         } else {
                             rejected += 1;
                             Self::add_event_with_reject(
-                                &mut sink,
+                                sink,
                                 EVENT_REJECT,
                                 STATUS_REJECTED,
                                 order_id,
@@ -3556,19 +3556,12 @@ impl FullSession {
                                 canceled += 1;
                             }
                         }
-                        Self::add_event(
-                            &mut sink,
-                            EVENT_CANCEL,
-                            STATUS_FILLED,
-                            order_id,
-                            -1,
-                            code[1],
-                        );
+                        Self::add_event(sink, EVENT_CANCEL, STATUS_FILLED, order_id, -1, code[1]);
                     }
                     _ => {
                         rejected += 1;
                         Self::add_event_with_reject(
-                            &mut sink,
+                            sink,
                             EVENT_REJECT,
                             STATUS_REJECTED,
                             order_id,
@@ -3606,7 +3599,7 @@ impl FullSession {
     fn match_pending_orders(
         &mut self,
         bar: usize,
-        mut sink: &mut DetailSink<'_>,
+        sink: &mut DetailSink<'_>,
     ) -> Result<(f64, f64, i64, i64), String> {
         let mut fee_total = 0.0;
         let mut turnover = 0.0;
@@ -3666,7 +3659,7 @@ impl FullSession {
                 archive.observe(order.sequence, bar, decision.ambiguity)?;
             }
             if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
-                self.record_chronological_trigger(order.order_id, chronology::counts(&sink));
+                self.record_chronological_trigger(order.order_id, chronology::counts(sink));
                 if self.owned_managed(&order) {
                     canceled += self.owned_entries_stop(&order, sink)?;
                 }
@@ -3696,7 +3689,7 @@ impl FullSession {
                     )?;
                     canceled += 1;
                     Self::add_event(
-                        &mut sink,
+                        sink,
                         EVENT_CANCEL,
                         STATUS_CANCELED,
                         order.order_id,
@@ -3725,7 +3718,7 @@ impl FullSession {
                     )?;
                     canceled += 1;
                     Self::add_event_with_reject(
-                        &mut sink,
+                        sink,
                         EVENT_CANCEL,
                         STATUS_CANCELED,
                         order.order_id,
@@ -3751,7 +3744,7 @@ impl FullSession {
                     )?;
                     canceled += 1;
                     Self::add_event(
-                        &mut sink,
+                        sink,
                         EVENT_CANCEL,
                         STATUS_CANCELED,
                         order.order_id,
@@ -3797,7 +3790,7 @@ impl FullSession {
                 )?;
                 rejected += 1;
                 Self::add_event_with_reject(
-                    &mut sink,
+                    sink,
                     EVENT_REJECT,
                     STATUS_REJECTED,
                     order.order_id,
@@ -3836,7 +3829,7 @@ impl FullSession {
                     )?;
                     canceled += 1;
                     Self::add_event(
-                        &mut sink,
+                        sink,
                         EVENT_CANCEL,
                         STATUS_CANCELED,
                         order.order_id,
@@ -3867,7 +3860,7 @@ impl FullSession {
                 )?;
                 canceled += 1;
                 Self::add_event(
-                    &mut sink,
+                    sink,
                     EVENT_CANCEL,
                     STATUS_CANCELED,
                     order.order_id,
@@ -3916,7 +3909,7 @@ impl FullSession {
                 )?;
                 rejected += 1;
                 Self::add_event_with_reject(
-                    &mut sink,
+                    sink,
                     EVENT_REJECT,
                     STATUS_REJECTED,
                     order.order_id,
@@ -3954,20 +3947,20 @@ impl FullSession {
                 i64::from(order.order_type),
             );
             Self::add_event(
-                &mut sink,
+                sink,
                 EVENT_FILL,
                 STATUS_FILLED,
                 order.order_id,
                 -1,
                 order.symbol as i64,
             );
-            self.activate_children(handle, order.order_id, !partial, &mut sink);
+            self.activate_children(handle, order.order_id, !partial, sink);
             if !self.owned_keep_oco_after_partial(&order) {
                 canceled += self.cancel_oco_siblings(
                     order.oco_id,
                     order.order_id,
                     order.command_index,
-                    &mut sink,
+                    sink,
                 )?;
             }
             // Legacy BarTouch fills a reduce-only order once at its clipped
@@ -3986,7 +3979,7 @@ impl FullSession {
                     )?;
                     canceled += 1;
                     Self::add_event(
-                        &mut sink,
+                        sink,
                         EVENT_CANCEL,
                         STATUS_CANCELED,
                         order.order_id,
@@ -4021,7 +4014,7 @@ impl FullSession {
             }
             canceled += self.owned_after_fill(&order, sink)?;
             if self.chronology.is_some()
-                && self.chronological_risk(bar, LIQ_AFTER_ORDER, &mut sink, &mut canceled)?
+                && self.chronological_risk(bar, LIQ_AFTER_ORDER, sink, &mut canceled)?
             {
                 break;
             }
@@ -4499,18 +4492,18 @@ impl FullSession {
                 self.mark_output_incomplete(error.clone());
                 return Err(error);
             }
-            if let Some(reducer) = public_score.as_deref_mut() {
-                if let Err(error) = reducer.observe(
+            if let Some(reducer) = public_score.as_deref_mut()
+                && let Err(error) = reducer.observe(
                     self.timestamp_ns(bar),
                     step.equity,
                     &self.positions,
                     step.initial_margin,
                     step.maintenance_margin,
-                ) {
-                    self.terminal_capture = None;
-                    self.mark_output_incomplete(error.clone());
-                    return Err(error);
-                }
+                )
+            {
+                self.terminal_capture = None;
+                self.mark_output_incomplete(error.clone());
+                return Err(error);
             }
             self.complete_execution_work_bar(bar);
         }

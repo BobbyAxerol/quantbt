@@ -145,10 +145,10 @@ impl FullSession {
                 {
                     return 11;
                 }
-                if let Some(handle) = self.find_pending(id) {
-                    if state.owner_of(self.orders.get(handle).unwrap().command_index) != actor {
-                        return 11;
-                    }
+                if let Some(handle) = self.find_pending(id)
+                    && state.owner_of(self.orders.get(handle).unwrap().command_index) != actor
+                {
+                    return 11;
                 }
             }
         }
@@ -180,8 +180,8 @@ impl FullSession {
                     return 12;
                 }
             }
-            OwnedOrderRoleV1::Target => {
-                if action != ACTION_PLACE
+            OwnedOrderRoleV1::Target
+                if (action != ACTION_PLACE
                     || code[5] != 0
                     || code[8] >= 0
                     || !matches!(code[3], ORDER_MARKET | ORDER_LIMIT)
@@ -189,10 +189,9 @@ impl FullSession {
                         != meta
                             .target
                             .as_ref()
-                            .is_some_and(|t| t.limit_offset_pct.is_some())
-                {
-                    return 12;
-                }
+                            .is_some_and(|t| t.limit_offset_pct.is_some())) =>
+            {
+                return 12;
             }
             _ => {}
         }
@@ -773,10 +772,8 @@ impl FullSession {
         if closing {
             actual.flags |= FLAG_REDUCE_ONLY;
         }
-        if first {
-            if let Some(offset) = target.limit_offset_pct {
-                actual.price = target_limit_price_v1(price, actual.side, offset)?;
-            }
+        if first && let Some(offset) = target.limit_offset_pct {
+            actual.price = target_limit_price_v1(price, actual.side, offset)?;
         }
         self.record_chronological_order_handle(handle, chronology::counts(sink), EVENT_AMEND);
         Self::add_event(

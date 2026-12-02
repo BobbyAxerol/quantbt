@@ -1,3 +1,4 @@
+use super::super::scheduling::SubmissionActor;
 use super::*;
 use crate::{
     orders::budget_v1::{OrderQuoteBudgetModeV1, OrderQuoteBudgetV1},
@@ -401,8 +402,10 @@ impl CarrySessionV1 {
             event.event_id,
             &[command],
             pending.at,
-            ActorV1::Exchange,
-            true,
+            SubmissionActor {
+                by: ActorV1::Exchange,
+                local: true,
+            },
             vec![(OrderActionV1::Opportunity(opportunity), times)],
             CommandWorkOriginV1::BarController,
         )?;

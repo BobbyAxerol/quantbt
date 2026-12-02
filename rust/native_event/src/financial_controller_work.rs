@@ -161,6 +161,7 @@ mod tests {
                     .is_err()
             );
             value.completed_range_phases = Some(2);
+            assert_eq!(value.completed_range_phases, Some(2));
             assert_eq!(
                 saved
                     .bind(py)

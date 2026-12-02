@@ -1459,7 +1459,7 @@ fn stale_generation_foreign_owner_and_reset_aba_previews_cannot_commit() {
     );
     let alien = ledger
         .preview_batch(
-            &[borrow.clone()],
+            std::slice::from_ref(&borrow),
             FinancialAdmissionV1::ModelProposal,
             FinancialFaultV1::None,
         )
@@ -1471,7 +1471,7 @@ fn stale_generation_foreign_owner_and_reset_aba_previews_cannot_commit() {
     nav(&foreign, 100.0);
     let old = ledger
         .preview_batch(
-            &[borrow.clone()],
+            std::slice::from_ref(&borrow),
             FinancialAdmissionV1::ModelProposal,
             FinancialFaultV1::None,
         )
@@ -1508,7 +1508,7 @@ fn stale_generation_foreign_owner_and_reset_aba_previews_cannot_commit() {
     cached(&ledger, &frame(), &mut cache, 100.0, 100.0);
     let generation_zero = ledger
         .preview_batch(
-            &[borrow.clone()],
+            std::slice::from_ref(&borrow),
             FinancialAdmissionV1::ModelProposal,
             FinancialFaultV1::None,
         )

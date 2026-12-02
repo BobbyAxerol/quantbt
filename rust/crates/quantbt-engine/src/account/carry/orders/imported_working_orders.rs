@@ -506,10 +506,10 @@ impl WorkingOrderHandoffV1 {
                     return Err(invalid());
                 }
             }
-            if let Some(command) = row.lifecycle.pending_command() {
-                if actions.insert(command.id.0, row.place.order_id).is_some() {
-                    return Err(invalid());
-                }
+            if let Some(command) = row.lifecycle.pending_command()
+                && actions.insert(command.id.0, row.place.order_id).is_some()
+            {
+                return Err(invalid());
             }
         }
         if reserve_ids.len() != self.reservations.len()

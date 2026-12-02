@@ -279,7 +279,7 @@ impl FinancialAccountPagesV1 {
                     "price_domain" => price_domain(value.price_domain));
             }
             6..=15 => {
-                let (state, keys) = if section % 2 == 0 {
+                let (state, keys) = if section.is_multiple_of(2) {
                     (snapshot.opening_state(), &self.opening)
                 } else {
                     (snapshot.terminal_state(), &self.terminal)

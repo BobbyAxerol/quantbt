@@ -222,9 +222,9 @@ fn zero_original_fill_rejections_and_failed_batch_prefixes_never_count() {
 fn duplicate_rows_are_not_new_fills_even_in_a_mixed_batch() {
     let mut owner = account(0, FinancialRetentionV1::Audit);
     let first = spot(1, 1);
-    apply(&mut owner, &[first.clone()]);
+    apply(&mut owner, std::slice::from_ref(&first));
     let before = owner.state().clone();
-    let retried = apply(&mut owner, &[first.clone()]);
+    let retried = apply(&mut owner, std::slice::from_ref(&first));
     assert_eq!(retried.applied_operations, 0);
     assert_eq!(owner.operation_count(), 1);
     assert_eq!(owner.original_nonzero_fill_count(), Some(1));
@@ -254,7 +254,7 @@ fn correction_restatements_and_busts_never_replace_actual_owner_count() {
             _ => position(0, 1, "100").kind,
         };
         let revise = correction(3 + index as u64, original, 1, revised_kind);
-        apply(&mut owner, &[revise.clone()]);
+        apply(&mut owner, std::slice::from_ref(&revise));
         assert_eq!(owner.original_nonzero_fill_count(), Some(2));
         assert_eq!(apply(&mut owner, &[revise]).applied_operations, 0);
         assert_eq!(owner.original_nonzero_fill_count(), Some(2));
@@ -433,8 +433,8 @@ fn counter_overflow_is_sticky_without_changing_financial_commit_results() {
     owner.set_original_nonzero_fill_count_for_test(Some(u64::MAX - 1));
     let first = spot(1, 1);
     assert_eq!(
-        apply(&mut owner, &[first.clone()]),
-        apply(&mut control, &[first.clone()])
+        apply(&mut owner, std::slice::from_ref(&first)),
+        apply(&mut control, std::slice::from_ref(&first))
     );
     assert_eq!(owner.original_nonzero_fill_count(), Some(u64::MAX));
     assert_eq!(apply(&mut owner, &[first]).applied_operations, 0);
@@ -448,7 +448,7 @@ fn counter_overflow_is_sticky_without_changing_financial_commit_results() {
     assert_eq!(control.original_nonzero_fill_count(), Some(3));
     let revise = correction(4, &spot(1, 1), 1, spot(0, 2).kind);
     assert_eq!(
-        apply(&mut owner, &[revise.clone()]),
+        apply(&mut owner, std::slice::from_ref(&revise)),
         apply(&mut control, &[revise])
     );
     assert_eq!(owner.original_nonzero_fill_count(), None);

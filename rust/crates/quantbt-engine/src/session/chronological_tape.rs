@@ -78,24 +78,24 @@ impl ChronologicalAuditV1 {
             orders: Vec::new(),
         });
         for fact in session.chronological_records() {
-            if self.retention.retain_next() {
-                if let Some(output) = &mut output {
-                    output.records.push(fact.clone());
-                }
+            if self.retention.retain_next()
+                && let Some(output) = &mut output
+            {
+                output.records.push(fact.clone());
             }
         }
         for fact in session.chronological_command_dispositions().unwrap_or(&[]) {
-            if self.retention.retain_next() {
-                if let Some(output) = &mut output {
-                    output.commands.push(fact.clone());
-                }
+            if self.retention.retain_next()
+                && let Some(output) = &mut output
+            {
+                output.commands.push(fact.clone());
             }
         }
         for fact in session.chronological_order_journal().unwrap_or(&[]) {
-            if self.retention.retain_next() {
-                if let Some(output) = &mut output {
-                    output.orders.push(fact.clone());
-                }
+            if self.retention.retain_next()
+                && let Some(output) = &mut output
+            {
+                output.orders.push(fact.clone());
             }
         }
         if let Some(output) = output {

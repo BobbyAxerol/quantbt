@@ -75,11 +75,11 @@ pub(crate) fn factor(
         _ => return Err(err("unknown factor unit")),
     };
     Ok(ProductFactorV1 {
-        factor_id: unsigned(int_attr(&row, "factor_id")?)?,
+        factor_id: unsigned(int_attr(row, "factor_id")?)?,
         unit,
-        economic_at: int_attr(&row, "economic_at")?,
-        available_at: int_attr(&row, "available_at")?,
-        maximum_age_ns: int_attr(&row, "maximum_age_ns")?,
+        economic_at: int_attr(row, "economic_at")?,
+        available_at: int_attr(row, "available_at")?,
+        maximum_age_ns: int_attr(row, "maximum_age_ns")?,
         smooth: row.getattr("smooth")?.extract()?,
         fx_d1: row.getattr("fx_d1")?.extract()?,
         fx_d2: row.getattr("fx_d2")?.extract()?,

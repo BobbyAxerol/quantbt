@@ -1,6 +1,5 @@
 //! The exact retained Python union input, with test-only clock diagnostics.
 use super::*;
-use crate::session::causal_clock::*;
 
 const SETUP: u64 = 1 << 56;
 

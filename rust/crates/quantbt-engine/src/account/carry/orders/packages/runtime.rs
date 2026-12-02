@@ -1,3 +1,4 @@
+use super::super::scheduling::SubmissionActor;
 use super::*;
 
 impl CarrySessionV1 {
@@ -312,8 +313,10 @@ impl CarrySessionV1 {
             event.event_id,
             &commands,
             at,
-            actor(locus),
-            locus == AlgorithmLocusV1::Native,
+            SubmissionActor {
+                by: actor(locus),
+                local: locus == AlgorithmLocusV1::Native,
+            },
             extra,
             CommandWorkOriginV1::Package,
         )?;

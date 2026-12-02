@@ -1,11 +1,8 @@
 use super::*;
+use crate::financial_audit_account_test_fixture::*;
 use pyo3::types::{PyFloat, PyInt, PyString};
 use quantbt_domain::ids::AccountId;
 use std::collections::BTreeMap;
-
-#[path = "financial_audit_account_test_fixture.rs"]
-mod fixtures;
-use fixtures::*;
 
 fn python(test: impl for<'py> FnOnce(Python<'py>)) {
     Python::initialize();

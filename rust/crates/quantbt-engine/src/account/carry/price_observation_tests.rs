@@ -308,7 +308,7 @@ fn seeded_prices_match_cloned_processing_all_retentions() {
                 let maximum_age_ns = [-1, 0, 80, 1_000][(bits as usize >> 8) % 4];
                 let action = match bits % 5 {
                     0 | 1 => CarryActionV1::FxObservation {
-                        asset: if bits % 5 == 0 { BASE } else { SHARE },
+                        asset: if bits.is_multiple_of(5) { BASE } else { SHARE },
                         value,
                         maximum_age_ns,
                     },

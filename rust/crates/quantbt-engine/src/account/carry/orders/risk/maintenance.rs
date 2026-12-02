@@ -1,5 +1,6 @@
 //! Immediate native maintenance authority over one explicitly owned position.
 use super::{
+    super::scheduling::SubmissionActor,
     invalid,
     policy::tolerance,
     pool_admission::{find_pool, pool_id},
@@ -182,8 +183,10 @@ impl CarrySessionV1 {
             event.event_id,
             &[command],
             event.available_at,
-            ActorV1::Native,
-            false,
+            SubmissionActor {
+                by: ActorV1::Native,
+                local: false,
+            },
             Vec::new(),
             CommandWorkOriginV1::Algorithm,
         )

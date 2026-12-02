@@ -328,16 +328,13 @@ impl CarrySessionV1 {
                     .or_insert(amount.count);
             }
         }
-        if let Some(budget) = order.quote_budget {
-            if budget.mode == crate::orders::budget_v1::OrderQuoteBudgetModeV1::FeeInclusive {
-                if let OrderInstrumentKindV1::Spot { quote, .. } = binding.kind {
-                    if order.place.side == 1 {
-                        if let Some(value) = worst.get_mut(&quote) {
-                            *value = (*value).min(budget.remaining()?);
-                        }
-                    }
-                }
-            }
+        if let Some(budget) = order.quote_budget
+            && budget.mode == crate::orders::budget_v1::OrderQuoteBudgetModeV1::FeeInclusive
+            && let OrderInstrumentKindV1::Spot { quote, .. } = binding.kind
+            && order.place.side == 1
+            && let Some(value) = worst.get_mut(&quote)
+        {
+            *value = (*value).min(budget.remaining()?);
         }
         Ok(worst
             .into_iter()

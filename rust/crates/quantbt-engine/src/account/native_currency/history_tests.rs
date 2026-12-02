@@ -495,7 +495,7 @@ fn revised_audit_rollback_batch_suffix_checkpoint_and_reset() {
     let correction = corrected(&first, 3);
     let preview = a
         .preview_batch(
-            &[correction.clone()],
+            std::slice::from_ref(&correction),
             FinancialAdmissionV1::RecordedFact,
             FinancialFaultV1::None,
         )

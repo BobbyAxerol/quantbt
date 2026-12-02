@@ -38,12 +38,7 @@ pub(super) fn policy(
         ));
     }
     Ok(Some(CampaignEntrySlotsV1 {
-        account: *native
-            .plan
-            .accounts
-            .iter()
-            .next()
-            .expect("one modeled account"),
+        account: *native.plan.accounts.first().expect("one modeled account"),
         symbol: binding.symbol,
         maximum: bounded(bundle, "maximum_entry_slots", 1, 4096)? as usize,
         entry_side: signed(bundle, "entry_side")? as i8,

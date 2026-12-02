@@ -1,5 +1,6 @@
 //! Parent policies share the existing clock, command staging and financial owner.
 //! Physical reports and received projections are deliberately separate inputs.
+use super::scheduling::SubmissionActor;
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{algorithms_v1::*, execution_v1::*},
@@ -128,8 +129,10 @@ impl CarrySessionV1 {
             event.event_id,
             &decision.commands,
             at,
-            actor(locus),
-            locus == AlgorithmLocusV1::Native,
+            SubmissionActor {
+                by: actor(locus),
+                local: locus == AlgorithmLocusV1::Native,
+            },
             extra,
             CommandWorkOriginV1::Algorithm,
         )?;

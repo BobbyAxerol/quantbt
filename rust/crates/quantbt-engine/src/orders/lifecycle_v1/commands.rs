@@ -29,14 +29,13 @@ impl SingleOrderV1 {
         if request.kind.terms().is_some_and(|terms| terms.total == 0) {
             return Err(OrderErrorV1::InvalidTotal);
         }
-        if let Some(revision) = request.kind.revision() {
-            if self
+        if let Some(revision) = request.kind.revision()
+            && self
                 .commands
                 .iter()
                 .any(|row| row.request.kind.revision() == Some(revision))
-            {
-                return Err(OrderErrorV1::RevisionReused(revision));
-            }
+        {
+            return Err(OrderErrorV1::RevisionReused(revision));
         }
         if self.commands.iter().any(|row| {
             row.resolution

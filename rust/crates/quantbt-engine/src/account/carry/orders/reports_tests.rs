@@ -526,7 +526,7 @@ fn preflight_packet_unchanged(
         )
     };
     let before = counters(s);
-    let quote = s.account.state().balances[&(ACCOUNT, QUOTE)].clone();
+    let quote = s.account.state().balances[&(ACCOUNT, QUOTE)];
     let base = s.account.state().balances.get(&(ACCOUNT, BASE)).cloned();
     let result = s.preflight_order_reports(cause, reports);
     assert_eq!(s.clock, clock);

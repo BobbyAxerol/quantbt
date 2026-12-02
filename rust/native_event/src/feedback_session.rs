@@ -99,6 +99,10 @@ pub(crate) struct NativeFeedbackSessionCore {
     buffers: StepBuffers,
 }
 
+#[expect(
+    clippy::large_enum_variant,
+    reason = "Inline owners preserve the existing allocation path for both feedback session types."
+)]
 pub(super) enum FeedbackOwner {
     Legacy(FullSession),
     Financial(FinancialFeedbackOwner),

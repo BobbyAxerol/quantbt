@@ -122,19 +122,17 @@ impl CarrySessionV1 {
         node: &ClockEventV1,
         flow: bool,
     ) -> FinancialResult<()> {
-        if flow
+        if (flow
             || self
                 .observations
                 .as_ref()
-                .is_some_and(|h| h.plan.capture_events)
-        {
-            if self
+                .is_some_and(|h| h.plan.capture_events))
+            && self
                 .capture_observation(observation_clock(node, if flow { 3 } else { 1 }))
                 .is_err()
-            {
-                self.poisoned = true;
-                return Err(FinancialErrorV1::CommittedOutputIncomplete);
-            }
+        {
+            self.poisoned = true;
+            return Err(FinancialErrorV1::CommittedOutputIncomplete);
         }
         Ok(())
     }

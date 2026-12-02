@@ -20,10 +20,10 @@ impl CarrySessionV1 {
         let mut ids = BTreeMap::new();
         for command in commands {
             command.validate()?;
-            if let Some(old) = ids.insert(command.command_id, command) {
-                if old != command {
-                    return Err(FinancialErrorV1::DuplicateConflict);
-                }
+            if let Some(old) = ids.insert(command.command_id, command)
+                && old != command
+            {
+                return Err(FinancialErrorV1::DuplicateConflict);
             }
             let state = states
                 .get_mut(&command.package_id)

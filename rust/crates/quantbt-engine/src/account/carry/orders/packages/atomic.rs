@@ -69,14 +69,13 @@ impl CarrySessionV1 {
             state.reason = Some("PACKAGE_ATOMIC_BUDGET");
             return Ok(());
         }
-        if let Some(last) = state.nodes.values().filter_map(|node| node.last_at).max() {
-            if at
+        if let Some(last) = state.nodes.values().filter_map(|node| node.last_at).max()
+            && at
                 < last
                     .checked_add(state.spec.retry_delay_ns)
                     .ok_or(FinancialErrorV1::Overflow)?
-            {
-                return Ok(());
-            }
+        {
+            return Ok(());
         }
         let orders = self.atomic_orders()?;
         let (quote_id, units) = if state.spec.policy == PackagePolicyV1::SimAccountAtomic {
@@ -436,10 +435,10 @@ impl CarrySessionV1 {
         {
             return invalid("ATOMIC_SIGNED_NET_LIMIT");
         }
-        if let Some(quote) = &quote {
-            if net != i128::from(quote.net_price_count) * i128::from(units) {
-                return invalid("ATOMIC_QUOTE_ALLOCATION_NET_MISMATCH");
-            }
+        if let Some(quote) = &quote
+            && net != i128::from(quote.net_price_count) * i128::from(units)
+        {
+            return invalid("ATOMIC_QUOTE_ALLOCATION_NET_MISMATCH");
         }
         fault(state, 6)?;
         self.order_execution

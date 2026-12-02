@@ -466,8 +466,8 @@ fn actual_entry_slippage_is_marked_to_open_before_risk() {
 #[test]
 fn absent_protection_fractional_quantity_fees_and_final_close_use_actual_fills() {
     for (side, row, expected) in [
-        (1, [100.0, 110.0, 100.0, 110.0], 1_019.22525),
-        (-1, [100.0, 100.0, 90.0, 90.0], 1_019.77525),
+        (1, [100.0, 110.0, 100.0, 110.0], 1_019.225_25),
+        (-1, [100.0, 100.0, 90.0, 90.0], 1_019.775_25),
     ] {
         let mut request = fixture(&[FLAT, row], side, 1.25);
         request.intent.stop_value.fill(f64::NAN);

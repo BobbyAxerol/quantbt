@@ -29,10 +29,10 @@ impl OrderExecutionStateV1 {
                 if !next.has_report(report.report_id) {
                     next.establish_frontier(at)?;
                 }
-                if let Some(submitted) = self.commands.get(&report.command_id) {
-                    if matches!(submitted.command.kind, OrderCommandKindV1::Cancel { .. }) {
-                        next.observe_external_cancel(&submitted.command)?;
-                    }
+                if let Some(submitted) = self.commands.get(&report.command_id)
+                    && matches!(submitted.command.kind, OrderCommandKindV1::Cancel { .. })
+                {
+                    next.observe_external_cancel(&submitted.command)?;
                 }
                 next.on_report(report)?;
             }
@@ -109,19 +109,18 @@ impl CarrySessionV1 {
                 .and_then(|handle| order.orders.get(handle))
             {
                 let mut prospective_order = native.clone();
-                if let Some(submitted) = order.commands.get(&report.command_id) {
-                    if let OrderCommandKindV1::Amend {
+                if let Some(submitted) = order.commands.get(&report.command_id)
+                    && let OrderCommandKindV1::Amend {
                         total,
                         price_ticks,
                         revision_id,
                         ..
                     } = submitted.command.kind
-                    {
-                        prospective_order.place.demand = total;
-                        prospective_order.place.revision_id = revision_id;
-                        if let Some(price_ticks) = price_ticks {
-                            prospective_order.place.style = OrderStyleV1::Limit { price_ticks };
-                        }
+                {
+                    prospective_order.place.demand = total;
+                    prospective_order.place.revision_id = revision_id;
+                    if let Some(price_ticks) = price_ticks {
+                        prospective_order.place.style = OrderStyleV1::Limit { price_ticks };
                     }
                 }
                 for row in order.current_liquidity.values() {
@@ -129,10 +128,10 @@ impl CarrySessionV1 {
                         planned.push((ActorV1::Exchange, ClockPhaseV1::Execution, frontier.ts.0));
                     }
                 }
-                if report.kind == OrderReportKindV1::Accepted {
-                    if let OrderTimeInForceV1::Gtd { expires_at } = native.place.tif {
-                        planned.push((ActorV1::Exchange, ClockPhaseV1::ExpiryBoundary, expires_at));
-                    }
+                if report.kind == OrderReportKindV1::Accepted
+                    && let OrderTimeInForceV1::Gtd { expires_at } = native.place.tif
+                {
+                    planned.push((ActorV1::Exchange, ClockPhaseV1::ExpiryBoundary, expires_at));
                 }
             }
         }

@@ -5,6 +5,11 @@ use crate::{
 };
 use quantbt_domain::ids::TimestampNs;
 
+pub(super) struct SubmissionActor {
+    pub(super) by: ActorV1,
+    pub(super) local: bool,
+}
+
 impl CarrySessionV1 {
     /// Stage all event metadata in the existing clock once. Event IDs occupy a
     /// reserved namespace, so future external IDs cannot perturb earlier IDs.
@@ -161,8 +166,7 @@ impl CarrySessionV1 {
             cause,
             commands,
             at,
-            by,
-            local,
+            SubmissionActor { by, local },
             Vec::new(),
             CommandWorkOriginV1::AlreadyCountedClient,
         )
@@ -173,11 +177,11 @@ impl CarrySessionV1 {
         cause: u64,
         commands: &[OrderCommandV1],
         at: i64,
-        by: ActorV1,
-        local: bool,
+        actor: SubmissionActor,
         extra: Vec<(OrderActionV1, EventTimesV1)>,
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
+        let SubmissionActor { by, local } = actor;
         if !self.imported_working_orders().is_some_and(|book| {
             book.pending_submissions()
                 .any(|event| event.event_id == cause)

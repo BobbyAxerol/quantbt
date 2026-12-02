@@ -139,16 +139,20 @@ mod tests {
 
     #[test]
     fn overflow_is_unavailable_and_cannot_reject_finance_or_become_zero() {
-        let mut work = SubmittedCommandWorkV1::default();
-        work.callback = Some(u64::MAX);
+        let mut work = SubmittedCommandWorkV1 {
+            callback: Some(u64::MAX),
+            ..SubmittedCommandWorkV1::default()
+        };
         work.observe(CommandWorkOriginV1::Callback, 1);
         assert_eq!(work.callback, None);
         assert_eq!(work.total(), None);
         work.observe(CommandWorkOriginV1::Callback, 0);
         assert_eq!(work.callback, None);
-        work = SubmittedCommandWorkV1::default();
-        work.algorithm = Some(u64::MAX);
-        work.package = Some(1);
+        work = SubmittedCommandWorkV1 {
+            algorithm: Some(u64::MAX),
+            package: Some(1),
+            ..SubmittedCommandWorkV1::default()
+        };
         assert_eq!(work.total(), None);
     }
 }

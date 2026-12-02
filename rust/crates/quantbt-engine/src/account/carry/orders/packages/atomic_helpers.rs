@@ -153,33 +153,31 @@ impl CarrySessionV1 {
         if self.would_self_trade(&order)? {
             return invalid("ATOMIC_STP_CANCEL_TAKER");
         }
-        if !private_quote {
-            if let Some(book) = self.atomic_orders()?.liquidity.as_ref() {
-                if book.spec().fidelity == LiquidityFidelityV1::BarConditional {
-                    return invalid("ATOMIC_BAR_CONDITIONAL_UNSUPPORTED");
-                }
-                let limit = match order.place.style {
-                    OrderStyleV1::Market => None,
-                    OrderStyleV1::Limit { price_ticks } => Some(price_ticks),
-                };
-                let levels = book.levels_for(
-                    order.place.symbol,
-                    order.place.side,
-                    limit,
-                    event.available_at,
-                )?;
-                if !self.fill_depth_order(
-                    event,
-                    handle,
-                    order,
-                    &levels,
-                    OrderLiquidityRoleV1::Taker,
-                    true,
-                )? {
-                    return invalid("ATOMIC_DEPTH_FILL_REJECTED");
-                }
-                return Ok(());
+        if !private_quote && let Some(book) = self.atomic_orders()?.liquidity.as_ref() {
+            if book.spec().fidelity == LiquidityFidelityV1::BarConditional {
+                return invalid("ATOMIC_BAR_CONDITIONAL_UNSUPPORTED");
             }
+            let limit = match order.place.style {
+                OrderStyleV1::Market => None,
+                OrderStyleV1::Limit { price_ticks } => Some(price_ticks),
+            };
+            let levels = book.levels_for(
+                order.place.symbol,
+                order.place.side,
+                limit,
+                event.available_at,
+            )?;
+            if !self.fill_depth_order(
+                event,
+                handle,
+                order,
+                &levels,
+                OrderLiquidityRoleV1::Taker,
+                true,
+            )? {
+                return invalid("ATOMIC_DEPTH_FILL_REJECTED");
+            }
+            return Ok(());
         }
         let source = self
             .atomic_orders()?

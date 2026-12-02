@@ -129,10 +129,7 @@ impl CarrySessionV1 {
                 | FinancialOperationKindV1::Fee { .. }
                 | FinancialOperationKindV1::Correction { .. } => (),
                 FinancialOperationKindV1::AccrueInterest { account, amount }
-                    if quota == Some((account, amount.currency)) =>
-                {
-                    ()
-                }
+                    if quota == Some((account, amount.currency)) => {}
                 FinancialOperationKindV1::Borrow { account, amount }
                     if quota == Some((account, amount.currency)) =>
                 {

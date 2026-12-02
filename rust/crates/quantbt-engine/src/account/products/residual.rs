@@ -64,13 +64,13 @@ impl ResidualAccumulatorV1 {
             ));
         }
         let mut staged = self.statistics_through(next.economic_at)?;
-        if let Some(last) = self.last {
-            if next.target != last.target {
-                staged.observed_target_revisions = staged
-                    .observed_target_revisions
-                    .checked_add(1)
-                    .ok_or(FinancialErrorV1::Overflow)?;
-            }
+        if let Some(last) = self.last
+            && next.target != last.target
+        {
+            staged.observed_target_revisions = staged
+                .observed_target_revisions
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
         }
         if let Some(delta) = next.actual_delta {
             let residual = (delta - next.target).abs();

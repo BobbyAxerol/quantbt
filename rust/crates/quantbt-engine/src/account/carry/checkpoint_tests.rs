@@ -537,7 +537,7 @@ pub(super) fn order_fixture() -> CarrySessionV1 {
         minimum_quote_notional_count: 0,
         lower_price_ticks: None,
         upper_price_ticks: None,
-        maker_fees: vec![fee.clone()],
+        maker_fees: vec![fee],
         taker_fees: vec![fee],
     };
     let oe = |id, at, a| event(id, at, CarryActionV1::Order(a));

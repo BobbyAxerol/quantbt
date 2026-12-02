@@ -244,12 +244,12 @@ pub(crate) fn run_financial_account_v1(
                     partial.attach_carry(report, ladder);
                     partial.lifecycle_status = "CARRY_INCOMPLETE";
                 }
-                if let (Some(plan), Some(observed)) = (audit, captured) {
-                    if let Err(reason) = partial.attach_audit(plan, observed) {
-                        let _ = error
-                            .value(py)
-                            .setattr("quantbt_financial_audit_error", reason);
-                    }
+                if let (Some(plan), Some(observed)) = (audit, captured)
+                    && let Err(reason) = partial.attach_audit(plan, observed)
+                {
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_audit_error", reason);
                 }
                 let partial = Py::new(py, partial)?;
                 let _ = error

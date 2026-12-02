@@ -116,10 +116,18 @@ pub fn request(cash: i64, retention: FinancialRetentionV1) -> FinancialReplayReq
     }
 }
 
+#[allow(
+    dead_code,
+    reason = "only some integration test targets create an order session"
+)]
 pub fn session(events: Vec<CarryEventV1>, retention: FinancialRetentionV1) -> CarrySessionV1 {
     custom_session(events, retention, profile(), binding(), 100000)
 }
 
+#[allow(
+    dead_code,
+    reason = "only some integration test targets create an order session"
+)]
 pub fn custom_session(
     mut events: Vec<CarryEventV1>,
     retention: FinancialRetentionV1,
@@ -149,6 +157,7 @@ pub fn custom_session(
     .unwrap()
 }
 
+#[allow(dead_code, reason = "only some integration test targets place orders")]
 pub fn place(id: u64, lots: i64, tif: OrderTimeInForceV1) -> OrderCommandV1 {
     OrderCommandV1 {
         command_id: id,
@@ -168,6 +177,10 @@ pub fn place(id: u64, lots: i64, tif: OrderTimeInForceV1) -> OrderCommandV1 {
     }
 }
 
+#[allow(
+    dead_code,
+    reason = "only some integration test targets emit liquidity events"
+)]
 pub fn opportunity(id: u64, at: i64, lots: i64) -> CarryEventV1 {
     event(
         id,
@@ -184,6 +197,10 @@ pub fn opportunity(id: u64, at: i64, lots: i64) -> CarryEventV1 {
     )
 }
 
+#[allow(
+    dead_code,
+    reason = "only some integration test targets inspect order reports"
+)]
 pub fn reports(session: &CarrySessionV1) -> Vec<OrderReportV1> {
     let owner = session.order_execution().unwrap();
     (1..owner.next_report_id())

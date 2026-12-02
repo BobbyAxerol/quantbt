@@ -219,7 +219,7 @@ pub(crate) fn lower_record(
     if v.is_none() {
         return Ok(None);
     }
-    if int_attr(&v, "schema_version")? != 1 {
+    if int_attr(v, "schema_version")? != 1 {
         return Err(error("unsupported financial risk schema"));
     }
     let mut template = template.clone();
@@ -236,12 +236,12 @@ pub(crate) fn lower_record(
     if base.as_of != template.as_of {
         return Err(error("risk/financial frontier mismatch"));
     }
-    let profiles = rows(&v, "profiles", plan.accounts.len())?
+    let profiles = rows(v, "profiles", plan.accounts.len())?
         .iter()
         .map(|p| profile(p, base.fx_to_reporting.len()))
         .collect::<PyResult<_>>()?;
     let mut scenarios = Vec::new();
-    for s in rows(&v, "scenarios", RISK_MAX_SCENARIOS_V1)? {
+    for s in rows(v, "scenarios", RISK_MAX_SCENARIOS_V1)? {
         let factors = rows(&s, "collateral_factors", base.fx_to_reporting.len())?
             .iter()
             .map(|f| f.extract::<f64>())
@@ -253,7 +253,7 @@ pub(crate) fn lower_record(
         });
     }
     let mut obligations = Vec::new();
-    for o in rows(&v, "obligations", 4096)? {
+    for o in rows(v, "obligations", 4096)? {
         let kind = match o.getattr("kind")?.extract::<String>()?.as_str() {
             "external_outflow" => RiskObligationKindV1::ExternalOutflow,
             "payable" => RiskObligationKindV1::Payable,
@@ -270,12 +270,12 @@ pub(crate) fn lower_record(
             kind,
         });
     }
-    let horizons = rows(&v, "horizons", 64)?
+    let horizons = rows(v, "horizons", 64)?
         .iter()
         .map(integer)
         .collect::<PyResult<_>>()?;
     let mut commitments = Vec::new();
-    for c in rows(&v, "commitments", RISK_MAX_COMMITMENTS_V1)? {
+    for c in rows(v, "commitments", RISK_MAX_COMMITMENTS_V1)? {
         commitments.push(RiskCommitmentV1 {
             commitment_id: unsigned(int_attr(&c, "commitment_id")?)?,
             account: physical(int_attr(&c, "account")?)?,
@@ -284,7 +284,7 @@ pub(crate) fn lower_record(
             maintenance_charge: c.getattr("maintenance_charge")?.extract()?,
         });
     }
-    let factor_bands = rows(&v, "factor_bands", 64)?
+    let factor_bands = rows(v, "factor_bands", 64)?
         .iter()
         .map(|b| {
             Ok(RiskFactorBandV1 {

@@ -24,7 +24,7 @@ pub(crate) fn deserialize<'de, D: Deserializer<'de>>(decoder: D) -> Result<Vec<u
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+
     use crate::checkpoint_codec as codec;
     #[derive(serde::Serialize, serde::Deserialize)]
     struct Blob(#[serde(with = "super")] Vec<u8>);

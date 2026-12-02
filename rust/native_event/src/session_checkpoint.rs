@@ -34,23 +34,23 @@ impl DriverState {
     pub(crate) fn capture(owner: &FullReactiveSessionCore, user: CallerStateV1) -> Self {
         Self {
             user,
-            total_fee: owner.total_fee.clone(),
-            total_turnover: owner.total_turnover.clone(),
-            total_funding: owner.total_funding.clone(),
-            total_rejected: owner.total_rejected.clone(),
-            total_canceled: owner.total_canceled.clone(),
-            fill_cursor: owner.fill_cursor.clone(),
-            event_cursor: owner.event_cursor.clone(),
-            order_delta_cursor: owner.order_delta_cursor.clone(),
-            position_delta_cursor: owner.position_delta_cursor.clone(),
+            total_fee: owner.total_fee,
+            total_turnover: owner.total_turnover,
+            total_funding: owner.total_funding,
+            total_rejected: owner.total_rejected,
+            total_canceled: owner.total_canceled,
+            fill_cursor: owner.fill_cursor,
+            event_cursor: owner.event_cursor,
+            order_delta_cursor: owner.order_delta_cursor,
+            position_delta_cursor: owner.position_delta_cursor,
             last_positions: owner.last_positions.clone(),
             chronology_buffers: owner.chronology_buffers.clone(),
             chronology_last_records: owner.chronology_last_records.clone(),
             chronology_last_base: owner.chronology_last_base.clone(),
-            chronology_semantic_cursor: owner.chronology_semantic_cursor.clone(),
-            chronology_last_step: owner.chronology_last_step.clone(),
+            chronology_semantic_cursor: owner.chronology_semantic_cursor,
+            chronology_last_step: owner.chronology_last_step,
             chronology_last_order_views: owner.chronology_last_order_views.clone(),
-            chronology_order_views_enabled: owner.chronology_order_views_enabled.clone(),
+            chronology_order_views_enabled: owner.chronology_order_views_enabled,
             chronology_last_order_journal: owner.chronology_last_order_journal.clone(),
             chronology_last_batch: owner.chronology_last_batch.clone(),
         }
@@ -111,8 +111,8 @@ impl DriverState {
         {
             return Err("native driver has invalid aggregate scalar values".into());
         }
-        if let Some(base) = &self.chronology_last_base {
-            if [
+        if let Some(base) = &self.chronology_last_base
+            && ([
                 base.equity,
                 base.fee,
                 base.turnover,
@@ -160,12 +160,11 @@ impl DriverState {
                 || base
                     .positions
                     .as_ref()
-                    .is_some_and(|v| v.iter().any(|v| !v.is_finite()))
-            {
-                return Err(
-                    "native driver has nonfinite, negative or inconsistent step scalars".into(),
-                );
-            }
+                    .is_some_and(|v| v.iter().any(|v| !v.is_finite())))
+        {
+            return Err(
+                "native driver has nonfinite, negative or inconsistent step scalars".into(),
+            );
         }
         Ok(())
     }

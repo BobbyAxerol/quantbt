@@ -74,10 +74,7 @@ fn work(state: &BarInputStateV1, bars: usize) -> Result<(), RuntimeFailureV1> {
         None if state.parent_packet_sha256.is_none() && state.physical_suffix_work == totals => (),
         Some(inherited)
             if state.parent_packet_sha256.is_some()
-                && add(inherited, state.physical_suffix_work) == totals =>
-        {
-            ()
-        }
+                && add(inherited, state.physical_suffix_work) == totals => {}
         _ => return Err(invalid("inherited/cumulative/physical suffix work differs")),
     }
     Ok(())

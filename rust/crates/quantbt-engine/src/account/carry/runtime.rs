@@ -720,6 +720,10 @@ pub struct CarryReplayFailureV1 {
     pub ladder: Vec<LiquidityPointV1>,
 }
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_financial_carry_v1(
     request: FinancialReplayRequestV1,
     bundle: CarryBundleV1,
@@ -734,6 +738,10 @@ pub fn run_financial_carry_v1(
     run_observed_financial_carry_v1(request, bundle, None)
 }
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_observed_financial_carry_v1(
     request: FinancialReplayRequestV1,
     bundle: CarryBundleV1,
@@ -753,6 +761,10 @@ pub fn run_observed_financial_carry_v1(
     )
 }
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_budgeted_financial_carry_v1(
     request: FinancialReplayRequestV1,
     bundle: CarryBundleV1,
@@ -768,6 +780,18 @@ pub fn run_budgeted_financial_carry_v1(
     run_financial_carry_with_final_observer_v1(request, bundle, observations, |_| ()).0
 }
 
+type CarryReplayWithFinalObservation<T> = (
+    Result<
+        (
+            FinancialReplayOutputV1,
+            CarryReportV1,
+            Vec<LiquidityPointV1>,
+        ),
+        CarryReplayFailureV1,
+    >,
+    Option<T>,
+);
+
 /// Cold, read-only projection from the actual owner before it is moved into
 /// success/failure output. This is not a strategy callback or another replay.
 /// A rejected constructor has no owner to observe. Projection errors belong
@@ -778,17 +802,7 @@ pub fn run_financial_carry_with_final_observer_v1<T, F>(
     bundle: CarryBundleV1,
     observations: Option<FinancialObservationPlan>,
     observe: F,
-) -> (
-    Result<
-        (
-            FinancialReplayOutputV1,
-            CarryReportV1,
-            Vec<LiquidityPointV1>,
-        ),
-        CarryReplayFailureV1,
-    >,
-    Option<T>,
-)
+) -> CarryReplayWithFinalObservation<T>
 where
     F: FnOnce(&CarrySessionV1) -> T,
 {
@@ -812,10 +826,10 @@ where
         let captured = observe(&session);
         (Err(session.failure(error)), Some(captured))
     };
-    if let Some(plan) = observations {
-        if let Err(error) = session.enable_budgeted_observations(plan) {
-            return failed(session, error, observe);
-        }
+    if let Some(plan) = observations
+        && let Err(error) = session.enable_budgeted_observations(plan)
+    {
+        return failed(session, error, observe);
     }
     if let Err(error) = session.advance_through(cutoff) {
         return failed(session, error, observe);

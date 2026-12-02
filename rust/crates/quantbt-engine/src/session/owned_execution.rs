@@ -389,10 +389,10 @@ impl NativeOwnerBookV1 {
         }
         self.fills.truncate(checkpoint.fills_len);
         self.marks.truncate(checkpoint.marks_len);
-        if let Some(mark) = &checkpoint.last_mark {
-            if let Some(last) = self.marks.last_mut() {
-                *last = mark.clone();
-            }
+        if let Some(mark) = &checkpoint.last_mark
+            && let Some(last) = self.marks.last_mut()
+        {
+            *last = mark.clone();
         }
         self.fill_count = checkpoint.fill_count;
         self.enabled = checkpoint.enabled;

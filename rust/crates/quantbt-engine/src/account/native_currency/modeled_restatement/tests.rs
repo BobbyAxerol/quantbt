@@ -194,24 +194,21 @@ fn correction_and_tail_faults_capacity_and_bad_arithmetic_leave_original_owner_i
         if case == 1 {
             p.journal.fault = FinancialFaultV1::AfterPostings;
         }
-        if case == 2 {
-            if let FinancialOperationKindV1::ModeledSettlementRevisionV3 {
-                previous_total, ..
-            } = &mut t.kind
-            {
-                *previous_total = 21;
-            }
+        if case == 2
+            && let FinancialOperationKindV1::ModeledSettlementRevisionV3 { previous_total, .. } =
+                &mut t.kind
+        {
+            *previous_total = 21;
         }
-        if case == 4 {
-            if let FinancialOperationKindV1::ModeledSettlementRevisionV3 {
+        if case == 4
+            && let FinancialOperationKindV1::ModeledSettlementRevisionV3 {
                 revised_total,
                 revised_remaining,
                 ..
             } = &mut t.kind
-            {
-                *revised_total = i64::MIN + 15;
-                *revised_remaining = i64::MIN;
-            }
+        {
+            *revised_total = i64::MIN + 15;
+            *revised_remaining = i64::MIN;
         }
         if case == 3 {
             let p = a

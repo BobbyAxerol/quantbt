@@ -168,12 +168,12 @@ impl CarrySessionV1 {
                     disposition = "TERMINAL_PARTIAL";
                     reason = Some("CARRY_CURRENCY_SHORTFALL");
                 }
-                if let Some(request) = &risk {
-                    if !self.package_borrow_admitted(&stage, request)? {
-                        stage = self.checkpoint()?;
-                        disposition = "REJECTED_OR_UNFILLED";
-                        reason = Some("PACKAGE_BORROW_COLLATERAL_RISK");
-                    }
+                if let Some(request) = &risk
+                    && !self.package_borrow_admitted(&stage, request)?
+                {
+                    stage = self.checkpoint()?;
+                    disposition = "REJECTED_OR_UNFILLED";
+                    reason = Some("PACKAGE_BORROW_COLLATERAL_RISK");
                 }
                 if let (Some(resource), Some(budget)) = (&node.resource, resource_budget) {
                     let before = self.balance(resource.account, resource.currency)?.available;

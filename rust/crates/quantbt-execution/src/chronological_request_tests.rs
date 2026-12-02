@@ -647,7 +647,7 @@ fn close_funding_uses_pre_close_fill_position_and_open_close_expiry_precedes_mat
             .unwrap();
         assert!(bar.records.iter().any(|record| matches!(record,
             ChronologyRecordV1::Funding { positions, amount, point, .. }
-                if positions.as_slice() == &[1.0] && *amount == 10.0 && point.phase == ChronologyPhaseV1::Close
+                if positions.as_slice() == [1.0] && *amount == 10.0 && point.phase == ChronologyPhaseV1::Close
         )));
         if let Some(expiry) = expiry {
             let event = audit(&result)

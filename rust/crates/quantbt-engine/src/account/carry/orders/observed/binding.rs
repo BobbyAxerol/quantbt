@@ -6,6 +6,8 @@ use crate::{
 use quantbt_domain::{ids::CurrencyId, quantity_contract::RoundingMode};
 use std::collections::BTreeMap;
 
+type RecordedExecutionBinding = (i64, Vec<(CurrencyId, i64)>, u64);
+
 impl CarrySessionV1 {
     pub(super) fn bind_recorded_execution(
         &self,
@@ -14,7 +16,7 @@ impl CarrySessionV1 {
         admission: ReportAdmissionV1,
         delta: i64,
         operation: &FinancialOperationV1,
-    ) -> FinancialResult<(i64, Vec<(CurrencyId, i64)>, u64)> {
+    ) -> FinancialResult<RecordedExecutionBinding> {
         if operation.economic_at != report.times.economic.0
             || operation.available_at != report.times.available.0
             || operation.operation_id >= (1 << 56)
@@ -144,10 +146,9 @@ impl CarrySessionV1 {
             price_count,
             ..
         } = report.value
+            && (quantity != lots as u64 || price_count != price_ticks)
         {
-            if quantity != lots as u64 || price_count != price_ticks {
-                return invalid("incremental execution and financial price/quantity differ");
-            }
+            return invalid("incremental execution and financial price/quantity differ");
         }
         if lots > 0 {
             validate_recorded_limit(order, report, price_ticks)?;

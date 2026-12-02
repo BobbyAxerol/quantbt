@@ -179,8 +179,10 @@ mod tests {
 
     #[test]
     fn overflow_stays_unavailable_and_completion_retry_does_not_inflate_work() {
-        let mut work = ControllerWorkV1::default();
-        work.open_dispatch_attempts = Some(u64::MAX);
+        let mut work = ControllerWorkV1 {
+            open_dispatch_attempts: Some(u64::MAX),
+            ..ControllerWorkV1::default()
+        };
         work.open_attempt();
         work.open_attempt();
         assert_eq!(work.open_dispatch_attempts, None);

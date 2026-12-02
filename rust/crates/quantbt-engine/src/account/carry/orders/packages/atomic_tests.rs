@@ -1,8 +1,6 @@
 //! Native integration/fault assertions; setup remains a separate bounded module.
+use super::atomic_test_support::*;
 use super::*;
-#[path = "atomic_test_support.rs"]
-mod support;
-use support::*;
 
 #[test]
 fn out_of_order_risk_receipts_do_not_restore_an_older_packet() {

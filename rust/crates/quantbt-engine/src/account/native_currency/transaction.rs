@@ -7,6 +7,9 @@ use std::sync::{
 use super::types::*;
 
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
+
+type FinancialEffectsObserver<'a> =
+    dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()> + 'a;
 mod checkpoint;
 mod correction_lineage;
 pub use correction_lineage::FinancialCorrectionLineageV1;
@@ -186,10 +189,7 @@ impl FinancialAccountV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
         fault: FinancialFaultV1,
-        observer: &mut dyn FnMut(
-            &FinancialOperationV1,
-            super::FinancialEffectsV1,
-        ) -> FinancialResult<()>,
+        observer: &mut FinancialEffectsObserver<'_>,
     ) -> FinancialResult<FinancialPreviewV1> {
         self.preview_batch_inner(operations, mode, fault, Some(observer))
     }
@@ -199,9 +199,7 @@ impl FinancialAccountV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
         fault: FinancialFaultV1,
-        observer: Option<
-            &mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>,
-        >,
+        observer: Option<&mut FinancialEffectsObserver<'_>>,
     ) -> FinancialResult<FinancialPreviewV1> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
@@ -347,9 +345,7 @@ impl FinancialAccountV1 {
         journal: &mut FinancialJournalV1,
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
-        mut observer: Option<
-            &mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>,
-        >,
+        mut observer: Option<&mut FinancialEffectsObserver<'_>>,
     ) -> FinancialResult<()> {
         let fault = journal.fault;
         let mut seen: BTreeSet<_> = journal

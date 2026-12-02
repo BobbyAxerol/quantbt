@@ -185,8 +185,7 @@ impl FinancialFeedbackOwner {
                     &final_risk,
                     &audit,
                     observation_configuration,
-                    orders,
-                    recorded_algorithms,
+                    (orders, recorded_algorithms),
                     source,
                     committed_stream_risk,
                     feedback_delivery,
@@ -396,46 +395,45 @@ impl FinancialFeedbackOwner {
                 .liquidity_ladder()
                 .map_err(|error| self.error_with_partial(py, error))?,
         );
-        if self.done {
-            if let Some(request) = &self.final_risk {
-                let committed = self.committed_stream_risk || self.recorded_order_risk;
-                let risk = if committed {
-                    self.session.assess_committed_order_risk_v2(request)
-                } else {
-                    assess_risk_v1(
-                        self.session.account(),
-                        request,
-                        &self
-                            .session
-                            .liquidity_ladder()
-                            .map_err(|error| self.error_with_partial(py, error))?,
-                    )
-                };
-                output.financial_risk =
-                    Some(risk.map_err(|error| self.error_with_partial(py, error))?);
-                output.financial_risk_uses_committed_prices = committed;
-            }
+        if self.done
+            && let Some(request) = &self.final_risk
+        {
+            let committed = self.committed_stream_risk || self.recorded_order_risk;
+            let risk = if committed {
+                self.session.assess_committed_order_risk_v2(request)
+            } else {
+                assess_risk_v1(
+                    self.session.account(),
+                    request,
+                    &self
+                        .session
+                        .liquidity_ladder()
+                        .map_err(|error| self.error_with_partial(py, error))?,
+                )
+            };
+            output.financial_risk = Some(risk.map_err(|error| self.error_with_partial(py, error))?);
+            output.financial_risk_uses_committed_prices = committed;
         }
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::dump();
         output.actual_work = self.actual_work_snapshot();
         output.stream_observation = self.stream_observation_v2();
-        if let Some((plan, observed)) = self.audit_observation() {
-            if let Err(reason) = output.attach_audit(plan, observed) {
-                // A failed callback's original error stays primary in the
-                // frontend. Its incomplete owner still exposes retained facts.
-                if self.done && !self.failed {
-                    let error = PyValueError::new_err(format!(
-                        "financial audit required output failed after committed execution: {reason}"
-                    ));
-                    let _ = error
-                        .value(py)
-                        .setattr("quantbt_financial_audit_error", reason);
-                    let _ = error
-                        .value(py)
-                        .setattr("quantbt_financial_partial", Py::new(py, output)?);
-                    return Err(error);
-                }
+        if let Some((plan, observed)) = self.audit_observation()
+            && let Err(reason) = output.attach_audit(plan, observed)
+        {
+            // A failed callback's original error stays primary in the
+            // frontend. Its incomplete owner still exposes retained facts.
+            if self.done && !self.failed {
+                let error = PyValueError::new_err(format!(
+                    "financial audit required output failed after committed execution: {reason}"
+                ));
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_audit_error", reason);
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_partial", Py::new(py, output)?);
+                return Err(error);
             }
         }
         Ok(output)
@@ -458,12 +456,12 @@ impl FinancialFeedbackOwner {
         if let Ok(ladder) = self.session.liquidity_ladder() {
             partial.attach_carry(self.session.finish_report(), ladder);
         }
-        if let Some((plan, observed)) = self.audit_observation() {
-            if let Err(reason) = partial.attach_audit(plan, observed) {
-                let _ = error
-                    .value(py)
-                    .setattr("quantbt_financial_audit_error", reason);
-            }
+        if let Some((plan, observed)) = self.audit_observation()
+            && let Err(reason) = partial.attach_audit(plan, observed)
+        {
+            let _ = error
+                .value(py)
+                .setattr("quantbt_financial_audit_error", reason);
         }
         partial.actual_work = self.actual_work_snapshot();
         if let Ok(partial) = Py::new(py, partial) {

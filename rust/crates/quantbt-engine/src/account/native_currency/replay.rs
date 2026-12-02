@@ -38,12 +38,20 @@ impl std::fmt::Display for FinancialReplayFailureV1 {
 }
 impl std::error::Error for FinancialReplayFailureV1 {}
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_financial_replay_v1(
     request: FinancialReplayRequestV1,
 ) -> Result<FinancialReplayOutputV1, FinancialReplayFailureV1> {
     run_observed_financial_replay_v1(request, None)
 }
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_observed_financial_replay_v1(
     request: FinancialReplayRequestV1,
     plan: Option<FinancialObservationPlanV1>,
@@ -51,6 +59,10 @@ pub fn run_observed_financial_replay_v1(
     run_budgeted_financial_replay_v1(request, plan.map(FinancialObservationPlan::V1))
 }
 
+#[expect(
+    clippy::result_large_err,
+    reason = "The public failure returns the owned partial account and its retained evidence."
+)]
 pub fn run_budgeted_financial_replay_v1(
     request: FinancialReplayRequestV1,
     plan: Option<FinancialObservationPlan>,
@@ -143,13 +155,12 @@ pub fn run_budgeted_financial_replay_v1(
             duplicate_operations += usize::from(result.applied_operations == 0);
             if result.applied_operations != 0
                 && let Some(h) = &mut history
+                && (flow || h.plan.capture_events)
             {
-                if flow || h.plan.capture_events {
-                    clock.kind = if flow { 3 } else { 1 };
-                    if h.capture(&account, &request.valuation, clock).is_err() {
-                        account.poisoned = true;
-                        return Err(FinancialErrorV1::CommittedOutputIncomplete);
-                    }
+                clock.kind = if flow { 3 } else { 1 };
+                if h.capture(&account, &request.valuation, clock).is_err() {
+                    account.poisoned = true;
+                    return Err(FinancialErrorV1::CommittedOutputIncomplete);
                 }
             }
         }

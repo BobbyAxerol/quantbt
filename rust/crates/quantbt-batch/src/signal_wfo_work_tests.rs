@@ -139,7 +139,7 @@ fn signal_selected_audit_has_its_own_capture_and_actual_account_population() {
         // Request identity includes retention; all economics and terminal state do not.
         let comparable = WfoCandidateMetricRowV2 {
             request_fingerprint: original.request_fingerprint,
-            ..row.clone()
+            ..*row
         };
         assert_row_bits(original, &comparable);
         assert_ne!(original.request_fingerprint, row.request_fingerprint);

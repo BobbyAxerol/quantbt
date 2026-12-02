@@ -243,17 +243,17 @@ impl CarrySessionV1 {
                     event_times(event),
                 ));
             }
-            if matches!(command.kind, OrderCommandKindV1::Place(_)) {
-                if let OrderTimeInForceV1::Gtd { expires_at } = next.place.tif {
-                    actions.push((
-                        OrderActionV1::Expire { order_id: id },
-                        EventTimesV1 {
-                            economic: TimestampNs(expires_at),
-                            available: TimestampNs(expires_at),
-                            received: TimestampNs(expires_at),
-                        },
-                    ));
-                }
+            if matches!(command.kind, OrderCommandKindV1::Place(_))
+                && let OrderTimeInForceV1::Gtd { expires_at } = next.place.tif
+            {
+                actions.push((
+                    OrderActionV1::Expire { order_id: id },
+                    EventTimesV1 {
+                        economic: TimestampNs(expires_at),
+                        available: TimestampNs(expires_at),
+                        received: TimestampNs(expires_at),
+                    },
+                ));
             }
             for row in self
                 .order_execution

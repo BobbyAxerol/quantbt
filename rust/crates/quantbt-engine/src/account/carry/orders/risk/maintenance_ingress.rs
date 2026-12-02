@@ -19,12 +19,11 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
 ) -> FinancialResult<()> {
     let mut checks = BTreeMap::new();
     for event in &bundle.events {
-        if let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) = &event.action {
-            if let Some((prior, _)) = checks.insert(event.event_id, (event, check)) {
-                if prior != event {
-                    return invalid("conflicting maintenance check event identity");
-                }
-            }
+        if let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) = &event.action
+            && let Some((prior, _)) = checks.insert(event.event_id, (event, check))
+            && prior != event
+        {
+            return invalid("conflicting maintenance check event identity");
         }
     }
     if checks.is_empty() {

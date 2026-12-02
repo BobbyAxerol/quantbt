@@ -440,7 +440,7 @@ impl CarrySessionV1 {
         // Probe the authoritative journal to observe spending from this token;
         // this provisional calculation is never committed or reported.
         let preview = self.account.preview_batch(
-            &[operation.clone()],
+            std::slice::from_ref(operation),
             FinancialAdmissionV1::RecordedFact,
             FinancialFaultV1::None,
         )?;
@@ -453,7 +453,7 @@ impl CarrySessionV1 {
             .expect("native reserve")
             .required_remainder = funded;
         let required = if next.lifecycle.lifecycle().is_working() {
-            self.order_required_resources_after(next, event, &[operation.clone()])?
+            self.order_required_resources_after(next, event, std::slice::from_ref(operation))?
         } else {
             vec![]
         };

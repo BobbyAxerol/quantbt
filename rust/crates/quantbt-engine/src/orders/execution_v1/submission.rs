@@ -158,14 +158,14 @@ impl OrderExecutionStateV1 {
                     }
                 }
                 _ => {
-                    if !batch.updates.contains_key(&order_id) {
-                        if let Some(handle) = handle {
-                            let old = self
-                                .orders
-                                .get(handle)
-                                .ok_or(FinancialErrorV1::InvalidInput("stale order alias"))?;
-                            batch.updates.insert(order_id, (Some(handle), old.clone()));
-                        }
+                    if !batch.updates.contains_key(&order_id)
+                        && let Some(handle) = handle
+                    {
+                        let old = self
+                            .orders
+                            .get(handle)
+                            .ok_or(FinancialErrorV1::InvalidInput("stale order alias"))?;
+                        batch.updates.insert(order_id, (Some(handle), old.clone()));
                     }
                     match batch.updates.get_mut(&order_id) {
                         None => Some("UNKNOWN_ORDER"),

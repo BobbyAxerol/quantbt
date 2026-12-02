@@ -470,11 +470,9 @@ impl CausalClock {
 
     fn admit(&mut self, events: &[ClockEventV1], generated: bool) -> Result<(), ClockErrorV1> {
         self.validate_admission_header(events, generated)?;
-        if generated {
-            if let Some(plan) = self.prepare_generated_append(events) {
-                self.apply_generated_append(plan);
-                return Ok(());
-            }
+        if generated && let Some(plan) = self.prepare_generated_append(events) {
+            self.apply_generated_append(plan);
+            return Ok(());
         }
         self.admit_full(events)
     }
@@ -574,14 +572,14 @@ impl CausalClock {
         }
         let mut previous = None;
         for ((source, _), id) in streams {
-            if let Some((previous_source, previous_id)) = previous {
-                if previous_source == source {
-                    self.entries
-                        .get_mut(&id)
-                        .expect("stream entry exists")
-                        .predecessors
-                        .push(previous_id);
-                }
+            if let Some((previous_source, previous_id)) = previous
+                && previous_source == source
+            {
+                self.entries
+                    .get_mut(&id)
+                    .expect("stream entry exists")
+                    .predecessors
+                    .push(previous_id);
             }
             previous = Some((source, id));
         }

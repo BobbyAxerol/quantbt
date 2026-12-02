@@ -12,10 +12,10 @@ impl FullSession {
         forced_owner: Option<i64>,
     ) -> Result<f64, String> {
         let symbol = order.symbol as usize;
-        if let Some(state) = &self.owned_execution {
-            if state.capacity_values().is_some() {
-                state.validate_capacity_commit_v2(symbol, fill.quantity)?;
-            }
+        if let Some(state) = &self.owned_execution
+            && state.capacity_values().is_some()
+        {
+            state.validate_capacity_commit_v2(symbol, fill.quantity)?;
         }
         if let (Some(state), Some(owner)) = (&self.owned_execution, forced_owner) {
             state.book.check_fill_capacity(owner, symbol)?;

@@ -96,13 +96,13 @@ pub(super) mod tests;
 fn immutable_identity(
     plan: &SharedFinancialPlanV1,
     opening: &FinancialStateV1,
-    mode: FinancialAdmissionV1,
-    retention: FinancialRetentionV1,
+    policy: (FinancialAdmissionV1, FinancialRetentionV1),
     frame: &FinancialValuationFrameV1,
     clock: &CausalClock,
     callbacks: bool,
     observations: Option<Vec<u8>>,
 ) -> FinancialResult<[u8; 32]> {
+    let (mode, retention) = policy;
     let mut initial = frame.clone();
     // The observation horizon may extend. Initial price/FX/unit/profile facts
     // do not change; later observations must be actual causal input events.
@@ -203,8 +203,7 @@ impl CarrySessionV1 {
         let immutable_identity = immutable_identity(
             &self.account.plan,
             &self.account.opening,
-            self.mode,
-            self.retention,
+            (self.mode, self.retention),
             &self.frame,
             &self.clock,
             self.order_callbacks,
@@ -326,7 +325,7 @@ impl CarrySessionV1 {
             .map(FinancialObservationHistoryV1::checkpoint_configuration)
             .transpose()?;
         if immutable_identity(&prepared.request.plan, &prepared.request.opening,
-            prepared.request.admission, prepared.request.retention, &prepared.request.valuation,
+            (prepared.request.admission, prepared.request.retention), &prepared.request.valuation,
             &prepared.clock, self.order_callbacks, observations)? != stream.immutable_identity
             || prepared.request.valuation.as_of < stream.horizon
             || prepared.work_order_contract != self.work_order_contract

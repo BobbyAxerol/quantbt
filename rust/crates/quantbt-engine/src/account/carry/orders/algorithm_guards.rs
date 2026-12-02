@@ -59,12 +59,12 @@ impl CarrySessionV1 {
                 AlgorithmPolicyV1::FillBracket { spec } => Some(spec.take_profits.len()),
                 _ => None,
             };
-            if let Some(targets) = targets {
-                if targets + 2 > order.profile.maximum_commands_per_callback {
-                    return Err(FinancialErrorV1::InvalidInput(
-                        "split protection exceeds command batch capacity",
-                    ));
-                }
+            if let Some(targets) = targets
+                && targets + 2 > order.profile.maximum_commands_per_callback
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "split protection exceeds command batch capacity",
+                ));
             }
             let binding = order
                 .bindings

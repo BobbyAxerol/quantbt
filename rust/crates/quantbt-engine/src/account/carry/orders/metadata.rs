@@ -63,10 +63,10 @@ impl CarrySessionV1 {
             .generation
             .checked_add(1)
             .ok_or(FinancialErrorV1::Overflow)?;
-        if !order.lifecycle.lifecycle().is_working() {
-            if let Some(at) = at {
-                state.liquidity_queue.cancel(order.place.order_id, at)?;
-            }
+        if !order.lifecycle.lifecycle().is_working()
+            && let Some(at) = at
+        {
+            state.liquidity_queue.cancel(order.place.order_id, at)?;
         }
         state.indexes.remove(handle);
         state.indexes.insert(

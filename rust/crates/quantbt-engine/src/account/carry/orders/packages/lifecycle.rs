@@ -369,10 +369,8 @@ impl CarrySessionV1 {
                     }
                     order.package_client_display_frame = Some(display);
                     order.package_client_frame = Some(risk.clone());
-                    if !live_v2 {
-                        if let Some(request) = &mut order.package_client_risk {
-                            request.frame = risk;
-                        }
+                    if !live_v2 && let Some(request) = &mut order.package_client_risk {
+                        request.frame = risk;
                     }
                     self.package_client_fx_versions = versions;
                 }
@@ -442,10 +440,8 @@ impl CarrySessionV1 {
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("orders");
         order.package_frames.insert(event.event_id, delta);
-        if !live_v2 {
-            if let Some(r) = &mut order.risk {
-                r.frame = frame;
-            }
+        if !live_v2 && let Some(r) = &mut order.risk {
+            r.frame = frame;
         }
         order
             .package_timers

@@ -283,7 +283,7 @@ fn exact_decimal_and_u64_extremes_are_not_float_projected() {
 fn duplicate_retry_keeps_snapshot_frontiers_and_rows_identical() {
     let mut owner = account(0, FinancialRetentionV1::Audit);
     let op = fill(1, 1, 2, "100");
-    apply(&mut owner, &[op.clone()]);
+    apply(&mut owner, std::slice::from_ref(&op));
     let before = snapshot(&owner, 10);
     apply(&mut owner, &[op]);
     assert_eq!(snapshot(&owner, 10), before);
@@ -341,7 +341,7 @@ fn correction_keeps_original_fees_revision_and_correction_posting_origin() {
     }];
     apply(&mut owner, &[original.clone(), partial.clone()]);
     let revision = correction(3, 3, &original, 2, "90", 5);
-    apply(&mut owner, &[revision.clone()]);
+    apply(&mut owner, std::slice::from_ref(&revision));
     let captured = snapshot(&owner, 3);
     assert_eq!(captured.operations(), &[original, partial, revision]);
     let posting = captured.position_postings().last().unwrap();
@@ -396,7 +396,7 @@ fn zero_quantity_correction_payload_is_not_replaced_by_restatement_fee_kind() {
     }];
     apply(&mut owner, &[original.clone()]);
     let revision = correction(2, 2, &original, 0, "100", 1);
-    apply(&mut owner, &[revision.clone()]);
+    apply(&mut owner, std::slice::from_ref(&revision));
     let captured = snapshot(&owner, 2);
     assert_eq!(captured.operations(), &[original, revision]);
     assert!(
@@ -441,10 +441,10 @@ fn recursive_payload_copy_is_exact_and_detached_without_financial_restatement() 
     );
     let copied = copy_operation(&outer);
     assert_eq!(copied, outer);
-    if let FinancialOperationKindV1::Correction { replacement, .. } = &mut outer.kind {
-        if let FinancialOperationKindV1::Correction { replacement, .. } = &mut replacement.kind {
-            replacement.fees[0].count = 99;
-        }
+    if let FinancialOperationKindV1::Correction { replacement, .. } = &mut outer.kind
+        && let FinancialOperationKindV1::Correction { replacement, .. } = &mut replacement.kind
+    {
+        replacement.fees[0].count = 99;
     }
     if let FinancialOperationKindV1::Correction { replacement, .. } = &copied.kind {
         if let FinancialOperationKindV1::Correction { replacement, .. } = &replacement.kind {
@@ -510,7 +510,7 @@ fn failed_batch_does_not_publish_its_successful_prefix() {
 fn complete_after_precommit_failure_means_only_the_prior_committed_prefix() {
     let mut owner = account(5, FinancialRetentionV1::Audit);
     let committed = fill(1, 1, -2, "110");
-    apply(&mut owner, &[committed.clone()]);
+    apply(&mut owner, std::slice::from_ref(&committed));
     assert!(
         owner
             .apply(
@@ -832,7 +832,7 @@ fn count_arithmetic_is_checked_before_any_copy() {
 fn recursive_replacements_and_their_fees_are_charged_in_full() {
     let mut owner = account(0, FinancialRetentionV1::Audit);
     let original = fill(1, 1, 2, "100");
-    apply(&mut owner, &[original.clone()]);
+    apply(&mut owner, std::slice::from_ref(&original));
     apply(&mut owner, &[correction(2, 2, &original, 2, "90", 1)]);
     let capped = FinancialAuditBudgetV1::new(2, 10, 10, 100).unwrap();
     assert_eq!(

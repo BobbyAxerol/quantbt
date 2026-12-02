@@ -65,17 +65,13 @@ mod tests {
 
     #[test]
     fn v2_combined_setup_is_acyclic_idempotent_and_preserves_all_clocks() {
-        let source = Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2);
-        let risk_id = risk_observations::setup_id(source);
+        let source = OrderRiskObservationSourceV1::CommittedCarryPricesV2;
+        let risk_id = risk_observations::setup_id(Some(source));
         let package_id = SETUP_ID + (1 << 52);
         assert_ne!(risk_id, package_id);
         let mut events = vec![
             internal(SETUP_ID, 7, OrderActionV1::Decision { decision_id: 0 }),
-            internal(
-                risk_id,
-                7,
-                OrderActionV1::ConfigureRiskObservations(source.unwrap()),
-            ),
+            internal(risk_id, 7, OrderActionV1::ConfigureRiskObservations(source)),
             internal(
                 LIQUIDITY_SETUP_ID,
                 7,
@@ -94,9 +90,9 @@ mod tests {
         events[4].causes = vec![SETUP_ID, risk_id, LIQUIDITY_SETUP_ID, ALGORITHM_SETUP_ID];
         events[5].causes.push(package_id);
         let original = events.clone();
-        bind(&mut events, source, true, true);
+        bind(&mut events, Some(source), true, true);
         let once = events.clone();
-        bind(&mut events, source, true, true);
+        bind(&mut events, Some(source), true, true);
         assert_eq!(events, once);
         assert!(acyclic(&events));
         for (before, after) in original.iter().zip(&events) {
@@ -113,21 +109,17 @@ mod tests {
 
     #[test]
     fn ordinary_v1_keeps_its_original_namespace_and_edges() {
-        let source = Some(OrderRiskObservationSourceV1::CommittedCarryPricesV1);
-        let risk_id = risk_observations::setup_id(source);
+        let source = OrderRiskObservationSourceV1::CommittedCarryPricesV1;
+        let risk_id = risk_observations::setup_id(Some(source));
         assert_eq!(risk_id, SETUP_ID + (1 << 52));
         let mut events = vec![
             internal(SETUP_ID, 7, OrderActionV1::Decision { decision_id: 0 }),
-            internal(
-                risk_id,
-                7,
-                OrderActionV1::ConfigureRiskObservations(source.unwrap()),
-            ),
+            internal(risk_id, 7, OrderActionV1::ConfigureRiskObservations(source)),
             internal(10, 8, OrderActionV1::Decision { decision_id: 1 }),
         ];
         let mut expected = events.clone();
         expected[2].causes.push(risk_id);
-        bind(&mut events, source, false, false);
+        bind(&mut events, Some(source), false, false);
         assert_eq!(events, expected);
         assert!(acyclic(&events));
     }

@@ -137,10 +137,10 @@ impl FullSession {
     }
 
     pub(in crate::session) fn owned_enable_source(&mut self, source: i64) {
-        if let Some(state) = &mut self.owned_execution {
-            if state.owner_of(source) != ACCOUNT_OWNER_V1 {
-                state.book.enable();
-            }
+        if let Some(state) = &mut self.owned_execution
+            && state.owner_of(source) != ACCOUNT_OWNER_V1
+        {
+            state.book.enable();
         }
     }
 

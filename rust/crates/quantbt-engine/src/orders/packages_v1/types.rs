@@ -285,6 +285,10 @@ impl PackageStateV1 {
             parent_control: None,
         })
     }
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Keep the existing public package trace API with separate causal fields."
+    )]
     pub fn trace(
         &mut self,
         at: i64,

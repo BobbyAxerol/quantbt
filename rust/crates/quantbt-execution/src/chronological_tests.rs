@@ -12,6 +12,7 @@ use quantbt_engine::{
 };
 
 type Command = ([i64; CODE_WIDTH], [f64; VALUE_WIDTH], i64);
+type MarketMutation = (&'static str, fn(&mut FullMarketData));
 
 // These are the RAW compatibility statuses, not the domain OrderStatus values.
 const RAW_STATUS_FILLED: i64 = 1;
@@ -311,7 +312,7 @@ fn v2_identity_covers_interior_clocks_and_every_visible_market_field() {
     assert_eq!(changed.policy_fingerprint(), baseline.policy_fingerprint());
     assert_ne!(changed.fingerprint(), baseline.fingerprint());
 
-    let mutations: [(&str, fn(&mut FullMarketData)); 8] = [
+    let mutations: [MarketMutation; 8] = [
         ("interior close clock", |m| m.timestamps_ns[1] -= 1),
         ("open", |m| m.opens[1] = 101.0),
         ("high", |m| m.highs[1] = 111.0),
@@ -556,7 +557,7 @@ fn v2_constructor_rejects_malformed_clocks_ohlc_funding_volumes_and_shapes() {
             "openings {openings:?}"
         );
     }
-    let mutations: [(&str, fn(&mut FullMarketData)); 8] = [
+    let mutations: [MarketMutation; 8] = [
         ("duplicate close", |m| m.timestamps_ns[1] = 10),
         ("reversed close", |m| m.timestamps_ns[1] = 9),
         ("missing open", |m| {
@@ -635,7 +636,7 @@ fn v2_outside_view_mutations_cannot_change_admission_identity_or_prior_financial
     let baseline = make_view(data.clone(), clock.window(1, 4).unwrap()).unwrap();
     let expected = round_trip(&baseline, Side::Buy);
     close(expected[2].equity, 998.48);
-    let mutations: [(&str, fn(&mut FullMarketData)); 9] = [
+    let mutations: [MarketMutation; 9] = [
         ("past OHLC", |m| {
             m.opens[0] = 1.0;
             m.highs[0] = 2.0;

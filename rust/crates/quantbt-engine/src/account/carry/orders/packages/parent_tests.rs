@@ -1,8 +1,6 @@
 //! Source-defined native witnesses; execution is admitted separately.
+use super::atomic_test_support::*;
 use super::*;
-#[path = "atomic_test_support.rs"]
-mod support;
-use support::*;
 
 fn command(action: PackageParentActionV1) -> PackageParentCommandV1 {
     PackageParentCommandV1 {

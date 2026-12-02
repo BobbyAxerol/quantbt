@@ -115,15 +115,14 @@ pub(super) fn prepare_carry_inputs_v1(
         });
     }
     for event in bundle.events {
-        if let CarryActionV1::FxInvalidation { asset, .. } = event.action {
-            if asset.0 as usize >= request.plan.currencies.len()
+        if let CarryActionV1::FxInvalidation { asset, .. } = event.action
+            && (asset.0 as usize >= request.plan.currencies.len()
                 || asset == request.valuation.reporting_currency
-                || !event.fees.is_empty()
-            {
-                return Err(FinancialErrorV1::InvalidInput(
-                    "FX invalidation currency/fees",
-                ));
-            }
+                || !event.fees.is_empty())
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "FX invalidation currency/fees",
+            ));
         }
         if let CarryActionV1::Product(crate::account::products::ProductActionV1::Define(
             ref profile,

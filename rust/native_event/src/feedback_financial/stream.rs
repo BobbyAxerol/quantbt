@@ -49,12 +49,12 @@ pub(super) fn policy_identity(
     risk: &Option<RiskRequestV1>,
     audit: &Option<crate::financial_audit_request::FinancialAuditPlanV1>,
     observations: Option<[u8; 32]>,
-    orders: bool,
-    algorithms: bool,
+    order_features: (bool, bool),
     source: &str,
     committed_risk: bool,
     feedback_delivery: OrderFeedbackDeliveryV1,
 ) -> PyResult<[u8; 32]> {
+    let (orders, algorithms) = order_features;
     let mut risk = risk.clone();
     if let Some(risk) = &mut risk {
         risk.frame.as_of = 0;
@@ -912,8 +912,7 @@ impl FinancialFeedbackOwner {
                 &risk,
                 &audit,
                 Some(observation_hash(&observations)?),
-                has_orders,
-                algorithms,
+                (has_orders, algorithms),
                 &source,
                 committed_stream_risk,
                 self.feedback_delivery,

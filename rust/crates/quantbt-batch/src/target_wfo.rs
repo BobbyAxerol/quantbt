@@ -706,7 +706,7 @@ impl NativeTargetWfoRuntimeV2 {
         if self.closed() {
             return Err("native target WFO runtime is closed".to_owned());
         }
-        let work = match capture
+        let work = capture
             .map(|capture| {
                 if expected_rows > capture.max_rows() {
                     return Err(
@@ -746,11 +746,7 @@ impl NativeTargetWfoRuntimeV2 {
                     roster,
                 )
             })
-            .transpose()
-        {
-            Ok(work) => work,
-            Err(error) => return Err(error),
-        };
+            .transpose()?;
         let mut result = self.run_active(batch, output, selected, work.as_ref());
         if let Some(work) = work {
             let snapshot = work.finish(result.is_ok());
@@ -808,9 +804,8 @@ impl NativeTargetWfoRuntimeV2 {
                 }
                 let (row, bytes) = self.execute_one(
                     &batch,
-                    fold_index,
+                    (fold_index, fold),
                     candidate_index,
-                    *fold,
                     output,
                     &mut errors,
                     row_work.as_mut(),
@@ -862,13 +857,13 @@ impl NativeTargetWfoRuntimeV2 {
     fn execute_one(
         &self,
         batch: &PreparedWfoTargetBatchV1,
-        fold_index: usize,
+        fold: (usize, &FoldPlan),
         candidate_index: usize,
-        fold: FoldPlan,
         output: NativeOutputProfileV1,
         errors: &mut WfoErrorTable,
         mut work: Option<&mut TargetWfoRowWorkV1>,
     ) -> (WfoCandidateMetricRowV2, usize) {
+        let (fold_index, fold) = fold;
         let candidate_id = batch.candidate_id(candidate_index);
         let request = self.plan.request_for(
             fold_index,

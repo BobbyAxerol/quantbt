@@ -229,7 +229,7 @@ impl FinancialObservationHistoryV1 {
                 .state()
                 .positions
                 .iter()
-                .map(|(&k, v)| (k, v.clone()))
+                .map(|(&k, v)| (k, *v))
                 .collect(),
             flow_count: account.flows().len(),
             prices: frame

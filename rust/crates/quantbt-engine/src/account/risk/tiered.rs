@@ -36,12 +36,10 @@ pub(super) fn validate(
         contract_step,
         contract_multiplier,
     } = &schedule.basis
+        && (*contract_step != definition.quantity_quantum.step()
+            || *contract_multiplier != definition.multiplier)
     {
-        if *contract_step != definition.quantity_quantum.step()
-            || *contract_multiplier != definition.multiplier
-        {
-            return invalid("tiered maintenance contract units");
-        }
+        return invalid("tiered maintenance contract units");
     }
     if schedule.tiers.is_empty() || schedule.tiers.len() > 256 {
         return invalid("tiered maintenance schedule capacity");

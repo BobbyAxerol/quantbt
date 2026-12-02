@@ -238,13 +238,12 @@ impl FillBracketStateV1 {
                 "fill bracket report identity/time/lots",
             ));
         }
-        if let Some((task, symbol, account)) = self.identity {
-            if report.task_id.is_some_and(|value| value != task)
+        if let Some((task, symbol, account)) = self.identity
+            && (report.task_id.is_some_and(|value| value != task)
                 || report.symbol.is_some_and(|value| value != symbol)
-                || report.account.is_some_and(|value| value != account)
-            {
-                return Err(Error::InvalidInput("fill bracket foreign entry identity"));
-            }
+                || report.account.is_some_and(|value| value != account))
+        {
+            return Err(Error::InvalidInput("fill bracket foreign entry identity"));
         }
         let identity = match (report.task_id, report.symbol, report.account, report.side) {
             (Some(task), Some(symbol), Some(account), Some(_)) => Some((task, symbol, account)),

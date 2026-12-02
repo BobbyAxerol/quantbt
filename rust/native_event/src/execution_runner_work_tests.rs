@@ -486,13 +486,13 @@ fn captured_typed_arrays_and_work_survive_buffer_release_rebuild_and_close() {
                 .to_vec()
         };
         let fields = ["equity", "positions", "fees", "fill_bar", "fill_qty"];
-        let before: Vec<_> = fields.iter().map(|name| bytes(*name)).collect();
+        let before: Vec<_> = fields.iter().map(|name| bytes(name)).collect();
         let work = snapshot(py, &cap);
         runner.reset("result_buffers", 0).unwrap();
         runner.reset("full_rebuild", 0).unwrap();
         runner.close();
         for (name, expected) in fields.iter().zip(before) {
-            assert_eq!(bytes(*name), expected);
+            assert_eq!(bytes(name), expected);
         }
         assert!(work.eq(snapshot(py, &cap)).unwrap());
         assert!(runner.closed());
@@ -590,12 +590,7 @@ fn synthetic_native_return_error_preserves_exact_error_probe_boundary_and_owner(
         });
         let error = result.unwrap_err();
         injection.assert_consumed();
-        assert!(
-            error
-                .value(py)
-                .get_type()
-                .is(&py.get_type::<PyValueError>())
-        );
+        assert!(error.value(py).get_type().is(py.get_type::<PyValueError>()));
         assert_eq!(error.value(py).str().unwrap().to_str().unwrap(), original);
         assert_eq!(adaptations, 0);
         assert_eq!(runner.boundary_calls, 1);
@@ -679,7 +674,7 @@ fn synthetic_native_return_panic_preserves_exact_box_probe_and_unavailable_owner
             error
                 .value(py)
                 .get_type()
-                .is(&py.get_type::<PyRuntimeError>())
+                .is(py.get_type::<PyRuntimeError>())
         );
         assert_eq!(
             error.value(py).str().unwrap().to_str().unwrap(),

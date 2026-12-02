@@ -234,6 +234,7 @@ impl PackageExecutionCore {
         o
     }
 
+    #[cfg(test)]
     pub(super) fn adapt_with_audit_membership(rows: &[PackageExecutionOutputV1]) -> Self {
         let mut output = Self::adapt(rows);
         output.audit_membership = PackageAuditMembershipV1::capture(rows);

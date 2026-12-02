@@ -41,13 +41,13 @@ impl CarrySessionV1 {
             ));
         }
         let key = (opportunity.symbol, opportunity.side);
-        if let Some(old) = state.current_liquidity.get(&key) {
-            if old.opportunity.liquidity_id == opportunity.liquidity_id {
-                if old.opportunity != *opportunity || old.available_at != event.available_at {
-                    return Err(FinancialErrorV1::DuplicateConflict);
-                }
-                return Ok(()); // A retry cannot replenish consumed liquidity.
+        if let Some(old) = state.current_liquidity.get(&key)
+            && old.opportunity.liquidity_id == opportunity.liquidity_id
+        {
+            if old.opportunity != *opportunity || old.available_at != event.available_at {
+                return Err(FinancialErrorV1::DuplicateConflict);
             }
+            return Ok(()); // A retry cannot replenish consumed liquidity.
         }
         let mut match_times = event_times(event);
         // A synthetic match is a NEW action at the exchange-known frontier,

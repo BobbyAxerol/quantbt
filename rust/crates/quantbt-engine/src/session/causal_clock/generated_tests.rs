@@ -260,7 +260,7 @@ fn malformed_generated_suffixes_leave_no_valid_prefix_admitted() {
         rejected(
             &sequential,
             ActorV1::Exchange,
-            &[bad.clone()],
+            std::slice::from_ref(&bad),
             expected.clone(),
         );
         let mut retried = clock.clone();

@@ -17,6 +17,8 @@ pub use forced_closeout::{
 pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
 
+type OrderCrossing = (f64, usize, f64);
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum ModeledPathV1 {
     OHLC,
@@ -747,10 +749,9 @@ impl FullSession {
             .chronology
             .as_ref()
             .is_some_and(|state| state.identity.retain_order_journal)
+            && let Some(order) = self.orders.get(handle).copied()
         {
-            if let Some(order) = self.orders.get(handle).copied() {
-                self.record_chronological_order(&order, offsets, event_kind, order.status, 0.0, 0);
-            }
+            self.record_chronological_order(&order, offsets, event_kind, order.status, 0.0, 0);
         }
     }
 
@@ -767,17 +768,17 @@ impl FullSession {
         let released =
             self.release_order_with_terminal(handle, status, event_kind, filled_qty, reject_code)?;
         // Fills are captured before sink.fill, before child activation and OCO cancellation.
-        if event_kind != EVENT_FILL {
-            if let Some(order) = &released {
-                self.record_chronological_order(
-                    order,
-                    offsets,
-                    event_kind,
-                    status,
-                    filled_qty,
-                    reject_code,
-                );
-            }
+        if event_kind != EVENT_FILL
+            && let Some(order) = &released
+        {
+            self.record_chronological_order(
+                order,
+                offsets,
+                event_kind,
+                status,
+                filled_qty,
+                reject_code,
+            );
         }
         Ok(released)
     }
@@ -1271,7 +1272,7 @@ impl FullSession {
     fn chronological_crossing(
         &self,
         end: &[f64],
-    ) -> Result<(Option<f64>, Vec<(f64, usize, f64)>), String> {
+    ) -> Result<(Option<f64>, Vec<OrderCrossing>), String> {
         let state = self.chronology.as_ref().expect("chronological owner");
         let mut crossings = Vec::new();
         for handle in self.lifecycle_indexes.live_priority_iter() {
@@ -1667,8 +1668,6 @@ impl FullSession {
                 }
             }
         }
-        // Drop the sink before materializing its requested projection.
-        drop(sink);
         if let Some(closeout) = self.forced_closeout_witness_v1().filter(|w| w.bar == bar) {
             for order in &closeout.orders {
                 totals.0 += order.ordinary_fee + order.additional_fee;

@@ -19,7 +19,7 @@ impl CarrySessionV1 {
                 if orders.risk_observations
                     == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1) =>
             {
-                let original = orders.risk.as_deref().ok_or_else(|| {
+                let original = orders.risk.as_deref().ok_or({
                     FinancialErrorV1::InvalidInput("missing recorded order risk policy")
                 })?;
                 order_risk_request(original, self.frame.as_of)?

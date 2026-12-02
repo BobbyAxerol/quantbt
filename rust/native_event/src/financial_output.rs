@@ -1,4 +1,7 @@
 //! Cold-path typed SoA adaptation; no Python audit dictionaries per posting.
+use crate::financial_audit::{
+    FundingHandoffTuple, ProductLifecycleHandoffTuple, WorkingOrderHandoffTuple,
+};
 use numpy::{Element, PyArray1, PyArrayMethods};
 use pyo3::prelude::*;
 use quantbt_engine::account::carry::{CarryReportV1, LiquidityPointV1};
@@ -456,12 +459,7 @@ impl FinancialReplayOutputCore {
     fn financial_working_order_handoff_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(
-        Bound<'py, pyo3::types::PyBytes>,
-        Vec<u64>,
-        Vec<u64>,
-        Vec<(u64, Option<u64>, Option<u32>)>,
-    )> {
+    ) -> Option<WorkingOrderHandoffTuple<'py>> {
         self.audit_facts.as_ref()?.working_order_handoff_v1(py)
     }
     fn financial_imported_correction_handoff_v1<'py>(
@@ -473,13 +471,13 @@ impl FinancialReplayOutputCore {
     fn financial_imported_funding_handoff_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
+    ) -> Option<FundingHandoffTuple<'py>> {
         self.audit_facts.as_ref()?.funding_handoff_v1(py)
     }
     fn financial_imported_product_lifecycle_v1<'py>(
         &self,
         py: Python<'py>,
-    ) -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
+    ) -> Option<ProductLifecycleHandoffTuple<'py>> {
         self.audit_facts.as_ref()?.product_lifecycle_v1(py)
     }
     fn financial_terminal_correction_orders_v1<'py>(

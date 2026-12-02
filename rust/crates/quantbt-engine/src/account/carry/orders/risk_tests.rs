@@ -369,7 +369,7 @@ fn pending_and_candidate_are_checked_jointly_not_only_separately() {
     let candidate = working_order(100, 1, 1);
     let operation = proposed(&session, &candidate, 100);
     assert_eq!(
-        session.check_order_risk(&candidate, &[operation.clone()], 100),
+        session.check_order_risk(&candidate, std::slice::from_ref(&operation), 100),
         Ok(())
     );
     pending(&mut session, working_order(101, 1, 2));

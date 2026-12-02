@@ -84,6 +84,10 @@ impl FinancialAuditCountsV1 {
 
 /// Omission is not a complete empty population, including on an empty account.
 #[derive(Debug, PartialEq)]
+#[expect(
+    clippy::large_enum_variant,
+    reason = "Keep the public capture variant and its inline owned snapshot."
+)]
 pub enum FinancialAuditCaptureV1 {
     Omitted {
         retention: FinancialRetentionV1,

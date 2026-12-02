@@ -8,6 +8,10 @@ use crate::{
 use std::collections::BTreeMap;
 
 #[derive(Debug, PartialEq)]
+#[expect(
+    clippy::large_enum_variant,
+    reason = "Keep the public capture variant and its inline owned snapshot."
+)]
 pub enum CarryAuditCaptureV1 {
     Omitted { retention: FinancialRetentionV1 },
     Complete(CarryAuditSnapshotV1),

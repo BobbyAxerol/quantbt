@@ -258,16 +258,15 @@ impl CarrySessionV1 {
             });
         }
         let candidate_bit = 1_usize << request.commitments.len();
-        if candidate.place.reduce_only {
-            if let OrderInstrumentKindV1::Position { instrument } =
+        if candidate.place.reduce_only
+            && let OrderInstrumentKindV1::Position { instrument } =
                 self.order_binding(candidate)?.kind
-            {
-                reductions.push(ReduceOnlyCompletion {
-                    bit: candidate_bit,
-                    account: physical,
-                    instrument,
-                });
-            }
+        {
+            reductions.push(ReduceOnlyCompletion {
+                bit: candidate_bit,
+                account: physical,
+                instrument,
+            });
         }
         let candidate_id = (0..=RISK_MAX_COMMITMENTS_V1 as u64)
             .find(|id| {

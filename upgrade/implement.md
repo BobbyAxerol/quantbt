@@ -76155,3 +76155,30 @@ chờ lần chạy trên SHA mới. [Biên nhận sổ nghiệm thu](../docs/upg
   Original, các profile, full BAR1M, representative WFO, Nautilus và
   signed RI/APF cash. Roster bổ sung hai bài kiểm portfolio risk và
   scenario/path trên tuple cuối theo scope synthetic đã cấp.
+
+#### C · Strict Clippy và kiểm tra source của CI
+
+**PASS_SCOPED.** `cargo clippy --workspace --all-targets --locked
+--offline -- -D warnings` đạt với Rust 1.97.1. Gợi ý của compiler đã
+được rà song song theo engine, binding và test. Lượt strict đầu báo
+bốn lời gọi fixture còn theo chữ ký cũ. Đã ghép đủ bốn lời gọi và
+giữ nguyên đối số và assertion. Lượt strict thứ hai đạt toàn workspace.
+Rustfmt và chín kiểm tra source của workflow cũng đạt.
+
+Hai lượt rà độc lập đối chiếu đường production với `7bff05a`, gồm clock,
+priority, STP, native ledger, hết hạn, checkpoint và tuple trả về qua
+PyO3. Các ngoại lệ lint theo từng item bảo toàn payload public, byte
+tuần tự hóa và allocation hiện có. Strict Clippy giữ `-D warnings`.
+Chữ ký fixture đổi theo nhóm tham số, mọi dữ kiện và test ID được giữ.
+
+Log và receipt tại `.maturin/convergence-acceptance/attempt-001/`.
+Giữ cả `clippy-strict-001.log`, `clippy-strict-002.log` và
+`source-ci-precheck.log`. SHA-256 của log strict đạt là
+`f8821c503f3ef5e186dabccbcd8347293e31bdb1897d090bb4d9222f55466f71`.
+Lượt strict đạt dùng một Cargo job, đỉnh scratch 121.573.376 byte
+và RSS 1.441.552 KiB.
+
+**Debt và exit tiếp.** Owner hội tụ chạy workspace tests, khóa tuple
+artifact mới, kiểm restore và rollback, rồi ghi receipt cleanup.
+Yêu cầu bằng chứng từng owner trong mục B và review runtime tiếp tục
+theo checklist đến CI.

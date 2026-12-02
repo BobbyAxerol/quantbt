@@ -442,7 +442,7 @@ fn prepared_cost_sort_and_duplicate_candidates_keep_dispatch_ordinals() {
 fn prepared_queued_cancellation_has_no_native_probe_or_account_start() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 5, 1);
-    let (capsule, call) = capture(&[binding.clone()]);
+    let (capsule, call) = capture(std::slice::from_ref(&binding));
     runtime.canceled.store(true, Ordering::Release);
     let outcome = run_one(&runtime, binding, call.ticket(), |_, _| {
         panic!("queued cancellation must not enter native execution");
@@ -520,7 +520,7 @@ fn prepared_target_native_errors_retain_original_error_and_started_prefix() {
     for shared in [false, true] {
         let binding = binding(&runtime, target_request(shared, &[0, 1, -1, 3]), 5, 1);
         let original_error = binding.execute().unwrap_err();
-        let (_capsule, call) = capture(&[binding.clone()]);
+        let (_capsule, call) = capture(std::slice::from_ref(&binding));
         let outcome = run_one(&runtime, binding, call.ticket(), execute_with_probe);
         assert_eq!(outcome.row.status, STATUS_FAILED);
         assert_eq!(outcome.error, Some(original_error));
@@ -543,7 +543,7 @@ fn prepared_target_adapter_failure_preserves_native_complete_snapshot() {
     let (runtime, _receiver) = channel_runtime();
     for shared in [false, true] {
         let binding = binding(&runtime, target_request(shared, &[0, 1, 2]), 5, 1);
-        let (_capsule, call) = capture(&[binding.clone()]);
+        let (_capsule, call) = capture(std::slice::from_ref(&binding));
         let outcome = run_one(&runtime, binding, call.ticket(), |binding, probe| {
             let probe = probe.unwrap();
             let (mut score, report_trades, terminal) = match &binding.request {
@@ -597,7 +597,7 @@ fn prepared_target_adapter_failure_preserves_native_complete_snapshot() {
 fn prepared_worker_panic_keeps_original_unwound_probe_and_legacy_error() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 5, 1);
-    let (_capsule, call) = capture(&[binding.clone()]);
+    let (_capsule, call) = capture(std::slice::from_ref(&binding));
     let outcome = run_one(&runtime, binding, call.ticket(), |binding, probe| {
         let PreparedRequestCore::DirectTarget(request) = &binding.request else {
             unreachable!();
@@ -634,7 +634,7 @@ fn prepared_worker_panic_keeps_original_unwound_probe_and_legacy_error() {
 fn prepared_post_native_panic_does_not_relabel_complete_probe_as_unwound() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(true, &[0, 1, 2]), 5, 1);
-    let (_capsule, call) = capture(&[binding.clone()]);
+    let (_capsule, call) = capture(std::slice::from_ref(&binding));
     let outcome = run_one(&runtime, binding, call.ticket(), |binding, probe| {
         binding.execute_observed(probe.unwrap())?;
         panic!("synthetic row adapter panic");
@@ -722,7 +722,7 @@ fn prepared_send_failure_keeps_full_roster_unknown_without_output_mapping() {
 fn prepared_recovery_failure_retains_receipts_before_returning_original_error() {
     let (runtime, receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 4, 1);
-    let (capsule, call) = capture(&[binding.clone()]);
+    let (capsule, call) = capture(std::slice::from_ref(&binding));
     let poisoned_runtime = runtime.clone();
     assert!(
         thread::spawn(move || {
@@ -766,7 +766,7 @@ fn prepared_recovery_failure_retains_receipts_before_returning_original_error() 
 fn prepared_frozen_matrix_survives_identical_reuse_runtime_reset_and_close() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 4, 1);
-    let (capsule, call) = capture(&[binding.clone()]);
+    let (capsule, call) = capture(std::slice::from_ref(&binding));
     let outcome = run_one(&runtime, binding.clone(), call.ticket(), execute_with_probe);
     call.ticket().map_output(0, 0);
     let batch = call.finish(true);
@@ -777,7 +777,7 @@ fn prepared_frozen_matrix_survives_identical_reuse_runtime_reset_and_close() {
             actual_work: Some(batch.clone()),
         },
     };
-    let (second_capsule, second_call) = capture(&[binding.clone()]);
+    let (second_capsule, second_call) = capture(std::slice::from_ref(&binding));
     run_one(
         &runtime,
         binding.clone(),
@@ -799,7 +799,7 @@ fn prepared_frozen_matrix_survives_identical_reuse_runtime_reset_and_close() {
         inner: runtime.clone(),
     };
     owner.reset().unwrap();
-    let (_stale_capsule, stale_call) = capture(&[binding.clone()]);
+    let (_stale_capsule, stale_call) = capture(std::slice::from_ref(&binding));
     let error = execute_batch(runtime.clone(), vec![binding], Some(stale_call.ticket()))
         .err()
         .unwrap();
@@ -920,8 +920,8 @@ fn prepared_known_active_batch_error_finishes_capture_as_failed() {
                 .to_string()
                 .contains("prepared evaluation runtime already has an active batch")
         );
-        let batch = capsule.borrow(py).snapshot().unwrap();
-        batch
+
+        capsule.borrow(py).snapshot().unwrap()
     });
     assert!(runtime.active.load(Ordering::Acquire));
     runtime.active.store(false, Ordering::Release);
@@ -938,7 +938,7 @@ fn prepared_known_active_batch_error_finishes_capture_as_failed() {
 fn prepared_python_allocation_failure_preserves_error_and_has_no_returned_mapping() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 4, 1);
-    let (capsule, call) = capture(&[binding.clone()]);
+    let (capsule, call) = capture(std::slice::from_ref(&binding));
     let outcome = run_one(&runtime, binding, call.ticket(), execute_with_probe);
     call.ticket().map_output(0, 0);
     runtime.active.store(true, Ordering::Release);
@@ -984,7 +984,7 @@ fn prepared_python_allocation_failure_preserves_error_and_has_no_returned_mappin
 fn prepared_matrix_is_allocated_while_active_before_capture_freezes_success() {
     let (runtime, _receiver) = channel_runtime();
     let binding = binding(&runtime, target_request(false, &[0, 1, 2]), 4, 1);
-    let (capsule, call) = capture(&[binding.clone()]);
+    let (capsule, call) = capture(std::slice::from_ref(&binding));
     let outcome = run_one(&runtime, binding, call.ticket(), execute_with_probe);
     call.ticket().map_output(0, 0);
     runtime.active.store(true, Ordering::Release);

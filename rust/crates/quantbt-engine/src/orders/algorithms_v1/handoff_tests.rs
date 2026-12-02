@@ -23,7 +23,7 @@ fn handoff(side: i8, entry: OrderStyleV1) -> AlgorithmSpecV1 {
 fn partial(spec: AlgorithmSpecV1) -> AlgorithmStateV1 {
     let mut state = state(spec);
     assert_eq!(decide(&mut state, 0, 100).commands.len(), 1);
-    report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 1);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, [3, 3, 7, 0], 1);
     state
 }
 
@@ -41,9 +41,16 @@ fn both_sides_wait_for_cancel_ack_and_include_late_entry_fill() {
             OrderCommandKindV1::Cancel { order_id: 100 }
         ));
         assert!(decide(&mut state, 3, 100).commands.is_empty());
-        report(&mut state, 0, 2, OrderReportKindV1::Filled, 4, 4, 6, 0, 4);
+        report(&mut state, 0, 2, OrderReportKindV1::Filled, [4, 4, 6, 0], 4);
         assert!(decide(&mut state, 4, 100).commands.is_empty());
-        report(&mut state, 0, 3, OrderReportKindV1::Canceled, 4, 4, 0, 6, 5);
+        report(
+            &mut state,
+            0,
+            3,
+            OrderReportKindV1::Canceled,
+            [4, 4, 0, 6],
+            5,
+        );
         let exit = decide(&mut state, 5, 100);
         assert_eq!(exit.commands.len(), 1);
         assert_eq!(placed(&exit, 0).side, -side);
@@ -113,7 +120,14 @@ fn stop_also_waits_and_preserves_absolute_expiry() {
         cancel.commands[0].kind,
         OrderCommandKindV1::Cancel { .. }
     ));
-    report(&mut state, 0, 2, OrderReportKindV1::Canceled, 3, 3, 0, 7, 3);
+    report(
+        &mut state,
+        0,
+        2,
+        OrderReportKindV1::Canceled,
+        [3, 3, 0, 7],
+        3,
+    );
     let stop = decide(&mut state, 3, 100);
     assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(3));
     assert_eq!(

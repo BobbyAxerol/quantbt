@@ -60,19 +60,21 @@ impl CarrySessionV1 {
                 i64::MAX
             },
         )?;
-        if let Some(ref old) = old {
-            if old.price_ticks == price_ticks && lots > 0 && lots <= old.remaining_lots {
-                if lots != old.remaining_lots {
-                    queue.amend(
-                        order.place.order_id,
-                        price_ticks,
-                        lots,
-                        0,
-                        event.available_at,
-                    )?;
-                }
-                return Ok(queue);
+        if let Some(ref old) = old
+            && old.price_ticks == price_ticks
+            && lots > 0
+            && lots <= old.remaining_lots
+        {
+            if lots != old.remaining_lots {
+                queue.amend(
+                    order.place.order_id,
+                    price_ticks,
+                    lots,
+                    0,
+                    event.available_at,
+                )?;
             }
+            return Ok(queue);
         }
         let book = state.liquidity.as_ref().expect("book");
         let Some(source) = book

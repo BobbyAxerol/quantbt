@@ -1,5 +1,6 @@
 //! Account groups and cancellations for explicitly synthetic depth. Own
 //! orders stay in the order arena, separate from the external book.
+use super::depth_fills::DepthFillPolicy;
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, liquidity_v1::*},
@@ -175,7 +176,7 @@ impl CarrySessionV1 {
 
         let binding = self.order_binding(order)?;
         let math = crate::orders::execution_v1::financial::fill_math(
-            &binding,
+            binding,
             OrderLiquidityRoleV1::Taker,
             order.place.side,
             &self.account.plan,
@@ -231,8 +232,10 @@ impl CarrySessionV1 {
                     order.clone(),
                     &levels[..prefix],
                     role,
-                    true,
-                    Some(CANCEL_TAKER),
+                    DepthFillPolicy {
+                        consume_book: true,
+                        cancel_remainder: Some(CANCEL_TAKER),
+                    },
                 )?;
             }
             SyntheticStpModeV1::CancelBoth => {
@@ -243,8 +246,10 @@ impl CarrySessionV1 {
                     order.clone(),
                     &levels[..prefix],
                     role,
-                    true,
-                    Some(CANCEL_BOTH),
+                    DepthFillPolicy {
+                        consume_book: true,
+                        cancel_remainder: Some(CANCEL_BOTH),
+                    },
                 )?;
                 // A depth-risk or funds rejection does not authorize the maker cancellation.
                 let reached_boundary = filled || stage.last_stp_reason(taker) == Some(CANCEL_BOTH);

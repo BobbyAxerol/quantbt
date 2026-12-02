@@ -16,6 +16,14 @@ pub fn quantize_to_ticks(price: f64, tick_size: f64) -> Option<i64> {
     Some(ticks as i64)
 }
 
+pub fn validate_finite_positive(value: f64, name: &'static str) -> Result<(), DomainError> {
+    if value.is_finite() && value > 0.0 {
+        Ok(())
+    } else {
+        Err(DomainError::InvalidShape(name))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::quantize_to_ticks;
@@ -31,13 +39,5 @@ mod tests {
         assert_eq!(quantize_to_ticks(1.25, 0.5), Some(3));
         assert_eq!(quantize_to_ticks(1.0, 0.0), Some(0));
         assert_eq!(quantize_to_ticks(-1.0, 0.1), None);
-    }
-}
-
-pub fn validate_finite_positive(value: f64, name: &'static str) -> Result<(), DomainError> {
-    if value.is_finite() && value > 0.0 {
-        Ok(())
-    } else {
-        Err(DomainError::InvalidShape(name))
     }
 }

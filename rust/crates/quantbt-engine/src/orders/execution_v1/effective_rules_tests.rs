@@ -466,7 +466,7 @@ fn off_grid_tick_cancels_without_rounding_and_on_grid_price_is_exact() {
     let result = transition(
         &old,
         &new,
-        &[order.clone()],
+        std::slice::from_ref(&order),
         WorkingDefinitionPolicyV1::RevalidateOrCancel,
     )
     .unwrap();

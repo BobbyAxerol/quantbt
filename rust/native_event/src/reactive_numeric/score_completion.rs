@@ -42,7 +42,7 @@ impl ReactiveNumericRunnerCore {
         // Only timestamps are read after liquidation. These are real reducer
         // observations of the retained terminal state, not new execution bars.
         for bar in next_bar..end_bar {
-            if (bar - next_bar) % REACTIVE_CANCEL_CHECK_INTERVAL_BARS == 0 {
+            if (bar - next_bar).is_multiple_of(REACTIVE_CANCEL_CHECK_INTERVAL_BARS) {
                 self.check_interrupt(output)?;
             }
             let timestamp_ns = self

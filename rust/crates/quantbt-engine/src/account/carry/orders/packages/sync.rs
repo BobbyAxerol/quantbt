@@ -135,16 +135,16 @@ impl CarrySessionV1 {
                 } else {
                     terminal = false;
                     for submitted in order.commands.values() {
-                        if let OrderCommandKindV1::Place(p) = &submitted.command.kind {
-                            if p.order_id == *id {
-                                live = live
-                                    .checked_add(match p.demand {
-                                        OrderDemandV1::Lots(n)
-                                        | OrderDemandV1::Quote { count: n, .. } => n,
-                                    })
-                                    .ok_or(FinancialErrorV1::Overflow)?;
-                                break;
-                            }
+                        if let OrderCommandKindV1::Place(p) = &submitted.command.kind
+                            && p.order_id == *id
+                        {
+                            live = live
+                                .checked_add(match p.demand {
+                                    OrderDemandV1::Lots(n)
+                                    | OrderDemandV1::Quote { count: n, .. } => n,
+                                })
+                                .ok_or(FinancialErrorV1::Overflow)?;
+                            break;
                         }
                     }
                 }

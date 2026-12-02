@@ -105,16 +105,16 @@ pub(in crate::account::carry) fn validate_ingress(
         }
     }
     for event in &bundle.events {
-        if let CarryActionV1::Order(OrderActionV1::Definition { definition, .. }) = &event.action {
-            if specs.iter().any(|s| {
+        if let CarryActionV1::Order(OrderActionV1::Definition { definition, .. }) = &event.action
+            && specs.iter().any(|s| {
                 definition.binding.symbol == s.symbol
                     || definition.binding.kind
                         == (OrderInstrumentKindV1::Position {
                             instrument: s.instrument,
                         })
-            }) {
-                return invalid("close-all bound definition/aliases must remain immutable");
-            }
+            })
+        {
+            return invalid("close-all bound definition/aliases must remain immutable");
         }
         if let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action {
             let target = match &command.kind {
