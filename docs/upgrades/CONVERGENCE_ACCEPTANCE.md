@@ -1447,6 +1447,21 @@ authority nếu đưa các tuple đó vào chứng nhận. Số 23 mục
 authority mở giữ theo sổ.
 [Biên nhận policy, RFQ và recovery](oma/convergence-policy-rfq-settlement-current-scope.json)
 
+### Thu hồi tài nguyên và đối chiếu custody ba nhánh
+
+Đối chiếu năm biên nhận handoff/build Q121, RI, OMA và
+A090 với tám biên nhận A118–A123, gồm hai lượt thử lỗi.
+Cả tám thư mục scratch của các lượt này đã được dọn.
+Kho giữ 542.302.208 byte, tăng 5.431.296 byte so với
+mốc 512 MiB, trong trần 16 MiB tăng thêm đã duyệt.
+
+Bốn worktree detached OMA vẫn khớp commit/tree trong
+Git registry. Hai consumer A090 giữ custody để tái lập
+nghiệm thu. Các root lịch sử có tên scratch vẫn theo
+inventory của owner, gồm 13 preimage lịch sử OMA chờ
+đối chiếu. Lượt rà này thu hồi thêm 0 byte.
+[Biên nhận đối chiếu cleanup](convergence-cleanup-custody-readback.json)
+
 ### Review độc lập của bằng chứng kỹ thuật local
 
 Hai reviewer kiểm trên checkout `bb16131`, tree `b47af2f`,

@@ -77657,3 +77657,17 @@ byte. Cleanup rà 184 tiến trình, kiểm 15 tệp và thu hồi
 946.176 byte cùng 225 inode. Giữ cả archive lỗi A122,
 adapter và raw hai bản cài A122B.
 [Biên nhận A122/A122B](../docs/upgrades/q121-16/convergence-a122-installed-guards.json)
+
+#### D · Phase thu hồi tài nguyên và custody ba nhánh
+
+Đọc lại năm hash cleanup handoff/build và tám receipt
+A118–A123, gồm hai biên nhận có execution FAIL_RETAINED.
+Tám scratch đúng inventory đã dọn. Giữ nguyên hai
+consumer A090 và bốn OMA detached worktree có SHA/tree
+đã đối chiếu. Retained 542.302.208 byte, tăng 5.431.296
+byte từ 512 MiB, trong ngân sách 16 MiB local.
+
+Rà tĩnh không xóa thêm. Owner tài nguyên giữ các root
+còn tham chiếu và 13 preimage OMA lịch sử chưa khớp.
+Chuyển sang lượt test mới phải đăng ký inventory riêng.
+[Biên nhận đối chiếu cleanup](../docs/upgrades/convergence-cleanup-custody-readback.json)
