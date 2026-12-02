@@ -77628,3 +77628,18 @@ Một worker, 8,59 giây, đỉnh RSS 205.172.736 byte.
 Cleanup kiểm 13 tệp raw, rà 176 tiến trình và thu
 hồi 106.496 byte cùng 21 inode. Giữ archive và receipt.
 [Biên nhận A123](../docs/upgrades/q121-16/convergence-a123-risk-callback.json)
+
+#### D · Full BAR1M C1.1 khóa thiết kế một cell spot
+
+C1.1 ghi mục tiêu, nguồn/symbol, owner và clock cho
+parent A047 đóng C2 và suffix C3 độc lập. Oracle đăng
+ký quyết định tại C2, arrival C2+1, fill 3 lot ở 101 tại C3
+và receipt C3+20. Cùng bộ kiểm hai feedback mode,
+không có quyết định/fill trước clock cho phép, zero-volume,
+mutation tương lai và warm/cold identity.
+
+Trạng thái DESIGN_BOUND. Endpoint/Q121, RI/data và OMA
+cần chốt route/clock. Lượt build core hai vai trò cần
+forecast riêng và reuse native chỉ khi manifest giữ nguyên.
+Giữ các exit full path, ambiguity, capacity và reader V2.
+[Gói C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)

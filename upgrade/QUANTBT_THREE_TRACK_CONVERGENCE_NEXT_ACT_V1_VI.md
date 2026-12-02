@@ -56,7 +56,7 @@ chạy và các exit rộng còn mở trong sổ nghiệm thu.
 [Biên nhận A118](../docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json)
 
 A119 đã đạt lượt 2 trên cả hai vai trò. Lưu kết quả APF API/CLI,
-oracles báo cáo và bốn đối chứng lỗi. Giữ bằng chứng riêng cho
+oracle báo cáo và năm đối chứng lỗi. Giữ bằng chứng riêng cho
 ngưỡng materiality khai báo và signed native cash.
 [Biên nhận A119](../docs/upgrades/q121-16/convergence-a119-public-followups.json)
 
@@ -107,6 +107,49 @@ còn path nội phút, ambiguity, shared capacity, EX1/END và
 reader V2 trên public route.
 [Fixture và giới hạn phút](../docs/upgrades/oma/oma-12-report.md#qualified-minute-input-and-stream-projection-boundaries) ·
 [Ca A047](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
+
+#### C1.1 · Một cell spot close-only qua producer công khai
+
+Mục tiêu là xác minh tín hiệu parent đã đóng tạo quyết
+định đúng clock và lệnh mua có thể khớp bằng dữ liệu trade
+phút **sau** parent. Scope đề xuất gồm một instrument, một
+account spot, dữ liệu tổng hợp, default-off. Ghim fixture
+A047 và tách suffix C2–C3 thành một request có nguồn, cutoff
+và đơn vị riêng. C1.1 giữ trạng thái `DESIGN_BOUND`.
+
+| Owner và route | Source và điều kiện chốt |
+| --- | --- |
+| RI/data · Chuẩn bị market | `resolve_minute_data` giữ parent A047 đóng tại C2, giá 110. `QualifiedMiniBundle.confirmed_minute_bars` xác minh lại bytes cho khoảng C2–C3. Kiểm định danh instrument/currency, role `trade_price`, `execution_observation`, price tick và quantity lot chính xác. Mark/index/FX/liability khai báo unused cho cell spot này. |
+| Endpoint/Q121 · Plan và callback | `QuantBTEndpoint.event_driven` và `simulate` nhận giá trị opt-in typed. `ExecutionPlan` ghim hai nguồn, capability, quyền đọc, clock, profile và path model. `FinancialOrderContext` cung cấp parent ở clock đã đăng ký qua callback hiện có. Đối với row A047 không có receipt riêng, fixture khai báo receipt bằng availability C2. Dùng độ trễ gửi 1 ns cho ca dương. |
+| Q121 native · Match, post và receipt | Adapter hiện hữu hạ C3 thành dữ liệu thanh khoản theo lot/tick. Native ghi fill 3 lot ở 101 tại C3 và xuất report ở C3+20 theo fixture. Zero-volume giữ working order đến cancel/expiry theo khai báo. Không thêm callback chiến lược ở từng phút thấp hơn. |
+| OMA/Q121 · Continuation và oracle | `NativeFinancialStreamSessionV2.append/checkpoint/restore` dùng chung projection. Ghim progression và trạng thái đã nhận parent. Từ chối outer plan digest sai trước nạp checkpoint. Xác minh caller state trước callback/matching. Oracle so raw order, fill, fee, cash, clock và causal identity ở single-run, warm và cold. |
+
+Exit yêu cầu cùng fixture qua hai chế độ feedback. Cả hai
+phải giữ không có lệnh parent trước C2, arrival C2+1,
+không có fill tại hoặc trước C2, giá tín hiệu 110 độc lập với
+fill 101 và report đúng C3+20. Đối chứng gồm zero-volume,
+suffix sửa ở tương lai, source thiếu/stale/sai role, đơn vị
+sai, trộn liquidity input và checkpoint sai plan.
+Chạy lại test minute resolver, declared publication/warm-cold,
+endpoint default và C1.1 trên hai core wheel mới. Cơ sở giữ
+cùng ELF A090 khi manifest Rust và ABI không đổi. Bất kỳ
+thay đổi native nào cần ghim lại roster và build.
+
+Đề xuất envelope riêng cho C1.1 gồm một worker, 300 giây
+cho lượt offline đầu, 1 GiB RSS, 192 MiB scratch và 10 MiB
+lưu thêm, giữ 5 GiB và 10.000 inode dự phòng. Kiểm forecast
+theo artifact/consumer thực tế trước admission. Inventory
+chỉ có build scratch, hai consumer mới và fixture staging.
+Giữ core wheel/sdist chính xác, ELF, log, kết quả và FAIL.
+Nếu thiếu capacity hoặc owner duyệt route/clock, giữ
+`DESIGN_BOUND`. Còn path nội phút, ambiguity, shared
+capacity, EX1/END và V2 public reader sau C1.1.
+
+[Minute resolver](../src/quantbt/contracts/minute_resolution.py) ·
+[Qualified bundle](../src/quantbt/contracts/bundle.py) ·
+[ExecutionPlan](../src/quantbt/planning/models.py) ·
+[Feedback adapter](../src/quantbt/backends/financial_order_adapter.py) ·
+[Stream adapter](../src/quantbt/backends/financial_stream_adapter.py)
 
 ### C2 · Nautilus SRC-07 và VAL-02
 
