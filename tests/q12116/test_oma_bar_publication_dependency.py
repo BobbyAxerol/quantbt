@@ -11,6 +11,7 @@ from quantbt.backends.financial_order_adapter import FinancialOrderContext
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.order_business import OrderBusinessResponse, OrderBusinessResponsePlan
 from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import balances, commands, reports, rows
 from tests.liquidity_q12109.test_public_depth import place
@@ -215,6 +216,46 @@ def test_duplicate_place_uses_the_actual_orders_publication_scope(policy):
         facts = run_public(request_for(volume, cross_symbol=True), actor, policy)
         rejected = [row for row in facts["reports"] if row[:2] == [10, 2]]
         expect(rejected, [[10, 2, SUBMIT, SUBMIT, PUBLICATION, "ORDER_ID_ALREADY_USED"]])
+        prefixes.append(actor.trace)
+    check_prefix(*prefixes)
+
+
+@pytest.mark.parametrize("policy", POLICIES)
+def test_declared_cancel_receipt_waits_for_hidden_fill_details(policy):
+    effect = SUBMIT + 2
+    declared = OrderBusinessResponse(
+        event_id=901, source_id=60901, source_sequence=0,
+        economic_at=SUBMIT + 1, effective_at=effect, available_at=effect,
+        received_at=SUBMIT + 3, command_id=20, order_id=10, revision_id=1,
+        outcome="cancel_rejected",
+    )
+    cancel = place(20, SUBMIT, action="cancel", order_id=10)
+    prefixes = []
+    for volume in (100, 0):
+        value = request_for(volume)
+        financial = value.financial
+        orders = financial.order_bundle
+        initial, = orders.scheduled_commands
+        entry = replace(initial, command=replace(initial.command, demand_count=15))
+        configured = replace(
+            orders, scheduled_commands=(entry, cancel),
+            business_response_plan=OrderBusinessResponsePlan(
+                responses=(declared,), capture_frontiers=False,
+            ),
+        )
+        with_cancel = FinancialExecutionRequestV1(financial=replace(financial, order_bundle=configured))
+        actor = Actor(False)
+        actor.submitted = True
+        facts = run_public(with_cancel, actor, policy)
+        expect([row for row in facts["reports"] if row[:2] == [10, 2]], [
+            [10, 2, effect, effect, PUBLICATION, "DECLARED_MODELED_CANCEL_REJECTED"],
+        ])
+        views = [row for row in actor.trace if row["at"] == PUBLICATION]
+        assert [10, 2] in views[-1]["reports"]
+        if policy == "SEQUENTIAL_FEEDBACK" and volume:
+            assert [10, 3] in views[0]["reports"] and [10, 2] not in views[0]["reports"]
+        else:
+            assert len(views) == 1
         prefixes.append(actor.trace)
     check_prefix(*prefixes)
 

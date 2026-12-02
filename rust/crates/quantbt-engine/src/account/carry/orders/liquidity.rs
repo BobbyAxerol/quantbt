@@ -92,7 +92,7 @@ impl CarrySessionV1 {
             None
         };
         let feedback = if let Some((_, accounts)) = &publication {
-            OrderActionV1::BarLiquidityFeedback {
+            OrderActionV1::BarLiquidityFeedbackV2 {
                 source_event_id: event.event_id,
                 exposed_accounts: accounts.clone(),
             }

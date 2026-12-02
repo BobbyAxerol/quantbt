@@ -276,6 +276,9 @@ impl CarrySessionV1 {
             OrderActionV1::LiquidityFeedback { source_event_id }
             | OrderActionV1::BarLiquidityFeedback {
                 source_event_id, ..
+            }
+            | OrderActionV1::BarLiquidityFeedbackV2 {
+                source_event_id, ..
             } => self.receive_liquidity(event, *source_event_id)?,
             OrderActionV1::Opportunity(opportunity) => {
                 self.order_opportunity(event, opportunity)?

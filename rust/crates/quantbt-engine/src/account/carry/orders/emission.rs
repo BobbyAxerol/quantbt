@@ -13,16 +13,10 @@ impl CarrySessionV1 {
         kind: OrderReportKindV1,
         reason: Option<&'static str>,
     ) -> FinancialResult<OrderReportV1> {
-        let received_at = if matches!(
-            event.action,
-            CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })
-        ) {
-            event.received_at
-        } else {
-            // A modeled child cannot reach the client before its cause or
-            // before publication of a bar it depends on.
-            self.bar_response_receipt(event, order, self.nominal_model_receipt(event)?)
-        };
+        // A modeled report cannot reach the client before its cause or
+        // before publication of a bar it depends on.
+        let received_at =
+            self.bar_response_receipt(event, order, self.nominal_model_receipt(event)?);
         let quantities = order
             .map(|row| row.lifecycle.quantities())
             .unwrap_or_default();

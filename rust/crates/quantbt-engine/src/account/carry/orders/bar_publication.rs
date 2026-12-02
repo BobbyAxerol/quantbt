@@ -78,6 +78,14 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn nominal_model_receipt(&self, event: &CarryEventV1) -> FinancialResult<i64> {
+        if matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })
+        ) {
+            // The declared response supplies its own receipt clock. Its
+            // modeled report can still depend on an unpublished local fill.
+            return Ok(event.received_at);
+        }
         let state = self
             .order_execution
             .as_ref()
@@ -190,7 +198,9 @@ impl CarrySessionV1 {
         };
         if !matches!(
             event.action,
-            CarryActionV1::Order(OrderActionV1::CommandArrival(_))
+            CarryActionV1::Order(
+                OrderActionV1::CommandArrival(_) | OrderActionV1::BusinessResponse { .. }
+            )
         ) || report.received_at <= self.nominal_model_receipt(event)?
         {
             return Ok(None);
@@ -223,14 +233,20 @@ impl CarrySessionV1 {
             .frontier()
             .map_or(i64::MIN, |instant| instant.ts.0);
         let mut witnessed = BTreeSet::new();
+        let mut legacy_declared_effects = None;
         for event in self.economic.values() {
-            let CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback {
-                source_event_id,
-                exposed_accounts,
-            }) = &event.action
-            else {
-                continue;
-            };
+            let (source_event_id, exposed_accounts, supports_declared_responses) =
+                match &event.action {
+                    CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback {
+                        source_event_id,
+                        exposed_accounts,
+                    }) => (source_event_id, exposed_accounts, false),
+                    CarryActionV1::Order(OrderActionV1::BarLiquidityFeedbackV2 {
+                        source_event_id,
+                        exposed_accounts,
+                    }) => (source_event_id, exposed_accounts, true),
+                    _ => continue,
+                };
             let Some(source) = self.economic.get(source_event_id) else {
                 return invalid_witness();
             };
@@ -261,6 +277,30 @@ impl CarrySessionV1 {
                 return invalid_witness();
             }
             let until = self.nominal_model_receipt(source)?;
+            if !supports_declared_responses && state.business_plan.is_some() {
+                let effects: &BTreeSet<i64> = legacy_declared_effects.get_or_insert_with(|| {
+                    self.economic
+                        .values()
+                        .filter(|row| {
+                            matches!(
+                                row.action,
+                                CarryActionV1::Order(OrderActionV1::BusinessResponse { .. })
+                            ) && self
+                                .clock
+                                .registered_dispatch_v1(row.event_id)
+                                .is_some_and(|(_, dispatch)| dispatch.is_some())
+                        })
+                        .map(|row| row.available_at)
+                        .collect()
+                });
+                if effects.range(source.available_at..until).next().is_some() {
+                    // A historical dispatch could have left an early reply
+                    // pending or already consumed by the actor.
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "checkpoint lacks declared modeled response publication provenance",
+                    ));
+                }
+            }
             if until >= frontier {
                 publication.hold_bar(frontier, until, row.symbol, exposed_accounts);
             }

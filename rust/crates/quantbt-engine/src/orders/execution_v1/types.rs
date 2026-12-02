@@ -331,6 +331,11 @@ pub enum OrderActionV1 {
         source_event_id: u64,
         exposed_accounts: Vec<AccountId>,
     },
+    /// The publication rule also covers declared modeled business reports.
+    BarLiquidityFeedbackV2 {
+        source_event_id: u64,
+        exposed_accounts: Vec<AccountId>,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -516,7 +521,8 @@ impl OrderActionV1 {
             Self::Feedback { .. }
             | Self::AccountFeedback { .. }
             | Self::LiquidityFeedback { .. }
-            | Self::BarLiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
+            | Self::BarLiquidityFeedback { .. }
+            | Self::BarLiquidityFeedbackV2 { .. } => (Actor::Client, Phase::Feedback),
             Self::AlgorithmObservationFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::PackageFinancialFeedback { .. }
             | Self::PackageValuationFeedback { .. }

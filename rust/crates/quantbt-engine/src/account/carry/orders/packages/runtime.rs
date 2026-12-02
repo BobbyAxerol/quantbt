@@ -363,6 +363,7 @@ impl CarrySessionV1 {
                 | OrderActionV1::AccountFeedback { .. }
                 | OrderActionV1::LiquidityFeedback { .. }
                 | OrderActionV1::BarLiquidityFeedback { .. }
+                | OrderActionV1::BarLiquidityFeedbackV2 { .. }
                 | OrderActionV1::PackageFinancialFeedback { .. }
                 | OrderActionV1::PackageValuationFeedback { .. }
                 | OrderActionV1::PackageAtomicFeedback { .. }

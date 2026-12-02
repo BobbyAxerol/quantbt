@@ -134,7 +134,10 @@ pub(super) fn prepare_carry_inputs_v1(
         validate_liquidity_clock(&event)?;
         if matches!(
             event.action,
-            CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback { .. })
+            CarryActionV1::Order(
+                OrderActionV1::BarLiquidityFeedback { .. }
+                    | OrderActionV1::BarLiquidityFeedbackV2 { .. }
+            )
         ) {
             return Err(FinancialErrorV1::InvalidInput(
                 "modeled bar publication witness is owner-generated",

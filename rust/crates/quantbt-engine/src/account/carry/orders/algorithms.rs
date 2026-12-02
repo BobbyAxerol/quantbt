@@ -345,7 +345,8 @@ impl CarrySessionV1 {
             }
             OrderActionV1::Liquidity(_) => (AlgorithmLocusV1::Native, Vec::new(), true),
             OrderActionV1::LiquidityFeedback { .. }
-            | OrderActionV1::BarLiquidityFeedback { .. } => {
+            | OrderActionV1::BarLiquidityFeedback { .. }
+            | OrderActionV1::BarLiquidityFeedbackV2 { .. } => {
                 (AlgorithmLocusV1::Client, Vec::new(), true)
             }
             _ => return Ok(()),
