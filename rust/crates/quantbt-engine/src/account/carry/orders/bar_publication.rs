@@ -215,10 +215,10 @@ impl CarrySessionV1 {
 
     pub(in crate::account::carry) fn checkpoint_bar_publication(
         &self,
-    ) -> FinancialResult<BarPublication> {
+    ) -> FinancialResult<(BarPublication, bool)> {
         let mut publication = BarPublication::default();
         let Some(state) = &self.order_execution else {
-            return Ok(publication);
+            return Ok((publication, false));
         };
         if self.mode != FinancialAdmissionV1::ModelProposal
             || state
@@ -226,7 +226,7 @@ impl CarrySessionV1 {
                 .as_ref()
                 .is_none_or(|book| book.spec().fidelity != LiquidityFidelityV1::BarConditional)
         {
-            return Ok(publication);
+            return Ok((publication, false));
         }
         let frontier = self
             .clock
@@ -234,6 +234,7 @@ impl CarrySessionV1 {
             .map_or(i64::MIN, |instant| instant.ts.0);
         let mut witnessed = BTreeSet::new();
         let mut legacy_declared_effects = None;
+        let mut has_legacy_witness = false;
         for event in self.economic.values() {
             let (source_event_id, exposed_accounts, supports_declared_responses) =
                 match &event.action {
@@ -277,6 +278,7 @@ impl CarrySessionV1 {
                 return invalid_witness();
             }
             let until = self.nominal_model_receipt(source)?;
+            has_legacy_witness |= !supports_declared_responses;
             if !supports_declared_responses && state.business_plan.is_some() {
                 let effects: &BTreeSet<i64> = legacy_declared_effects.get_or_insert_with(|| {
                     self.economic
@@ -334,7 +336,32 @@ impl CarrySessionV1 {
                 }
             }
         }
-        Ok(publication)
+        Ok((publication, has_legacy_witness))
+    }
+
+    pub(in crate::account::carry) fn restore_bar_publication(&mut self) -> FinancialResult<()> {
+        let (publication, has_legacy_witness) = self.checkpoint_bar_publication()?;
+        self.bar_publication = publication;
+        if !has_legacy_witness {
+            return Ok(());
+        }
+        // Validation has excluded old private windows with a processed declared
+        // response. This restored owner will apply the current publication rule
+        // to every future dispatch, so it can certify that rule at the next
+        // checkpoint while preserving the generated event's identity and clocks.
+        for event in self.economic.values_mut() {
+            if let CarryActionV1::Order(OrderActionV1::BarLiquidityFeedback {
+                source_event_id,
+                exposed_accounts,
+            }) = &mut event.action
+            {
+                event.action = CarryActionV1::Order(OrderActionV1::BarLiquidityFeedbackV2 {
+                    source_event_id: *source_event_id,
+                    exposed_accounts: std::mem::take(exposed_accounts),
+                });
+            }
+        }
+        Ok(())
     }
 }
 
