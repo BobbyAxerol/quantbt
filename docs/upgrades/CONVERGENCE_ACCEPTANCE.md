@@ -1763,3 +1763,26 @@ chiếu source và kích thước local, số byte hosted còn chờ
 run được duyệt.
 [Bước lưu archive](../../.github/actions/retain-ci-gate-evidence/action.yml) ·
 [Trình xác minh gói](../../tools/check_ci_gate_artifacts.py)
+
+### A133 · APF renderer và vòng đời opportunity trên hai bản cài A090
+
+Direct và rebuilt đều đạt năm ca Q121 W03/M07 và 18 ca RI.
+Biểu đồ APF kiểm NAV theo đơn vị và tiền thực, drawdown 125%,
+điểm đứt khi thiếu giá hoặc đổi segment, và trạng thái thiếu
+dòng tiền. Hai ảnh sáng/tối 2.100 × 1.350 trùng từng byte giữa
+hai role, dùng Agg và font DejaVu Sans đã ghim. Giữ đủ bốn
+ảnh trong archive. Phạm vi ảnh này bổ sung M07. SVG/PDF và
+các family kết quả khác giữ điều kiện riêng.
+
+RI kiểm mẫu số theo toàn bộ opportunity, fill trước hiệu lực
+hủy nhưng báo về muộn, từ chối fill ở hoặc sau điểm hủy và bảo
+toàn protective unwind. Hai ca giới hạn báo cáo đạt ngưỡng
+25.915 và 62.216 byte. Đính evidence tổng hợp cho signoff 20/24.
+Sổ 501 installed và 130 source lịch sử giữ scope riêng. ALC-05
+Original và 29 signoff vẫn mở, RI-F zero looks.
+
+Một worker tuần tự, 42,53 giây, RSS cao nhất quan sát
+325.926.912 byte. Cả hai nhóm giữ zero native import, financial
+replay, optimizer và holdout. Cleanup kiểm archive ảnh, hash và
+chỉ thu hồi scratch A133.
+[Biên nhận A133](convergence-a133-render-and-opportunity.json)

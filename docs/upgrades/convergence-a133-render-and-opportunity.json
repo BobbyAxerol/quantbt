@@ -1,0 +1,227 @@
+{
+  "schema": "quantbt.convergence.a133-render-and-opportunity.v1",
+  "status": "PASS_SCOPED_A133_A090_M07_APF_RENDER_AND_RI_OPPORTUNITY",
+  "checkout": "ad802ff44ffef17b8fdd4dc8d5c8c9f5cfa93a27",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-133/entry.json",
+    "bytes": 12244,
+    "sha256": "934549fd5abcbd27e5bde2ff61d6a3eba44b6f495b2f2cd57fb7d160755ec90e"
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-133/run/execution-receipt.json",
+    "bytes": 14318,
+    "sha256": "447be43024e915946fc5a6485e675aa4165b025e0e228b642119900e142a6807"
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-133/run/cleanup-receipt.json",
+    "bytes": 455,
+    "sha256": "6395fda45ded573b82119f509140a2a4c1acebecfa6df53d487a7745ebbf32cf"
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 1400832,
+    "actual_free_inodes_delta": 112,
+    "execution_status": "PASS_SCOPED_A133_A090_M07_APF_RENDER_AND_RI_OPPORTUNITY",
+    "global_retained_bytes": 546680832,
+    "processes_reviewed": 174,
+    "protected_hash_count": 72,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-133/scratch",
+    "retained_bytes": 421888,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 42.53443760192022,
+  "peak_observed_rss_bytes": 325926912,
+  "roles": {
+    "direct": {
+      "m07-render": {
+        "ids": [
+          "tests.q12116.test_independent_render::test_offsetting_flow_extrema_reach_public_artists_without_financial_recomputation[light]",
+          "tests.q12116.test_independent_render::test_offsetting_flow_extrema_reach_public_artists_without_financial_recomputation[dark]",
+          "tests.q12116.test_independent_render::test_negative_equity_is_a_plotted_crossing_not_a_missing_log_gap",
+          "tests.q12116.test_independent_render::test_missing_mark_and_new_segment_cannot_be_joined_by_the_canonical_artist",
+          "tests.q12116.test_independent_render::test_unknown_flow_history_has_physical_artists_but_no_invented_unit_track_record"
+        ],
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/direct-m07-render.xml",
+          "bytes": 1044,
+          "sha256": "0e3ef081b5bb3b387c56bef889bdeaa76f2b38e536273ab55e2cd0b9e16ca822"
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/direct-m07-render-identity.json",
+          "bytes": 908,
+          "sha256": "c5c455e72d8b3d73e9a238b44d4c53a50ee50207d85496cf9fbee5d49f1db88a"
+        },
+        "measurement": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/commands/direct-m07-render/receipt.json",
+          "bytes": 499,
+          "sha256": "0bdf934b51315990cb3f3231f446946a5e307b5fb1f549af1d7621efa7fb5d79"
+        }
+      },
+      "ri-opportunity": {
+        "ids": [
+          "tests.diagnostics.test_regime_opportunity::test_cutoff_denominators_quantity_and_all_origin_economics",
+          "tests.diagnostics.test_regime_opportunity::test_duplicate_and_future_report_leave_past_view_unchanged",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[cancel-known-first-22]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[cancel-known-first-23]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-22]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-23]",
+          "tests.diagnostics.test_regime_opportunity::test_distinct_earlier_cancel_cannot_overwrite_known_cancel",
+          "tests.diagnostics.test_regime_opportunity::test_pre_cancel_fill_can_be_known_after_cancel_receipt",
+          "tests.diagnostics.test_regime_opportunity::test_complete_cannot_use_a_post_terminal_fill[terminal-known-first]",
+          "tests.diagnostics.test_regime_opportunity::test_complete_cannot_use_a_post_terminal_fill[fill-known-first]",
+          "tests.diagnostics.test_regime_opportunity::test_same_clock_completion_retains_a_later_protective_unwind",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match0-update0-expired predecessor]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match1-update1-exceeds]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match2-update2-ratios]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match3-update3-eligible window]",
+          "tests.diagnostics.test_regime_opportunity::test_grant_before_read_resource_limits_and_conflicting_duplicate",
+          "tests.diagnostics.test_regime_opportunity::test_opportunity_output_budget_precedes_record_validation",
+          "tests.diagnostics.test_regime_opportunity::test_opportunity_view_bytes_are_admitted_before_building_the_next_view"
+        ],
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/direct-ri-opportunity.xml",
+          "bytes": 3032,
+          "sha256": "105fe67d63fb292f99ccfb7a953649b16e6e6e8292a678d9cb9160108f759c57"
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/direct-ri-opportunity-identity.json",
+          "bytes": 741,
+          "sha256": "e0cc70def5815c4e9fb15f45913828f474d2fea13ee0e90900d6e355127ec407"
+        },
+        "measurement": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/commands/direct-ri-opportunity/receipt.json",
+          "bytes": 498,
+          "sha256": "0b226f73301ca1b004184acad51e80a18ab2d9b6026afd7856721172de437f6b"
+        }
+      }
+    },
+    "rebuilt": {
+      "m07-render": {
+        "ids": [
+          "tests.q12116.test_independent_render::test_offsetting_flow_extrema_reach_public_artists_without_financial_recomputation[light]",
+          "tests.q12116.test_independent_render::test_offsetting_flow_extrema_reach_public_artists_without_financial_recomputation[dark]",
+          "tests.q12116.test_independent_render::test_negative_equity_is_a_plotted_crossing_not_a_missing_log_gap",
+          "tests.q12116.test_independent_render::test_missing_mark_and_new_segment_cannot_be_joined_by_the_canonical_artist",
+          "tests.q12116.test_independent_render::test_unknown_flow_history_has_physical_artists_but_no_invented_unit_track_record"
+        ],
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/rebuilt-m07-render.xml",
+          "bytes": 1044,
+          "sha256": "cc91d322a6ce9a3b476b99b66c82c3b7b5936b65d9848f742e9df545c4c2ef69"
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/rebuilt-m07-render-identity.json",
+          "bytes": 911,
+          "sha256": "f4a65c6f1c3d795834f0becaa97fbe7b4d16cc35caa949280987b2c9fc148c26"
+        },
+        "measurement": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/commands/rebuilt-m07-render/receipt.json",
+          "bytes": 500,
+          "sha256": "e25b3b48e2a9904695396ec0853b9f8141fa8e39dd5888517a074ba68b35422c"
+        }
+      },
+      "ri-opportunity": {
+        "ids": [
+          "tests.diagnostics.test_regime_opportunity::test_cutoff_denominators_quantity_and_all_origin_economics",
+          "tests.diagnostics.test_regime_opportunity::test_duplicate_and_future_report_leave_past_view_unchanged",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[cancel-known-first-22]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[cancel-known-first-23]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-22]",
+          "tests.diagnostics.test_regime_opportunity::test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-23]",
+          "tests.diagnostics.test_regime_opportunity::test_distinct_earlier_cancel_cannot_overwrite_known_cancel",
+          "tests.diagnostics.test_regime_opportunity::test_pre_cancel_fill_can_be_known_after_cancel_receipt",
+          "tests.diagnostics.test_regime_opportunity::test_complete_cannot_use_a_post_terminal_fill[terminal-known-first]",
+          "tests.diagnostics.test_regime_opportunity::test_complete_cannot_use_a_post_terminal_fill[fill-known-first]",
+          "tests.diagnostics.test_regime_opportunity::test_same_clock_completion_retains_a_later_protective_unwind",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match0-update0-expired predecessor]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match1-update1-exceeds]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match2-update2-ratios]",
+          "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match3-update3-eligible window]",
+          "tests.diagnostics.test_regime_opportunity::test_grant_before_read_resource_limits_and_conflicting_duplicate",
+          "tests.diagnostics.test_regime_opportunity::test_opportunity_output_budget_precedes_record_validation",
+          "tests.diagnostics.test_regime_opportunity::test_opportunity_view_bytes_are_admitted_before_building_the_next_view"
+        ],
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/rebuilt-ri-opportunity.xml",
+          "bytes": 3032,
+          "sha256": "543058d4a93a94725ea609f5f136e0311676592931590907029d463339a30db1"
+        },
+        "identity": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/rebuilt-ri-opportunity-identity.json",
+          "bytes": 744,
+          "sha256": "ab5cfc3dc73dc5a1767abb7f714fe4decc39606232b68f6aec0dcb2c0f2425ff"
+        },
+        "measurement": {
+          "path": ".maturin/convergence-acceptance/attempt-133/run/commands/rebuilt-ri-opportunity/receipt.json",
+          "bytes": 500,
+          "sha256": "f607d0fb218ec0cfa9c55deafb2c3e2d3c37ad86668c596b9c73b7143273c36d"
+        }
+      }
+    }
+  },
+  "font": {
+    "path": "/root/bobby/pool_alpha/quantbt/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+    "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  "image_archive": {
+    "path": ".maturin/convergence-acceptance/attempt-133/run/m07-images.tar.xz",
+    "bytes": 242880,
+    "sha256": "d3aa595cd972aee891e534c8a7df5af568f34a343eced840d7a3281033bd2ae2"
+  },
+  "images": {
+    "pytest-direct-m07-render/test_offsetting_flow_extrema_r0/flows.png": {
+      "bytes": 150213,
+      "height": 1350,
+      "sha256": "3f4af9cd200148ced67046d62b549bf1f498d0b91feaa67a2c092e483ac1e992",
+      "width": 2100
+    },
+    "pytest-direct-m07-render/test_offsetting_flow_extrema_r1/flows.png": {
+      "bytes": 149317,
+      "height": 1350,
+      "sha256": "c9a739b4e2f9dad80542e571dfcf7c74784973e044f60874b3c5a18192790b44",
+      "width": 2100
+    },
+    "pytest-rebuilt-m07-render/test_offsetting_flow_extrema_r0/flows.png": {
+      "bytes": 150213,
+      "height": 1350,
+      "sha256": "3f4af9cd200148ced67046d62b549bf1f498d0b91feaa67a2c092e483ac1e992",
+      "width": 2100
+    },
+    "pytest-rebuilt-m07-render/test_offsetting_flow_extrema_r1/flows.png": {
+      "bytes": 149317,
+      "height": 1350,
+      "sha256": "c9a739b4e2f9dad80542e571dfcf7c74784973e044f60874b3c5a18192790b44",
+      "width": 2100
+    }
+  },
+  "scope": {
+    "q121": {
+      "id": "Q121-16-W03/M07",
+      "status": "PASS_SCOPED_PUBLIC_APF_PNG_AND_ARTISTS",
+      "remaining": [
+        "SVG/PDF and other financial result families",
+        "remaining M07 and ACC-09 owner disposition"
+      ]
+    },
+    "ri": {
+      "ids": [
+        "RI signoff #20",
+        "RI signoff #24",
+        "V12-33 to V12-38",
+        "V12-40",
+        "V12-59"
+      ],
+      "status": "PASS_SCOPED_SYNTHETIC_READER",
+      "existing_501_installed_130_source_partition_unchanged": true,
+      "remaining": [
+        "signed ALC-05 Original",
+        "recognition and settlement under actual source authority",
+        "29 signoffs",
+        "RI-F zero looks"
+      ]
+    }
+  }
+}

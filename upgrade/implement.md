@@ -77869,3 +77869,18 @@ Một worker, 30,09 giây, peak RSS theo cây 199.335.936
 byte. Cleanup rà 171 tiến trình, 55 hash, thu hồi
 782.336 byte và 239 inode. Kho giữ 545.681.408 byte.
 [Biên nhận A132](../docs/upgrades/q121-16/convergence-a132-resource-lifetime.json)
+
+#### D · A133 Q121 W03/M07 và RI opportunity trên A090
+
+Mỗi wheel đạt 5 ca renderer APF và 18 ca lifecycle/resource
+RI. M07 có artist và PNG canon ở hai theme, cùng output
+từng byte giữa hai bản cài. RI có mẫu số theo toàn origin,
+hủy đến muộn, post-terminal refusal, protective unwind và
+giới hạn báo cáo 25.915/62.216 byte. Đính signoff 20/24 theo
+scope tổng hợp. SVG/PDF và các family còn lại của M07, ALC-05
+Original và signoff owner giữ exit riêng.
+
+42,53 giây, một worker, RSS cao nhất 325.926.912 byte.
+Giữ 4 PNG, JUnit và raw logs, dọn đúng scratch A133 sau
+khi kiểm ảnh, source, artifact và PID host.
+[Biên nhận A133](../docs/upgrades/convergence-a133-render-and-opportunity.json)
