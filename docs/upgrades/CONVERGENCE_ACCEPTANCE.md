@@ -824,6 +824,31 @@ R07 còn các scope khác. R05 giữ `INCONCLUSIVE` và cần comparator
 cùng work có bộ đếm gốc hoặc disposition hợp lệ.
 [Biên nhận tài nguyên hiện hành](q121-16/convergence_current_resource_receipt.json)
 
+### Ranh giới báo cáo episode trên BAR mô phỏng
+
+A098 chạy sáu ca V2 mỗi vai trò cài đặt trên ELF A090, gồm hai
+chính sách feedback với lệnh đã khớp hết, lệnh còn sống và
+phiên lành. Engine giữ fill, phí và cash. Hai nhánh đang chờ
+công bố từ chối finalize ở `+4/+19 ns`. Tại `+20 ns`, phiên
+đã khớp hết trả lỗi terminal và giữ partial ledger 20.018;
+phiên lệnh còn sống công bố hủy và đóng vị thế ở BAR sau.
+
+V2 yêu cầu `CarryBundle` tường minh, kể cả khi bundle rỗng.
+Kết quả giữ `carry_schema=1`. Báo cáo episode thông thường
+trả `unavailable` với lý do profile thiếu authority ở cả prefix
+và phiên đã finalize. Đối chứng one-shot trên mỗi chính sách
+và mỗi vai trò có báo cáo episode một currency hợp lệ. Cùng
+oracle cho hai fill 1@100 và −1@120, tổng phí 2, net 18 và
+reserve cuối bằng 0. Mở rộng báo cáo V2 hoặc profile funded cần
+authority và ca kiểm riêng theo hợp đồng của profile.
+
+A095 thiếu bundle tại ingress; giữ sáu ca dừng, không phát
+sinh native owner. A098 chạy dưới 7 giây mỗi vai trò, dùng
+tối đa 203.772 KiB RSS. Cleanup kiểm 1.874 hash và thu hồi
+36.864 byte, 9 inode. Full BAR1M và observed venue vẫn cần
+đầu vào theo sổ OMA.
+[Biên nhận A095 và A098](oma/convergence-empty-carry-episode-boundary.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

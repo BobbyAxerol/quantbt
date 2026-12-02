@@ -76991,3 +76991,23 @@ scratch, 24 MiB retained và 5 GiB dự phòng. Cleanup chỉ xóa scratch
 A094 sau kiểm PID/FD/maps.
 [Receipt RC07/RC12](../docs/upgrades/q121-16/convergence_current_resource_receipt.json) ·
 [Giới hạn R07 gốc](../docs/upgrades/q121-16/CURRENT_INTRABAR_AUDIT_RESOURCE_ADMISSION.md)
+
+
+#### D · Ranh giới OMA episode cho phiên mô phỏng trên A090
+
+A098 đạt sáu ca V2 và hai đối chứng one-shot mỗi vai trò.
+Hai policy giữ khóa finalize ở `+4/+19 ns` và trả lỗi terminal
+hoặc receipt hủy ở `+20 ns`. Oracle đối chiếu hai fill, phí
+2, net 18 và cash 20.018. V2 với `CarryBundle` rỗng giữ
+`carry_schema=1`; báo cáo episode thông thường trả đúng lý
+do profile thiếu authority ở prefix và kết quả đã finalize.
+One-shot không dùng Carry cho báo cáo episode có authority.
+Giữ A095 `FAIL_PRESERVED` tại ingress vì thiếu bundle. Hợp
+đồng báo cáo V2 mở rộng, funded, full BAR1M và venue thực
+tiếp tục theo scope của owner.
+
+Budget một worker, 45 giây và 512 MiB RSS mỗi vai trò,
+32 MiB scratch, 16 MiB retained và 5 GiB dự phòng. Cleanup
+kiểm 1.874 hash và thu hồi 36.864 byte, 9 inode.
+[Receipt A095 và A098](../docs/upgrades/oma/convergence-empty-carry-episode-boundary.json) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1)

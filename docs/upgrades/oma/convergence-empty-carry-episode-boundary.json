@@ -1,0 +1,124 @@
+{
+  "cleanup": {
+    "observed_free_bytes_delta": 36864,
+    "observed_free_inodes_delta": 9,
+    "protected_files": 1874,
+    "receipt": {
+      "bytes": 456135,
+      "path": ".maturin/convergence-acceptance/attempt-098/run/cleanup.json",
+      "sha256": "8b3ab8c139a1d344becdf00ce19250abd7e7369c9d27414e866f56aee7ea1d30"
+    },
+    "status": "PASS"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 452327,
+      "path": ".maturin/convergence-acceptance/attempt-098/admission.json",
+      "sha256": "c728d79191a484cd5a7319559bdbab4d69a023db18987d96fedc6542876486ce"
+    },
+    "native": {
+      "bytes": 313,
+      "path": ".maturin/convergence-acceptance/attempt-090/native-artifact.json",
+      "sha256": "0aa3708141e7f502f3d19b210a2ee14635e039c9d68f16660f97c34f35f20900"
+    },
+    "receipt": {
+      "bytes": 7362,
+      "path": ".maturin/convergence-acceptance/attempt-098/run/receipt.json",
+      "sha256": "fe8d73c0e6a34d85f514563df8215096aaec68f149cc7ae5f0d998932ebc961e"
+    },
+    "witness": {
+      "bytes": 20606,
+      "path": ".maturin/convergence-acceptance/attempt-098/empty_carry_episode_witness.py",
+      "sha256": "920222156864bdc755a4a2b2edafa80a50eb67bef746f643bdaf7234d98687df"
+    }
+  },
+  "prior_attempt": {
+    "cleanup": {
+      "bytes": 450645,
+      "path": ".maturin/convergence-acceptance/attempt-095/run/cleanup.json",
+      "sha256": "89f67ae43885f645de06342dd09012f85937f892605a54f3ec7913a86f30aa57"
+    },
+    "native_owner_started": false,
+    "reason": "V2 ingress required an explicit CarryBundle",
+    "rebuilt_executed": false,
+    "receipt": {
+      "bytes": 3827,
+      "path": ".maturin/convergence-acceptance/attempt-095/run/receipt.json",
+      "sha256": "87163247f58bb5595289d072a87168f2172abc573770e11749980eb3f2cc5493"
+    },
+    "status": "FAIL_PRESERVED"
+  },
+  "roles": {
+    "direct": {
+      "elapsed_seconds": 6.01,
+      "one_shot_cases": 2,
+      "one_shot_status": "PASS_SCOPED_ONE_SHOT_NO_CARRY",
+      "raw": {
+        "bytes": 415989,
+        "path": ".maturin/convergence-acceptance/attempt-098/run/direct/result.json",
+        "sha256": "4ccc8f93667e8ab37e200c1e2d4b9e92fb515ced1794ff611a30eb9885678506"
+      },
+      "rss_kib": 203712,
+      "v2_cases": [
+        "SEALED_BATCH_FEEDBACK-held-filled",
+        "SEALED_BATCH_FEEDBACK-held-live",
+        "SEALED_BATCH_FEEDBACK-public-healthy",
+        "SEQUENTIAL_FEEDBACK-held-filled",
+        "SEQUENTIAL_FEEDBACK-held-live",
+        "SEQUENTIAL_FEEDBACK-public-healthy"
+      ],
+      "v2_status": "PASS_SCOPED_EMPTY_CARRY_EPISODE_AUTHORITY"
+    },
+    "rebuilt": {
+      "elapsed_seconds": 6.12,
+      "one_shot_cases": 2,
+      "one_shot_status": "PASS_SCOPED_ONE_SHOT_NO_CARRY",
+      "raw": {
+        "bytes": 415990,
+        "path": ".maturin/convergence-acceptance/attempt-098/run/rebuilt/result.json",
+        "sha256": "e6ad283e956727f074610b0380d06aba92f42395ed70b7549fc4f46e2b719bae"
+      },
+      "rss_kib": 203772,
+      "v2_cases": [
+        "SEALED_BATCH_FEEDBACK-held-filled",
+        "SEALED_BATCH_FEEDBACK-held-live",
+        "SEALED_BATCH_FEEDBACK-public-healthy",
+        "SEQUENTIAL_FEEDBACK-held-filled",
+        "SEQUENTIAL_FEEDBACK-held-live",
+        "SEQUENTIAL_FEEDBACK-public-healthy"
+      ],
+      "v2_status": "PASS_SCOPED_EMPTY_CARRY_EPISODE_AUTHORITY"
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.oma_empty_carry_episode_boundary.v1",
+  "scope": {
+    "feedback_policies": [
+      "SEALED_BATCH_FEEDBACK",
+      "SEQUENTIAL_FEEDBACK"
+    ],
+    "full_bar1m_and_observed_venue_authority": "OPEN_OWNER_INPUT",
+    "funded_and_general_v2_authority": "OPEN_SEPARATE_PROFILE",
+    "held_cancel_or_typed_failure_published_at_close_offset_ns": 20,
+    "held_finalize_refused_at_close_offset_ns": [
+      4,
+      19
+    ],
+    "literal_cash": {
+      "fees": 2,
+      "final": 20018,
+      "final_reserve": 0,
+      "gross": 20,
+      "net": 18,
+      "opening": 20000
+    },
+    "market": "synthetic one-account one-currency linear declared BAR",
+    "one_shot_ordinary_closed_position_episode": "available without carry",
+    "ordinary_v2_closed_position_episode": "unavailable",
+    "ordinary_v2_closed_position_episode_reason": "financial outcome profile for carry/product/order/risk needs separate authority",
+    "v2_entry": "NativeFinancialStreamSessionV2 with explicit empty CarryBundle and carry_schema=1"
+  },
+  "status": "PASS_SCOPED_EMPTY_CARRY_EPISODE_AUTHORITY"
+}
