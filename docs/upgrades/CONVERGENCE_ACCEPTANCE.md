@@ -2005,3 +2005,27 @@ Giữ raw native carry trace, APF projection và JUnit.
 16,32 giây, peak RSS 209.870.848 byte. Cleanup rà 173
 tiến trình, kiểm 620 hash và thu hồi 12.288 byte.
 [Biên nhận A142](q121-16/convergence-a142-native-apf-funding.json)
+
+### A141 · Hedge partial, phí, funding và restore cùng tape
+
+Mỗi wheel A090 đạt 26 ca public native của OMA INT-06.
+Vị thế hedge cuối là −29.700 lot khi trừ phí bằng base
+và −30.000 khi trừ phí bằng quote. Entitlement tại 21
+giữ đúng −20.000 lot. Late fill có effect tại 22, client
+nhận 24. Funding ghi một lần tại 23, +20.000 quote count.
+Cancel có effect tại 24, client nhận 26. Đối chứng đổi
+funding tương lai giữ nguyên prefix, payment thành 40.000.
+
+Mỗi role đạt bốn ca warm, bốn checkpoint mới và bốn
+checkpoint nguyên byte của A060 trên tiến trình detached.
+Ở mỗi lần restore, giữ ba fill inherited và đúng một
+fill suffix. Oracle độc lập khớp ledger, phí và clock.
+Kết quả áp dụng INT-06 và VAL-01/05 cho tape đã đăng ký.
+Debt/FX và hồ sơ đồng nhất tài khoản RI/APF giữ cổng
+authority riêng.
+
+53,75 giây, một worker, peak RSS 224.604.160 byte.
+Archive giữ nguyên byte của raw JSON và checkpoint
+sau giải nén. Cleanup rà 177 tiến trình, kiểm 655 hash
+và thu hồi 3.162.112 byte cùng 36 inode.
+[Biên nhận A141](oma/convergence-a141-hedge-funding-and-restore.json)

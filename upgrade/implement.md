@@ -78033,3 +78033,19 @@ Giữ trace, request hash, APF projection và JUnit.
 Cleanup kiểm 620 hash, thu hồi 12.288 byte. Debt/FX,
 toàn ledger và census cùng tape RI giữ exit owner.
 [Biên nhận A142](../docs/upgrades/q121-16/convergence-a142-native-apf-funding.json)
+
+#### D · A141 OMA INT-06 và VAL-01/05 cùng tape
+
+Hai wheel A090 đạt 26 ca/role. Phí base/quote cho
+hedge −29.700/−30.000 lot. Entitlement giữ −20.000
+lot, late fill tách clock 22/24, cancel 24/26 và
+funding +20.000 count chỉ ghi một lần. Giữ oracle
+đổi funding tương lai và prefix tương đương.
+Mỗi role khôi phục bốn packet mới và bốn packet
+A060 trên PID riêng. Giữ đúng fill, tiền và clock.
+
+Một worker, 53,75 giây, peak RSS 224.604.160 byte.
+Archive nguyên byte sau giải nén. Cleanup kiểm
+655 hash, thu hồi 3.162.112 byte. Debt/FX và signed
+RI/APF cùng account còn theo gate authority.
+[Biên nhận A141](../docs/upgrades/oma/convergence-a141-hedge-funding-and-restore.json)
