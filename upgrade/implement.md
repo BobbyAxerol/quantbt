@@ -77671,3 +77671,15 @@ Rà tĩnh không xóa thêm. Owner tài nguyên giữ các root
 còn tham chiếu và 13 preimage OMA lịch sử chưa khớp.
 Chuyển sang lượt test mới phải đăng ký inventory riêng.
 [Biên nhận đối chiếu cleanup](../docs/upgrades/convergence-cleanup-custody-readback.json)
+
+#### D · Nautilus source public đã xác minh pin
+
+Metadata PyPI xác nhận SHA wheel CPython 3.12 x86-64,
+LGPL-3.0-or-later và source tag có attestation. Tape
+IOC giữ pin lịch sử. Với 182.608.916 byte cho wheel thật,
+kho 640 MiB chưa đủ giữ cả comparator và phần CI đã
+đặt chỗ. Gói C2 ghi phương án một bản custody hoặc
+trần 832 MiB khi cần nhận bản public. Còn kiểm RECORD,
+deps, runtime, runner IOC và review. Lượt này chỉ đọc
+metadata, không tải wheel hay chạy comparator.
+[Gói comparator C2](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c2--nautilus-src-07-và-val-02)

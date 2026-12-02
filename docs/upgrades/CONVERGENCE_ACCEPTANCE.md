@@ -1541,13 +1541,14 @@ của người dùng.
 
 ### Lưu và xác minh sáu archive của cổng CI
 
-Chốt quyền và ngân sách lưu bằng chứng cùng gói duyệt E.
-Kho local đang giữ 536.870.912 byte. Một bộ ba gói A090
+Chốt nơi lưu và pin cùng gói duyệt E. Mốc trước A118 giữ
+536.870.912 byte. Một bộ ba gói A090
 chiếm 12.831.420 byte. Sáu bộ cùng cỡ cần 76.988.520 byte
 trước log. Đây là ước lượng từ build local CPython 3.12.
 Dùng kích thước thực tế của từng archive trước khi tải
-và duy trì dự phòng 5 GiB. Đề xuất trần 640 MiB cho
-phần nhận sáu archive và log CI, chờ maintainer duyệt.
+và duy trì dự phòng 5 GiB. Trần 640 MiB đã duyệt giữ
+112 MiB riêng cho sáu archive và log CI. Comparator Nautilus
+cần nơi lưu riêng hoặc tăng trần theo gói C2.
 
 | Gate | Hồ sơ xác minh mỗi job |
 | --- | --- |

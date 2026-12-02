@@ -163,14 +163,24 @@ Ghi first divergence ở side, giá, clock, phí và posting.
 Facade candle dùng vertex/settlement pulse. Đăng ký tape
 riêng nếu chọn so qua facade đó.
 
-Custodian cấp đường dẫn wheel NautilusTrader 1.230.0 CPython
-3.12 x86-64, SHA
+PyPI công bố wheel NautilusTrader 1.230.0 CPython 3.12
+x86-64 theo LGPL-3.0-or-later, SHA
 8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9,
-source/toolchain/deps/RECORD và quyền dùng. Wheel có
-182.608.916 byte. Ưu tiên artifact đủ quyền đã lưu một bản
-tại custodian. Chốt nơi giữ và envelope riêng nếu cần thêm
-bản lưu. OMA và reviewer ký scope sau khi kiểm quyền và
-đối chiếu hai phía.
+với attestation đến source commit
+`8160730c7c550480b0a439fb11086a4c4de15f0b`. Wheel có
+182.608.916 byte theo pin metadata. Repo hiện có pin public
+source và tape QuantBT. Cần artifact thật, kiểm SHA, RECORD,
+runtime/deps và quyền sử dụng trong scope comparator.
+
+Với kho local 542.302.208 byte ở checkpoint A123, giữ thêm
+wheel cần 724.911.124 byte trước log và archive CI, vượt
+trần 640 MiB. Ưu tiên một bản lưu có quyền và đúng hash
+từ custodian. Nếu tải bản public để chạy, đề xuất trần
+832 MiB để giữ cả wheel, 112 MiB dành cho CI và các receipt.
+Chốt forecast scratch cài đặt và dependencies trước tải.
+OMA và reviewer ký scope kết quả sau khi đối chiếu hai phía.
+[Wheel và attestation trên PyPI](https://pypi.org/project/nautilus_trader/1.230.0/#files) ·
+[Tag nguồn](https://github.com/nautechsystems/nautilus_trader/releases/tag/v1.230.0) ·
 [Sổ comparator và trace QuantBT](../docs/upgrades/oma/oma-12-owner-gate-audit.json)
 
 ## Câu duyệt phần local
