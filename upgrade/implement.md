@@ -77941,3 +77941,17 @@ Giữ hai JUnit và log origin. Cleanup xác minh 626 hash,
 thu hồi 2.166.784 byte và 429 inode. Các ca publication
 retry/Research CLI và hồ sơ quyền đọc thật còn mở.
 [Biên nhận A136](../docs/upgrades/ri/convergence-a136-archive-transport.json)
+
+#### D · A137 Quick publication và Research CLI trên A090
+
+Mỗi role đạt retry, watermark và guard marker của
+Quick cùng parity dossier Research/Forward API–CLI.
+Bốn tiến trình chạy đúng CLI public và chứng minh
+origin của wheel. Stdout và file archive khớp payload.
+Giữ hai JUnit, argv, origin, stdout và snapshot
+trước/sau trong archive. Đính signoff 20/28 local.
+
+35,01 giây, peak tree RSS 370.290.688 byte. Cleanup
+kiểm 656 hash, thu hồi 1.404.928 byte và 259 inode.
+Production grant, Original và signoff owner còn mở.
+[Biên nhận A137](../docs/upgrades/ri/convergence-a137-installed-cli-transport.json)

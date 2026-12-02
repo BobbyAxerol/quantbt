@@ -1868,3 +1868,22 @@ origin, log và receipt. Đính signoff 20/28 theo scope
 tổng hợp. Publication retry qua CLI, Research CLI và
 quyền đọc production giữ phạm vi nghiệm thu riêng.
 [Biên nhận A136](ri/convergence-a136-archive-transport.json)
+
+### A137 · CLI thật của Quick publication và Research
+
+Mỗi wheel đạt hai ca CLI đã đăng ký. Quick giữ CURRENT
+trong lúc ghi ngắn hoặc gián đoạn, đọc đúng generation
+sau retry và từ chối marker sai. Research đọc request
+đã seal và xuất đúng các byte JSON, Markdown, manifest
+và COMMITTED của API. Bốn tiến trình CLI kiểm exact
+core/entrypoint origin trong chính tiến trình con.
+Stdout và từng payload archive khớp giữa hai role.
+Giữ hash riêng cho từng ZIP, kèm manifest theo file.
+
+35,01 giây, một owner và tối đa một CLI con đồng thời.
+Peak RSS theo cây 370.290.688 byte. Cleanup rà 174
+tiến trình và kiểm 656 hash, thu hồi 1.404.928 byte
+cùng 259 inode. Bổ sung signoff 20/28 theo scope
+tổng hợp. Production custody, Original và chữ ký
+RI giữ điều kiện trong bảng signoff.
+[Biên nhận A137](ri/convergence-a137-installed-cli-transport.json)
