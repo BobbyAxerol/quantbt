@@ -1122,6 +1122,35 @@ kiểm 84 hash và thu hồi 32.768 byte, tám inode. Trường
 grid layer, tài khoản, observer và RI-05 vẫn cần xác thực.
 [Receipt A113](ri/convergence-v11-16-five-cutoff-current-receipt.json)
 
+### A115 · EX1, SDK-09 và W6 trên hai bản cài A090
+
+Hai bản cài đạt 24/24 ID trùng đúng hai JUnit lịch sử, với
+sáu fixture trùng byte. Các ca chưa có trong A088 hoặc A102.
+EX1 kiểm suffix sau khi parent sẵn sàng, hai path từ cùng
+OHLC, hold qua cancel, chia sẻ capacity, atomic refusal,
+mark/arrival và restore slot. SDK-09 kiểm từ chối backend
+hoặc contract bracket ngoài phạm vi. W6 chạy ba biến thể
+IOC/FOK/GTC với capacity sau thời điểm lệnh tới.
+
+Tổng 69,14 giây. Cleanup kiểm 57 hash, thu hồi 12.288 byte,
+ba inode. Lane giữ 135.168 byte gồm biên nhận cuối. Fixture
+giữ chứng cứ EX1, SDK-09 và W6 theo phạm vi mô phỏng đã chạy.
+[Receipt A115](oma/convergence-ex1-sdk09-w6-current-receipt.json)
+
+Gói OMA-09–11 giữ `OMA-11/full-bar1m-route` ở cổng owner.
+Quyết định cần chốt cho producer đầu tiên là hợp đồng SDK
+gắn input phút đã xác minh vào `event_driven` và ExecutionPlan
+hiện có. Ghim riêng cadence và giá signal của parent, giá
+execution theo trade, các vai trò dữ liệu bắt buộc, economic
+time, availability và cùng identity đi qua checkpoint. Oracle
+A047 đã có parent close 110, trade 100, positive/zero volume
+và report lệch 20 ns cho phần close-only tổng hợp.
+Native v1 từ chối matcher availability sau economic close.
+ADR phải giải quyết hợp đồng cho dữ liệu đến muộn trước khi
+mở claim full producer. Full BAR1M và 23 authority ID giữ
+điều kiện ở sổ owner.
+[Cổng OMA-11](../../upgrade/QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

@@ -77229,3 +77229,20 @@ Budget một worker, 120 giây, 1 GiB RSS, 32 MiB scratch,
 thu hồi 32.768 byte và tám inode. Biên nhận ghi riêng số
 đo trực tiếp 466.944 byte do field cũ trỏ tới A104.
 [Biên nhận A113](../docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json)
+
+
+#### D · A115 EX1, SDK-09 và W6 trên artifact A090
+
+Hai bản cài đạt 24 ID mỗi vai trò và khớp các selector đã
+đăng ký. Ghim suffix, path, capacity, FOK, mark/arrival,
+restore slot và typed guard theo đúng profile của fixture.
+Full BAR1M cần ADR mà owner duyệt cho producer công khai,
+đầu vào đã cấp quyền và hợp đồng clock, role và checkpoint
+trên route hiện có. A115 giữ scope EX1/SDK-09/W6 đã chạy.
+
+Budget một worker, 90 giây, 2 GiB RSS, 31 MiB scratch,
+160 KiB retained và 5 GiB dự phòng. Cleanup kiểm 57 hash,
+thu hồi 12.288 byte và ba inode. Không mở gate CI hay
+đổi scope venue/Original.
+[Receipt A115](../docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json) ·
+[Gate OMA-11](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
