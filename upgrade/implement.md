@@ -76211,3 +76211,29 @@ và uv.lock giữ nguyên.
 **Debt và exit tiếp.** Owner hội tụ seal cleanup rồi build cặp mới,
 xác minh ELF wheel, thêm các test chronology và capacity chịu ảnh
 hưởng trên hai bản cài. Các điều kiện owner và CI giữ trong mục B–E.
+
+#### C–D · Hồi quy chronology và cổng CI riêng
+
+**PASS_SCOPED.** Nhóm chronology đầu giữ 182 lỗi setup và năm lỗi
+fixture ở mỗi bản cài. 90 lỗi projection và năm lỗi dispatch được
+chạy lại trong tiến trình source đã sửa fixture. Tổng kiểm source
+và sharder đạt 210 ca. Owner chronology đạt thêm 62 ca source.
+Hai bản cài chạy public chronology trên tiến trình không nạp native
+và đã tắt JIT trước import. Mỗi vai trò đạt 89 ca trong lượt đầu và
+tám preflight ở lượt sửa. Hợp ID giữ đủ 92 ca public mỗi vai trò.
+Preflight compiled tape kiểm dữ liệu lệch market trước khi tạo owner.
+Các log lỗi và capture đầu được giữ nguyên cho lần đọc lại.
+
+Workflow CI tách hai suite capture thành singleton có đường dẫn
+bằng chứng riêng. Các shard khác dùng môi trường JIT của chúng.
+Thứ tự và số file của ba profile vẫn là 1.445 cho ci-core, 1.502 cho
+release và 57 cho native. Giữ 14 source-namespace suites riêng.
+Kiểm chứng artifact dùng tuple runtime `75f1fba`. Các sửa đổi của
+lượt này chỉ thuộc test và cách chạy chúng. Hồ sơ local nằm dưới
+`.maturin/convergence-acceptance/attempt-002/` đến `attempt-004/`.
+
+**Debt và exit tiếp.** Sau khi seal cleanup và authority bắt buộc,
+owner hội tụ gửi một gói xin duyệt riêng cho SHA/tree và hai workflow
+CI trên CPython 3.11–3.13. Điều kiện này áp dụng trước push, draft PR
+hoặc dispatch. Release caller cần cấp các capture root theo gate
+phát hành của mình. [Mục E của Goal](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

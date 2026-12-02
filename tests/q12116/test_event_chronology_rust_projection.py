@@ -41,7 +41,7 @@ def cold(monkeypatch):
         spec.loader.exec_module(result)
         return result
 
-    for suffix in ("", ".core", ".backends"):
+    for suffix in ("", ".core", ".backends", ".verification", ".metrics", ".metrics.reporting"):
         module(suffix, __path__=[])
 
     real_import = builtins.__import__
@@ -61,12 +61,26 @@ def cold(monkeypatch):
 
     monkeypatch.setattr(builtins, "__import__", guarded_import)
     schema = load(".core.schema", "src/quantbt/core/schema.py")
+    load(".core.fill_group_policy", "src/quantbt/core/fill_group_policy.py")
+    load(".core.owned_protection", "src/quantbt/core/owned_protection.py")
     orders = load(".core.orders", "src/quantbt/core/orders.py")
     load(".errors", "src/quantbt/errors.py")
     load(".core.context_snapshot", "src/quantbt/core/context_snapshot.py")
     reactive = load(".core.reactive", "src/quantbt/core/reactive.py")
     generated = load(".core.generated_chronology_contracts", "src/quantbt/core/generated_chronology_contracts.py")
     contract = load(".core.event_chronology_contract", "src/quantbt/core/event_chronology_contract.py")
+
+    # V4 projection also resolves close-ingress, risk witness and fill helpers.
+    for suffix in (
+        ".core.generated_close_ingress_contracts", ".core.close_ingress",
+        ".core.generated_native_event_contracts", ".core.event_contracts",
+        ".core.portfolio_conditional", ".core.capacity_closeout", ".core.entry_basis",
+        ".verification.canonical_trace_v2", ".core.outcome_source",
+        ".metrics.report_contracts", ".metrics.reporting.snapshots",
+        ".metrics.reporting.inputs", ".metrics.reporting.ledger_inputs",
+        ".core.position_episodes", ".core.native_closeout_facts",
+    ):
+        load(suffix, "src/quantbt" + suffix.replace(".", "/") + ".py")
     wire = load(".backends.native_event_chronology_wire", "src/quantbt/backends/native_event_chronology_wire.py")
     views = load(".backends.native_event_chronology_orders", "src/quantbt/backends/native_event_chronology_orders.py")
     journal = load(".backends.native_event_chronology_journal", "src/quantbt/backends/native_event_chronology_journal.py")
@@ -102,6 +116,7 @@ class Owner:
         self.idx = pd.to_datetime([10, 20, 30, 40], unit="ns", utc=True)
         self.chronology = cold.contract.ChronologicalOHLCV1((0, 10, 20, 30), "OHLC")
         self.symbols = ("x",)
+        self.contract_sizes = (1.0,)
         self._id_values = list(ids)
         self._commands_by_id = {}
         self.retain_terminal_orders = retain

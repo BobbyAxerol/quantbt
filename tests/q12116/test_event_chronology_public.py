@@ -824,8 +824,10 @@ def test_unsupported_consumers_reject_before_owner(api, capture, forbid_owner, u
             else:
                 from quantbt.core.order_compiler import compile_order_commands
 
+                # Valid V4 compiled tapes can execute. A tape from a shorter
+                # market must still fail before it creates an account.
                 kwargs["compiled_commands"] = compile_order_commands(
-                    frame.index, [command], {"A": 0})
+                    frame.index[:-1], [command], {"A": 0})
         if unsupported == "mismatched_override":
             kwargs["execution_contract"] = "event_lifecycle_v3_next_open"
         engine = api["NativeEventBackend"](api["NativeEventConfig"](**options))
@@ -841,3 +843,5 @@ def test_unsupported_consumers_reject_before_owner(api, capture, forbid_owner, u
                                                         "options": options}, operation, prelaunch=True)
     assert result is None and isinstance(error, (ValueError, TypeError, NotImplementedError, RuntimeError))
     assert not isinstance(error, AssertionError), "native import/account guard was reached before admission"
+    if unsupported == "precompiled":
+        assert str(error) == "compiled commands do not match prepared market arrays"

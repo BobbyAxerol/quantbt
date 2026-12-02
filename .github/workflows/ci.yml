@@ -81,7 +81,19 @@ jobs:
       - name: Test
         # Only the isolated fake-worker custody suite needs access to PID 1's
         # namespace. Keep its real guard; ordinary/financial tests stay non-root.
+        env:
+          Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
+          Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
         run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests
+
+      - name: Retain bounded chronology fixture captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q121-chronology-captures-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: .maturin/ci-chronology-captures/
+          include-hidden-files: true
+          if-no-files-found: ignore
 
       - name: Build package
         run: |

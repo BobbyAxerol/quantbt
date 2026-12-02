@@ -41,6 +41,7 @@ def transport(monkeypatch):
     for suffix in ("", ".core", ".backends"):
         module(suffix, __path__=[])
     module(".core.orders", OrderAction=NS(PLACE="place", REPLACE="replace"))
+    module(".core.close_ingress", CloseIngressOHLCV1=type("CloseIngressOHLCV1", (), {}))
     module(".backends.native_event", NativeEventScoreRequirements=Requirements)
     compiler = module(".backends._native_event_rust")
     compiler._require_r1_extension = lambda: None
@@ -68,18 +69,21 @@ def transport(monkeypatch):
     return NS(public=public, runtime=runtime)
 
 
-def static_run(transport, counts, *, rust=True, fail=False):
+def static_run(transport, counts, *, rust=True, batch_capable=True, fail=False):
     calls = []
 
     class Owner:
         def __init__(self):
             self.scheduled = {}
             self.execution_counters = {}
+            if rust:
+                self._batch_chronology_capable = batch_capable
 
         def schedule(self, bar, commands):
             self.scheduled.setdefault(bar, []).extend(commands)
 
         def process_static_batch(self, first, end):
+            assert rust and batch_capable, "batch dispatch requires a capable Rust owner"
             calls.append(("batch", first, end))
             if fail:
                 raise RuntimeError("native failure")
@@ -141,11 +145,29 @@ def test_oversized_single_bar_retains_explicit_native_step_compatibility(transpo
     assert result.metadata["static_execution_transport"] == "bounded_batch_with_declared_native_step_compat"
 
 
-def test_python_route_does_not_call_native_batch(transport):
-    run, _, calls, _ = static_run(transport, [0, 1, 0], rust=False)
-    run()
+def test_native_owner_without_batch_capability_uses_declared_typed_steps(transport):
+    run, owner, calls, result = static_run(transport, [0, 1, 0], batch_capable=False)
+    assert run() is result
+    assert [row[1] for row in calls if row[0] == "step"] == [0, 1, 2]
+    assert [row[1] for row in calls if row[0] == "release"] == [0, 1, 2]
+    assert not any(row[0] == "batch" for row in calls)
+    assert owner.execution_counters["static_native_step_compat_bars"] == 3
+    assert result.metadata["static_execution_transport"] == "native_chronology_typed_steps_owned_v1"
+    assert result.metadata["native_batch_max_bars"] == 0
+    assert result.metadata["static_python_financial_steps"] == 0
+
+
+def test_python_route_does_not_call_native_batch(transport, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Python static routing cannot enter native scope validation")
+
+    monkeypatch.setattr(transport.public, "validate_native_scopes", forbidden)
+    run, owner, calls, result = static_run(transport, [0, 1, 0], rust=False)
+    assert not hasattr(owner, "_batch_chronology_capable")
+    assert run() is result
     assert [row for row in calls if row[0] == "step"] == [("step", 0), ("step", 1), ("step", 2)]
     assert not any(row[0] == "batch" for row in calls)
+    assert result.metadata["state_owner"] == "python"
 
 
 def test_static_failure_retains_owner_and_never_retries(transport):
@@ -154,6 +176,7 @@ def test_static_failure_retains_owner_and_never_retries(transport):
         run()
     assert caught.value.quantbt_partial_owner is owner
     assert [row for row in calls if row[0] == "batch"] == [("batch", 0, 3)]
+    assert not any(row[0] == "step" for row in calls)
 
 
 def runtime_owner():

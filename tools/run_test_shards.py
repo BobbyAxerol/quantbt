@@ -27,6 +27,11 @@ GRID_EXTERNAL_TESTS = {
 }
 SINGLE_THREAD_PARENT_TESTS = {"meta_selection/test_pre04_public.py"}
 HOST_PID_VIEW_TESTS = {"test_mode5_research_jobs.py"}
+# These bounded capture suites require a fresh interpreter without Numba JIT.
+CHRONOLOGY_CAPTURE_TESTS = {
+    "q12116/test_event_chronology_owner.py",
+    "q12116/test_event_chronology_public.py",
+}
 # These suites replace or mutate the canonical package namespace for source-only checks.
 SOURCE_NAMESPACE_TESTS = {
     "q12116/test_carry167_actual_public_types.py",
@@ -79,7 +84,9 @@ def _collect(profile: str) -> list[list[Path]]:
         else:
             grouped["core"].append(path)
     groups: list[list[Path]] = []
-    singleton_tests = SINGLE_THREAD_PARENT_TESTS | HOST_PID_VIEW_TESTS | SOURCE_NAMESPACE_TESTS
+    singleton_tests = (
+        SINGLE_THREAD_PARENT_TESTS | HOST_PID_VIEW_TESTS | SOURCE_NAMESPACE_TESTS | CHRONOLOGY_CAPTURE_TESTS
+    )
     for name in ("core", "options", "native"):
         current: list[Path] = []
         for path in grouped[name]:
@@ -114,7 +121,15 @@ def main(argv: list[str] | None = None) -> int:
     for group in _collect(args.profile):
         for shard in _chunks(group, args.max_files_per_shard):
             shard_number += 1
-            command = [sys.executable, "-m", "pytest", "-q", *[str(path.relative_to(PROJECT_ROOT)) for path in shard]]
+            chronology_capture = any(
+                path.relative_to(TEST_ROOT).as_posix() in CHRONOLOGY_CAPTURE_TESTS for path in shard
+            )
+            if chronology_capture and len(shard) != 1:
+                raise ValueError("chronology capture tests must run in a dedicated singleton shard")
+            runner = "tools.chronology_capture_pytest" if chronology_capture else "pytest"
+            pytest_options = ["-q", "--maxfail=1"] if chronology_capture else ["-q"]
+            command = [sys.executable, "-m", runner, *pytest_options,
+                       *[str(path.relative_to(PROJECT_ROOT)) for path in shard]]
             host_test = any(path.relative_to(TEST_ROOT).as_posix() in HOST_PID_VIEW_TESTS for path in shard)
             if host_test:
                 if len(shard) != 1:
@@ -127,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
             child_env = env
             if any(path.relative_to(TEST_ROOT).as_posix() in SINGLE_THREAD_PARENT_TESTS for path in shard):
                 child_env = dict(env, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+                                 OMP_NUM_THREADS="1", NUMBA_NUM_THREADS="1")
+            if chronology_capture:
+                child_env = dict(child_env, NUMBA_DISABLE_JIT="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+                                 OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                                  OMP_NUM_THREADS="1", NUMBA_NUM_THREADS="1")
             completed = subprocess.run(command, cwd=PROJECT_ROOT, env=child_env, check=False)
             if completed.returncode:

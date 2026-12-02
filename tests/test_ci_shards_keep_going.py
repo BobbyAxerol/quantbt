@@ -124,6 +124,32 @@ def test_source_namespace_tests_are_isolated_without_changing_the_roster(tmp_pat
         ]
 
 
+
+def test_chronology_captures_have_dedicated_jit_disabled_processes(tmp_path, monkeypatch):
+    names = [
+        "q12116/test_before.py",
+        *sorted(run_test_shards.CHRONOLOGY_CAPTURE_TESTS),
+        "q12116/test_z.py",
+    ]
+    for name in names:
+        file = tmp_path / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.touch()
+    monkeypatch.setattr(run_test_shards, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(run_test_shards, "TEST_ROOT", tmp_path)
+    monkeypatch.delenv("NUMBA_DISABLE_JIT", raising=False)
+    monkeypatch.delenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", raising=False)
+    run = mock_runs(monkeypatch, [0, 0, 0, 0])
+    assert run_test_shards.main(["--profile", "ci-core"]) == 0
+    assert [call.args[0][-1] for call in run.call_args_list] == names
+    for index, call in enumerate(run.call_args_list):
+        capture = index in (1, 2)
+        assert call.args[0][2] == ("tools.chronology_capture_pytest" if capture else "pytest")
+        assert ("--maxfail=1" in call.args[0]) == capture
+        assert call.kwargs["env"].get("NUMBA_DISABLE_JIT") == ("1" if capture else None)
+        assert call.kwargs["env"].get("PYTEST_DISABLE_PLUGIN_AUTOLOAD") == ("1" if capture else None)
+
+
 @pytest.mark.parametrize("sudo,uid,expected_prefix", [(False, 1000, []), (True, 0, []),
                                                     (True, 1000, ["sudo", "-n", "--"])])
 def test_privilege_is_explicit_and_only_for_fake_worker_host_suite(monkeypatch, sudo, uid, expected_prefix):
