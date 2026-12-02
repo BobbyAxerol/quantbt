@@ -1389,9 +1389,25 @@ helper kiểm logic khoảng tin cậy vượt ngưỡng.
 A127 chạy 10,92 giây, đỉnh RSS theo cây 200.753.152 byte.
 Cleanup kiểm 57 hash, rà 174 tiến trình, thu hồi 12.288
 byte và ba inode. Giữ riêng 10 ca A127 và 60 mục kiểm
-A118–A124. A121-17 còn phạm vi contribution public nếu
-yêu cầu chứng nhận kết hợp cả crossing và revision.
+A118–A124. A131 dưới đây bổ sung ca contribution public.
 [Biên nhận A127](q121-16/convergence-a127-materiality-audit.json)
+
+### A131 · Contribution public với khoảng cắt 0 và ngưỡng
+
+Trên hai wheel A090, seed `731` giữ khoảng mean-return
+`[-0.0000513164716162002, 0.00010943231882025923]`
+cho contrast new-minus-cash ở size 0,1. Khoảng cắt cả 0
+và ngưỡng 0,00005. Oracle độc lập khớp hai cận. Khi chỉ
+đổi trọng số endpoint, khoảng, verdict `INCONCLUSIVE`
+và canonical numerics giữ nguyên. Audit ghi revision là
+`EXPLORATORY_POST_OUTCOME_REVISION`.
+
+Hai arm bỏ training tùy chọn, giữ tape, baseline, mandate
+và recipe. Zero fit, optimizer và financial replay.
+Lượt chạy 19,90 giây. Cleanup rà 177 tiến trình, giữ đủ
+18 file trong archive và thu hồi 10.629.120 byte. Ca
+public return screen này bổ sung field A121-17.
+[Biên nhận A131](q121-16/convergence-a131-public-contribution-crossing.json)
 
 ### Q121 · Parent control và clock nguồn BAR
 
