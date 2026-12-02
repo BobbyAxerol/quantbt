@@ -886,6 +886,27 @@ signed cash/FX thực, membership độc lập và 29 signoff giữ
 cổng owner.
 [Biên nhận RI A101](ri/convergence-imported-cash-and-membership-receipt.json)
 
+### RC10 checkpoint composition trên Rust hiện hành
+
+A103 đạt 10/10 ca Rust standalone đã đăng ký cho sáu mốc
+RC10. Các mốc gồm trước funding, fill leg chính trước hedge
+feedback, pending cancel, sau accrual trước payment, official
+fixing trước payment và caller report flush. Giữ các ca từ
+chối nhầm market, codec, economics và restore target đã dùng,
+cùng phép thử commit, flush và đồng hồ trên cùng owner. Oracle
+hiện hành của funding và caller flush xác nhận `QBTSC003`.
+68 định nghĩa còn lại có trong listing biên dịch.
+
+A099 đã build thư viện đúng SHA, sau đó dừng trước test vì
+hai bản sao phát sinh 117.284.864 byte, quá trần 96 MiB.
+A103 ghim lại thư viện và phụ thuộc theo manifest A099
+và link trực tiếp. Chạy 10,193 giây, đỉnh RSS tổng đo
+331.022.336 byte. Cleanup xác minh 835 hash, giữ recipe
+và hash executable, thu hồi 30.040.064 byte, 2 inode.
+Cổng RC10 đạt theo phạm vi checkpoint Rust này. Public
+resume, R07 rộng và 16.7–16.8 giữ các điều kiện riêng.
+[Receipt A099 và A103](q121-16/convergence-current-rc10-composition-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

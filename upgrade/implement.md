@@ -77044,3 +77044,19 @@ Budget một worker, 160 giây mỗi vai trò, 340 giây tổng,
 Cleanup giữ hai site và toàn bộ JUnit, log, pin, thu hồi
 77.824 byte và 19 inode.
 [Receipt A101](../docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json)
+
+
+#### D · Q121 RC10 checkpoint composition trên 74afa05
+
+A103 đạt 10/10 ca Rust theo roster sáu mốc RC10. Funding
+và caller flush xác minh codec hiện hành `QBTSC003`.
+Biên nhận giữ 68 định nghĩa chỉ có trong listing biên dịch.
+A099 dừng trước ca đầu vì trần bằng chứng; giữ FAIL, thư viện
+và Cargo manifest. A103 link trực tiếp và giữ log, recipe,
+hash của executable. Public resume, R07 rộng và 16.7–16.8
+giữ điều kiện theo sổ Q121.
+
+Budget một worker, 180 giây, 2 GiB RSS, 128 MiB scratch,
+2 MiB retained mới và 5 GiB dự phòng. Cleanup rehash 835
+pin, thu hồi 30.040.064 byte và 2 inode.
+[Receipt RC10](../docs/upgrades/q121-16/convergence-current-rc10-composition-receipt.json)
