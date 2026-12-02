@@ -78827,3 +78827,14 @@ request/provenance mặc định. Cleanup thu hồi 32.206.848 byte và 21
 inode. Trạng thái `SOURCE_PASS_WITH_A090 / INSTALLED_OPEN`; hai vai
 trò wheel và cold tách tiến trình của C1.2 cần lượt tiếp theo.
 [Biên nhận A184](../docs/upgrades/oma/convergence-a184-multi-close-source.json)
+
+A185 dựng direct wheel, sdist và wheel từ sdist trên runtime
+`f7ab4d3`. Hai core wheel trùng byte. Cài tuần tự với A090 ELF,
+kiểm đủ 846 core member, RECORD, import origin và đúng 294 ID trên
+mỗi wheel. Hai ca cold khác tiến trình trên từng wheel giữ seal,
+caller, generation 1 và một fill đã ghi ở C3+19. Sau append có hai
+fill vật lý mới ở C4; client chỉ thấy số dư mới tại C3+20/C4+20.
+Build và hai consumer đã dọn, thu hồi 138.129.408 byte và 5.920 inode.
+C1.2 đạt exit local cho trade-close liên tiếp, một symbol cash spot
+và hai feedback policy. Các exit full BAR1M tiếp tục theo guide.
+[Biên nhận A185](../docs/upgrades/oma/convergence-a185-multi-close-installed.json)

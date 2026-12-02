@@ -1,7 +1,13 @@
 """C1.2 close-only cash spot over a contiguous multi-minute execution interval."""
 
+import base64
 from dataclasses import replace
 from decimal import Decimal
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -19,6 +25,7 @@ from tests.q12116.test_oma_bar1m_public_close import ASSETS, Actor, C2, C3, endp
 
 C4 = C3 + MINUTE
 END = C4 + 100
+EXPECTED_FILLS = [(30, C3, C3, C3+20, 101, 3), (30, C4, C4, C4+20, 101, 1), (31, C4, C4, C4+20, 101, 3)]
 
 
 def inputs(*, final_price="101", missing=False, wrong_receipt=False, delayed_first=False):
@@ -53,6 +60,13 @@ class CompetingActor(Actor):
             self.submitted = True
 
 
+def resume_competing_actor(caller):
+    previous = resume_actor(caller)
+    actor = CompetingActor()
+    actor.trace, actor.submitted = previous.trace, previous.submitted
+    return actor
+
+
 def fill_facts(result):
     return [(fill["order_id"], fill["economic_at"], fill["available_at"], fill["received_at"],
              fill["fill_price_ticks"], fill["fill_delta_lots"])
@@ -76,8 +90,7 @@ def test_competing_gtc_share_each_close_and_carry_residual_through_restore(feedb
     assert [(command["order_id"], command["requested_at"]) for command in commands(whole)] == [(30, C2), (31, C2)]
     assert [(report["order_id"], report["economic_at"], report["received_at"]) for report in reports(whole)
             if report["report_kind"] == 1] == [(30, C2+1, C2+2), (31, C2+1, C2+2)]
-    expected_fills = [(30, C3, C3, C3+20, 101, 3), (30, C4, C4, C4+20, 101, 1), (31, C4, C4, C4+20, 101, 3)]
-    assert fill_facts(whole) == expected_fills
+    assert fill_facts(whole) == EXPECTED_FILLS
     counts = balances(whole)
     assert counts[(0, 0)] == (19_192, 101, 0, 0, 0, 0, 0)
     assert counts[(0, 1)] == (7, 0, 0, 0, 0, 0, 0)
@@ -94,7 +107,7 @@ def test_competing_gtc_share_each_close_and_carry_residual_through_restore(feedb
         warm.append(C3+19, expected_generation=0)
         warm.drain(actor)
         prefix = warm.result()
-        assert fill_facts(prefix) == expected_fills[:1]
+        assert fill_facts(prefix) == EXPECTED_FILLS[:1]
         assert balances(prefix)[(0, 0)] == (19_192, 505, 0, 0, 0, 0, 0)
         assert actor.trace[-1][2] in (None, 0)
         caller = actor_bytes(actor)
@@ -111,14 +124,90 @@ def test_competing_gtc_share_each_close_and_carry_residual_through_restore(feedb
     with cold:
         assert restored == caller and cold.state() == state
         assert cold.continuation_work()["inherited_nonzero_fills"] == 1
-        previous = resume_actor(restored)
-        actor = CompetingActor()
-        actor.trace, actor.submitted = previous.trace, previous.submitted
+        actor = resume_competing_actor(restored)
         cold.append(END, expected_generation=1)
         cold.drain(actor)
         assert facts(cold.result(finalize=True)) == facts(whole)
         assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 2
         assert actor.trace == whole_actor.trace
+
+
+def detached_multi_close_reader():
+    from _quantbt_native import _quantbt_native as native
+    import quantbt
+
+    payload = json.load(sys.stdin)
+    assert str(Path(quantbt.__file__).resolve()) == payload["core"]
+    assert str(Path(native.__file__).resolve()) == payload["native"]
+    prepared = prepare_bar1m_close(financial_request(), inputs(), feedback_policy=payload["feedback"])
+    assert prepared.plan.plan_fingerprint == payload["plan"]
+    assert prepared.plan.projection_fingerprint == payload["projection"]
+    checkpoint = Bar1MCloseCheckpointV1.from_manifest(
+        payload["manifest"], base64.b64decode(payload["packet"], validate=True))
+    cold, caller = Bar1MCloseStreamV1.restore(prepared, checkpoint, expected_sha256=payload["seal"], caller_schema=CALLER)
+    with cold:
+        assert cold.state() == payload["state"]
+        assert (checkpoint.progress.generation, checkpoint.progress.horizon) == (1, C3+19)
+        assert caller == base64.b64decode(payload["caller"], validate=True)
+        work = cold.continuation_work()
+        assert work["restored"] and work["inherited_nonzero_fills"] == 1
+        assert work["physical_suffix"].original_nonzero_fills == 0
+        assert fill_facts(cold.result()) == EXPECTED_FILLS[:1]
+
+        actor = resume_competing_actor(caller)
+        prefix = len(actor.trace)
+        assert actor.submitted and actor.trace[-1] == (C3+19, None, 0)
+        cold.append(END, expected_generation=1)
+        cold.drain(actor)
+        result = cold.result(finalize=True)
+        assert fill_facts(result) == EXPECTED_FILLS
+        assert [(row["order_id"], row["requested_at"]) for row in commands(result)] == [(30, C2), (31, C2)]
+        assert balances(result) == {(0, 0): (19_192, 101, 0, 0, 0, 0, 0), (0, 1): (7, 0, 0, 0, 0, 0, 0)}
+        assert result.nav == 19_993
+        assert result.metadata["execution_plan"] == prepared.plan.to_dict()
+        assert result.metadata["bar1m_close_v1"] == dict(prepared.provenance)
+        assert result.metadata["information_snapshot_fingerprint"] == prepared.information.fingerprint
+        assert result.metadata["financial_stream_generation"] == 2 and cold.state()["finalized"]
+        assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 2
+        suffix = actor.trace[prefix:]
+        assert suffix[0] == (C3+20, None, 3)
+        assert next(base for at, _, base in suffix if at == C4+19) == 3
+        assert suffix[-1] == (C4+20, None, 7)
+        assert all(at >= C3+20 and price is None for at, price, _ in suffix)
+    print(json.dumps({"pid": os.getpid(), "plan": prepared.plan.plan_fingerprint, "seal": checkpoint.fingerprint}))
+
+
+@pytest.mark.parametrize("feedback_policy", FEEDBACK_POLICIES)
+def test_multi_close_checkpoint_restores_before_publication_in_a_separate_process(feedback_policy):
+    from _quantbt_native import _quantbt_native as native
+    import quantbt
+
+    prepared = prepare_bar1m_close(financial_request(), inputs(), feedback_policy=feedback_policy)
+    actor = CompetingActor()
+    with Bar1MCloseStreamV1(prepared, horizon=C2+20) as warm:
+        warm.drain(actor)
+        warm.append(C3+19, expected_generation=0)
+        warm.drain(actor)
+        caller = actor_bytes(actor)
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=caller)
+        state = warm.state()
+    record = {
+        "manifest": checkpoint.manifest(), "seal": checkpoint.fingerprint, "state": state,
+        "caller": base64.b64encode(caller).decode("ascii"),
+        "packet": base64.b64encode(checkpoint.packet).decode("ascii"),
+        "feedback": feedback_policy, "plan": prepared.plan.plan_fingerprint,
+        "projection": prepared.plan.projection_fingerprint,
+        "core": str(Path(quantbt.__file__).resolve()), "native": str(Path(native.__file__).resolve()),
+    }
+    admitted_paths = [str(Path(record[field]).parents[1]) for field in ("core", "native")]
+    child_path = list(dict.fromkeys([*admitted_paths, *sys.path]))
+    entry = f"import sys; sys.path[:] = {child_path!r}; from {__name__} import detached_multi_close_reader; detached_multi_close_reader()"
+    worker = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", entry], input=json.dumps(record),
+        text=True, capture_output=True, timeout=45, check=False)
+    assert worker.returncode == 0, worker.stderr
+    confirmation = json.loads(worker.stdout)
+    assert confirmation["pid"] != os.getpid()
+    assert (confirmation["plan"], confirmation["seal"]) == (prepared.plan.plan_fingerprint, checkpoint.fingerprint)
 
 
 @pytest.mark.parametrize("feedback_policy", FEEDBACK_POLICIES)

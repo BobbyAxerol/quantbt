@@ -318,4 +318,4 @@ capacity. GTC orders retain unfilled size across consecutive minutes. The
 interval models execution at trade closes. Leaving `market_inputs` unset
 skips minute preparation. See the
 [C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json)
-and the [C1.2 source receipt](upgrades/oma/convergence-a184-multi-close-source.json).
+and the [C1.2 installed result](upgrades/oma/convergence-a185-multi-close-installed.json).
