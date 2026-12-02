@@ -854,7 +854,8 @@ tối đa 203.772 KiB RSS. Cleanup kiểm 1.874 hash và thu hồi
 A100 mở cùng checkpoint QBTFC002 36.356 byte từ `312f15e`
 trên cả hai bản cài A090. Bút toán bán đã có tại 21 ns và client
 nhận đúng receipt tại 24 ns. Hai vai trò giữ bốn fill kế thừa,
-0 fill mới và công bố account cùng membership ở 25 ns. Hai nhóm
+0 fill mới và account cutoff tại 24 ns. Membership trong archive
+đọc được từ 25 ns. Hai nhóm
 owned-spot giữ net `+18/−22` và phí `2/2`.
 
 Process mới dùng core-only đọc cả hai archive. Đối chứng
@@ -867,6 +868,23 @@ Cleanup giữ 29 pin trực tiếp và thu hồi 11.583.488 byte,
 914 inode. Phạm vi là synthetic owned-spot; Original, signed
 cash thực và 29 signoff theo sổ owner.
 [Biên nhận RI A100](ri/convergence-predecessor-archive-readback-receipt.json)
+
+### RI imported cash, funding và membership trên hai bản cài
+
+A101 đạt đúng 32 ID của A078 trên mỗi bản cài hiện tại,
+gồm 11 ca imported cash, 15 ca membership, currency và receipt,
+cùng sáu ca funding và typed evidence. Danh sách có giao rỗng
+với JUnit A088 và A089. Các oracle kiểm cash có dấu, fee và
+funding, các bên tham gia transfer, lệch receipt và quyền đọc,
+cùng ca từ chối tiền tệ hoặc ownership ngoài phạm vi.
+
+Direct và sdist-built lần lượt mất 99,003 và 98,375 giây
+theo JUnit. Đỉnh RSS 224.840 KiB. Cleanup giữ hai site đọc,
+kiểm 13 pin của lane và thu hồi 77.824 byte, 19 inode. Đây
+là chứng cứ cho ledger và reader với fixture tổng hợp. Hồ sơ
+signed cash/FX thực, membership độc lập và 29 signoff giữ
+cổng owner.
+[Biên nhận RI A101](ri/convergence-imported-cash-and-membership-receipt.json)
 
 ### Quyết định của owner trước CI
 

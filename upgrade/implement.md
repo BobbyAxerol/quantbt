@@ -77017,8 +77017,9 @@ kiểm 1.874 hash và thu hồi 36.864 byte, 9 inode.
 
 A100 chạy cùng packet QBTFC002 36.356 byte của `312f15e`
 trên direct và sdist-built. Ledger giữ bốn fill kế thừa và
-0 fill mới. Bút toán bán tại 21 ns, receipt 24 ns, archive
-publish 25 ns. Hai membership có net `+18/−22` và phí
+0 fill mới. Bút toán bán tại 21 ns, receipt và account cutoff
+24 ns, membership trong archive đọc được từ 25 ns. Hai nhóm
+có net `+18/−22` và phí
 `2/2`. Process core-only mở cả hai archive ngoài native
 và qua bốn đối chứng quyền, cutoff, digest và đổi byte.
 Điều kiện Original, signed cash thực và signoff giữ ở mục B.
@@ -77028,3 +77029,18 @@ Budget một worker, 75 giây, 1 GiB RSS, 48 MiB scratch,
 và thu hồi 11.583.488 byte, 914 inode. Lưu lần gọi wrapper
 bị từ chối vì sai định dạng SHA và receipt chạy đã sửa.
 [Receipt A100](../docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json)
+
+
+#### D · RI imported cash và membership hiện hành
+
+A101 đạt đúng 32 ID A078 mỗi bản cài, không giao JUnit
+A088/A089. Giữ 11 ca imported cash, 15 ca projection và
+sáu ca funding. Roster xác nhận các mốc cash/receipt, grant,
+membership và từ chối currency hoặc ownership ngoài profile.
+Hồ sơ production có chữ ký, Original và signoff theo mục B.
+
+Budget một worker, 160 giây mỗi vai trò, 340 giây tổng,
+512 MiB RSS, 64 MiB đĩa tăng thêm và 5 GiB dự phòng.
+Cleanup giữ hai site và toàn bộ JUnit, log, pin, thu hồi
+77.824 byte và 19 inode.
+[Receipt A101](../docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json)
