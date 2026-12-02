@@ -1,6 +1,6 @@
 {
   "generated": {
-    "docs/contracts/generated_product_compatibility.md": "b7abedaa8d046d6c41d5a8353c7c916a17440b36e53c00c0b20c530e8f1a9c6d",
+    "docs/contracts/generated_product_compatibility.md": "bddd5b07dca9d4ec9aeaa5aa6d0fcc46b6437c22b02487220b2048d02575d9cf",
     "rust/crates/quantbt-domain/src/generated_product_contracts.rs": "47bad7af0590821b79a5bed75787a9714aba32aa311a35e12fac3b9be9eeade1",
     "src/quantbt/core/generated_product_contracts.py": "30a38e4baf5c273e2d99f3c4af12e379fadd47b5ed823e1d4c5d1e48a409e628",
     "tests/corpus/generated/product_contract_cases.json": "08d64d834340e2831b3635510955cf9578bce31a193ad16338e8d5a23dcd2966"

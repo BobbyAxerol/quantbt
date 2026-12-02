@@ -29,30 +29,28 @@ outputs.
 
 ### `event_lifecycle_v3_next_open`
 
-This contract observes a completed close, activates the command on the next
-bar, and uses the actual `open[t+1]` for market execution. Favorable limit gaps
-receive open-price improvement. Adverse stop gaps execute at the worse open.
-An unarmed stop-limit whose trigger and limit are both crossed without known
-intrabar path is flagged and conservatively remains armed for a later bar.
-The route rejects missing open data; it never substitutes close prices while
-claiming next-open semantics.
+Historical V3 results use the actual `open[t+1]` for market execution
+after observing close `t`. Favorable limit gaps receive the open price.
+Adverse stop gaps execute at the worse open. Where the trigger and limit
+of an unarmed stop-limit are both crossed without a known path, the trace
+records the ambiguity and the order remains armed.
 
-The stable endpoint keeps V2 as the compatibility default. Select V3
-explicitly:
+Public execution and planning requests using this ID, its aliases
+`event_v3` or `lifecycle_v3`, or numeric code `3` raise
+`EVENT_V3_RETIRED`. The registry entry and wire code preserve historical
+trace and result identities.
 
-```python
-bt = QuantBTEndpoint.event_driven(
-    input_mode="orders",
-    profile="audit",
-    backend="python",  # or explicit "rust" with a compatible native wheel
-    execution_contract="event_lifecycle_v3_next_open",
-)
-result = bt.simulate(data=ohlcv, order_commands=commands, symbols=["BTCUSDT"])
-```
+### `event_lifecycle_v4_chronological`
+
+For supported next-open execution, explicitly use `ChronologicalOHLCV1`
+with verified `opening_ns` and a declared joint `OHLC` or `OLHC` path.
+See [OHLCV execution](../ohlcv_execution.md) for data requirements and
+the supported public route.
 
 ## Clock Order
 
-Both contracts freeze the existing account phase order:
+V2 uses the following account phase order. Historical V3 traces retain
+this ordering. V4 has its own chronological phase sequence.
 
 1. Mark carried positions to close.
 2. Evaluate intrabar liquidation.
@@ -101,7 +99,6 @@ change positions, fills, equity, fees, funding, margin, or lifecycle events.
 
 ## Compatibility
 
-Legacy aliases such as `event_lifecycle_v2` resolve only to
-`event_lifecycle_v2_next_bar_close`. They never silently opt a caller into V3.
-New research must request `event_lifecycle_v3_next_open` explicitly until the
-release migration policy changes.
+Legacy aliases such as `event_lifecycle_v2` resolve to
+`event_lifecycle_v2_next_bar_close`, the stable endpoint's compatibility
+default. V4 requires explicit selection and input validation.

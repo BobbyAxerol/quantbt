@@ -34,7 +34,6 @@ _DIRECT_TARGET_TIMING_CODES = {
     "same_close": 0,
     "next_open_v1": 1,
     "next_open": 1,
-    "event_lifecycle_v3_next_open": 1,
     "next_close": 2,
     "event_lifecycle_v2_next_bar_close": 2,
 }
@@ -96,6 +95,9 @@ def _build_target_request(
     Calls happen after that module has finished initialization, avoiding a
     module-init cycle while retaining one implementation of those contracts.
     """
+
+    from ..core.event_contracts import reject_retired_event_contract
+    reject_retired_event_contract(timing)
 
     from .native_execution import (  # Local import preserves one cache authority.
         NativePreparedRequest,

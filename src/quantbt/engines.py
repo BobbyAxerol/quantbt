@@ -25,6 +25,7 @@ from .backends import (
     NativeVectorizedConfig,
 )
 from .api import execute_native_event_lifecycle
+from .core.event_contracts import reject_retired_event_contract
 from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_to_lifecycle_commands
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
@@ -116,6 +117,9 @@ class BacktestEngineV2:
         native_order_ambiguity_capture_limit: Optional[int] = None,
     ):
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+        reject_retired_event_contract(execution_contract)
+        reject_retired_event_contract(event_engine_version)
 
         validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
         if native_order_ambiguity_capture_limit is not None:
@@ -210,6 +214,8 @@ class BacktestEngineV2:
             self.run()
 
     def run(self) -> BacktestResultV2:
+        reject_retired_event_contract(self.execution_contract)
+        reject_retired_event_contract(self.event_engine_version)
         if self.backend == "native_vectorized":
             self.result = self._run_native_vectorized()
         elif self.backend == "native_event":
@@ -398,11 +404,7 @@ class BacktestEngineV2:
             "event_v2",
             "lifecycle",
             "lifecycle_v2",
-            "v3",
-            "event_v3",
-            "lifecycle_v3",
             "event_lifecycle_v2_next_bar_close",
-            "event_lifecycle_v3_next_open",
         }:
             commands = self.order_commands
             if not commands and self.orders:

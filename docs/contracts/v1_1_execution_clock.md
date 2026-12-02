@@ -13,12 +13,12 @@ Current native public/window ambiguity bridges have
 all29engine/6execution/20FFI named witnesses executed within complete current
 library rosters; base/typed/window versioned capability surfaces qualified on
 exact native0.4.4wheelb3215511. This is not actual public account/window or
-installed-pair qualification; those controls remain open. The historical clock
-contracts below keep their own defaults and evidence boundaries.
+installed-pair qualification; those controls remain open.
 
-This document is the Phase 57 specification for the two native-event timing
-contracts. It does not change a public default and is intentionally more
-precise than a statement such as "next bar".
+The Phase 57 specification below describes the V2 compatibility default and
+the clock in archived V3 evidence. Public V3 execution and planning raise
+`EVENT_V3_RETIRED`. For supported next-open execution, explicitly select
+V4 with verified `opening_ns` and an OHLC or OLHC path.
 
 ## Common Clock
 
@@ -54,12 +54,13 @@ historical reproduction, not a claim of venue-native intrabar ordering.
 
 ## `event_lifecycle_v3_next_open`
 
-The strategy observes a completed close. A command becomes effective at the
-next bar's open. Market orders fill at that open after declared execution
-slippage. A favorable limit gap receives the open price; an adverse stop gap
-fills at the worse open. If an unarmed stop-limit trigger and limit are both
-crossed inside one OHLC bar without a known path, the order is armed and no
-same-bar limit fill is claimed. The trace records the ambiguity.
+In historical V3 results the strategy observes a completed close. A command
+becomes effective at the next bar's open. Market orders fill at that open
+after declared execution slippage. A favorable limit gap receives the open
+price. An adverse stop gap fills at the worse open. If an unarmed stop-limit
+trigger and limit are both crossed inside one OHLC bar without a known path,
+the trace records the ambiguity and the order remains armed with no same-bar
+limit fill.
 
 Retained Python static/reactive results expose additive
 `metadata["order_ambiguity_history_v1"]` primary-matcher provenance. It preserves
@@ -96,13 +97,13 @@ by the Python option. Default identity/accounting and legacy timing stay intact.
 
 The discoverable `QuantBTEndpoint.event_driven_chronological` constructor
 selects this existing owner with a mandatory typed clock/path request and audit
-default. See [OHLCV execution](../ohlcv_execution.md). The legacy constructors
-keep their original defaults; no current-wheel version implies a clock switch.
+default. See [OHLCV execution](../ohlcv_execution.md). V2 remains the
+compatibility default.
 
 `ChronologicalOHLCV1` is a separate opt-in request for
 `event_lifecycle_v4_chronological`. It requires verified UTC opening clocks and
 a joint modeled `OHLC` or `OLHC` path. The preceding common sequence describes
-legacy V2/V3 only; it is not chronological liquidation certification.
+V2 and historical V3. V4 uses the opening, path and closing phases below.
 
 V4 marks carried actual inventory at open, expires due orders and checks true
 maintenance before admitting opening commands. Negative free initial margin
@@ -121,7 +122,8 @@ static/callback/factory controls are qualified in their
 public Rust static/callback and bounded static batching have separate
 [qualification](../upgrades/q121-16/EVENT_CHRONOLOGY_BATCH_REPORT.md); they do not
 certify compiled Numba, typed prepared execution, Strategy IR or whole-WFO
-continuity. Legacy V2/V3 IDs, generated bundle and defaults are not redefined.
+continuity. The generated bundle retains the historical V3 ID and wire code for
+interpretation of retained evidence.
 
 `run_compiled_tape_score` accepts V4 with prepared markets, compiled source
 commands and explicit opens. It reuses that same chronological owner/driver,
@@ -210,12 +212,12 @@ For a command observed at close of bar `t`:
 | Contract | Effective bar | Market reference price |
 |---|---:|---|
 | V2 next-bar-close | `t + 1` | `close[t + 1]` |
-| V3 next-open | `t + 1` | `open[t + 1]` |
+| Historical V3 next-open | `t + 1` | `open[t + 1]` |
 
-For a V3 buy stop with trigger 100 and next bar `open=103`, the fill reference
-is 103 before buy-side slippage. For a V3 buy limit 100 and next bar
-`open=97`, the fill reference is 97. These examples lock gap semantics without
-assuming a hidden tick path.
+In a historical V3 result, a buy stop with trigger 100 and next bar
+`open=103` uses 103 before buy-side slippage. A buy limit 100 with next bar
+`open=97` uses 97. These examples describe the gap rules for recorded V3
+evidence.
 
 ## Effective Timestamp Rule
 
@@ -234,8 +236,8 @@ OCO cancellation covers both active and waiting pending siblings. A canceled
 waiting sibling must not reactivate after a later parent fill. This is generic
 command priority, not an automatically imposed stop-first bracket policy.
 
-Static V2/V3 public fills and compact fill ledgers follow actual FILL-event
-order. Per-command terminal reports remain in command order. Missing, duplicate
+Static V2 fills, historical V3 fills and their compact ledgers follow actual
+FILL-event order. Per-command terminal reports remain in command order. Missing, duplicate
 or inconsistent event coverage is an error, not permission to guess same-bar
 sequence. V1 without lifecycle events uses stable fill-bar order with its
 existing same-bar command priority. Static diagnostic matching scans include

@@ -64,8 +64,8 @@ attribution; OHLCV matchers/defaults retain their declared contracts.
 [report](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md) qualifies
 the named source additions below on core4782d5cd/native9e29b7ef. Broader
 isolated/cross-margin, persistent stop/async and ordinary allocation composition
-remain OPEN. Frozen V2/V3 reproduction and explicit V4/V5 new verification are
-the owner's accepted legacy policy.
+remain OPEN. This checkpoint's historical scope covered V2/V3 reproduction
+and explicit V4/V5 verification.
 
 **26November partial native liquidity source:**
 [report](upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) adds explicit
@@ -98,7 +98,8 @@ minimum partial lots and small material-notional leaves/targets. Additive
 orders traverse the declared path; new commands enter after close funding/risk
 and standing orders, seeing only the remaining close point. Explicit Python
 source only; current distributions/installed/native/final gates remain pending.
-V2/V3 and legacy DCA defaults retain their historical range assumptions.
+V2 and legacy DCA keep their range assumptions. Historical V3 evidence
+records its original range and risk ordering.
 
 ```python
 from quantbt import QuantBTEndpoint, CloseIngressOHLCV1
@@ -138,6 +139,11 @@ default migration is implied.
 
 ## Select the owner of the order
 
+Public V3 execution and planning requests raise `EVENT_V3_RETIRED`. For
+supported next-open conditional execution, explicitly select V4 with
+`ChronologicalOHLCV1`, verified `opening_ns`, and an OHLC or OLHC path.
+Historical V3 reports preserve their original contracts and results.
+
 | Route | What it executes | Boundary |
 |---|---|---|
 | `orders`, explicit `NautilusCandleExecutionV2` | Native L2snapshot capacity, actual partial fills/cash and owned protection | Exogenous scenario capacity; IOC/FOK market entries. Generated owned GTC stops support explicit `persistent_native_market_v1`; default/standalone residual guards remain. Current installed originals qualify the named profile; async/general margin remain OPEN. |
@@ -145,8 +151,8 @@ default migration is implied.
 | `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
 | `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event'`, explicit Python/Rust | Close-observed unit/notional/weight targets; V4 next-open or V5 next-close sizing, optional limit entry and owned TP/SL | Current named source/installed controls qualify one NETTING owner and optional full-quantity closeout. Explicit clocks/path/reentry/adoption/reversal; general partial/async/FX/hedge remains separate. |
 | `signal_notional`, `pct_equity` | Declared target/close contracts | TP/SL/trailing columns do not create protective orders. |
-| Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Explicit V3/V4 clock configuration is refused on V1. Use lifecycle commands. |
-| Event lifecycle/strategy aliases, V2/V3 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
+| Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Use lifecycle commands for the explicit V4 clock. |
+| Event lifecycle/strategy aliases, V2 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
 | `event_driven_chronological` / V4 | Lifecycle orders/supported object callbacks, explicit opens and OHLC/OLHC path | Correct declared order is not observed trades or venue liquidity. Static multi-symbol mapping and callback capabilities remain distinct. |
 | `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Explicitly select V4 for chronological limit-entry protection; default stays legacy. |
 | `native_event_dca_grid`, default `static_legacy` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
@@ -369,5 +375,5 @@ sdist26a24f2d/native04,283pure/44original packets cold per installed target.
 Canonical OrderSide enums are required before V4/V5 static financial owners;
 raw/non-enum values cannot fall through the compiler's historical SELL branch.
 Five public refusal dispatches/four accepted guard cases start zero accounts;
-the earlier raw-string quantity refusal is retained. Valid fills/economics
-and legacy V2/V3 reproduction remain unchanged; broader limits below apply.
+the earlier raw-string quantity refusal is retained. The report preserves its
+original V2/V3 comparisons.

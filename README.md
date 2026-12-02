@@ -41,7 +41,8 @@ from quantbt import QuantBTEndpoint
 
 For OHLCV TP/SL/limit experiments, read
 [conditional execution and portfolio assumptions](docs/conditional_execution.md).
-Legacy V2/V3 can reuse pre-entry extrema; V4 requires explicit clocks/path.
+Legacy V2 and archived V3 results can reuse pre-entry extrema. V4 requires
+verified opening timestamps and an explicit modeled OHLC or OLHC path.
 Portfolio targets do not execute conditional orders, and default legacy static
 DCA exits do not automatically cancel pending safety orders. The candidate exposes warnings,
 input refusals and report assumptions; no version upgrade silently changes the
@@ -478,16 +479,18 @@ registered alpha/window/objective/comparison scope.
 
 New order-sensitive integrations should use `event_driven(...)`. Its three
 profiles change result retention, not fill or accounting semantics.
-The V2/V3 contracts preserve legacy close-risk ordering; their historical
-registry labels do not certify chronological liquidation. The example below
-is a legacy reproduction, not the corrected V4 path.
+V2 keeps the legacy next-bar-close market fill clock and close-risk ordering.
+The V3 ID, its aliases and code `3` raise `EVENT_V3_RETIRED` on execution
+and planning. Historical V3 results retain their original contract identity.
+For next-open execution on the supported chronological routes, explicitly
+provide the V4 input shown below.
 
 ```python
 bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",          # strategy | orders
     profile="research",             # research | optimize | audit
     backend="auto",                 # auto | python | rust
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,
@@ -611,9 +614,9 @@ exact trace/accounting parity and a zero warm-RSS tail spread. This is a
 workload-specific score claim, not a generic event-driven, WFO, callback, or
 reporting claim.
 
-Static V2/V3 command tapes remain Python under `backend="auto"`: their matched
-public score fixture measured `52.850 ms` Rust versus `48.642 ms` Python, so
-the speed gate was intentionally held. Static tapes and diagnostic Native
+Static V2 command tapes remain Python under `backend="auto"`. The historical
+static-tape benchmark measured `52.850 ms` Rust versus `48.642 ms` Python
+and held automatic promotion. Static tapes and diagnostic Native
 Strategy IR profiles remain available through explicit Rust selection where
 their documented capability contract applies. The full predicate, fallback
 reasons, benchmark scope, and rollback controls are in

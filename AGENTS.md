@@ -46,6 +46,15 @@
   actual free-space changes; hard-linked directory sizes are not reclaimable
   bytes. Cleaned consumer environments require fresh installation before rerun.
 
+## Event Execution Clocks
+
+- For new next-open event simulations, use `QuantBTEndpoint.event_driven_chronological`
+  with `ChronologicalOHLCV1`, verified UTC opening clocks and an explicit
+  `OHLC` or `OLHC` modeled path. New V3 execution, aliases, and code 3 fail
+  with `EVENT_V3_RETIRED`. Use archived V3 identifiers only for retained
+  receipts or explicit tape migration. Select V2 only when next-close
+  economics are intended. See [OHLCV execution](docs/ohlcv_execution.md).
+
 ## Shared Architecture And Future WFO Methodology
 
 - These rules govern implementation quality, not the choice of mathematical

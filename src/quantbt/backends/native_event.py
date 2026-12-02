@@ -76,8 +76,7 @@ from ..core.event_contracts import (
     LifecycleOrderStatus,
     WorkingOrderView,
     EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
-    EVENT_LIFECYCLE_V3_NEXT_OPEN,
-    get_event_clock_contract,
+    require_active_event_clock_contract,
     decide_bar_fill,
 )
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
@@ -244,6 +243,7 @@ class NativeEventConfig:
     shadow_evidence_dir: Optional[str] = None
 
     def __post_init__(self) -> None:
+        clock = require_active_event_clock_contract(self.execution_contract)
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         from ..core.liquidation_closeout import require_closeout_support
@@ -273,7 +273,6 @@ class NativeEventConfig:
             raise ValueError("oracle_sample_rate must be between 0 and 1")
         object.__setattr__(self, "oracle_sample_rate", float(self.oracle_sample_rate))
         object.__setattr__(self, "oracle_sample_seed", int(self.oracle_sample_seed))
-        clock = get_event_clock_contract(self.execution_contract)
         if isinstance(self.execution_contract,CloseIngressOHLCV1):
             requested=str(self.native_backend or os.environ.get('QUANTBT_NATIVE_BACKEND','auto')).lower().strip()
             if requested=='rust':
@@ -1087,7 +1086,7 @@ class _NativeEventReactiveSession:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.retain_terminal_orders = bool(retain_terminal_orders)
         self.score_requirements = score_requirements
         self.retain_fill_ledger = bool(
@@ -2250,7 +2249,7 @@ class NativeEventBackend:
             backend_policy=config.backend_policy,
             workload_id=('event_chronological_close_v5' if isinstance(config.chronology,CloseIngressOHLCV1)
                 else "event_chronological_v4" if config.chronology is not None else "event_python_callback_v2_v3"),
-            execution_contract_id=get_event_clock_contract(config.execution_contract).contract_id,
+            execution_contract_id=require_active_event_clock_contract(config.execution_contract).contract_id,
             required_capabilities=(() if config.chronology is None else _CHRONOLOGY_RUST_CAPABILITIES),
             defer_explicit_error=True,
         )
@@ -3277,7 +3276,7 @@ class NativeEventBackend:
         if self.config.execution.min_order_notional > 0.0:
             raise NotImplementedError("prepared batched runner cannot enforce min_order_notional; use run_order_commands with constraints")
         idx = validate_datetime(datetime_index)
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
         if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
             raise NotImplementedError("Rust batched execution does not yet implement chronological V4")
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
@@ -3290,10 +3289,6 @@ class NativeEventBackend:
             symbols=symbol_list,
         )
         if opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices for a Rust prepared runner"
-                )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, symbol_list, idx)
@@ -3360,7 +3355,7 @@ class NativeEventBackend:
         """
 
         self._reject_ambiguity_route("Native-IR")
-        if get_event_clock_contract(execution_contract or self.config.execution_contract).contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+        if require_active_event_clock_contract(execution_contract or self.config.execution_contract).contract_id in CHRONOLOGICAL_CONTRACT_IDS:
             raise NotImplementedError("Native-IR execution does not yet implement chronological V4")
         from .native_strategy_ir import NativeIRExecutionRunner
         from ..strategies.native_ir import NativeStrategyIR
@@ -3375,7 +3370,7 @@ class NativeEventBackend:
             raise ValueError("native IR preparation requires at least one symbol")
         if int(program.symbol_id) >= len(symbol_list) or symbol_list[int(program.symbol_id)] != program.symbol:
             raise ValueError("NativeStrategyIR symbol/symbol_id must match the prepared symbol order")
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
         if market_arrays is None:
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
@@ -3392,8 +3387,6 @@ class NativeEventBackend:
             if opens_arr.shape != market_arrays.closes.shape:
                 raise ValueError("prepared native IR open prices do not match the market shape")
         elif opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                raise ValueError("event_lifecycle_v3_next_open requires explicit open prices for native IR")
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, symbol_list, idx)
@@ -3547,7 +3540,7 @@ class NativeEventBackend:
         except RuntimeBudgetError:
             self._runtime_telemetry.increment("budget_rejections")
             raise
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
         chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else self.config.chronology
         from ..core.order_group_policy import validate_fill_group_commands
         validate_fill_group_commands(command_rows,chronology,self.config.native_backend,self.config.reactive_runtime)
@@ -3630,9 +3623,9 @@ class NativeEventBackend:
             if opens_arr.shape != market_arrays.closes.shape or not opens_arr.flags.c_contiguous:
                 raise ValueError("prepared open prices must be contiguous and match prepared market shape")
         elif opens is None:
-            if clock.contract_id in ({EVENT_LIFECYCLE_V3_NEXT_OPEN} | CHRONOLOGICAL_CONTRACT_IDS):
+            if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices; "
+                    f"{clock.contract_id} requires explicit open prices; "
                     "pass opens={symbol: series} or use an endpoint DataFrame with an open column"
                 )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
@@ -3677,14 +3670,6 @@ class NativeEventBackend:
         if chronology is not None:
             required.update(_CHRONOLOGY_RUST_CAPABILITIES)
             required.add("native_event_chronological_batch_v1")
-        if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-            required.update(
-                {
-                    "event_contract_registry_v1",
-                    "event_lifecycle_v3_next_open",
-                    "bar_fill_reason_v1",
-                }
-            )
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
@@ -4349,7 +4334,7 @@ class NativeEventBackend:
                 input_mode="strategy",
                 requested_backend=backend_selection.requested,
                 backend_policy=self.config.backend_policy or "certified_only",
-                execution_contract_id=get_event_clock_contract(self.config.execution_contract).contract_id,
+                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
                 strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
                 workload=WorkloadClass.PYTHON_CALLBACK,
                 profile=RunProfile(level),
@@ -4411,7 +4396,7 @@ class NativeEventBackend:
                 "windowed reactive execution is reserved for the prepared scalar WFO route; "
                 "public result runs must use one explicit cold segment"
             )
-        clock = get_event_clock_contract(self.config.execution_contract)
+        clock = require_active_event_clock_contract(self.config.execution_contract)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         if market_arrays is None:
             if self.config.chronology is not None:
@@ -4429,9 +4414,9 @@ class NativeEventBackend:
         if opens_arr is None:
             if self.config.chronology is not None:
                 self.config.chronology.validate_open_source(idx, symbol_list, opens)
-            if opens is None and clock.contract_id in ({EVENT_LIFECYCLE_V3_NEXT_OPEN} | CHRONOLOGICAL_CONTRACT_IDS):
+            if opens is None and clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices; "
+                    f"{clock.contract_id} requires explicit open prices; "
                     "pass opens={symbol: series} or prepared opens_arr"
                 )
             open_dict = align_series(opens, symbol_list, idx, fallback=align_series(closes, symbol_list, idx))
@@ -5015,12 +5000,6 @@ class NativeEventBackend:
         result_adapt_started_ns = perf_counter_ns()
         replay_result = None
         if replay_required:
-            replay_opens = opens
-            if replay_opens is None and clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                replay_opens = {
-                    symbol: pd.Series(opens_arr[:, col], index=idx)
-                    for col, symbol in enumerate(symbol_list)
-                }
             replay_result = self.run_order_commands(
                 datetime_index=idx,
                 commands=tuple(emitted),
@@ -5042,7 +5021,7 @@ class NativeEventBackend:
                 report_level=level,
                 audit_sink=audit_sink,
                 audit_sink_path=audit_sink_path,
-                opens=replay_opens,
+                opens=opens,
                 execution_contract=clock,
                 _force_python_backend=True,
             )
@@ -5247,9 +5226,9 @@ class NativeEventBackend:
         if compiled_commands.index_signature != market_arrays.signature:
             raise ValueError("compiled commands do not match prepared market arrays")
 
-        clock = get_event_clock_contract(self.config.execution_contract)
+        clock = require_active_event_clock_contract(self.config.execution_contract)
         if opens is None:
-            if clock.contract_id in ({EVENT_LIFECYCLE_V3_NEXT_OPEN} | CHRONOLOGICAL_CONTRACT_IDS):
+            if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
                     "run_compiled_tape_score with " + clock.contract_id + " requires explicit opens"
                 )
@@ -5495,7 +5474,7 @@ class NativeEventBackend:
         _retain_account_attribution: bool = False,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
-        if get_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
+        if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
             raise NotImplementedError("legacy OrderIntent execution does not implement the selected clock; "
                 "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
@@ -5829,7 +5808,7 @@ class NativeEventBackend:
     ) -> NativeEventScoreResult:
         """Build direct score arrays from session state without pandas objects."""
         if (getattr(session, "chronology", None) is not None
-            and get_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
+            and require_active_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
             raise NotImplementedError("internal chronology is not a public V2/V3 score contract")
         idx = getattr(session, "result_idx", session.idx)
         window = getattr(session, "window", None)
@@ -5987,7 +5966,7 @@ class NativeEventBackend:
             market_arrays = session.market_arrays
             leverages = session.leverages
         if (getattr(session, "chronology", None) is not None
-            and get_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
+            and require_active_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
             raise NotImplementedError("internal chronology is not a public V2/V3 result contract")
         idx = getattr(session, "result_idx", session.idx)
         window = getattr(session, "window", None)
@@ -5998,7 +5977,7 @@ class NativeEventBackend:
         liquidation_bar = (
             absolute_liquidation_bar - start if absolute_liquidation_bar >= start else -1
         )
-        clock = get_event_clock_contract(session.event_contract)
+        clock = require_active_event_clock_contract(session.event_contract)
         equity = pd.Series(session.equity_path.copy(), index=idx, name="equity")
         returns = equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
         positions = pd.DataFrame(

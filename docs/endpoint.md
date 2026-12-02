@@ -103,7 +103,7 @@ bt.metrics      # alias for bt.full_report()
 | `QuantBTEndpoint.intrabar_bracket_rust()` | `intrabar_bracket_rust` | `rust_intrabar` | explicit Rust | bounded single-symbol OHLC intrabar contract with typed whole-tape execution |
 | `QuantBTEndpoint.fill_replay()` | `fill_replay` | `native_intrabar` | Numba V1 default; explicit Rust V2 | explicit-fill accounting replay; V2 adds multi-symbol funding, margin, liquidation, and canonical audit trace |
 | `QuantBTEndpoint.dca_ladder()` | `dca_ladder` | `legacy` | Python | structural DCA/grid levels with high/low limit-touch simulation |
-| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | V1 `OrderIntent` market-at-close/limit; unsupported stops reject; V3/V4 requires lifecycle commands |
+| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | V1 `OrderIntent` market-at-close/limit; unsupported stops reject; V4 uses lifecycle commands |
 | `QuantBTEndpoint.event_driven()` | strategy or orders | `auto` | Python by auto; static command tapes remain explicit Rust only | stable facade for reactive strategies or explicit lifecycle commands |
 | `QuantBTEndpoint.basket()` | `basket` | `native_event` | Python package | pair/basket entry with frozen hedge-ratio units |
 | `QuantBTEndpoint.arbitrage()` | `arbitrage` | `native_event` | Python package | package-style arbitrage specs and validation |
@@ -152,7 +152,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",
     profile="research",
     backend="auto",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,       # canonical one-way fee
@@ -167,6 +167,12 @@ result = bt.simulate(
 )
 bt.show_metrics()
 ```
+
+This example uses the V2 next-bar-close clock. For chronological next-open
+execution on a supported route, pass `ChronologicalOHLCV1` explicitly to
+`event_driven_chronological(..., chronology=...)`. The typed request requires
+verified `opening_ns` and an explicit OHLC or OLHC path.
+See [OHLCV execution](ohlcv_execution.md).
 
 ### Profiles
 
@@ -309,7 +315,7 @@ instruments = QuantBTEndpoint.prepare_instruments(
 plan = QuantBTEndpoint.prepare_execution_plan(
     market=market,
     instruments=instruments,
-    timing_contract="event_lifecycle_v3_next_open",
+    timing_contract="event_lifecycle_v2_next_bar_close",
 )
 
 bt = QuantBTEndpoint.event_driven(input_mode="orders", backend="auto")
@@ -340,13 +346,16 @@ the full policy and rounding rules.
 
 ### Event clock contracts
 
-The compatibility default remains `event_lifecycle_v2_next_bar_close`: a
-command effective on bar `t` executes a market order at `close[t]`. New causal
-close-to-next-open research should request
-`execution_contract="event_lifecycle_v3_next_open"`; this fills market orders
-at the real `open[t]`, applies explicit limit/stop gap rules, and rejects data
-without an `open` column. Both Python and Rust routes consume the same generated
-contract fingerprint.
+The compatibility default is `event_lifecycle_v2_next_bar_close`. A market
+order effective on bar `t` executes at `close[t]`. Execution and planning
+requests for `event_lifecycle_v3_next_open`, its aliases `event_v3` and
+`lifecycle_v3`, or numeric code `3` raise `EVENT_V3_RETIRED`. Historical
+readers preserve the recorded contract identity and clock.
+
+For supported chronological next-open execution, use
+`event_lifecycle_v4_chronological` with a `ChronologicalOHLCV1` request.
+Supply verified `opening_ns` aligned one-to-one with close-labeled bars and a
+declared joint `OHLC` or `OLHC` path. QuantBT selects V4 only when requested.
 
 For explicit tapes, a command timestamp denotes its effective execution bar.
 Bar zero is the immutable initial snapshot and is reported as outside tape;
@@ -368,7 +377,7 @@ bt = QuantBTEndpoint.event_driven(
     profile="audit",
     backend="rust",
     native_static_abi="0.5",  # default
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -376,9 +385,10 @@ result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
 
 `native_static_abi="0.4_compat"` is retained solely as an explicit rollback
 or comparison route. It is never selected automatically. For a prepared
-low-retention score path, call `NativeEventBackend.run_compiled_tape_score(...)`;
-with V3 it requires explicit `opens`, while V2's declared close clock can use
-the close array. Inspect `result.metadata["native_static_abi_resolved"]` and
+low-retention score path, call `NativeEventBackend.run_compiled_tape_score(...)`.
+V2's declared close clock can use the close array. The supported V4 scalar
+route separately requires its typed chronology, explicit opens and a correctly
+bound prepared tape. Inspect `result.metadata["native_static_abi_resolved"]` and
 `result.metadata["native_result_v2"]` rather than inferring the route from a
 successful `_quantbt_native` import.
 
@@ -1656,7 +1666,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     initial_capital=20_000,
     leverage=4,
     fee_rate=0.0004,
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
 )
 result = bt.simulate(data=df, strategy=NumericGridR1(), symbols=["BTCUSDT"])
 ```
@@ -1823,7 +1833,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     reactive_runtime="numeric_sparse_wake_v1",
     reactive_kernel_mode="single_pass",
     audit_sink="memory",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
 )
 result = bt.simulate(data=df, strategy=CertifiedSparseStrategy(), symbols=["BTCUSDT"])
 ```
@@ -1902,7 +1912,7 @@ did not show a stable Rust advantage:
 
 | Workload | Automatic Rust condition |
 |---|---|
-| Static V2/V3 command tape | Python auto; explicit Rust remains available (`public_score_performance_not_stable_enough_for_auto`) |
+| Static V2 command tape | Python auto; explicit Rust remains available (`public_score_performance_not_stable_enough_for_auto`) |
 | Native Strategy IR v1, one symbol, `score`, >= 2,000 bars | Rust auto with exact wheel/capability/contract; Python otherwise |
 | Native Strategy IR v1 `minimal` / `standard` / `audit`, or < 2,000 bars | Python auto with a structured profile/threshold reason; explicit Rust remains available |
 | Default Python callback/reactive strategy, generic portfolio, generic package/arbitrage | Python compatibility route |

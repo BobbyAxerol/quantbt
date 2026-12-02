@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from enum import IntEnum
+from numbers import Integral
 import warnings
 from typing import Mapping, Optional
 from .event_chronology_contract import (
@@ -235,6 +236,11 @@ def get_event_clock_contract(contract: str | int | EventClockContract) -> EventC
     aliases = NATIVE_EVENT_CONTRACT_REGISTRY["aliases"]
     if key in aliases:
         message = NATIVE_EVENT_CONTRACT_REGISTRY["deprecations"].get(key)
+        if key == "event_lifecycle":
+            message = (
+                "Use event_lifecycle_v2_next_bar_close for close reproduction or "
+                "ChronologicalOHLCV1 with explicit clocks and path for V4."
+            )
         if message:
             warnings.warn(message, DeprecationWarning, stacklevel=2)
         key = aliases[key]
@@ -242,6 +248,36 @@ def get_event_clock_contract(contract: str | int | EventClockContract) -> EventC
         return EVENT_CLOCK_CONTRACTS[key]
     except KeyError as exc:
         raise KeyError(f"unknown native-event contract {contract!r}") from exc
+
+
+def reject_retired_event_contract(contract: object) -> None:
+    """Refuse fresh V3 execution while keeping its archived clock decodable."""
+    if isinstance(contract, EventClockContract):
+        identifier = contract.contract_id
+        if contract.contract_code == CONTRACT_CODES[EVENT_LIFECYCLE_V3_NEXT_OPEN]:
+            identifier = EVENT_LIFECYCLE_V3_NEXT_OPEN
+    else:
+        identifier = getattr(contract, "engine_id", contract)
+    retired = (
+        isinstance(identifier, str)
+        and identifier.strip().lower() in {
+            EVENT_LIFECYCLE_V3_NEXT_OPEN, "event_v3", "lifecycle_v3", "v3", "3",
+        }
+    ) or (
+        isinstance(identifier, Integral) and identifier == CONTRACT_CODES[EVENT_LIFECYCLE_V3_NEXT_OPEN]
+    )
+    if retired:
+        raise ValueError(
+            "EVENT_V3_RETIRED: event_lifecycle_v3_next_open is retired for execution. "
+            "Use QuantBTEndpoint.event_driven_chronological with "
+            "ChronologicalOHLCV1(opening_ns=..., path='OHLC' or 'OLHC'). "
+            "Supply verified UTC opening clocks and an explicit modeled path."
+        )
+
+
+def require_active_event_clock_contract(contract) -> EventClockContract:
+    reject_retired_event_contract(contract)
+    return get_event_clock_contract(contract)
 
 
 def lifecycle_transitions() -> tuple[LifecycleTransition, ...]:

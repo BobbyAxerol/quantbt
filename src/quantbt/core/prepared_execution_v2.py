@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from typing import Mapping, Optional
 
+from .event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, reject_retired_event_contract
 from .instrument_registry_v2 import InstrumentRegistryV2
 from .market_calendar_v2 import PreparedMarketHandleV2
 
@@ -77,7 +78,7 @@ def prepare_execution_plan_v2(
     market: PreparedMarketHandleV2,
     instruments: InstrumentRegistryV2,
     account_contract: str = "linear_gross_cross_v1",
-    timing_contract: str = "event_lifecycle_v3_next_open",
+    timing_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
     execution_model: Optional[Mapping[str, object]] = None,
     metric_contract: str = "standard_daily_v2",
     catalog=None,
@@ -85,6 +86,7 @@ def prepare_execution_plan_v2(
     native_module=None,
 ) -> PreparedExecutionPlanV2:
     """Bind V2 handles only when their canonical symbol layouts match exactly."""
+    reject_retired_event_contract(timing_contract)
     market.require_open()
     if market.symbols != instruments.symbols:
         raise ValueError(

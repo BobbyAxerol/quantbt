@@ -7,6 +7,9 @@ the current public auto-routing scope is maintained in
 [Public Rust Promotion](native/public_rust_promotion.md): only one-symbol
 Native Strategy IR v1 `score` at 2,000 or more bars is promoted, while static
 command tapes and callback/reactive routes remain Python-auto.
+Public V3 execution and planning requests raise `EVENT_V3_RETIRED`. Archived
+V3 receipts retain their original clocks. See [OHLCV execution](ohlcv_execution.md)
+for explicitly supported next-open V4 routes and their input requirements.
 
 ## Candidate Callback Windows
 
@@ -28,8 +31,8 @@ See the [current qualification and limits](upgrades/q121-16/REACTIVE_CALLBACK_WI
 - Non-full callback windows require `single_pass` and `native_trace` without
   hidden oracle replay. Rust additionally requires capability
   `native_event_callback_window_v1`; incompatible wheels reject before account
-  construction. V2/V3 historical timing and defaults remain distinct from the
-  explicit `ChronologicalOHLCV1` model.
+  construction. V2 uses the legacy next-bar-close default. Archived V3
+  results retain their original next-open clock.
 - After liquidation, scalar reduction retains zero-account observations through
   the requested horizon without calling the strategy again. This corrects prior
   truncated bankruptcy scores, not the underlying bankruptcy outcome.
@@ -239,12 +242,12 @@ does not change matching, accounting, fees, funding, margin, or liquidation.
 
 ### Phase 54B.2 static/IR/batch public promotion
 
-The generated `native-event-promotion-v2` table now enables only Stage-B E0,
-E3, and E6 rows. A public static V2/V3 command-tape request resolves
-`native_backend="auto"` to Rust at 10,000 or more bars. A bounded
-`NativeStrategyIR` v1 run, its shared batch scorer, or a causal
-`NativeIRFold` batch resolves to Rust at 2,000 or more bars. Both routes use a
-single Rust execution session and one Python-to-Rust boundary per run or batch.
+The Phase 54B.2 `native-event-promotion-v2` table enabled Stage-B E0, E3,
+and E6 rows. Under that historical policy, public static V2/V3 command tapes
+resolved `native_backend="auto"` to Rust at 10,000 or more bars. A bounded
+`NativeStrategyIR` v1 run, its batch scorer, or a causal `NativeIRFold` batch
+resolved to Rust at 2,000 or more bars. Both routes used one Rust execution
+session and one Python-to-Rust boundary per run or batch.
 
 The public `NativeIRExecutionRunner` and order-command facades adapt typed
 Rust outputs only after execution. Score/compact paths do not create audit rows
@@ -622,7 +625,7 @@ API 0.4 wire route remains available only through the explicit rollback flag
 bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     backend="rust",                 # strict: fail if the matching wheel cannot run
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     native_static_abi="0.5",        # default; shown for provenance
     initial_capital=20_000,
 )
@@ -644,12 +647,11 @@ not replay market/accounting state. Result metadata records
 `native_static_execution_boundary_calls`, `native_result_v2`, and
 `native_metric_v2` for auditability.
 
-For `event_lifecycle_v3_next_open`, a prepared score request must supply the
-actual `open` array. The low-level
-`NativeEventBackend.run_compiled_tape_score(...)` fails closed without it;
-using close as a substitute would change the execution clock. V2 close-timing
-score requests may use close as their immutable open-equivalent because that is
-their declared clock.
+The example uses V2 next-bar-close execution. Its prepared score requests may
+use the close array as their reference. The separate V4 prepared scalar route
+requires a supported typed chronology profile, actual opens, verified
+`opening_ns`, and an explicit joint path. See the
+[V4 route qualification](upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md).
 
 Three retention choices share the same Rust execution and accounting path:
 
@@ -668,11 +670,10 @@ arbitrage, grid, options, or full pandas-report workloads. The public
 be slower than the low-retention score route; it is reported separately rather
 than hidden inside the kernel claim.
 
-The automatic A4 rule remains governed by the product registry: supported
-installed Linux x86_64 CPython wheels may auto-select this exact static V2/V3
-route at its certified workload threshold. Arbitrary Python callbacks,
-reactive strategies, generic portfolio/basket/arbitrage, options, vectorized,
-intrabar, and WFO orchestration are not promoted by Phase 61.
+The historical Phase 61 A4 rule could auto-select that static route on
+supported Linux x86_64 CPython wheels at its measured threshold. The current
+static route stays Python under `auto` and offers explicit Rust where
+supported. See [Public Rust Promotion](native/public_rust_promotion.md).
 
 ## Phase 48E.1 production-closure contract
 

@@ -4,6 +4,8 @@
 
 This table is the release-facing contract for the optional Rust companion. Automatic routing is controlled by the versioned promotion policy below, not merely by extension import success.
 
+The core SDK retires V3 for new execution with `EVENT_V3_RETIRED`. V3 entries below describe the retained native protocol and historical evidence. Use [V4 with explicit opening clocks and a modeled path](../ohlcv_execution.md) for supported next-open event runs.
+
 ## Registry
 
 - Product registry: `quantbt-native-event-product-v1` schema `1`
@@ -116,5 +118,5 @@ The `Auto profiles` column is the exact profile shape eligible for generated `ba
 
 | Feature | Replacement | Warning | Error | Target | Owner |
 |---|---|---|---|---|---|
-| event_lifecycle aliases | explicit event_lifecycle_v2_next_bar_close or event_lifecycle_v3_next_open | 1.0.8 | - | - | correctness |
+| event_lifecycle aliases | explicit V2 next-close or V4 with verified opening clocks and path | 1.0.8 | - | - | correctness |
 | Native StrategyContext legacy materialization | StrategyContextView plus CommandWriter | - | - | 2.0 | strategy-ir |

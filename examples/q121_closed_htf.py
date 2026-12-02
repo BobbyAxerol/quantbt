@@ -121,14 +121,19 @@ def example_frame(case="utc"):
     return frame
 
 
-def example_endpoint():
-    from quantbt import QuantBTEndpoint
-    from quantbt.core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN
+def example_endpoint(frame=None):
+    """Use the known hourly calendar of `example_frame` for V4 next-open fills."""
+    from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
     from quantbt.core.schema import ExecutionConfig
 
-    return QuantBTEndpoint.native_event_strategy(initial_capital=20_000., leverage=1.,
-        contract_size=1., fee_rate=.0004, use_funding=False, native_backend="rust",
-        execution=ExecutionConfig(slippage_bps=0.),
-        reactive_runtime="legacy_python_loop", reactive_kernel_mode="single_pass",
-        reactive_execution_mode="fast", audit_mode="native_trace", report_level="audit",
-        execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN)
+    frame = example_frame() if frame is None else frame
+    opening_times = frame.index - pd.Timedelta(hours=1)
+    chronology = ChronologicalOHLCV1(
+        opening_ns=tuple(int(t.value) for t in opening_times), path="OLHC",
+    )
+    return QuantBTEndpoint.event_driven_chronological(
+        chronology=chronology, input_mode="strategy", backend="rust", profile="audit",
+        initial_capital=20_000., leverage=1., contract_size=1., fee_rate=.0004,
+        use_funding=False, execution=ExecutionConfig(slippage_bps=0.),
+        reactive_runtime="legacy_python_loop",
+    )

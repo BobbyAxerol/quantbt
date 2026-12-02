@@ -146,11 +146,13 @@ Existing fills, pending orders, fees, funding, margin and liquidation remain
 owned by the original engine. A held intrabar position retains its original
 protection when the next fold chooses different parameters.
 
-Callback alpha instances switch at the first close of each new fold; new commands
-use the financial endpoint's declared clock. The legacy default is
-`event_lifecycle_v2_next_bar_close`; explicitly pass
-`execution_contract="event_lifecycle_v3_next_open"` on the financial endpoint
-for next-open semantics. The account and pending orders do not reset.
+Callback alpha instances switch at the first close of each new fold. New
+commands use the financial endpoint's declared clock. The compatibility
+default is `event_lifecycle_v2_next_bar_close`. New V3 requests raise
+`EVENT_V3_RETIRED`. V4 requires verified opening timestamps and a declared
+OHLC or OLHC path on its supported routes. Continuous WFO support needs
+route-specific qualification. See [OHLCV execution](../ohlcv_execution.md).
+The account and pending orders do not reset between folds.
 `initialize` runs for each new child; `finalize` runs only for the final child.
 `context.bar_index` is fold-local; `context.timestamp` stays absolute. Order IDs
 must stay unique across the final tape. The original result's

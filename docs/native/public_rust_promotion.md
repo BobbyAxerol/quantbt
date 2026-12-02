@@ -6,9 +6,10 @@ match. Installing `quantbt-native` alone does not make an endpoint Rust-first.
 
 ## Current Automatic Scope
 
-With the exact supported pair `quantbt-engine==1.1.1` and
-`quantbt-native==0.4.2`, `native_backend="auto"` may select Rust for one
-bounded workload:
+Phase 78 recorded its performance evidence on
+`quantbt-engine==1.1.1` and `quantbt-native==0.4.2`. In the current source
+candidate, `native_backend="auto"` may select Rust for the following bounded
+workload when the installed capability handshake passes:
 
 | Requirement | Required value |
 |---|---|
@@ -16,7 +17,7 @@ bounded workload:
 | Market | one aligned OHLCV symbol |
 | Output profile | `score` only |
 | Minimum tape | 2,000 bars |
-| Contract | declared V2/V3 lifecycle, supported account model and template |
+| Contract | V2 next-bar-close lifecycle, supported account model and template |
 | Runtime | matching Linux x86_64 glibc CPython 3.11-3.13 companion wheel |
 
 The public entry point is `NativeEventBackend.prepare_native_strategy_ir(...)`.
@@ -28,14 +29,20 @@ bounded executor's documented explicit contract is the intended route.
 
 The following remain Python under `auto`:
 
-- static V2/V3 command tapes, including 10,000-bar tapes;
+- static V2 command tapes, including 10,000-bar tapes;
 - Python callback and reactive strategies;
 - generic `walk_forward()` / `train_test_split()` orchestration;
 - generic portfolio, basket, arbitrage/package, options, and intrabar routes.
 
-Static command tapes are not a partial promotion: their Phase 78 matched
-public score fixture measured Rust at `52.850 ms` versus Python at `48.642 ms`.
-Rust therefore remains available only as an explicit, fail-fast route there.
+The Phase 78 static command-tape score fixture measured Rust at `52.850 ms`
+versus Python at `48.642 ms`. Supported static Rust execution requires explicit
+selection.
+
+V3 execution and planning requests raise `EVENT_V3_RETIRED`. The historical
+benchmark and its original contract stay linked below. The separate V4
+chronological route requires verified `opening_ns`, a declared joint OHLC or
+OLHC path, and an eligible Python or explicit Rust configuration. See
+[OHLCV execution](../ohlcv_execution.md).
 
 ## Why Only This Route
 

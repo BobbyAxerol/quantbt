@@ -26,7 +26,7 @@ their domain.
 | `intrabar_bracket_v1` | `intrabar_bracket`, `intrabar_bracket_reference` | bar close | next bar open, then high/low path | SL/TP/trailing/reversal | Level 2 now, Level 3+ with parity bundle |
 | `fill_replay_v1` | `fill_replay` | explicit fills supplied | explicit fill tape | alpha-owned | Level 1 accounting replay |
 | `event_lifecycle_v2_next_bar_close` | native-event compatibility routes | command/event driven | market at effective-bar close; legacy OHLC triggers | order-owned, legacy frozen | reproducibility contract |
-| `event_lifecycle_v3_next_open` | `event_driven`, explicit lifecycle, reactive strategy | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | legacy close-risk ordering, ambiguity flagged | historical compatibility, not corrected chronology |
+| `event_lifecycle_v3_next_open` | Historical result and trace readers | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | legacy close-risk ordering, ambiguity flagged | execution and planning raise `EVENT_V3_RETIRED` |
 | `event_lifecycle_v4_chronological` | explicit `ChronologicalOHLCV1` on supported native-event routes | prior close or explicit causal tape | open, declared joint path, close | opening and path risk checks, last-risk/close funding | named Python/Rust controls; explicit opt-in |
 | `nautilus` | `nautilus_validation`, order/package validation | event driven | Nautilus simulation | external engine | Level 4 route when configured |
 
@@ -106,16 +106,18 @@ These routes are broader but slower than the narrow intrabar kernel. They are
 the right place for order/package semantics that cannot be reduced to a compact
 single-symbol bracket tape.
 
-V2 is retained under its honest next-bar-close name for historical replay.
-V3 requires real open prices but retains legacy close-risk ordering; it is not
-the corrected chronological contract. V4 requires an explicit joint OHLC/OLHC
-path and opening clocks through `ChronologicalOHLCV1`. It preserves genuine
-opening/path maintenance failures and does not combine incompatible extrema
-from different symbols. This is modeled chronology, not observed ticks or an
-exchange liquidation model. Neither V4 nor a newer wheel silently changes the
-V2/V3 defaults. The IDs never alias to each other. Exact clock, gap, stop-limit ambiguity,
-bar-zero, final-bar, and typed lifecycle semantics are maintained in the
-[native-event contract registry](contracts/contract_registry.md).
+V2 remains the compatibility default and fills market orders at the effective
+bar's close. Historical V3 results retain their next-open fills and legacy
+close-risk ordering. New V3 execution and planning requests raise
+`EVENT_V3_RETIRED`.
+
+For supported next-open execution, explicitly select V4 with
+`ChronologicalOHLCV1`, verified `opening_ns` aligned to the close-labeled
+bars, and a joint `OHLC` or `OLHC` path. V4 evaluates opening and intrabar
+maintenance along that path, with a consistent modeled scenario across
+symbols. Its scope is modeled last-price chronology. Exact clock, gap,
+stop-limit ambiguity, bar-zero, final-bar, and typed lifecycle semantics are
+maintained in the [native-event contract registry](contracts/contract_registry.md).
 See the [supported execution matrix](upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md)
 for endpoint, preparation, backend and WFO evidence boundaries.
 

@@ -7,7 +7,7 @@ import os
 from typing import Sequence
 
 from ..backends.native_event import NativeEventBackend, NativeEventConfig, _CHRONOLOGY_RUST_CAPABILITIES
-from ..core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN, get_event_clock_contract
+from ..core.event_contracts import require_active_event_clock_contract
 from ..core.event_chronology_contract import ChronologicalOHLCV1, CHRONOLOGICAL_CONTRACT_IDS
 from ..core.constraints import QuantityConstraints
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
@@ -112,7 +112,7 @@ def execute_native_event_lifecycle(
     # misleading legacy label on a no-relabel execution.
     resolved_calendar_contract = "exact_v2" if market_handle is not None else requested_calendar_contract
     symbol_values = tuple(symbols)
-    clock = get_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
+    clock = require_active_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
     chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else None
     if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
         if chronology is None:
@@ -121,7 +121,7 @@ def execute_native_event_lifecycle(
             raise NotImplementedError("chronological V4 does not support replay-certified execution")
     requested_backend = str(native_backend or "auto").lower().strip()
     # Declare the complete static-command capability shape for every backend
-    # request.  Stage-B ``auto`` must validate the same V2/V3 contract as an
+    # request. Stage-B ``auto`` must validate the same contract as an
     # explicit Rust request before it can promote a route.
     required = (
         "native_event_v2_full_contract",
@@ -133,12 +133,6 @@ def execute_native_event_lifecycle(
         "native_event_v2_relationships",
         "native_event_v2_quantity_preflight",
     )
-    if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-        required += (
-            "event_contract_registry_v1",
-            "event_lifecycle_v3_next_open",
-            "bar_fill_reason_v1",
-        )
     if chronology is not None:
         required += _CHRONOLOGY_RUST_CAPABILITIES + ("native_event_chronological_batch_v1",)
     profile = _profile(report_level)

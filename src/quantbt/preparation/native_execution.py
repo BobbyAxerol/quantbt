@@ -313,6 +313,10 @@ class NativeExecutionPreparationCache:
     ) -> NativePreparedTemplate:
         """Prepare/reuse an output-independent L3 native template."""
 
+        from ..core.event_contracts import reject_retired_event_contract
+
+        reject_retired_event_contract(event_contract_code)
+
         arrays: list[np.ndarray] = []
         copies = 0
         copied_bytes = 0

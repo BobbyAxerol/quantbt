@@ -120,26 +120,27 @@ retention. They do not infer ticks or order-book liquidity from candles.
 
 ## Limit entry and a TP in the same candle
 
-The legacy V2/V3 event routes can reuse a candle's extrema from before a limit
+V2 and historical V3 results can reuse a candle's extrema from before a limit
 entry. Parent activation/OCO alone does not resolve that ordering. For example,
 buy limit100/TP103/SL98 on O102/H103.5/L99.5/C100.5 remains open on OHLC:
-the high happened before entry. It closes at TP on OLHC. V3 slot matching can
-return entry100 then TP103 for both possible histories. It is unsuitable as
-proof of intrabar causality. Changing the package version does not migrate an
-adapter that explicitly requests V3.
+the high happened before entry. It closes at TP on OLHC. Historical V3 slot
+matching can return entry100 then TP103 for both possible histories.
 
-V3 also evaluates full-bar maintenance before processing a market exit priced
-at the open. A later wick can therefore prevent that exit in the legacy
-model. If two OCO legs are eligible somewhere in the same bar, legacy matching
-order can choose the winner. Select V4 with verified opening timestamps and
-an explicit OHLC or OLHC path to process the opening exit causally and resolve
-OCO at the first eligible fill along that path.
+Historical V3 also evaluates full-bar maintenance before processing a market
+exit priced at the open. A later wick can therefore prevent that exit. If two
+OCO legs are eligible somewhere in the same bar, legacy matching order can
+choose the winner.
+
+V3 execution and planning requests raise `EVENT_V3_RETIRED`. For supported
+next-open execution, explicitly select V4 with `ChronologicalOHLCV1`, verified
+`opening_ns` and an explicit OHLC or OLHC path. V4 processes the opening exit
+at its modeled time and resolves OCO at the first eligible fill along the path.
 Compare both paths when both legs are touched and the actual order is unknown.
 A maintenance failure already present at the V4 open still takes precedence over
 a scheduled market exit.
 
-Legacy event configuration now emits `UnorderedOHLCVWarning` before execution.
-To refuse those models in a research process:
+Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
+execution. To refuse this model in a research process:
 
 ```python
 import warnings

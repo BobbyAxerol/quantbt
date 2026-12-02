@@ -10,6 +10,7 @@ from typing import Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from ..core.event_contracts import reject_retired_event_contract
 from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from ..core.event_chronology_contract import (
@@ -271,6 +272,7 @@ def prepare_native_event_lifecycle(
     and exact OHLC inputs; only minimum-notional checks are deferred to fills.
     """
 
+    reject_retired_event_contract(plan.contract_id)
     if chronology is not None and not isinstance(chronology, ChronologicalOHLCV1):
         raise TypeError("chronology must be a ChronologicalOHLCV1 profile")
     if (plan.contract_id in CHRONOLOGICAL_CONTRACT_IDS) != (chronology is not None):
@@ -348,8 +350,6 @@ def prepare_native_event_lifecycle(
             funding_dict=funding_map,
         )
         if opens is None:
-            if plan.contract_id == "event_lifecycle_v3_next_open":
-                raise ValueError("event_lifecycle_v3_next_open requires explicit open prices")
             opens_array = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, list(symbol_values), index)

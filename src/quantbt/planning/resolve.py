@@ -14,6 +14,7 @@ from .models import (
     TraceRequirements,
 )
 from .output import compile_output_requirements
+from ..core.event_contracts import reject_retired_event_contract
 from ..core.native_event_promotion import (
     NativePromotionContext,
     NativePromotionDecision,
@@ -94,6 +95,7 @@ def resolve_execution_plan(
     rust_capability_loader: Callable[[], CapabilitySnapshot] = load_rust_capability_snapshot,
     environment: Mapping[str, str] | None = None,
 ) -> ExecutionPlan:
+    reject_retired_event_contract(request.execution_contract_id)
     profile = _resolved_profile(request)
     requested = str(request.requested_backend or "auto").lower().strip()
     try:

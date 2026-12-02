@@ -4,6 +4,13 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Retired `event_lifecycle_v3_next_open` for new SDK execution and planning.
+  Requests using V3, its aliases or code 3 fail with `EVENT_V3_RETIRED`
+  before starting execution. Use `event_driven_chronological` with
+  `ChronologicalOHLCV1`, verified UTC opening clocks and an explicit modeled path.
+  Archived V3 identities remain readable. New generic prepared plans label
+  the existing V2 next-close default explicitly. [Migration](docs/ohlcv_execution.md).
+
 - Added explicit V5 close ingress and typed causal V2/V3 migration; new commands
   see only the remaining close point after funding/standing orders. Added Rust
   FullSession owner lots, dynamic/partial TP/SL, scenario capacity and actual

@@ -49,6 +49,7 @@ from .core.execution_depth import (
     NautilusExecutionDepthConfig,
     simulate_nautilus_order_package_depth,
 )
+from .core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, reject_retired_event_contract
 from .core.execution_contract import ExecutionContract
 from .core.event_contracts import get_event_clock_contract
 from .core.constraints import build_quantity_constraints
@@ -371,6 +372,8 @@ class EndpointConfig:
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
         from .core.ohlcv_input_contract import validate_bar_execution_configuration
 
+        reject_retired_event_contract(self.execution_contract)
+        reject_retired_event_contract(self.event_engine_version)
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
         if self.account.liquidation_execution is not None:
@@ -900,6 +903,8 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
+        reject_retired_event_contract(self.config.execution_contract)
+        reject_retired_event_contract(self.config.event_engine_version)
         _validate_native_order_ambiguity_config(self.config)
         self.result: Optional[Union[BacktestResult, BacktestResultV2]] = None
         self.engine = None
@@ -974,7 +979,7 @@ class QuantBTEndpoint:
         market: PreparedMarketHandleV2,
         instruments: InstrumentRegistryV2,
         account_contract: str = "linear_gross_cross_v1",
-        timing_contract: str = "event_lifecycle_v3_next_open",
+        timing_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         execution_model: Optional[Dict[str, object]] = None,
         metric_contract: str = "standard_daily_v2",
         catalog=None,
@@ -1650,6 +1655,7 @@ class QuantBTEndpoint:
         legacy `orders=[OrderIntent(...)]` is also accepted and converted to
         immediate PLACE commands.
         """
+        reject_retired_event_contract(kwargs.get("event_engine_version"))
         return cls(
             _config_from_kwargs(
                 mode="orders",
@@ -1668,6 +1674,7 @@ class QuantBTEndpoint:
         `initialize(context)`, `on_bar_close(context)`, and `finalize(context)`.
         Commands emitted by callbacks become effective from the next bar.
         """
+        reject_retired_event_contract(kwargs.get("event_engine_version"))
         return cls(
             _config_from_kwargs(
                 mode="native_event_strategy",
@@ -2635,6 +2642,8 @@ class QuantBTEndpoint:
             the eligible same-clock view before consuming the next timestamp.
         """
         mode = self.config.mode.lower().strip()
+        reject_retired_event_contract(self.config.execution_contract)
+        reject_retired_event_contract(self.config.event_engine_version)
         _validate_native_order_ambiguity_config(self.config)
         if strategy_margin_plan is not None:
             if any(value is not None for value in (signal, signal_col, positions, orders, strategy,

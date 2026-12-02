@@ -153,6 +153,9 @@ def qualify_producer(scorer: _WalkForwardEndpointScorer, strategy: object,
 
     if type(scorer) is not _WalkForwardEndpointScorer:
         raise TypeError("original public endpoint scorer required; no self-certified execution witness")
+    from ..core.event_contracts import reject_retired_event_contract
+
+    reject_retired_event_contract(scorer.score_config.execution_contract)
     if list(scorer.symbols or ()) != list(scorer.score_config.symbols or ()):
         raise ValueError("original scorer universe differs from continuous event config")
     source, execution = producer_records(scorer.score_config, strategy)

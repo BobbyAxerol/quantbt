@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.event import ORDER_STATUS_CANCELED, ORDER_STATUS_PENDING, ORDER_STATUS_REJECTED
-from ..core.event_contracts import EventClockContract, get_event_clock_contract
+from ..core.event_contracts import EventClockContract, require_active_event_clock_contract
 from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
 from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
@@ -1513,7 +1513,7 @@ class RustFullRunner:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         aliases = {
             "0.5": "0.5",
             "typed": "0.5",
@@ -2336,7 +2336,7 @@ class RustReactiveSessionAdapter:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(chronology if chronology is not None else event_contract)
+        self.event_contract = require_active_event_clock_contract(chronology if chronology is not None else event_contract)
         self.retain_terminal_orders = bool(retain_terminal_orders)
         self.score_requirements = score_requirements
         self.scalar_score = bool(
@@ -3550,7 +3550,7 @@ class RustReactiveNumericCoRuntime:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.requirements = requirements
         self.retain_fills = bool(retain_fills)
         self.retain_events = bool(retain_events)
@@ -4486,7 +4486,7 @@ class RustReactiveCandidateBatchCoRuntime:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.requirements = requirements
         self.retain_fills = bool(retain_fills)
         self.retain_events = bool(retain_events)

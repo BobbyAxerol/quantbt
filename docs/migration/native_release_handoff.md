@@ -16,6 +16,12 @@ This document does not establish publication or new remote-platform coverage.
 CI, merge, tags, publication and default promotion require separate authority;
 a version label does not grant the new component capabilities.
 
+The candidate rejects V3 execution and planning requests with
+`EVENT_V3_RETIRED`. The historical promotion matrix below still describes the
+older builds. For supported next-open execution, select
+`ChronologicalOHLCV1` with verified `opening_ns` and an explicit joint OHLC or
+OLHC path. See [OHLCV execution](../ohlcv_execution.md).
+
 ## Historical 1.2.0 Handoff
 
 `quantbt-engine` owns the public Python API. Eligible portable routes can run

@@ -594,6 +594,11 @@ def render_docs(product: dict[str, Any], product_fingerprint: str, lifecycle_fin
         "This table is the release-facing contract for the optional Rust companion. "
         "Automatic routing is controlled by the versioned promotion policy below, not merely by extension import success.",
         "",
+        "The core SDK retires V3 for new execution with `EVENT_V3_RETIRED`. "
+        "V3 entries below describe the retained native protocol and historical evidence. "
+        "Use [V4 with explicit opening clocks and a modeled path](../ohlcv_execution.md) "
+        "for supported next-open event runs.",
+        "",
         "## Registry",
         "",
         f"- Product registry: `{product['registry_id']}` schema `{product['schema_version']}`",
@@ -711,8 +716,11 @@ def render_docs(product: dict[str, Any], product_fingerprint: str, lifecycle_fin
         )
     lines.extend(("", "## Deprecations", "", "| Feature | Replacement | Warning | Error | Target | Owner |", "|---|---|---|---|---|---|"))
     for item in product["deprecations"]:
+        replacement = item["replacement"]
+        if item["feature"] == "event_lifecycle aliases":
+            replacement = "explicit V2 next-close or V4 with verified opening clocks and path"
         lines.append(
-            f"| {item['feature']} | {item['replacement']} | {item['warning_from'] or '-'} | {item['error_from'] or '-'} | {item['removal_target'] or '-'} | {item['owner']} |"
+            f"| {item['feature']} | {replacement} | {item['warning_from'] or '-'} | {item['error_from'] or '-'} | {item['removal_target'] or '-'} | {item['owner']} |"
         )
     lines.append("")
     return "\n".join(lines)

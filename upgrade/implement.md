@@ -78171,3 +78171,30 @@ A134 đạt scoped local installed. [Biên nhận A149](../docs/upgrades/oma/con
 | RI và custodian | V11-01 có hồ sơ kỹ thuật chờ scope adoption. Original, actual signed cash/FX, membership và archive cần các file, grant và chữ ký đúng account/cutoff. 29 signoff mở, bảy mục phụ thuộc CI khi áp dụng. [Hồ sơ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
 | Endpoint/Q121, OMA và RI/data | C1.1 chốt source binding, còn typed preparation, parent close projection và public plan/checkpoint binding. Full BAR1M và 23 ID/10 nhóm giữ gate riêng. [C1.1](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--source-binding-trên-nhánh-hội-tụ) |
 | Maintainer | Gate E cần ứng viên đúng SHA/tree và dispositions mandatory. CI và release chờ biên nhận theo từng cổng. [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) |
+
+#### D · Retire V3 cho execution mới và khuyến nghị V4
+
+Maintainer duyệt retire V3 ngay sau A146. Q121 giữ
+event admission, OMA rà clock/path và RI giữ evidence đọc.
+Nền hội tụ `a1a3d38`, đối chiếu source Q121 `95d4679`,
+RI `3000958` và OMA `26aaa56`. Worktree nguồn giữ
+custody của owner. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-13) ·
+[Clock và migration](../docs/ohlcv_execution.md)
+
+Canonical V3, alias, typed clock, code 3 và legacy
+engine version trả `EVENT_V3_RETIRED` ở SDK, backend
+Python, planning, SPI và prepared ingress. New generic
+prepared plan ghi rõ V2 close mặc định đã dùng ở facade.
+V4 là opt-in với giờ mở UTC đã kiểm và OHLC/OLHC rõ.
+Readback registry/ABI và lệnh migration nhận định danh cũ.
+Readback và so sánh artifact lịch sử giữ evidence nguyên pin.
+
+A150. Lượt đầu giữ ba test V3 Phase 58 và lỗi gom
+V4 Python với native import. Đã chuyển các kiểm canonical
+market/registry này sang V2 và cách ly V4. Rerun 62 ca
+SDK/prepared, 5 ca V4 open/OCO và 29 ca cuối gồm E08
+static/callback. Generated registry, public API, kiến trúc
+và links đạt. Cleanup giữ JUnit và FAIL. A151 ghim hai
+wheel mới với A090 ELF để kiểm installed. Bộ test/benchmark
+lịch sử dùng V3 cần phân loại khi quay lại nghiệm thu CI.
+Hosted CI/release và raw native protocol giữ cổng riêng.

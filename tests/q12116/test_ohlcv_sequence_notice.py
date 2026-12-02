@@ -3,17 +3,15 @@ import pytest
 import warnings
 
 
-@pytest.mark.parametrize('contract', ['event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open'])
-def test_legacy_event_config_warns_before_any_financial_execution(contract):
+def test_v2_event_config_warns_before_any_financial_execution():
     from quantbt.backends.native_event import NativeEventConfig
     from quantbt.core.schema import AccountConfig
 
     with pytest.warns(UserWarning, match='same-bar limit'):
-        NativeEventConfig(account=AccountConfig(initial_capital=10000.), execution_contract=contract, native_backend='python')
+        NativeEventConfig(account=AccountConfig(initial_capital=10000.), execution_contract="event_lifecycle_v2_next_bar_close", native_backend='python')
 
 
-@pytest.mark.parametrize('contract', ['event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open'])
-def test_caller_can_refuse_legacy_before_account_creation(contract):
+def test_caller_can_refuse_v2_before_account_creation():
     from quantbt import UnorderedOHLCVWarning
     from quantbt.backends.native_event import NativeEventConfig
     from quantbt.core.schema import AccountConfig
@@ -21,7 +19,7 @@ def test_caller_can_refuse_legacy_before_account_creation(contract):
     with warnings.catch_warnings():
         warnings.simplefilter('error', UnorderedOHLCVWarning)
         with pytest.raises(UnorderedOHLCVWarning, match='same-bar limit'):
-            NativeEventConfig(account=AccountConfig(initial_capital=10000.), execution_contract=contract)
+            NativeEventConfig(account=AccountConfig(initial_capital=10000.), execution_contract="event_lifecycle_v2_next_bar_close")
 
 
 @pytest.mark.parametrize('backend', ['python', 'rust'])

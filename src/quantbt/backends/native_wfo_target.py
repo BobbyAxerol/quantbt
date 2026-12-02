@@ -39,7 +39,6 @@ _TARGET_TIMING_CODES = {
     "same_close": 0,
     "next_open_v1": 1,
     "next_open": 1,
-    "event_lifecycle_v3_next_open": 1,
     "next_close": 2,
     "event_lifecycle_v2_next_bar_close": 2,
 }
@@ -150,6 +149,9 @@ class NativeTargetWfoRuntimeV2:
         runtime_budget: RuntimeBudgetV1 | None = None,
         parallelism_plan: ParallelismPlanV1 | None = None,
     ) -> None:
+        from ..core.event_contracts import reject_retired_event_contract
+        reject_retired_event_contract(timing)
+
         if not isinstance(template, NativePreparedTemplate):
             raise TypeError("template must be NativePreparedTemplate from NativeExecutionPreparationCache")
         if not folds:
