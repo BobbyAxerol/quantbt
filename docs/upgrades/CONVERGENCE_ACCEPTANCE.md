@@ -1523,6 +1523,21 @@ APF API/CLI của A119 hỗ trợ #10 và #28 theo đúng fixture.
 cutoff và readback production đúng scope.
 [Biên nhận đính archive](ri/convergence-apf-archive-signoff-attachment.json)
 
+### A129 · Quyền đọc opportunity trên hai wheel A090
+
+Bốn ca V12-05/06 đã đăng ký từ `/120` đạt trên cả hai
+bản cài A090. Cả đọc cold và đọc warm từ chối grant dùng
+cho selection hoặc independent validation trước khi catalog
+đọc hay tính lại hash. Grant diagnostic hợp lệ đọc được
+fixture và giữ zero financial replay.
+
+Giữ biên nhận preflight từ chối Python hệ thống 3.10 trước
+admission. Lượt dùng Python dự án 3.12 hoàn tất 15,02 giây.
+Cleanup kiểm 596 hash, rà 174 tiến trình, thu hồi 94.208
+byte và 23 inode. Đính vào #20 và #24 theo scope kỹ thuật.
+29 signoff giữ mở và RI-F giữ zero looks.
+[Biên nhận A129](ri/convergence-a129-opportunity-purpose.json)
+
 ### OMA · Dynamic Grid mô phỏng trên hai wheel
 
 Khớp đủ 23 ID đã đăng ký ở cả direct và sdist-built A090.

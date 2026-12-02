@@ -1,0 +1,111 @@
+{
+  "schema": "quantbt.convergence.ri-a129-opportunity-purpose.v1",
+  "status": "PASS_SCOPED_A129_RI_OPPORTUNITY_CURRENT_DIAGNOSTIC_PURPOSE_BOTH_A090_ROLES",
+  "checkout": "34bb5c444917cf77fb41e3f650333ed61c152f7c",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-129/entry.json",
+    "bytes": 110418,
+    "sha256": "1af5e94c3b9152338fd5bd04aabc24667c3c8ef9d0b21dc5378749532fcda683"
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-129/run/execution-receipt.json",
+    "bytes": 5017,
+    "sha256": "29a7e8b7e4afeaf201fb987fd0dc494324a49d5b7248d39fb6ed25f3e775b249"
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-129/run/cleanup-receipt.json",
+    "bytes": 472,
+    "sha256": "51f154a727831670bee5646c1ce31efd3bc9e9de487064b6a72be621c0b6ce84"
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 94208,
+    "actual_free_inodes_delta": 23,
+    "execution_status": "PASS_SCOPED_A129_RI_OPPORTUNITY_CURRENT_DIAGNOSTIC_PURPOSE_BOTH_A090_ROLES",
+    "global_retained_bytes": 544276480,
+    "processes_reviewed": 174,
+    "protected_hash_count": 596,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-129/scratch",
+    "retained_bytes": 204800,
+    "status": "PASS_CUSTODY"
+  },
+  "initial_preflight": {
+    "path": ".maturin/convergence-acceptance/attempt-129/preflight-rejection.json",
+    "bytes": 310,
+    "sha256": "2af5892ea0c744c9254a145c8a22e7f50c63556e6b8b9d3f6a32a50ea02d7fe3"
+  },
+  "historical_source_receipt": {
+    "path": "docs/upgrades/ri/ri-full-closure-p02-opportunity-grant-purpose.json",
+    "bytes": 2390,
+    "sha256": "27f031160892141f255afa4503686a28c3d517fe243f9d50833f7f92958bf762"
+  },
+  "role_receipts": {
+    "direct": {
+      "case_ids": [
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-selection]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-independent_validation]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-selection]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-independent_validation]"
+      ],
+      "identity_sha256": "22c3eadb213d384539b7489632240e3ad9c5ec31ac91f4b757e98c444dbb2ad8",
+      "status": "PASS_EXACT_ROLE",
+      "xunit_sha256": "c98dcfe9c7319256236d25dbc20d6866cebedecffea2568a05ccfcb2410b0f21",
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-129/run/direct.xml",
+        "bytes": 955,
+        "sha256": "c98dcfe9c7319256236d25dbc20d6866cebedecffea2568a05ccfcb2410b0f21"
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-129/run/direct-identity.json",
+        "bytes": 885,
+        "sha256": "22c3eadb213d384539b7489632240e3ad9c5ec31ac91f4b757e98c444dbb2ad8"
+      }
+    },
+    "rebuilt": {
+      "case_ids": [
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-selection]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-independent_validation]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-selection]",
+        "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-independent_validation]"
+      ],
+      "identity_sha256": "266032ad53a6227b637c12ceac944965af8d2f5281670151de1fea1ba701db8e",
+      "status": "PASS_EXACT_ROLE",
+      "xunit_sha256": "3f88a2500785eeacc81799ebec770b13ffe08b1462a825779951b12df38a2ecc",
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-129/run/rebuilt.xml",
+        "bytes": 955,
+        "sha256": "3f88a2500785eeacc81799ebec770b13ffe08b1462a825779951b12df38a2ecc"
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-129/run/rebuilt-identity.json",
+        "bytes": 888,
+        "sha256": "266032ad53a6227b637c12ceac944965af8d2f5281670151de1fea1ba701db8e"
+      }
+    }
+  },
+  "elapsed_seconds": 15.01770603004843,
+  "peak_tree_rss_bytes": 185872384,
+  "admission_scope": {
+    "coverage_ids": [
+      "RI:V12-05",
+      "RI:V12-06"
+    ],
+    "signoff_support": [
+      "RI:SIGNOFF-20",
+      "RI:SIGNOFF-24"
+    ],
+    "limits": "Current diagnostic grants are enforced before source rehash/read and before returning a cached result; four existing synthetic cases on each role."
+  },
+  "historical_roster_counts_unchanged": {
+    "installed_per_role": 501,
+    "source_only": 130
+  },
+  "actual_original_reads": 0,
+  "native_imports": 0,
+  "new_financial_runs": 0,
+  "ri_f_looks": 0,
+  "ri_signoffs_closed": 0,
+  "hosted_ci_runs": 0
+}

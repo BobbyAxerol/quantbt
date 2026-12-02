@@ -77811,3 +77811,17 @@ byte và bốn inode. Kho giữ 544.014.336 byte. C1.1 đã có
 fixture và oracle chạy thật qua adapter. Producer chung,
 binding plan và warm/cold giữ exit và xác nhận owner.
 [Biên nhận A128](../docs/upgrades/oma/convergence-a128-c3-manual-native.json)
+
+#### D · A129 RI V12-05/06 kiểm grant hiện hành
+
+Hai wheel A090 đạt bốn ID đăng ký từ /120. Check reader
+cold/warm với grant sai purpose từ chối trước verify và
+read. Đối chứng diagnostic giữ 0 replay. Đính signoff
+20/24 theo scope, không đổi roster 501/130. 29 signoff
+vẫn mở, RI-F zero looks, Original chưa đọc.
+
+Giữ preflight Python 3.10 dừng trước admission. Lượt
+chính dùng 3.12, một worker, 15,02 giây, đỉnh RSS theo
+cây 185.872.384 byte. Cleanup rà 174 tiến trình, 596 hash,
+thu hồi 94.208 byte và 23 inode.
+[Biên nhận A129](../docs/upgrades/ri/convergence-a129-opportunity-purpose.json)
