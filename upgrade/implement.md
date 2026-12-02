@@ -76755,3 +76755,34 @@ và 10.000 inode dự phòng. Mục E chỉ được gửi sau exit kỹ thuật
 đủ disposition owner và phê duyệt riêng cho exact SHA/tree.
 [Biên nhận chứng cứ, test và cleanup](../docs/upgrades/convergence-bar-ingress-owner-receipt.json) ·
 [Điều kiện CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+
+#### D · Native bar-clock ở root, append và checkpoint
+
+**PASS_SCOPED.** Nguồn `312f15e` nối kiểm clock đã có ở Python
+vào `prepare_carry_inputs_v1` và durable validation của Q121.
+Owner giữ nguyên ở Q121 native matcher/codec, OMA policy và
+feedback, RI đọc ledger theo cutoff. Ba tip bàn giao đã rà
+theo file, symbol và hợp đồng ở `95d4679`, `3000958` và
+`26aaa56`. Giữ thứ tự producer → policy → reader.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md)
+
+| Owner | Exit local mới | Debt và cổng tiếp theo |
+| --- | --- | --- |
+| Q121/APF | ATM-02 ghim đúng FOK shortfall. HDA-09 xác nhận chênh residual vật lý và actor-known ở hai cutoff. ATM-04 đối chiếu hai chân trong hai profile mô phỏng. | 16.7–16.8, R05 và A121-21 giữ điều kiện theo sổ. Bằng chứng cho netting và signed sleeve cần ledger owner. |
+| OMA/Q121 | Core cũ cùng ELF mới kiểm bốn đường từ chối clock sai, append giữ nguyên state, valid append và hai packet cũ hợp lệ tiếp tục đi qua. | Full BAR1M cần producer ghép path nội phút, effective amend/cancel, timing và feedback. Exact venue, Original, WFO đại diện và Nautilus giữ cổng owner. |
+| RI/custodian | V11-01 rebind 29 module/47 symbol. V11-16 đo năm cutoff một owner, đủ margin ở ba mẫu và giữ unavailable ở hai mẫu stale. | Original, signed actual cash và 29 signoff theo bảng điều kiện trước/sau CI. Giữ RI-F first look riêng. |
+
+Source và hai vai trò wheel đạt cùng 2.153 ID. Native Event 1.173
+gồm 30 P0. Lượt riêng kiểm 17 closure và hai smoke. Rust workspace đạt
+1.855, 12 ignored. Rustfmt và Clippy strict qua. Restore và rollback
+đạt 14 lệnh. Chạy một worker, Cargo target 1,5 GiB, scratch 2 GiB,
+5 GiB và 10.000 inode dự phòng. Cleanup giữ các wheel, packet, log
+FAIL, fixture, receipt và Cargo target hiện tại. Stage package
+thu hồi 109.973.504 byte. Chỉ
+trình E khi disposition bắt buộc đã đủ và người dùng duyệt exact
+SHA/tree cùng hai workflow.
+[Biên nhận exact candidate](../docs/upgrades/convergence-native-bar-clock-receipt.json) ·
+[Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

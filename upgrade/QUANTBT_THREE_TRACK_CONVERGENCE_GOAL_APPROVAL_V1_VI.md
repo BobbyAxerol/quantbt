@@ -172,6 +172,14 @@ catalog trên archive V2. R05, Original, signed owner, full BAR1M
 và các chứng cứ ngoài fixture vẫn giữ gate theo sổ.
 [Biên nhận checkpoint trước CI](../docs/upgrades/convergence-bar-ingress-owner-receipt.json)
 
+Runtime `312f15e` đặt cùng guard bar-clock tại native intake, append
+và durable validation. Đối chứng wheel cũ tái hiện fill trễ sai và
+bản sửa đọc lại các packet hợp lệ đã ghim. Hai wheel và source
+đạt 2.153 ID mỗi vai trò, Native Event 1.173, Rust 1.855, restore
+14 lệnh. Q121 bổ sung HDA-09 và ATM-04. RI bổ sung V11-01 và cửa
+sổ V11-16 hữu hạn. Cổng owner và phê duyệt E giữ nguyên quyết định.
+[Biên nhận trên artifact](../docs/upgrades/convergence-native-bar-clock-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.

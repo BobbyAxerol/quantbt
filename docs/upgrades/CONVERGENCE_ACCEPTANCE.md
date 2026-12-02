@@ -512,6 +512,58 @@ Cleanup đóng các lượt đúng inventory, giữ fixture, log và exact
 artifact. Lượt package thu hồi 150.966.272 byte quan sát được.
 [Biên nhận exact artifact, restore và owner](convergence-bar-ingress-owner-receipt.json)
 
+### Guard clock V1 ở native admission và checkpoint
+
+**PASS_SCOPED · Native clock.** Trên cặp wheel cũ của lượt 028, bar đóng ở 10,
+sẵn sàng ở 16, đến client ở 17. Lệnh GTC đến ở 12 vẫn khớp 2 lot
+ở 16 từ bar đã đóng. Lượt đối chiếu dùng core cũ và ELF mới
+`94a554741876` xác nhận bốn từ chối
+tại replay trực tiếp, root V2, append V2 và restore packet có
+suffix sai clock. Khi từ chối append, native giữ nguyên state.
+Append hợp lệ tiếp theo và hai packet hợp lệ từ wheel cũ vẫn chạy.
+Đối chứng cùng clock khớp ở 10 và báo client ở 17. Native kiểm lại
+cả suffix đã lưu, giữ codec V1/V2 và descriptor API 0.4.
+[Usage thanh khoản và checkpoint](q121-09/usage.md)
+
+**PASS_SCOPED · Q121.** `ATM-02` đối chiếu đúng node FOK 6 lot
+khi depth 5, giữ NAV 20.000, với 0 fill, 0 reserve và 0 lot tiêu thụ.
+`HDA-09` kiểm hai cutoff 23/25 với residual vật lý cùng 0,5 BASE,
+actor biết 1/0,5, projected 0. Cả hai vẫn có một hedge attempt.
+`ATM-04` giữ đúng matched 2/5, còn 3, hai chân +4/−6 trên modeled
+RFQ và modeled native spread. Posting do cùng native ledger ghi.
+Phạm vi venue thực, phân bổ signed shared sleeve và R05 tiếp tục
+theo sổ.
+
+**PASS_SCOPED · RI.** `V11-01` bind lại 31 thao tác, 40 hàng,
+29 module và 47 symbol. Map nguồn đã ghim core và native ELF mới. `V11-16` có cùng một account mô phỏng theo
+năm cutoff trên hai bộ cài. Vị thế lần lượt là 10, 20, 10, 10, 10.
+Ba mẫu eligible cho IM/MM 200/50, 400/100 và 200/50. Hai mẫu stale
+giữ margin unavailable. 400/100 là cực đại trên các mẫu đủ điều
+kiện. Đã đối chiếu đủ 12 ca Dynamic Grid trên artifact. Lượt đầu
+chưa yêu cầu trường committed risk của stream. Lượt sau dùng
+capability hiện có với cùng lệnh, cash, mark và tuổi mark. Original,
+signed actual và 29 signoff giữ theo hồ sơ authority.
+
+Runtime `312f15e` dùng hai core wheel đã ghim, kiểm 843 member và
+API 0.4 với native rebuild offline. Source và hai wheel đạt cùng
+2.153 ID. Native Event đạt đủ 1.173 ID, gồm 30 P0, thêm 17 closure
+explicit Rust, hai Rust smoke và score/RSS qua cổng local.
+Rustfmt và Clippy strict đạt. Workspace Rust đạt 1.855, 12 ignored.
+Lượt đầu thiếu NumPy và pandas ở embedded CPython. Đã giữ FAIL và
+chạy lại cùng source sau khi ghim đường import từ venv. Cả 14
+lệnh restore/rollback đạt, mỗi vai trò đọc 16 packet Q121 và OMA
+seeded. Rebuilt kiểm slot và legacy root. Cặp `/147` khôi phục
+bốn packet tương thích. Review độc lập xác nhận cả intake và decode.
+Cleanup package thu hồi 109.973.504 byte, giữ exact artifacts, log,
+fixture và Cargo target hiện tại 884.686.848 byte cho build offline.
+[Biên nhận native, owner và cleanup](convergence-native-bar-clock-receipt.json)
+
+Clock của suffix cũ đã có guard. Full BAR1M vẫn cần phiên bản nối
+close, availability, receipt, intraminute path, effective cancel/amend
+và feedback trên một owner. Chốt tác động tại cùng timestamp và kiểm
+ngăn phản hồi sớm từ thay đổi account khi bar chưa tới client. Gate
+exact venue, WFO đại diện và comparator theo hồ sơ OMA.
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
