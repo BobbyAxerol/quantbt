@@ -2098,3 +2098,25 @@ hai luật margin. A144B giữ số lần gọi thực tế ở
 NOT_CAPTURED. Signed readback cùng tài khoản, các
 profile restore khác và chứng nhận CI còn exit riêng.
 [Biên nhận rà độc lập A144B/A145](q121-16/convergence-foreign-debt-independent-review.json)
+
+### A146 · MARKET tại Open và OCO khi hai mức đều chạm
+
+Hai vai trò A090 cho 14 ledger Rust giống nhau. V3 với
+Open 100, Low 99 thoát tại 100. Low 60 thanh lý trước
+lệnh. V4 giữ fill OPEN 100 ở cả hai Low và thanh lý
+đúng OPEN khi giá mở giảm xuống 60. OCO V3 đổi winner
+theo thứ tự nhập. V4 OHLC thắng TP 105 và V4 OLHC
+thắng SL 95, độc lập với thứ tự nhập, phí .082/.078.
+PnL ròng +4,918/−5,078 trên cùng IM. Cảnh báo V2/V3
+nêu rõ thứ tự matcher, V3 nêu thêm ảnh hưởng của
+liquidation trên cả nến. Giữ route chrono khai báo
+clock mở và path cho các yêu cầu này.
+
+Source đạt 23 ca đầu và 19 ca disclosure sau góp ý.
+Cleanup giữ lỗi prelaunch, giữ raw và tháo 528 pyc
+phát sinh trong hai site do chạy Python `-I` thiếu
+`-B`. Đã xác minh lại đủ 863 thành phần có hash trên
+mỗi vai trò, quan sát thu hồi 12.066.816 byte. Receipt
+Original 10.000 nến không có ở đường dẫn được cung cấp.
+Phạm vi fixture 3 nến giữ claim theo từng mô hình.
+[Biên nhận A146](q121-16/convergence-a146-open-oco-causality.json)

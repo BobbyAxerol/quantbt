@@ -1,6 +1,6 @@
 """Bounded public V4 admission controls. Authoring is not an execution receipt.
 
-109 planned successful public calls, unchanged. The historical admission had
+117 planned successful public calls, including eight OCO first-crossing controls. The historical admission had
 25 prelaunch rejection fixtures; current source has 23 after moving Rust static
 and callback admission to pure positive/missing-capability routing witnesses.
 No private-owner execution, native extension, optimizer, compilation, or replay.
@@ -38,7 +38,7 @@ SIDES = ("long", "short")
 ATTEMPT_LIMIT = 192
 PACKET_LIMIT = 1024 * 1024
 TOTAL_LIMIT = 64 * PACKET_LIMIT
-PLANNED_PUBLIC_CALLS = 109
+PLANNED_PUBLIC_CALLS = 117
 
 
 def _restore_proxy(items):
@@ -369,6 +369,34 @@ def test_opening_geometries_static_and_reactive(public, api, path, side, geometr
         assert first.timestamp == frame.index[1]
         assert first.metadata["opening_timestamp_ns"] == int(frame.index.asi8[1]) - 3 * 3600 * 10**9
         assert first.metadata["close_timestamp_ns"] == int(frame.index.asi8[1])
+
+
+@pytest.mark.parametrize("path,winner,price", [("OHLC", "tp", 105), ("OLHC", "sl", 95)])
+@pytest.mark.parametrize("stop_first", [True, False])
+def test_oco_winner_uses_first_crossing(public, api, path, winner, price, stop_first):
+    frame = _frame([(100, 100, 100, 100), (100, 100, 100, 100),
+                    (100, 110, 90, 100)])
+    exits = [
+        _order(api, frame, 1, "sl", "short", kind="STOP_MARKET", trigger_price=95,
+               parent_order_id="entry", activation_policy=api["OrderActivationPolicy"].ON_PARENT_FULL_FILL,
+               reduce_only=True, oco_group_id="protection"),
+        _order(api, frame, 1, "tp", "short", kind="LIMIT", price=105,
+               parent_order_id="entry", activation_policy=api["OrderActivationPolicy"].ON_PARENT_FULL_FILL,
+               reduce_only=True, oco_group_id="protection"),
+    ]
+    if not stop_first:
+        exits.reverse()
+    commands = [_order(api, frame, 1, "entry", "long"), *exits]
+    for result in _matched(public, frame, commands, path=path, fee=.0004):
+        assert _fills(result) == [("entry", 1, 100), (winner, 1, price)]
+        assert result.positions.iloc[-1].to_numpy() == pytest.approx([0])
+        expected_fees = .0004 * (100 + price)
+        assert result.fees.sum() == pytest.approx(expected_fees)
+        assert result.equity.iloc[-1] == pytest.approx(1000 + price - 100 - expected_fees)
+        assert result.fills[-1].metadata["phase"] == "PATH"
+        loser = "sl" if winner == "tp" else "tp"
+        canceled = _journal(result).query("event_name == 'cancel' and order_id == @loser")
+        assert canceled["phase"].tolist() == ["PATH"]
 
 
 @pytest.mark.parametrize("path", PATHS)

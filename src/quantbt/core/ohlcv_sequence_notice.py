@@ -66,9 +66,13 @@ def sequence_assumptions(contract_id, *, path=None):
         return None
     if contract_id in LEGACY:
         basis = 'UNORDERED_BAR_RANGE'
-        summary = ('Unordered OHLCV: same-bar limit entry and TP/SL can reuse pre-entry extremes. '
-                   'Use event_driven_chronological with explicit opening clocks/path; '
-                   'candles alone do not establish observed intrabar order.')
+        summary = 'Unordered OHLCV: same-bar limit entry and TP/SL can reuse pre-entry extremes. '
+        if contract_id != 'event_v1':
+            summary += 'When several OCO legs are touched, matching order can select the winner. '
+        if contract_id == 'event_lifecycle_v3_next_open':
+            summary += 'Full-bar liquidation can preempt a market exit priced at the open. '
+        summary += ('Use event_driven_chronological with explicit opening clocks/path; '
+                    'candles alone do not establish observed intrabar order.')
         limit_entry = True
     elif contract_id == 'dca_ladder_legacy_v1':
         basis = 'CLOSE_ENTRY_UNORDERED_LADDER_RANGE'

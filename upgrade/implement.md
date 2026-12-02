@@ -78101,3 +78101,29 @@ payment tại 36. Ba cleanup xác nhận 72/87/662 hash.
 Review scoped đạt. Cổng ký RI/APF, restore tổng quát,
 auth owner và CI giữ exit theo báo cáo hội tụ.
 [Biên nhận review](../docs/upgrades/q121-16/convergence-foreign-debt-independent-review.json)
+
+#### D · A146 tái hiện thứ tự Open và OCO
+
+Mục tiêu là giữ fill, phí và ledger theo clock thực
+thi đã chọn. Q121 giữ matcher, OMA giữ semantics path,
+RI rà provenance phía đọc. Kiểm trên worktree hội tụ
+`c40ff60`, từ Q121 `95d4679`, RI `3000958` và OMA
+`26aaa56`. Hunk source chỉ ở disclosure của route
+legacy. Chạy fixture tổng hợp trên Python source và
+hai bản cài A090 Rust, cùng ELF. Không rebase các
+worktree nguồn. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-13) ·
+[Hợp đồng clock](../docs/contracts/v1_1_execution_clock.md)
+
+Exit fixture đạt. V3 với Open 100 và Low 99 cho lệnh
+reduce-only thoát ở 100. Low 60 làm V3 thanh lý trước
+khớp. Trên V4, hai path giữ nguyên lệnh thoát 100
+với Low 99/60, còn Open 60 thanh lý ở OPEN. Khi
+hai chân OCO đều chạm, V3 đổi winner theo thứ tự lệnh.
+V4 OHLC chọn TP 105, OLHC chọn SL 95 và hủy chân còn
+lại. Gross +5 / −5, net +4,918 / −5,078. Chọn V4
+với clock Open đã kiểm và path khai báo cho mô phỏng
+chrono. Debt của Q121 giữ giới hạn legacy V3 và dữ liệu
+OHLC thiếu thực tế về thứ tự chạm. Original và claim PnL
+10.000 nến chờ đúng receipt và binding từ owner.
+[Hướng dẫn chọn route](../docs/ohlcv_execution.md)
+[Biên nhận A146](../docs/upgrades/q121-16/convergence-a146-open-oco-causality.json)

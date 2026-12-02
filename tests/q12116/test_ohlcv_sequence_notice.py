@@ -36,7 +36,7 @@ def test_explicit_v4_does_not_emit_legacy_warning(backend):
             execution_contract=ChronologicalOHLCV1((0, 10), 'OHLC'))
 
 
-@pytest.mark.parametrize('contract', ['event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open'])
+@pytest.mark.parametrize('contract', ['event_v1', 'event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open'])
 def test_legacy_notice_cannot_claim_observed_or_joint_sequence(contract):
     from quantbt.core.ohlcv_sequence_notice import sequence_assumptions
     row = sequence_assumptions(contract)
@@ -44,6 +44,9 @@ def test_legacy_notice_cannot_claim_observed_or_joint_sequence(contract):
     assert row['joint_sequence_certified'] is False
     assert row['observed_intrabar_order'] is False
     assert row['individual_fill_ambiguity_is_joint_sequence_proof'] is False
+    assert ('matching order can select the winner' in row['summary']) == (contract != 'event_v1')
+    if contract == 'event_lifecycle_v3_next_open':
+        assert 'Full-bar liquidation can preempt a market exit priced at the open' in row['summary']
 
 
 @pytest.mark.parametrize('path', ['OHLC', 'OLHC'])
