@@ -2,6 +2,7 @@
 use super::super::stream::tests::*;
 use super::*;
 use crate::orders::execution_v1::*;
+use crate::orders::liquidity_v1::{LiquidityBookEventV1, LiquidityEventKindV1};
 use quantbt_domain::ids::{AccountId, CurrencyId};
 const OWNER_SCHEMA: &str = "test.financial.owner.v2";
 const CALLER_SCHEMA: &str = "test.financial.caller.v2";
@@ -38,6 +39,87 @@ fn restore(
     target
         .restore_financial_stream_checkpoint_v2(root, packet, OWNER_SCHEMA, CALLER_SCHEMA)
         .unwrap()
+}
+
+fn close_bar(sequence: u64, open_at: i64, close_at: i64, received_at: i64) -> CarryEventV1 {
+    let mut row = event(
+        18 + sequence,
+        close_at,
+        CarryActionV1::Order(OrderActionV1::Liquidity(LiquidityBookEventV1 {
+            symbol: 0,
+            epoch: 1,
+            sequence,
+            previous_sequence: (sequence > 1).then_some(sequence - 1),
+            kind: LiquidityEventKindV1::Bar {
+                price_ticks: 100,
+                volume_lots: 7,
+                open_at,
+            },
+            levels: vec![],
+        })),
+    );
+    row.received_at = received_at;
+    row
+}
+
+#[test]
+fn native_bar_clock_rejects_delayed_source_on_root_and_append() {
+    let root = close_bar(1, 4, 10, 14);
+    let valid = close_bar(2, 10, 20, 25);
+    let mut delayed = valid.clone();
+    delayed.available_at = 21;
+    let refused = FinancialErrorV1::InvalidInput("UNSUPPORTED_BAR_CLOSE_AVAILABILITY");
+    assert_eq!(
+        CarrySessionV1::new(request(vec![], 30), bundle(vec![delayed.clone()])).err(),
+        Some(refused.clone())
+    );
+
+    let (mut session, mut stream) = start(vec![root.clone()], vec![]);
+    assert_eq!(
+        session
+            .append_financial_inputs_v2(
+                &mut stream,
+                request(vec![], 30),
+                bundle(vec![root.clone(), delayed]),
+                &[],
+                0,
+            )
+            .err(),
+        Some(refused)
+    );
+    assert_eq!(stream.generation(), 0);
+    assert!(!session.economic.contains_key(&valid.event_id));
+    let id = valid.event_id;
+    let receipt = session
+        .append_financial_inputs_v2(
+            &mut stream,
+            request(vec![], 30),
+            bundle(vec![root, valid]),
+            &[],
+            0,
+        )
+        .unwrap();
+    assert_eq!((receipt.generation, receipt.carry_events), (1, 1));
+    assert_eq!(session.economic[&id].received_at, 25);
+}
+
+#[test]
+fn durable_validation_uses_retained_bar_source_clocks() {
+    let valid = close_bar(1, 10, 20, 25);
+    let mut session =
+        CarrySessionV1::new(request(vec![], 30), bundle(vec![valid.clone()])).unwrap();
+    session.validate_durable_state().unwrap();
+    session
+        .economic
+        .get_mut(&valid.event_id)
+        .unwrap()
+        .available_at = 21;
+    assert_eq!(
+        session.validate_durable_state(),
+        Err(FinancialErrorV1::InvalidInput(
+            "UNSUPPORTED_BAR_CLOSE_AVAILABILITY"
+        ))
+    );
 }
 
 #[test]

@@ -1,6 +1,7 @@
 //! Pure native input preparation shared by initial and incremental admission.
 //! No account, cash, matching, funding or clock dispatch is constructed here.
 use super::types::*;
+use crate::orders::{execution_v1::OrderActionV1, liquidity_v1::LiquidityEventKindV1};
 use crate::{account::native_currency::*, session::causal_clock::*};
 use quantbt_domain::ids::{InstrumentId, TimestampNs};
 use std::collections::{BTreeMap, BTreeSet};
@@ -17,6 +18,21 @@ pub(super) struct PreparedCarryInputsV1 {
     pub fx_invalidation_enabled: bool,
     pub work_order_contract: bool,
     pub work_bar_controller_contract: bool,
+}
+
+pub(super) fn validate_liquidity_clock(event: &CarryEventV1) -> FinancialResult<()> {
+    if event.economic_at != event.available_at
+        && matches!(
+            &event.action,
+            CarryActionV1::Order(OrderActionV1::Liquidity(row))
+                if matches!(row.kind, LiquidityEventKindV1::Bar { .. })
+        )
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "UNSUPPORTED_BAR_CLOSE_AVAILABILITY",
+        ));
+    }
+    Ok(())
 }
 
 pub(super) fn prepare_carry_inputs_v1(
@@ -115,6 +131,7 @@ pub(super) fn prepare_carry_inputs_v1(
         });
     }
     for event in bundle.events {
+        validate_liquidity_clock(&event)?;
         if let CarryActionV1::FxInvalidation { asset, .. } = event.action
             && (asset.0 as usize >= request.plan.currencies.len()
                 || asset == request.valuation.reporting_currency

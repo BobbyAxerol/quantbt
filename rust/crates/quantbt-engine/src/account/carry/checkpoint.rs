@@ -324,6 +324,10 @@ impl CarrySessionV1 {
             return Err(invalid());
         }
         self.clock.validate_checkpoint().map_err(|_| invalid())?;
+        // Retained source events include any liquidity suffix admitted by the old owner.
+        for event in self.economic.values() {
+            super::inputs::validate_liquidity_clock(event)?;
+        }
         self.account.validate_durable_checkpoint()?;
         self.validate_imported_product_receipt_checkpoint()?;
         if let Some(history) = &self.observations {
