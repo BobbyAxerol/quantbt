@@ -1,0 +1,103 @@
+{
+  "schema": "quantbt.convergence.ci-ref-readback.v1",
+  "status": "REMOTE_REF_READ_ONLY_DEFAULT_WORKFLOWS_PRESENT",
+  "date_utc": "2026-12-02",
+  "repository": "BobbyAxerol/quantbt",
+  "checkout": "b42f628e9968df8164b010d72f199a469387ad06",
+  "tree": "c16c145ed9da751bb3931d709afbf496f22d698b",
+  "remote_read": {
+    "transport": "git ls-remote --symref over configured SSH origin",
+    "first_attempt": "SANDBOX_DNS_FAILURE",
+    "retry": "EXIT_0_READ_ONLY",
+    "default": "refs/heads/main",
+    "default_commit": "d0e6bf8b0290993fcdd0ab1ef2e4c7aa003457a8",
+    "dev_commit": "a4431380ba149809d16e29bfc78ece0707d5a137",
+    "integration_ref_returned": false
+  },
+  "source_workflows": {
+    ".github/workflows/ci.yml": {
+      "refs/heads/main": {
+        "sha256": "88eb96838bb9d42785ae9426d79f0247ea8ab41f8618ea2e924041b545fcf584",
+        "name": "CI",
+        "dispatch_registered": true,
+        "inputs": [],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      },
+      "refs/heads/dev": {
+        "sha256": "88eb96838bb9d42785ae9426d79f0247ea8ab41f8618ea2e924041b545fcf584",
+        "name": "CI",
+        "dispatch_registered": true,
+        "inputs": [],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      },
+      "integration/q121-ri-oma-convergence": {
+        "sha256": "d21de8bc768617a7958e10a166dbd4ded970a3197b0ca73ef83851cc951f7270",
+        "name": "CI",
+        "dispatch_registered": true,
+        "inputs": [
+          "expected_commit",
+          "expected_tree"
+        ],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      }
+    },
+    ".github/workflows/native.yml": {
+      "refs/heads/main": {
+        "sha256": "39d72b18389485515338ec82a425d8e0385821c89f0cd2fde36f4f3ec9dae24b",
+        "name": "Native Event API 0.4 Gate",
+        "dispatch_registered": true,
+        "inputs": [],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      },
+      "refs/heads/dev": {
+        "sha256": "39d72b18389485515338ec82a425d8e0385821c89f0cd2fde36f4f3ec9dae24b",
+        "name": "Native Event API 0.4 Gate",
+        "dispatch_registered": true,
+        "inputs": [],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      },
+      "integration/q121-ri-oma-convergence": {
+        "sha256": "78549a1d9cc8bf0c1ed08cfeffdb45662c025c4bf80af1f34a263ba870153a82",
+        "name": "Native Event API 0.4 Gate",
+        "dispatch_registered": true,
+        "inputs": [
+          "expected_commit",
+          "expected_tree"
+        ],
+        "python_versions": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
+      }
+    }
+  },
+  "previous_a117": {
+    "path": "docs/upgrades/convergence-ci-dispatch-pin-receipt.json",
+    "sha256": "e973379080b5c6651d8efa7e59c147b75394e944c7d952a50f9c57e407f07901"
+  },
+  "hosted_ci": {
+    "dispatches": 0,
+    "remaining": "After owner and exact E approval, verify current refs, workflow availability and exact checkout with hosted metadata and all six artifacts."
+  }
+}

@@ -1904,3 +1904,19 @@ và 19 follow-up. Cổng đầy đủ ACC-09/12, so sánh
 portal/score, profile OOM và R07 soak vẫn theo scope
 đã đăng ký. R05 giữ INCONCLUSIVE_BENCHMARK.
 [Đối chiếu bốn field](q121-16/convergence-a127-a135-field-attachments.json)
+
+### E · Đọc default ref và định danh workflow trước khi trình duyệt
+
+Origin xác nhận default là main ở d0e6bf8 và dev ở
+a443138. Tại lần đọc, ref hội tụ chưa xuất hiện trên
+origin. Hai file workflow có workflow_dispatch trên
+default. Bản trên nhánh hội tụ có hai input bắt buộc
+expected_commit và expected_tree, khớp byte với A117.
+Cả hai workflow giữ CPython 3.11, 3.12 và 3.13.
+
+GitHub yêu cầu file workflow hiện diện trên default và
+cho chọn ref để chạy thủ công. Gói E vẫn cần xác nhận
+hai workflow hoạt động trên đúng ref sẽ duyệt, rồi giữ
+metadata và checkout receipt của sáu job. Lượt này chỉ
+đọc ref qua Git. Hosted CI có 0 lượt dispatch.
+[Biên nhận ref](convergence-ci-ref-readback.json) · [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) · [Tham số dispatch](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)

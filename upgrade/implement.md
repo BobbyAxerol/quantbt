@@ -77966,3 +77966,13 @@ R121-16/ACC-08 chia sẻ một roster tài nguyên A132
 hữu hạn, gồm lỗi commit và bảo toàn prefix.
 Giữ census gốc và các exit đầy đủ ACC-09/12, R05/R07.
 [Đối chiếu bốn field](../docs/upgrades/q121-16/convergence-a127-a135-field-attachments.json)
+
+#### E · Đọc origin và kiểm workflow đăng ký trước CI
+
+Git origin trả default main d0e6bf8 và dev a443138,
+chưa trả ref hội tụ. CI và Native Event API 0.4 Gate
+đều có workflow_dispatch trên default. Hai YAML của
+nhánh hội tụ khớp hash A117, có input commit/tree và
+giữ CPython 3.11–3.13. Cổng E vẫn chờ exit A–D và
+duyệt exact pin. Hosted dispatch giữ 0 lượt.
+[Biên nhận đọc ref](../docs/upgrades/convergence-ci-ref-readback.json)
