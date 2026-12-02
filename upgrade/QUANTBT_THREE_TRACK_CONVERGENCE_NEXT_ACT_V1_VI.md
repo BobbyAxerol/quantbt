@@ -236,6 +236,94 @@ trên nhánh hội tụ. [Scope A158](../docs/upgrades/convergence-a158-owner-sc
 | **OMA scoped review** | Reviewer độc lập xác minh hai lần 282 tệp và chốt thành phần review SDK-01/14/16 trong scope mô phỏng B4. A161 đạt quay lui A151→A090 cho hai checkpoint của một profile sealed feedback, giữ clock 18, ba fill, NAV 20.000 và từ chối sai policy. Fixed-fact và các profile khác giữ bằng chứng quay lui theo đúng tuple của chúng. [Review độc lập OMA](../docs/upgrades/oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md) · [Biên nhận A161](../docs/upgrades/oma/convergence-a161-sealed-feedback-rollback.json) |
 | **Cổng checkout** | A159 chạy logic Bash hiện có ở local. Đúng commit/event SHA/tree được nhận và bốn đầu vào sai bị từ chối. Hai workflow dùng cùng cổng và matrix Python 3.11–3.13. Gate E giữ điều kiện A–D và duyệt exact SHA/tree của ứng viên cuối. [Biên nhận A159](../docs/upgrades/convergence-a159-offline-checkout-guard.json) |
 
+### B6 · Gói duyệt một lần cho toàn bộ phần còn lại trước CI
+
+**Chờ duyệt. Goal đề xuất `q121-ri-oma-pre-ci-a-d`.** Hoàn tất
+mọi exit A–D áp dụng cho phạm vi đã chốt ở B4. Sửa gap thuộc
+scope, chạy lại phần chịu ảnh hưởng, chốt hồ sơ có thẩm quyền và
+nộp đúng một gói duyệt E khi ứng viên đủ điều kiện. B6 tiếp nối
+checklist A–D hiện hành và dừng trước CI hosted.
+[Checklist A–D và Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md) ·
+[Unified plan](implement.md#d--gói-b6--goal-nghiệm-thu-còn-lại-trước-ci)
+
+**Nền thực thi.** Worktree `upgrade/local/q121-ri-oma-convergence`,
+nhánh `integration/q121-ri-oma-convergence`. Checkpoint kỹ thuật
+`1ecd2306d45c3114c5a3124108d3d93696461309`, tree
+`249f6e2f01e8b39fe744580acccddbd09c14c3c7`. Dùng runtime
+core A151 `06aa0eb` và ELF A090 theo biên nhận. Ghim cả wheel
+direct, sdist và wheel dựng lại. Kiểm delta thực tế từ checkpoint tới
+lúc bắt đầu và tới ứng viên cuối. Giữ refs bàn giao Q121 `95d4679`,
+OMA `26aaa56`, RI `3000958`. Mỗi thay đổi chung ghi rõ file,
+symbol, hợp đồng và owner. Thứ tự ghép Q121 → OMA → RI/APF.
+[Artifact A151](../docs/upgrades/q121-16/convergence-a150-a151-v3-retirement.json) ·
+[Biên nhận B5](#b5--hồ-sơ-original-review-độc-lập-và-kiểm-cổng-trước-ci) ·
+[Quy tắc phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+
+**Scope đã chốt.** Q121 giữ R05 `INCONCLUSIVE_BENCHMARK`,
+loại claim tốc độ, same-work và chứng nhận hiệu năng Mode 1.
+OMA giữ fixed facts, feedback/continuation và các profile mô phỏng
+đã ghim, loại C1.1 và full BAR1M. RI V11-01 áp dụng readback
+hẹp theo A096/A155, active migration theo V11-31 khi có claim.
+Original chưa có authority giữ giới hạn đã ghi. Mỗi yêu cầu ngoài
+scope vẫn giữ trạng thái và điều kiện mở lại trong sổ tương ứng.
+[Quyết định B4](#b4--quyết-định-phạm-vi-theo-chỉ-thị-maintainer) ·
+[Biên nhận A158](../docs/upgrades/convergence-a158-owner-scope-dispositions.json)
+
+| Lượt | Việc được duyệt và exit trước CI |
+| --- | --- |
+| **A–B · Khóa sổ áp dụng** | Đối chiếu register 310 Q121, 216 RI, 188 OMA và năm handoff manifest. Ghi từng điều kiện bắt buộc, claim theo profile đang áp dụng, chứng cứ kế thừa theo dependency, phép thử còn thiếu và điều kiện chỉ chờ E. Đối chiếu 19 follow-up Q121, 29 signoff RI, 32 COR/SDK và 23 ID theo 10 nhóm OMA. Exit là danh sách còn phải chạy hoặc cần owner theo ID và exact tuple. [Sổ chung](../docs/upgrades/convergence-owner-evidence-join.json) · [Năm manifest Q121](../docs/upgrades/q121-16/five_manifest_reconciliation.json) |
+| **Q121 · 16.7 P0–P2** | Dùng A151/A153 cho clock V4, A156 cho callback và BAR close, A160B cho hai paid-expiry checkpoint `/148`. Đối chiếu phần partial/TP, admission, margin, hedge, FX và settlement còn áp dụng theo đúng profile và oracle đã ghim. Chạy delta thiếu chứng cứ. Exit gồm lệnh/fill/reserve/fee/cash theo clock, từ chối trước mutation, cùng cold/rollback ở nơi có claim. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) · [Handoff Q121](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md#cổng-còn-mở-và-phép-thử-chốt) · [A160B](../docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json) |
+| **Q121 · 16.7 P3 và 16.8 W01–W06** | Gắn named witness ACC-01/09/12 vào literal oracle, package/ABI, ví dụ có thể chạy, issue #68–#72/#30/#41, ma trận rollback và review. ACC-12 giữ riêng conformance, observed integration và calibration. R04 cần ledger shadow gốc cho RNG/144 slot hoặc disposition đúng scope giữ `UNKNOWN`. R06 giữ giới hạn A143C cho Mode 4 và chứng minh direct parity nếu claim còn áp dụng. R07 dùng đúng RC01–12, retention/reset/lifetime và envelope đã đăng ký, có FAIL/branch OOM riêng khi áp dụng. Signed shared-sleeve/netting, observed và calibration nhận hồ sơ của owner tương ứng khi claim yêu cầu. Exit là từng clause áp dụng đạt hoặc có disposition phù hợp guide. [Sổ Q121 và residuals](../docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md#các-hàng-167168-còn-áp-dụng) · [R07](../docs/upgrades/q121-16/convergence-r07-resource-dispositions.json) |
+| **OMA · Quay lui fixed-fact và review** | Giữ A161 cho sealed feedback. Dùng fixture đã chạy ở A152 trong `test_oma_sdk_population.py` để niêm phong packet A151 có request chain, clock, profile, schema, caller state và hash, rồi thử restore bằng A090 trong tiến trình riêng. Ca minute-mark giữ NAV `100,120,108,90,110,110`, drawdown 25% và peak sớm. Ca late-mark giữ `1000,None,990`, grid và typed refusal của policy sai khi áp dụng. Exit là kết quả restore/caller-state/provenance khớp oracle. Nếu predecessor từ chối, giữ nguyên lỗi và xác minh đường phục hồi bằng packet predecessor đã ghim cho đúng profile khi có. Review độc lập ghi profile có rollback và giới hạn còn lại. [Fixture A152](../tests/q12116/test_oma_sdk_population.py) · [Review/A161](../docs/upgrades/oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md#a161--sealed-feedback-rollback) · [Guide OMA §19.4–19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) |
+| **RI · INT-02 / Step 58 #02** | Tiếp nhận bốn dòng A01/A04/A06/Regime Lab song song với local. Mỗi dòng nhận manifest/path/hash và grant có hiệu lực, hoặc quyết định có chữ ký đúng path từ custodian. Kiểm authority trước I/O. Đối chiếu A01 phí 0,8 trên fill notional 2.000 ở 4 bps, A04 corrective exit và receipt clocks, A06 cùng nguồn direct/prepared về resolution/funding/sizing, và Regime Lab theo digest đã đăng ký. RI-01/02 và Q121 ghi từng quyết định được guide chấp nhận. Exit cần đủ bốn dòng hợp lệ. [Hồ sơ điền một lần](../docs/upgrades/ri/convergence-int02-source-intake.json) · [Guide RI §13.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion) |
+| **RI · Các cổng A–D còn áp dụng** | Giữ adoption V11-01 và kết quả 9/9 mỗi wheel. Đối chiếu 29 hàng theo claim, gồm ALC-05/V11-16, signed cash cùng account/currency/quantum và FX vintage, census membership, grant/cutoff archive và Quick/Research/Forward/APF theo scope. Dùng A129/A136/A137/A139 và các receipt Original đủ quyền khi khớp. Giữ RI-F zero looks. Các phần phụ thuộc E của #01/11/12/19/27/28/29 vẫn chờ run. Exit là từng yêu cầu A–D bắt buộc đã đạt hoặc có disposition đúng guide và owner. [Step 58 và hồ sơ owner](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| **C–D · Joint route và kiểm ứng viên cuối** | Đối chiếu chuỗi intent → admission → fill/fees/debt → ledger → receipt → RI/APF readback theo cùng provenance. Dùng lại các fixture đã ghim khi route/clock/dependency khớp. Rerun phần chịu ảnh hưởng trên source và đúng core/native, gồm đối chứng authority/capability, receipt muộn, duplicate, membership, checkpoint và rollback trong phạm vi có claim. So A155/A156, A160B/A161 và signed cash/FX theo nguồn tương ứng. Giữ V3 historical roster và cổng V4/V2 hiện hành. Chốt artifact, ABI, import origin, raw log, residuals và review độc lập trên ứng viên cuối. [Báo cáo hội tụ](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md) · [A159 checkout guard](../docs/upgrades/convergence-a159-offline-checkout-guard.json) · [Roster V3](../tests/v3_history_roster.json) |
+
+**Được duyệt trong B6.** Tái dùng tối đa ba agent Q121, OMA và RI
+để rà độc lập, ghép evidence và xử lý nguồn hỏi đáp. Một đầu mối cập
+nhật unified plan, chạy một runtime/build worker hoặc một Cargo job
+tại một thời điểm. Được sửa lỗi thuộc hợp đồng hiện hành, retry đúng
+fixture, cập nhật hồ sơ, chạy lại affected tests, cleanup và commit local.
+Giữ artifact hiện có khi input seal khớp. Nếu package input thực sự đổi,
+chỉ chuyển tiếp với artifact offline đã kiểm đủ scope và budget. CI hosted,
+push, PR, merge, release, publish, dữ liệu/quyền mới, RI-F first look,
+profile/model mới, replay hoặc optimizer ngoài envelope giữ quyết định
+riêng. Quyền đọc Original đi theo grant của từng nguồn.
+[Quy tắc workspace](../AGENTS.md)
+
+**Budget đề nghị.** Tối đa 6 giờ tiến trình cộng dồn, 30 phút mỗi
+lượt runtime, 2 GiB peak RSS, 160 MiB scratch đồng thời và 24 MiB
+evidence tăng thêm cả gói. Lượt fixed-fact OMA đầu tối đa 120 giây,
+512 MiB RSS, 128 MiB scratch, 2 MiB retained trong ngân sách chung.
+Luôn giữ 5 GiB và 10.000 inode dự phòng. Đo lại bytes/inode trước
+mỗi lượt và kiểm forecast scratch cộng retained trên đĩa hiện hành.
+Cài từng role và thu hồi scratch đã ghi khi cần. Giữ source, exact
+wheel/sdist/ELF, logs, raw, FAIL, grant refs và cache offline. Mỗi
+lượt ghi cleanup inventory, kiểm PID/FD/maps, rehash trước/sau và
+báo dung lượng thực. Hiện checkpoint có khoảng 203 MiB trên mức
+dự phòng trước chi phí mới. Dùng lại bằng chứng và tiếp tục phần
+độc lập nếu một workload vượt ngân sách.
+[Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Exit Goal.** Mọi điều kiện A–D áp dụng trước CI đều có kết quả
+đạt hoặc disposition do đúng owner chấp thuận theo guide. Báo cáo
+mỗi hàng ghi ID, route, clock, owner, trạng thái, exact source/artifact,
+evidence, FAIL/skip, debt, giới hạn claim, cleanup và điều kiện mở lại.
+Nếu #02 hoặc đầu vào bắt buộc khác chưa tới, đưa rõ phần thiếu vào
+journal và tiếp tục các mục độc lập. Khi đủ, xuất một gói duyệt E gồm
+exact commit/tree của ứng viên, artifact/rollback, danh sách ca thực
+chạy, các signoff còn chờ CI, hai workflow và đủ matrix CPython
+3.11–3.13. Trình riêng gói đó trước khi dispatch.
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+**Nội dung duyệt một lần**
+
+> Tôi duyệt toàn bộ B6 và tạo Goal `q121-ri-oma-pre-ci-a-d`.
+> Thực hiện A–D trong phạm vi B4, theo ngưỡng B6. Tự sửa và chạy
+> lại các gap thuộc phạm vi, nhận hồ sơ đúng thẩm quyền, nghiệm thu,
+> cleanup và commit local. Hoàn tất Goal khi đủ hồ sơ để trình một
+> gói duyệt riêng cho CI trên đúng ứng viên.
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

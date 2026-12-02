@@ -78406,3 +78406,25 @@ RSS, 2 MiB giữ thêm, zero scratch và zero path dọn.
 Gate E chờ A–D và phê duyệt exact checkout. Kết quả CI
 và release chưa có.
 [Biên nhận A159](../docs/upgrades/convergence-a159-offline-checkout-guard.json)
+
+
+#### D · Gói B6 · Goal nghiệm thu còn lại trước CI
+
+**Đề nghị duyệt.** Goal `q121-ri-oma-pre-ci-a-d` hoàn tất
+các exit A–D áp dụng trên nhánh hội tụ, từ checkpoint
+`1ecd230` / tree `249f6e2` và A151/A090. Giữ phạm vi
+B4 và kế thừa biên nhận A159–A161 đúng tuple. Q121 ghép
+các clause còn áp dụng 16.7–16.8/ACC-12. OMA kiểm
+quay lui fixed-fact trên fixture A152 và review exact
+scope. RI chốt hồ sơ #02 từng nguồn và các yêu cầu A–D
+trong Step 58. Các owner rà song song, một worker chạy
+artifact và tests lần lượt. Chỉ rerun phần thiếu hoặc
+chịu ảnh hưởng. [Gói duyệt B6 và budget](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b6--gói-duyệt-một-lần-cho-toàn-bộ-phần-còn-lại-trước-ci)
+
+Exit gồm exact checkout, artifact/ABI, roster và evidence
+áp dụng, từng owner disposition, rollback, cleanup và
+gói E riêng. Hàng chưa có dữ liệu hay quyền giữ blocker,
+oracle, owner và điều kiện mở lại. Phần cần CI ở Step 58
+giữ trạng thái chờ. Chặng này trình duyệt thôi, các lượt
+thực thi theo quyền của B6 sau khi duyệt.
+[Checklist A–D và Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)
