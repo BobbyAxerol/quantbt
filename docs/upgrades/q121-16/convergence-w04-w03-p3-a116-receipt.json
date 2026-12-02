@@ -1,0 +1,72 @@
+{
+  "schema": "quantbt.q121.convergence.w04-w03-p3-installed.v1",
+  "status": "PASS_SCOPED_A090_W04_W03_P3",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "checkout": "3fb657f560fa56a6325705b92d2c3de894b3ff81",
+  "harness": {
+    "path": ".maturin/convergence-acceptance/attempt-116/stage.pyz",
+    "sha256": "242a24f85cc140f3dceaa7face3ef9f0800f5dedcf72f2d1a23cda346ac5441f",
+    "bytes": 4850
+  },
+  "prior_applicability": {
+    "path": "docs/upgrades/q121-16/convergence-w04-w03-p3-final-applicability.json",
+    "sha256": "09fca8e88f911d3724beb2c3fa11a95fc12e2abcb318f6e0df2f6a7050f49557",
+    "bytes": 26022
+  },
+  "archive": {
+    "path": ".maturin/convergence-acceptance/attempt-116/raw-evidence.tar.xz",
+    "sha256": "1681f64f039033e6852dcfb771c4572a5230930665b5b6f796e77167332ac4b0",
+    "bytes": 17116
+  },
+  "archive_inventory": {
+    "member": "raw-sha256.json",
+    "files": 65
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-116/cleanup.json",
+    "sha256": "6d45aa445ef934f7546dc8e1411d90cc5e77396eda29c533e647318011e9cad0",
+    "bytes": 819
+  },
+  "roles": {
+    "direct": {
+      "W04_passed": 105,
+      "W03_P3_passed": 10,
+      "exit": 0,
+      "wall_seconds": 63.862501902040094,
+      "peak_aggregate_rss_bytes": 460926976,
+      "raw_members": {
+        "run/direct/junit.xml": "a85ca38fa722a91357ecb2bebdb9960b3cdfc7765d95407540bbb97793959912",
+        "run/commands/direct/command.log": "d18ae30696486debb1ebe21757b1905fcd6ee08a3a49bb36eff29320b62112c3",
+        "run/commands/direct/command.time": "035b466db8ed21913f7b22ca39dd08f58d38e21b4aacea280de70505c1205e77"
+      }
+    },
+    "rebuilt": {
+      "W04_passed": 105,
+      "W03_P3_passed": 10,
+      "exit": 0,
+      "wall_seconds": 62.53451745817438,
+      "peak_aggregate_rss_bytes": 459776000,
+      "raw_members": {
+        "run/rebuilt/junit.xml": "d005d9944415d448f3d34db222e1a39138e7e61da938760e1c57dcecee1d8946",
+        "run/commands/rebuilt/command.log": "9988bfe180f2d9b1c5fd0552ceebd228eb27fd3a5b73abde9af3cc8ee3a5e7d7",
+        "run/commands/rebuilt/command.time": "03f4047d5fd02fd01c15efbe6e61f310cceb8c718793abb729c72f45a4558cf0"
+      }
+    }
+  },
+  "elapsed_seconds": 127.27005898812786,
+  "retained": {
+    "before_run_bytes": 536829952,
+    "after_cleanup_bytes": 536866816,
+    "cap_bytes": 536870912
+  },
+  "remaining": [
+    "W04 retained modeled issue witness limits and registered owner blockers.",
+    "W03/P3 retained named variants, independent resource and Optuna scopes are separate.",
+    "Global ACC-09/12 and R05 remain open in the unified plan."
+  ],
+  "new_builds": 0,
+  "new_external_data_reads": 0,
+  "ci_dispatches": 0
+}

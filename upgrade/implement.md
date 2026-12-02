@@ -77312,3 +77312,21 @@ cutoff tổng hợp. Signed cash, membership, cutoff và quyết
 không có scratch, runtime, Original hay first look. 29
 signoff RI và 23 dòng OMA giữ nguyên disposition.
 [Biên nhận RI/OMA](../docs/upgrades/convergence-ri-oma-technical-attachments.json)
+
+#### D · A116 W04 và W03/P3 trên hai wheel A090
+
+Exit đạt cho 105 ca tám issue và 10 ca Carry/APF/U08 trên
+từng vai trò. Khớp cả 115 ID theo tham số trong JUnit tiền
+nhiệm. Hai tiến trình import đúng core và ELF A090. Scope
+giữ các route tổng hợp đã đăng ký; hồ sơ owner của issue
+và ACC-09/12, R05 theo gate tương ứng.
+
+Một worker, 127,27 giây, đỉnh RSS theo cây tiến trình
+460.926.976 byte, scratch đỉnh 7.471.104 byte, 5 GiB dự
+phòng. Chọn lưu lossless XZ theo dự báo từ artifact tiền
+nhiệm, giữ đủ log, JUnit, kết quả fixture và admission.
+Cleanup kiểm 65 hash, 36 pin và 167 tiến trình. Thu hồi
+7.475.200 byte quan sát được, 228 inode. Giữ 536.866.816
+byte trong trần 512 MiB, dư 4.096 byte.
+[Guide Q121 Phase 16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
+[Biên nhận A116](../docs/upgrades/q121-16/convergence-w04-w03-p3-a116-receipt.json)
