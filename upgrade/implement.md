@@ -77683,3 +77683,21 @@ trần 832 MiB khi cần nhận bản public. Còn kiểm RECORD,
 deps, runtime, runner IOC và review. Lượt này chỉ đọc
 metadata, không tải wheel hay chạy comparator.
 [Gói comparator C2](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c2--nautilus-src-07-và-val-02)
+
+#### D · A124 LEG-07 graph redemption và chốt lượt local
+
+Trước payment giữ 200.000 quote count ở receivable.
+Sau payment và trước receipt, cash có effect 30 nhưng
+leg 4 giữ chưa gửi. Ca đầy đủ gửi tại 35, khớp tại 40.
+Đổi riêng resource currency trả lỗi explicit, giữ cash
+đã trả, zero command/fill và CARRY_INCOMPLETE với NAV null.
+Hai vai trò đạt bốn ca cùng roster.
+
+Một worker, 8,54 giây, đỉnh RSS theo cây 204.070.912
+byte. Cleanup kiểm 91 tệp raw và 173 tiến trình, thu hồi
+536.576 byte cùng 107 inode. Tổng giữ 542.380.032 byte.
+Gói local A118–A124 đạt 60 mục kiểm mỗi wheel. Các điều
+kiện Q121/RI/OMA về dữ liệu, hợp đồng, owner và hiệu năng
+giữ exit riêng. E chỉ nhận exact pin sau khi đạt tiền CI.
+[Biên nhận A124](../docs/upgrades/q121-16/convergence-a124-leg07-installed.json) ·
+[Tổng hợp trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#trạng-thái-nghiệm-thu-trước-ci)

@@ -70,6 +70,13 @@ snapshot C02 sau khi bỏ tham chiếu owner. Giữ lượt lỗi
 kiểm origin A121 trước mở account cùng receipt cleanup.
 [Biên nhận A121/A121B](../docs/upgrades/oma/convergence-a121-atm10-installed.json)
 
+A122B, A123 và A124 bổ sung guard archive/lịch WFO,
+cache/risk/callback và graph LEG-07 trên cả hai vai trò.
+Giữ lỗi đối chứng source-only A122 và fix origin ở A122B.
+Lượt local A118–A124 ghi 60 mục kiểm mỗi wheel. Kết quả
+hiện hành có cả archive, cleanup và phần owner còn mở.
+[Tổng hợp trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#trạng-thái-nghiệm-thu-trước-ci)
+
 ## B · Hồ sơ owner cần bàn giao
 
 | Hàng | Đầu vào và phép kiểm chốt |

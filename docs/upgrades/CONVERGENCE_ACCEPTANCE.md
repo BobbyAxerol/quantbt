@@ -17,6 +17,30 @@ hưởng theo phê duyệt của maintainer. CI chung là bước sau nghiệm t
 [Bàn giao RI](ri/RI_CONVERGENCE_HANDOFF.md) ·
 [Rà soát OMA](oma/oma-12-report.md#three-branch-integration-and-release-readiness)
 
+## Trạng thái nghiệm thu trước CI
+
+Ba handoff đã nằm trong ancestry của nhánh hội tụ local.
+Runtime A090 `74afa05` có 2.264 ID đạt ở mỗi vai trò source,
+direct và sdist-built, 1.858 Rust đạt, 12 ignored, cùng
+restore/rollback theo roster đã ghim. Lượt local tiếp theo
+bổ sung 60 mục kiểm theo roster trên mỗi wheel CPython 3.12.
+Hai lượt harness lỗi A121 và A122 có archive và cleanup
+riêng. A121B và A122B chạy lại sau khi sửa kiểm origin.
+Kết quả mới giữ cùng runtime A090.
+[Nghiệm thu A090](#khép-a069-trên-74afa05-theo-phạm-vi-modeled-bar) ·
+[Lượt local A118–A124](#a118--phần-còn-thiếu-của-leg-05-và-leg-09-đã-qua-hai-wheel)
+
+| Phần còn mở | Hồ sơ hoặc triển khai cần chốt |
+| --- | --- |
+| Q121 16.7–16.8 | ACC-09/12, phạm vi R04/R07 còn thiếu, R05 cùng workload và actual-work counters, shared ledger attribution. |
+| RI 12 track | 29 signoff, gồm phần phụ thuộc run của bảy signoff. Cần scope adoption, Original A01/A04/A06, same-capital slot pair, grid/account trace, signed cash/FX và nguồn được cấp quyền. RI-10 production giữ `PLAN_ONLY`. RI-F vẫn zero looks. |
+| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. Gói C1.1 đã khóa thiết kế cell đầu. |
+| CI và release | Trình SHA/tree và hai workflow khi đạt tiền CI. Hosted CI đang ở 0 lượt. Báo cáo trên đúng SHA, sáu job và archive trước quyết định chứng nhận release. |
+
+[Danh sách theo owner](#quyết-định-của-owner-trước-ci) ·
+[Gói C1.1/C2 và đầu vào](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md) ·
+[Cổng E](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
 ## Trình tự và điều kiện chốt
 
 1. **Ghim và ghép source.** Q121 trước, tiếp nhận handoff RI rồi OMA.
@@ -1320,6 +1344,23 @@ Lượt 8,59 giây, đỉnh RSS theo cây 205.172.736 byte.
 Cleanup kiểm 13 tệp, rà 176 tiến trình và thu hồi
 106.496 byte. Đo soak và retention dài theo sổ R07.
 [Biên nhận A123](q121-16/convergence-a123-risk-callback.json)
+
+### A124 · LEG-07 qua graph redemption bốn leg
+
+Ở cutoff 20, 200.000 quote count nằm trong receivable.
+Ở cutoff 32, cash đã ghi nhưng actor còn chờ report.
+Cả hai cutoff giữ leg 4 chưa gửi lệnh. Payment có hiệu
+lực tại 30, client nhận tại 35, gửi lệnh tại 35 và
+khớp tại 40 trong ca hoàn tất. Ca đổi riêng currency của
+resource trả lỗi rõ nguyên nhân, giữ 200.000 quote count,
+0 command, 0 fill và NAV null với `CARRY_INCOMPLETE`.
+
+Direct và sdist-built đạt bốn ca giống nhau. Lượt chạy
+8,54 giây. Cleanup rà 173 tiến trình, kiểm 91 tệp và thu
+hồi 536.576 byte cùng 107 inode. Toàn kho sau lượt này giữ
+542.380.032 byte. Proof thuộc graph redemption mô phỏng
+đã đăng ký và guard target currency trên đúng route.
+[Biên nhận A124](q121-16/convergence-a124-leg07-installed.json)
 
 ### Q121 · Parent control và clock nguồn BAR
 
