@@ -18,6 +18,8 @@ class Bar1MCloseInputsV1:
     The default uses the next trade minute. An explicit execution interval
     declares consecutive trade minutes beginning at the parent close.
     An explicit modeled path selects the private order of OHLC price touches.
+    An explicit arrival policy binds in-minute orders to the eligible suffix
+    of that path. The three segment durations describe the simulation model.
     Account, latency and size limits stay in their existing native owners.
     """
 
@@ -34,6 +36,7 @@ class Bar1MCloseInputsV1:
     parent_receipt_ns: int | None = None
     execution_interval: DataIntervalV1 | None = None
     modeled_path: Literal["OHLC", "OLHC"] | None = None
+    modeled_arrival_policy: Literal["equal_thirds_v1"] | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -49,6 +52,11 @@ class Bar1MCloseInputsV1:
         if self.modeled_path is not None:
             _check(type(self.modeled_path) is str and self.modeled_path in ("OHLC", "OLHC"),
                    "BAR1M_MODELED_PATH", "modeled_path", "select an explicit OHLC or OLHC path")
+        arrival_policy = getattr(self, "modeled_arrival_policy", None)
+        if arrival_policy is not None:
+            _check(type(arrival_policy) is str and arrival_policy == "equal_thirds_v1"
+                   and self.modeled_path is not None, "BAR1M_MODELED_ARRIVAL_POLICY",
+                   "modeled_arrival_policy", "equal_thirds_v1 requires an explicit modeled path")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

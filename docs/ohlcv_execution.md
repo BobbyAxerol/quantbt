@@ -336,3 +336,14 @@ committed facts available in the partial audit. This path scope has
 local qualification on both core roles with the dedicated native build.
 The full BAR1M capability remains opt-in and its coverage is tracked
 in the OMA guide. [C1.3 installed result](upgrades/oma/convergence-a189-a190-modeled-path-installed.json)
+
+With `modeled_arrival_policy="equal_thirds_v1"`, the specified minute
+interval also accepts plain GTC limit arrivals during execution. The
+policy assigns each of the three OHLC or OLHC segments one third of
+the minute. An arriving order can first use the next distinct modeled
+tick. At the close the native ledger applies admission and funds checks in
+modeled order, and the usual feedback frontier governs publication.
+The audit exposes `modeled_arrival_at` for a fill from an order admitted
+in that minute. Source checks cover this route and checkpoint cuts.
+Installed qualification and native protection are tracked in the guide.
+[C1.4 source receipt](upgrades/oma/convergence-a192-modeled-suffix-source.json)

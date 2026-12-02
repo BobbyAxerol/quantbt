@@ -26,7 +26,10 @@ impl CarrySessionV1 {
             let failed = self.economic.get(&id)?;
             if matches!(
                 failed.action,
-                CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { .. })
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathFailedV1 { .. }
+                        | OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. }
+                )
             ) {
                 return self
                     .modeled_path_terminal_bound(id)
@@ -195,6 +198,7 @@ impl CarrySessionV1 {
         let symbol = match failed.action {
             CarryActionV1::Order(
                 OrderActionV1::LiquidityMatch { symbol }
+                | OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, .. }
                 | OrderActionV1::ModeledBarPathFailedV1 { symbol },
             ) => symbol,
             _ => return None,
@@ -234,10 +238,17 @@ impl CarrySessionV1 {
         let Some((symbol, _)) = self.modeled_path_terminal_bound(id) else {
             return false;
         };
-        self.economic
+        let event = self
+            .economic
             .get_mut(&id)
-            .expect("existing dispatched match")
-            .action = CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { symbol });
+            .expect("existing dispatched match");
+        if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 { failed, .. }) =
+            &mut event.action
+        {
+            *failed = true;
+        } else {
+            event.action = CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { symbol });
+        }
         true
     }
 
@@ -245,7 +256,10 @@ impl CarrySessionV1 {
         if self.economic.values().any(|event| {
             matches!(
                 event.action,
-                CarryActionV1::Order(OrderActionV1::ModeledBarPathFailedV1 { .. })
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathFailedV1 { .. }
+                        | OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. }
+                )
             ) && self.failed_event != Some(event.event_id)
         }) {
             return false;

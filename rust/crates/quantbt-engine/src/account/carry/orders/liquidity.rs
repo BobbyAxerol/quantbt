@@ -9,7 +9,7 @@ use crate::{
 
 impl CarrySessionV1 {
     pub(super) fn configure_liquidity(&mut self, spec: &LiquiditySpecV1) -> FinancialResult<()> {
-        if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 && !self.order_callbacks {
+        if spec.fidelity.is_modeled_path() && !self.order_callbacks {
             return Err(FinancialErrorV1::InvalidInput(
                 "modeled BAR path requires the feedback order owner",
             ));
@@ -93,7 +93,9 @@ impl CarrySessionV1 {
         let publication = if self.modeled_delayed_bar(event) {
             Some((
                 self.nominal_model_receipt(event)?,
-                if apply_match {
+                if apply_match && self.modeled_path_suffix_bounds().is_some() {
+                    self.account.plan.accounts.to_vec()
+                } else if apply_match {
                     self.bar_exposed_accounts(row.symbol, event.available_at)
                 } else {
                     Vec::new()
@@ -187,6 +189,9 @@ impl CarrySessionV1 {
         symbol: u32,
     ) -> FinancialResult<()> {
         if self.modeled_bar_path_enabled() {
+            if self.modeled_path_suffix_bounds().is_some() {
+                return self.schedule_modeled_path_suffix(event, symbol);
+            }
             return self.match_modeled_bar_path(event, symbol);
         }
         let state = self

@@ -97,6 +97,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.PACKAGE_STP_POSITION_CLOSE_CAPABILITY,
     liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",

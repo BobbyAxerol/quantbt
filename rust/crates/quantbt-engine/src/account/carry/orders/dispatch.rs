@@ -135,7 +135,11 @@ impl CarrySessionV1 {
                 self.replace_order_definition(event, definition, *price_tick_multiple)?;
             }
             OrderActionV1::Decision { .. } => self.project_order_feedback(event, delivery)?,
-            OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
+            OrderActionV1::CommandArrival(command) => {
+                if !self.defer_modeled_path_arrival(event) {
+                    self.order_command_arrival(event, command)?;
+                }
+            }
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureCampaignEntrySlots(policy) => {
                 let order = self
@@ -268,6 +272,16 @@ impl CarrySessionV1 {
             }
             OrderActionV1::Liquidity(book) => self.process_liquidity(event, book)?,
             OrderActionV1::LiquidityMatch { symbol } => self.match_liquidity(event, *symbol)?,
+            OrderActionV1::ModeledBarPathSuffixStepV1 {
+                symbol,
+                step,
+                failed: false,
+            } => self.execute_modeled_path_suffix_step(event, *symbol, step)?,
+            OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. } => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "modeled BAR terminal witness cannot dispatch",
+                ));
+            }
             OrderActionV1::ModeledBarPathFailedV1 { .. } => {
                 return Err(FinancialErrorV1::InvalidInput(
                     "modeled BAR terminal witness cannot dispatch",

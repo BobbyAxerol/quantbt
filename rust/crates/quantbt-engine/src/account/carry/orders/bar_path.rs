@@ -75,6 +75,36 @@ impl BarPath {
         }
     }
 
+    /// Give each segment one third of the modeled time, including flat
+    /// segments. The last whole tick at or before arrival is excluded from
+    /// the suffix. At a knot the next segment's start excludes the shared
+    /// waypoint. An arrival at close belongs to a different bar.
+    pub(super) fn arrival_boundary(
+        &self,
+        open_at: i64,
+        close_at: i64,
+        arrival_at: i64,
+    ) -> Option<BarPathBoundary> {
+        if arrival_at < open_at || arrival_at >= close_at {
+            return None;
+        }
+        let start = i128::from(open_at);
+        let duration = i128::from(close_at).checked_sub(start)?;
+        let elapsed = i128::from(arrival_at).checked_sub(start)?.checked_mul(3)?;
+        // The half-open interval bounds the quotient to the three segments.
+        let segment = u8::try_from(elapsed / duration).ok()?;
+        let index = usize::from(segment);
+        let segment_ticks = self.vertices[index].abs_diff(self.vertices[index + 1]);
+        let traveled = (elapsed % duration).checked_mul(i128::from(segment_ticks))?;
+        Some(BarPathBoundary {
+            start: BarPathCursor {
+                segment,
+                distance_ticks: u64::try_from(traveled / duration).ok()?,
+            },
+            include_start: false,
+        })
+    }
+
     /// Scan at most three monotone segments. Each segment contributes its
     /// later integer ticks. Its starting point belongs to the prior segment,
     /// except at open. A flat segment contributes no additional touch.
@@ -218,6 +248,156 @@ mod tests {
             path.first_crossing(after(entry.cursor), AtOrAbove(105)),
             None
         );
+    }
+
+    #[test]
+    fn modeled_arrival_starts_after_the_last_whole_tick_in_either_direction() {
+        for (model, condition, first, after_five) in [
+            (OHLC, AtOrAbove(100), 101, 106),
+            (OLHC, AtOrBelow(100), 99, 94),
+        ] {
+            let path = path(model);
+            for (at, last, next) in [(100, 0, first), (110, 5, after_five), (111, 5, after_five)] {
+                let boundary = path.arrival_boundary(100, 160, at).unwrap();
+                assert_eq!(
+                    boundary.start,
+                    BarPathCursor {
+                        segment: 0,
+                        distance_ticks: last,
+                    }
+                );
+                assert!(!boundary.include_start);
+                let crossing = path.first_crossing(boundary, condition).unwrap();
+                assert_eq!(crossing.cursor.distance_ticks, last + 1);
+                assert_eq!(crossing.price_ticks, next);
+            }
+        }
+    }
+
+    #[test]
+    fn a_late_sell_cannot_reuse_the_high_already_traversed() {
+        let path = path(OHLC);
+        let early = path.arrival_boundary(0, 60, 10).unwrap();
+        let late = path.arrival_boundary(0, 60, 25).unwrap();
+        let hit = path.first_crossing(early, AtOrAbove(108)).unwrap();
+        assert_eq!(hit.price_ticks, 108);
+        assert_eq!(path.first_crossing(late, AtOrAbove(108)), None);
+        assert_eq!(
+            path.first_crossing(late, AtOrBelow(104))
+                .unwrap()
+                .price_ticks,
+            104
+        );
+    }
+
+    #[test]
+    fn modeled_knots_exclude_the_shared_waypoint_and_keep_a_later_revisit() {
+        let path = BarPath::new(OHLC, 100, 110, 90, 110).unwrap();
+        let high = path.arrival_boundary(0, 60, 20).unwrap();
+        let low = path.arrival_boundary(0, 60, 40).unwrap();
+        assert_eq!(
+            high.start,
+            BarPathCursor {
+                segment: 1,
+                distance_ticks: 0,
+            }
+        );
+        assert_eq!(
+            low.start,
+            BarPathCursor {
+                segment: 2,
+                distance_ticks: 0,
+            }
+        );
+        assert_eq!(
+            path.first_crossing(high, AtOrBelow(110))
+                .unwrap()
+                .price_ticks,
+            109
+        );
+        assert_eq!(
+            path.first_crossing(low, AtOrAbove(90)).unwrap().price_ticks,
+            91
+        );
+        assert_eq!(path.first_crossing(low, AtOrBelow(90)), None);
+        let revisit = path.first_crossing(high, AtOrAbove(110)).unwrap();
+        assert_eq!(
+            revisit.cursor,
+            BarPathCursor {
+                segment: 2,
+                distance_ticks: 20,
+            }
+        );
+    }
+
+    #[test]
+    fn time_knots_are_not_rounded_when_duration_is_not_divisible_by_three() {
+        let path = path(OHLC);
+        let before_high = path.arrival_boundary(0, 61, 20).unwrap();
+        let after_high = path.arrival_boundary(0, 61, 21).unwrap();
+        assert_eq!(
+            path.first_crossing(before_high, AtOrAbove(110))
+                .unwrap()
+                .price_ticks,
+            110
+        );
+        assert_eq!(path.first_crossing(after_high, AtOrAbove(110)), None);
+    }
+
+    #[test]
+    fn flat_time_segments_and_the_excluded_close_do_not_invent_ticks() {
+        let path = BarPath::new(OHLC, 100, 100, 90, 90).unwrap();
+        let flat = path.arrival_boundary(0, 60, 10).unwrap();
+        let hit = path.first_crossing(flat, AtOrBelow(100)).unwrap();
+        assert_eq!(
+            hit.cursor,
+            BarPathCursor {
+                segment: 1,
+                distance_ticks: 1,
+            }
+        );
+        assert_eq!(hit.price_ticks, 99);
+        assert_eq!(path.first_crossing(flat, AtOrAbove(100)), None);
+        let last_flat = path.arrival_boundary(0, 60, 40).unwrap();
+        assert_eq!(path.first_crossing(last_flat, AtOrBelow(100)), None);
+        assert!(path.arrival_boundary(0, 60, -1).is_none());
+        assert!(path.arrival_boundary(0, 60, 60).is_none());
+        assert!(path.arrival_boundary(0, 60, 61).is_none());
+        assert!(path.arrival_boundary(0, 0, 0).is_none());
+        assert!(path.arrival_boundary(1, 0, 0).is_none());
+    }
+
+    #[test]
+    fn modeled_time_uses_exact_integer_math_across_signed_clock_extremes() {
+        let path = BarPath::new(OHLC, i64::MAX, i64::MAX, 1, 2).unwrap();
+        let middle = path.arrival_boundary(i64::MIN, i64::MAX, 0).unwrap();
+        let floor = i64::MAX / 2;
+        assert_eq!(
+            middle.start,
+            BarPathCursor {
+                segment: 1,
+                distance_ticks: floor as u64,
+            }
+        );
+        assert_eq!(
+            path.first_crossing(middle, AtOrBelow(i64::MAX))
+                .unwrap()
+                .price_ticks,
+            floor
+        );
+
+        let end = path
+            .arrival_boundary(i64::MIN, i64::MAX, i64::MAX - 1)
+            .unwrap();
+        let hit = path.first_crossing(end, AtOrAbove(1)).unwrap();
+        assert_eq!(
+            hit.cursor,
+            BarPathCursor {
+                segment: 2,
+                distance_ticks: 1,
+            }
+        );
+        assert_eq!(hit.price_ticks, 2);
     }
 
     #[test]

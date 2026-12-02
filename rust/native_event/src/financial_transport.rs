@@ -97,6 +97,7 @@ const CAPABILITIES: &[&str] = &[
     "order_package_cash_budget_v1",
     "order_modeled_market_lifecycle_v1",
     "modeled_bar_path_v1",
+    "modeled_bar_path_suffix_v1",
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",

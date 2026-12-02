@@ -576,6 +576,9 @@ impl FinancialReplayOutputCore {
             row.set_item("segment", fill.segment)?;
             row.set_item("distance_ticks", fill.distance_ticks)?;
             row.set_item("price_ticks", fill.price_ticks)?;
+            if let Some(at) = fill.modeled_arrival_at {
+                row.set_item("modeled_arrival_at", at)?;
+            }
             rows.append(row)?;
         }
         let result = PyDict::new(py);

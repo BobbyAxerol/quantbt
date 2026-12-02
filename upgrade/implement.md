@@ -78966,3 +78966,26 @@ profile risk và route còn lại. Lượt native đầu dùng một worker,
 cache active, artifact, source, log và các lỗi. Status `SOURCE_BINDING`.
 [Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Ranh giới ExecutionPlan](../docs/architecture/execution-plan.md)
+
+##### A192 · Arrival và cấp vốn theo suffix trong scope cash-spot GTC
+
+`modeled_arrival_policy="equal_thirds_v1"` là opt-in cùng OHLC/OLHC.
+Grid thực thi ghim ngay trong native setup, kể cả short root chưa có
+source close. Khi arrival thuộc phút đã khai báo, native giữ intent
+rồi dispatch admission/touch theo cursor tại close qua sổ hiện có.
+GTC chưa khớp vẫn giữ trạng thái sau close. Source tích hợp giữ
+clock arrival, source, path, tick, report và operation. Với H110,
+sell sớm cấp cash cho buy đến sau. Với H104, buy bị từ chối tại cùng
+publication. Hai client prefix giống nhau tới C3+19 trong cả hai
+feedback policy. Warm/cold giữ intent trước close và trace sau close.
+
+A192 đạt 1.064 ca Rust, 12 ignored theo roster và 424 ca source
+Python trên ELF mới, gồm 12 ca public suffix. Một worker, trần 300
+giây, 2 GiB RSS, 224 MiB tăng mới trong build và 24 MiB evidence.
+Lượt Python dùng 64 MiB scratch. Cả hai giữ 5 GiB/10.000 inode.
+Dọn đúng scratch A192 sau kiểm PID/FD và hash, quan sát thu
+32.387.072 byte và 24 inode. Giữ wheel, source, build cache và raw.
+Exit đã đạt source. Hai core wheel, tách tiến trình và tương thích
+packet tiền nhiệm còn lượt chốt. Bảo vệ native, amend/cancel,
+ambiguity/risk và route full BAR1M tiếp tục theo bảng C1.4.
+[Biên nhận A192](../docs/upgrades/oma/convergence-a192-modeled-suffix-source.json)

@@ -341,6 +341,26 @@ pub enum OrderActionV1 {
     ModeledBarPathFailedV1 {
         symbol: u32,
     },
+    /// Close-clock execution of one step in the declared suffix order.
+    ModeledBarPathSuffixStepV1 {
+        symbol: u32,
+        step: ModeledBarPathSuffixStepV1,
+        failed: bool,
+    },
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum ModeledBarPathSuffixStepV1 {
+    Admit {
+        arrival_event: u64,
+    },
+    Touch {
+        order_id: u64,
+        arrival_event: Option<u64>,
+        segment: u8,
+        distance_ticks: u64,
+        price_ticks: i64,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -552,6 +572,7 @@ impl OrderActionV1 {
             Self::Match { .. }
             | Self::LiquidityMatch { .. }
             | Self::ModeledBarPathFailedV1 { .. }
+            | Self::ModeledBarPathSuffixStepV1 { .. }
             | Self::LiquidityPrint { .. }
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)

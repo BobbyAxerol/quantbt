@@ -14,7 +14,7 @@ from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
     MODELED_BAR_PATH_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
-    LiquidityExecutionProfile, ModeledBarPathEventV1,
+    LiquidityExecutionProfile, ModeledBarPathEventV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
@@ -105,6 +105,12 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     component = request.financial
     orders = component.order_bundle
     path = getattr(inputs, "modeled_path", None)
+    arrival_policy = getattr(inputs, "modeled_arrival_policy", None)
+    suffix = arrival_policy is not None
+    _check(not suffix or (type(arrival_policy) is str and arrival_policy == "equal_thirds_v1"
+                         and path in ("OHLC", "OLHC")),
+           "BAR1M_MODELED_ARRIVAL_POLICY", "modeled_arrival_policy",
+           "equal_thirds_v1 requires an explicit modeled path")
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
            and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
@@ -143,9 +149,13 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     parent = resolution.parent_signal
     signal_manifest, _, _ = _verified(inputs.parent_source)
     parent_basis = _layer(signal_manifest, parent, inputs, allow_legacy_assets=True)
-    prior_manifest, _, _ = _verified(inputs.parent_minutes)
-    prior = resolution.execution_rows[-1]
-    prior_basis = _layer(prior_manifest, prior, inputs, allow_legacy_assets=True)
+    prefix = ()
+    if not suffix:
+        prior_manifest, _, _ = _verified(inputs.parent_minutes)
+        prior = resolution.execution_rows[-1]
+        prior_basis = _layer(prior_manifest, prior, inputs, allow_legacy_assets=True)
+        prefix = (_event(prior, prior_basis, instrument, inputs, 1, path=path,
+                         corroboration_only=path is not None),)
     market_manifest, rows, market_identity = _verified(inputs.execution_minutes)
     explicit_interval = getattr(inputs, "execution_interval", None)
     execution = explicit_interval or DataIntervalV1(parent_end, parent_end + MINUTE_NS)
@@ -153,10 +163,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         role="trade_price", parent=execution, known_at_ns=execution.end_ns)
     market_basis = _layer(market_manifest, closes[0], inputs, allow_legacy_assets=False)
     # The contiguous UTC grid fixes the source sequence of every admitted prefix.
-    events = (_event(prior, prior_basis, instrument, inputs, 1, path=path, corroboration_only=path is not None), *(
+    execution_events = tuple(
         _event(close, market_basis, instrument, inputs, sequence, path=path)
-        for sequence, close in enumerate(closes, start=2)
-    ))
+        for sequence, close in enumerate(closes, start=len(prefix) + 1)
+    )
+    events = prefix + execution_events
 
     received = parent.received_ns if inputs.parent_receipt_ns is None else inputs.parent_receipt_ns
     _check(received is not None and parent.available_ns <= received < parent.effective_to_ns
@@ -165,7 +176,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     origin = inputs.clock_origin_ns
     parent_clock = received-origin
     last = events[-1]
-    _check(orders.started_at <= events[0].bar_open_at and events[1].economic_at > parent_clock
+    _check(orders.started_at <= events[0].bar_open_at and execution_events[0].economic_at > parent_clock
            and component.as_of >= max(last.received_at, last.available_at + orders.profile.feedback_latency_ns),
            "BAR1M_REQUEST_HORIZON", "financial_request", "cover the parent, execution interval and the modeled feedback frontier")
     _check(not orders.scheduled_commands and not orders.definition_events,
@@ -186,10 +197,16 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         parent.event_ns-origin, parent.effective_from_ns-origin, parent.effective_to_ns-origin,
         parent.known_ns-origin, parent.available_ns-origin, parent_clock, observation=parent.observation),), parent_identity)
 
-    fidelity = MODELED_BAR_PATH_CAPABILITY if path is not None else "bar_conditional"
-    liquidity = LiquidityExecutionBundle(profile=LiquidityExecutionProfile(revision=1, model_id=1,
-        fidelity=fidelity, maximum_age_ns=MINUTE_NS, participation_ppm=inputs.participation_ppm),
-        events=events)
+    profile_args = dict(revision=1, model_id=1, maximum_age_ns=MINUTE_NS,
+                        participation_ppm=inputs.participation_ppm)
+    if suffix:
+        profile = ModeledBarPathSuffixProfileV1(
+            execution_open_at=execution.start_ns-origin, execution_end_at=execution.end_ns-origin,
+            **profile_args)
+    else:
+        fidelity = MODELED_BAR_PATH_CAPABILITY if path is not None else "bar_conditional"
+        profile = LiquidityExecutionProfile(fidelity=fidelity, **profile_args)
+    liquidity = LiquidityExecutionBundle(profile=profile, events=events)
     lowered = replace(component, order_bundle=replace(orders, liquidity_bundle=liquidity,
         decision_times=tuple(sorted(set(orders.decision_times) | {parent_clock}))))
     required = FinancialExecutionRequestV1(financial=lowered).handshake.required_capabilities
@@ -210,6 +227,10 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                           scope="EXECUTION_CASH_SPOT_MODELED_PATH", clock_model="MODELED_PATH_AT_CLOSE",
                           price_kind="TRADE_OHLC_MODELED_PATH", intraminute_path=path,
                           prior_corroboration_capacity="ZERO")
+        if suffix:
+            provenance.update(scope="EXECUTION_CASH_SPOT_MODELED_PATH_SUFFIX",
+                              clock_model="MODELED_EQUAL_THIRDS_AT_CLOSE", modeled_arrival_policy=arrival_policy,
+                              prior_corroboration_capacity="NOT_ADMITTED")
     elif explicit_interval is not None:
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")

@@ -9,7 +9,10 @@ from ..core.carry import CarryBundle
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_transport import FinancialExecutionRequestV1
-from ..core.liquidity_execution import LiquidityExecutionBundle
+from ..core.liquidity_execution import (
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
+    ModeledBarPathSuffixProfileV1,
+)
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..optimization.work_capture import _safe_note
 from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
@@ -87,8 +90,12 @@ def _validate_plan(prepared):
     provenance = dict(prepared.provenance)
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
-    expected_fidelity = ("modeled_bar_path_v1" if provenance.get("intraminute_path") in ("OHLC", "OLHC")
-                         else "bar_conditional")
+    path = provenance.get("intraminute_path")
+    arrival_policy = provenance.get("modeled_arrival_policy")
+    expected_fidelity = "bar_conditional"
+    if path in ("OHLC", "OLHC"):
+        expected_fidelity = (MODELED_BAR_PATH_SUFFIX_CAPABILITY if arrival_policy == "equal_thirds_v1"
+                             else MODELED_BAR_PATH_CAPABILITY)
     if (plan.contract_id != CONTRACT or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
             or plan.capability_fingerprint != binding.transport_identity
@@ -99,6 +106,14 @@ def _validate_plan(prepared):
             or orders is None or type(orders.liquidity_bundle) is not LiquidityExecutionBundle
             or orders.liquidity_bundle.profile.fidelity != expected_fidelity):
         raise ValueError("BAR1M continuation plan identity mismatch")
+    if arrival_policy is not None:
+        profile = orders.liquidity_bundle.profile
+        origin = provenance["origin_utc_ns"]
+        if (arrival_policy != "equal_thirds_v1" or type(profile) is not ModeledBarPathSuffixProfileV1
+                or profile.execution_open_at != provenance["execution_start_utc_ns"] - origin
+                or profile.execution_end_at != provenance["execution_close_utc_ns"] - origin
+                or any(event.path != path for event in orders.liquidity_bundle.events)):
+            raise ValueError("BAR1M continuation clock policy mismatch")
 
 
 def _at(prepared, horizon):

@@ -31,9 +31,25 @@ pub struct ModeledBarPathFillV1 {
     pub segment: u8,
     pub distance_ticks: u64,
     pub price_ticks: i64,
+    pub modeled_arrival_at: Option<i64>,
 }
 
 fn limit_touch(path: &BarPath, place: &OrderPlaceV1) -> FinancialResult<Option<BarPathCrossing>> {
+    limit_touch_from(
+        path,
+        place,
+        BarPathBoundary {
+            start: BarPath::open(),
+            include_start: true,
+        },
+    )
+}
+
+pub(super) fn limit_touch_from(
+    path: &BarPath,
+    place: &OrderPlaceV1,
+    boundary: BarPathBoundary,
+) -> FinancialResult<Option<BarPathCrossing>> {
     let OrderStyleV1::Limit { price_ticks } = place.style else {
         return Err(COMMAND);
     };
@@ -42,13 +58,7 @@ fn limit_touch(path: &BarPath, place: &OrderPlaceV1) -> FinancialResult<Option<B
     } else {
         BarPathCondition::AtOrAbove(price_ticks)
     };
-    Ok(path.first_crossing(
-        BarPathBoundary {
-            start: BarPath::open(),
-            include_start: true,
-        },
-        condition,
-    ))
+    Ok(path.first_crossing(boundary, condition))
 }
 
 fn stable_limit(command: &OrderCommandV1) -> bool {
@@ -69,15 +79,24 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
 ) -> FinancialResult<()> {
-    let path_enabled = bundle.events.iter().any(|event| {
-        matches!(
-            &event.action,
-            CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
-                if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1
-        )
-    });
-    if !path_enabled {
+    let Some(fidelity) = bundle.events.iter().find_map(|event| match &event.action {
+        CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+            if spec.fidelity.is_modeled_path() =>
+        {
+            Some(spec.fidelity)
+        }
+        _ => None,
+    }) else {
         return Ok(());
+    };
+    let suffix = fidelity.modeled_suffix_bounds();
+    const MINUTE: i128 = 60_000_000_000;
+    let mut suffix_closes = std::collections::BTreeSet::new();
+    if let Some((open, end)) = suffix {
+        let span = i128::from(end) - i128::from(open);
+        if span <= 0 || span % MINUTE != 0 {
+            return Err(SCOPE);
+        }
     }
     if request.admission != FinancialAdmissionV1::ModelProposal
         || request.retention != FinancialRetentionV1::Audit
@@ -136,7 +155,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     }]
                 ) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
-                if spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 => {}
+                if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
             CarryActionV1::Order(OrderActionV1::Submit(command)) if stable_limit(command) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
@@ -163,8 +182,29 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     return Err(SCOPE);
                 }
                 grid.validate_source(row)?;
+                if let Some((first, end)) = suffix {
+                    let close = i128::from(event.economic_at);
+                    let start = i128::from(open_at);
+                    if open_at < first
+                        || event.economic_at > end
+                        || close - start != MINUTE
+                        || (start - i128::from(first)) % MINUTE != 0
+                    {
+                        return Err(SCOPE);
+                    }
+                    suffix_closes.insert(event.economic_at);
+                }
             }
             _ => return Err(SCOPE),
+        }
+    }
+    if let Some((open, end)) = suffix {
+        let through = request.valuation.as_of.min(end);
+        let n = (i128::from(through) - i128::from(open)).max(0) / MINUTE;
+        if suffix_closes.range(..=through).count() as i128 != n {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_PATH_SUFFIX_MISSING_MINUTE",
+            ));
         }
     }
     Ok(())
@@ -175,7 +215,7 @@ impl CarrySessionV1 {
         self.order_execution
             .as_ref()
             .and_then(|state| state.liquidity.as_ref())
-            .is_some_and(|book| book.spec().fidelity == LiquidityFidelityV1::ModeledBarPathV1)
+            .is_some_and(|book| book.spec().fidelity.is_modeled_path())
     }
 
     pub(super) fn guard_modeled_path_commands(
@@ -315,9 +355,40 @@ impl CarrySessionV1 {
             };
             let (_, order) = self.order_snapshot(report.order_id)?;
             let revision = order.lifecycle.current_revision().ok_or_else(invalid)?;
-            let shape = BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks)
-                .ok_or_else(invalid)?;
-            let touch = limit_touch(&shape, &order.place)?.ok_or_else(invalid)?;
+            let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
+                CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
+                    symbol,
+                    step,
+                    ..
+                }) => {
+                    let ModeledBarPathSuffixStepV1::Touch {
+                        segment,
+                        distance_ticks,
+                        price_ticks,
+                        ..
+                    } = *step
+                    else {
+                        return Err(invalid());
+                    };
+                    let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
+                    (segment, distance_ticks, price_ticks, at)
+                }
+                CarryActionV1::Order(
+                    OrderActionV1::LiquidityMatch { symbol }
+                    | OrderActionV1::ModeledBarPathFailedV1 { symbol },
+                ) if *symbol == bar.symbol && revision.effective_at.0 < open_at => {
+                    let shape = BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks)
+                        .ok_or_else(invalid)?;
+                    let touch = limit_touch(&shape, &order.place)?.ok_or_else(invalid)?;
+                    (
+                        touch.cursor.segment,
+                        touch.cursor.distance_ticks,
+                        touch.price_ticks,
+                        None,
+                    )
+                }
+                _ => return Err(invalid()),
+            };
             let &(operation_id, last) = state
                 .execution_operations
                 .get(&(report.order_id, report.report_id))
@@ -333,13 +404,10 @@ impl CarrySessionV1 {
                 || operation.correlation_id != report.order_id
                 || operation.economic_at != source.available_at
                 || !matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
-                || !matches!(cause.action, CarryActionV1::Order(OrderActionV1::LiquidityMatch { symbol }
-                    | OrderActionV1::ModeledBarPathFailedV1 { symbol }) if symbol == bar.symbol)
                 || report.symbol != Some(bar.symbol)
                 || report.economic_at != source.available_at
                 || report.revision_id != revision.id.0
-                || revision.effective_at.0 >= open_at
-                || report.fill_price_ticks != Some(touch.price_ticks)
+                || report.fill_price_ticks != Some(price_ticks)
             {
                 return Err(invalid());
             }
@@ -352,9 +420,10 @@ impl CarrySessionV1 {
                 bar_open_at: open_at,
                 bar_close_at: source.available_at,
                 path,
-                segment: touch.cursor.segment,
-                distance_ticks: touch.cursor.distance_ticks,
-                price_ticks: touch.price_ticks,
+                segment,
+                distance_ticks,
+                price_ticks,
+                modeled_arrival_at,
             });
         }
         Ok(Some(rows))

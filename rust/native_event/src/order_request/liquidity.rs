@@ -11,6 +11,22 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
         "observed_l2" => LiquidityFidelityV1::ObservedL2,
         "bar_conditional" => LiquidityFidelityV1::BarConditional,
         "modeled_bar_path_v1" => LiquidityFidelityV1::ModeledBarPathV1,
+        "modeled_bar_path_suffix_v1" => {
+            let execution_open_at = signed(row, "execution_open_at")?;
+            let execution_end_at = signed(row, "execution_end_at")?;
+            if execution_end_at
+                .checked_sub(execution_open_at)
+                .is_none_or(|span| span <= 0 || span % 60_000_000_000 != 0)
+            {
+                return Err(error(
+                    "modeled bar path suffix whole-minute execution interval",
+                ));
+            }
+            LiquidityFidelityV1::ModeledBarPathSuffixV1 {
+                execution_open_at,
+                execution_end_at,
+            }
+        }
         _ => return Err(error("liquidity fidelity")),
     };
     let participation = optional_count(row, "participation_ppm", 0)?;

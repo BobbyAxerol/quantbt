@@ -86,7 +86,7 @@ impl FinancialFeedbackOwner {
         if feedback_delivery == OrderFeedbackDeliveryV1::Legacy
             && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| {
                 matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
-                    if spec.fidelity == quantbt_engine::orders::liquidity_v1::LiquidityFidelityV1::ModeledBarPathV1)
+                    if spec.fidelity.is_modeled_path())
             }))
         {
             return Err(PyValueError::new_err("modeled BAR path requires explicit causal feedback delivery"));

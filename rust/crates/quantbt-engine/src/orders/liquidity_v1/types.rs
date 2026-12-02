@@ -7,11 +7,32 @@ pub enum LiquidityFidelityV1 {
     ObservedL2,
     BarConditional,
     ModeledBarPathV1,
+    ModeledBarPathSuffixV1 {
+        execution_open_at: i64,
+        execution_end_at: i64,
+    },
 }
 
 impl LiquidityFidelityV1 {
     pub fn is_bar_model(self) -> bool {
-        matches!(self, Self::BarConditional | Self::ModeledBarPathV1)
+        matches!(self, Self::BarConditional) || self.is_modeled_path()
+    }
+
+    pub fn is_modeled_path(self) -> bool {
+        matches!(
+            self,
+            Self::ModeledBarPathV1 | Self::ModeledBarPathSuffixV1 { .. }
+        )
+    }
+
+    pub(crate) fn modeled_suffix_bounds(self) -> Option<(i64, i64)> {
+        match self {
+            Self::ModeledBarPathSuffixV1 {
+                execution_open_at,
+                execution_end_at,
+            } => Some((execution_open_at, execution_end_at)),
+            _ => None,
+        }
     }
 }
 

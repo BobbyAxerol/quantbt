@@ -231,7 +231,7 @@ impl LiquidityStateV1 {
                         available_lots: bar.capacity - bar.consumed,
                         epoch: book.epoch,
                         sequence: book.sequence,
-                        valid: self.spec.fidelity != LiquidityFidelityV1::ModeledBarPathV1
+                        valid: !self.spec.fidelity.is_modeled_path()
                             && book.valid
                             && cutoff
                                 .is_none_or(|at| self.fresh(bar.close_at, at).unwrap_or(false)),
@@ -309,7 +309,7 @@ impl LiquidityStateV1 {
         if known_at < book.known_at {
             return invalid("liquidity query precedes current source frontier");
         }
-        if self.spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1 {
+        if self.spec.fidelity.is_modeled_path() {
             // Modeled path capacity is usable only by the sealed path matcher.
             return Ok(Vec::new());
         }
@@ -449,7 +449,7 @@ impl LiquidityStateV1 {
         at: i64,
     ) -> FinancialResult<(&Bar, i64, i64)> {
         let Some(book) = self.symbols.get(&symbol).filter(|book| {
-            self.spec.fidelity == LiquidityFidelityV1::ModeledBarPathV1
+            self.spec.fidelity.is_modeled_path()
                 && book.valid
                 && book.epoch == epoch
                 && sequence <= book.sequence

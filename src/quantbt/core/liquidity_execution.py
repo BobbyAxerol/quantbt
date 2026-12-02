@@ -16,11 +16,14 @@ from .order_execution import (
 )
 
 __all__ = [
-    "LiquidityExecutionLevel", "LiquidityExecutionProfile",
+    "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
     "LiquidityExecutionEvent", "ModeledBarPathEventV1", "LiquidityExecutionBundle",
 ]
 
 MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
+MODELED_BAR_PATH_SUFFIX_CAPABILITY = "modeled_bar_path_suffix_v1"
+_MODELED_PATH_FIDELITIES = (MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY)
+_MINUTE_NS = 60_000_000_000
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -54,7 +57,8 @@ class LiquidityExecutionProfile:
 
     revision: int
     model_id: int
-    fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional", "modeled_bar_path_v1"]
+    fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional",
+                      "modeled_bar_path_v1", "modeled_bar_path_suffix_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -63,13 +67,36 @@ class LiquidityExecutionProfile:
         _integer(self.revision, "revision")
         _integer(self.model_id, "model_id")
         _choice(self.fidelity, "fidelity",
-                ("synthetic", "observed_l1", "observed_l2", "bar_conditional", MODELED_BAR_PATH_CAPABILITY))
+                ("synthetic", "observed_l1", "observed_l2", "bar_conditional", *_MODELED_PATH_FIDELITIES))
         _integer(self.maximum_levels, "maximum_levels", 1, 1000)
         _integer(self.maximum_age_ns, "maximum_age_ns", high=_I64_MAX)
         if self.participation_ppm is not None:
             _integer(self.participation_ppm, "participation_ppm", high=1_000_000)
-            if self.fidelity not in ("bar_conditional", MODELED_BAR_PATH_CAPABILITY):
+            if self.fidelity not in ("bar_conditional", *_MODELED_PATH_FIDELITIES):
                 raise ValueError("participation_ppm is only valid for bar fidelity")
+        if self.fidelity == MODELED_BAR_PATH_SUFFIX_CAPABILITY and type(self) is not ModeledBarPathSuffixProfileV1:
+            raise TypeError("modeled bar path suffix requires an exact configured profile")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathSuffixProfileV1(LiquidityExecutionProfile):
+    """Bind a modeled equal-thirds clock to a half-open execution grid.
+
+    Both clocks are signed offsets in the financial request's native clock.
+    The bounds remain in a short-root request with zero admitted candles.
+    """
+
+    fidelity: Literal["modeled_bar_path_suffix_v1"] = field(default=MODELED_BAR_PATH_SUFFIX_CAPABILITY, init=False)
+    execution_open_at: int
+    execution_end_at: int
+
+    def __post_init__(self) -> None:
+        LiquidityExecutionProfile.__post_init__(self)
+        _integer(self.execution_open_at, "execution_open_at", _I64_MIN, _I64_MAX)
+        _integer(self.execution_end_at, "execution_end_at", _I64_MIN, _I64_MAX)
+        span = self.execution_end_at - self.execution_open_at
+        if not 0 < span <= _I64_MAX or span % _MINUTE_NS:
+            raise ValueError("modeled bar path suffix requires a positive whole-minute execution interval")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -197,7 +224,7 @@ class LiquidityExecutionBundle:
     explicitly declared bar profile and participation cap.
     """
 
-    profile: LiquidityExecutionProfile
+    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1
     events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 
@@ -207,11 +234,23 @@ class LiquidityExecutionBundle:
         _tuple(self.events, "events", LiquidityExecutionEvent, 100_000)
         if self.profile.fidelity != "synthetic" and any(event.kind == "market_halt" for event in self.events):
             raise ValueError("market_halt requires declared synthetic depth")
-        if self.profile.fidelity == MODELED_BAR_PATH_CAPABILITY:
+        if self.profile.fidelity in _MODELED_PATH_FIDELITIES:
             if self.profile.participation_ppm is None or any(type(event) is not ModeledBarPathEventV1 for event in self.events):
                 raise ValueError("modeled bar path requires explicit participation and only modeled path events")
+            if self.profile.fidelity == MODELED_BAR_PATH_SUFFIX_CAPABILITY:
+                if type(self.profile) is not ModeledBarPathSuffixProfileV1:
+                    raise TypeError("modeled bar path suffix requires an exact configured profile")
+                self.profile.__post_init__()
+                opening = self.profile.execution_open_at
+                end = self.profile.execution_end_at
+                if any(event.bar_open_at < opening or event.economic_at > end
+                       or (event.bar_open_at - opening) % _MINUTE_NS
+                       or event.economic_at - event.bar_open_at != _MINUTE_NS
+                       or event.received_at <= event.available_at
+                       for event in self.events):
+                    raise ValueError("modeled bar path suffix requires minute-grid rows and a delayed receipt")
         elif any(type(event) is ModeledBarPathEventV1 for event in self.events):
-            raise ValueError("modeled path events require modeled_bar_path_v1 fidelity")
+            raise ValueError("modeled path events require modeled path fidelity")
         if any(event.kind == "bar" for event in self.events):
             if self.profile.fidelity != "bar_conditional":
                 raise ValueError("bar events require bar_conditional fidelity")
@@ -220,10 +259,10 @@ class LiquidityExecutionBundle:
 
 
 def modeled_bar_path_capabilities(bundle) -> tuple[str, ...]:
-    if bundle is not None and (bundle.profile.fidelity == MODELED_BAR_PATH_CAPABILITY
+    if bundle is not None and (bundle.profile.fidelity in _MODELED_PATH_FIDELITIES
                                or any(type(event) is ModeledBarPathEventV1 for event in bundle.events)):
         LiquidityExecutionBundle.__post_init__(bundle)
-        return (MODELED_BAR_PATH_CAPABILITY,)
+        return (bundle.profile.fidelity,)
     return ()
 
 

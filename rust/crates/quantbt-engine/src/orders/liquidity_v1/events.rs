@@ -250,7 +250,7 @@ impl LiquidityStateV1 {
                 open_at,
                 ..
             } => {
-                if self.spec.fidelity != LiquidityFidelityV1::ModeledBarPathV1 {
+                if !self.spec.fidelity.is_modeled_path() {
                     return invalid("modeled bar path requires its declared fidelity");
                 }
                 if *low_ticks <= 0

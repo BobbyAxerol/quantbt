@@ -22,6 +22,8 @@ pub struct LiquidityExecutionCore {
     #[pyo3(get)]
     pub participation_ppm: Option<u32>,
     #[pyo3(get)]
+    pub modeled_execution_interval: Option<(i64, i64)>,
+    #[pyo3(get)]
     pub counters: Vec<u64>,
     #[pyo3(get)]
     pub queue_counters: Vec<u64>,
@@ -43,10 +45,18 @@ impl LiquidityExecutionCore {
                 LiquidityFidelityV1::ObservedL2 => "observed_l2",
                 LiquidityFidelityV1::BarConditional => "bar_conditional",
                 LiquidityFidelityV1::ModeledBarPathV1 => "modeled_bar_path_v1",
+                LiquidityFidelityV1::ModeledBarPathSuffixV1 { .. } => "modeled_bar_path_suffix_v1",
             },
             maximum_levels: output.spec.maximum_levels,
             maximum_age_ns: output.spec.maximum_age_ns,
             participation_ppm: output.spec.participation_ppm,
+            modeled_execution_interval: match output.spec.fidelity {
+                LiquidityFidelityV1::ModeledBarPathSuffixV1 {
+                    execution_open_at,
+                    execution_end_at,
+                } => Some((execution_open_at, execution_end_at)),
+                _ => None,
+            },
             counters: vec![
                 c.events,
                 c.levels_visited,
