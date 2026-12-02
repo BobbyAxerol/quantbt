@@ -1351,6 +1351,13 @@ maintainer duyệt, kèm lỗi đã ghi và hướng xử lý tương thích.
 
 ### Điều kiện gửi CI
 
+RI signoff 01, 12 và 29 dùng A117 cho bước kiểm pin local.
+A108 giữ bằng chứng artifact của nó. Đối chiếu lại 501 ID
+installed ở mỗi wheel và 130 ID source-only. Tập source
+không giao tập installed. Sáu ID chung A088/A089 tính một
+lần. Cây nguồn archive khớp lượt chạy gốc, không nạp native.
+[Liên kết RI trước CI](ri/convergence-pre-ci-signoff-evidence-successor.json)
+
 Trước dispatch, hoàn tất cổng kỹ thuật local và ghi disposition
 có thẩm quyền cho các điều kiện bắt buộc của owner. Xin người
 dùng duyệt riêng commit, tree, scope và hai workflow. Kết quả CI

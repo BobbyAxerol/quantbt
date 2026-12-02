@@ -77486,3 +77486,16 @@ dự phòng. Owner hội tụ cần duyệt nơi lưu và pin sau khi
 các điều kiện trước CI đạt. Đọc lại source và artifact
 metadata local, không chạy workflow hoặc tải run.
 [Cách nhận archive CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#lưu-và-xác-minh-sáu-archive-của-cổng-ci)
+
+#### D · Đối chiếu roster RI và bằng chứng trước CI
+
+Khớp đúng tập 501 ID từng wheel theo A002, A088/A101/A106,
+giữ sáu ID chung A089 một lần. Tách 130 ca archive
+source-only A080 có cây nguồn tương đương và guard native.
+A117 gắn vào bước xác thực local của signoff 01, 12, 29.
+A108 giữ bằng chứng artifact với định nghĩa workflow cũ.
+
+29 signoff giữ mở. Bảy signoff chờ kết quả run tại E.
+Custodian vẫn giữ Original, signed cash và RI-F. Kiểm
+hash và JUnit đã lưu, không chạy test hoặc gọi GitHub.
+[Biên nhận RI trước CI](../docs/upgrades/ri/convergence-pre-ci-signoff-evidence-successor.json)
