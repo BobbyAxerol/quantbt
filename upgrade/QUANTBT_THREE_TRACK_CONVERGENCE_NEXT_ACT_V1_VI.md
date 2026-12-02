@@ -569,6 +569,50 @@ Gate E theo dossier hiện hành.
 [A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
 [Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
 
+#### Gói chốt phần còn lại của B6 trước CI
+
+Tiếp tục Goal `q121-ri-oma-pre-ci-a-d` đã được duyệt. Mốc đối chiếu
+sau A176 là `dee6633fd4960972bc84fba9cb6c4acf9c10b24c`, tree
+`8182a32eb5fb922ec666e124f143d6a0ef6585e5`. Delta từ A172 chỉ gồm hồ sơ
+và kế hoạch. Ghim lại source, hai vai trò core A151, sdist, native wheel
+và ELF A090 theo dependency seal trước khi nhận bằng chứng. Tái dùng
+các reviewer theo track khi việc độc lập và giữ một worker thực thi.
+[Hồ sơ A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
+[Phạm vi B4 và A158](#b4--quyết-định-phạm-vi-theo-chỉ-thị-maintainer)
+
+| Hạng mục và owner | Hành động và exit |
+| --- | --- |
+| **RI INT-02 · Custodian từng nguồn, RI-01/02 và producer Q121** | Chốt bốn dòng A01, A04, A06 và Regime Lab. Hiện 0/4. Đề nghị custodian gửi manifest/hash/revision kèm grant còn hiệu lực hoặc quyết định hoãn Original có chữ ký theo từng nguồn/path. Một hồ sơ có thể chứa cả bốn dòng nếu chữ ký bao phủ cả bốn. Xác minh thẩm quyền và scope trước khi đọc. Với grant, đối chiếu đúng oracle mỗi dòng. Với quyết định hoãn, ghi lý do, control giữ lại, điều kiện mở lại và xác nhận theo Step 58 #02. [Mẫu đầu vào và oracle](../docs/upgrades/ri/convergence-int02-source-intake.json) |
+| **Q121 · Execution, APF/WFO, performance owner và reviewer** | Chốt từng clause áp dụng ở 16.7–16.8 và ACC-01/09/12. Ghép A173/A175/A176 đúng profile. Gắn bằng chứng A088 cho CAU-05 hai symbol trong scope lịch sử và kiểm đường đi qua ingress hiện hành, chỉ chạy lại selector trên hai wheel A151 nếu kiểm dependency xác định cần bằng chứng hiện hành. Giữ R05 `INCONCLUSIVE_BENCHMARK` theo A158. Với R04 nhận ledger gốc hoặc quyết định giữ `UNKNOWN` nếu guide chấp nhận. Với R06/R07 xác nhận giới hạn Mode 4 và RC01–12 theo sổ. Yêu cầu live audit/render parity, plateau/OOM rộng, observed/calibration hoặc signed shared-sleeve cần chứng cứ và owner tương ứng khi thuộc claim. [Sổ Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) · [Giới hạn R06](../docs/upgrades/q121-16/convergence-a174-r06-component-join.json) |
+| **OMA · OMA, Endpoint/Q121, RI/data và reviewer độc lập** | Gắn review A172, A161/A162C và các witness hiện hành vào SHA/tree cuối sau kiểm delta. Chốt W1–W7 trong scope mô phỏng, giữ C1.1 `PUBLIC_PRODUCER_OPEN` và full BAR1M default-off. Sổ 23 ID/10 nhóm giữ điều kiện và thẩm quyền riêng theo claim. [Sổ OMA](../docs/upgrades/oma/CONVERGENCE_B6_APPLICABILITY.md) · [Review A172](../docs/upgrades/oma/convergence-b6-final-scope-review.json) |
+| **RI Step 58 · RI-12 và owner từng hàng** | Gắn lại V11-01 readback hẹp 9/9 mỗi wheel. Cập nhật trạng thái theo từng hàng áp dụng. V11-16/ALC-05, signed cash/FX, membership, archive thực và scientific usability chốt bằng hồ sơ đúng thẩm quyền hoặc disposition được guide cho phép nếu claim tương ứng áp dụng. Giữ 29 signoff phát hành theo sổ, RI-10 `PLAN_ONLY` và RI-F zero looks. Các phần phụ thuộc run của #01/11/12/19/27/28/29 gắn ở E khi áp dụng. [Step 58 và quyền nguồn](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| **A–D cuối · Đầu mối hội tụ và reviewer ba track** | Đối chiếu dependency, quyền, clock, cả hai vai trò wheel, ABI, rollback và luồng producer → ledger/receipt → RI/APF. Sửa/rerun phần thiếu hoặc chịu ảnh hưởng trong scope. Giữ raw, FAIL, skip, technical debt và giới hạn claim theo từng ID, owner và điều kiện mở lại. Ghi inventory trước runtime, cleanup và hash sau runtime theo B6. Commit local, kiểm branch sạch và chốt danh sách exit đạt hoặc disposition hợp lệ. [Checklist A–D](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md) · [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md) |
+
+CAU-05 đã đối chiếu JUnit A088 có hash đăng ký cho cả hai vai trò.
+Ca tổng hợp chỉ thấy symbol 0 tại 39, sau receipt 40 mới thấy cả hai
+symbol tại 41. Fixture và Rust giữ nguyên tới A151. Ingress native
+của ca đi qua `financial_request`; review source thấy guard V3 mới
+ở config, và ca dùng default `None`. Ghi PASS của hai lượt A088 vào
+clause này theo đúng tuple lịch sử. Quyết định về lượt chạy A151
+chỉ cần nếu review cuối yêu cầu bằng chứng installed hiện hành.
+[JUnit A088 và hash](../docs/upgrades/ri/convergence-v11-01-readback-receipt.json) ·
+[Selector CAU-05](../tests/liquidity_q12109/test_public_depth.py#L261)
+
+Một lần duyệt áp dụng cho các bước local ở trên trong ngân sách B6 còn lại.
+Quyền đọc và ký đi theo owner/custodian thực tế. Workload mới ngoài
+envelope, dữ liệu mới, thay đổi claim và RI-F first-look theo gate
+riêng. Khi mọi điều kiện A–D áp dụng đã đạt, chốt exact SHA/tree sau
+commit và trình một gói E cho hai workflow, sáu job CPython 3.11–3.13,
+artifact/rollback, roster thực chạy và các ô Step 58 chờ CI. Đến lúc
+đó mới xin duyệt push, PR hoặc dispatch. Release có quyết định riêng.
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+> Tôi duyệt một lần gói chốt A–D còn lại trong Goal
+> `q121-ri-oma-pre-ci-a-d`, theo phạm vi B4 và budget B6. Tự xử lý
+> gap, chạy lại ca chịu ảnh hưởng, nhận và kiểm hồ sơ đã có thẩm
+> quyền, nghiệm thu, cleanup và commit local. Khi A–D đạt, trình
+> gói xin duyệt CI riêng trên đúng SHA/tree.
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

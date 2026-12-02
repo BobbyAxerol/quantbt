@@ -78637,3 +78637,15 @@ giữ tổng 4.358.060 byte, raw và hash được kiểm lại. Scope theo
 W05/ACC-05 của đúng hai profile recorded V6. INT-02 còn 0/4 hồ sơ
 hợp lệ. Gate E chờ exit A–D áp dụng và duyệt exact SHA/tree riêng.
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a176)
+
+#### D · Gói chốt phần còn lại của Goal B6
+
+Gom các bước local A–D sau A176 để maintainer duyệt cùng một lần
+trên Goal `q121-ri-oma-pre-ci-a-d`. Giữ các quyết định B4 và budget
+B6. Q121 đối chiếu từng clause và giới hạn claim còn áp dụng. OMA
+ghép lại review mô phỏng theo exact tuple. RI INT-02 cần hồ sơ hợp
+lệ cho A01, A04, A06 và Regime Lab từ đúng custodian. Các hàng Step 58
+chốt theo scope và điều kiện của từng owner. Exit là trạng thái từng
+hàng, evidence hoặc disposition, technical debt, cleanup và checkout
+sạch đã commit. Khi exit A–D đạt, trình Gate E riêng theo SHA/tree cuối.
+[Gói duyệt và exit theo owner](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#gói-chốt-phần-còn-lại-của-b6-trước-ci)
