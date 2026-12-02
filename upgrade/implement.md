@@ -78927,3 +78927,42 @@ Các điều kiện suffix động, bảo vệ native, risk, ambiguity và route
 đầy đủ vẫn ở §10.7. Full BAR1M tiếp tục default-off. Step 58 giữ
 29 signoff theo phạm vi và bảy phần cần kết quả hosted khi áp dụng.
 [Biên nhận A189/A190](../docs/upgrades/oma/convergence-a189-a190-modeled-path-installed.json)
+
+A191B kiểm thêm lỗi sau một fill đã ghi trong chính phút C4 trên
+cả hai wheel và hai feedback policy. Buy 1@95 đã ghi ở C3. Sell
+1@105 ghi ở đầu path C4. Touch buy phía sau chạm trần report, giữ
+đúng hai fill và bảy bút toán. Audit giữ quote khả dụng 19.915,
+reserve 95 và base 1. Client vẫn thấy prefix cũ tới C4+19, lỗi đến
+C4+20, cold resume giữ hai fill kế thừa và zero fill suffix.
+A191 giữ lỗi assertion nhầm bộ đếm lũy kế với suffix; test
+A191B kiểm hai bộ đếm riêng trên cùng artifact. Hai lượt dùng
+một worker, 75 giây mỗi role, 2 GiB RSS, scratch 128 MiB,
+2 MiB evidence và dự phòng 5 GiB/10.000 inode. Đã dọn bốn consumer,
+quan sát thu 175.235.072 byte và 3.668 inode.
+[Biên nhận A191B](../docs/upgrades/oma/convergence-a191b-path-committed-terminal.json)
+
+#### C1.4 · Arrival trong phút và bảo vệ trên path còn lại
+
+Phạm vi theo §10.7 của Goal OMA. Endpoint/RI-data ghim minute grid,
+path và policy phân ba đoạn thời gian mô phỏng. Clock arrival giữ
+giá trị thật của input; cursor theo thời gian mô phỏng tách khỏi
+economic commit và client receipt. Lệnh đúng close thuộc phút sau.
+Tại cùng cursor, lệnh đã đủ điều kiện xử lý trước, lệnh mới chỉ dùng
+tick đủ điều kiện tiếp theo.
+
+| Phần giao và owner | Thiết kế và exit |
+| --- | --- |
+| SDK/RI-data/OMA | Typed policy và fingerprint, giữ short-root trước khi source close đến. Kiểm sell limit 108 đến +10s khớp 108, đến +25s bỏ lỡ H=110 đã qua. |
+| Matcher/Q121 | Xếp intent vào phút ngay khi arrival, rồi dispatch native theo cursor khi source đủ điều kiện. Một sổ, một cap, một thứ tự admission và fill. Kiểm cash từ fill sớm có thể cấp quyền cho lệnh vào sau; đổi H làm reject thì hai client prefix vẫn giống trước publication. |
+| Protection/OMA/Q121 | Reconcile fill đã commit qua native algorithm rồi đưa child vào suffix. Kiểm parent buy 95 sau H, TP 105 không thể dùng H cũ, stop sau parent chỉ dùng tick còn lại. FullFill không sinh child khi parent mới khớp 1/2. |
+| Provenance/RI | Versioned witness nối intent clock, source, accepted revision, cursor, parent report và operation. Kiểm cả arm OHLC/OLHC, shared cap, hiệu ứng fees/cash, hai feedback policy, retry và checkpoint trước close khi còn intent, sau close trước receipt. Chạy lại C1.1–C1.3, A069/A071 và V4 chronology bị ảnh hưởng. |
+
+Chọn dispatch native theo cursor qua clock hiện có. Actual ledger
+commit tại close, receipt theo policy công bố đã ghim. Chạy hai
+path làm đối chứng ambiguity; giữ riêng exit COR-12 10/6/0, các
+profile risk và route còn lại. Lượt native đầu dùng một worker,
+300 giây, 2 GiB RSS, 300 MiB tăng mới, 24 MiB evidence và dự phòng
+5 GiB/10.000 inode. Chốt inventory từng lượt trước chạy, giữ toolchain,
+cache active, artifact, source, log và các lỗi. Status `SOURCE_BINDING`.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Ranh giới ExecutionPlan](../docs/architecture/execution-plan.md)

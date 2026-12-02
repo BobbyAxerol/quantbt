@@ -371,3 +371,109 @@ def test_report_capacity_terminal_is_held_through_the_common_path_publication(fe
                 cold.drain(actor)
                 assert fill_facts(cold.result(finalize=True)) == []
     assert traces[0] == traces[1]
+
+
+def crossing_budget_request():
+    component = cash_spot_request().financial
+    orders = component.order_bundle
+    return FinancialExecutionRequestV1(financial=replace(component, order_bundle=replace(
+        orders, profile=replace(orders.profile, maximum_reports_per_order=2),
+        decision_times=(C2-2, C3+19, C4+19))))
+
+
+def crossing_budget_market(final_low):
+    bars = [row("trade", START+C2, START+C3, START+C4, price="100", volume="1"),
+            row("trade", START+C3, START+C4, START+C4+1, index=1, price="100", volume="2")]
+    bars[0]["payload"].update(high="110", low="90")
+    bars[1]["payload"].update(high="110", low=final_low)
+    return replace(range_inputs("OHLC"), execution_minutes=bundle("modeled-path", (bars,), assets=ASSETS))
+
+
+class CrossingBudgetActor:
+    def __init__(self, trace=()):
+        self.trace = list(trace)
+
+    def on_order_event(self, context):
+        at = context.received_at
+        self.trace.append((at, context.known_balance_count(0, 0),
+                           context.known_balance_count(0, 1), context.known_balance_count(0, 1, 1)))
+        if at == C2-2:
+            context.submit(place(30, 0, price=95, lots=2).command)
+        if context.parent_bar_close("ETH") is not None:
+            context.submit(place(31, 0, side=-1, price=105, lots=1).command)
+
+    def checkpoint(self):
+        return json.dumps(self.trace).encode()
+
+    @classmethod
+    def resume(cls, wire):
+        return cls(tuple(line) for line in json.loads(wire))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_same_minute_committed_fill_survives_later_path_terminal(feedback):
+    request = crossing_budget_request()
+    healthy_actor = CrossingBudgetActor()
+    healthy = endpoint().simulate(financial_request=request, market_inputs=crossing_budget_market("96"),
+                                   strategy=healthy_actor, feedback_policy=feedback)
+    prepared = prepare_bar1m_close(request, crossing_budget_market("90"), feedback_policy=feedback)
+    fills = [(30, C3, C3, C3+20, 95, 1), (31, C4, C4, C4+20, 105, 1)]
+    terminal_balances = {(0, 0): (19_915, 95, 0, 0, 0, 0, 0), (0, 1): (1, 0, 0, 0, 0, 0, 0)}
+    assert fill_facts(healthy) == fills
+    assert balances(healthy) == terminal_balances and healthy.nav == 20_110
+
+    actor = CrossingBudgetActor()
+    checkpoints = []
+    with Bar1MCloseStreamV1(prepared, horizon=C3+20) as warm:
+        warm.drain(actor)
+        first = warm.result()
+        assert fill_facts(first) == fills[:1] and first.nav == 20_105
+        assert balances(first) == {(0, 0): (19_810, 95, 0, 0, 0, 0, 0), (0, 1): (1, 1, 0, 0, 0, 0, 0)}
+        checkpoints.append(warm.checkpoint(caller_schema=CALLER, caller_state=actor.checkpoint()))
+        warm.append(C4+19, expected_generation=0)
+        warm.drain(actor)
+        prefix = warm.result()
+        assert fill_facts(prefix) == fills
+        assert balances(prefix) == terminal_balances and prefix.nav == 20_110
+        assert actor.trace[-1] == (C4+19, 19_810, 1, 1)
+        assert actor.trace == [line for line in healthy_actor.trace if line[0] < C4+20]
+        actual = prefix.native.modeled_bar_path_fills_v1()
+        touches = actual["rows"]
+        assert [(item["source_event_id"], item["segment"], item["distance_ticks"], item["price_ticks"])
+                for item in touches] == [(2, 1, 15, 95), (3, 0, 5, 105)]
+        operations = prefix.financial_audit_page("account.operations", 0)["rows"]
+        assert len(operations) == 7
+        report_operations = {item["operation_id"]: item["correlation_id"] for item in operations}
+        assert [report_operations[item["operation_id"]] for item in touches] == [30, 31]
+        packet = warm.checkpoint(caller_schema=CALLER, caller_state=actor.checkpoint())
+        checkpoints.append(packet)
+
+    first_packet, final_packet = checkpoints
+    resumed, caller = Bar1MCloseStreamV1.restore(prepared, first_packet, expected_sha256=first_packet.fingerprint,
+                                                caller_schema=CALLER)
+    with resumed:
+        assert resumed.continuation_work()["inherited_nonzero_fills"] == 1
+        resumed.append(C4+19, expected_generation=0)
+        resumed.drain(CrossingBudgetActor.resume(caller))
+        assert fill_facts(resumed.result()) == fills
+        assert resumed.result().native.modeled_bar_path_fills_v1() == actual
+        assert resumed.continuation_work()["physical_suffix"].original_nonzero_fills == 1
+
+    cold, caller = Bar1MCloseStreamV1.restore(prepared, final_packet, expected_sha256=final_packet.fingerprint,
+                                             caller_schema=CALLER)
+    with cold:
+        recovered = CrossingBudgetActor.resume(caller)
+        assert recovered.trace == actor.trace
+        assert cold.continuation_work()["inherited_nonzero_fills"] == 2
+        cold.append(C4+20, expected_generation=1)
+        with pytest.raises(ValueError, match="MODELED_BAR_PATH_EXECUTION_TERMINAL") as exc:
+            cold.drain(recovered)
+        partial = exc.value.quantbt_financial_partial
+        assert partial.modeled_bar_path_fills_v1() == actual
+        assert partial.order_execution.original_fill_count == 2
+        partial_balances = dict(zip(map(tuple, partial.balance_keys.reshape(-1, 2)),
+                                    map(tuple, partial.balance_counts.reshape(-1, 7)), strict=True))
+        assert partial_balances == terminal_balances
+        assert partial.actual_work.original_nonzero_fills == 2
+        assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 0
+        assert recovered.trace == actor.trace
