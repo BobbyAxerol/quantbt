@@ -695,6 +695,29 @@ A061–A069 đã dọn scratch tương ứng sau xác minh tiến trình. Hai b�
 A060 được giữ theo xét duyệt tự động vì các lượt nghiệm thu còn tham chiếu.
 [Biên nhận theo SHA và cleanup](convergence-declared-bar-response-receipt.json)
 
+### Khôi phục nối tiếp trên 202c0b6
+
+A070 nâng marker BAR V1 đã được xác thực trong bản sao khi restore,
+giữ ID, nguồn, cause, tài khoản và clock. A064 chụp lại được bốn
+checkpoint sau hiệu lực `+4 ns` rồi mở trong tiến trình mới. Warm và
+cold đồng nhất về cash, fill, phản hồi và trace. A074 mở tiếp bốn
+packet cũ hợp lệ và đối chiếu đúng tám lỗi từ chối packet cũ đã ghi
+phản hồi quá sớm.
+
+| Phạm vi | Kết quả trên A070 | Điều kiện còn mở |
+| --- | --- | --- |
+| OMA BAR1M | Bốn ca re-checkpoint warm/cold và 12 đối chứng packet cũ đạt. | A069 còn quyết định về hành vi ledger giữa `+4 ns` và `+20 ns` khi `cancel_accepted` mâu thuẫn với kết quả native. A071 mới có harness; full BAR1M và dữ liệu của 23 ID còn theo sổ owner. |
+| RI | Hai bản cài mở lại checkpoint A048, giữ bốn fill kế thừa, phát sinh 0 fill. Reader core-only mở cả hai archive, đối chiếu cutoff và dòng tiền có dấu `+18/−22` của fixture. | Original, signed cash/FX thực, membership, quyền RI-F và 29 signoff giữ gate riêng. |
+| Q121 | I03/I04 gọi native bốn lần trên hai vai trò, đúng tám fill và giữ lineage qua JSONL/Parquet. | Bằng chứng P0/EXM06 áp dụng cho fixture đã đăng ký. 16.7–16.8 còn các clause đã liệt kê và R05 `INCONCLUSIVE`. |
+| Hội tụ | Rustfmt, Clippy strict và 1.857 Rust đạt. CPython 3.12 đạt 2.264 cùng ID trên source, direct và sdist-built. 68 ca durable của mỗi vai trò cài nằm trong số 2.264 đó. | Scope kỹ thuật và dữ liệu còn mở được ghi theo owner; matrix CI CPython 3.11–3.13 ở mục E. |
+
+Lượt giám sát dung lượng đầu của A070 dừng khi `du` trả mã lỗi
+trong lúc Cargo chạy. Log và trạng thái ngắt được giữ riêng. Lượt
+sau đã hoàn tất Rust và kiểm tra artifact. Cleanup sau A075 giữ
+cả hai bản cài đang dùng, Cargo target, wheel, dữ liệu và log.
+Cleanup đối chiếu lại 2.713 hash và thu hồi 16.244.736 byte quan sát được.
+[Biên nhận A070](convergence-bar-durable-migration-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

@@ -76862,3 +76862,31 @@ dùng một worker đo, 5 GiB và 10.000 inode dự phòng. Giữ hai bản cài
 A060 vì còn tham chiếu kiểm chứng, dọn các scratch độc lập đã xác minh.
 [Biên nhận 31 hash](../docs/upgrades/convergence-declared-bar-response-receipt.json) ·
 [Điều kiện trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+#### D · Chụp lại checkpoint BAR và đối chiếu artifact 202c0b6
+
+Mục tiêu là bảo toàn chuỗi restore qua marker BAR V1 hợp lệ trước
+hiệu lực, kiểm lại packet đã chứa phản hồi sớm và nghiệm thu danh
+sách áp dụng trên cùng code, core và ELF.
+[Hợp đồng BAR](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Scope hội tụ](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)
+
+- OMA và native checkpoint đạt bốn ca warm/cold sau khi chụp lại ở
+  A064. A074 giữ bốn packet cũ hợp lệ và tám từ chối đúng lỗi. A069
+  còn việc quyết định hành vi ledger cho declared cancel terminal.
+- RI archive dùng checkpoint A048 đã ghim ở hai vai trò A070 với
+  bốn fill kế thừa, 0 fill thêm, cutoff 24 và hai dòng tiền có dấu
+  trong fixture. 29 signoff, Original, signed cash/FX và RI-F tiếp tục
+  theo quy tắc owner.
+- Q121 P0/EXM06 có đúng bốn lượt I03/I04 trên hai vai trò. So khớp tám
+  fill, lineage, JSONL và Parquet. 16.7–16.8 và R05 giữ phạm vi còn mở.
+- Hội tụ kiểm 1.857 ca Rust và 2.264 ID mỗi vai trò source, direct và
+  sdist-built trên CPython 3.12. Tách thành ba nhóm mỗi vai trò sau khi
+  giữ bằng chứng timeout ở A060. Scope cổng hosted giữ mục E.
+
+Một worker đo, một Cargo job, giữ 5 GiB và 10.000 inode dự phòng.
+Bằng chứng ngắt từ lần giám sát dung lượng đầu và các packet gốc
+được giữ cùng hash. Biên nhận cleanup liệt kê scratch đã bỏ và
+hai bản cài đang dùng.
+[Biên nhận artifact, tests và cleanup](../docs/upgrades/convergence-bar-durable-migration-receipt.json) ·
+[Điều kiện trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
