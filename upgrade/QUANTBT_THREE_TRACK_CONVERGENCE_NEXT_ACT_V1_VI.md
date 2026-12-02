@@ -347,6 +347,89 @@ lại theo sổ Q121/OMA. Các mục A–D độc lập tiếp tục.
 [OMA](../docs/upgrades/oma/CONVERGENCE_B6_APPLICABILITY.md) ·
 [RI Step 58](../docs/upgrades/ri/convergence-b6-applied-gates.json)
 
+#### Danh sách chốt B6 trước khi trình CI
+
+**Goal `q121-ri-oma-pre-ci-a-d` đang hoạt động và B6 đã được duyệt.**
+Danh sách này gom các việc còn lại vào cùng Goal theo phạm vi B4,
+để thực hiện trọn A–D và trình một gói CI riêng trên đúng checkout.
+Mốc kiểm hiện tại là `dcf490cc17bbef53452ce6e3ebb03f1510bd46cc`,
+tree `584044c45895b6f3d9674f3d48db7333b9da0cb7`. Ghim lại SHA/tree
+sau commit chốt. Dùng cặp core A151 và native A090 khi dependency
+seal giữ nguyên. Lượt A165 đạt bốn ca recorded V6 foreign debt
+trên mỗi wheel, gồm fixing gốc của isolated/cross, từ chối FX quá
+hạn và làm tròn một lần theo owner. Detached restore A145 giữ phạm
+vi tiền nhiệm. [Biên nhận A165](../docs/upgrades/q121-16/convergence-a165-foreign-debt-a151.json)
+
+A166 đạt **119/119 ca trên mỗi wheel A151** gồm 105 W04, 10 W03/P3
+và bốn ca funding/APF cùng Quick FX. A167 đạt **16/16 lượt gọi SDK
+legacy trên mỗi wheel**, đối chiếu 50 signature, 571 export, chín
+import và ABI. Mỗi role có 9 cảnh báo OHLCV của ca mô phỏng cũ,
+được giữ trong raw A166. Hai lượt cài dùng chung với A167 đã
+cleanup, thu hồi quan sát 96.206.848 byte và 2.122 inode. Đối chiếu
+A–D cuối vẫn theo các claim và authority bên dưới.
+[A166](../docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json) ·
+[A167](../docs/upgrades/oma/convergence-a167-legacy-sdk-a151.json)
+
+| Chặng · owner | Việc còn phải chốt và exit |
+| --- | --- |
+| **1 · A–B · Ba owner track và đầu mối hội tụ** | Đối chiếu 714 ID theo namespace. Gắn từng clause áp dụng với guide, route/symbol, owner, clock, profile, literal oracle và đối chứng, dependency và artifact. Q121 kiểm năm manifest, 734 field và 19 follow-up. RI kiểm 216 ID và 29 dòng Step 58. OMA kiểm 188 ID, 32 COR/SDK, roster affected của §19.5 và 23 ID trong 10 nhóm authority. Exit là mỗi dòng áp dụng có trạng thái, evidence hoặc đúng điều kiện chốt và owner. Đếm test theo ID và role riêng với requirement. |
+| **2 · B–D · Q121 execution, APF/WFO và reviewer** | Chốt P0–P3 và W01–W06 theo scope đã chọn. A166 đã kiểm W04 issue/repro, W03/preset/report theo A116 và phần funding→APF/Quick FX. Gắn các kết quả vừa đạt vào từng dòng áp dụng. Gắn literal route và negative vào ACC-01/09/12, #68–#72 và #30/#41. Kiểm dependency cho public composition, artifact/origins, resource RC01–12, checkpoint và rollback tương ứng. Giữ R04 `UNKNOWN` cho shadow ledger chưa có, R05 `INCONCLUSIVE_BENCHMARK`, giới hạn R06 và điều kiện từng RC theo sổ. Tách conformance, observed và calibration. Exit từng mục áp dụng là kết quả qua hoặc disposition được guide chấp nhận, với raw FAIL và first divergence được giữ. |
+| **3 · B–D · OMA, Endpoint/Q121 và reviewer độc lập** | Chốt W1–W7 và §§19.4–19.5 của phần mô phỏng đã duyệt. Đối chiếu test chịu ảnh hưởng trong 156 yêu cầu kế thừa theo source/route và roster, ghi phần đã chạy trên A151 và chỉ rerun các ca áp dụng đang thiếu. Gắn snapshot công khai A167 cho 16 lời gọi legacy trên mỗi wheel. A167 ghi zero native import và zero minute work trong các lời gọi ấy, rồi đọc ABI đã ghim. Ghi thay đổi mặc định chuẩn bị plan V3→V2 đã duyệt và giữ example V4. Gắn A149B trên core `076a486` cho tám restore theo oracle clock A134, giữ lần lỗi A134. Dùng A161/A162C cho feedback, fixed facts và rollback, A163B/A164 cho readback và coarse routes. BAR1M giữ mặc định tắt. Exit là review mới theo exact tuple với 32 dòng COR/SDK và điều kiện từng nhóm authority. C1.1, full BAR1M, profile venue, Nautilus, Original, WFO đại diện và signed cash ngoài claim mô phỏng giữ các điều kiện mở lại. |
+| **4 · B–D · RI-01/02, RI-12, Q121/producer và custodian từng nguồn** | Chốt Step 58 #02 theo bốn dòng A01/A04/A06/Regime Lab bên dưới. Áp dụng lại V11-01 readback hẹp theo A158 và A155/A155B, với 9/9 ca trên mỗi wheel. Đối chiếu #01/05/09/11/12/29 và các hàng A–D còn lại theo scope, gồm V11-16 trên cùng native account, campaign/layer/order/fill, IM/MM, oracle fill 250 USD và cutoff 24, cùng ALC-05 Original với hai arm cùng vốn/tape/horizon/chi phí và toàn bộ origin. Signed cash/FX, membership và archive theo guide và claim đã đăng ký. Giữ fixture tổng hợp đúng phạm vi. Actual authority, producer, literal oracle và đối chứng phải khớp cùng account, clock và cutoff trước khi đóng phần Original. RI-10 production giữ `PLAN_ONLY`, RI-F giữ zero looks. |
+| **5 · C–D · Đầu mối hội tụ và reviewer ba track** | Đóng các sai khác thuộc hợp đồng hiện hành, chỉ rerun test bị ảnh hưởng. Xác minh chuỗi intent → admission → fill/fees/debt → ledger → receipt → RI/APF bằng các witness cùng provenance đã đăng ký. Ghi trường hợp nào có uninterrupted/chunked/detached, membership, receipt muộn, tamper và FX vintage theo đúng fixture. Đối chiếu ba handoff, source/build inputs, core direct/sdist/rebuilt, native wheel/ELF/ABI, import origin, rollback, raw logs, lỗi, skip và custody. Exit là checkout sạch đã commit, dossier, review độc lập và các hồ sơ bắt buộc đã đạt hoặc có disposition hợp lệ. |
+
+[Guide Q121-16 và ACC](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
+[Guide RI §13.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion) ·
+[Guide OMA §§19.4–19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) ·
+[Sổ Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) ·
+[Sổ OMA](../docs/upgrades/oma/CONVERGENCE_B6_APPLICABILITY.md) ·
+[Step 58 RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+**Đầu vào cần custodian cho RI:INT-02.** Hiện 0/4 dòng có hồ sơ hợp lệ.
+Có thể nộp một hồ sơ chứa đủ bốn dòng nếu người ký có thẩm quyền
+với cả bốn. Mỗi dòng cần manifest, locator được cấp quyền, revision,
+SHA-256, quyền sử dụng, cutoff và hiệu lực của grant, hoặc quyết định
+hoãn claim theo đúng định danh nguồn/path có chữ ký và được reviewer
+chấp nhận theo Step 58 #02. Trường hợp hoãn ghi lý do, control còn áp
+dụng và điều kiện mở lại. Dùng kênh có quyền truy cập cho locator hoặc
+tài liệu riêng. RI-01/02 và producer xác minh thẩm quyền trước I/O.
+
+| Nguồn | Chứng cứ cần đối chiếu khi có grant |
+| --- | --- |
+| **A01** | Prepared request gốc và fill/account cùng run. Notional 2.000 × 4 bps một chiều = phí 0,8, kèm alias, currency, quantum và ID. |
+| **A04** | Corrective exit gốc, lệnh/fill/cancel/report cùng account, với event, availability và client receipt clocks. |
+| **A06** | Direct/prepared dùng cùng source và revision. Đối chiếu resolution/fidelity, funding, sizing, filled quantity và clocks. |
+| **Regime Lab** | Original L05 khớp digest đã đăng ký và map tới các phát hiện. L07 cần quyền và digest riêng khi trích làm evidence. |
+
+[Hồ sơ điền bốn dòng](../docs/upgrades/ri/convergence-int02-source-intake.json) ·
+[Quyền theo consumer và cutoff](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#212-v12--quyền-dùng-derived-evidence-theo-consumer-và-cutoff)
+
+**Thực thi và báo cáo.** Tái dùng ba subagent cho các phần độc lập.
+Một worker runtime/build dùng lock chung. Giữ budget B6 gồm 6 giờ
+tiến trình cộng dồn, 30 phút mỗi lượt, RSS 2 GiB, scratch đồng thời
+160 MiB, evidence mới 24 MiB, dự phòng 5 GiB và 10.000 inode.
+Trước mỗi lượt ghi inventory. Khi xong kiểm PID/FD/maps, chỉ dọn scratch
+ignored, inactive và tái lập được, rehash phần giữ và ghi bytes/inode
+thu hồi thực. Mỗi mục debt ghi ID, trạng thái, first divergence hoặc
+đầu vào thiếu, ảnh hưởng đến claim, owner, oracle, đối chứng, evidence
+và điều kiện mở lại. Cập nhật unified plan, lưu receipt và commit
+coherent local. [Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Điểm bàn giao.** Sau khi mọi exit A–D đủ điều kiện, trình duyệt E
+một lần cho SHA/tree cuối, hai workflow CI và Native Event API 0.4 Gate
+trên CPython 3.11/3.12/3.13, artifact/ELF, roster và rollback. Ghi bảy
+phụ thuộc CI của RI #01/11/12/19/27/28/29 theo phạm vi, cùng các điều
+kiện ký phát hành. Push, PR và dispatch theo gói E. Release và merge
+vào nhánh đích theo quyết định sau CI. Thay đổi phiên bản, live, profile mới, replay hoặc optimizer ngoài envelope
+và grant nguồn mới theo gate riêng của B6.
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+> Tôi xác nhận tiếp tục toàn bộ phần còn lại của A–D trong Goal
+> `q121-ri-oma-pre-ci-a-d`, theo danh sách chốt B6 và phạm vi B4.
+> Tự xử lý gap, chạy lại phần chịu ảnh hưởng, nghiệm thu, cleanup
+> và commit local. Tiếp nhận hồ sơ từ đúng owner. Khi đạt đủ exit,
+> trình một gói duyệt CI riêng trên đúng SHA/tree.
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

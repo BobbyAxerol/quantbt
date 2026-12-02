@@ -2343,3 +2343,47 @@ status. RI #02 remains pending source authority. Hosted gate E remains
 separate. [Q121](q121-16/CONVERGENCE_B6_APPLICABILITY.md) ·
 [OMA](oma/CONVERGENCE_B6_APPLICABILITY.md) ·
 [RI](ri/convergence-b6-applied-gates.json)
+
+
+### A165 · Recorded V6 foreign-debt and FX on A151
+
+Both A151 roles passed all four installed tests. Isolated and cross
+restore retain the original fixing for principal and interest. Future
+repricing is refused when the fixing is stale. Each owner's net foreign
+cash is rounded once. Membership and evidentiary authority for actual
+accounts retain their existing scope. A145 detached compatibility is
+bound to its predecessor tuple. The role installs and exact native ELF
+were verified before and after the tests. Host cleanup removed the
+two inactive sites and recorded 87,355,392 bytes and 1,828 inodes
+recovered. [A165 raw index and cleanup](q121-16/convergence-a165-foreign-debt-a151.json)
+
+The remaining A–D gates are tracked in one checklist under the approved
+B6 Goal. Four source authority decisions are still pending at RI Step 58
+#02. The hosted workflow package follows the final A–D review and
+has a separate exact-checkout approval.
+[Remaining B6 checklist](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#danh-sách-chốt-b6-trước-khi-trình-ci)
+
+
+### A166–A167 · Installed issue, report and legacy SDK checks
+
+The direct and sdist-built A151 roles each passed 119 selected cases:
+105 from W04, 10 from W03/P3 and four from the native funding/APF and
+Quick FX cutoff boundary. The exact A116 selection has no overlap with
+the V3 historical roster. The results retain nine OHLCV warnings per
+role and cover their declared fixture scope.
+[A166 and role selections](q121-16/convergence-a166-issues-examples-a151.json)
+
+Each role separately passed 16 legacy SDK calls, 50 signature checks,
+571 export comparisons and nine public import checks. Legacy calls
+performed zero native imports and zero minute work. A separate ABI
+read matched the pinned ELF. The allowed signature delta is
+`prepare_execution_plan` timing default V3 to V2. Actual fixed-fact,
+V4 and profile behavior retains the separate receipts in B6.
+[A167 and candidate SDK snapshot](oma/convergence-a167-legacy-sdk-a151.json)
+
+Two reviewed role removals include both attempts' scratch. Total
+observed recovery was 96,206,848 bytes and 2,122 inodes. Reuse of
+one staged site per role kept the offline install count at two.
+Both executions use `dcf490c` and A151/A090. The remaining B6
+checklist records scope and owner authority before E.
+[Unified plan and B6 exit](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#danh-sách-chốt-b6-trước-khi-trình-ci)

@@ -78465,3 +78465,48 @@ B6 đang thực hiện. Exit còn lại gồm các field/manifest Q121
 đúng claim, owner, bằng chứng và phép mở lại ở ba sổ track.
 Gate E tiếp tục chờ exit và phê duyệt riêng.
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a162a164)
+
+#### D · A165 và danh sách chốt A–D trước CI
+
+A165 chạy từ `dcf490c` / tree `584044c` với cặp
+A151 và ELF A090. Bốn ca recorded V6 foreign debt
+đạt trên mỗi wheel. Hai loại restore giữ fixing gốc,
+stale FX bị từ chối và rounding xảy ra một lần theo
+owner. Lượt có 54,578 giây wall, RSS đỉnh 209.808 KiB,
+scratch 81.211.392 byte và giữ thêm 114.688 byte. Hai
+cleanup hoàn tất, thu hồi quan sát 87.355.392 byte và
+1.828 inode. Chứng cứ detached A145 giữ tuple tiền nhiệm.
+[Biên nhận A165](../docs/upgrades/q121-16/convergence-a165-foreign-debt-a151.json)
+
+Danh sách chốt B6 gom toàn bộ exit còn áp dụng cho
+Q121, RI và OMA trong Goal đang chạy. R04/R05, C1.1/full
+BAR1M, RI V11-01 và dữ liệu Original giữ phạm vi đã
+duyệt. RI:INT-02 còn 0/4 dòng authority, các mục độc
+lập tiếp tục. Ghi source/oracle, trạng thái, technical
+debt, owner, closing test và cleanup vào biên nhận mỗi
+chặng. Sau khi kiểm dossier cuối và commit sạch, trình
+duyệt E riêng theo exact SHA/tree.
+[Danh sách chốt và nội dung xác nhận Goal](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#danh-sách-chốt-b6-trước-khi-trình-ci)
+
+#### D · A166/A167 · Issues, examples và legacy SDK trên A151
+
+A166 chạy đúng 119 ID mỗi wheel trên `dcf490c` /
+tree `584044c` và ELF A090. Có 105 ca issue W04, 10 W03/P3
+và bốn ca joint gồm funding→APF và Quick FX. Giữ các cảnh báo
+OHLCV trong raw và tách roster V3 lịch sử. Không có fail hoặc
+skip trong lượt chạy này. Các hàng 16.7–16.8 và ACC-12 dùng kết
+quả theo từng route, oracle và claim.
+[A166](../docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json)
+
+A167 đạt hai role cùng site của A166, trong tiến trình riêng.
+Đối chiếu 16 lượt gọi legacy, 50 signature, 571 export và chín
+import trên mỗi wheel. Trong lời gọi legacy, zero native import
+và zero minute work. Đọc ABI sau các lời gọi và ghim cùng ELF.
+Thay đổi V3→V2 chỉ ở mặc định timing chuẩn bị plan theo quyết
+định hiện hành. A167 bổ sung gate OMA §19.5 của scope B4.
+[A167](../docs/upgrades/oma/convergence-a167-legacy-sdk-a151.json)
+
+Hai role chạy tuần tự. Cùng hai cleanup thu hồi 96.206.848 byte
+và 2.122 inode quan sát, gồm cả scratch A167 và tính một lần.
+Giữ nguyên runtime và đầu vào build. Tiếp tục đối chiếu
+per-clause, exact review và nhận hồ sơ bắt buộc trước Gate E.
