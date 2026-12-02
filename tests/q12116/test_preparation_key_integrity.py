@@ -7,6 +7,7 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
+from quantbt.core.event import EVENT_CONTRACT_V2_NEXT_BAR_CLOSE
 from quantbt.preparation import CachePolicy
 from quantbt.preparation.native_execution import (
     NativeExecutionPreparationCache, NativePreparedMarket, _CACHE_KEY_FORMAT, _digest,
@@ -108,7 +109,7 @@ def rig():
 def template(rig, capital=1000.0, maintenance=0.005):
     return rig.cache.prepare_template(rig.market, contract_sizes=np.ones(1), leverages=np.ones(1),
         fee_rates=np.zeros(1), initial_capital=capital, maintenance_ratio=maintenance,
-        slippage_rate=0.0, use_funding=False, event_contract_code=3)
+        slippage_rate=0.0, use_funding=False, event_contract_code=EVENT_CONTRACT_V2_NEXT_BAR_CLOSE)
 
 
 def test_legacy_template_cache_preserves_both_formerly_colliding_economics(rig):

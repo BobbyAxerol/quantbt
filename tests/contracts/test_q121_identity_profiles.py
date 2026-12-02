@@ -239,7 +239,7 @@ def test_public_execution_alias_rename_preserves_single_instrument_economics():
             account=AccountConfig(initial_capital=1000., leverage=1.,
                 base_currency=registry.canonical_binding.definitions[0].units.settlement_asset),
             fee_rate=0., use_funding=False,
-            execution_contract="event_lifecycle_v3_next_open")
+            execution_contract="event_lifecycle_v2_next_bar_close")
         result = endpoint.backtest(data=None, symbols=[alias], prepared_market=market, prepared_instruments=registry,
             calendar_contract="exact_v2", order_commands=(OrderCommand(timestamp=market.datetime_index[1], symbol=alias,
                 side=OrderSide.BUY, order_type=OrderType.MARKET, qty=.1, order_id="entry"),))
@@ -394,7 +394,7 @@ def test_public_error_for_account_numeraire_is_not_a_silent_fx_conversion():
     _, market, registry = prepared_fixture()
     endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile="audit", backend="python",
         account=AccountConfig(initial_capital=1000., base_currency="wrong-asset"),
-        fee_rate=0., use_funding=False, execution_contract="event_lifecycle_v3_next_open")
+        fee_rate=0., use_funding=False, execution_contract="event_lifecycle_v2_next_bar_close")
     with pytest.raises(ContractError, match="ACCOUNT_NUMERAIRE_MISMATCH"):
         endpoint.backtest(data=None, symbols=market.symbols, prepared_market=market, prepared_instruments=registry,
             calendar_contract="exact_v2", order_commands=(OrderCommand(timestamp=market.datetime_index[1], symbol="PAIR",

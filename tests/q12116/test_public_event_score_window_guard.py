@@ -7,7 +7,11 @@ import pytest
 from quantbt import AccountConfig
 from quantbt.backends.native_event import NativeEventBackend, NativeEventConfig, NativeEventScoreRequirements
 from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, EVENT_LIFECYCLE_V3_NEXT_OPEN
 from quantbt.core.runtime_governance import RuntimeBudgetError, RuntimeBudgetV1
+
+
+WINDOW_CLOCKS = (EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, EVENT_LIFECYCLE_V3_NEXT_OPEN, "chronological")
 
 
 class Strategy:
@@ -30,9 +34,13 @@ def inputs(contract):
     return backend, kwargs
 
 
-@pytest.mark.parametrize("contract", ["event_lifecycle_v2_next_bar_close", "event_lifecycle_v3_next_open", "chronological"])
+@pytest.mark.parametrize("contract", WINDOW_CLOCKS)
 @pytest.mark.parametrize("start,end", [(1, None), (0, 3), (1, 3)])
 def test_legacy_callback_window_routes_exact_bounds_to_same_session_factory(monkeypatch, contract, start, end):
+    if contract == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+        with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+            inputs(contract)
+        return
     backend, kwargs = inputs(contract); strategy = Strategy(); sessions = []
     def forbidden(**kw):
         sessions.append(kw)
@@ -45,8 +53,12 @@ def test_legacy_callback_window_routes_exact_bounds_to_same_session_factory(monk
     assert sessions[0]["end_bar"] == (4 if end is None else end)
 
 
-@pytest.mark.parametrize("contract", ["event_lifecycle_v2_next_bar_close", "event_lifecycle_v3_next_open", "chronological"])
+@pytest.mark.parametrize("contract", WINDOW_CLOCKS)
 def test_full_window_still_reaches_the_same_session_factory_without_running_it(monkeypatch, contract):
+    if contract == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+        with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+            inputs(contract)
+        return
     backend, kwargs = inputs(contract); strategy = Strategy(); sessions = []
     def stopped(**kw):
         sessions.append(kw)

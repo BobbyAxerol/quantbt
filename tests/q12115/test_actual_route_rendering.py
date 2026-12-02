@@ -64,7 +64,7 @@ def actual_result(route, monkeypatch):
                     out.market(0, OrderSide.SELL, context.position_qty(0), reduce_only=True)
 
         common = dict(initial_capital=20_000., leverage=3., fee_rate=.0004, use_funding=False,
-                      execution_contract="event_lifecycle_v3_next_open")
+                      execution_contract="event_lifecycle_v2_next_bar_close")
         if route == "reactive":
             endpoint = QuantBTEndpoint.native_event_strategy(native_backend="rust",
                 reactive_kernel_mode="single_pass", reactive_runtime="numeric_every_bar_v1",

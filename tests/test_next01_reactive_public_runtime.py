@@ -51,7 +51,7 @@ def _endpoint(*, report_level: str = "audit"):
         audit_sink="memory",
         native_backend="python",
         reactive_kernel_mode="single_pass",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
     )
 
 

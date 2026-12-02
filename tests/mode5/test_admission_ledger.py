@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from quantbt import OrderCommand, OrderSide, OrderType, QuantBTEndpoint
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from tools.mode5_admission.ledger import assert_accounting, reconcile_fills
 
 
@@ -14,12 +15,18 @@ def market(prices=(100., 100., 105., 95., 110., 110.)):
                              low=np.asarray(prices)-1, close=prices, volume=1000.), index=idx)
 
 
-def run(data, commands, *, fee=.0004):
-    endpoint = QuantBTEndpoint.event_driven(
+def run(data, commands, *, fee=.0004, chronology=None):
+    options = dict(
         input_mode="orders", backend="python", profile="audit", symbols=["X"],
-        execution_contract="event_lifecycle_v3_next_open", initial_capital=20000.,
+        initial_capital=20000.,
         leverage=1., fee_rate=fee, slippage_bps=0., use_funding=False,
     )
+    if chronology is None:
+        # The accounting fixtures use equal opening and closing prices.
+        endpoint = QuantBTEndpoint.event_driven(
+            execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, **options)
+    else:
+        endpoint = QuantBTEndpoint.event_driven_chronological(chronology=chronology, **options)
     return endpoint.backtest(data=data, order_commands=commands, symbols=["X"])
 
 

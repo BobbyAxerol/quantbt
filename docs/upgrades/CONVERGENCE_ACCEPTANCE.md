@@ -2215,3 +2215,41 @@ Lượt này không dựng lại artifact và không tiêu ngân
 sách benchmark hoặc optimizer. Hai workflow và các
 chữ ký mandatory trước E giữ điều kiện theo plan.
 [Biên nhận A152](convergence-a152-retirement-delta.json)
+
+
+### A153 · Chọn test hiện hành và lịch sử sau retire V3
+
+Hai workflow dùng danh sách theo từng ID. 26 file có 922
+ID, gồm 233 hiện hành và 689 lịch sử. Roster giữ 136
+Native Event, 450 Mode 5, 102 reactive/WFO và một numeric
+visible-row. File và ID có hash, kiểm coverage nguyên bộ,
+giao rỗng, shard toàn lịch sử và shard thực sự rỗng.
+[Roster](../../tests/v3_history_roster.json)
+
+A153 đạt 807 ID hiện hành riêng biệt trên source tương đương
+A151 `06aa0eb` với A090 ELF. Test đòi dispatcher dùng JIT.
+Fixture SPI V2 dùng các giá trị phí, funding và slippage biểu
+diễn chính xác ở hệ nhị phân, giữ exact summary assertion.
+Lưu lượt lỗi và timeout. A151/A152 giữ bằng chứng installed
+hai vai trò trên đúng artifact. Core, Rust, ABI và packaging
+giữ cùng nội dung.
+
+Lượt A090 dùng CPython 3.12 cô lập và kiểm hash toàn bộ
+package members trước và sau. Năm ca lịch sử đạt. Với A090
+chỉ dùng selector Native Event hoặc numeric visible-row đã
+đăng ký trong roster. Chạy `tools/run_v3_history.py --help`
+từ môi trường đã ghim với `python -I -B` để truyền hai wheel,
+site cài, danh sách ID và đường dẫn outputs mới. Các nhóm
+Mode 5 và reactive/WFO còn lại dùng custody của từng lượt
+gốc. Không cộng 689 ID vào số test đã chạy lại. [Công cụ replay](../../tools/run_v3_history.py) ·
+[Mode 5 producer](../mode5/M5_11_CONTINUOUS_EVENT_PROVIDER.md) ·
+[Mode 5 transaction](../mode5/M5_11_6_NATIVE_TRANSACTION_CLOSURE.md)
+
+Cleanup đối chiếu 187 PID, giữ 241 file fixture trong archive và
+thu hồi 4.743.168 byte cùng 309 inode. Các lượt giữ 1.393.864
+byte, dùng 195,64 giây tiến trình và RSS đỉnh 379.832 KiB. A153
+đạt exit local của roster và delta bị ảnh hưởng. Gói B2
+ghi Q121 R05, OMA C1.1 và RI V11-01/INT-02 chờ chữ ký hoặc
+đầu vào nguồn đủ quyền. Gate E và review release giữ bước
+riêng. [Biên nhận A153](convergence-a153-v3-roster.json) ·
+[Hồ sơ ký trước CI](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)

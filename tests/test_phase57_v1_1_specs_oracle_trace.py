@@ -21,7 +21,7 @@ from quantbt import (
     prepare_market_tape,
     run_fill_replay_kernel,
 )
-from quantbt.core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.core.intrabar_kernel import FillReplayTape
 from quantbt.verification.canonical_trace_v2 import (
     CanonicalEventKindV2,
@@ -211,7 +211,7 @@ def test_phase57_current_python_and_rust_emit_normalized_legacy_v2_rows_without_
                 fee_rate=0.0005,
                 report_level="audit",
                 native_backend=backend,
-                execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN,
+                execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
             )
         )
         return engine.run_order_commands(

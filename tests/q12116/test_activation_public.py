@@ -28,7 +28,7 @@ def plan(name,*,handoffs_override=None):
     data=pd.DataFrame(dict(open=[100.,105.,110.,115.,120.],high=[101.,106.,111.,116.,121.],
         low=[99.,104.,109.,114.,119.],close=[100.,105.,110.,115.,120.],volume=[100.]*5),index=window.index)
     endpoint_kwargs=dict(initial_capital=1000.,leverage=1.,fee_rate=.0004,use_funding=False,
-        native_backend='rust',execution_contract='event_lifecycle_v3_next_open',report_level='audit',
+        native_backend='rust',execution_contract='event_lifecycle_v2_next_bar_close',report_level='audit',
         reactive_runtime='legacy_python_loop',reactive_kernel_mode='single_pass')
     return dict(name=name,window=window,tape=tape,created=created,data=data,endpoint_kwargs=endpoint_kwargs)
 

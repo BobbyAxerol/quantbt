@@ -857,7 +857,7 @@ def test_unsupported_consumers_reject_before_owner(api, capture, forbid_owner, u
                 kwargs["compiled_commands"] = compile_order_commands(
                     frame.index[:-1], [command], {"A": 0})
         if unsupported == "mismatched_override":
-            kwargs["execution_contract"] = "event_lifecycle_v3_next_open"
+            kwargs["execution_contract"] = "event_lifecycle_v2_next_bar_close"
         engine = api["NativeEventBackend"](api["NativeEventConfig"](**options))
         if unsupported == "precompiled":
             return engine.run_compiled_tape_score(datetime_index=frame.index,
@@ -873,3 +873,5 @@ def test_unsupported_consumers_reject_before_owner(api, capture, forbid_owner, u
     assert not isinstance(error, AssertionError), "native import/account guard was reached before admission"
     if unsupported == "precompiled":
         assert str(error) == "compiled commands do not match prepared market arrays"
+    elif unsupported == "mismatched_override":
+        assert str(error) == "chronological profile cannot execute with a legacy clock override"

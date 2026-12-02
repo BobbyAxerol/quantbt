@@ -484,6 +484,7 @@ def _command_inputs(bars):
 
 def test_native_preparation_identity_zero_account(evidence):
     import _quantbt_native
+    from quantbt.core.event import EVENT_CONTRACT_V2_NEXT_BAR_CLOSE
     from quantbt.preparation import CachePolicy, NativeExecutionPreparationCache
 
     binary = dict(path=_quantbt_native.__file__, sha256=_sha(Path(_quantbt_native.__file__).read_bytes()))
@@ -506,7 +507,7 @@ def test_native_preparation_identity_zero_account(evidence):
     other_market = pair("market_suffix", partial(cache.prepare_market, **suffix), suffix)
     economics = dict(contract_sizes=np.array([1.0]), leverages=np.array([5.0]),
         fee_rates=np.array([0.0002]), initial_capital=10_000.0, maintenance_ratio=0.005,
-        slippage_rate=0.0001, use_funding=True, event_contract_code=3)
+        slippage_rate=0.0001, use_funding=True, event_contract_code=EVENT_CONTRACT_V2_NEXT_BAR_CLOSE)
     template = pair("template", partial(cache.prepare_template, market, **economics),
                     dict(market=_handle(market), economics=economics))
     fee_economics = dict(economics, fee_rates=np.array([0.0003]))

@@ -30,15 +30,15 @@ def scenario(*, quantity=190., reduce_only=True, extra_side=OrderSide.BUY,
     return frame,commands
 
 
-def execute(kind,frame,commands):
+def execute(kind,frame,commands,*,execution_contract='event_lifecycle_v2_next_bar_close'):
     if kind=='callback_python':
         schedule={i:[replace(command,timestamp=frame.index[i])] for i,command in enumerate(commands)}
         return run_reactive('single_pass',ScheduledCommandStrategy(schedule),data=frame,
             initial_capital=20000.,leverage=1.,fee_rate=.0004,native_backend='python',
-            execution_contract='event_lifecycle_v3_next_open')
+            execution_contract=execution_contract)
     backend=NativeEventBackend(NativeEventConfig(account=AccountConfig(initial_capital=20000.,leverage=1.),
         fee_rate=.0004,use_funding=False,native_backend='rust' if kind=='rust' else 'python',
-        execution_contract='event_lifecycle_v3_next_open'))
+        execution_contract=execution_contract))
     return backend.run_order_commands(frame.index,commands,{'BTC':frame.close},{'BTC':frame.high},
         {'BTC':frame.low},opens={'BTC':frame.open},symbols=['BTC'])
 
@@ -69,7 +69,7 @@ def test_non_reduce_only_increase_reversal_and_legacy_reduction_keep_original_ga
 @pytest.mark.parametrize('kind',['numba','callback_python','rust'])
 def test_fee_affordability_uses_actual_fill_price_equity(kind):
     frame,commands=scenario(open_price=90.)
-    result=execute(kind,frame,commands)
+    result=execute(kind,frame,commands,execution_contract='event_lifecycle_v3_next_open')
     assert len(result.fills)==2 and result.fills[-1].price==pytest.approx(90.)
     assert result.positions.iloc[-1,0]==pytest.approx(0.)
     assert result.equity.iloc[-1]==pytest.approx(20000.-7.6+1900.-6.84)

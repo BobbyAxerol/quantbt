@@ -30,7 +30,7 @@ def _session(*, bad_volume=False):
         prepared, np.array([1.0]), np.array([5.0]), np.array([0.001]),
         1000.0, 0.005, 0.0, False,
     )
-    session.set_event_contract(3)
+    session.set_event_contract(2)
     return session
 
 

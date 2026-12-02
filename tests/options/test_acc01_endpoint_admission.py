@@ -5,7 +5,8 @@ from dataclasses import replace
 import pandas as pd
 import pytest
 
-from quantbt import AccountConfig, ExecutionConfig, NativeEventConfig, NativeOptionConfig, QuantBTEndpoint
+from quantbt import AccountConfig, ChronologicalOHLCV1, ExecutionConfig, NativeEventConfig, NativeOptionConfig, QuantBTEndpoint
+from quantbt.core.event_contracts import get_event_clock_contract
 from quantbt.core.schema import FillPricePolicy, SameBarPolicy
 from quantbt.options.capabilities import OptionCapabilityError
 
@@ -18,16 +19,19 @@ def test_acc01_generic_event_execution_nondefaults_fail_before_execution(overrid
         NativeEventConfig(account=AccountConfig(initial_capital=1000.), execution=ExecutionConfig(**override))
 
 
-@pytest.mark.parametrize("contract", ["event_lifecycle_v2_next_bar_close", "event_lifecycle_v3_next_open"])
-def test_acc01_event_named_clocks_remain_supported_with_default_generic_flags(contract):
+@pytest.mark.parametrize(("contract", "contract_id"), [
+    ("event_lifecycle_v2_next_bar_close", "event_lifecycle_v2_next_bar_close"),
+    (ChronologicalOHLCV1((0, 10), "OHLC"), "event_lifecycle_v4_chronological"),
+])
+def test_acc01_event_named_clocks_remain_supported_with_default_generic_flags(contract, contract_id):
     config = NativeEventConfig(account=AccountConfig(initial_capital=1000.), execution_contract=contract)
-    assert config.execution_contract.contract_id == contract
+    assert get_event_clock_contract(config.execution_contract).contract_id == contract_id
 
 
 @pytest.mark.parametrize("kwargs", [dict(contract_size=2.), dict(contract_size={"X": 1.}),
     dict(qty_step=.1), dict(lot_size=.1), dict(slot_size=.1), dict(min_qty=0.),
     dict(min_notional=10.), dict(funding_rate=.01), dict(funding_rate=float("nan")),
-    dict(funding_rate=pd.Series([0.])), dict(execution_contract="event_lifecycle_v3_next_open")])
+    dict(funding_rate=pd.Series([0.])), dict(execution_contract="event_lifecycle_v2_next_bar_close")])
 @pytest.mark.parametrize("complete_config", [False, True])
 def test_acc01_option_generic_endpoint_controls_reject(kwargs, complete_config):
     with pytest.raises(OptionCapabilityError, match="OPTION_GENERIC_ENDPOINT_CONFIG_UNSUPPORTED"):

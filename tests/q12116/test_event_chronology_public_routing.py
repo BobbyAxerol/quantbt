@@ -247,10 +247,14 @@ def test_shared_workload_mapping_does_not_admit_unsupported_v4_modes(workload, m
 def test_initial_backend_selection_declares_the_clock_workload_and_defers_errors(monkeypatch, clock):
     seen = []
     monkeypatch.setattr(routing, "resolve_native_event_backend", lambda **kwargs: seen.append(kwargs) or SimpleNamespace(resolved="python"))
-    routing.NativeEventBackend(routing.NativeEventConfig(
-        account=AccountConfig(initial_capital=1000.0), native_backend="rust",
-        execution_contract=profile() if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else clock,
-    ))
+    options = dict(account=AccountConfig(initial_capital=1000.0), native_backend="rust",
+        execution_contract=profile() if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else clock)
+    if clock == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+        with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+            routing.NativeEventBackend(routing.NativeEventConfig(**options))
+        assert seen == []
+        return
+    routing.NativeEventBackend(routing.NativeEventConfig(**options))
     request = seen[0]
     assert request["defer_explicit_error"] is True
     assert request["execution_contract_id"] == clock
@@ -289,16 +293,19 @@ def test_api_declares_exact_clock_and_capabilities_before_any_preparation(monkey
     monkeypatch.setattr(api, "resolve_execution_plan", capture)
     monkeypatch.setattr(api, "prepare_native_event_lifecycle", forbidden)
     monkeypatch.setattr(api, "NativeEventBackend", forbidden)
+    options = dict(datetime_index=(0, 1), commands=(), closes={}, highs={}, lows={}, opens=None, volumes=None,
+        symbols=("x",), account=AccountConfig(initial_capital=1000.0), execution=ExecutionConfig(),
+        native_backend="rust", backend_policy=None,
+        execution_contract=profile() if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else clock,
+        report_level="audit", audit_sink="memory", audit_sink_path=None,
+        funding_rate=0.0, use_funding=False, contract_size=1.0, leverage=1.0, fee_rate=0.0,
+        instruments=None, qty_step=None, lot_size=None, slot_size=None, min_qty=None, min_notional=None)
+    if clock == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+        with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+            api.execute_native_event_lifecycle(**options)
+        return
     with pytest.raises(CapturedPlan) as caught:
-        api.execute_native_event_lifecycle(
-            datetime_index=(0, 1), commands=(), closes={}, highs={}, lows={}, opens=None, volumes=None,
-            symbols=("x",), account=AccountConfig(initial_capital=1000.0), execution=ExecutionConfig(),
-            native_backend="rust", backend_policy=None,
-            execution_contract=profile() if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else clock,
-            report_level="audit", audit_sink="memory", audit_sink_path=None,
-            funding_rate=0.0, use_funding=False, contract_size=1.0, leverage=1.0, fee_rate=0.0,
-            instruments=None, qty_step=None, lot_size=None, slot_size=None, min_qty=None, min_notional=None,
-        )
+        api.execute_native_event_lifecycle(**options)
     request = caught.value.request
     assert request.execution_contract_id == clock
     assert set(CAPABILITIES).issubset(request.required_capabilities) is (clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL)
@@ -324,6 +331,11 @@ def test_planner_resolves_workload_by_clock_with_mock_metadata(monkeypatch, work
     request = BacktestRequest(endpoint_mode="orders", input_mode="orders", requested_backend="rust",
         execution_contract_id=clock, strategy_mode=mode, workload=workload, profile=RunProfile.AUDIT,
         report_level="audit", audit_sink="memory", symbols=("x",), required_capabilities=CAPABILITIES if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else ())
+    if clock == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+        with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+            resolve_execution_plan(request, rust_capability_loader=forbidden, environment={})
+        assert seen == []
+        return
     plan = resolve_execution_plan(request, rust_capability_loader=lambda: capability, environment={})
     assert plan.backend.value == "rust"
     expected = "event_chronological_v4" if clock == EVENT_LIFECYCLE_V4_CHRONOLOGICAL else legacy_id

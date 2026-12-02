@@ -78224,3 +78224,41 @@ hiệu năng rộng vào đề xuất. V3-only còn phải phân loại
 cho CI, cùng disposition của Q121 performance, RI/data
 custodian và OMA/Endpoint. Không suy từ PASS scoped
 thành nghiệm thu toàn bộ ba guide. [Hồ sơ trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b1--phạm-vi-đề-xuất-trước-ci-sau-retire-v3)
+
+
+#### D · A153 roster V3 lịch sử và hồ sơ xác nhận trước CI
+
+Mục tiêu là giữ kiểm tra kinh tế V3 đúng tuple lịch sử và đưa
+kiểm tra ứng viên sang clock đang hỗ trợ. Nền hội tụ `c0d0fc7`.
+Core source A151 `06aa0eb` và A090 ELF giữ pin theo A152.
+Q121 phụ trách Native Event, RI phụ trách Mode 5, OMA phụ
+trách chronology/fixture Q121-16. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
+[Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist)
+
+Hai workflow CI đọc roster chỉ định đúng ID. Trong 26 file
+có lịch sử V3, 922 ID chia thành 233 hiện hành và 689 lịch sử.
+Các invariant độc lập với next-open dùng V2. Ca cần chronology
+hiện hành dùng V4 với path/clock tường minh hoặc kiểm typed
+refusal. A090 kiểm lại năm ID lịch sử gồm next-open, ambiguity,
+replace, margin và numeric writer. Mode 5 lịch sử giữ pin báo
+cáo riêng. A153 không dùng lượt WFO hoặc benchmark mới.
+[Biên nhận A153](../docs/upgrades/convergence-a153-v3-roster.json) ·
+[Roster](../tests/v3_history_roster.json)
+
+Exit local yêu cầu kiểm giao/rỗng của roster, nhóm hiện hành bị
+ảnh hưởng, replay chọn lọc trên artifact lịch sử và custody sau
+cleanup. Đạt 807 ID hiện hành riêng biệt. Biên nhận giữ lỗi JIT,
+chênh turnover ở fixture SPI,
+timeout và bytecode do lần đầu tạo. Bộ source đúng A151 nên
+dùng lại artifact, giữ evidence của hai wheel A151/A152. Lượt
+local A153 có một worker, 240 giây, 1 GiB RSS, 128 MiB
+scratch, 4 MiB giữ thêm và dự phòng 5 GiB/10.000 inode.
+Đã dọn đúng scratch sau khi kiểm PID/FD và lưu 241 file
+fixture. Đĩa tăng 4.743.168 byte trống và 309 inode.
+
+Debt pre-CI giữ Q121 R05 `INCONCLUSIVE`, C1.1
+`PUBLIC_PRODUCER_OPEN` và RI V11-01/INT-02 chờ hồ sơ
+theo B2. Mỗi hàng giữ owner, lý do, bằng chứng và điều kiện
+mở lại. Hồ sơ pending không thay signoff. Gate E chờ đủ điều
+kiện A–D và quyết định đúng SHA/tree. [Gói xác nhận B2](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b2--gói-xác-nhận-phạm-vi-và-hồ-sơ-mandatory)

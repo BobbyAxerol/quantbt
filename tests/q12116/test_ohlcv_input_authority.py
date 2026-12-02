@@ -112,6 +112,10 @@ def test_legacy_order_intent_backend_refuses_ignored_clock_before_market_work(co
     from quantbt.core.schema import AccountConfig
     backend=NativeEventBackend.__new__(NativeEventBackend)
     clock=ChronologicalOHLCV1((0,),'OHLC') if contract=='v4' else 'event_lifecycle_v3_next_open'
+    if contract=='v3':
+        with pytest.raises(ValueError,match='EVENT_V3_RETIRED'):
+            NativeEventConfig(account=AccountConfig(initial_capital=1000.),execution_contract=clock)
+        return
     backend.config=NativeEventConfig(account=AccountConfig(initial_capital=1000.),execution_contract=clock)
     with pytest.raises(NotImplementedError,match='legacy OrderIntent.*clock'):
         backend.run_orders(datetime_index=object(),orders=[],closes={})

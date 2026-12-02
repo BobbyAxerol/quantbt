@@ -23,7 +23,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-NEXT_OPEN = 3
+NEXT_BAR_CLOSE = 2
 
 
 def _prepared(n_bars: int = 6):
@@ -94,7 +94,7 @@ def _request(prepared, *, output_profile: int = 2):
         0.005,
         0.0001,
         True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
         output_profile=output_profile,
     )
 
@@ -113,7 +113,7 @@ def _session(prepared):
         0.0001,
         True,
     )
-    session.set_event_contract(NEXT_OPEN)
+    session.set_event_contract(NEXT_BAR_CLOSE)
     return session
 
 
@@ -252,7 +252,7 @@ def test_typed_ir_request_compiles_once_and_matches_full_session_ir_path():
         0.005,
         0.0001,
         True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
         output_profile=2,
     )
     typed = request.execute()

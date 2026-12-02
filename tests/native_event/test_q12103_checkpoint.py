@@ -12,7 +12,7 @@ def prepared():
     index = pd.date_range("2024-01-01", periods=5, freq="h", tz="UTC")
     close = pd.Series([100., 100., 101., 102., 103.], index=index)
     backend = NativeEventBackend(NativeEventConfig(account=AccountConfig(initial_capital=20_000., leverage=3.),
-        fee_rate=0.0004, use_funding=False, native_backend="rust", execution_contract="event_lifecycle_v3_next_open"))
+        fee_rate=0.0004, use_funding=False, native_backend="rust", execution_contract="event_lifecycle_v2_next_bar_close"))
     runner = backend.prepare_rust_batched_runner(index, closes={"X": close}, highs={"X": close+1},
         lows={"X": close-1}, opens={"X": close}, symbols=["X"], contract_size=1.)
     return runner

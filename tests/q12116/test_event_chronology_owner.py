@@ -85,7 +85,7 @@ def api(capture_invocation):
     from quantbt.core.constraints import build_quantity_constraints
     from quantbt.core.event import LIQ_AFTER_FUNDING, LIQ_AFTER_ORDER, LIQ_INTRABAR
     from quantbt.core.event import ORDER_STATUS_PENDING, ORDER_STATUS_REJECTED
-    from quantbt.core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN
+    from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     from quantbt.core.orders import OrderActivationPolicy, OrderCommand
     from quantbt.core.preprocessor import build_market_arrays
     from quantbt.core.schema import OrderSide, OrderType, TimeInForce
@@ -132,7 +132,7 @@ def run_owner(request, api, capture_invocation):
             fee_rates=np.full(len(symbols), fee), initial_capital=capital,
             maintenance_ratio=maintenance, slippage=slippage,
             use_funding=funding is not None,
-            event_contract=api["EVENT_LIFECYCLE_V3_NEXT_OPEN"],
+            event_contract=api["EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE"] if legacy else profile,
         )
         if not legacy:
             kwargs["chronology"] = profile

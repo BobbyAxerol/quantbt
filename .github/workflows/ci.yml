@@ -105,7 +105,7 @@ jobs:
         env:
           Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
           Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
-        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests
+        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current
 
       - name: Retain bounded chronology fixture captures
         if: always()

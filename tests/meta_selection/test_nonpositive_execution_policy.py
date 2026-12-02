@@ -78,7 +78,7 @@ class Strategy:
 def endpoint(strategy,policy=None,meta='off',mode='mode_4_is_only_robust'):
     financial=QuantBTEndpoint.event_driven(input_mode='orders',backend='python',
         profile='audit',symbols=['X'],initial_capital=20000.,fee_rate=.0005,
-        leverage=2.,use_funding=False,execution_contract='event_lifecycle_v3_next_open')
+        leverage=2.,use_funding=False,execution_contract='event_lifecycle_v2_next_bar_close')
     mode5=mode=='mode_5_full_robust'
     cfg=dict(candidate_selection_metric='full_robust' if mode5 else 'is_only_robust',flat_min_samples=1,
         flat_eps=1.,is_subperiods=1,use_scalar_trial_scoring=False,

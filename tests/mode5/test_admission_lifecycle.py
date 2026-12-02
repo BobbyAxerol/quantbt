@@ -2,7 +2,10 @@
 
 import pytest
 
-from quantbt import OrderAction, OrderActivationPolicy, OrderCommand, OrderSide, OrderType, QuantBTEndpoint
+from quantbt import (
+    ChronologicalOHLCV1, OrderAction, OrderActivationPolicy, OrderCommand, OrderSide, OrderType, QuantBTEndpoint,
+)
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from tools.mode5_admission.ledger import assert_accounting, reconcile_fills
 from tests.mode5.test_admission_ledger import market, order, run
 
@@ -14,6 +17,11 @@ def protection(data, *, stop=95., q=10., ladder=((102., 4.), (104., 2.4), (106.,
                         qty=q, order_id="stop", **common),
             *(OrderCommand(order_type=OrderType.LIMIT, price=price, qty=qty, order_id=f"rung-{i}", **common)
               for i, (price, qty) in enumerate(ladder)))
+
+
+def _low_first(data):
+    hour_ns = 3_600_000_000_000
+    return ChronologicalOHLCV1(tuple(int(close) - hour_ns for close in data.index.as_unit("ns").asi8), "OLHC")
 
 
 @pytest.mark.parametrize("same_bar", (False, True))
@@ -39,7 +47,8 @@ def test_m5t_017_actual_partial_ladder_not_one_tp(same_bar):
 def test_m5t_018_stop_closes_only_remaining_quantity_after_partial():
     data = market((100., 100., 100., 94., 94., 94.))
     data.iloc[2, data.columns.get_loc("high")] = 103.
-    result = run(data, (order(data, 1, OrderSide.BUY, 10., "entry"), *protection(data)))
+    result = run(data, (order(data, 1, OrderSide.BUY, 10., "entry"), *protection(data)),
+                 chronology=_low_first(data))
     # Static result ledgers are command-ordered. These fills occur on distinct
     # bars, so chronological projection is unambiguous and changes no event.
     chronological = sorted(result.fills, key=lambda fill: fill.timestamp)
@@ -54,12 +63,14 @@ def test_stop_before_tp_when_both_touched_and_gap_price_not_trigger():
     data = market((100.,)*5)
     data.iloc[2, data.columns.get_loc("high")] = 108.
     data.iloc[2, data.columns.get_loc("low")] = 90.
-    result = run(data, (order(data, 1, OrderSide.BUY, 10., "entry"), *protection(data)))
+    result = run(data, (order(data, 1, OrderSide.BUY, 10., "entry"), *protection(data)),
+                 chronology=_low_first(data))
     assert [f.order_id for f in result.fills] == ["entry", "stop"]
     assert result.fills[-1].price == 95.
     assert result.positions.iloc[-1, 0] == 0.
     gap = market((100., 100., 80., 80., 80.))
-    result = run(gap, (order(gap, 1, OrderSide.BUY, 10., "entry"), *protection(gap)))
+    result = run(gap, (order(gap, 1, OrderSide.BUY, 10., "entry"), *protection(gap)),
+                 chronology=_low_first(gap))
     assert result.fills[-1].price == 80.
     assert_accounting(result, reconcile_fills(gap.index, gap.close, result.fills,
                                             initial_capital=20000., fee_rate=.0004))
@@ -83,7 +94,7 @@ def test_m5t_016_actual_amendment_only_after_close_observation():
             return ()
 
     result = QuantBTEndpoint.event_driven(backend="python", profile="audit", symbols=["X"],
-        execution_contract="event_lifecycle_v3_next_open", initial_capital=20000., leverage=1.,
+        execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, initial_capital=20000., leverage=1.,
         fee_rate=.0004, slippage_bps=0., use_funding=False).backtest(data=data, strategy=Strategy())
     assert [(f.timestamp, f.price) for f in result.fills] == [(data.index[1], 100.), (data.index[3], 101.)]
     amendments = result.metadata["order_events"]

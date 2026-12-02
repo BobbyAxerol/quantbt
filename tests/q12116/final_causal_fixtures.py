@@ -22,7 +22,7 @@ def refit_plan(name):
                 endpoint=dict(initial_capital=1000., leverage=1., fee_rate=.001,
                     use_funding=False, native_backend='rust', report_level='audit',
                     reactive_runtime='numeric_every_bar_v1', reactive_kernel_mode='single_pass',
-                    execution_contract='event_lifecycle_v3_next_open'))
+                    execution_contract='event_lifecycle_v2_next_bar_close'))
 
 
 class CausalRefitPolicy:

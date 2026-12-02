@@ -23,7 +23,7 @@ def test_actual_fill_total_survives_retention_without_extra_replay(level):
     endpoint = QuantBTEndpoint.native_event_strategy(initial_capital=20_000., leverage=3.,
         fee_rate=.0004, use_funding=False, native_backend="rust", report_level=level,
         reactive_kernel_mode="single_pass", reactive_runtime="legacy_python_loop",
-        audit_mode="native_trace", execution_contract="event_lifecycle_v3_next_open")
+        audit_mode="native_trace", execution_contract="event_lifecycle_v2_next_bar_close")
     result = endpoint.simulate(data=data, symbols=["X"], strategy=Strategy())
     assert result.metadata["observed_total_fill_count"] == 2
     assert result.metadata["emitted_command_count"] == 2

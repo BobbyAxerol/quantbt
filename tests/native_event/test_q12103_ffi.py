@@ -47,7 +47,7 @@ def _runner(*, bars=6, candidates=None):
         need_context_active_orders=True, retain_fills=True, retain_events=True,
         command_initial_capacity=2, command_hard_limit=8, **kwargs,
     )
-    runner.set_event_contract(3)
+    runner.set_event_contract(2)
     return runner
 
 

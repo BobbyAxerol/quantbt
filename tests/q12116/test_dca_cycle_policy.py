@@ -47,7 +47,8 @@ def test_cycle_requires_actual_rust_owned_transport_before_account(monkeypatch):
 
 @pytest.mark.parametrize('execution_contract',[None,'event_lifecycle_v2_next_bar_close','event_lifecycle_v3_next_open'])
 def test_cycle_refuses_legacy_clock_before_account(execution_contract):
-    with pytest.raises(ValueError, match='Python V4|chronolog'):
+    reason = 'EVENT_V3_RETIRED' if execution_contract == 'event_lifecycle_v3_next_open' else 'Python V4|chronolog'
+    with pytest.raises(ValueError, match=reason):
         QuantBTEndpoint.native_event_dca_grid(spec(), execution_contract=execution_contract, native_backend='python')
 
 

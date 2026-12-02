@@ -108,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-files-per-shard", type=int, default=8)
     parser.add_argument("--list", action="store_true", help="print the commands without running pytest")
     parser.add_argument("--keep-going", action="store_true", help="run all shards and summarize failures")
+    parser.add_argument("--v3-test-lane", choices=("current",),
+                        help="Keep the named historical V3 cases apart from current candidate tests")
     parser.add_argument("--sudo-host-tests", action="store_true",
                         help="use sudo -n only for the isolated fake-worker host PID-view integration suite")
     args = parser.parse_args(argv)
@@ -128,6 +130,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("chronology capture tests must run in a dedicated singleton shard")
             runner = "tools.chronology_capture_pytest" if chronology_capture else "pytest"
             pytest_options = ["-q", "--maxfail=1"] if chronology_capture else ["-q"]
+            if args.v3_test_lane:
+                pytest_options.extend(("-p", "tools.v3_test_roster", f"--v3-test-lane={args.v3_test_lane}"))
             command = [sys.executable, "-m", runner, *pytest_options,
                        *[str(path.relative_to(PROJECT_ROOT)) for path in shard]]
             host_test = any(path.relative_to(TEST_ROOT).as_posix() in HOST_PID_VIEW_TESTS for path in shard)

@@ -169,8 +169,8 @@ jobs:
             tests/native_event/contract/test_phase51b_portfolio_package.py \
             tests/native_event/contract/test_phase51b_capability_wheel.py
 
-      - name: Native Event full suite
-        run: .venv/bin/python -m pytest -q tests/native_event
+      - name: Current Native Event suite
+        run: .venv/bin/python -m pytest -q -p tools.v3_test_roster --v3-test-lane=current tests/native_event
 
       - name: API 0.4 full-contract closure tests
         env:
