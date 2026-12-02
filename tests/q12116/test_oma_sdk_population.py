@@ -6,10 +6,12 @@ from hashlib import sha256
 import numpy as np
 import pytest
 
+from quantbt import QuantBTEndpoint
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts._shared import ContractError
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_observations import FinancialObservationPlan
+from quantbt.core.financial_replay import FinancialOperation
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import OrderExecutionFee
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
@@ -63,7 +65,7 @@ def test_retention_keeps_paid_fees_rejection_and_original_package_population(ret
         assert result.native.order_execution.report_fee_counts is None
 
 
-def test_minute_mark_history_retains_its_earlier_peak_after_cold_restore():
+def test_minute_mark_history_retains_its_earlier_peak_after_cold_restore(monkeypatch):
     base = marks_request()
     marks = tuple(CarryEvent(i, "mark", (0, 10 * MINUTE), i * MINUTE, i * MINUTE, 71, i,
                              reference=str(price))
@@ -81,7 +83,9 @@ def test_minute_mark_history_retains_its_earlier_peak_after_cold_restore():
     schema = "oma.sdk.minute-mark-history.v1"
     with NativeFinancialStreamSessionV2(root) as stream:
         assert _advance(stream) == []
-        history = stream.result().observation_history
+        unfinalized = stream.result()
+        assert not hasattr(unfinalized, "_fixed_fact_observation_identity")
+        history = unfinalized.observation_history
         assert not history.complete
         assert history.buffers["nav"].tolist() == [100., 120.]
         checkpoint = stream.checkpoint(caller_schema=schema, caller_state=b"sealed-first-minute")
@@ -95,10 +99,13 @@ def test_minute_mark_history_retains_its_earlier_peak_after_cold_restore():
         assert _advance(restored) == []
         resumed = restored.result(finalize=True)
     fresh = execute(suffix)
-    assert fresh.observation_history.complete and resumed.observation_history.complete
+    with NativeFinancialStreamSessionV2(suffix) as stream:
+        assert _advance(stream) == []
+        one_shot = stream.result(finalize=True)
+    assert all(value.observation_history.complete for value in (fresh, one_shot, resumed))
     expected_nav = [100., 120., 108., 90., 110., 110.]
     expected_clocks = [0, MINUTE, 2 * MINUTE, 3 * MINUTE, 4 * MINUTE, 4 * MINUTE]
-    for result in (fresh, resumed):
+    for result in (fresh, one_shot, resumed):
         observations = result.observation_history.buffers
         assert observations["nav"].tolist() == expected_nav
         assert observations["clocks"][:, 0].tolist() == expected_clocks
@@ -106,6 +113,78 @@ def test_minute_mark_history_retains_its_earlier_peak_after_cold_restore():
         assert result.native.posting_count == 0
         assert result.native.position_lots.tolist() == [1]
     for field in ("clocks", "identities", "valid", "price_clocks", "price_revisions"):
-        np.testing.assert_array_equal(fresh.observation_history.buffers[field], resumed.observation_history.buffers[field])
+        for result in (one_shot, resumed):
+            np.testing.assert_array_equal(fresh.observation_history.buffers[field], result.observation_history.buffers[field])
+
+    def deny_producer(*args, **kwargs):
+        pytest.fail("fixed-fact valuation must use the existing native output")
+
+    monkeypatch.setattr(QuantBTEndpoint, "simulate", deny_producer)
+    monkeypatch.setattr(NativeFinancialStreamSessionV2, "advance_orders", deny_producer)
+    args = dict(sample_times_ns=(), reporting=BASIS)
+    static = fresh.fixed_fact_valuation(suffix, **args)
+    whole = one_shot.fixed_fact_valuation((suffix,), **args)
+    continued = resumed.fixed_fact_valuation((root, suffix), **args)
+    assert hasattr(resumed, "_fixed_fact_observation_identity")
+    for valuation in (static, whole, continued):
+        assert valuation.status == "VALID" and valuation.capital_operation_count == 0
+        assert valuation.economic_nav == tuple(expected_nav)
+        assert valuation.unit_nav == pytest.approx(expected_nav)
+        assert valuation.sampled_at_ns == tuple(expected_clocks)
+        assert valuation.drawdown_depth == valuation.unit_drawdown_depth == pytest.approx(.25)
+    assert len({valuation.execution_identity for valuation in (static, whole, continued)}) == 3
+    assert replace(resumed).fixed_fact_valuation((root, suffix), **args) == continued
+
     with pytest.raises(ContractError, match="VALUATION_EXECUTION_BINDING_REQUIRED"):
-        resumed.fixed_fact_valuation(suffix, sample_times_ns=(), reporting=BASIS)
+        resumed.fixed_fact_valuation(suffix, **args)
+    with pytest.raises(ContractError, match="VALUATION_STREAM_FINALIZATION_REQUIRED"):
+        unfinalized.fixed_fact_valuation((root,), **args)
+    for chain in ((suffix,), (suffix, root)):
+        with pytest.raises(ContractError, match="VALUATION_STREAM_REQUEST_CHAIN_MISMATCH"):
+            resumed.fixed_fact_valuation(chain, **args)
+    with pytest.raises(ContractError, match="VALUATION_GRID_MISSING"):
+        resumed.fixed_fact_valuation((root, suffix), **(args | {"sample_times_ns": (MINUTE,)}))
+
+
+def test_finalized_stream_fixed_fact_preserves_pinned_grid_and_late_mark():
+    base = marks_request(MINUTE - 1)
+    start = replace(base, as_of=MINUTE, carry_bundle=CarryBundle(()),
+                    marks=(replace(base.marks[0], value=100.),),
+                    opening_balances=((0, 0, (1000, 0, 0, 0, 0, 0, 0)),),
+                    opening_positions=((0, 0, 1, 100., 0),),
+                    observation_plan=replace(base.observation_plan, grid_times=(MINUTE,)))
+    late_mark = CarryEvent(11, "mark", (0, MINUTE), MINUTE, 2 * MINUTE, 91, 0, reference="90")
+    end = replace(start, as_of=2 * MINUTE, carry_bundle=CarryBundle((late_mark,)))
+    changed = replace(end, observation_plan=replace(end.observation_plan, grid_times=(MINUTE, 2 * MINUTE)))
+    root, suffix = (FinancialExecutionRequestV1(financial=audited(request)) for request in (start, end))
+    with NativeFinancialStreamSessionV2(root) as stream:
+        assert _advance(stream) == []
+        before = stream.state()
+        with pytest.raises(ValueError, match="changed immutable observation/risk/audit/execution policy"):
+            stream.append(FinancialExecutionRequestV1(financial=audited(changed)), expected_generation=0)
+        assert stream.state() == before
+        stream.append(suffix, expected_generation=0)
+        assert _advance(stream) == []
+        result = stream.result(finalize=True)
+
+    valuation = result.fixed_fact_valuation((root, suffix), sample_times_ns=(MINUTE,), reporting=BASIS)
+    assert valuation.sampled_at_ns == (0, MINUTE, 2 * MINUTE)
+    assert valuation.economic_nav == (1000., None, 990.)
+    assert valuation.status == "UNAVAILABLE" and valuation.drawdown_depth is None
+    with pytest.raises(ContractError, match="VALUATION_GRID_MISSING"):
+        result.fixed_fact_valuation((root, suffix), sample_times_ns=(MINUTE, 2 * MINUTE), reporting=BASIS)
+
+
+def test_finalized_stream_fixed_fact_requires_original_capital_boundaries():
+    base = marks_request()
+    withdrawal = FinancialOperation(1, 1, "capital", (0, -1, 0, 40), MINUTE, MINUTE, fees=((0, 6, 801),))
+    raw = replace(base, operations=(withdrawal,), carry_bundle=CarryBundle(()),
+                  instruments=(), marks=(), opening_positions=(),
+                  observation_plan=replace(base.observation_plan, capture_events=True))
+    original = FinancialExecutionRequestV1(financial=audited(raw))
+    with NativeFinancialStreamSessionV2(original) as stream:
+        assert _advance(stream) == []
+        finalized = stream.result(finalize=True)
+    assert finalized.native.capital_flows.size > 0
+    with pytest.raises(ContractError, match="VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED"):
+        finalized.fixed_fact_valuation((original,), sample_times_ns=(), reporting=BASIS)

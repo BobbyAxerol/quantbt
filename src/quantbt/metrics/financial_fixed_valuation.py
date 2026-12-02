@@ -6,7 +6,9 @@ from ..backends.financial_observations import FinancialObservationHistory, finan
 from ..backends.financial_replay_adapter import NativeFinancialReplayResult
 from ..contracts._shared import ContractError, content_digest
 from ..core.financial_execution_binding import FinancialExecutedBindingV1, executed_financial_binding
+from ..core.financial_stream_binding import FinancialExecutedBindingV2
 from ..core.financial_transport import financial_component
+from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from ._financial_wfo_evidence import Evidence, MissingEvidence, capital_boundaries
 from .reporting.drawdown import scan_ordered_mark_depth
 from .reporting.flow_units import FlowAwareReportingContractV1, exact_interval, reduce_unit_path
@@ -99,7 +101,7 @@ def _require_observation_source(result, binding):
 
 
 def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting):
-    """Evaluate a nested grid on one executed audited request and its retained facts."""
+    """Evaluate a nested grid on the original audited native observations."""
     if type(reporting) is not FlowAwareReportingContractV1:
         raise TypeError("exact FlowAwareReportingContractV1 required")
     if (type(sample_times_ns) is not tuple
@@ -107,11 +109,24 @@ def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting
             or any(a >= b for a, b in zip(sample_times_ns, sample_times_ns[1:]))):
         raise ValueError("sample_times_ns requires exact increasing UTC nanoseconds")
     binding = executed_financial_binding(result.metadata)
-    if type(binding) is not FinancialExecutedBindingV1:
-        raise ContractError("VALUATION_EXECUTION_BINDING_REQUIRED", "result", "use an executed audited static financial request")
-    binding.request.validate_request(original_request)
+    stream = type(binding) is FinancialExecutedBindingV2
+    if type(binding) is FinancialExecutedBindingV1:
+        binding.request.validate_request(original_request)
+        request = financial_component(original_request)
+    elif stream and type(original_request) is tuple:
+        try:
+            binding.request.validate_request_chain(original_request)
+        except OutcomeUnavailable as error:
+            raise ContractError("VALUATION_STREAM_FINALIZATION_REQUIRED", "result",
+                                "use a finalized native stream result") from error
+        except OutcomeInvalid as error:
+            raise ContractError("VALUATION_STREAM_REQUEST_CHAIN_MISMATCH", "original_request",
+                                "provide all original admitted requests in order") from error
+        request = financial_component(original_request[-1])
+    else:
+        raise ContractError("VALUATION_EXECUTION_BINDING_REQUIRED", "result",
+                            "use the original audited static request or the complete original stream request tuple")
     binding.validate_native(result.native)
-    request = financial_component(original_request)
     numeraire = f"currency:{request.reporting_currency}"
     if reporting.reporting_currency != numeraire or reporting.risk_numeraire != numeraire:
         raise ContractError("VALUATION_NUMERAIRE_MISMATCH", "reporting", "use the original signed reporting-currency basis")
@@ -124,8 +139,15 @@ def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting
         raise ContractError("VALUATION_HISTORY_REQUIRED", "observation_history", str(error)) from error
     if not evidence.complete or result.native.status not in ("COMPLETE", "UNPRICEABLE"):
         raise ContractError("VALUATION_HISTORY_INCOMPLETE", "observation_history", "complete retained valuation required")
+    if stream and len(evidence.flows):
+        raise ContractError("VALUATION_STREAM_CAPITAL_AUTHORITY_REQUIRED", "capital_flows",
+                            "authorize the native stream source ordinals and boundary clocks for capital flows")
     selected = _samples(evidence, sample_times_ns)
     b = evidence.buffers
+    if stream and (int(b["clocks"][0, 0]), int(b["clocks"][-1, 0])) != (
+            binding.request.opening_ns, binding.request.closing_ns):
+        raise ContractError("VALUATION_STREAM_BOUNDARY_MISMATCH", "observation_history",
+                            "opening and closing observations must match the admitted native window")
     clocks = tuple(int(b["clocks"][i, 0]) for i in selected)
     nav = tuple(float(b["nav"][i]) if b["valid"][i] else None for i in selected)
     reason = next((evidence.reason(i) for i in selected if evidence.reason(i) is not None), None)

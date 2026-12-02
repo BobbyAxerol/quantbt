@@ -66,7 +66,7 @@ class NativeFinancialReplayResult(_FixedFactObservationProvenance):
         return financial_resource_snapshot(self, account=account, observation=observation, include_risk=include_risk)
 
     def fixed_fact_valuation(self, original_request, *, sample_times_ns, reporting):
-        """Project retained valuations and exact capital marks over a nested grid."""
+        """Project fixed facts from a static request or a finalized stream request chain."""
         from ..metrics.financial_fixed_valuation import fixed_fact_valuation
         return fixed_fact_valuation(self, original_request, sample_times_ns=sample_times_ns, reporting=reporting)
 
@@ -299,21 +299,27 @@ def _adapt_native_financial_context(native, metadata, *, bound=None, observation
     """Common cold result adapter; V2 context was retained before admission."""
     from ..core.financial_execution_binding import FinancialExecutedBindingV1, is_executed_financial_binding
     metadata = dict(metadata)
+    stamp_observations = False
     if bound is not None:
         if not is_executed_financial_binding(bound):
             raise TypeError("exact executed financial binding required")
+        static_binding = type(bound) is FinancialExecutedBindingV1
         # V1 completion immediately above has already detached its one header.
         # Preserve that established getter/observer contract. Other ingress
         # validates the actual owner here, including every V2 stream result.
-        if type(bound) is FinancialExecutedBindingV1 and _validated_v1_header:
+        if static_binding and _validated_v1_header:
             bound.validate()
         else:
             bound.validate_native(native)
-        if type(bound) is not FinancialExecutedBindingV1:
-            expected, _ = bound.request.latest().context()
+        if static_binding:
+            stamp_observations = True
+        else:
+            chain, latest = bound.request._fields()
+            expected, _ = latest.context()
             if any(metadata.get(key) != value for key, value in expected.items()):
                 raise ValueError("stream report context differs from its before-admission witness")
-        key = "financial_execution_binding_v1" if type(bound) is FinancialExecutedBindingV1 else "financial_execution_binding_v2"
+            stamp_observations = chain["finalized"]
+        key = "financial_execution_binding_v1" if static_binding else "financial_execution_binding_v2"
         metadata[key] = bound
         metadata["financial_execution_binding_status"] = "BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION"
         from ..core.financial_actual_clock import collect_actual_clock, FinancialClockBindingV2
@@ -339,7 +345,7 @@ def _adapt_native_financial_context(native, metadata, *, bound=None, observation
         history = FinancialObservationHistory.from_native(raw)
         metadata["financial_observation_schema"] = history.schema_version
     result = NativeFinancialReplayResult(native, MappingProxyType(metadata), history)
-    if history is not None and type(bound) is FinancialExecutedBindingV1:
+    if history is not None and stamp_observations:
         from .financial_observations import financial_observation_identity
 
         provenance = financial_observation_identity(history, bound.result_identity)
