@@ -627,6 +627,16 @@ Một worker, hai role được cài tuần tự trong 12,781 giây. Đã kiểm
 Sổ ứng dụng giữ exit ACC-09 toàn cục, các profile khác và owner còn mở.
 [Sổ Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md)
 
+#### Tiến độ Goal B6 · A178
+
+Gắn biên nhận vào từng hàng Step 58, kiểm RC01–12 theo route A151,
+và xác nhận OMA A172 có thể kế thừa trên các đầu vào kỹ thuật đã
+kiểm. Giữ biên nhận RC05 V3 trong phạm vi lịch sử, plateau R07 theo
+workload, và R04 `UNKNOWN` chờ ledger gốc hoặc quyết định bằng văn bản
+đúng thẩm quyền. INT-02 còn 0/4 hồ sơ custodian. Checklist Gate E
+chờ các exit A–D áp dụng và pin cuối.
+[Biên nhận A178](../docs/upgrades/convergence-a178-b6-local-proof-successor.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

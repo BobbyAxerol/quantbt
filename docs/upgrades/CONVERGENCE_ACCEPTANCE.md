@@ -2503,3 +2503,19 @@ failure and its corrected pin are retained. Four host cleanups
 recovered 174,764,032 bytes and 3,668 inodes. Source authority and
 the separate hosted approval remain open.
 [A176](q121-16/convergence-a176-paid-expiry-a151-rollback.json)
+
+### A177–A178 · Public receipt cutoff and remaining A–D evidence
+
+A177 ran the named CAU-05 two-symbol fixture on both A151 wheels with
+A090 native. On the current public ingress the callback at 39 sees
+only symbol 0, and the callback at 41 sees both after receipt 40. Both
+fresh installations and their cleanup are sealed. This attaches a
+specific witness to ACC-09/W01. [A177 receipt](q121-16/convergence-a177-cau05-received-quotes-a151.json)
+
+A178 reconciles Step 58 and Q121 RC01–12 on checkout `c22c5d5` and tree
+`81463c4`. Technical inputs match the A172 review checkpoint, so the
+OMA modeled review, fixed facts and sealed feedback remain available for
+final candidate binding. The Step 58 overlay preserves the original
+runtime tuples and all 29 release signoff states. INT-02 has zero of
+four authority records. The exact approval target for Gate E remains
+open. [A178 evidence and limits](convergence-a178-b6-local-proof-successor.json)

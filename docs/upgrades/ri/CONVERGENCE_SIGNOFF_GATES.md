@@ -79,3 +79,17 @@ Metadata ở checkout quyết định và các hồ sơ custody đã đăng ký 
 Đối chiếu lại đủ 29 hàng với nguyên văn §13.3 và Step 58. Hàng 01, 11, 12, 29 giữ các điều kiện nghiệm thu ngoài phạm vi V11-01 readback đã duyệt. Hàng 02 chờ authority theo bảng trên. Original V11-16 và ALC-05 ở hàng 05/09 giữ điều kiện đầy đủ cho claim tương ứng. Hàng 18 cần review sáu pilot khi claim khoa học V1.1 nằm trong phạm vi. Hàng 23 giữ zero looks và zero outcomes. Chỉ phần phụ thuộc run của 01, 11, 12, 19, 27, 28, 29 chờ E. Các hàng bắt buộc khác và những claim actual cash/FX, membership và archive vẫn theo owner ở bảng Step 58. Cả 29 signoff phát hành giữ `OPEN`. [Register Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json) · [Bằng chứng trước CI](convergence-pre-ci-signoff-evidence-successor.json)
 
 Bằng chứng local dùng trong bảng gồm [partition A106](convergence-exact-installed-partition-receipt.json), [RI A096](convergence-v11-01-readback-receipt.json), [RI A113](convergence-v11-16-five-cutoff-current-receipt.json), [slot và risk](../convergence-ri-oma-technical-attachments.json), [signed-cash và membership synthetic](convergence-typed-cash-membership-cross-owner-attachments.json), [archive A122B/A106/A080](convergence-apf-archive-signoff-attachment.json), [A129](convergence-a129-opportunity-purpose.json) và [pin A117](convergence-pre-ci-signoff-evidence-successor.json). A133 đã có [biên nhận renderer và opportunity](../convergence-a133-render-and-opportunity.json). A136 ghi [biên nhận archive Quick/Research](convergence-a136-archive-transport.json). A137 ghi [biên nhận CLI trên hai bản cài](convergence-a137-installed-cli-transport.json). A139 có [biên nhận cents và cohort](convergence-a139-native-cents-and-ri-cohort.json). A141 có [join checkpoint /135](../oma/convergence-a141-hedge-funding-and-restore.json). Các ô E vẫn thiếu `run_id`, `attempt`, job, hash checkout/archive và review trên ứng viên đã duyệt. Các ô phát hành vẫn thiếu quyết định ký có scope và evidence của owner. [Workflow CI](../../../.github/workflows/ci.yml) · [Workflow Native Event API 0.4](../../../.github/workflows/native.yml)
+
+### A178 · Đính biên nhận local vào Step 58
+
+A178 đối chiếu lại cả 29 mục trên `c22c5d5` / tree `81463c4`. Hàng
+01, 11 và 29 nhận bằng chứng nhận diện gói từ A171/A172. A171 giữ 130
+ca source-only, bốn ca bị ảnh hưởng thực chạy trên A151 mỗi wheel và
+497 ca theo route kế thừa A090 mỗi wheel. V11-01 giữ readback hẹp
+9/9 trên mỗi wheel A151 theo A155/A155B. Hàng 11 và 29 nhận thêm đúng
+profile continuation/rollback A173/A175/A176 và clock A177.
+[Bằng chứng và con trỏ từng hàng](../convergence-a178-b6-local-proof-successor.json)
+
+Các quyết định đối với từng claim, 29 signoff và bảy phần chờ CI giữ
+theo Step 58. Hàng 02 còn 0/4 hồ sơ thẩm quyền. RI-F giữ zero looks.
+[Hồ sơ INT-02](convergence-int02-source-intake.json)

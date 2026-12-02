@@ -78659,3 +78659,21 @@ và thấy cả hai ở 41. A177 gắn witness hiện hành vào CAU-05/ACC-09/W
 còn các clause ACC-09 khác theo sổ áp dụng. Hai cleanup thu hồi
 87.351.296 byte và 1.828 inode, giữ raw, A088 và exact artifact.
 [Biên nhận A177](../docs/upgrades/q121-16/convergence-a177-cau05-received-quotes-a151.json)
+
+#### D · A178 · Gắn bằng chứng local vào các exit còn mở
+
+Checkout kiểm `c22c5d5` / tree `81463c4`. So A172 có 12 file hồ sơ
+thay đổi và 17 nhóm đầu vào kỹ thuật giữ nguyên. Đã kiểm hai core
+wheel, sdist, native wheel và ELF. Đối chiếu 29 hàng Step 58 với guide.
+Gắn A171/A172 vào #01/#11/#29, thêm continuation, rollback và receipt
+clock đúng tuple ở #11/#29. Giữ A172 cho OMA modeled và phân loại đủ
+RC01–12 của Q121 theo clock, route và artifact. RC05 V3 giữ lịch sử.
+R04 giữ `UNKNOWN`, plateau R07 giữ mở theo workload. Lượt chỉ đọc
+metadata và biên nhận đã niêm phong, không tạo scratch runtime.
+[Bằng chứng A178](../docs/upgrades/convergence-a178-b6-local-proof-successor.json)
+
+INT-02 chờ bốn hồ sơ custodian và xác nhận RI-01/02, producer.
+Guide Q121 cho phép owner ghi disposition phù hợp cho R04 khi ledger
+shadow gốc không có. Step 58 giữ 29 signoff mở và bảy hàng có phần
+chờ CI khi áp dụng. Mốc kiểm A178 chưa phải pin duyệt Gate E.
+[Sổ Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) · [Điều kiện R04](../docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json)
