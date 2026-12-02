@@ -76684,3 +76684,39 @@ PID/FD/maps và hash trước/sau khi dọn các lượt 026–028. Log lỗi
 harness, bằng chứng thô, wheel và checkpoint được giữ. Lượt 028
 thu hồi 182.173.696 byte và 6.765 inode. Các cổng owner bắt buộc và phê duyệt E vẫn theo sổ chung.
 [Biên nhận exact artifact, owner và cleanup](../docs/upgrades/convergence-stream-capital-receipt.json)
+
+#### D · Full Native Event và restore trên cặp artifact hiện tại
+
+**PASS_SCOPED.** Checkout `7bc94cb` khớp runtime/CI inputs
+`9d86f30`. Cài lại hai role offline, kiểm nguồn import và ABI
+0.4 với core `9530836c`, native ELF `86c16a4`. Cả 1.173 ID
+Native Event đạt qua 33 shard, gồm 30 P0. Closure Rust 17 ca,
+score/RSS và hai Rust smoke đạt. Khôi phục 16 packet Q121 ở mỗi
+role, OMA seeded và slot checkpoint, rollback bốn packet với cặp
+`/147`. Cả 14 lệnh restore/rollback trả exit 0. Giữ log lỗi
+setup ban đầu và biên nhận của các lần sửa harness.
+
+**PASS_SCOPED.** Q121 bổ sung I72-02 và API-14 gồm bốn ca
+public. TWR giữ −26,99163049% dù có khoản nạp 50, và metric
+không xác định trả null trên 64 quan sát. Đọc 22 bản ghi và
+bắt bốn đối chứng sai lệch. Scope benchmark R05 vẫn chờ comparator
+có bộ đếm cùng workload hoặc quyết định được guide cho phép.
+RI giữ hồ sơ 14 lệnh restore trên cặp mới. Cả 29 signoff,
+Original, signed actual cash và RI-F giữ điều kiện theo owner.
+
+**PASS_SCOPED.** OMA END-06/08 có bốn ca cùng một native account
+trên dữ liệu hai phút đã ghim. Ledger và report giữ riêng clock
+kinh tế và nhận. Sequential và sealed-batch feedback giữ prefix
+trước công bố khi đổi volume ở phút đầu. Mark độc lập cho null
+do stale tại phút một, NAV 19.990 tại phút hai và null tại
+terminal sau thêm 100 ns. Đây là spot fill và định giá giữ vị
+thế. Producer full BAR1M còn phải nối parent signal, path, risk
+action và feedback trên cùng route.
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md)
+
+Một worker cho từng lượt runtime, ít nhất 5 GiB và 10.000 inode
+dự phòng. Sau khi các lượt mượn kết thúc, cleanup 029 kiểm 172
+tiến trình và 227 hash, thu hồi quan sát 137.383.936 byte và 3.146
+inode. Giữ lần cài lỗi đầu, log, fixture và checkpoint. Cổng
+owner và phê duyệt CI riêng giữ theo mục E.
+[Biên nhận nghiệm thu và cleanup](../docs/upgrades/convergence-current-native-owner-receipt.json)

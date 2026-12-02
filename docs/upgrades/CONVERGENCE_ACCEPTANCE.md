@@ -388,6 +388,47 @@ wheel và sdist cuối, gồm 29 module, 47 symbol và mapping 40 ID.
 Cả 29 signoff cuối, custody và bằng chứng signed Original giữ
 điều kiện trong sổ. [Biên nhận RI và đối chiếu signoff](convergence-stream-capital-receipt.json)
 
+### Native Event và restore trên checkout `7bc94cb`
+
+Hai bộ cài offline dùng core `9530836c` và native ELF
+`86c16a4`. CI inputs và runtime của checkout khớp nguồn
+`9d86f30`, với hồi quy 1.752 ID trên từng vai trò đã ghi.
+Lượt mới đạt 1.173/1.173 Native Event theo 33 shard, gồm 30 ca
+P0. Closure trên backend Rust đạt 17 ca. Hai Rust smoke đạt ở
+25.000 bar. Cổng score trên 1.000 bar × 25 giữ cùng final equity,
+score 2,43 giây và 222,37 MiB RSS, audit 3,56 giây và 224,02 MiB
+RSS. Các kết quả ở CPython 3.12 Linux.
+[Biên nhận Native Event local](convergence-current-native-owner-receipt.json)
+
+Cả 14 lệnh restore/rollback chạy lại trên hai bộ cài mới và
+cặp rollback đã ghim. Mỗi wheel hiện tại khôi phục 16 packet Q121
+và một OMA seeded. Rebuilt kiểm slot mới và từ chối legacy root.
+Cặp `/147` đọc lại bốn packet rollback. Hai lỗi chuẩn bị harness
+được lưu trước khi chạy lại. Lượt cài đầu thiếu import phục vụ
+kiểm hash. Driver restore cần tạo đúng thư mục đích đã khai báo.
+[Biên nhận exact restore và cleanup](convergence-current-native-owner-receipt.json)
+
+Q121 thêm bốn ca public cho `I72-02` và `API-14` trên core
+đã cài. Với khoản nạp 50, hai path giữ TWR −26,99163049% và
+tương quan theo đúng nguồn. Chuỗi hằng và Sharpe không phương
+sai trả null với 64 quan sát. Đọc lại 22 bản ghi và bắt bốn đối
+chứng sai lệch. R05 giữ `INCONCLUSIVE`. Bộ đối chứng 84 lượt
+gọi đã giữ parity đầu ra nhưng thiếu bộ đếm native trên toàn
+workload. Ngoại lệ local hiện có vẫn theo điều kiện đã ghi.
+[Biên nhận Q121 và R05](convergence-current-native-owner-receipt.json)
+
+OMA thêm bốn ca END-06/08 trong phạm vi fixture đã đăng ký.
+Một account native khớp lệnh spot, ghi posting và định giá vị thế
+giữ sẵn theo mark độc lập. Hai chế độ feedback giữ cùng callback
+prefix trước công bố. Fill ghi tại clock kinh tế, client nhận
+report sau 20 ns trong fixture. Mark stale ở phút một, sẵn sàng
+ở phút hai với NAV 19.990, rồi stale ở terminal 100 ns sau phút
+hai. Hai nhánh có volume và zero volume giữ cùng NAV tại grid
+thứ hai. Parent signal, index, FX và debt mới thuộc phần kiểm
+quyền và vai trò dữ liệu. Full BAR1M còn cần producer nối parent
+signal, intraminute path, risk và feedback trên đường public.
+[Biên nhận cùng tài khoản và clock](convergence-current-native-owner-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

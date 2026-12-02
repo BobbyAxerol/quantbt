@@ -155,6 +155,14 @@ manifest. RI thêm 43 ca, rà 29 signoff và bind lại V11-01 trên
 artifact mới. R05, Original, signed owner và full BAR1M giữ cổng
 theo sổ trước E. [Biên nhận](../docs/upgrades/convergence-stream-capital-receipt.json)
 
+Checkout `7bc94cb` đã chạy lại cả 1.173 Native Event theo 33
+shard và cả 14 lệnh restore/rollback trên artifact hiện tại.
+Local gate CPython 3.12 có 30 ca P0, 17 ca closure, score/RSS
+và hai Rust smoke. Q121 thêm I72-02/API-14. OMA thêm bốn ca
+END-06/08 với cùng native account, fill, mark muộn và feedback.
+R05, Original và signed authority, full BAR1M giữ gate trước E.
+[Biên nhận exact checkout và owner](../docs/upgrades/convergence-current-native-owner-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.
