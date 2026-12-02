@@ -350,6 +350,44 @@ và VAL-07. Full BAR1M, dòng vốn V2, dữ liệu đại diện và comparator
 Nautilus tiếp tục theo authority trong sổ. [Hợp đồng fixed facts](oma/bar1m_resolution_plan_schema.md) ·
 [Biên nhận WFO và cleanup](convergence-v2-pre-ci-receipt.json)
 
+### Checkpoint local trên `9d86f30`
+
+Fixed-fact valuation V2 nay đọc dòng vốn native đã thực thi.
+Reader giữ ordinal của lần admission gốc và source clock của lần
+append đầu tiên. Đảo thứ tự operation ở suffix và cold restore
+giữ nguyên hai cặp quan sát pre/post. Oracle dùng vốn 100, rút 40
+và phí 6, rồi nạp 36 và phí 9. NAV cuối 81, drawdown theo NAV 46%
+và drawdown theo đơn vị vốn 19%. Lượt không phí giữ unit NAV 100.
+Native từ chối khi suffix bỏ operation cũ hoặc đổi source clock
+cũ. Hai ca giữ nguyên frontier. Các ca cùng timestamp, chuyển
+nội bộ và phí ngoại tệ có hồi quy ở bộ reducer chung.
+[Hợp đồng fixed facts](oma/bar1m_resolution_plan_schema.md)
+
+Core direct và core xây từ sdist trùng hash `9530836c`. Cả ba
+vai trò source, direct và rebuilt đạt cùng 1.752 ID, gồm valuation
+V1/V2, Action FX, scorer WFO, public Q121 và corrective exit.
+Native, checkpoint writer và workflow giữ cùng byte. Hồ sơ giữ
+1.173 ca Native Event và rollback của `7ff1891` ở tuple gốc, cùng
+các kiểm cold restore mới trên `9d86f30`.
+[Biên nhận bản dựng và hồi quy](convergence-stream-capital-receipt.json)
+
+Q121 chạy năm account public trên bộ cài của `ea2ca92`, kiểm
+35 bản ghi và bắt 10 đối chứng sai lệch. Các proof gắn T03/E121-03,
+hạn chót TWAP T40 và CAU-04 nhận fill tại 12 sau mốc kinh tế 10.
+Đã đối chiếu hash của năm manifest, 310 ID, 734 trường và 96 work
+package. ACC-09 và ACC-12 còn phần nghiệm thu theo clause và owner.
+R05 giữ `INCONCLUSIVE` với yêu cầu comparator đã ghi trong guide.
+[Biên nhận Q121](convergence-stream-capital-receipt.json)
+
+RI kiểm thêm 43 ID trên core của `ea2ca92`. Hai ca A04 gồm một
+control ghi nhận và một oracle tổng hợp. Sáu ca kiểm provider và
+concurrency, 35 ca kiểm dossier và transport. Lượt đầu dừng khi
+bộ đo scratch gặp lock file vừa bị xóa. Log được giữ và danh sách
+ca giữ nguyên khi chạy lại. V11-01 được đối chiếu lại trên cặp
+wheel và sdist cuối, gồm 29 module, 47 symbol và mapping 40 ID.
+Cả 29 signoff cuối, custody và bằng chứng signed Original giữ
+điều kiện trong sổ. [Biên nhận RI và đối chiếu signoff](convergence-stream-capital-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

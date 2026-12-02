@@ -76649,3 +76649,38 @@ test, wheel, log, fixture và checkpoint đã giữ. Scratch core/cài
 đặt thu hồi 149.807.104 byte và 6.652 inode. Cổng E chờ disposition
 có thẩm quyền và phê duyệt riêng cho SHA/tree của hai workflow.
 [Owner trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
+
+#### D · Hợp đồng dòng vốn V2 và đối chiếu thêm điều khoản owner
+
+**PASS_SCOPED.** Nguồn `9d86f30` nối dòng vốn fixed-fact V2 vào
+operation được native nhận lần đầu. Các kiểm tra gắn đúng flow,
+clock, phí và FX với cặp observation pre/post. Warm append, cold
+restore và static khớp oracle vốn 100, rút 40 phí 6, nạp 36 phí 9.
+NAV cuối 81, raw drawdown 46% và unit drawdown 19%. Phí bằng 0 giữ
+unit NAV 100. Bỏ operation đã admit hoặc đổi source clock trả lỗi
+trước khi thay đổi frontier. Đây là raw capital của stream đã
+finalize. Full BAR1M và nguồn vốn signed của RI/APF theo các cổng
+owner đã đăng ký.
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Hợp đồng observation và valuation](../docs/upgrades/oma/bar1m_resolution_plan_schema.md)
+
+**PASS_SCOPED.** T03/E121-03, T40 và CAU-04 thêm năm account
+public trên bộ cài trước, 35 bản ghi và 10 đối chứng sai lệch.
+ACC-01 có hash và cấu trúc của cả năm manifest. ACC-09 và ACC-12
+giữ phần scope chưa có witness hoặc chữ ký. RI thêm 43 ID
+corrective exit, provider/concurrency và các đường dossier. Rà 29
+signoff và đối chiếu lại 29 module, 47 symbol, mapping 40 ID
+V11-01 trên đúng cặp wheel/sdist mới. RI-F giữ 0 lần xem.
+[Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide RI V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md)
+
+Dựng core offline, kiểm 843 member và API 0.4 ở hai lượt cài sạch.
+Cả ba vai trò đạt cùng 1.752 ID. Ghi rõ các test V1, V2, WFO,
+Action FX và public clause đã chạy lại, cùng tuple riêng của
+Native Event và rollback trước. Rà độc lập giữ các điều kiện
+source, lịch sự kiện, atomic fee và giới hạn chứng cứ. Một worker
+cho các lượt runtime, giữ 5 GiB và 10.000 inode dự phòng. Kiểm
+PID/FD/maps và hash trước/sau khi dọn các lượt 026–028. Log lỗi
+harness, bằng chứng thô, wheel và checkpoint được giữ. Lượt 028
+thu hồi 182.173.696 byte và 6.765 inode. Các cổng owner bắt buộc và phê duyệt E vẫn theo sổ chung.
+[Biên nhận exact artifact, owner và cleanup](../docs/upgrades/convergence-stream-capital-receipt.json)

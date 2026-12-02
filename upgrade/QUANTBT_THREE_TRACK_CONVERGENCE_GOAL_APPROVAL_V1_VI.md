@@ -147,6 +147,14 @@ Original, R05, signed owner và đường chạy đầy đủ giữ gate trướ
 [Biên nhận ứng viên local](../docs/upgrades/convergence-v2-pre-ci-receipt.json) ·
 [Quyết định còn mở theo owner](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
 
+`9d86f30` mở rộng fixed-fact valuation V2 cho dòng vốn raw đã
+admit từ đúng source clock. Cold restore giữ cùng NAV, phí và
+unit drawdown. Hai core wheel trùng hash và cả ba vai trò đạt
+1.752 ID. Q121 thêm proof T03/E121-03, T40 và CAU-04 cùng năm
+manifest. RI thêm 43 ca, rà 29 signoff và bind lại V11-01 trên
+artifact mới. R05, Original, signed owner và full BAR1M giữ cổng
+theo sổ trước E. [Biên nhận](../docs/upgrades/convergence-stream-capital-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.
