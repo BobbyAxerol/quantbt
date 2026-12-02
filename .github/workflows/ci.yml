@@ -109,7 +109,7 @@ jobs:
       - name: Verify source-to-wheel module parity
         # Check the exact core snapshot immediately after its build, before
         # clean-install smoke. The native wheel is already pinned for tests.
-        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install --json-out .maturin/ci-staged-verification.json
+        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install --bind-artifacts --json-out .maturin/ci-staged-verification.json
 
       - name: Validate distribution metadata
         run: uv run twine check dist/*
@@ -154,3 +154,4 @@ jobs:
           native-dir: native-smoke
           staged-verification: .maturin/ci-staged-verification.json
           native-identity: .maturin/ci-native-identity.json
+          staged-native: separate

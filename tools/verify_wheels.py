@@ -31,6 +31,11 @@ def _sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def sha256_file(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def _normalized_distribution(name: str) -> str:
     return name.replace("-", "_").replace(".", "_").lower()
 
@@ -476,6 +481,7 @@ def verify_staged_wheels(
     direct_target_smoke: bool = False,
     public_surface_smoke: bool = False,
     editable_source_smoke: bool = False,
+    bind_artifacts: bool = False,
 ) -> dict[str, Any]:
     """Return an auditable wheel verification result or raise on a release blocker."""
 
@@ -483,9 +489,6 @@ def verify_staged_wheels(
     core_metadata = registry["versions"]["core_package"]
     native_metadata = registry["versions"]["native_package"]
     core_wheel = find_artifact(dist, core_metadata["distribution"], ".whl")
-    differences = core_wheel_source_differences(core_wheel)
-    if any(differences.values()):
-        raise RuntimeError(f"core wheel source hash mismatch: {differences}")
     native_wheel = None
     native_candidates = sorted(dist.glob("quantbt_native-*.whl"))
     if native_candidates:
@@ -500,6 +503,16 @@ def verify_staged_wheels(
         raise RuntimeError("public surface wheel smoke requires a staged native wheel")
     if editable_source_smoke and native_wheel is None:
         raise RuntimeError("editable source smoke requires a staged native wheel")
+    sdist = find_artifact(dist, core_metadata["distribution"], ".tar.gz") if bind_artifacts else None
+    artifact_paths = {
+        role: path for role, path in (
+            ("core_wheel", core_wheel), ("core_sdist", sdist), ("native_wheel", native_wheel)
+        ) if path is not None
+    }
+    artifact_hashes = {role: sha256_file(path) for role, path in artifact_paths.items()} if bind_artifacts else {}
+    differences = core_wheel_source_differences(core_wheel)
+    if any(differences.values()):
+        raise RuntimeError(f"core wheel source hash mismatch: {differences}")
     pair = None
     if native_wheel is not None:
         pair = _registry_pair(str(core_metadata["version"]), str(native_metadata["version"]))
@@ -519,7 +532,8 @@ def verify_staged_wheels(
                 core_version=str(core_metadata["version"]),
                 native_wheel=native_wheel,
             )
-        sdist = find_artifact(dist, core_metadata["distribution"], ".tar.gz")
+        if sdist is None:
+            sdist = find_artifact(dist, core_metadata["distribution"], ".tar.gz")
         clean_install_smoke(
             sdist,
             core_version=str(core_metadata["version"]),
@@ -527,7 +541,7 @@ def verify_staged_wheels(
             direct_target_smoke=direct_target_smoke,
             public_surface_smoke=public_surface_smoke,
         )
-    return {
+    result = {
         "schema": "quantbt-staged-wheel-verification-v1",
         "core_wheel": core_wheel.name,
         "native_wheel": native_wheel.name if native_wheel else None,
@@ -539,6 +553,13 @@ def verify_staged_wheels(
         "public_surface_extras": ["optimization"] if public_surface_smoke else [],
         "editable_source_smoke": bool(editable_source_smoke and install),
     }
+    if bind_artifacts:
+        for role, path in artifact_paths.items():
+            if sha256_file(path) != artifact_hashes[role]:
+                raise RuntimeError(f"{role} changed during staged verification")
+        assert sdist is not None
+        result.update(core_sdist=sdist.name, artifact_sha256=artifact_hashes)
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -546,6 +567,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dist", type=Path, required=True)
     parser.add_argument("--require-native", action="store_true")
     parser.add_argument("--skip-install", action="store_true")
+    parser.add_argument("--bind-artifacts", action="store_true", help="include the exact distribution hashes")
     parser.add_argument(
         "--direct-target-smoke",
         action="store_true",
@@ -574,6 +596,7 @@ def main(argv: list[str] | None = None) -> int:
             direct_target_smoke=args.direct_target_smoke,
             public_surface_smoke=args.public_surface_smoke,
             editable_source_smoke=args.editable_source_smoke,
+            bind_artifacts=args.bind_artifacts,
         )
     except (OSError, RuntimeError, ValueError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
         print(f"staged wheel verification failed: {exc}", file=sys.stderr)

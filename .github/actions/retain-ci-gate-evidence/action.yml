@@ -16,6 +16,9 @@ inputs:
   native-identity:
     description: JSON report from installed native wheel verification
     required: true
+  staged-native:
+    description: Whether the native wheel was included in staged verification or verified separately
+    required: true
 runs:
   using: composite
   steps:
@@ -26,6 +29,7 @@ runs:
         GATE_NATIVE_DIR: ${{ inputs.native-dir }}
         GATE_STAGED_REPORT: ${{ inputs.staged-verification }}
         GATE_NATIVE_REPORT: ${{ inputs.native-identity }}
+        GATE_STAGED_NATIVE: ${{ inputs.staged-native }}
       run: |
         shopt -s nullglob
         core=( "$GATE_CORE_DIR"/quantbt_engine-*.whl )
@@ -39,14 +43,19 @@ runs:
         mkdir ci-gate-evidence
         cp "$GATE_STAGED_REPORT" ci-gate-evidence/staged-verification.json
         cp "$GATE_NATIVE_REPORT" ci-gate-evidence/native-identity.json
+        artifact_sums="$(PYTHONPATH="$GITHUB_WORKSPACE" python -m tools.check_ci_gate_artifacts \
+          --core-wheel "${core[0]}" --core-sdist "${sdist[0]}" --native-wheel "${native[0]}" \
+          --staged-report ci-gate-evidence/staged-verification.json \
+          --native-identity ci-gate-evidence/native-identity.json --staged-native "$GATE_STAGED_NATIVE")"
         {
           printf 'commit=%s\ntree=%s\nref=%s\nrun=%s\nattempt=%s\n' \
             "$checked_out" "$(git rev-parse HEAD^{tree})" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           python -VV
         } | tee ci-gate-evidence/checkout.txt
-        sha256sum "${core[0]}" "${sdist[0]}" "${native[0]}" \
-          ci-gate-evidence/staged-verification.json ci-gate-evidence/native-identity.json \
-          ci-gate-evidence/checkout.txt | tee ci-gate-evidence/SHA256SUMS
+        {
+          printf '%s\n' "$artifact_sums"
+          sha256sum ci-gate-evidence/checkout.txt
+        } | tee ci-gate-evidence/SHA256SUMS
 
     - name: Upload exact artifact pair and custody reports
       uses: actions/upload-artifact@v4
