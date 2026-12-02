@@ -2464,3 +2464,23 @@ record and used zero new proposals or renders.
 The A172 dossier retains Gate E conditions. RI INT-02 still has
 zero of four accepted source authority records.
 [A172](convergence-a172-pre-ci-dossier.json)
+
+
+### A175 · Rollback of the exact A151 foreign-debt exports
+
+Both A151 wheel roles exported a checkpoint for each named V6
+isolated and pooled-cross scenario. The worker restored the sealed
+/79 root, applied the admitted middle suffix and preserved the
+1 MiB caller state. Each of four independent A090 processes then
+read the matching new bytes and applied only the terminal suffix.
+The installed role pairs produced byte-identical exports per margin
+law. All eight results match the modeled A145/A173 receipt, debt,
+FX and fill oracles for their stages. Each predecessor read inherits
+four fills, returns receipt 36 and adds zero physical fills.
+[A175](q121-16/convergence-a175-foreign-debt-a151-rollback.json)
+
+Four host cleanups recovered 174,768,128 bytes and 3,668 inodes.
+The four exported packets remain sealed. This result adds the
+A151 → A090 rollback direction to W05 for these two exact profiles.
+Current A–D and source-authority limits remain with the A172 dossier.
+[A172](convergence-a172-pre-ci-dossier.json)

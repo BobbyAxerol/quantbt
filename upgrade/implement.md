@@ -78595,3 +78595,23 @@ INT-02 còn 0/4 hồ sơ đủ thẩm quyền. Các nguồn RI Original,
 signed cash/FX và review theo từng scope vẫn theo B6.
 Gate E chờ chốt A–D để trình exact SHA/tree riêng.
 [Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a173a174)
+
+#### D · A175 · Rollback checkpoint nợ ngoại tệ từ A151 sang A090
+
+Checkpoint source `8857efc`, tree `b27b99b`. Tám tiến trình
+đạt, gồm bốn writer trên A151 và bốn reader A090 cho isolated
+và pooled-cross ở cả hai vai trò core. Writer chỉ nối suffix
+middle từ root `/79` tại 17 tới 33, sau đó xuất checkpoint với
+caller state 1 MiB. Reader dùng đúng digest đó, nối suffix cuối
+tới 36 và khớp oracle A145/A173. Bốn readback giữ bốn fill thừa
+kế mỗi ca, không có fill mới. Theo từng luật margin, cả hai
+wheel xuất cùng bytes. Ghi A175 vào W05 và joint D đúng
+chiều `A151 → A090` trên cùng ELF A090.
+[Biên nhận A175](../docs/upgrades/q121-16/convergence-a175-foreign-debt-a151-rollback.json)
+
+Một worker, bốn site tuần tự, tổng wall 72,921 giây.
+Host cleanup thu hồi 174.768.128 byte và 3.668 inode.
+Giữ bốn packet tổng 4.326.548 byte, tám biên nhận nghiệp vụ,
+hash và scope từng profile. Cổng CI chờ exit A–D áp dụng,
+trong đó hồ sơ authority RI INT-02 còn 0/4.
+[Tiến độ B6](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#tiến-độ-goal-b6--a175)

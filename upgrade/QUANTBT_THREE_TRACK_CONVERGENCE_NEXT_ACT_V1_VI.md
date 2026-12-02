@@ -512,6 +512,35 @@ tiếp tục là bản chuẩn bị trước CI với SHA/tree phê duyệt còn
 [Hồ sơ A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
 [Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
 
+#### Tiến độ Goal B6 · A175
+
+A175 bổ sung rollback W05 cho hai mô hình nợ ngoại tệ recorded V6
+đã đăng ký. Checkpoint được kiểm là `8857efc392c33a956b0dd525f80ab64311b47c9e`,
+tree `b27b99baf3fd83c4337862d1e496ed50635fa9c7`. Cả direct và rebuilt
+A151 đọc root `/79` ở mốc 17, append phần middle đã ghim tới 33 và
+xuất checkpoint mới với 1 MiB caller state. Bốn tiến trình A090
+đọc đúng bốn digest vừa xuất rồi append terminal tới 36.
+Cả tám ca đạt. Hai wheel A151 xuất checkpoint giống từng byte
+theo mỗi kiểu margin isolated và pooled-cross. Cả bốn file
+A151 vừa xuất cũng khớp bytes với checkpoint middle `/79`.
+[Biên nhận A175](../docs/upgrades/q121-16/convergence-a175-foreign-debt-a151-rollback.json)
+
+Middle ghi hai fill mới mỗi ca và receipt 29/30/31/33. Mỗi ca
+rollback giữ bốn fill thừa kế, zero fill mới, report 36 và khớp
+oracle A145/A173 về account, principal/interest và FX fixing. Hai
+hướng được giữ cùng bằng chứng W05. A173 là luồng `/79 → A151`.
+A175 là luồng `A151 → A090` bắt đầu từ checkpoint mới của đúng
+hai profile này. Các profile khác giữ chứng cứ riêng.
+[A173](../docs/upgrades/q121-16/convergence-a173-foreign-debt-detached-a151.json)
+
+Bốn site được cài tuần tự dưới cùng lock. Host cleanup thu hồi
+174.768.128 byte và 3.668 inode. Lưu riêng bốn file checkpoint
+tổng 4.326.548 byte cùng log, hash và biên nhận readback. Zero
+root mới hoặc replay prefix. INT-02 vẫn 0/4 hồ sơ hợp lệ
+và các điều kiện owner theo scope giữ trạng thái trên dossier.
+[A172](../docs/upgrades/convergence-a172-pre-ci-dossier.json) ·
+[Intake INT-02](../docs/upgrades/ri/convergence-int02-source-intake.json)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M
