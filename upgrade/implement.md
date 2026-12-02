@@ -76786,3 +76786,29 @@ trình E khi disposition bắt buộc đã đủ và người dùng duyệt exac
 SHA/tree cùng hai workflow.
 [Biên nhận exact candidate](../docs/upgrades/convergence-native-bar-clock-receipt.json) ·
 [Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+
+#### D · Artifact CI, archive đọc lạnh và lỗi công bố feedback
+
+`84dbc13` thay công cụ và workflow. Runtime, package source và
+native ELF `312f15e` được giữ theo hash. Ba handoff vẫn ở
+`95d4679`, `3000958`, `26aaa56`. Kiểm dependent scopes theo
+file, symbol, parser receipt và hợp đồng đọc archive. Cổng E
+tiếp tục dùng hai workflow và phê duyệt exact SHA/tree riêng.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md)
+
+| Owner | Exit hoặc kết quả đo | Debt và test tiếp theo |
+| --- | --- | --- |
+| Hội tụ/CI | PASS local cho staged và installed custody ở hai layout. Sáu sai khác bị chặn trước manifest. Xác minh 18 test tool. | Giữ mode và scope của test local. Hosted matrix 3.11–3.13 theo mục E. |
+| Q121/APF | PASS_SCOPED API-06 cho hai bảng của cùng snapshot, readback bất biến sau append và bốn đối chứng từ chối. | R05 giữ INCONCLUSIVE. Phạm vi 16.7–16.8 và signed shared sleeve theo sổ. |
+| RI/custodian | PASS_SCOPED Quick V2 đọc archive bằng core-only sau cold restore. Giữ +18/−22, membership, cutoff và grant. | Original và signed actual theo bộ hồ sơ owner. 29 signoff giữ phân tuyến trước CI, sau CI và release. |
+| OMA/Q121 | FAIL CLK-03/CLK-07/INT-10. Hai chế độ feedback lộ ACK/reject phụ thuộc fill tại close+3 ns, trước receipt close+20 ns. | Gắn dependency publication cho ACK/reject và account effects, giữ timer độc lập. Chạy lại A047, cùng-clock sequencing, shared resource, warm append và cold restore. |
+
+Giữ SHA của A043, các trace/packet, log lỗi harness, checkpoint và
+biên nhận A046–A049. Một worker, giữ 5 GiB và 10.000 inode. Lượt
+công cụ CI thu hồi 170.823.680 byte. Các scratch kinh tế có cleanup
+receipt riêng. CI và các quyền dữ liệu giữ gate tương ứng.
+[Biên nhận exact scope](../docs/upgrades/convergence-ci-custody-archive-receipt.json) ·
+[Điều kiện gửi CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

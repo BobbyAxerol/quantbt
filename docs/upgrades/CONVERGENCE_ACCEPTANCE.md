@@ -564,6 +564,69 @@ và feedback trên một owner. Chốt tác động tại cùng timestamp và ki
 ngăn phản hồi sớm từ thay đổi account khi bar chưa tới client. Gate
 exact venue, WFO đại diện và comparator theo hồ sơ OMA.
 
+### Biên nhận artifact CI và readback archive
+
+Commit công cụ `84dbc13` giữ nguyên source sản phẩm và native ELF của
+runtime `312f15e`. Ba tip bàn giao được đối chiếu lại ở `95d4679`,
+`3000958` và `26aaa56`. Q121/APF sở hữu snapshot tiền và FX.
+RI giữ quyền và identity khi đọc archive. OMA giữ chính sách clock và
+feedback. Workflow chỉ giữ bằng chứng của đúng các artifact đã qua kiểm.
+
+**PASS local · CI.** Action cũ vẫn tạo manifest cùng tên khi đổi bytes
+của core wheel, sdist hoặc native wheel sau bước kiểm. Nó cũng nhận
+receipt ELF lệch và receipt thiếu hoặc sai hash native staged. Bản sửa
+đối chiếu đúng role, tên và SHA-256 với staged receipt và native
+identity trước khi tạo `SHA256SUMS`. Native Gate chuyển hash đã xác minh
+qua `GITHUB_ENV` cho các bước tiếp theo. Chạy shell của action offline
+trên hai layout đúng và sáu layout có sai lệch. Hai layout đúng tạo
+manifest kiểm lại được. Sáu ca sai đều dừng trước manifest. Bộ 18 test
+công cụ đạt. Lượt đầu giữ log test fixture còn cố định native 0.4.3.
+Fixture hiện đọc phiên bản từ khai báo của package.
+
+**PASS_SCOPED · Q121 API-06.** Hai bảng `economic_path` và `fx` của
+cùng snapshot có hash và độ dài prefix riêng. Append vào từng bảng
+giữ nội dung snapshot và báo cáo. Kết quả theo USD giữ 100, 125,
+156,25, với lợi suất 25% mỗi kỳ và 56,25% toàn kỳ. Watermark ngày 20
+và công bố ngày 30 được kiểm riêng. Sửa cùng độ dài một trong hai
+prefix, đổi commit hay append trên archive `COMMITTED` đều bị từ chối.
+Bốn lần chuẩn hóa mới đạt qua public route, zero native import và
+replay. Phạm vi này bao phủ hai bảng trong một snapshot đã niêm phong.
+
+**PASS_SCOPED · RI Quick.** Native V2 phục hồi đoạn đã checkpoint tại
+21 và chốt cửa sổ 24 trên fixture `/132`. Một tiến trình mới chỉ cài
+core đọc directory account và inventory đã niêm phong. Hai số tiền có
+dấu là +18/−22, wallet 1.996 quote counts, bốn fill và bốn fee. Sale
+ghi sổ tại 21, client nhận tại 24, inventory công bố tại 25. Đọc lại
+giữ nguyên identity với zero native import, mô phỏng hoặc chuẩn hóa.
+Công bố sớm, thu hồi quyền và lệch digest bị từ chối trước khi đọc
+population. Bản sao sửa cùng kích thước bị chặn khi kiểm hash. Đây là
+bằng chứng mô phỏng. Hồ sơ Original và chữ ký 29 mục giữ các cổng đã
+đăng ký.
+
+**FAIL · OMA CLK-03, CLK-07 và INT-10.** Hai chế độ feedback cùng
+lộ kết quả phụ thuộc fill ở `close + 3 ns`, trước receipt tại
+`close + 20 ns`. Lệnh 20 tới native ở `close + 2 ns`. Ca có volume
+trả ACK và chiếu −5 lot khả dụng, 5 lot reserve, còn ca zero-volume
+trả `INSUFFICIENT_NATIVE_CURRENCY` và số dư 0. Fill và cash cuối kỳ
+khớp oracle. Kết quả vẫn FAIL về prefix của client và là điều kiện kỹ
+thuật trước CI. Không thay trace hiện tại bằng terminal PASS.
+
+Exit sửa lỗi phải ràng buộc thời điểm công bố theo dependency của
+tài khoản và tài nguyên. Cả nhánh có fill và nhánh zero-volume cần
+cùng một frontier cho ACK/reject phụ thuộc state. Giữ timer độc lập
+và kiểm tra shape thuần túy theo clock riêng. Sau sửa, dùng lại bốn
+lane A047 để so prefix trước receipt, thứ tự fill và ACK/reject khi
+cùng tới client, accounting cuối kỳ, cùng warm append và cold restore
+khi còn feedback chờ. Mở rộng kiểm sang hai symbol dùng chung tài
+nguyên và một tài khoản độc lập để xác nhận scope. Đây là phần của
+BAR1M. Producer intraminute đầy đủ và authority venue, WFO đại diện,
+Nautilus và signed cash tiếp tục theo sổ.
+
+Các lượt offline dùng một worker. Đã giữ fixture, artifact, log,
+harness lỗi và trace nguyên gốc. Lượt công cụ CI thu hồi 170.823.680
+byte. CI từ xa có 0 lượt trong vòng này.
+[Biên nhận CI, archive và trace OMA](convergence-ci-custody-archive-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

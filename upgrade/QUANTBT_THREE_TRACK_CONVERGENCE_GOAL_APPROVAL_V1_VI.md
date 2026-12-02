@@ -180,6 +180,14 @@ bản sửa đọc lại các packet hợp lệ đã ghim. Hai wheel và source
 sổ V11-16 hữu hạn. Cổng owner và phê duyệt E giữ nguyên quyết định.
 [Biên nhận trên artifact](../docs/upgrades/convergence-native-bar-clock-receipt.json)
 
+`84dbc13` khóa capture của cả hai workflow vào hash đã kiểm ở stage
+và lúc cài native. Hai layout offline đạt, sáu sai khác bị từ chối,
+18 test công cụ đạt. API-06 và Quick V2 có thêm readback trên artifact
+đã ghim. OMA A047 tái hiện FAIL bắt buộc ở CLK-03/07 và INT-10.
+Sửa feedback phụ thuộc state và chạy lại exact fixture trước khi gửi
+gói duyệt E.
+[Biên nhận CI, archive và feedback](../docs/upgrades/convergence-ci-custody-archive-receipt.json)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.
