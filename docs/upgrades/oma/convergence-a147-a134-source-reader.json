@@ -1,0 +1,20 @@
+{
+  "adopted_in_source_branches": false,
+  "clock_rule": "economic <= available <= received and available <= sampled",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    ".maturin/convergence-acceptance/attempt-147/ADMISSION.md": "e50be3a3a1fdffb7afaf8ce4634a2ce4a75d0490c155b9ce13d71e02d7a8b15e",
+    ".maturin/convergence-acceptance/attempt-147/run/cleanup-receipt.json": "9b77a22468d985e9de307ee877001feddff3ea7b4a90867865475b6c4f6a3196",
+    ".maturin/convergence-acceptance/attempt-147/run/execution-receipt.json": "f78eaa13c64267a6f6951e503cb42842f4768356b64f949b0ceb7a43e33d972f",
+    ".maturin/convergence-acceptance/attempt-147b/ADMISSION.md": "1d5b4dd5c09bd51896fe94796e1f33b0843795d5016ab2fedd73ef87d0f6e15e",
+    ".maturin/convergence-acceptance/attempt-147b/entry.json": "8c17d86fc4f92f37892412a73a55f64d9a2f8afc5af1d52017e4db7c76575398",
+    ".maturin/convergence-acceptance/attempt-147b/run/cleanup-receipt.json": "1133c8a66f25a9edcda95ae0a318ba22112d6812befe88899342e67f42bd9648",
+    ".maturin/convergence-acceptance/attempt-147b/run/execution-receipt.json": "4e840c7bb860b78470809b9348007eded96b48e49c7c47ff06aa32b7af14e8a6",
+    ".maturin/convergence-acceptance/attempt-147b/run/source.xml": "4458ccb1e8aad6dd20145137e2be64de4150f14bfd31718bc7e3e44f0f54f75b"
+  },
+  "final_package_test": "SEPARATE_A149",
+  "maintainer": "Local integration correction approved in user request; Q121 metrics and OMA technical concurrence",
+  "scope": "Financial WFO observation reader used by fixed-fact valuation",
+  "status": "PASS_FOCUSED_A134_SOURCE",
+  "tests": 85
+}

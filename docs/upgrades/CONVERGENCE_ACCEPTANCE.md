@@ -2120,3 +2120,18 @@ mỗi vai trò, quan sát thu hồi 12.066.816 byte. Receipt
 Original 10.000 nến không có ở đường dẫn được cung cấp.
 Phạm vi fixture 3 nến giữ claim theo từng mô hình.
 [Biên nhận A146](q121-16/convergence-a146-open-oco-causality.json)
+
+### A147B · Sửa reader fixed fact A134 trên source
+
+Q121 metrics và OMA cùng rà bản sửa tại
+`_financial_wfo_evidence._validate_rows`. Maintainer
+duyệt sửa local trên lane hội tụ. Giữ
+`economic <= available <= received` và `available <= sampled`.
+Một mẫu exchange có thể đi trước receipt của client.
+Sentinel, thứ tự mẫu, boundary và guard capital giữ
+theo typed schema. Lượt đầu thiếu fixture path khi
+collection. A147B đạt đủ 85 ca trên source với ELF
+A090, gồm ca exchange hợp lệ và hai ca từ chối sai
+clock. Exact A134 từ checkpoint trên hai wheel mới
+và adoption phía owner giữ biên nhận riêng.
+[Source A147B](oma/convergence-a147-a134-source-reader.json)

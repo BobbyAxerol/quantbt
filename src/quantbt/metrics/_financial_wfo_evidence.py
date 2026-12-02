@@ -136,8 +136,10 @@ def _offsets(values, rows, population, name):
 def _validate_rows(b, accounts):
     n = len(b["nav"])
     clocks = b["clocks"]
-    if (np.any(clocks[1:, 0] < clocks[:-1, 0]) or np.any(clocks[:, 1] > clocks[:, 2])
-            or np.any(clocks[:, 2] > clocks[:, 3]) or np.any(clocks[:, 3] > clocks[:, 0])):
+    sampled, economic, available, received = clocks.T
+    # Exchange observations may be sampled before the client receives them.
+    if (np.any(sampled[1:] < sampled[:-1]) or np.any(economic > available)
+            or np.any(available > received) or np.any(available > sampled)):
         fail("clocks", "invalid sampled/economic/available/received ordering")
     if np.any(clocks == -(1 << 63)) or np.any(b["kinds"] > 5):
         fail("clocks", "invalid native clock or observation kind")

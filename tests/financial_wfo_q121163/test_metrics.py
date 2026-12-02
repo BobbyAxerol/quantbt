@@ -144,6 +144,37 @@ def test_literal_loss_and_drawdown_are_not_hidden_by_positive_sharpe():
     assert score.max_drawdown == pytest.approx(0.1)
 
 
+@pytest.mark.parametrize(
+    "clocks, valid",
+    [
+        ((20, 10, 20, 30), True),
+        ((19, 10, 20, 30), False),
+        ((20, 10, 20, 19), False),
+    ],
+    ids=["exchange_before_client_receipt", "sample_before_availability", "receipt_before_availability"],
+)
+def test_exchange_observation_uses_availability_clock(clocks, valid):
+    request = _request(2)
+    rows = [
+        _row(0, 0, 100.0),
+        _row(1, clocks[0], 99.0, identity=(1, 71, 1), clocks=clocks),
+        _row(4, DAY, 110.0),
+        _row(4, 2 * DAY, 105.0),
+        _row(5, 2 * DAY, 105.0),
+    ]
+    result = _result(request, rows)
+    if not valid:
+        with pytest.raises(ContractError, match="invalid sampled/economic/available/received ordering") as error:
+            _score(result, request)
+        assert error.value.code == "FINANCIAL_WFO_EVIDENCE_INVALID"
+        assert error.value.field == "clocks"
+        return
+    score = _score(result, request)
+    assert score.status is Status.VALID
+    assert (score.physical_times_ns[1], score.physical_nav[1]) == (20, 99.0)
+    np.testing.assert_array_equal(result.observation_history.buffers["clocks"][1], clocks)
+
+
 @pytest.mark.parametrize("values,status", [((90.0,), Status.INSUFFICIENT),
     ((100.0, 100.0), Status.ZERO_VARIANCE), ((), Status.INSUFFICIENT)])
 def test_short_and_flat_panels_are_typed_not_zero_sharpe(values, status):

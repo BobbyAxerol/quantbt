@@ -78127,3 +78127,16 @@ OHLC thiếu thực tế về thứ tự chạm. Original và claim PnL
 10.000 nến chờ đúng receipt và binding từ owner.
 [Hướng dẫn chọn route](../docs/ohlcv_execution.md)
 [Biên nhận A146](../docs/upgrades/q121-16/convergence-a146-open-oco-causality.json)
+
+#### D · A134 reader clock, exit source A147B
+
+Bàn giao Q121 metrics sửa predicate của reader. OMA
+xác nhận facts được lấy ở clock exchange, RI đối chiếu
+boundary với typed producer. Chỉ mở quyền đọc trong
+dạng observation đã ghi, theo [guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1).
+Sample hợp lệ giữ toàn bộ clock và NAV. Giữ typed
+refusal khi availability muộn hơn sample hoặc receipt.
+A147B đạt 85 ca với A090 ELF. Commit source, rồi build
+hai core wheel mới và nối 8 checkpoint A134 để chốt
+installed. Quyền dữ liệu Original, C1.1 và ký source
+teams theo sổ riêng. [Source A147B](../docs/upgrades/oma/convergence-a147-a134-source-reader.json)
