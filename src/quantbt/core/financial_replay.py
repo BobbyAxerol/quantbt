@@ -142,6 +142,18 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .risk import required_cross_margin_capabilities
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
+    orders = request.order_bundle
+    liquidity = orders.liquidity_bundle if orders is not None else None
+    if liquidity is not None and liquidity.profile.fidelity == "bar_conditional" and any(
+        event.kind == "bar" and event.economic_at != event.available_at for event in liquidity.events
+    ):
+        from ..contracts._shared import ContractError
+
+        raise ContractError(
+            "UNSUPPORTED_BAR_CLOSE_AVAILABILITY",
+            "liquidity_bundle.events",
+            "Native bar_conditional v1 requires availability at the economic close. Client receipt may follow the close.",
+        )
     audit_requirements = audit_capabilities(request)
     from .carry import order_quota_capabilities
     from .risk import required_tiered_maintenance_capabilities
@@ -209,7 +221,6 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         require_native_boundary(BoundaryHandshakeV1(required_capabilities=tuple(sorted(required))), native)
 
     from .order_risk_observations import RecordedOrderRiskObservationPlanV1
-    orders = request.order_bundle
     spot = orders is not None and any(instrument.kind == 'spot' for instrument in orders.instruments)
     recorded_orders = orders is not None and (bool(orders.recorded_reports)
         or type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1)

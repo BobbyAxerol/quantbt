@@ -310,6 +310,69 @@ def test_bar_close_capacity_cannot_be_spent_by_new_order_after_close():
     assert fills(run(value)) == []
 
 
+@pytest.mark.parametrize("input_mode", ("orders", "strategy"))
+@pytest.mark.parametrize("transport", ("component", "envelope"))
+def test_delayed_native_bar_availability_refuses_before_import(input_mode, transport, monkeypatch):
+    import builtins
+
+    from quantbt.contracts._shared import ContractError
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
+
+    first = replace(book_event(1, 10, kind="bar", price_ticks=100, lots=100,
+                               bar_open_at=1, received=17), available_at=16)
+    second = book_event(2, 20, kind="bar", price_ticks=100, lots=50,
+                        bar_open_at=10, received=24, previous=1)
+    raw = request((first, second), (place(10, 12, price=100, lots=2),),
+                  fidelity="bar_conditional", participation=100000)
+    value = FinancialExecutionRequestV1(financial=raw) if transport == "envelope" else raw
+    assert (first.economic_at, first.available_at, first.received_at) == (10, 16, 17)
+
+    original_import = builtins.__import__
+
+    def watch_import(name, *args, **kwargs):
+        if name == "_quantbt_native":
+            pytest.fail("unsupported native bar clock reached the extension import")
+        return original_import(name, *args, **kwargs)
+
+    class NeverCalled:
+        def on_order_event(self, context):
+            pytest.fail("an unsupported bar clock reached the strategy")
+
+    monkeypatch.setattr(builtins, "__import__", watch_import)
+    endpoint = QuantBTEndpoint.event_driven(input_mode=input_mode, profile="audit",
+                                            backend="rust", accounting_backend="native_currency_v1")
+    strategy = NeverCalled() if input_mode == "strategy" else None
+    with pytest.raises(ContractError, match="UNSUPPORTED_BAR_CLOSE_AVAILABILITY"):
+        endpoint.simulate(financial_request=value, strategy=strategy)
+    assert endpoint.result is None
+
+
+def test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity():
+    class Observe:
+        def __init__(self):
+            self.liquidity = {}
+
+        def on_order_event(self, context):
+            self.liquidity[context.received_at] = context.observations.known_liquidity_values.tolist()
+
+    first = book_event(1, 10, kind="bar", price_ticks=100, lots=100, bar_open_at=1, received=13)
+    second = book_event(2, 20, kind="bar", price_ticks=101, lots=50, bar_open_at=10, received=23, previous=1)
+    raw = request((first, second), (place(10, 5, price=101, lots=2), place(11, 12, price=101, lots=3)),
+                  fidelity="bar_conditional", participation=100000, feedback_latency=7,
+                  decisions=(9, 12, 14, 19, 22, 24, 30))
+    strategy = Observe()
+    result = run(raw, strategy)
+    assert strategy.liquidity[12] == []
+    assert strategy.liquidity[14] == strategy.liquidity[22] == [100, 10, 10, 100, 10, 10]
+    assert strategy.liquidity[24] == [101, 5, 20, 101, 5, 20]
+    assert fills(result) == [(10, 100, 2), (11, 101, 3)]
+    native = result.native.order_execution
+    observed = [(int(ids[1]), int(times[0]), int(times[2])) for ids, times, codes in zip(
+        native.report_ids.reshape(-1, 6), native.report_times.reshape(-1, 3),
+        native.report_codes.reshape(-1, 2), strict=True) if codes[0] == 3]
+    assert observed == [(10, 10, 17), (11, 20, 27)]
+
+
 def test_queue_reset_keeps_unknown_price_unfilled_without_poisoning_valid_new_epoch():
     value = request([book_event(1, 1, levels=((1, 99, 5), (-1, 101, 5))),
         book_event(2, 3, kind="gap", previous=1),

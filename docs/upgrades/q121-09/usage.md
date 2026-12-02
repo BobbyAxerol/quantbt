@@ -57,6 +57,14 @@ strictly before close. An IOC arriving before an unavailable close cannot wait
 for future capacity, and a new post-close IOC cannot spend that historical bar.
 This is not the separate intrabar/session endpoint contract.
 
+The Python native boundary requires a bar's `available_at` to equal its
+`economic_at`. A later `received_at` remains valid. An unsupported availability
+clock raises `UNSUPPORTED_BAR_CLOSE_AVAILABILITY` before creating or appending to
+a native session. The restriction keeps a later admission from consuming volume
+from an interval that has already closed. Checkpoint restore checks the supplied
+root request. Historical append clocks remain subject to their original packet
+contract.
+
 Every fresh run owns mutable execution state. Reuse immutable request objects,
 not mutable accounts/strategies/cursors across runs. Financial callback sessions
 retain their existing no-replay/reset boundary; no new public prepared cache,
