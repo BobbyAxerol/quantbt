@@ -34,7 +34,7 @@ Kết quả mới giữ cùng runtime A090.
 | --- | --- |
 | Q121 16.7–16.8 | ACC-09/12, phạm vi R04/R07 còn thiếu, R05 cùng workload và actual-work counters, shared ledger attribution. |
 | RI 12 track | 29 signoff, gồm phần phụ thuộc run của bảy signoff. Cần scope adoption, Original A01/A04/A06, same-capital slot pair, grid/account trace, signed cash/FX và nguồn được cấp quyền. RI-10 production giữ `PLAN_ONLY`. RI-F vẫn zero looks. |
-| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. Gói C1.1 đã khóa thiết kế cell đầu. |
+| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. A125B đã xác minh nguồn cho cell đầu C1.1. |
 | CI và release | Trình SHA/tree và hai workflow khi đạt tiền CI. Hosted CI đang ở 0 lượt. Báo cáo trên đúng SHA, sáu job và archive trước quyết định chứng nhận release. |
 
 [Danh sách theo owner](#quyết-định-của-owner-trước-ci) ·
@@ -1503,6 +1503,19 @@ chốt đường nhận profile, firm quote, settlement và PM có
 authority nếu đưa các tuple đó vào chứng nhận. Số 23 mục
 authority mở giữ theo sổ.
 [Biên nhận policy, RFQ và recovery](oma/convergence-policy-rfq-settlement-current-scope.json)
+
+### A125/A125B · Nguồn cho cell BAR1M C1.1
+
+Ghim parent A047 giá 110 tại C2 và suffix độc lập C3 giá
+101 với volume 3 và zero. Kiểm hai prefix A047, sáu
+refusal, clock nguồn và khác biệt giữa grid thực thi với
+interval nhận close label. Giữ receipt A047 null. A125B
+khớp dữ liệu của A125 sau khi sửa biến hash của harness.
+Cả hai lượt có zero strategy callback, native call và
+account. Cleanup giữ lỗi A125 cùng bằng chứng đã ghim
+và kiểm 46 hash ở A125B. Public producer, continuation
+và path nội phút giữ các exit riêng.
+[Biên nhận A125/A125B](oma/convergence-a125-c11-source-input.json)
 
 ### Thu hồi tài nguyên và đối chiếu custody ba nhánh
 

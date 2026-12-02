@@ -77716,3 +77716,23 @@ và custodian còn phải đối chiếu signed inventory,
 grant/cutoff và production transport theo hồ sơ thật.
 Giữ 29 signoff, bảy CI attachment và RI-F zero looks.
 [Biên nhận archive](../docs/upgrades/ri/convergence-apf-archive-signoff-attachment.json)
+
+#### D · A125/A125B xác minh nguồn BAR1M C1.1
+
+Ghim head ba nhánh Q121 95d4679, RI 3000958 và OMA
+26aaa56. A125B giữ hai prefix A047, parent 110 tại C2
+và source receipt null. Suffix C3 riêng có giá 101,
+volume 3 hoặc zero, kiểm sáu refusal và clock late C3+5.
+Kéo parent gốc qua C3 vẫn trả PARENT_SIGNAL_SCOPE.
+
+A125 giữ FAIL của biến hash harness. A125B đạt source
+scope trong 1,93 giây, RSS theo cây 161.857.536 byte.
+Cleanup A125B rà 173 tiến trình, 46 hash và thu hồi
+16.384 byte. Cả hai giữ zero strategy/native/account.
+
+Overlap producer/clock, ExecutionPlan và readback theo
+owner endpoint/Q121, RI/data và OMA. Nghiệm thu kế tiếp
+cần chốt shared edit rồi chạy public matching/ledger
+và warm/cold trên hai core wheel mới. Full BAR1M còn mở.
+[Biên nhận A125/A125B](../docs/upgrades/oma/convergence-a125-c11-source-input.json) ·
+[Scope tiếp theo](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#c11--một-cell-spot-close-only-qua-producer-công-khai)

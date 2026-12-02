@@ -122,7 +122,8 @@ Mục tiêu là xác minh tín hiệu parent đã đóng tạo quyết
 phút **sau** parent. Scope đề xuất gồm một instrument, một
 account spot, dữ liệu tổng hợp, default-off. Ghim fixture
 A047 và tách suffix C2–C3 thành một request có nguồn, cutoff
-và đơn vị riêng. C1.1 giữ trạng thái `DESIGN_BOUND`.
+và đơn vị riêng. A125B xác minh phần nguồn, trạng thái
+`SOURCE_INPUT_QUALIFIED_PRODUCER_OPEN`.
 
 | Owner và route | Source và điều kiện chốt |
 | --- | --- |
@@ -148,9 +149,27 @@ lưu thêm, giữ 5 GiB và 10.000 inode dự phòng. Kiểm forecast
 theo artifact/consumer thực tế trước admission. Inventory
 chỉ có build scratch, hai consumer mới và fixture staging.
 Giữ core wheel/sdist chính xác, ELF, log, kết quả và FAIL.
-Nếu thiếu capacity hoặc owner duyệt route/clock, giữ
-`DESIGN_BOUND`. Còn path nội phút, ambiguity, shared
+Nếu thiếu capacity hoặc xác nhận owner về route/clock,
+giữ producer ở trạng thái chờ. Còn path nội phút, ambiguity, shared
 capacity, EX1/END và V2 public reader sau C1.1.
+
+**Bằng chứng nguồn A125B.** Giữ A047 nguyên bytes, parent
+`signal-0` giá 110 tại C2 và receipt nguồn null. Phút C3
+đăng ký riêng với giá 101, volume 3 hoặc zero và nhãn tài sản
+tổng hợp ETH/SYNTH_QUOTE. Request bundle C3 gồm nhãn close
+trong `[C3,C3+1)`. Grid thực thi lấy khoảng C2–C3. Mốc đến
+muộn C3+5 bị từ chối ở C3. Thiếu coverage, sai role,
+clock hoặc tài sản bị chặn. Composite có cả C3 nhưng
+kéo parent A047 qua C3 trả `PARENT_SIGNAL_SCOPE`.
+
+Trước shared edit, endpoint/Q121 cần xác nhận cách hạ
+source close, clock và lưu parent vào request/stream hiện có.
+RI/data xác nhận binding tài sản tổng hợp và quy tắc cutoff.
+OMA xác nhận oracle fill và continuation. Quy ước receipt
+bằng C2 chỉ áp dụng cho fixture được đăng ký. Kết quả A125B
+đã xác minh dữ liệu nguồn với zero tài khoản native hoặc
+strategy callback. Phép thử kế tiếp là public route và restore.
+[Biên nhận A125/A125B](../docs/upgrades/oma/convergence-a125-c11-source-input.json)
 
 [Minute resolver](../src/quantbt/contracts/minute_resolution.py) ·
 [Qualified bundle](../src/quantbt/contracts/bundle.py) ·
