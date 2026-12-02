@@ -1828,3 +1828,26 @@ hành. A129/A133 được đính theo đúng scope local. Tất cả 29
 signoff giữ trạng thái OPEN. RI-10 production giữ PLAN_ONLY.
 RI-F giữ zero looks theo hồ sơ riêng.
 [Bảng điều kiện RI](ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+### A135 · SVG/PDF và ca carry không có fill của APF
+
+Cả hai wheel A090 dùng public APF producer và
+APFResult.plot trên hai fixture tổng hợp đã đăng ký.
+Ca dòng tiền sáng giữ NAV theo đơn vị, tiền thực và
+drawdown của A133. Ca carry tối giữ NAV 900 → 930,
+PnL 30, không có dòng tiền ngoài, TWR 1/30 và drawdown
+5/932. Chỉ số dựa trên giao dịch trả null. Phần ghi
+sổ native thuộc phạm vi nghiệm thu riêng.
+
+Desktop một trang 1.008 × 648 pt. Mobile hai trang
+518,4 × 792 pt giữ đủ panel. Kiểm artwork SVG qua XML
+và kích thước của từng trang PDF qua Poppler đã ghim.
+Các lần thử ghi đè trả lỗi và giữ nguyên file cũ. Đã
+giữ 10 tệp SVG/PDF, kết quả APF, log và hash. Cả hai
+role khớp số liệu và cấu trúc. M07 có thêm phần APF
+SVG/PDF và no-fill trên A090. Các family kết quả
+financial/WFO vẫn cần biên nhận theo scope cuối.
+
+Một worker, 28,07 giây, RSS cao nhất 275.939.328 byte.
+Cleanup chỉ thu hồi scratch A135.
+[Biên nhận A135](q121-16/convergence-a135-apf-vector-exports.json)

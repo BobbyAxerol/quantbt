@@ -77911,3 +77911,19 @@ phát hành. A129/A133 được gắn đúng phạm vi. Cả 29 signoff
 vẫn OPEN. RI-10 production PLAN_ONLY và RI-F zero looks
 giữ gate tương ứng.
 [Bảng điều kiện RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+#### D · A135 Q121 W03/M07 SVG/PDF và no-fill carry
+
+Hai bản cài A090 đạt public APF plot trên fixture
+offset sáng desktop và carry tối mobile hai trang.
+Oracle carry giữ NAV 900 → 930, PnL 30, TWR 1/30,
+drawdown 5/932 và null cho các metric giao dịch.
+XML và Poppler xác nhận các trang, artist giữ dữ
+kiện nguồn, export từ chối ghi đè. Số liệu, scope
+và cấu trúc khớp giữa hai role.
+
+Một worker, 28,07 giây, RSS cao nhất 275.939.328 byte.
+Giữ 10 tệp SVG/PDF với hash, kết quả APF, log parser
+và cleanup. Trả kết quả theo phạm vi APF tổng hợp.
+M07 financial/WFO và Q121 16.7–16.8 còn các exit riêng.
+[Biên nhận A135](../docs/upgrades/q121-16/convergence-a135-apf-vector-exports.json)
