@@ -78885,3 +78885,22 @@ chốt hai core wheel, cold khác tiến trình C1.3, packet A183 tiền nhiệm
 qua ELF mới, và ca V6 theo sổ RI. Full BAR1M còn suffix, protection,
 risk và các exit §10.7 đã ghi. Không thay đổi scope Step 58 hay Gate E.
 [Biên nhận A186C](../docs/upgrades/oma/convergence-a186c-modeled-path-source.json)
+
+#### OMA-11 · WFO coarse với fixture ghim A188B
+
+Fixture tổng hợp 180 bar ghim theo Phase 76, seed 17, explicit V2
+next-close, audit và reset-flat. Ba mode 1/4/5 dùng scalar +1 hoặc
+bank batch `[-1,+1]` cố định. A188 pilot đạt Mode 4 scalar trên
+hai wheel. A188B đạt sáu tổ hợp trên mỗi wheel A185/A090, tổng 24
+public study fresh/prepared. Trace và work census khớp giữa hai
+vai trò. Mode 5 chỉ kiểm full-sample calibration. Optimizer, minute
+preparation, truy cập mạng và holdout đều zero.
+
+Một worker, trần 180 giây mỗi role, 2 GiB RSS, staging 128 MiB,
+24 MiB evidence và dự phòng 5 GiB/10.000 inode. A188B dùng 9,994
+và 9,053 giây, RSS tối đa 286.816 KiB. Bốn consumer A188/A188B
+đã dọn, quan sát thu hồi 174.956.544 byte và 3.692 inode.
+Giữ report literal, work/cost và checksum. Bằng chứng này đóng
+đối chiếu tính đúng và chi phí trong fixture; phần workload thực
+đại diện, fine path và claim hiệu năng rộng giữ exit nhóm 8.
+[Biên nhận A188B](../docs/upgrades/oma/convergence-a188b-fixed-wfo-roles.json)
