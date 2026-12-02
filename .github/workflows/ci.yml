@@ -103,7 +103,7 @@ jobs:
       - name: Verify source-to-wheel module parity
         # Check the exact core snapshot immediately after its build, before
         # clean-install smoke. The native wheel is already pinned for tests.
-        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install
+        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install --json-out .maturin/ci-staged-verification.json
 
       - name: Validate distribution metadata
         run: uv run twine check dist/*
@@ -138,3 +138,13 @@ jobs:
 
       - name: Pool Alpha import compatibility smoke
         run: uv run python -c "from quantbt import QuantBTEndpoint; print(QuantBTEndpoint)"
+
+      - name: Retain exact CI gate artifacts
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/retain-ci-gate-evidence
+        with:
+          artifact-name: quantbt-ci-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          core-dir: dist
+          native-dir: native-smoke
+          staged-verification: .maturin/ci-staged-verification.json
+          native-identity: .maturin/ci-native-identity.json

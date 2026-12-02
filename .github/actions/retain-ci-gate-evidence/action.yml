@@ -1,0 +1,58 @@
+name: Retain exact CI gate evidence
+description: Preserve the checked-out source identity, exact distributions and installed verification after a certification run.
+inputs:
+  artifact-name:
+    description: Unique artifact name for the workflow, interpreter and attempt
+    required: true
+  core-dir:
+    description: Directory containing the core wheel and sdist
+    required: true
+  native-dir:
+    description: Directory containing the native companion wheel
+    required: true
+  staged-verification:
+    description: JSON report from the staged wheel verifier
+    required: true
+  native-identity:
+    description: JSON report from installed native wheel verification
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Bind artifact hashes to the checked-out tree
+      shell: bash
+      env:
+        GATE_CORE_DIR: ${{ inputs.core-dir }}
+        GATE_NATIVE_DIR: ${{ inputs.native-dir }}
+        GATE_STAGED_REPORT: ${{ inputs.staged-verification }}
+        GATE_NATIVE_REPORT: ${{ inputs.native-identity }}
+      run: |
+        shopt -s nullglob
+        core=( "$GATE_CORE_DIR"/quantbt_engine-*.whl )
+        sdist=( "$GATE_CORE_DIR"/quantbt_engine-*.tar.gz )
+        native=( "$GATE_NATIVE_DIR"/quantbt_native-*.whl )
+        [[ "${#core[@]}" == 1 && "${#sdist[@]}" == 1 && "${#native[@]}" == 1 ]]
+        checked_out="$(git rev-parse HEAD)"
+        [[ "$checked_out" == "$GITHUB_SHA" ]]
+        mkdir ci-gate-evidence
+        cp "$GATE_STAGED_REPORT" ci-gate-evidence/staged-verification.json
+        cp "$GATE_NATIVE_REPORT" ci-gate-evidence/native-identity.json
+        {
+          printf 'commit=%s\ntree=%s\nref=%s\nrun=%s\nattempt=%s\n' \
+            "$checked_out" "$(git rev-parse HEAD^{tree})" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python -VV
+        } | tee ci-gate-evidence/checkout.txt
+        sha256sum "${core[0]}" "${sdist[0]}" "${native[0]}" \
+          ci-gate-evidence/staged-verification.json ci-gate-evidence/native-identity.json \
+          ci-gate-evidence/checkout.txt | tee ci-gate-evidence/SHA256SUMS
+
+    - name: Upload exact artifact pair and custody reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ${{ inputs.core-dir }}/quantbt_engine-*.whl
+          ${{ inputs.core-dir }}/quantbt_engine-*.tar.gz
+          ${{ inputs.native-dir }}/quantbt_native-*.whl
+          ci-gate-evidence/
+        if-no-files-found: error

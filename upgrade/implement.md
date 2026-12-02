@@ -76424,3 +76424,47 @@ giữ 23 hàng authority với rule snapshot và modeled cash đã nghiệm
 thu riêng. Các mục bắt buộc cần evidence theo owner hoặc disposition
 được guide cho phép, rồi mới trình SHA/tree để duyệt riêng CI.
 [Quyết định gộp theo owner](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
+
+#### C/E · Preflight local hồ sơ artifact của hai workflow CI
+
+**RUNNING.** Đối chiếu ba handoff Q121 `95d4679`, RI `3000958` và
+OMA `26aaa56` với `c3e6e39`. Hai workflow đã có build và installed
+smoke, nhưng Native Event Gate thiếu gói giữ wheel/sdist và danh tính
+checkout. CI chính chỉ giữ fixture chronology. Owner hội tụ ghi
+SHA/tree checkout, CPython, hash core/sdist/native và biên nhận
+source/installed parity. Workflow dispatch mới có gói custody; mọi
+build/gate, trigger, quyền và matrix giữ hợp đồng hiện hành. File
+workflow và action chung được kiểm local bằng fixture đã niêm phong.
+Điều kiện E vẫn là owner exit rồi phê duyệt riêng trước push hoặc chạy CI.
+[Tiêu chí E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+**PASS_SCOPED.** Local xác minh cả hai layout của workflow,
+SHA/tree và sáu hash trong mỗi gói. Ca sai SHA, dư core wheel,
+thiếu sdist và thiếu installed receipt dừng đúng gate. YAML giữ
+ma trận và trigger đã có. Bằng chứng lệnh giữ ở
+`.maturin/convergence-acceptance/attempt-010/`. `result.json`
+SHA-256 `17b1e2abc68811f29e7613ac6b1287b1af6b6a5f81fd9c4726cb5a0d0869f826`.
+Cleanup kiểm 174 tiến trình và 26 tệp cần giữ, thu hồi 1.134.592
+byte. `cleanup-receipt.json` SHA-256 `e5ba4d2df41c43be94c49907eb93f28d551966a1f362d509c9d961a8f858e140`.
+Bằng chứng remote theo từng run vẫn chờ E.
+
+#### D · Kiểm hợp đồng clock và valuation OMA trên artifact hội tụ
+
+**RUNNING.** Rà `DAT-02/03`, `CLK-02/03/04` và
+`VALUATION_ONLY` theo cửa đọc mini-bundle đã qualified. OMA giữ
+bar clock, Q121 giữ audit native, RI đọc dữ liệu đã được cấp.
+Giữ supplied parent, role, default, coverage và receipt. Bổ sung
+refusal khi confirmed close có clock trước close, gồm mutation
+riêng parent/lower và positive fixture tại đúng clock hoặc muộn hơn.
+Đối chiếu sidecar valuation với native owner trong scope fixed-fact
+nếu phát hiện cùng-shape history sai owner. Full BAR1M
+producer và WFO đại diện tiếp tục theo gate của chúng.
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Checklist D](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#d--nghiệm-thu-chung-trên-đúng-sha-và-artifact-cuối)
+
+**Envelope.** Dùng fixture tổng hợp hiện có và một worker.
+Mỗi lệnh build/test tối đa 180 giây. Scratch dự kiến dưới 512 MiB
+mỗi lượt, 5 GiB và 10.000 inodes dự phòng, giữ ≤96 MiB bằng chứng.
+Ghim core source/RECORD, native reuse chỉ khi build inputs và ELF
+khớp. Ghi inventory exact paths trước lệnh đầu tiên và verify
+cleanup sau khi các consumer dừng.

@@ -313,6 +313,10 @@ Hoàn tất phạm vi kỹ thuật local và ghi disposition hợp lệ cho các
 tree, scope và hai workflow. Cổng gồm `CI` và
 `Native Event API 0.4 Gate` trên CPython 3.11, 3.12 và 3.13.
 Ref được đề xuất là `integration/q121-ri-oma-convergence`.
+Hai workflow dùng chung bước giữ bằng chứng khi dispatch.
+Mỗi job giữ đúng core wheel, sdist, native wheel, SHA/tree đã
+checkout, Python và kết quả kiểm source/installed. Bước local
+đã qua hai layout và bốn đối chứng thiếu hoặc sai vết nguồn.
 Workflow CI chính tách hai suite capture chronology và giữ capture
 tổng hợp theo matrix. Release và publish cần các đường dẫn capture
 riêng khi tới gate phát hành. Chỉ push ref, mở draft PR hoặc khởi
