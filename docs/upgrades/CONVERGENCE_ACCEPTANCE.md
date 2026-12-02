@@ -1985,3 +1985,23 @@ chính đạt trong 23,20 giây với peak RSS 308.248.576 byte.
 Cleanup rà 172 PID, kiểm 610 hash và thu hồi 1.368.064 byte
 cùng 51 inode. Giữ raw probe, kết quả trace và descriptor.
 [Biên nhận A140](oma/convergence-a140-sdk-compatibility.json)
+
+### A142 · Funding qua native capture và APF trên cùng request
+
+Hai wheel đạt hai ca registered recorded-fill accounting
+và từ chối gắn kết quả vào request sớm hơn. Mỗi role
+thực thi đúng hai batch native, hai fill/account.
+Entitlement giữ clock economic 10, available 20,
+received 21 trên request. Native dùng −2 lot tại
+entitlement và ghi khoản payment +20 cent tại 22.
+APF giữ NAV 1.000,2 đúng cutoff 30 cùng digest request.
+
+Biên nhận tách NAV terminal khỏi ledger đầy đủ.
+APF trả financial_reconciliation=false và từ chối
+ghép với request cutoff 20. Luồng rộng nối debt/FX
+và census có chữ ký với cùng tape RI vẫn mở.
+Giữ raw native carry trace, APF projection và JUnit.
+
+16,32 giây, peak RSS 209.870.848 byte. Cleanup rà 173
+tiến trình, kiểm 620 hash và thu hồi 12.288 byte.
+[Biên nhận A142](q121-16/convergence-a142-native-apf-funding.json)

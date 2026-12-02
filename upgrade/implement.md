@@ -78019,3 +78019,17 @@ Giữ lỗi guard trước freeze do hai path CI-only. Lượt
 610 hash và thu hồi 1.368.064 byte. SDK-02/14 ghi witness
 legacy giới hạn, migration và review cuối còn cổng riêng.
 [Biên nhận A140](../docs/upgrades/oma/convergence-a140-sdk-compatibility.json)
+
+#### D · A142 native funding → APF terminal theo đúng request
+
+Hai wheel A090 đạt hai ca/role recorded accounting.
+Giữ entitlement clock 10/20/21, actual −2 lot,
+payment +20 cent tại 22 và APF NAV 1.000,2 tại 30.
+Ca backdating từ chối gắn vào cutoff 20. APF giữ
+financial_reconciliation=false theo scope terminal.
+
+Một worker, 16,32 giây, peak RSS 209.870.848 byte.
+Giữ trace, request hash, APF projection và JUnit.
+Cleanup kiểm 620 hash, thu hồi 12.288 byte. Debt/FX,
+toàn ledger và census cùng tape RI giữ exit owner.
+[Biên nhận A142](../docs/upgrades/q121-16/convergence-a142-native-apf-funding.json)

@@ -1,0 +1,113 @@
+{
+  "status": "PASS_SCOPED_A090_APF_RECORDED_FUNDING_AND_BACKDATE_BOTH_ROLES",
+  "checkout": "202cf60e320e4a31200ebf05fe17bb2ca32db392",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-142/entry.json",
+    "sha256": "bf97673280f2a46c8bbf394be8f2ef93c8e5dd6f8ee0392a7dea9f4868fa9ec3",
+    "bytes": 115917
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-142/run/execution-receipt.json",
+    "sha256": "47c8de77b466ae9b647451f6ff921d97f61da32ca40e0fd15d083b6ea426928d",
+    "bytes": 25354
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-142/run/cleanup-receipt.json",
+    "sha256": "9adbe6c8601d05e805ffd5ed90f85d9ff2cb12a2fa31680935a725fc5dc02dc2",
+    "bytes": 458
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 12288,
+    "actual_free_inodes_delta": 3,
+    "execution_status": "PASS_SCOPED_A090_APF_RECORDED_FUNDING_AND_BACKDATE_BOTH_ROLES",
+    "global_retained_bytes": 550166528,
+    "processes_reviewed": 173,
+    "protected_hash_count": 620,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-142/scratch",
+    "retained_bytes": 249856,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 16.32003782968968,
+  "peak_observed_tree_rss_bytes": 209870848,
+  "command_terminals": {
+    "direct-producer": {
+      "path": ".maturin/convergence-acceptance/attempt-142/run/commands/direct-producer/receipt.json",
+      "sha256": "93eabb76728b36c5bf2f17c71f64633032261206de93740fe7773e5f49c81c98",
+      "bytes": 496
+    },
+    "rebuilt-producer": {
+      "path": ".maturin/convergence-acceptance/attempt-142/run/commands/rebuilt-producer/receipt.json",
+      "sha256": "9657bd4470042aa9d4804d049d10f16b0b1af353807a6d4ada222cb6547c49d4",
+      "bytes": 496
+    }
+  },
+  "schema": "quantbt.convergence.q121-a142-native-apf-funding-and-backdating.v1",
+  "roles": {
+    "direct": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-142/run/direct-producer.xml",
+        "sha256": "2a6f1278be846b4e8920521150c21f35bc860f647de5eba9d9a9dc7f66c1b812",
+        "bytes": 546
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-142/run/direct-producer-identity.json",
+        "sha256": "f04dca3c21a0c3ef952869f1973ecc355b13eb8887fcc187b7eac31da56c7f53",
+        "bytes": 11876
+      },
+      "case_ids": [
+        "tests.apf_q12114.test_native_replay::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "tests.apf_q12114.test_native_replay::test_later_native_nav_cannot_be_backdated_with_an_unrelated_request"
+      ],
+      "native_batch_count": 2
+    },
+    "rebuilt": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-142/run/rebuilt-producer.xml",
+        "sha256": "13cb3e02e8d94b38a386027d01dbfdf2491152a2076b518a0b12e6063fb8a977",
+        "bytes": 546
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-142/run/rebuilt-producer-identity.json",
+        "sha256": "db28464308f1e899c607ad2298207a97b32617f7ec36fdcc3f29e9d9d7e2b60a",
+        "bytes": 11885
+      },
+      "case_ids": [
+        "tests.apf_q12114.test_native_replay::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "tests.apf_q12114.test_native_replay::test_later_native_nav_cannot_be_backdated_with_an_unrelated_request"
+      ],
+      "native_batch_count": 2
+    }
+  },
+  "facts": {
+    "request_sha256": "0abeb26a2037aa4d2d782ac9928a75f291a9e00fe54297ec350facdb9df6c94a",
+    "entitlement_clock_ns": [
+      10,
+      20,
+      21
+    ],
+    "payment_clock_ns": [
+      22,
+      22,
+      22
+    ],
+    "actual_entitled_position_lots": -2,
+    "funding_payment_cents": 20,
+    "apf_terminal_nav": 1000.2,
+    "apf_terminal_cutoff_ns": 30,
+    "financial_reconciliation": false
+  },
+  "scope": {
+    "native_independent_calls_total": 4,
+    "case_a142_is_same_account_native_to_apf": true,
+    "apf_claim": "recorded fill accounting terminal NAV compatibility",
+    "remaining": [
+      "full owned ledger projection with debt/FX and all receipts",
+      "verified shared Q121/RI/APF census and artifact custody",
+      "same tape broader RI owner scope"
+    ]
+  }
+}
