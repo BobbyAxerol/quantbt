@@ -1086,6 +1086,25 @@ gắn phép đo dung lượng vào thư mục A110. A111 chỉ đối chiếu
 chứng cứ. 23 hàng authority và 10 nhóm của OMA vẫn mở.
 [Receipt retirement và OMA](oma/convergence-current-owner-component-bindings.json)
 
+### A112 · Bút toán 120 ngày và APF trên hai bản cài A090
+
+A112 đạt 26/26 ID trên mỗi bản cài, gồm tám ca chạy typed
+native batch và 18 ca APF tổng hợp. Bốn điều khoản đã có
+biên nhận gắn với runtime `74afa05`.
+
+| Điều khoản | Kết quả trong fixture đã ghim |
+| --- | --- |
+| ACC-04 | Lịch 120 ngày giữ dư nợ gốc 100, lãi 12 và NAV 38 với lãi đơn. Khi vốn hóa, dư nợ đúng 112,74292487 và lãi chờ bằng 0. Cả hai lịch khớp ở score, compact và audit. Hai ca còn lại kiểm làm tròn từng bút toán và đổi lãi suất kèm trả một phần. |
+| I72-02 | Nạp hoặc rút 100 tại ba mốc giữ nguyên chuỗi return, Pearson và Spearman trong oracle của panel. Tăng trưởng tiền vật lý vẫn thay đổi. |
+| API-21 | Kiểm missing, stale, chưa niêm yết và trạng thái niêm yết không hợp lệ. Chuỗi flat hợp lệ giữ return 0. Segment trước niêm yết giữ missing và không nối qua ranh giới. |
+| A121-08 | Public APF giữ đúng 60 khoảng chung và hệ số tương quan 1 cho clone gián đoạn. Lag, rolling và phân bổ đóng ở panel thiếu lịch. |
+
+Tổng 12,55 giây, một worker. Cleanup kiểm 47 hash và thu hồi
+12.288 byte cùng ba inode. Giữ nguyên JUnit, log và receipt
+của hai vai trò. Kết quả ghi theo điều khoản tổng hợp, authority,
+R05 cùng workload và CI còn mở.
+[Receipt A112](q121-16/convergence-carry-and-apf-finite-clauses-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

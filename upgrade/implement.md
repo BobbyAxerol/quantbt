@@ -77198,3 +77198,19 @@ Budget A110 một worker, 59 giây, 2 GiB RSS, 31 MiB scratch,
 thu hồi 12.288 byte, ba inode. Ghim adapter dọn dùng đúng
 đường dẫn đo A110. A111 là readback tĩnh với scratch rỗng.
 [Receipt A110/A111](../docs/upgrades/oma/convergence-current-owner-component-bindings.json)
+
+
+#### D · A112 bút toán carry và panel APF trên A090
+
+26 ID đạt trên mỗi bản cài. Tám ca ACC-04 gọi typed native
+batch với hai lịch lãi 120 ngày, ba mức retention, phép làm
+tròn từng event và đổi lãi suất kèm partial repayment.
+18 ca APF cập nhật witness I72-02, API-21 và A121-08 theo
+fixture đã ghim. Public APF xác minh 60 khoảng chung, giữ
+correlation 1 và chặn đóng góp khi lịch thiếu.
+
+Budget một worker, 120 giây, 2 GiB RSS, 31 MiB scratch,
+256 KiB retained và 5 GiB dự phòng. Cleanup kiểm 47 hash,
+thu hồi 12.288 byte và ba inode. Bằng chứng observed,
+calibration, R05 và CI tiếp tục theo gate của từng owner.
+[Biên nhận A112](../docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json)

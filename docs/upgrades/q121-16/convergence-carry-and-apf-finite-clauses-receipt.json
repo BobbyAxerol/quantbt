@@ -1,0 +1,295 @@
+{
+  "case_counts_per_role_by_module": {
+    "tests/apf_q12114/test_composed_identity_risk.py": 1,
+    "tests/apf_q12114/test_literal_eligibility.py": 8,
+    "tests/apf_q12114/test_literal_flow_inception.py": 9,
+    "tests/carry_q12105/test_native_carry.py": 8
+  },
+  "clauses": {
+    "A121-08": {
+      "checked_fixture": {
+        "clone_correlation": 1,
+        "common_intervals": 60,
+        "lag_and_rolling_when_incomplete": "BLOCKED",
+        "scope": "public QuantBTDiagnostics.apf (no financial replay)"
+      },
+      "expected": "Warning/common-clock comparison; no false diversification from data outage.",
+      "pointer": "/rows/213/fields/2",
+      "previous_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN"
+    },
+    "ACC-04": {
+      "checked_fixture": {
+        "capitalized": {
+          "interest_count": 0,
+          "nav": "37.25707513",
+          "principal_count": 11274292487
+        },
+        "installed_call": "quantbt.core.financial_replay.run_financial_replay (typed native batch)",
+        "interest_model": "per-event basis with independent Decimal comparison",
+        "period_days": 120,
+        "rate_change_counts": [
+          11220,
+          0,
+          0,
+          7000,
+          840,
+          0,
+          0
+        ],
+        "rate_per_day": "0.001",
+        "retention": [
+          "score",
+          "compact",
+          "audit"
+        ],
+        "simple": {
+          "interest_count": 1200000000,
+          "nav": 38,
+          "principal_count": 10000000000
+        }
+      },
+      "expected": "Sparse120-day simple vs capitalization/rate-change accrual, rounding and no-bar events: exact expected postings.",
+      "pointer": "/rows/301/fields/0",
+      "previous_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN"
+    },
+    "API-21": {
+      "checked_fixture": {
+        "scope": "installed normalization and explicit segmentation",
+        "typed_valuation_controls": [
+          "MISSING",
+          "STALE",
+          "UNVALUED",
+          "NOT_LISTED",
+          "ASSUME_LISTED"
+        ]
+      },
+      "expected": "Missing/stale/not-listed không fill return0; flat+valid vẫn là0",
+      "pointer": "/rows/122/fields/0",
+      "previous_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN"
+    },
+    "I72-02": {
+      "checked_fixture": {
+        "days": [
+          0,
+          16,
+          32
+        ],
+        "investor_changes": [
+          100,
+          -100
+        ],
+        "scope": "installed normalize and pair_diagnostics over 32 synthetic return observations"
+      },
+      "expected": "External deposit không tạo return/alpha correlation giả; timing flow phải đúng",
+      "pointer": "/rows/81/fields/0",
+      "previous_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN"
+    }
+  },
+  "cleanup_readout": {
+    "actual_free_bytes_delta": 12288,
+    "actual_free_inodes_delta": 3,
+    "global_retained_bytes": 536133632,
+    "protected_hash_count": 47,
+    "retained_bytes": 110592
+  },
+  "closed_scope": "Named installed conformance and specified literal oracles. APF fixture values are synthetic.",
+  "elapsed": 12.550908421166241,
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 10836,
+      "path": ".maturin/convergence-acceptance/attempt-112/entry.json",
+      "sha256": "f833b1e877d628bb58406ff9e1d205f49c48833b8862990f116a352ec38c0604"
+    },
+    "baseline_field_register": {
+      "bytes": 2914723,
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8"
+    },
+    "cleanup": {
+      "bytes": 446,
+      "path": ".maturin/convergence-acceptance/attempt-112/run/cleanup-receipt.json",
+      "sha256": "d190be5805ea32a56d4cffb3f6fbf90e3a5d256aa3be37d42c3b2be7325cf48e"
+    },
+    "execution": {
+      "bytes": 3162,
+      "path": ".maturin/convergence-acceptance/attempt-112/run/execution-receipt.json",
+      "sha256": "96b11a6420ae10f7f1fee9770b9d6c313d5a00898795e06937d7a1071b7a1ff2"
+    }
+  },
+  "exact_ids": [
+    [
+      "tests/apf_q12114/test_composed_identity_risk.py",
+      "test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_explicit_listing_segment_does_not_stitch_prelisting_gap"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_eligibility.py",
+      "test_unknown_listing_state_still_fails_before_normalization"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[100.0-0]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[100.0-16]"
+    ],
+    [
+      "tests/apf_q12114/test_literal_flow_inception.py",
+      "test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-False]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-True]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-False]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-True]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-False]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-True]"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_rate_change_and_partial_payments_preserve_expense_once"
+    ],
+    [
+      "tests/carry_q12105/test_native_carry.py",
+      "test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment"
+    ]
+  ],
+  "fixtures": [
+    {
+      "bytes": 10854,
+      "path": "tests/apf_q12114/test_composed_identity_risk.py",
+      "sha256": "b6522ac436bb86d8cdf9060ae587416ee07f875becf50834e36ec2c9048706a6"
+    },
+    {
+      "bytes": 3516,
+      "path": "tests/apf_q12114/test_literal_eligibility.py",
+      "sha256": "67694be7cbad5758c5c64f30ce0e136ca61ff54ff1ba8fca79f57c75fe06323a"
+    },
+    {
+      "bytes": 9053,
+      "path": "tests/apf_q12114/test_literal_flow_inception.py",
+      "sha256": "e7e09f17723d777345d88cee29550f121b2856b7a13597512090921e3772a454"
+    },
+    {
+      "bytes": 13905,
+      "path": "tests/carry_q12105/test_native_carry.py",
+      "sha256": "4d0b3c1c4f1050d86c6283a44eeb44a9950762c12191fcfd1a1021ef50bba7e8"
+    }
+  ],
+  "hosted_ci_dispatched": false,
+  "owner_certification_open": true,
+  "r05_matched_work": false,
+  "roles": {
+    "direct": {
+      "cases": 26,
+      "console": {
+        "bytes": 530,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/commands/direct/command.log",
+        "sha256": "fd0440295efcdf94047d5dbbe2848e41579e6108a380e9b73e856597a8fa04fe"
+      },
+      "junit": {
+        "bytes": 4360,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+        "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+      },
+      "process": {
+        "bytes": 505,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/commands/direct/receipt.json",
+        "sha256": "a5d6686b09fa586957a54cec0b69ee1fc53552c66328aa7568ced34a149ec800"
+      },
+      "rss_bytes": 213495808
+    },
+    "rebuilt": {
+      "cases": 26,
+      "console": {
+        "bytes": 532,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/commands/rebuilt/command.log",
+        "sha256": "a161a05f791eabd852619368290104e80842d5202bbcea14d1d85d11483742ae"
+      },
+      "junit": {
+        "bytes": 4360,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+        "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+      },
+      "process": {
+        "bytes": 505,
+        "path": ".maturin/convergence-acceptance/attempt-112/run/commands/rebuilt/receipt.json",
+        "sha256": "9bdb84cb855d36bd495ce5841c0e428481457f96bde56079f3b667004312a94e"
+      },
+      "rss_bytes": 212672512
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.carry_and_apf_finite_clauses.v1",
+  "status": "PASS_SCOPED_26_CARRY_AND_APF_CASES_BOTH_A090_ROLES",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912"
+}
