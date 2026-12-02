@@ -77470,3 +77470,19 @@ FX/vintage, grant và phân bổ thật cho shared sleeve.
 Authority của cả 29 signoff và 23 hàng OMA giữ nguyên.
 Đọc lại metadata và raw fixture mô phỏng, không chạy test.
 [Biên nhận cash và membership](../docs/upgrades/ri/convergence-typed-cash-membership-cross-owner-attachments.json)
+
+#### E · Chuẩn bị tiếp nhận archive CI theo run và attempt
+
+Mục tiêu là giữ chứng cứ chính xác của sáu job Python
+3.11–3.13 trong hai workflow. Ghim run/job/attempt, SHA/tree,
+ref, manifest và các gói được xác minh với receipt cài.
+Tách capture chronology và giữ mọi kết quả có vai trò trong
+rerun. PR vào dev có thể mở workflow phụ theo path filter.
+
+Kho bằng chứng đang chạm 512 MiB. Sáu bộ cùng cỡ A090
+ước tính 76.988.520 byte trước log. Đề xuất 640 MiB khi
+chốt E, kiểm kích thước thật trước tải và giữ 5 GiB
+dự phòng. Owner hội tụ cần duyệt nơi lưu và pin sau khi
+các điều kiện trước CI đạt. Đọc lại source và artifact
+metadata local, không chạy workflow hoặc tải run.
+[Cách nhận archive CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#lưu-và-xác-minh-sáu-archive-của-cổng-ci)

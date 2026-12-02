@@ -1325,7 +1325,7 @@ sdist, native wheel, ELF và danh mục cài đặt. API native 0.4
 và core ABI 0.5 khớp trên hai vai trò. A116 khớp đủ 115 ID,
 36 đầu vào và 65 tệp giữ lại. A110 đạt 12 ca mỗi vai trò.
 A071/A089 khớp warm/cold, gồm ledger đã commit và lỗi
-công bố đúng clock. Các commit kế tiếp chỉ cập nhật hồ sơ.
+công bố đúng clock. A117 có review riêng cho thay đổi workflow.
 Authority của venue, Original, signed cash và CI giữ gate riêng.
 [Biên nhận review độc lập](convergence-independent-local-review.json)
 
@@ -1380,3 +1380,28 @@ Chỉ push ref, mở draft PR hoặc khởi chạy CI sau phê duyệt riêng
 của người dùng.
 [Điều kiện và hồ sơ cần giữ](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
 [Biên nhận A117](convergence-ci-dispatch-pin-receipt.json)
+
+### Lưu và xác minh sáu archive của cổng CI
+
+Chốt quyền và ngân sách lưu bằng chứng cùng gói duyệt E.
+Kho local đang giữ 536.870.912 byte. Một bộ ba gói A090
+chiếm 12.831.420 byte. Sáu bộ cùng cỡ cần 76.988.520 byte
+trước log. Đây là ước lượng từ build local CPython 3.12.
+Dùng kích thước thực tế của từng archive trước khi tải
+và duy trì dự phòng 5 GiB. Đề xuất trần 640 MiB cho
+phần nhận sáu archive và log CI, chờ maintainer duyệt.
+
+| Gate | Hồ sơ xác minh mỗi job |
+| --- | --- |
+| CI | Artifact `quantbt-ci-cp<version>-attempt<N>` cho 3.11, 3.12 và 3.13. Kiểm layout với native riêng và giữ chronology capture theo workflow. |
+| Native Event API 0.4 Gate | Artifact `quantbt-native-event-cp<version>-attempt<N>` cho cùng ba phiên bản. Kiểm layout có native trong staged verification. |
+| Cả hai | Ghi repo/ref, event, run ID, job, attempt và kết quả. So `head_sha`, pin và checkout thực tế trong `checkout.txt`. Xác minh `SHA256SUMS` bao đủ ba gói, hai receipt và `checkout.txt` với mỗi file đúng một dòng. So tiếp gói đã build với staged và installed receipt, gồm ELF. Giữ log terminal và các lỗi/rerun được chọn làm chứng cứ. |
+
+Gói dispatch chỉ đề nghị đúng hai workflow trên ref hội tụ.
+Draft PR vào `dev` có thể kích hoạt thêm workflow QMS hoặc
+Native Platform theo đường dẫn thay đổi. Trình quyền cho
+PR trong lần duyệt tương ứng. Các giới hạn trên là đối
+chiếu source và kích thước local, số byte hosted còn chờ
+run được duyệt.
+[Bước lưu archive](../../.github/actions/retain-ci-gate-evidence/action.yml) ·
+[Trình xác minh gói](../../tools/check_ci_gate_artifacts.py)
