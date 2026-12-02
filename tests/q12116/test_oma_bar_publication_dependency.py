@@ -146,12 +146,13 @@ def check_variant(facts, trace, *, volume, cross_symbol, policy):
                                   else [[0, 2 * MINUTE, 2 * MINUTE, 5]])
         assert facts["cash"]["(1, 1)"][:3] == [0, 5, 0]
         assert facts["cash"]["(0, 1)"][:3] == ([5, 5, 0] if on_time else [5, 0, 0])
-        assert facts["cash"]["(0, 0)"][:3] == ([19000, 0, 0] if on_time else [19500, 0, 0])
+        expect(facts["cash"]["(0, 0)"][:3], [19000, 0, 0] if on_time else [19000, 500, 0])
     else:
         assert facts["spot"] == ([[0, MINUTE, MINUTE, 10], [0, 2 * MINUTE, 2 * MINUTE, -5]] if on_time
                                   else [[0, 2 * MINUTE, 2 * MINUTE, 5]])
         assert facts["cash"]["(0, 1)"][:3] == [5, 0, 0]
-        assert facts["cash"]["(0, 0)"][:3] == [19500, 0, 0]
+        # A five-lot partial buy leaves 5 x 100 quote in the working reserve.
+        expect(facts["cash"]["(0, 0)"][:3], [19500, 0, 0] if on_time else [19000, 500, 0])
 
 
 def check_prefix(left, right):
