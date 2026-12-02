@@ -1105,6 +1105,23 @@ của hai vai trò. Kết quả ghi theo điều khoản tổng hợp, authority
 R05 cùng workload và CI còn mở.
 [Receipt A112](q121-16/convergence-carry-and-apf-finite-clauses-receipt.json)
 
+### A113 · V11-16 trên cùng tài khoản native và năm cutoff
+
+Cả hai vai trò A090 tái tạo đúng request đã ghim. Một owner
+native mỗi vai trò giữ chuỗi lots 10/20/10/10/10 qua cutoff
+5, 8, 20, 21 và 25. Ba mẫu đủ điều kiện cho IM/MM 200/50,
+400/100 và 200/50. Hai mẫu stale bị loại khỏi phép tính cực
+trị. Phạm vi cực trị là ba mẫu hợp lệ. Đối chiếu đủ năm
+trang cho mỗi vai trò theo chuỗi order/campaign, report và
+posting gốc. Đây là phần kỹ thuật tổng hợp của V11-16.
+
+A113 chạy 14,32 giây, không đọc Original hay holdout. Cleanup
+kiểm 84 hash và thu hồi 32.768 byte, tám inode. Trường
+`retained_bytes` gốc đo nhầm thư mục A104 do dùng chung helper.
+Đo trực tiếp A113 sau cleanup là 466.944 byte. Hồ sơ venue,
+grid layer, tài khoản, observer và RI-05 vẫn cần xác thực.
+[Receipt A113](ri/convergence-v11-16-five-cutoff-current-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

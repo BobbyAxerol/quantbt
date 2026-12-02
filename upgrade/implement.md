@@ -77214,3 +77214,18 @@ Budget một worker, 120 giây, 2 GiB RSS, 31 MiB scratch,
 thu hồi 12.288 byte và ba inode. Bằng chứng observed,
 calibration, R05 và CI tiếp tục theo gate của từng owner.
 [Biên nhận A112](../docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json)
+
+
+#### D · A113 V11-16 committed margin qua năm cutoff
+
+Hai bản cài đạt đúng request và chuỗi lots 10/20/10/10/10
+trên cùng native owner. Ba mẫu hợp lệ có IM/MM 200/50,
+400/100 và 200/50. Cutoff 21/25 stale bị loại. Kiểm mười
+trang gốc cùng map order, fill, report và posting. Phạm vi
+Original, observer, RI-05 và chữ ký vẫn theo gate owner.
+
+Budget một worker, 120 giây, 1 GiB RSS, 32 MiB scratch,
+512 KiB retained và 5 GiB dự phòng. Cleanup giữ 84 hash,
+thu hồi 32.768 byte và tám inode. Biên nhận ghi riêng số
+đo trực tiếp 466.944 byte do field cũ trỏ tới A104.
+[Biên nhận A113](../docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json)
