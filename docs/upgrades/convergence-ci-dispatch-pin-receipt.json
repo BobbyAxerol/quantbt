@@ -1,0 +1,86 @@
+{
+  "schema": "quantbt.convergence.ci-dispatch-pin-local-qualification.v1",
+  "status": "PASS_LOCAL_CI_DISPATCH_APPROVAL_BINDING",
+  "base_checkout": "827850dd65d7afdbf0818577a20720c3b6fe6f39",
+  "base_tree": "97294603b5526ab509923a64b3a21e4e156190ee",
+  "local_execution": {
+    "test_file": "tests/test_ci_gate_artifacts.py",
+    "pytest_passed": 11,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "exact_nodes": [
+      "tests.test_ci_gate_artifacts::test_capture_checks_distributions_and_native_identity[separate]",
+      "tests.test_ci_gate_artifacts::test_capture_checks_distributions_and_native_identity[included]",
+      "tests.test_ci_gate_artifacts::test_staged_binding_checks_bytes_before_and_after_verification",
+      "tests.test_ci_gate_artifacts::test_workflow_retention_uses_bound_receipts[ci-package-separate]",
+      "tests.test_ci_gate_artifacts::test_workflow_retention_uses_bound_receipts[native-native-event-api-04-included]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[None-None-None]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[EXPECTED_COMMIT-0000000000000000000000000000000000000000-dispatch event or approved commit]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[EXPECTED_TREE-0000000000000000000000000000000000000000-approved tree]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[GITHUB_SHA-0000000000000000000000000000000000000000-dispatch event or approved commit]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[EXPECTED_COMMIT--full lowercase commit and tree SHAs]",
+      "tests.test_ci_gate_artifacts::test_dispatch_checks_both_approved_objects[EXPECTED_TREE-000000000000000000000000000000000000000-full lowercase commit and tree SHAs]"
+    ],
+    "workers": 1,
+    "timeout_seconds": 60,
+    "scratch_budget_bytes": 8388608,
+    "scope": "Both workflow declarations, preflight Bash with real Git objects, and staged/installed artifact binding."
+  },
+  "preflight_history": {
+    "first_attempt": "INVALID_DF_OPTIONS_BEFORE_TEST_START",
+    "tests_started": 0,
+    "recovery": "Used df --output=iavail; second preflight passed."
+  },
+  "protected_hashes": {
+    ".maturin/convergence-acceptance/attempt-116/raw-evidence.tar.xz": "1681f64f039033e6852dcfb771c4572a5230930665b5b6f796e77167332ac4b0",
+    ".maturin/convergence-acceptance/attempt-116/cleanup.json": "6d45aa445ef934f7546dc8e1411d90cc5e77396eda29c533e647318011e9cad0",
+    ".maturin/convergence-acceptance/attempt-090/package-qualification.json": "ec439a3d67dbb29c976381417a002a27306b6b2ba2e884afc4581526b0c32483",
+    ".github/actions/verify-ci-dispatch-checkout/action.yml": "df47f90edd255103106b0a6355d90ad3ce9916aa89153568518f90b43ee9e361",
+    ".github/actions/retain-ci-gate-evidence/action.yml": "d0b2a372096d5207f43308e9cafd4517aa46563a8b10123b72cb9568bbd40ef7",
+    ".github/workflows/ci.yml": "d21de8bc768617a7958e10a166dbd4ded970a3197b0ca73ef83851cc951f7270",
+    ".github/workflows/native.yml": "78549a1d9cc8bf0c1ed08cfeffdb45662c025c4bf80af1f34a263ba870153a82",
+    "tests/test_ci_gate_artifacts.py": "9542d72cce80ee390b42be8a65573f863aafc962c0fb319d48d94ec82c398797",
+    ".maturin/convergence-acceptance/a117-ci-dispatch-evidence.tar.xz": "b378d55a374ebe738d128068c76098d2a4c18981ee182f3a25b56ca09a41d01e",
+    ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+    ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156",
+    ".maturin/convergence-acceptance/attempt-090/retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+    ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+  },
+  "archive": {
+    "file": {
+      "path": ".maturin/convergence-acceptance/a117-ci-dispatch-evidence.tar.xz",
+      "sha256": "b378d55a374ebe738d128068c76098d2a4c18981ee182f3a25b56ca09a41d01e",
+      "bytes": 1928
+    },
+    "raw_members": {
+      "inputs.sha256": "f198260275699bd40b94e4f82c5ae017081eabddd9f12dfc9caedae24b2b1769",
+      "preflight.txt": "867d9333e43be446ad2fe86a6201775a5a9f8ae1da86ad0250356e10dcb59677",
+      "pytest.xml": "58aaa842858a89fd89a8a82e416209c5876a42ac365cc0dc732be9fb4cc86757",
+      "pytest.log": "4f05c9b1aa112c113ec335fb41548c0a32e72401b73a84cf887d1eed2bdd0c9a",
+      "timing.txt": "84c7bebd8a159ac3b2863ea0297bf9efbc7e9afe66fcdc02bc5dcad59d26a670",
+      "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CUSTODY",
+    "only_removed": ".maturin/convergence-acceptance/scratch/a117-ci-dispatch",
+    "reviewed_processes": 173,
+    "disposable_scratch_bytes": 1118208,
+    "before": {
+      "free_bytes": 8301940736,
+      "free_inodes": 5498427
+    },
+    "after": {
+      "free_bytes": 8303058944,
+      "free_inodes": 5498688
+    },
+    "observed_free_byte_delta": 1118208,
+    "observed_free_inode_delta": 261,
+    "whole_retained_bytes": 536870912,
+    "retained_cap_bytes": 536870912
+  },
+  "hosted_dispatch_validation": "PENDING_SEPARATE_EXACT_APPROVAL",
+  "remote_writes": 0,
+  "external_data_reads": 0,
+  "new_builds": 0
+}

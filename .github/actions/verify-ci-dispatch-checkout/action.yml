@@ -1,0 +1,32 @@
+name: Verify approved CI dispatch checkout
+description: Require the checked-out commit and tree to match the approved certification inputs.
+inputs:
+  expected-commit:
+    description: Full commit SHA approved for certification
+    required: true
+  expected-tree:
+    description: Full tree SHA approved for certification
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify commit, event SHA, and tree
+      shell: bash
+      env:
+        EXPECTED_COMMIT: ${{ inputs.expected-commit }}
+        EXPECTED_TREE: ${{ inputs.expected-tree }}
+      run: |
+        if [[ ! "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ || ! "$EXPECTED_TREE" =~ ^[0-9a-f]{40}$ ]]; then
+          echo 'Certification requires full lowercase commit and tree SHAs.' >&2
+          exit 1
+        fi
+        checked_out="$(git rev-parse --verify HEAD)"
+        checkout_tree="$(git rev-parse --verify 'HEAD^{tree}')"
+        if [[ "$checked_out" != "$GITHUB_SHA" || "$checked_out" != "$EXPECTED_COMMIT" ]]; then
+          echo 'The checked-out commit differs from the dispatch event or approved commit.' >&2
+          exit 1
+        fi
+        if [[ "$checkout_tree" != "$EXPECTED_TREE" ]]; then
+          echo 'The checked-out tree differs from the approved tree.' >&2
+          exit 1
+        fi

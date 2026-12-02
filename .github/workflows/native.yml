@@ -6,6 +6,15 @@ on:
   push:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Full commit SHA approved for certification
+        required: true
+        type: string
+      expected_tree:
+        description: Full tree SHA approved for certification
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -25,8 +34,14 @@ jobs:
 
       - name: Verify exact dispatch checkout before setup
         if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/verify-ci-dispatch-checkout
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+
+      - name: Verify clean source before setup
+        if: github.event_name == 'workflow_dispatch'
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain --untracked-files=all)"
 
       - name: Set up Python
@@ -180,6 +195,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: ./.github/actions/retain-ci-gate-evidence
         with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
           artifact-name: quantbt-native-event-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
           core-dir: dist/core
           native-dir: dist/native

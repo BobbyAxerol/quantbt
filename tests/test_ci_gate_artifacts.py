@@ -1,7 +1,9 @@
 """Regression coverage for staged and installed CI artifact custody."""
 
 import json
+import os
 from pathlib import Path
+import subprocess
 import zipfile
 
 import pytest
@@ -9,6 +11,15 @@ import yaml
 
 from tools import check_ci_gate_artifacts, verify_wheels
 from tools.ci_native_identity import native_extension_sha256
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECKOUT_ACTION = "./.github/actions/verify-ci-dispatch-checkout"
+RETAIN_ACTION = "./.github/actions/retain-ci-gate-evidence"
+
+
+def action_steps(action):
+    return yaml.safe_load((ROOT / action / "action.yml").read_text())["runs"]["steps"]
 
 
 @pytest.fixture
@@ -79,13 +90,63 @@ def test_staged_binding_checks_bytes_before_and_after_verification(distributions
     ("ci", "package", "separate"), ("native", "native-event-api-04", "included"),
 ))
 def test_workflow_retention_uses_bound_receipts(workflow, job, staged_native):
-    root = Path(__file__).resolve().parents[1]
-    steps = yaml.safe_load((root / f".github/workflows/{workflow}.yml").read_text())["jobs"][job]["steps"]
+    declaration = yaml.safe_load((ROOT / f".github/workflows/{workflow}.yml").read_text())
+    dispatch = declaration[True]["workflow_dispatch"]["inputs"]
+    steps = declaration["jobs"][job]["steps"]
     verifier, = [step for step in steps if "tools/verify_wheels.py" in step.get("run", "")]
     identity, = [step for step in steps if "tools.ci_native_identity" in step.get("run", "")]
-    capture, = [step for step in steps if step.get("uses") == "./.github/actions/retain-ci-gate-evidence"]
+    preflight, = [step for step in steps if step.get("uses") == CHECKOUT_ACTION]
+    capture, = [step for step in steps if step.get("uses") == RETAIN_ACTION]
+    assert steps[0]["uses"].startswith("actions/checkout@")
+    assert steps[1] == preflight
+    assert preflight["if"] == capture["if"] == "github.event_name == 'workflow_dispatch'"
+    recheck, archive, _ = action_steps(RETAIN_ACTION)
+    assert recheck["uses"] == CHECKOUT_ACTION
+    for name in ("commit", "tree"):
+        dispatch_key = f"expected_{name}"
+        action_key = f"expected-{name}"
+        workflow_input = "${{ inputs." + dispatch_key + " }}"
+        action_input = "${{ inputs." + action_key + " }}"
+        assert dispatch[dispatch_key]["type"] == "string"
+        assert dispatch[dispatch_key]["required"] is True
+        assert preflight["with"][action_key] == capture["with"][action_key] == workflow_input
+        assert recheck["with"][action_key] == archive["env"][dispatch_key.upper()] == action_input
+        assert f"{dispatch_key}=%s" in archive["run"]
+    assert "sha256sum ci-gate-evidence/checkout.txt" in archive["run"]
     assert "--bind-artifacts" in verifier["run"]
     assert '--github-env "$GITHUB_ENV"' in identity["run"]
     assert capture["with"]["staged-native"] == staged_native
     assert capture["with"]["staged-verification"] in verifier["run"]
     assert capture["with"]["native-identity"] in identity["run"]
+
+
+@pytest.mark.parametrize(("changed_input", "replacement", "error"), (
+    (None, None, None),
+    ("EXPECTED_COMMIT", "0" * 40, "dispatch event or approved commit"),
+    ("EXPECTED_TREE", "0" * 40, "approved tree"),
+    ("GITHUB_SHA", "0" * 40, "dispatch event or approved commit"),
+    ("EXPECTED_COMMIT", "", "full lowercase commit and tree SHAs"),
+    ("EXPECTED_TREE", "0" * 39, "full lowercase commit and tree SHAs"),
+))
+def test_dispatch_checks_both_approved_objects(tmp_path, changed_input, replacement, error):
+    def git(*args):
+        return subprocess.check_output(("git", *args), cwd=tmp_path, text=True).strip()
+
+    git("init", "--quiet")
+    tree = git("write-tree")
+    commit = git("-c", "user.name=CI Fixture", "-c", "user.email=ci@example.test",
+                 "-c", "commit.gpgSign=false", "commit-tree", tree, "-m", "CI fixture")
+    git("update-ref", "HEAD", commit)
+    env = dict(os.environ, EXPECTED_COMMIT=commit, EXPECTED_TREE=tree, GITHUB_SHA=commit)
+    if changed_input is not None:
+        env[changed_input] = replacement
+    preflight, = action_steps(CHECKOUT_ACTION)
+    result = subprocess.run(
+        ("bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", preflight["run"]),
+        cwd=tmp_path, env=env, capture_output=True, text=True, check=False,
+    )
+    if error is None:
+        assert result.returncode == 0, result.stderr
+    else:
+        assert result.returncode == 1
+        assert error in result.stderr

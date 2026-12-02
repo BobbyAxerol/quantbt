@@ -77371,3 +77371,31 @@ khớp đúng 115 ID mỗi vai trò và mọi hash trong archive.
 Review giữ scope kỹ thuật local và không chạy workload mới.
 Owner gates, R05, CI và release theo điều kiện riêng.
 [Biên nhận review](../docs/upgrades/convergence-independent-local-review.json)
+
+#### C · A117 đối chiếu SHA và tree được duyệt khi dispatch
+
+Mục tiêu là đóng chênh lệch giữa SHA từ sự kiện GitHub và
+pin maintainer đã duyệt ở cổng E. Hai workflow dùng chung
+bước xác thực trước setup và trước lưu artifact. Giữ kết quả
+đối chiếu trong `checkout.txt` có hash, cùng bytes gói đã build.
+Owner hội tụ giữ điều kiện pre-CI và phê duyệt dispatch riêng.
+
+Exit local gồm guard Bash trên Git fixture và hai layout
+artifact, kiểm thiếu input, SHA/dispatch SHA/tree sai, luồng
+push/PR và holder ghi pin. Một worker, 60 giây, scratch tối đa
+8 MiB, 5 GiB và 10.000 inode dự phòng, tối đa 4.096 byte lưu
+thêm trong trần 512 MiB. Chỉ dọn
+`.maturin/convergence-acceptance/scratch/a117-ci-dispatch` sau
+đọc lại hash và rà PID/FD/maps. Lưu JUnit và log lossless,
+giữ wheel/sdist, A090/A116, FAIL và input đã niêm phong.
+
+**A117 local đạt.** 11 ca gồm cả hai layout, wiring của hai
+workflow và guard Bash. Input rỗng, tree rút gọn, commit
+duyệt sai, event SHA sai và tree sai đều bị từ chối. Push/PR
+giữ điều kiện workflow hiện có. Cleanup đọc lại sáu thành
+phần archive và 13 hash, rà 173 tiến trình, thu hồi 1.118.208
+byte và 261 inode. Gói giữ đúng 536.870.912 byte trong trần.
+Debt còn xác minh hành vi GitHub sau duyệt cổng E. Không chạy
+CI, build hoặc đọc dữ liệu mới.
+[Biên nhận A117](../docs/upgrades/convergence-ci-dispatch-pin-receipt.json) ·
+[Cổng E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)

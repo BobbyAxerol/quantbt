@@ -1,6 +1,12 @@
 name: Retain exact CI gate evidence
 description: Preserve the checked-out source identity, exact distributions and installed verification after a certification run.
 inputs:
+  expected-commit:
+    description: Full commit SHA approved for certification
+    required: true
+  expected-tree:
+    description: Full tree SHA approved for certification
+    required: true
   artifact-name:
     description: Unique artifact name for the workflow, interpreter and attempt
     required: true
@@ -22,9 +28,17 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Recheck approved checkout before retention
+      uses: ./.github/actions/verify-ci-dispatch-checkout
+      with:
+        expected-commit: ${{ inputs.expected-commit }}
+        expected-tree: ${{ inputs.expected-tree }}
+
     - name: Bind artifact hashes to the checked-out tree
       shell: bash
       env:
+        EXPECTED_COMMIT: ${{ inputs.expected-commit }}
+        EXPECTED_TREE: ${{ inputs.expected-tree }}
         GATE_CORE_DIR: ${{ inputs.core-dir }}
         GATE_NATIVE_DIR: ${{ inputs.native-dir }}
         GATE_STAGED_REPORT: ${{ inputs.staged-verification }}
@@ -36,8 +50,6 @@ runs:
         sdist=( "$GATE_CORE_DIR"/quantbt_engine-*.tar.gz )
         native=( "$GATE_NATIVE_DIR"/quantbt_native-*.whl )
         [[ "${#core[@]}" == 1 && "${#sdist[@]}" == 1 && "${#native[@]}" == 1 ]]
-        checked_out="$(git rev-parse HEAD)"
-        [[ "$checked_out" == "$GITHUB_SHA" ]]
         git diff --quiet HEAD --
         [[ -z "$(git ls-files --others --exclude-standard -- src rust tests tools benchmarks .github setup.py setup.cfg)" ]]
         mkdir ci-gate-evidence
@@ -48,8 +60,9 @@ runs:
           --staged-report ci-gate-evidence/staged-verification.json \
           --native-identity ci-gate-evidence/native-identity.json --staged-native "$GATE_STAGED_NATIVE")"
         {
-          printf 'commit=%s\ntree=%s\nref=%s\nrun=%s\nattempt=%s\n' \
-            "$checked_out" "$(git rev-parse HEAD^{tree})" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          printf 'commit=%s\ntree=%s\nexpected_commit=%s\nexpected_tree=%s\nref=%s\nrun=%s\nattempt=%s\n' \
+            "$(git rev-parse --verify HEAD)" "$(git rev-parse --verify 'HEAD^{tree}')" \
+            "$EXPECTED_COMMIT" "$EXPECTED_TREE" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           python -VV
         } | tee ci-gate-evidence/checkout.txt
         {

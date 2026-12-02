@@ -1289,7 +1289,13 @@ dùng duyệt riêng commit, tree, scope và hai workflow. Kết quả CI
 riêng. Cổng gồm `CI` và
 `Native Event API 0.4 Gate` trên CPython 3.11, 3.12 và 3.13.
 Ref được đề xuất là `integration/q121-ri-oma-convergence`.
-Hai workflow dùng chung bước giữ bằng chứng khi dispatch.
+Khi dispatch, cả hai workflow nhận `expected_commit` và
+`expected_tree` từ gói đã duyệt. Bước chung so pin với
+checkout và `GITHUB_SHA` trước setup, rồi kiểm lại trước
+lưu artifact. `checkout.txt` có hash và ghi cả pin được
+duyệt lẫn pin thực tế. A117 đạt 11 ca local cho wiring của
+hai workflow, ca input thiếu hoặc sai, và hai layout
+artifact. Chưa xác minh dispatch từ xa của khai báo mới.
 Mỗi job giữ đúng core wheel, sdist, native wheel, SHA/tree đã
 checkout, Python và kết quả kiểm source/installed. Bước local
 đã qua hai layout và bốn đối chứng thiếu hoặc sai vết nguồn.
@@ -1303,3 +1309,4 @@ publish cần các đường dẫn capture riêng khi tới gate phát hành.
 Chỉ push ref, mở draft PR hoặc khởi chạy CI sau phê duyệt riêng
 của người dùng.
 [Điều kiện và hồ sơ cần giữ](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+[Biên nhận A117](convergence-ci-dispatch-pin-receipt.json)
