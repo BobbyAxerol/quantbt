@@ -77441,3 +77441,16 @@ Owner Q121-03/08/09/10/15 giữ các scope rộng hơn theo từng
 row, gồm RNG, eligibility và cashflow cursor. Không phát
 sinh scratch, test hoặc input mới. ACC-09/12 giữ exit riêng.
 [Biên nhận hai field](../docs/upgrades/q121-16/convergence-r121-behavioral-field-successor.json)
+
+#### D · Đóng parity đã cài đặt của Dynamic Grid mô phỏng
+
+Ghim 23 node riêng mỗi vai trò A090, gồm 15 từ A088 và
+tám từ A115. Đối chiếu bảy fixture và hash JUnit. Exit
+đạt cho roster mô phỏng đã đăng ký của DG-E1–E6,
+DG-R1–R3, feedback/cutoff, hold/carry và hai control DG-E7.
+
+OMA/RI giữ Original D0/DG-E0/DG-R0 với alpha/data owner.
+DG-E7 cần authority của venue cho exclusivity. Scope
+Full BAR1M và 23 hàng authority giữ exit riêng. Đọc lại
+hồ sơ đã lưu, không chạy test và không phát sinh scratch.
+[Biên nhận Dynamic Grid](../docs/upgrades/oma/convergence-dynamic-grid-installed-parity.json)

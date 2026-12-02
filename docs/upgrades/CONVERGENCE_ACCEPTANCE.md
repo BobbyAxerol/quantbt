@@ -1286,6 +1286,19 @@ fill, native margin và observer có custody.
 [Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json) ·
 [Đối chứng valuation và committed risk](ri/convergence-v11-16-fixed-fact-and-risk-attachments.json)
 
+### OMA · Dynamic Grid mô phỏng trên hai wheel
+
+Khớp đủ 23 ID đã đăng ký ở cả direct và sdist-built A090.
+Gồm 14 ca chính DG-E1–E6 và DG-R1–R3, ba ca feedback/cutoff,
+hai đối chứng DG-E7 và bốn ca hold/carry/protection. Đối chiếu
+bảy fixture với source và JUnit gốc của A088/A115. Mục chờ
+parity trên hai vai trò của bộ mô phỏng đã có bằng chứng.
+
+Alpha/data owner vẫn giữ Original D0/DG-E0/DG-R0. Venue giữ
+xác thực exclusivity của DG-E7. Cả 23 mục authority OMA
+giữ theo sổ. Full BAR1M giữ exit riêng theo từng route.
+[Biên nhận Dynamic Grid](oma/convergence-dynamic-grid-installed-parity.json)
+
 ### Review độc lập của bằng chứng kỹ thuật local
 
 Hai reviewer kiểm trên checkout `bb16131`, tree `b47af2f`,
