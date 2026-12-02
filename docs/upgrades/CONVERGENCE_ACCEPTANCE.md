@@ -1169,11 +1169,30 @@ Tổng 9,20 giây. Cleanup kiểm 34 hash, thu hồi 12.288 byte,
 ba inode. Toàn gói giữ 536.829.952 byte dưới trần 512 MiB.
 [Receipt A114](q121-16/convergence-r12105-compound-callback-receipt.json)
 
+### ACC-01 · Liên kết bàn giao của năm manifest
+
+Đã kiểm lại hash của năm manifest gốc và chín liên kết
+successor. `acceptance_data_manifest` nay có liên kết
+`final` dạng path/hash cho bốn phạm vi tổng hợp A112 trên
+A090. Mỗi phạm vi ghim fixture và selector, nguồn, đơn vị,
+clock, oracle và JUnit của hai bản cài. Đầu vào hiện hành
+gắn với core wheel direct, wheel dựng từ sdist, sdist và
+native ELF đúng runtime `74afa05`.
+
+ACC-01 đạt ở phần metadata bàn giao này. Cả 310 hàng
+`NOT_RUN` của coverage gốc, trạng thái template, giới hạn
+authority và các khoảng trống từng manifest vẫn giữ nguyên.
+`G-DATA-FINAL` được bổ sung cho bốn phạm vi đã kiểm.
+`G-DATA-AXES`, ACC-09/12 và các phạm vi cần owner vẫn mở.
+Đây là đọc lại hồ sơ, 0 lượt chạy hoặc đọc dữ liệu mới.
+[Bảng liên kết ACC-01](q121-16/convergence-acc01-manifest-binding-receipt.json) ·
+[Data manifest A090](q121-16/convergence-a090-acceptance-data-manifest.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
 | --- | --- |
-| Q121 và APF | 16.7–16.8 còn các điều khoản được liệt kê trong sổ, gồm `ACC-01/09/12` theo exact artifact, phần thiếu của R04 và các join R07. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
+| Q121 và APF | ACC-01 đã có metadata bàn giao cho năm manifest trên phạm vi local đã ghim. 16.7–16.8 còn `ACC-09/12`, các data tuple ngoài bốn phạm vi A112, phần thiếu của R04 và các join R07. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
 | RI và custodian | Chốt các phạm vi owner của `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. V11-01 đã có bản đồ source, artifact và các ID local trên 74afa05; còn adoption và migration theo sổ. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
 | OMA và owner profile | OKX/Binance snapshot đã đủ để kiểm bậc margin và quota mô phỏng. POL-03/POL-08 có bằng chứng hành vi từ chối khi thiếu giờ kích hoạt hoặc kênh được xác minh. Phạm vi exact venue/account, Original, WFO đại diện, Nautilus và signed RI/APF cash giữ cổng theo 10 nhóm trong sổ. Full BAR1M còn cần producer công khai nối cadence, dữ liệu theo vai trò, path nội phút và continuation với hồ sơ dữ liệu đã cấp quyền. |
 

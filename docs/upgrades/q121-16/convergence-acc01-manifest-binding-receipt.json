@@ -1,0 +1,197 @@
+{
+  "ACC12_owner_scope_signed": false,
+  "artifact_package_receipt": {
+    "bytes": 2253,
+    "path": ".maturin/convergence-acceptance/attempt-090/package-qualification.json",
+    "sha256": "ec439a3d67dbb29c976381417a002a27306b6b2ba2e884afc4581526b0c32483"
+  },
+  "baseline_inventory": {
+    "baseline_coverage_not_run_rows": 310,
+    "frozen_manifests_checked": 5,
+    "historical_typed_successors_checked": 9,
+    "template_rows_promoted": 0
+  },
+  "ci_dispatched": false,
+  "current_data_final_attachment": {
+    "bytes": 13534,
+    "path": "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+    "sha256": "a3cdaab131caf8411da08ef3aee698e7e96d66d7b5b373ac934cbd322962ac3d"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "expected_pointer": "/rows/298/fields/0",
+  "global_mandatory_ACC09": false,
+  "immutable_manifest_map": {
+    "bytes": 2394,
+    "path": "docs/upgrades/q121-16/five_manifest_reconciliation.json",
+    "sha256": "abf96986bc0735518c763f0313ae7b006471861540ec4fa2d560634db14448b6"
+  },
+  "manifest_bindings": {
+    "acceptance_coverage_matrix": {
+      "frozen": {
+        "bytes": 492872,
+        "declared_status": null,
+        "path": "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+        "schema": "quantbt.acceptance_coverage_matrix.v1_4",
+        "sha256": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c"
+      },
+      "historical_bindings": {
+        "final": {
+          "bytes": 320189,
+          "declared_status": "310_RECORD_SCOPE_RECONCILIATION_WAITING_OWNER_PROFILE_REVIEW",
+          "path": "docs/upgrades/q121-16/final_coverage_overlay.json",
+          "schema": "quantbt.q12116.final_coverage.v1",
+          "sha256": "c4cb6cc1822e5a74c0175526ff643b27eb1e1b40d98d15aca959fd8cf1514693"
+        },
+        "snapshot": {
+          "bytes": 1409602,
+          "declared_status": "EVIDENCE_JOIN_ONLY_NOT_FINAL_ACCEPTANCE",
+          "path": "docs/upgrades/q121-16/acceptance_closure_v1_4.json",
+          "schema": "quantbt.q12116.acceptance_closure_v1_4.v1",
+          "sha256": "4f6841b27b9226c1b25ba478895b28390523edb658d3791f1d975a503763b933"
+        }
+      },
+      "historical_metadata": {},
+      "scope_gaps_preserved": [
+        "G-ALL-ROWS",
+        "G-AFFECTED-APF"
+      ]
+    },
+    "acceptance_data_manifest": {
+      "current_scoped_final_binding": {
+        "bytes": 13534,
+        "path": "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+        "sha256": "a3cdaab131caf8411da08ef3aee698e7e96d66d7b5b373ac934cbd322962ac3d",
+        "status": "PASS_SCOPED_CURRENT_DATA_MANIFEST_FOR_REGISTERED_SYNTHETIC_TUPLES"
+      },
+      "frozen": {
+        "bytes": 9707,
+        "declared_status": null,
+        "path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+        "schema": "quantbt.acceptance_data_manifest.v1_4",
+        "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7"
+      },
+      "historical_bindings": {
+        "snapshot": {
+          "bytes": 117109,
+          "declared_status": "SUCCESSOR_INDEX_ONLY_NOT_FINAL_CANDIDATE_CERTIFICATION",
+          "path": "docs/upgrades/q121-16/acceptance_data_manifest.json",
+          "schema": "quantbt.q12116.acceptance_data_successor.v1",
+          "sha256": "8a7d0ae63f9ad19392ef94872c8dcc781b521de7c30ef27451f7611ffa6ae7d5"
+        }
+      },
+      "historical_metadata": {
+        "final": "final_coverage_overlay.json; installed artifact consumer source hashes"
+      },
+      "scope_gaps_preserved": [
+        "G-DATA-FINAL",
+        "G-DATA-AXES"
+      ]
+    },
+    "certification_scope_matrix": {
+      "frozen": {
+        "bytes": 5447,
+        "declared_status": null,
+        "path": "docs/upgrades/q121-01/evidence/certification_scope_matrix.json",
+        "schema": "quantbt.certification_scope_matrix.v1_4",
+        "sha256": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0"
+      },
+      "historical_bindings": {
+        "final": {
+          "bytes": 26654,
+          "declared_status": "LOCAL_CANDIDATE_SCOPED_WAITING_OWNER_REVIEW",
+          "path": "docs/upgrades/q121-16/release_capability_matrix.json",
+          "schema": "quantbt.q12116.release_capabilities.v1",
+          "sha256": "7df197406dbfe1c099aa8f9dc96e8a95fc0d9ebadfad4b2bdce23a419c81de6d"
+        },
+        "snapshot": {
+          "bytes": 120686,
+          "declared_status": "THREE_AXIS_RETAINED_SCOPE_INDEX_FINAL_OVERLAY_PENDING",
+          "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+          "schema": "quantbt.q12116.certification_scope_successor.v1",
+          "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+        }
+      },
+      "historical_metadata": {},
+      "scope_gaps_preserved": [
+        "G-ALL-ROWS",
+        "G-AFFECTED-APF",
+        "G-DATA-AXES"
+      ]
+    },
+    "real_strategy_pilot_registry": {
+      "frozen": {
+        "bytes": 5922,
+        "declared_status": null,
+        "path": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+        "schema": "quantbt.real_strategy_pilot_registry.v1_4",
+        "sha256": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6"
+      },
+      "historical_bindings": {
+        "final": {
+          "bytes": 15855,
+          "declared_status": "PASS_BOUNDED_INSTALLED_PUBLIC_EXAMPLES",
+          "path": "docs/upgrades/q121-16/documentation_example_results.json",
+          "schema": "quantbt.q12116.documentation_examples.v1",
+          "sha256": "c84bb6d4b3d4ca46969252f0d2dccb4e8b59ea8c7ecfcc251015b48e2701e39f"
+        },
+        "snapshot": {
+          "bytes": 100307,
+          "declared_status": "SUCCESSOR_INDEX_ONLY_NOT_FINAL_CANDIDATE_CERTIFICATION",
+          "path": "docs/upgrades/q121-16/real_strategy_pilot_registry.json",
+          "schema": "quantbt.q12116.real_strategy_pilot_successor.v1",
+          "sha256": "96a96925be19fe6289d8cc8cedf513cc6b2bf624507683995804074363a59ad8"
+        }
+      },
+      "historical_metadata": {
+        "private_alpha_runs": 0
+      },
+      "scope_gaps_preserved": [
+        "G-PILOT",
+        "G-PRESETS",
+        "G-AFFECTED-APF"
+      ]
+    },
+    "test_execution_plan": {
+      "frozen": {
+        "bytes": 1689,
+        "declared_status": "Q121_01_REGISTERED_FUTURE_PHASES_NOT_RUN",
+        "path": "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+        "schema": "quantbt.test_execution_plan.v1_4",
+        "sha256": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78"
+      },
+      "historical_bindings": {
+        "actual": {
+          "bytes": 61801,
+          "declared_status": "CURRENT_LOCAL_GROUPS_QUALIFIED_WITH_EXPLICIT_HISTORICAL_DISPOSITIONS",
+          "path": "docs/upgrades/q121-16/full_test_and_mutation_index.json",
+          "schema": "quantbt.q12116.test_index.v1",
+          "sha256": "630b39844e49109a7b35b99518d7095f0ff12d592b5a53498d43f91678fe2aed"
+        },
+        "plan": {
+          "bytes": 1492,
+          "declared_status": null,
+          "path": "docs/upgrades/q121-16/test_execution_plan.json",
+          "schema": "quantbt.q12116.test_execution_plan.v1",
+          "sha256": "e76deefa37eafb641ef066aa29e8f4923d1c04934497401210c657424a953f47"
+        }
+      },
+      "historical_metadata": {},
+      "scope_gaps_preserved": [
+        "G-ALL-ROWS",
+        "G-MUTATION-ROSTER"
+      ]
+    }
+  },
+  "new_execution": 0,
+  "prior_a097": {
+    "bytes": 213492,
+    "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d"
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.q121_acc01_manifest_binding.v1",
+  "scope": "Typed ID/scope/hash/status handoff. All execution and authority gaps retain their own dispositions.",
+  "status": "PASS_SCOPED_ACC01_METADATA_HANDOFF_ON_A090",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "whole_manifest_acceptance": false
+}

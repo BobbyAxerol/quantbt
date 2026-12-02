@@ -77263,3 +77263,17 @@ Budget một worker, 59 giây, 2 GiB RSS, 31 MiB scratch và
 hash của toàn bộ preimage, một định nghĩa test mới và hai
 JUnit chính xác.
 [Receipt A114](../docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json)
+
+
+#### D · ACC-01 liên kết typed data manifest với artifact A090
+
+Đối chiếu năm manifest gốc và chín successor theo hash.
+Thêm liên kết final có path/hash cho data manifest của
+bốn phạm vi A112. Ghim fixture, đơn vị, clock, oracle,
+hai JUnit và runtime `74afa05`. 310 hàng `NOT_RUN` gốc và
+các scope gate giữ nguyên. ACC-01 đạt phần metadata bàn
+giao local. `G-DATA-FINAL` ngoài bốn phạm vi, `G-DATA-AXES`,
+ACC-09/12 và quyết định owner vẫn mở. Đọc lại tĩnh, không
+phát sinh scratch, build, test hoặc lượt đọc dữ liệu mới.
+[Receipt ACC-01](../docs/upgrades/q121-16/convergence-acc01-manifest-binding-receipt.json) ·
+[Data manifest A090](../docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json)
