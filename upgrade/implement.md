@@ -77884,3 +77884,20 @@ Original và signoff owner giữ exit riêng.
 Giữ 4 PNG, JUnit và raw logs, dọn đúng scratch A133 sau
 khi kiểm ảnh, source, artifact và PID host.
 [Biên nhận A133](../docs/upgrades/convergence-a133-render-and-opportunity.json)
+
+#### D · A134–D lỗi readback VALUATION_ONLY của C3
+
+Hai wheel giữ đủ observation history, posting và client
+report, nhưng fixed-fact reader từ chối đủ tám arm đã
+finalize vì mẫu exchange trước mốc client receipt. A134C
+giữ raw dương, A134D khôi phục riêng bốn checkpoint zero.
+C3 NAV dương 20.000 → 19.997 đúng microstep match,
+client nhận C3+20 ns. Zero giữ NAV 20.000 và reserve 303.
+
+Q121 financial metrics, OMA VALUATION_ONLY và RI/APF rà
+shared reader. Chờ Q121 và OMA ghi xác nhận trước sửa.
+Exit là core mới, dùng lại native đã kiểm hash, rerun
+checkpoint và control thời điểm availability, hồi quy
+WFO/SDK/RI/APF. Giữ status lỗi sản phẩm và các lượt
+harness lỗi theo từng receipt. Cleanup chỉ xóa scratch.
+[Biên nhận A134–D](../docs/upgrades/oma/convergence-a134-fixed-fact-clock-refusal.json)

@@ -1,0 +1,565 @@
+{
+  "schema": "quantbt.convergence.oma-a134-fixed-fact-clock-refusal.v1",
+  "status": "FAIL_CONFIRMED_SHARED_FIXED_FACT_READER_CLOCK_CONTRACT",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "diagnostic_checkout": "ca1b2438be97337316981967bd6916eab21a9f22",
+  "workers": 1,
+  "peak_observed_rss_bytes": 207425536,
+  "owner_scope": [
+    "Q121 financial metrics",
+    "OMA VALUATION_ONLY",
+    "RI/APF affected reader review"
+  ],
+  "attempts": {
+    "134": {
+      "status": "FAIL_RETAINED",
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-134/entry.json",
+        "bytes": 46724,
+        "sha256": "db3630a28edebed2ede15b9b6a9c19df528537091d51ffde54af4270390ffe88"
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-134/run/execution-receipt.json",
+        "bytes": 3832,
+        "sha256": "9ef6b1c9c5c3a52a413a0b81849c0d43803845952c8d18eb894482685f8795ca"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-134/run/cleanup-receipt.json",
+        "bytes": 409,
+        "sha256": "512006c1c9c7cdcc1909be272d6934b818ee3e5a1b1b6c6e39f53717e61663aa"
+      },
+      "cleanup_observed": {
+        "actual_free_bytes_delta": 4096,
+        "actual_free_inodes_delta": 1,
+        "execution_status": "FAIL_RETAINED",
+        "global_retained_bytes": 545849344,
+        "processes_reviewed": 185,
+        "protected_hash_count": 207,
+        "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-134/scratch",
+        "retained_bytes": 131072,
+        "status": "PASS_CUSTODY"
+      },
+      "seconds": 8.602000790182501,
+      "first_divergence": "Keyword-only opening_at omitted in the driver constructor. No native owner started.",
+      "preflight": {
+        "path": ".maturin/convergence-acceptance/attempt-134/preflight-initial-failure.log",
+        "bytes": 348,
+        "sha256": "87e05479a51c33daa0325fa6283f88cbfc1ae71bcc4529f368e3e5d1bc31fbd3"
+      }
+    },
+    "134b": {
+      "status": "FAIL_RETAINED",
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-134b/entry.json",
+        "bytes": 49363,
+        "sha256": "764651f057f6f78881abff5630bf3dde3c9f6de28710b266c876b9ff6a916360"
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-134b/run/execution-receipt.json",
+        "bytes": 8086,
+        "sha256": "52dc07305362419cb69ff0c8dbb1b0e00f9d8b444693fe5afab22e6222805159"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-134b/run/cleanup-receipt.json",
+        "bytes": 410,
+        "sha256": "6281b9bd826fad64c093846d330afce668a7a433180798779d24c76358c53bdd"
+      },
+      "cleanup_observed": {
+        "actual_free_bytes_delta": 4096,
+        "actual_free_inodes_delta": 1,
+        "execution_status": "FAIL_RETAINED",
+        "global_retained_bytes": 546238464,
+        "processes_reviewed": 173,
+        "protected_hash_count": 237,
+        "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-134b/scratch",
+        "retained_bytes": 380928,
+        "status": "PASS_CUSTODY"
+      },
+      "seconds": 11.1657257177867,
+      "first_divergence": "Both installed roles finalized four bounded sessions and the reader refused all clock vectors. The eight checkpoints were retained."
+    },
+    "134c": {
+      "status": "FAIL_RETAINED",
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-134c/entry.json",
+        "bytes": 53393,
+        "sha256": "1131e44e895f49e05d3982973a7002ad9f02363c9b7407f5fba68c4cdb28468d"
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-134c/run/execution-receipt.json",
+        "bytes": 4740,
+        "sha256": "c1409a2075354d32b96baa82f9b25af9720d7d24c24fdb4068819a417bea22f6"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-134c/run/cleanup-receipt.json",
+        "bytes": 410,
+        "sha256": "1d169a1bc695878dd3bfef7f23c16325af3701c3df99078576da0d4a7c401e54"
+      },
+      "cleanup_observed": {
+        "actual_free_bytes_delta": 4096,
+        "actual_free_inodes_delta": 1,
+        "execution_status": "FAIL_RETAINED",
+        "global_retained_bytes": 546856960,
+        "processes_reviewed": 176,
+        "protected_hash_count": 240,
+        "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-134c/scratch",
+        "retained_bytes": 192512,
+        "status": "PASS_CUSTODY"
+      },
+      "seconds": 9.987962344661355,
+      "first_divergence": "Both modes completed positive raw observation capture on both roles. The diagnostic local name rows then shadowed the input helper before the zero arm."
+    },
+    "134d": {
+      "status": "DIAGNOSTIC_REPRODUCED_FAIL_A090_C3_FIXED_FACT_CLOCKS",
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-134d/entry.json",
+        "bytes": 56511,
+        "sha256": "f5a33f1b551483a1ad08a63b12c49df9053295bfafc4afbefa7b4e9c9e68fe68"
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-134d/run/execution-receipt.json",
+        "bytes": 6070,
+        "sha256": "0fe2b34534c369dbff5a20efee6a030ae0e34f7c63686b7b53fc5b7ccdee4e22"
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-134d/run/cleanup-receipt.json",
+        "bytes": 449,
+        "sha256": "73339037fb0cef8180b24a5b10a8b6218b2c2437a799f0ae7a572ca4d7d204ac"
+      },
+      "cleanup_observed": {
+        "actual_free_bytes_delta": 4096,
+        "actual_free_inodes_delta": 1,
+        "execution_status": "DIAGNOSTIC_REPRODUCED_FAIL_A090_C3_FIXED_FACT_CLOCKS",
+        "global_retained_bytes": 547061760,
+        "processes_reviewed": 176,
+        "protected_hash_count": 256,
+        "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-134d/scratch",
+        "retained_bytes": 196608,
+        "status": "PASS_CUSTODY"
+      },
+      "seconds": 10.222157645970583,
+      "first_divergence": "Restored only the zero arm and reproduced typed reader refusal. Diagnostic success keeps the reported product failure."
+    }
+  },
+  "raw_cases": {
+    "positive": {
+      "SEQUENTIAL_FEEDBACK": {
+        "roles": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-134c/run/direct/positive-SEQUENTIAL_FEEDBACK-diagnostic.json",
+            "bytes": 9823,
+            "sha256": "87c769e49497e3309b678bd59bea6bdff53b44f6ade2a87eef0e8f9154cf0507"
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-134c/run/rebuilt/positive-SEQUENTIAL_FEEDBACK-diagnostic.json",
+            "bytes": 9823,
+            "sha256": "87c769e49497e3309b678bd59bea6bdff53b44f6ade2a87eef0e8f9154cf0507"
+          }
+        },
+        "first_conflict": [
+          3,
+          [
+            120000000000,
+            120000000000,
+            120000000000,
+            120000000020
+          ],
+          [
+            1,
+            71,
+            1
+          ],
+          1,
+          20000.0
+        ],
+        "c3_observations": [
+          [
+            10,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              2,
+              71,
+              2
+            ],
+            1,
+            20000.0
+          ],
+          [
+            11,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              144115188075855878,
+              9367487224930631686,
+              0
+            ],
+            1,
+            19997.0
+          ]
+        ],
+        "terminal_nav": 19997.0,
+        "native_fill_count": 1,
+        "terminal_cash_balances": {
+          "(0, 0)": [
+            19697,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "(0, 1)": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "actual_reports": [
+          [
+            30,
+            1,
+            120000000001,
+            120000000001,
+            120000000002,
+            null,
+            0,
+            null
+          ],
+          [
+            30,
+            3,
+            180000000000,
+            180000000000,
+            180000000020,
+            101,
+            3,
+            null
+          ]
+        ]
+      },
+      "SEALED_BATCH_FEEDBACK": {
+        "roles": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-134c/run/direct/positive-SEALED_BATCH_FEEDBACK-diagnostic.json",
+            "bytes": 9823,
+            "sha256": "87c769e49497e3309b678bd59bea6bdff53b44f6ade2a87eef0e8f9154cf0507"
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-134c/run/rebuilt/positive-SEALED_BATCH_FEEDBACK-diagnostic.json",
+            "bytes": 9823,
+            "sha256": "87c769e49497e3309b678bd59bea6bdff53b44f6ade2a87eef0e8f9154cf0507"
+          }
+        },
+        "first_conflict": [
+          3,
+          [
+            120000000000,
+            120000000000,
+            120000000000,
+            120000000020
+          ],
+          [
+            1,
+            71,
+            1
+          ],
+          1,
+          20000.0
+        ],
+        "c3_observations": [
+          [
+            10,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              2,
+              71,
+              2
+            ],
+            1,
+            20000.0
+          ],
+          [
+            11,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              144115188075855878,
+              9367487224930631686,
+              0
+            ],
+            1,
+            19997.0
+          ]
+        ],
+        "terminal_nav": 19997.0,
+        "native_fill_count": 1,
+        "terminal_cash_balances": {
+          "(0, 0)": [
+            19697,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "(0, 1)": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "actual_reports": [
+          [
+            30,
+            1,
+            120000000001,
+            120000000001,
+            120000000002,
+            null,
+            0,
+            null
+          ],
+          [
+            30,
+            3,
+            180000000000,
+            180000000000,
+            180000000020,
+            101,
+            3,
+            null
+          ]
+        ]
+      }
+    },
+    "zero": {
+      "SEQUENTIAL_FEEDBACK": {
+        "roles": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-134d/run/direct/zero-SEQUENTIAL_FEEDBACK-diagnostic.json",
+            "bytes": 8363,
+            "sha256": "d68cb59c3d7aba48eb8a4471f6e0fea2a1133edf778ad4dbce69c7b16190383b"
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-134d/run/rebuilt/zero-SEQUENTIAL_FEEDBACK-diagnostic.json",
+            "bytes": 8363,
+            "sha256": "d68cb59c3d7aba48eb8a4471f6e0fea2a1133edf778ad4dbce69c7b16190383b"
+          }
+        },
+        "first_conflict": [
+          3,
+          [
+            120000000000,
+            120000000000,
+            120000000000,
+            120000000020
+          ],
+          [
+            1,
+            71,
+            1
+          ],
+          1,
+          20000.0
+        ],
+        "c3_observations": [
+          [
+            10,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              2,
+              71,
+              2
+            ],
+            1,
+            20000.0
+          ],
+          [
+            11,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              144115188075855878,
+              9367487224930631686,
+              0
+            ],
+            1,
+            20000.0
+          ]
+        ],
+        "terminal_nav": 20000.0,
+        "native_fill_count": 0,
+        "terminal_cash_balances": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "actual_reports": [
+          [
+            30,
+            1,
+            120000000001,
+            120000000001,
+            120000000002,
+            null,
+            0,
+            null
+          ]
+        ]
+      },
+      "SEALED_BATCH_FEEDBACK": {
+        "roles": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-134d/run/direct/zero-SEALED_BATCH_FEEDBACK-diagnostic.json",
+            "bytes": 8363,
+            "sha256": "d68cb59c3d7aba48eb8a4471f6e0fea2a1133edf778ad4dbce69c7b16190383b"
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-134d/run/rebuilt/zero-SEALED_BATCH_FEEDBACK-diagnostic.json",
+            "bytes": 8363,
+            "sha256": "d68cb59c3d7aba48eb8a4471f6e0fea2a1133edf778ad4dbce69c7b16190383b"
+          }
+        },
+        "first_conflict": [
+          3,
+          [
+            120000000000,
+            120000000000,
+            120000000000,
+            120000000020
+          ],
+          [
+            1,
+            71,
+            1
+          ],
+          1,
+          20000.0
+        ],
+        "c3_observations": [
+          [
+            10,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              2,
+              71,
+              2
+            ],
+            1,
+            20000.0
+          ],
+          [
+            11,
+            [
+              180000000000,
+              180000000000,
+              180000000000,
+              180000000020
+            ],
+            [
+              144115188075855878,
+              9367487224930631686,
+              0
+            ],
+            1,
+            20000.0
+          ]
+        ],
+        "terminal_nav": 20000.0,
+        "native_fill_count": 0,
+        "terminal_cash_balances": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "actual_reports": [
+          [
+            30,
+            1,
+            120000000001,
+            120000000001,
+            120000000002,
+            null,
+            0,
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "observation_columns": [
+    "sampled_at",
+    "economic_at",
+    "available_at",
+    "received_at"
+  ],
+  "clock_contract": {
+    "native_and_adapter": "economic <= available <= received and available <= sampled",
+    "current_consumer_extra_constraint": "received <= sampled",
+    "proposed_rule": "keep adapter ordering; preserve original clock and identity bytes"
+  },
+  "holds": [
+    "W6/END-08 fixed-fact readback on the modeled C3 tape",
+    "Q121 and OMA owner confirmation before shared reader edit",
+    "final artifact and affected rerun after correction"
+  ],
+  "exact_venue_evidence": false,
+  "bar1m_public_producer": false,
+  "ci_dispatched": false
+}

@@ -1786,3 +1786,35 @@ Một worker tuần tự, 42,53 giây, RSS cao nhất quan sát
 replay, optimizer và holdout. Cleanup kiểm archive ảnh, hash và
 chỉ thu hồi scratch A133.
 [Biên nhận A133](convergence-a133-render-and-opportunity.json)
+
+### A134 · Reader VALUATION_ONLY từ chối clock mẫu hợp lệ
+
+Cặp A090 từ chối cả tám lần đọc W6/END-08 trên hai chế độ
+feedback và hai arm. Native đã trả observation history hoàn
+chỉnh. Khôi phục tám checkpoint giữ được raw observation của
+cả hai arm và xác nhận ledger cùng report khớp A130B. Tại C2,
+row đầu xung đột có identity `[1,71,1]` và bốn clock
+`[120000000000,120000000000,120000000000,120000000020]`
+theo thứ tự sampled, economic, available và received.
+
+Ở C3, nhánh dương có hai microstep cùng clock. NAV từ 20.000
+xuống 19.997 ở microstep match và client nhận fill 3 @ 101
+tại C3+20 ns. Nhánh zero giữ NAV 20.000 và reserve 303.
+Validator adapter chấp nhận mẫu tại availability. Reader
+dùng chung lại đòi sample ở hoặc sau client receipt. Giữ
+cả hai clock và nguyên byte evidence khi sửa.
+
+| Requirement và route | Symbol và owner | Thứ tự, phép thử và exit |
+| --- | --- | --- |
+| OMA W6/END-08 `result.fixed_fact_valuation`; Q121 WFO và kiểm downstream RI/APF | `metrics/_financial_wfo_evidence.py::_validate_rows` thuộc Q121 financial metrics. OMA giữ định nghĩa fixed-fact và clock oracle, RI/APF rà tác động readback. | Q121 và OMA ghi xác nhận trong phase report. Đồng nhất kiểm thứ tự clock theo adapter, giữ kiểm causal boundary của capital. Rerun A134 từ checkpoint đã ghim trên hai core wheel, control từ chối mẫu trước availability hoặc receipt tới trước availability, SDK/valuation, WFO và reader RI/APF. Ghi core/native tuple, raw clocks, hồi quy và cleanup. |
+
+Checkpoint nhánh nguồn tại lần rà gồm Q121 `95d4679`
+với `upgrade/implement.md` đang sửa và một guide RI
+untracked, RI `3000958` sạch, OMA `26aaa56` sạch. Merge
+base của mỗi nhánh với hội tụ là chính HEAD nêu trên.
+Runtime vẫn là `74afa05`. Chờ xác nhận scope owner cho
+shared reader. Biên nhận giữ cả lỗi constructor A134,
+lỗi reader A134B, lỗi biến cục bộ A134C sau khi đã thu raw
+dương, và đối chứng zero A134D. Cleanup kiểm và thu hồi
+scratch của cả bốn lần. W6/END-08 hiện có lỗi sản phẩm
+được tái hiện. [Biên nhận A134–D](oma/convergence-a134-fixed-fact-clock-refusal.json) · [Quy tắc owner](../../upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
