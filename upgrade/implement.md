@@ -77277,3 +77277,21 @@ ACC-09/12 và quyết định owner vẫn mở. Đọc lại tĩnh, không
 phát sinh scratch, build, test hoặc lượt đọc dữ liệu mới.
 [Receipt ACC-01](../docs/upgrades/q121-16/convergence-acc01-manifest-binding-receipt.json) ·
 [Data manifest A090](../docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json)
+
+#### D · Phạm vi dùng lại của W04 và W03/P3
+
+Đối chiếu đúng selector và ID tham số của A063/A067 với 26
+JUnit đã ghim trên hai vai trò A090. Mỗi vai trò có 2.855 ID
+đạt duy nhất trong tập đọc lại, thiếu đủ 105 ID W04 và 10 ID
+W03/P3. Giữ tám disposition lịch sử, route và giới hạn
+theo sổ issue. Trạng thái chạy lại trên artifact cuối là
+`OPEN_EXACT_INSTALLED_RERUN`.
+
+Owner Q121 giữ exit 105 ca W04 và 10 ca W03/P3 trên từng
+wheel, đúng fixture và pin, cùng log và cleanup. Cùng định
+dạng lịch sử, bốn JUnit chiếm 49.152 byte trước log. Gói
+còn 40.960 byte dưới trần 512 MiB. Đọc lại tĩnh không tạo
+scratch, chạy test hoặc đụng đầu vào ngoài. Cần chốt budget
+lưu trước lượt mới. R05 và ACC-09/12 theo các gate đã ghim.
+[Guide Q121 Phase 16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16) ·
+[Biên nhận W04 và W03/P3](../docs/upgrades/q121-16/convergence-w04-w03-p3-final-applicability.json)

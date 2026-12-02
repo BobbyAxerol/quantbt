@@ -1,0 +1,542 @@
+{
+  "schema": "quantbt.q121-convergence.w04-and-w03-p3-applicability.v1",
+  "status": "PASS_STATIC_COMPARISON_EXACT_INSTALLED_SUITES_OPEN",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "historical_runtime": "9015f8858861a2e65333384b2e35e98cd0c0acb2",
+  "historical_index": {
+    "path": "docs/upgrades/convergence-declared-bar-response-receipt.json",
+    "sha256": "8de6d4d630eed335588a1c6a43142d08016c09a72ce2349a260829f1e6323b95",
+    "bytes": 9133
+  },
+  "current_candidate_index": {
+    "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+    "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+    "bytes": 12225
+  },
+  "issue_register": {
+    "path": "docs/upgrades/q121-16/issue_resolution_register.json",
+    "sha256": "b3087b49e64b345602d557ab37350a30ad0eda4d28baddfd320e33ec22a4fca2",
+    "bytes": 89973
+  },
+  "investigated_exact_installed_attempts": [
+    88,
+    89,
+    101,
+    102,
+    106,
+    107,
+    110,
+    112,
+    114,
+    115
+  ],
+  "unique_successful_ids_in_investigated_receipts_per_role": 2855,
+  "investigated_receipts": {
+    "direct": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/direct/business/pytest.xml",
+        "sha256": "f6c278bbca90fdaae5ce38342878876421b90a6cadb213ddd1c4caef92a600cb",
+        "bytes": 9074,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml",
+        "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b",
+        "bytes": 381052,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/direct/order-controls/pytest.xml",
+        "sha256": "8fbec1735b2536d26b026d2966143ddd72f002e139f8dcca017f5b08ba6c49b7",
+        "bytes": 9294,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-089/direct/reader/result.xml",
+        "sha256": "7f83b07c6198582c9c8fd20c71c2dcf3c4ace668722b3b88cf42c6c5f3827446",
+        "bytes": 2182,
+        "recorded_in": [
+          "docs/upgrades/convergence-declared-terminal-finalization-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-101/direct.xml",
+        "sha256": "74ac230497c135b717687ed6bc7dd2a1b708c7c2d75077892bd1e980b57bcae1",
+        "bytes": 5629,
+        "recorded_in": [
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-102/run/direct/tests/report.xml",
+        "sha256": "f71ef4cccb0d1eb9abcaefa4c6a1b6461d50ede121e364bb7ab1bfc061e89f11",
+        "bytes": 5099,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+        "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0",
+        "bytes": 43111,
+        "recorded_in": [
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+        "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3",
+        "bytes": 32914,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-a12121-supplied-attribution-receipt.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-107/run/direct.xml",
+        "sha256": "ade150af48b7b2be7e124e46de798131aa8762ae16160678c8b9dda60e95894e",
+        "bytes": 529,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-110/run/direct.xml",
+        "sha256": "bd6b5521bace52184a33c175b8b6d665ae890b1b0347e4577045b95e2f5fd916",
+        "bytes": 2340,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-current-owner-component-bindings.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+        "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c",
+        "bytes": 4360,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+          "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-114/run/direct.xml",
+        "sha256": "d43951914ddb1a0b70fb5b106405f7e2242f3039ed4c5275cfd55558d9e09e75",
+        "bytes": 392,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-115/run/direct.xml",
+        "sha256": "0b852b72c41ab5033f2fe655b5b88d48a480e57e87f7409d12db260b18af6c21",
+        "bytes": 4319,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json"
+        ]
+      }
+    ],
+    "rebuilt": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/business/pytest.xml",
+        "sha256": "f21b0cc78daf757fb1d03c0c39af806608381fcf990f0ae16c26c8aabae3080d",
+        "bytes": 9075,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml",
+        "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3",
+        "bytes": 381052,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/order-controls/pytest.xml",
+        "sha256": "4346d116116063daf4d9063697f429b9eb6039d1b2f1b5eb2722cb4e1588513c",
+        "bytes": 9294,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence_current_field_join.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-v11-01-readback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-089/rebuilt/reader/result.xml",
+        "sha256": "1375c94de974746fd3fa1c418fe055d26966b556e47a1aab3dd4a7f04612e77d",
+        "bytes": 2182,
+        "recorded_in": [
+          "docs/upgrades/convergence-declared-terminal-finalization-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.xml",
+        "sha256": "245324ff36bc00d07942f8c2b52e805526f539e9eaf6c33d0c8070e7ec724648",
+        "bytes": 5629,
+        "recorded_in": [
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-102/run/rebuilt/tests/report.xml",
+        "sha256": "73b760e6611134f8d511be24bfba44464fd7806df187f1993e673e9d7b4d7663",
+        "bytes": 5099,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+        "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b",
+        "bytes": 43111,
+        "recorded_in": [
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+        "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8",
+        "bytes": 32914,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-a12121-supplied-attribution-receipt.json",
+          "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+          "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-107/run/rebuilt.xml",
+        "sha256": "c9664086b4b5a7e3f4a57865e054c2a721e750da3f44c0f1a7f8f546ef1da9b8",
+        "bytes": 529,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-110/run/rebuilt.xml",
+        "sha256": "e8f2d91d8d588701d8b56f6384756b51949e1c8f8517ee7a376fe2e77d699380",
+        "bytes": 2340,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-current-owner-component-bindings.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+        "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265",
+        "bytes": 4360,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+          "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-114/run/rebuilt.xml",
+        "sha256": "2adf9fabfb07d39b21df6a4ae25f57310aac6d37cd50fedebd070546ca621798",
+        "bytes": 392,
+        "recorded_in": [
+          "docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json"
+        ]
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-115/run/rebuilt.xml",
+        "sha256": "639aa75dcdda3536c081af3d4bdfd20c431593bb13c4e4577503eabb6b0e8599",
+        "bytes": 4319,
+        "recorded_in": [
+          "docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json"
+        ]
+      }
+    ]
+  },
+  "suites": {
+    "W04": {
+      "historical_status": "PASS_SCOPED_REGISTERED_ISSUE_WITNESSES",
+      "terminal": {
+        "bytes": 61326,
+        "path": ".maturin/convergence-acceptance/attempt-063/terminal.json",
+        "sha256": "eb40adfe3bdb625a068d17d9e5fff946fe416b31eb29693125c40b8f9b036550"
+      },
+      "cleanup": {
+        "bytes": 10995,
+        "path": ".maturin/convergence-acceptance/attempt-063/cleanup-receipt.json",
+        "sha256": "2856049f059833f46642a129dc5c7c6a8d94bc34379110c33af1acc7fae6ea0e"
+      },
+      "role_results": {
+        "direct": {
+          "historical_junit": {
+            "path": ".maturin/convergence-acceptance/attempt-063/suite-direct-issues.xml",
+            "sha256": "3d4ec92814bef52c8a8b604cca6e827c09d41d5f19a36a4fe6fc8e28973cf994",
+            "bytes": 18040
+          },
+          "historical_junit_allocated_bytes": 20480,
+          "historical_passed_ids": 105,
+          "matched_current_ids": [],
+          "unmatched_current_count": 105
+        },
+        "rebuilt": {
+          "historical_junit": {
+            "path": ".maturin/convergence-acceptance/attempt-063/suite-rebuilt-issues.xml",
+            "sha256": "46396b59c2caf75085f8f24914e7ba229ccc7253ece175ae4f016c28b57d2143",
+            "bytes": 18040
+          },
+          "historical_junit_allocated_bytes": 20480,
+          "historical_passed_ids": 105,
+          "matched_current_ids": [],
+          "unmatched_current_count": 105
+        }
+      },
+      "status_for_current_exact_suites": "OPEN_EXACT_INSTALLED_RERUN",
+      "issues": {
+        "ISS30": {
+          "number": 30,
+          "historical_test_count_per_role": 6,
+          "selectors": [
+            "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_lifecycle_accepts_order_commands",
+            "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_v2_converts_legacy_intents_to_lifecycle_place_commands",
+            "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_bracket_uses_parent_oco_lifecycle",
+            "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_nautilus_accepts_order_commands_via_package_payload",
+            "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_replace_cancels_old_slot_and_fills_replacement",
+            "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_clips_to_existing_position_size"
+          ],
+          "historical_scope": "PRESERVE_CLOSED_SNAPSHOT; SELECTED_HISTORICAL_REGRESSION_EVIDENCE_ONLY",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M05"
+          ]
+        },
+        "ISS41": {
+          "number": 41,
+          "historical_test_count_per_role": 8,
+          "selectors": [
+            "tests/test_portfolio_account_review_fixes.py::test_opposite_side_execution_fees_match_actual_leg_prices",
+            "tests/test_portfolio_account_review_fixes.py::test_partial_reduction_below_im_is_accepted_above_maintenance",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_turnover_uses_traded_delta_for_reversals",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_slippage_is_charged_for_all_trade_directions",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reversal_gate_includes_post_cost_equity_even_when_gross_unchanged",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_risk_parity_has_causal_warmup_without_backward_fill",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason",
+            "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reconciliation_report_balances_costs_positions_and_pnl"
+          ],
+          "historical_scope": "PRESERVE_CLOSED_SNAPSHOT; HISTORICAL_SUBSET_AND_CURRENT_TEST_DEFINITIONS_NOT_BLANKET_PASS",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M05"
+          ]
+        },
+        "ISS68": {
+          "number": 68,
+          "historical_test_count_per_role": 16,
+          "selectors": [
+            "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding",
+            "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks",
+            "tests/test_q12105_funding_clock.py::test_public_exact_events_use_actual_quantized_carried_quantity_before_rebalance",
+            "tests/families_q12112/test_public_families.py::test_unknown_extra_funding_alias_is_not_dropped",
+            "tests/families_q12112/test_late_entitlement.py::test_public_spot_perp_entitlement_published_after_exit_uses_actual_past_two",
+            "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding"
+          ],
+          "historical_scope": "RETAINED_DECLARED_CONTRACT_FIX; FINAL_PAIR_PENDING",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M05",
+            "M06"
+          ]
+        },
+        "ISS69": {
+          "number": 69,
+          "historical_test_count_per_role": 23,
+          "selectors": [
+            "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl",
+            "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment",
+            "tests/families_q12112/test_funding_calendar.py::test_w01_flat_market_inventory_does_not_erase_debt_before_repayment",
+            "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner"
+          ],
+          "historical_scope": "LEGACY_PROXY_REJECTED; RETAINED_NATIVE_DEBT_CONFORMANCE; FINAL_PAIR_PENDING",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M06"
+          ]
+        },
+        "ISS70": {
+          "number": 70,
+          "historical_test_count_per_role": 13,
+          "selectors": [
+            "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage",
+            "tests/families_q12112/test_triangle_venues.py::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+            "tests/families_q12112/test_triangle_venues.py::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust",
+            "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency",
+            "tests/families_q12112/test_triangle_venues.py::test_primary_fill_cannot_prefund_the_other_venue_instantly",
+            "tests/families_q12112/test_triangle_venues.py::test_transfer_requires_actual_finality_and_received_full_balance"
+          ],
+          "historical_scope": "RETAINED_PUBLIC_MODELED_EXECUTION; NOT_VENUE_ATOMIC; FINAL_PAIR_PENDING",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M06"
+          ]
+        },
+        "ISS71A": {
+          "number": 71,
+          "historical_test_count_per_role": 27,
+          "selectors": [
+            "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics"
+          ],
+          "historical_scope": "RETAINED_GENERIC_RECEIPT_CONFORMANCE; PRIVATE_REPORTER_NOT_REPRODUCED",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M06"
+          ]
+        },
+        "ISS71B": {
+          "number": 71,
+          "historical_test_count_per_role": 4,
+          "selectors": [
+            "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock",
+            "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed",
+            "tests/families_q12112/test_receipt_options.py::test_option_local_zero_delta_retains_nonzero_finite_shock_and_expiry_residual"
+          ],
+          "historical_scope": "RETAINED_SCENARIO_CONFORMANCE; NO_UNIVERSAL_REALIZED_LIQUIDATION_FIX_CLAIM",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M06"
+          ]
+        },
+        "ISS72": {
+          "number": 72,
+          "historical_test_count_per_role": 8,
+          "selectors": [
+            "tests/apf_q12114/test_dependence.py::test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+            "tests/apf_q12114/test_research.py::test_mixture_uses_simple_returns_and_existing_metric_authority",
+            "tests/apf_q12114/test_research.py::test_cash_dilution_is_not_candidate_edge",
+            "tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+            "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands",
+            "tests/apf_q12114/test_review_regressions.py::test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+            "tests/apf_q12114/test_review_regressions.py::test_terminal_bankruptcy_only_blocks_logs_not_solvent_simple_portfolio",
+            "tests/q12116/test_independent_returns.py::test_strictly_positive_nav_ratio_underflow_does_not_invent_bankruptcy"
+          ],
+          "historical_scope": "RETAINED_PUBLIC_APF_SOURCE_SCOPE_IMPLEMENTED; FINAL_PAIR_AND_OBSERVED_ARCHIVES_PENDING",
+          "matched_current_case_count_per_role": 0,
+          "owner_or_data_blockers": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M06",
+            "M07"
+          ]
+        }
+      }
+    },
+    "W03/P3": {
+      "historical_status": "PASS_SCOPED_W03_P3_PUBLIC_EXAMPLES",
+      "terminal": {
+        "bytes": 4420,
+        "path": ".maturin/convergence-acceptance/attempt-067/terminal.json",
+        "sha256": "ccb7fd6c4a4e119b675101863ae6c2048fc027a275a439bbf8960822734957a9"
+      },
+      "cleanup": {
+        "bytes": 23701,
+        "path": ".maturin/convergence-acceptance/attempt-067/cleanup-receipt.json",
+        "sha256": "288383569f60dd00b0532653f74e894dd23e11d32ad78bcebb46ebe215fe99ee"
+      },
+      "role_results": {
+        "direct": {
+          "historical_junit": {
+            "path": ".maturin/convergence-acceptance/attempt-067/direct.xml",
+            "sha256": "314ab6e93320b135a6083eef48fe02950982f322c1240799a942d92996760460",
+            "bytes": 1815
+          },
+          "historical_junit_allocated_bytes": 4096,
+          "historical_passed_ids": 10,
+          "matched_current_ids": [],
+          "unmatched_current_count": 10
+        },
+        "rebuilt": {
+          "historical_junit": {
+            "path": ".maturin/convergence-acceptance/attempt-067/rebuilt.xml",
+            "sha256": "65941ff79a6354c6e73027164a151fce8a3a871fe9d76da1e7d7e6f6a1505a73",
+            "bytes": 1815
+          },
+          "historical_junit_allocated_bytes": 4096,
+          "historical_passed_ids": 10,
+          "matched_current_ids": [],
+          "unmatched_current_count": 10
+        }
+      },
+      "status_for_current_exact_suites": "OPEN_EXACT_INSTALLED_RERUN",
+      "historical_exact_ids_per_role": [
+        "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[deposit]",
+        "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[negative]",
+        "tests/apf_q12113/test_consumer_wrappers.py::test_example_wrappers_and_cli_use_identical_canonical_result[plain]",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_missing_daily_valuation_or_funding_blocks_not_zero_or_stale_proxy",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_no_callback_at_close_and_fresh_strategy_per_candidate",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[audit]",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[compact]",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_original_native_actual_feedback_fees_funding_and_daily_nav[score]",
+        "tests/financial_wfo_q121163/test_public_carry.py::test_retention_preserves_actual_native_account_and_all_daily_observations",
+        "tests/q12116/test_u08_consumer166_service.py::test_all_transports_cli_markdown_and_notebook_table_use_same_facts"
+      ]
+    }
+  },
+  "rerun_storage_preflight": {
+    "retained_bytes": 536829952,
+    "agreed_retained_cap_bytes": 536870912,
+    "remaining_retained_bytes": 40960,
+    "historical_w04_pair_junit_allocated_bytes": 40960,
+    "historical_w04_and_w03_p3_junit_allocated_bytes": 49152,
+    "scope": "Observed historical JUnit allocation at unchanged format. Fresh logs, admission, fixtures and cleanup are additional.",
+    "decision": "Owner budget change before admitting the exact two-role rerun under the current evidence format."
+  },
+  "remaining": [
+    "Run the exact registered W04 and W03/P3 fixtures on both artifact roles and preserve per-issue scope limits.",
+    "Retain separate R05 matched-work and ACC-09/12 owner gates."
+  ],
+  "new_test_executions": 0,
+  "new_financial_replays": 0,
+  "hosted_ci_dispatched": 0,
+  "issue_dispositions_promoted": 0
+}
