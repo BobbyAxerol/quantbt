@@ -1229,6 +1229,22 @@ phạm vi RNG, eligibility, funding/cursor của R121-07
 tiếp tục theo owner. Phạm vi toàn bộ ACC-09/12 còn mở.
 [Đối chiếu hai field Q121](q121-16/convergence-r121-behavioral-field-successor.json)
 
+### Q121 · Đối chiếu đủ 19 follow-up hành vi
+
+Sáu mục có chứng cứ theo phạm vi trên cả hai wheel A090,
+gồm hai mục R121 ở trên và bốn mục A112. API-06 có A049
+với core trùng byte, hai bảng sealed prefix và bốn đối
+chứng từ chối. Multi-chunk chỉ xét nếu claim được mở.
+
+Bốn mục LEG-05/06/09 và A121-21 có một phần chứng cứ
+hiện hành. Chúng giữ phần còn thiếu về lifecycle/sweep,
+next-leg sizing, cùng tổ hợp reject/fill qua partition
+hoặc phân bổ shared ledger. Bảy mục giữ oracle lịch sử
+và điều kiện áp dụng trên artifact cuối. CAU-11 giữ
+guard đối với schedule chưa hỗ trợ. Từng hàng có pointer
+gốc, phạm vi và exit còn lại. ACC-09/12 vẫn mở.
+[Bảng 19 follow-up](q121-16/convergence-19-behavioral-followups-status.json)
+
 ### R07 · Đối chiếu 12 phạm vi tài nguyên
 
 Đã nối 12 hàng RC01–RC12 với thẻ gốc và biên nhận hiện

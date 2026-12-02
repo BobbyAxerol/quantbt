@@ -77512,3 +77512,16 @@ Owner venue/Q121/OMA giữ activation và profile, firm quote,
 settlement/PM đúng kênh và đường nhận có thẩm quyền.
 Đọc lại log, JUnit và source pin có sẵn, không chạy thêm.
 [Biên nhận](../docs/upgrades/oma/convergence-policy-rfq-settlement-current-scope.json)
+
+#### D · Đối chiếu 19 follow-up hành vi theo field
+
+Ghim đủ 19 pointer gốc và expected hash. Sáu scope đạt
+exact A090, một scope API-06 dùng core trùng byte, bốn scope
+có chứng cứ hiện hành một phần, bảy scope ghi oracle lịch sử
+cần đối chiếu và CAU-11 giữ guard schedule. Ghim A116 raw
+cho LEG-05/06/09 và A106 cho A121-21. Giữ sổ A097 nguyên.
+
+Owner Q121/APF giữ phần chưa đủ ở từng field, nhất là compound
+native/public, allocation có thẩm quyền và ACC-09/12.
+Đọc lại archived JUnit và receipt, không chạy thêm test.
+[Bảng 19 follow-up](../docs/upgrades/q121-16/convergence-19-behavioral-followups-status.json)
