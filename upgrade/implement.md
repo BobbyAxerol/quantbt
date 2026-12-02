@@ -77414,3 +77414,17 @@ comparator mới có capture và budget. Disposition theo
 guide cần chữ ký riêng. Đọc lại metadata có sẵn, không
 chạy benchmark, optimizer, build hoặc CI.
 [Biên nhận intake R05](../docs/upgrades/q121-16/convergence-r05-comparator-admission.json)
+
+#### D · Bổ sung đối chứng valuation và committed risk cho RI V11-16
+
+Đối chiếu ba ID fixed-fact A088 trên từng wheel và ba ca
+Rust A090. Giữ execution identity khi thay lưới mẫu. Reader
+từ chối history khác nguồn và giữ `UNAVAILABLE` cho stale
+mark. Native risk giữ điều kiện economic/available, revision
+và tuổi mark. Đây là phần đối chứng bổ trợ A113.
+
+RI-05, OMA và custodian còn Original DG-E0/DG-R0 gắn đúng
+account, campaign, layer, fill, native margin và observer.
+Đọc lại hồ sơ lưu, không chạy thêm test, không đọc Original
+và không đổi disposition của 29 signoff hay 23 hàng OMA.
+[Biên nhận V11-16](../docs/upgrades/ri/convergence-v11-16-fixed-fact-and-risk-attachments.json)

@@ -1261,7 +1261,15 @@ margin IM/MM. Retirement guard của Q121 `f6b0151` đã vào
 ancestry A090 và A110 đạt 12 ca trên mỗi wheel. Nhóm 10
 vẫn cần signed cash, membership, cutoff và quyết định của
 owner. Sổ giữ 29 signoff RI và 23 dòng authority OMA mở.
-[Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json)
+
+V11-16 có thêm đối chiếu ba ID A088 ở mỗi wheel cho fixed-fact
+valuation. Đổi lưới mẫu giữ identity execution, dữ liệu sai
+nguồn bị từ chối và mark stale trả `UNAVAILABLE`. Ba ca Rust
+A090 xác nhận committed risk xét clock, revision và tuổi mark.
+DG-E0 và DG-R0 vẫn chờ Original đúng account, campaign, layer,
+fill, native margin và observer có custody.
+[Biên nhận RI/OMA](convergence-ri-oma-technical-attachments.json) ·
+[Đối chứng valuation và committed risk](ri/convergence-v11-16-fixed-fact-and-risk-attachments.json)
 
 ### Review độc lập của bằng chứng kỹ thuật local
 
