@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from ..backends.financial_observations import FinancialObservationHistory, financial_observation_identity
-from ..backends.financial_replay_adapter import OBSERVATION_IDENTITY_KEY
+from ..backends.financial_replay_adapter import NativeFinancialReplayResult
 from ..contracts._shared import ContractError, content_digest
 from ..core.financial_execution_binding import FinancialExecutedBindingV1, executed_financial_binding
 from ..core.financial_transport import financial_component
@@ -81,10 +81,11 @@ def _require_observation_source(result, binding):
         raise ContractError("VALUATION_HISTORY_REQUIRED", "observation_history", "missing retained history")
     try:
         identity = financial_observation_identity(history, binding.result_identity)
-        if OBSERVATION_IDENTITY_KEY in result.metadata:
-            original = result.metadata[OBSERVATION_IDENTITY_KEY]
-        else:
-            # Historical audited results can still prove their retained bytes through the original owner.
+        original = None
+        if type(result) is NativeFinancialReplayResult:
+            original = getattr(result, "_fixed_fact_observation_identity", None)
+        if original is None:
+            # Copied and historical results prove their bytes through the original owner.
             raw = getattr(result.native, "observation_history", None)
             if raw is None:
                 raise ValueError("original native observation history is unavailable")

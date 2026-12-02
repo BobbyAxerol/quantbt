@@ -365,25 +365,29 @@ def compare_canonical_traces(left: pd.DataFrame, right: pd.DataFrame) -> dict[st
 
     _validate_trace_frame(left)
     _validate_trace_frame(right)
-    limit = min(len(left), len(right))
-    for index in range(limit):
-        lhs = left.iloc[index]
-        rhs = right.iloc[index]
-        for field in TRACE_FIELDS:
-            if _normalized_value_bytes(field, lhs[field]) != _normalized_value_bytes(field, rhs[field]):
+    left_rows = left.loc[:, TRACE_FIELDS].itertuples(index=False, name=None)
+    right_rows = right.loc[:, TRACE_FIELDS].itertuples(index=False, name=None)
+    digest = sha256(TRACE_SCHEMA_VERSION.encode("ascii"))
+    for index, (lhs, rhs) in enumerate(zip(left_rows, right_rows)):
+        for field, left_value, right_value in zip(TRACE_FIELDS, lhs, rhs, strict=True):
+            encoded = _normalized_value_bytes(field, left_value)
+            if encoded != _normalized_value_bytes(field, right_value):
+                row = left.iloc[index]
                 return {
                     "passed": False,
                     "row": index,
-                    "bar": int(lhs["bar"]),
-                    "phase": str(lhs["phase"]),
-                    "event_kind": str(lhs["event_kind"]),
+                    "bar": int(row["bar"]),
+                    "phase": str(row["phase"]),
+                    "event_kind": str(row["event_kind"]),
                     "field": field,
-                    "left": lhs[field],
-                    "right": rhs[field],
+                    "left": row[field],
+                    "right": right.iloc[index][field],
                 }
+            digest.update(encoded)
     if len(left) != len(right):
-        return {"passed": False, "row": limit, "field": "row_count", "left": len(left), "right": len(right)}
-    return {"passed": True, "row_count": len(left), "fingerprint": canonical_trace_fingerprint(left)}
+        return {"passed": False, "row": min(len(left), len(right)), "field": "row_count",
+                "left": len(left), "right": len(right)}
+    return {"passed": True, "row_count": len(left), "fingerprint": digest.hexdigest()}
 
 
 def _row(**values) -> dict[str, object]:

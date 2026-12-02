@@ -95,16 +95,27 @@ def test_trace_replayer_reconstructs_terminal_state_without_matcher():
 def test_trace_diff_reports_first_bar_phase_event_and_field():
     result = _run("python", _commands())
     left = result.metadata["canonical_trace_v1"]
-    right = left.copy(deep=True)
-    row = right.index[right["event_kind"] == "FILL_ACCOUNTING"][0]
-    right.loc[row, "qty_delta"] = float(right.loc[row, "qty_delta"]) + 1.0
+    right = left.loc[:, left.columns[::-1]].copy(deep=True)
+    right.index = pd.RangeIndex(100, 100 + len(right))
+    assert compare_canonical_traces(left, right) == {
+        "passed": True, "row_count": len(left), "fingerprint": canonical_trace_fingerprint(left),
+    }
+
+    row = left.index[left["event_kind"] == "FILL_ACCOUNTING"][0]
+    right.loc[row + 100, "qty_delta"] = float(left.loc[row, "qty_delta"]) + 1.0
+    right.loc[row + 100, "price"] = float(left.loc[row, "price"]) + 1.0
 
     report = compare_canonical_traces(left, right)
     assert report["passed"] is False
+    assert report["row"] == row
     assert report["bar"] == int(left.loc[row, "bar"])
     assert report["phase"] == "FILL_ACCOUNTING"
     assert report["event_kind"] == "FILL_ACCOUNTING"
     assert report["field"] == "qty_delta"
+    assert compare_canonical_traces(left, left.iloc[:-1]) == {
+        "passed": False, "row": len(left)-1, "field": "row_count",
+        "left": len(left), "right": len(left)-1,
+    }
 
 
 def test_trace_fingerprint_only_normalizes_sub_tolerance_float_artifacts():

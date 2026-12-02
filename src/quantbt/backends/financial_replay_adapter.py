@@ -11,11 +11,19 @@ if TYPE_CHECKING:
     from .financial_observations import FinancialObservationHistory
 
 
+# Earlier archived wrappers can still carry this reserved metadata key.
 OBSERVATION_IDENTITY_KEY = "financial_observation_identity_v1"
 
 
+class _FixedFactObservationProvenance:
+    # The private slot is initialized by native adaptation and stays outside the
+    # result's constructor and dataclass fields. Copies must prove native custody.
+    __slots__ = ("_fixed_fact_observation_identity",)
+    _fixed_fact_observation_identity: str
+
+
 @dataclass(frozen=True, slots=True)
-class NativeFinancialReplayResult:
+class NativeFinancialReplayResult(_FixedFactObservationProvenance):
     native: Any
     metadata: Mapping[str, Any]
     observation_history: "FinancialObservationHistory | None" = None
@@ -324,12 +332,16 @@ def _adapt_native_financial_context(native, metadata, *, bound=None, observation
             }
     history = None
     if observation_requested:
-        from .financial_observations import FinancialObservationHistory, financial_observation_identity
+        from .financial_observations import FinancialObservationHistory
         raw = native.observation_history
         if raw is None:
             raise RuntimeError("requested native observation history is missing; no replay fallback")
         history = FinancialObservationHistory.from_native(raw)
         metadata["financial_observation_schema"] = history.schema_version
-        if type(bound) is FinancialExecutedBindingV1:
-            metadata[OBSERVATION_IDENTITY_KEY] = financial_observation_identity(history, bound.result_identity)
-    return NativeFinancialReplayResult(native, MappingProxyType(metadata), history)
+    result = NativeFinancialReplayResult(native, MappingProxyType(metadata), history)
+    if history is not None and type(bound) is FinancialExecutedBindingV1:
+        from .financial_observations import financial_observation_identity
+
+        provenance = financial_observation_identity(history, bound.result_identity)
+        object.__setattr__(result, "_fixed_fact_observation_identity", provenance)
+    return result

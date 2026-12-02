@@ -76569,3 +76569,21 @@ bị ảnh hưởng. Không suy rộng thành R05. Owner OMA/Q121 giữ sản
 xuất và đọc, RI rà riêng nguồn. Một runtime worker, tối đa 180
 giây mỗi lệnh, scratch tối đa 512 MiB, giữ ≤96 MiB bằng chứng,
 5 GiB và 10.000 inodes dự phòng.
+
+**PASS_SCOPED.** V1 dùng private stamp tạo trong adapter từ dữ
+liệu native đã đọc. Các wrapper sao chép và lịch sử phải
+đối chiếu getter của native owner. Ca thay đồng thời history
+và digest metadata bị từ chối. Ca copy đúng bytes, thiếu
+native history và đường đọc thông thường cùng được kiểm.
+Cả ba role qua đúng 1.373 ID. Core direct và rebuilt cùng
+`f6c3020e` và có 843 source member, native ELF tái dùng theo
+build inputs trùng byte.
+
+Ca V3 10.000 bar đạt trong 47,014 giây wall trên cùng workload.
+Kết quả vẫn kiểm Python/Rust, raw/prepared, auto, funding
+và quantity preflight. Các ca trace giữ fingerprint, byte
+normalization, field đầu tiên sai và row-count mismatch.
+Suite Native Event đầy đủ vẫn cần chạy lại theo shard trên
+ứng viên sau sửa. Giữ các lần chạy dừng, logs và cấu hình
+đo ở `.maturin/convergence-acceptance/attempt-013/`.
+Hồi quy mới và ABI ở `.maturin/convergence-acceptance/attempt-015/`.
