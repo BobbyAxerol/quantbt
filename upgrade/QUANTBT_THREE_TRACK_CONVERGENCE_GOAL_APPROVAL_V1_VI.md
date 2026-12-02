@@ -27,6 +27,11 @@ Gói dùng fixture và nguồn đã có quyền, hỗ trợ tiếp nhận đầu
 - [ ] Chốt list kỹ thuật, list witness còn thiếu và list quyết định của owner theo cùng ID. Q121 có 179 nhóm join trong sổ hiện hành, gồm 127 historical dependency joins, 50 current named scopes và 2 nhóm thiếu witness cụ thể. Rà cả 19 behavioral follow-up và ba composition có tên `T03/E121-03`, `T40`, `CAU-04`. Các tập có thể giao nhau. Các mốc đếm selected/OPEN trong journal có chênh lệch. Đối soát bằng pointer và ID trước khi xuất tổng mới.
 - [ ] Seal source tree hiện tại, delta file/symbol/contract, fixture roster, đầu vào và phiên bản toolchain. Xác nhận `2a061f8` giữ cùng runtime/build inputs với `9550a02`. Giữ các biên nhận đã có với đúng tuple và đóng băng bản copy số liệu. Baseline có 1.105 direct, 540 rebuilt, 179 source, 1.096 Rust đạt và 12 ignored. Nghiệm thu cuối tính bằng các ID và phạm vi thực chạy hoặc được chứng minh tương đương.
 
+Đối chiếu tiếp trên tuple đã nghiệm thu local ghim 734 field
+nguồn, 12 scoped witness Q121, 29 hàng RI và 23 ID OMA theo owner.
+Các exit kỹ thuật, dữ liệu và chữ ký còn mở giữ trạng thái ở B–D.
+[Sổ đối chiếu theo ID và hash](../docs/upgrades/convergence-owner-evidence-join.json)
+
 [Sổ từng clause Q121](../docs/upgrades/q121-16/current_acceptance_integration.json) · [Sổ 310 ID Q121](../docs/upgrades/q121-16/acceptance_closure_v1_4.json) · [216 ID RI](../docs/upgrades/ri/ri_coverage_matrix.json) · [188 ID OMA và các trục evidence](../docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json)
 
 ## B · Checklist từng phase và track theo owner

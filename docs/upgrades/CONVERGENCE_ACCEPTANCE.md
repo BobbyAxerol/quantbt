@@ -229,6 +229,41 @@ WFO, Nautilus và signed RI/APF cash.
 [OMA Guide V1.2](../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
 [OMA owner gates](oma/oma-12-current-review-inputs.json)
 
+### Đối chiếu theo điều khoản và owner
+
+Sổ định danh đối chiếu 310 yêu cầu và 734 trường Q121 với cả hai
+register, giữ hash câu gốc và pointer theo từng field. Có 12 yêu cầu
+gắn tới JUnit hoặc oracle theo cả hai vai trò wheel. Bằng chứng chọn
+lọc giữ `PASS_SCOPED` và mỗi trường còn lại giữ disposition nguồn.
+Sổ giữ 96 work package và các cổng của năm manifest. R05 còn
+`INCONCLUSIVE`. Hai prefix cũ xác nhận số lần vào account trong phạm
+vi đã đo. Lịch sử thiếu bộ đếm authentic visited/scored bars và
+physical work đầy đủ để làm đối chứng strict trên ứng viên cuối.
+[Đối chiếu theo ID và hash](convergence-owner-evidence-join.json) ·
+[Giới hạn bên comparator cũ](q121-16/MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md)
+
+J02 đã kiểm chuỗi provenance của hai tập dữ liệu được cấp. Carry
+lịch sử có tám ca, năm oracle audit và ba cặp score/audit. Bộ fixture
+synthetic hiện tại có 7 ca source và 11 ca trên mỗi wheel. Sáu đối
+chứng âm chặn trộn role, request, oracle, phạm vi venue, tài khoản
+lỗi và artifact lịch sử. J02 giữ mở các tuple khác của manifest.
+[Biên nhận J02 trong sổ](convergence-owner-evidence-join.json)
+
+RI có ba cột kỹ thuật trước CI, đính kết quả CI và ký release cho
+từng signoff. Sổ giữ bằng chứng package và ABI ở signoff 1 và
+restore/rollback ở signoff 11. Cả 29 chữ ký cuối vẫn mở. Sổ giữ
+đủ bảy manifest owner, sáu mục conformance đang mở và trạng thái
+RI-F zero looks, zero outcomes. [Sổ signoff theo owner](convergence-owner-evidence-join.json)
+
+OMA đối chiếu đủ 23 ID thuộc 10 nhóm. Nhóm 2 xác minh lại 12 tệp
+nguồn của snapshot công khai OKX/Binance theo hash, kích thước và
+pointer. Hai role wheel khớp roster kiểm policy, tier và quota.
+Bằng chứng này dùng cho scope mô phỏng với snapshot đã ghi ngày
+01/12/2026. Snapshot để trống giờ kích hoạt và mức vay thực theo
+tài khoản, cùng trạng thái Binance current-account brackets chưa
+xác thực. Nautilus còn gói gốc 1.230.0, quyền dùng comparator và
+review. [Sổ 23 ID và provenance](convergence-owner-evidence-join.json)
+
 ### Điều kiện gửi CI
 
 Hoàn tất phạm vi kỹ thuật local và ghi disposition hợp lệ cho các

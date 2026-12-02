@@ -76266,3 +76266,58 @@ Nautilus và signed RI/APF cash. Các cổng bắt buộc cần chứng từ ho�
 disposition hợp lệ trước gói xin duyệt CI.
 [Bảng nghiệm thu đủ 40 phase và track](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-kỹ-thuật-chung-và-điều-kiện-ci) ·
 [Biên nhận máy](../docs/upgrades/convergence-75f1-receipt.json)
+
+#### A–B · Đối chiếu điều khoản và disposition theo owner
+
+**PASS_SCOPED.** Đối chiếu 310 ID và 734 field Q121 theo hash nội
+dung gốc cùng 12 scoped witness ở hai vai trò. J02 gắn hai bộ dữ
+liệu được cấp. Carry lịch sử có tám ca, năm audit oracle và ba
+cặp score/audit. Bộ fixture hiện tại có 7 ca source, 11 ca direct
+và 11 ca rebuilt. Sáu đối chứng âm kiểm ranh giới scope. Cả 61
+tệp J02 được rehash hai lần. Không khởi tạo account hoặc scratch
+trong lần đọc này. Receipt thô giữ tại
+`.maturin/convergence-acceptance/attempt-005/`.
+
+RI đối chiếu cả 29 signoff theo phần trước CI, đính kết quả CI và
+ký release. OMA giữ đủ 23 ID theo 10 nhóm và kiểm 12 tệp nguồn
+snapshot venue cùng roster 40 ca hiện hành trên mỗi role.
+
+**Debt và owner.** Q121 còn 16.7–16.8 và các tuple J02 khác. R05
+giữ `INCONCLUSIVE` vì bộ đếm scored/visited và physical work của
+lịch sử không đủ cho strict same-work. RI giữ Original, quyền
+archive, signoff và RI-F zero looks. OMA giữ authority đúng profile
+và thời gian hiệu lực cấp tài khoản. Cổng CI theo mục E.
+[Sổ điều khoản](../docs/upgrades/convergence-owner-evidence-join.json) ·
+[Báo cáo hội tụ](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#đối-chiếu-theo-điều-khoản-và-owner)
+
+#### D · Admission RI/APF cho signed native cash của OMA
+
+**RUNNING.** Goal hội tụ cho phép nối readback đã đăng ký tại
+RI-04/09 và OMA:INT-12/SDK-16. Đối chiếu Q121 `95d4679`, OMA
+`26aaa56`, RI `3000958` và ứng viên `025669d`. Q121 sở hữu
+typed replay result và closed outcomes, OMA sở hữu fixture chính,
+RI/APF sở hữu phép nhập và quyền đọc. Thứ tự nối vẫn là Q121 → OMA
+→ RI/APF. Các nhánh nguồn giữ nguyên mốc bàn giao.
+
+Scope là đọc kết quả V4 cash-spot đã thực thi, xác minh binding
+request/result, account, đơn vị và cutoff, rồi giữ roster và số
+nguyên từ outcome owner. Readback phải giữ guard của Close và Quick
+full-account. Không thêm ledger, account engine, FX, default hay
+quyền dữ liệu. Fixture mô phỏng hiện có kiểm cutoff 17, 18, 21, 23,
+24, cash-cap, nguồn ngoại lai và không gọi producer. Exit bao gồm
+signed counts, fee allocation, đủ membership, ranh giới receipt,
+đối chứng lỗi và hồi quy reader đang dùng. Áp dụng đúng protocol
+dataset đã có quyền của Goal.
+[Guide RI V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Hợp đồng và oracle năm cutoff](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
+
+**Budget.** Tối đa một runtime/build worker, một Cargo job, 3 GiB
+scratch và 96 MiB bằng chứng giữ lại cho một lượt, 2,5 GiB RSS
+native, 5 GiB và 10.000 inodes dự phòng. Trước thực thi lập inventory
+và preflight riêng tại `.maturin/convergence-acceptance/`. Chạy source
+gate, build hai core role và dùng lại native nếu inputs, ABI và
+hash ELF vẫn khớp. Giữ raw receipts, wheel, sdist và lỗi, kiểm active
+paths rồi ghi cleanup. Reviewer kiểm độc lập binding và output trên
+exact ứng viên. Owner RI/APF giữ signed Original và quyền archive
+theo gate. [Checklist Goal mục D](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#d--nghiệm-thu-chung-trên-đúng-sha-và-artifact-cuối)
