@@ -122,8 +122,8 @@ Mục tiêu là xác minh tín hiệu parent đã đóng tạo quyết
 phút **sau** parent. Scope đề xuất gồm một instrument, một
 account spot, dữ liệu tổng hợp, default-off. Ghim fixture
 A047 và tách suffix C2–C3 thành một request có nguồn, cutoff
-và đơn vị riêng. A125B xác minh phần nguồn, trạng thái
-`SOURCE_INPUT_QUALIFIED_PRODUCER_OPEN`.
+và đơn vị riêng. A125B xác minh phần nguồn, A128 chạy
+oracle native thủ công. Producer dùng chung còn mở.
 
 | Owner và route | Source và điều kiện chốt |
 | --- | --- |
@@ -178,6 +178,15 @@ bằng C2 chỉ áp dụng cho fixture được đăng ký. Kết quả A125B
 đã xác minh dữ liệu nguồn với zero tài khoản native hoặc
 strategy callback. Phép thử kế tiếp là public route và restore.
 [Biên nhận A125/A125B](../docs/upgrades/oma/convergence-a125-c11-source-input.json)
+
+**Oracle native A128.** Hai wheel giữ cùng 12 ca trên
+ba nhánh capacity và hai feedback mode. C3 dương khớp
+3 lot ở 101, receipt C3+20. Đối chứng 100.000 ppm và
+volume zero cùng giữ 303 reserve, zero fill. Client có
+cùng prefix đến C3+19. Actor dùng timer C2 và adapter
+thủ công. Exit của producer còn gắn nguồn vào
+`ExecutionPlan`, hạ dữ liệu vào request và warm/cold.
+[Biên nhận A128](../docs/upgrades/oma/convergence-a128-c3-manual-native.json)
 
 [Minute resolver](../src/quantbt/contracts/minute_resolution.py) ·
 [Qualified bundle](../src/quantbt/contracts/bundle.py) ·

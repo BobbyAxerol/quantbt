@@ -77796,3 +77796,18 @@ Sổ A118–A124 giữ 60 mục kiểm, A127 ghim riêng bổ trợ
 field /rows/222/fields/2. Public contribution scope còn
 cần witness nếu đưa vào chứng nhận kết hợp.
 [Biên nhận A127](../docs/upgrades/q121-16/convergence-a127-materiality-audit.json)
+
+#### D · A128 oracle C3 native với adapter thủ công
+
+Hai wheel A090 chạy 12 ca, gồm ba nhánh và cả hai feedback
+mode. GTC tới C2+1, fill 3 lot ở 101 tại C3, client nhận
+C3+20. Không dùng capacity C2. Đối chứng 100.000 ppm và
+volume zero giữ 303 quote reserve và 0 fill. Cùng prefix
+client trước receipt. Tiền và vị thế khớp ledger.
+
+Một worker, 9,80 giây, đỉnh RSS 203.300.864 byte.
+Cleanup kiểm 77 hash, rà 171 tiến trình, thu hồi 16.384
+byte và bốn inode. Kho giữ 544.014.336 byte. C1.1 đã có
+fixture và oracle chạy thật qua adapter. Producer chung,
+binding plan và warm/cold giữ exit và xác nhận owner.
+[Biên nhận A128](../docs/upgrades/oma/convergence-a128-c3-manual-native.json)

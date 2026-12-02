@@ -34,7 +34,7 @@ Kết quả mới giữ cùng runtime A090.
 | --- | --- |
 | Q121 16.7–16.8 | ACC-09/12, phạm vi R04/R07 còn thiếu, R05 cùng workload và actual-work counters, shared ledger attribution. |
 | RI 12 track | 29 signoff, gồm phần phụ thuộc run của bảy signoff. Cần scope adoption, Original A01/A04/A06, same-capital slot pair, grid/account trace, signed cash/FX và nguồn được cấp quyền. RI-10 production giữ `PLAN_ONLY`. RI-F vẫn zero looks. |
-| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. A125B đã xác minh nguồn cho cell đầu C1.1. |
+| OMA 12 track | 23 hàng authority trong 10 nhóm, gồm venue/account exact, Original, WFO đại diện, Nautilus và signed cash. Full BAR1M giữ producer/continuation và path nội phút. C1.1 có kiểm nguồn A125B và oracle native A128 với adapter thủ công. |
 | CI và release | Trình SHA/tree và hai workflow khi đạt tiền CI. Hosted CI đang ở 0 lượt. Báo cáo trên đúng SHA, sáu job và archive trước quyết định chứng nhận release. |
 
 [Danh sách theo owner](#quyết-định-của-owner-trước-ci) ·
@@ -1564,6 +1564,24 @@ account. Cleanup giữ lỗi A125 cùng bằng chứng đã ghim
 và kiểm 46 hash ở A125B. Public producer, continuation
 và path nội phút giữ các exit riêng.
 [Biên nhận A125/A125B](oma/convergence-a125-c11-source-input.json)
+
+### A128 · Oracle C3 trên hai bản cài native
+
+Dùng đúng bytes C3 đã ghim và adapter thủ công qua
+`QuantBTEndpoint.event_driven(...).simulate`. Hai wheel,
+hai feedback mode và ba nhánh capacity cho 12 ca khớp
+oracle. GTC gửi C2, tới C2+1, không khớp trên BAR C2.
+Nhánh dương khớp 3 lot ở 101 tại C3, nhận fill report
+ở C3+20. Cash quote còn 19.697, base 3 và NAV 19.997
+theo FX cố định. Hai nhánh capacity zero giữ reserve
+303, zero fill và NAV 20.000. Prefix client trước
+C3+20 khớp giữa ba nhánh theo từng feedback mode.
+
+Lượt chạy 9,80 giây, đỉnh RSS theo cây 203.300.864 byte.
+Cleanup kiểm 77 hash, rà 171 tiến trình và thu hồi
+16.384 byte cùng bốn inode. Public producer phải chạy lại
+oracle này với source lowering và warm/cold đã chốt.
+[Biên nhận A128](oma/convergence-a128-c3-manual-native.json)
 
 ### Thu hồi tài nguyên và đối chiếu custody ba nhánh
 

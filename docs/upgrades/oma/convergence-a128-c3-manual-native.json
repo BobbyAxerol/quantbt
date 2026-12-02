@@ -1,0 +1,446 @@
+{
+  "schema": "quantbt.convergence.oma-a128-c3-manual-native.v1",
+  "status": "PASS_SCOPED_A090_MANUAL_C3_GTC_CLOSE_ONLY_CAPACITY",
+  "checkout": "59b14c43cdc96dfc35907a32aa6a7c4cb9b947eb",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-128/entry.json",
+    "sha256": "5933fe406ca722f5c5c6800b1c15a291f0d21caca7fba65e85638e39bf23682d",
+    "bytes": 9694
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-128/run/execution-receipt.json",
+    "sha256": "76a23156cad4f8cb02499ec7d93c33c384c7520d629315df62b04a106076e970",
+    "bytes": 11079
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-128/run/cleanup-receipt.json",
+    "sha256": "76d5815b6f454a71016c91387df581a044860281f1fb8fad09cac3843b7b2b3a",
+    "bytes": 446
+  },
+  "source_qualification": {
+    "path": "docs/upgrades/oma/convergence-a125-c11-source-input.json",
+    "sha256": "2751406124120afd59bd2d3b181d81ece5cf33b6b3dc6beb95263b268225c04e",
+    "bytes": 8545
+  },
+  "observed_account_intents": 12,
+  "actual_native_outcomes": {
+    "SEQUENTIAL_FEEDBACK": {
+      "positive": {
+        "volume_lots": 3,
+        "participation_ppm": 1000000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "(0, 1)": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 19997.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/positive-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "fd712d1f4ac141e4e30441a4c1c727f6d4a681aff5a57fc4fef28aac25cd8eb3",
+            "bytes": 4139
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/positive-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "fd712d1f4ac141e4e30441a4c1c727f6d4a681aff5a57fc4fef28aac25cd8eb3",
+            "bytes": 4139
+          }
+        }
+      },
+      "low-floor": {
+        "volume_lots": 3,
+        "participation_ppm": 100000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 20000.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/low-floor-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "fb685d0bc0c0e857ff0b211534834fbb6e26a5e5037fbec4d3ec45dc0937110f",
+            "bytes": 2297
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/low-floor-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "fb685d0bc0c0e857ff0b211534834fbb6e26a5e5037fbec4d3ec45dc0937110f",
+            "bytes": 2297
+          }
+        }
+      },
+      "zero": {
+        "volume_lots": 0,
+        "participation_ppm": 1000000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 20000.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/zero-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "e5d35b78bc9b779be61e6d2aeba7f04eaed95c7acb5541c94a3fc605b262f74d",
+            "bytes": 2298
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/zero-SEQUENTIAL_FEEDBACK-raw.json",
+            "sha256": "e5d35b78bc9b779be61e6d2aeba7f04eaed95c7acb5541c94a3fc605b262f74d",
+            "bytes": 2298
+          }
+        }
+      }
+    },
+    "SEALED_BATCH_FEEDBACK": {
+      "positive": {
+        "volume_lots": 3,
+        "participation_ppm": 1000000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "(0, 1)": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 19997.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/positive-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "fd712d1f4ac141e4e30441a4c1c727f6d4a681aff5a57fc4fef28aac25cd8eb3",
+            "bytes": 4139
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/positive-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "fd712d1f4ac141e4e30441a4c1c727f6d4a681aff5a57fc4fef28aac25cd8eb3",
+            "bytes": 4139
+          }
+        }
+      },
+      "low-floor": {
+        "volume_lots": 3,
+        "participation_ppm": 100000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 20000.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/low-floor-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "fb685d0bc0c0e857ff0b211534834fbb6e26a5e5037fbec4d3ec45dc0937110f",
+            "bytes": 2297
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/low-floor-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "fb685d0bc0c0e857ff0b211534834fbb6e26a5e5037fbec4d3ec45dc0937110f",
+            "bytes": 2297
+          }
+        }
+      },
+      "zero": {
+        "volume_lots": 0,
+        "participation_ppm": 1000000,
+        "cash": {
+          "(0, 0)": [
+            19697,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "nav": 20000.0,
+        "prefix": [
+          {
+            "base": 0,
+            "parent": [
+              "signal-0",
+              "110"
+            ],
+            "reports": [],
+            "time": 120000000000
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 120000000002
+          },
+          {
+            "base": 0,
+            "parent": null,
+            "reports": [
+              [
+                30,
+                1
+              ]
+            ],
+            "time": 180000000019
+          }
+        ],
+        "raw_refs": {
+          "direct": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/direct/zero-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "e5d35b78bc9b779be61e6d2aeba7f04eaed95c7acb5541c94a3fc605b262f74d",
+            "bytes": 2298
+          },
+          "rebuilt": {
+            "path": ".maturin/convergence-acceptance/attempt-128/run/rebuilt/zero-SEALED_BATCH_FEEDBACK-raw.json",
+            "sha256": "e5d35b78bc9b779be61e6d2aeba7f04eaed95c7acb5541c94a3fc605b262f74d",
+            "bytes": 2298
+          }
+        }
+      }
+    }
+  },
+  "quote_minimum_no_fill_reserve": 303,
+  "positive_fill": {
+    "qty": 3,
+    "price_ticks": 101,
+    "economic_at": 180000000000,
+    "received_at": 180000000020,
+    "cash_quote": 19697,
+    "nav_fixed_fx": 19997
+  },
+  "client_prefix_equal_before_receipt": true,
+  "observed_elapsed_seconds": 9.801226144656539,
+  "peak_observed_tree_rss_bytes": 203300864,
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 16384,
+    "actual_free_inodes_delta": 4,
+    "execution_status": "PASS_SCOPED_A090_MANUAL_C3_GTC_CLOSE_ONLY_CAPACITY",
+    "global_retained_bytes": 544014336,
+    "processes_reviewed": 171,
+    "protected_hash_count": 77,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-128/scratch",
+    "retained_bytes": 217088,
+    "status": "PASS_CUSTODY"
+  },
+  "scope": "The native public route executed already registered synthetic bytes manually lowered by fixture with a C2 timer. This preserves both actor feedback clocks and actual ledger.",
+  "remaining": "Public qualified-data producer, plan binding, warm/cold integration, observed venue, and full intraminute BAR1M are independent gates.",
+  "new_builds": 0,
+  "hosted_ci_runs": 0
+}
