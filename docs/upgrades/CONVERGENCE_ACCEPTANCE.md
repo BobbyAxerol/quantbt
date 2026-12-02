@@ -2032,4 +2032,9 @@ Reviewer RI kiểm độc lập 19 archive và 47 file đã bảo
 vệ. Tám packet mới trùng hash packet A060 tương ứng,
 16 kết quả detached khớp theo cặp. Các bucket nợ trong
 fixture đều bằng 0, nên debt/FX có cổng scope riêng.
+Đã gắn đúng tám SHA đó vào RI /135. Funding, cancel,
+số fill và đối chứng sửa event lịch sử khớp từng hàng
+với A141. Đây là cùng tape và receipt của lượt rà RI
+lịch sử. Reader RI/APF hiện hành giữ cổng riêng.
+[RI /135](ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json)
 [Biên nhận A141](oma/convergence-a141-hedge-funding-and-restore.json)

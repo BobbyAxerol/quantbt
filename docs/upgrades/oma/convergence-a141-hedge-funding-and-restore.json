@@ -331,5 +331,141 @@
       "nonzero debt and FX scopes",
       "independent final certification candidate review"
     ]
+  },
+  "historical_ri_readback_join": {
+    "status": "EXACT_HISTORICAL_RI_PACKET_RECEIPT_AND_CURRENT_A141_DETACHED_BINDING",
+    "ri_ref": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json",
+      "sha256": "d87259ad62675abd55cd86b9feff2267f84e772f8a002e580a18c33b63b03986",
+      "bytes": 34686
+    },
+    "matched_rows": {
+      "direct": {
+        "base_fee-23": {
+          "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "base_fee-24": {
+          "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-23": {
+          "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-24": {
+          "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        }
+      },
+      "rebuilt": {
+        "base_fee-23": {
+          "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "base_fee-24": {
+          "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-23": {
+          "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-24": {
+          "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        }
+      }
+    },
+    "new_financial_runs": 0,
+    "remaining": "Current typed RI/APF signed owner readback including debt and FX is a separate gate."
   }
 }

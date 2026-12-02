@@ -78051,3 +78051,13 @@ Archive nguyên byte sau giải nén. Cleanup kiểm
 tám packet mới trùng hash A060. Debt/FX và signed
 RI/APF cùng account còn theo gate authority.
 [Biên nhận A141](../docs/upgrades/oma/convergence-a141-hedge-funding-and-restore.json)
+
+#### D · Đối chiếu cùng tape A141 với RI /135
+
+Tám checkpoint hai wheel khớp SHA với từng dòng RI
+/135. Funding/cancel, prefix ba fill, suffix một fill
+và từ chối thay đổi event đã ghi khớp trên raw A141.
+Gắn signoff 19 theo phạm vi review receipt lịch sử.
+Không phát sinh execution. Signed reader, debt và FX
+giữ exit owner theo bảng signoff.
+[Biên nhận A141 và RI /135](../docs/upgrades/oma/convergence-a141-hedge-funding-and-restore.json)
