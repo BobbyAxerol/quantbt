@@ -2298,3 +2298,26 @@ Custody của A01, A04, A06 và Regime Lab giữ từng mục
 cho Step 58 #02. Các điều kiện áp dụng của ACC-12,
 16.7–16.8 và phần signoff từ CI giữ trạng thái theo
 sổ. [Quyết định và điều kiện mở lại](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b4--quyết-định-phạm-vi-theo-chỉ-thị-maintainer)
+
+
+### A159–A161 · Pre-CI guard, OMA scoped rollback and Q121 cold restore
+
+A159 ran the existing checkout guard offline. The exact commit, event
+and tree passed, and four wrong-pin controls were refused. Both workflow
+definitions bind required inputs on Python 3.11–3.13.
+[Offline guard](convergence-a159-offline-checkout-guard.json)
+
+A160B cold-restored both sealed Q121 paid-expiry packets on each A151
+wheel and matched A093. Retains the first failed envelope, no replay of
+the prefix, and actual cleanup. Prior rollback remains on its exact
+predecessor pair. [Q121 receipt](q121-16/convergence-a160-paid-expiry-readback.json)
+
+The independent OMA technical reviewer qualified the declared modeled
+scope. A161 sealed the two existing modeled sealed-feedback cuts on A151
+and restored both on A090 with exact continuation, three fills, NAV 20,000
+and a wrong-policy refusal. The RI intake retains four open Original
+decisions and checks authority before payload access. Hosted gate E
+remains open. [OMA review](oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md) ·
+[A161 rollback](oma/convergence-a161-sealed-feedback-rollback.json) ·
+[RI intake](ri/convergence-int02-source-intake.json) ·
+[B5](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b5--hồ-sơ-original-review-độc-lập-và-kiểm-cổng-trước-ci)

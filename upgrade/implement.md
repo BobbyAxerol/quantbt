@@ -78355,3 +78355,54 @@ authority/review theo các claim còn mở. Giữ owner và oracle
 mở lại trong B4 và các sổ track. Gate E chờ điều kiện
 A–D còn áp dụng và duyệt exact checkout riêng.
 [Biên nhận A158](../docs/upgrades/convergence-a158-owner-scope-dispositions.json)
+
+
+#### D · A159–A161 · Intake RI, review OMA và paid-expiry Q121
+
+Nền review `6d3296f` / tree `32f5c0b`, runtime A151
+và ELF A090. Giữ bàn giao Q121 `95d4679`, OMA
+`26aaa56`, RI `3000958`. Điểm giao là continuation,
+artifact/capability và quyền nguồn. Các agent rà riêng
+theo owner. Lượt Q121 và OMA chạy tuần tự với một
+runtime worker dưới lock dùng chung. [Phạm vi B4–B5](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b5--hồ-sơ-original-review-độc-lập-và-kiểm-cổng-trước-ci)
+
+RI xác minh sổ đã đăng ký và chuẩn bị hồ sơ bốn mục
+Original. Mỗi mục cần grant còn hiệu lực cùng manifest
+hoặc quyết định đúng path được guide chấp nhận. Zero
+lượt đọc Original và RI-F zero looks. #02 chờ authority,
+29 signoff phát hành vẫn theo từng hàng.
+[Hồ sơ RI](../docs/upgrades/ri/convergence-int02-source-intake.json)
+
+OMA chốt review độc lập trong phạm vi mô phỏng đã duyệt
+sau kiểm 282 file hai lần. Giữ lỗi thứ tự JUnit của verifier
+và lượt đọc lại đạt. SDK-01/14/16 chỉ tính phần review
+đã kiểm. A161 dùng đúng fixture sealed feedback của A152
+để niêm phong hai packet từ A151 ở mốc trước publication
+và pending callback. A090 restore trong tiến trình riêng,
+giữ event ID, mốc 18, ba fill, chuỗi vị thế 0→10→6→0,
+NAV 20.000 và từ chối policy SEQUENTIAL. Lượt quay lui
+có zero root mới. Trần 75 giây, 512 MiB RSS, 128 MiB
+scratch, 2 MiB giữ thêm. Cleanup giữ cả hai packet và thu
+hồi quan sát 43.675.648 byte, 913 inode. Kết luận chỉ áp
+cho profile recorded reports/sealed feedback đã kiểm.
+[Review OMA](../docs/upgrades/oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md) ·
+[Biên nhận A161](../docs/upgrades/oma/convergence-a161-sealed-feedback-rollback.json)
+
+A160B đạt hai packet paid-expiry `/148` trên mỗi role
+A151, khớp oracle A093 về cash, PnL, claims, fills và
+clock. Trần 120 giây, 512 MiB RSS, 160 MiB scratch,
+512 KiB giữ thêm và 5 GiB/10.000 inode dự phòng.
+Giữ lần dừng A160 trước cold restore do kiểm PID host.
+Hai cleanup sau lượt đạt thu hồi quan sát 87.388.160
+byte và 1.835 inode. W05/ACC-05 được bổ sung trong
+phạm vi hai packet. Rollback từ A151 và các exit áp dụng
+khác vẫn theo từng profile.
+[A160/A160B](../docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json)
+
+A159 kiểm cổng checkout local với một đầu vào đúng và
+bốn đối chứng sai. Cả hai workflow vẫn bind input exact và
+matrix ba phiên bản Python. Một verifier, 45 giây, 256 MiB
+RSS, 2 MiB giữ thêm, zero scratch và zero path dọn.
+Gate E chờ A–D và phê duyệt exact checkout. Kết quả CI
+và release chưa có.
+[Biên nhận A159](../docs/upgrades/convergence-a159-offline-checkout-guard.json)

@@ -222,6 +222,20 @@ Gate E giữ điều kiện A–D bắt buộc của scope đăng ký và duyệ
 exact SHA/tree riêng. CI hosted và release chưa chạy.
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
 
+### B5 · Hồ sơ Original, review độc lập và kiểm cổng trước CI
+
+Lượt này đối chiếu checkpoint `6d3296f` / tree `32f5c0b`
+với quyết định phạm vi A158 và artifact A151/A090. Giữ
+biên nhận cũ theo đúng hash và ghi các kết quả bổ sung
+trên nhánh hội tụ. [Scope A158](../docs/upgrades/convergence-a158-owner-scope-dispositions.json)
+
+| Phần việc | Kết quả và điều kiện còn mở |
+| --- | --- |
+| **RI #02** | Hồ sơ intake ghi đủ A01, A04, A06 và Regime Lab. Mỗi dòng có oracle, custodian và hai mẫu nộp hồ sơ, gồm nguồn kèm grant hoặc quyết định đúng path. Đối chiếu sổ đã đăng ký ghi zero nguồn được cấp mới và zero quyết định custodian được chấp nhận. #02 giữ `PENDING_AUTHORITY`. [Hồ sơ intake](../docs/upgrades/ri/convergence-int02-source-intake.json) |
+| **Q121 W05/ACC-05** | A160B đọc lạnh hai packet paid-expiry `/148` trên mỗi wheel A151, khớp đúng oracle A093 về cash, PnL, fill, claim và clock. Zero lượt chạy lại prefix. Giữ bốn ca rollback A045 đúng tuple tiền nhiệm. Các profile và claim ngoài hai packet vẫn theo sổ 16.7–16.8 và ACC-12. [Biên nhận A160/A160B](../docs/upgrades/q121-16/convergence-a160-paid-expiry-readback.json) |
+| **OMA scoped review** | Reviewer độc lập xác minh hai lần 282 tệp và chốt thành phần review SDK-01/14/16 trong scope mô phỏng B4. A161 đạt quay lui A151→A090 cho hai checkpoint của một profile sealed feedback, giữ clock 18, ba fill, NAV 20.000 và từ chối sai policy. Fixed-fact và các profile khác giữ bằng chứng quay lui theo đúng tuple của chúng. [Review độc lập OMA](../docs/upgrades/oma/CONVERGENCE_MODELED_INDEPENDENT_REVIEW.md) · [Biên nhận A161](../docs/upgrades/oma/convergence-a161-sealed-feedback-rollback.json) |
+| **Cổng checkout** | A159 chạy logic Bash hiện có ở local. Đúng commit/event SHA/tree được nhận và bốn đầu vào sai bị từ chối. Hai workflow dùng cùng cổng và matrix Python 3.11–3.13. Gate E giữ điều kiện A–D và duyệt exact SHA/tree của ứng viên cuối. [Biên nhận A159](../docs/upgrades/convergence-a159-offline-checkout-guard.json) |
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

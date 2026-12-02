@@ -1,0 +1,248 @@
+{
+  "schema": "quantbt.ri.int02-source-intake-draft.v1",
+  "status": "DRAFT_PENDING_AUTHORITY",
+  "reviewed_at_utc": "2026-12-02",
+  "rechecked_checkout": {
+    "commit": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+    "tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6"
+  },
+  "gate": {
+    "id": "RI:INT-02",
+    "step58_row": "02",
+    "step58_disposition": "ORIGINAL_REPRODUCERS_OPEN",
+    "gate_e_prerequisite": "PENDING_AUTHORITY",
+    "final_release_signoff": "OPEN",
+    "acceptance_reviewers": [
+      "RI-01/02",
+      "Q121",
+      "archive custodian for the actual source"
+    ],
+    "prior_scope": {
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3",
+      "pointer": "/ri_int02"
+    },
+    "step58": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+      "sha256": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d",
+      "pointer": "/delivery_checks/1"
+    },
+    "guide": {
+      "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "guide_sections": [
+      "2.1.2",
+      "RI-01",
+      "13.1",
+      "13.3",
+      "13.4"
+    ]
+  },
+  "metadata_readback": {
+    "new_admitted_originals": 0,
+    "new_accepted_signed_dispositions": 0,
+    "original_payload_reads": 0,
+    "ri_f_looks": 0,
+    "checked": [
+      {
+        "path": "docs/upgrades/convergence-owner-evidence-join.json",
+        "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-full-closure-p02-originals.json",
+        "sha256": "480a336d303d6beb2a6753454c15641fea54ac79081da6eabd63fa51f07499d9"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+        "sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c"
+      },
+      {
+        "path": "docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md",
+        "sha256": "78b62312beab99c99f0a925d0c7435188309010be9ee6917d78a8b4375b502ff"
+      }
+    ]
+  },
+  "submission_contract": {
+    "instructions": "For each source attach one of the proposed forms for owner review. Use an authenticated controlled location for owner documents, grant proof and private source paths.",
+    "common_required": [
+      "source_id",
+      "exact_path_or_custodian_source_id",
+      "scope",
+      "authority_identity",
+      "authority_role",
+      "authority_proof_ref",
+      "signature_or_verified_decision_ref",
+      "issued_at_utc",
+      "producer_scope_confirmation_ref"
+    ],
+    "original_manifest_and_grant_required": [
+      "manifest_id",
+      "manifest_sha256",
+      "source_revision",
+      "source_provenance",
+      "exact_authorized_locator",
+      "source_sha256",
+      "grant_id",
+      "grant_proof_ref",
+      "grantee",
+      "allowed_use",
+      "allowed_paths_or_members",
+      "role",
+      "cutoff_utc",
+      "valid_from_utc",
+      "valid_until_utc_or_reviewable_no_expiry"
+    ],
+    "signed_path_disposition_required": [
+      "decision",
+      "expected_sha256_or_verified_digest_absence",
+      "applicable_guide_clause",
+      "reason",
+      "claim_excluded",
+      "retained_controls",
+      "reopen_condition"
+    ],
+    "review_rules": [
+      "Bind known registered digests exactly. If a source digest is absent for a disposition, the custodian must document why and authenticate the exact source/path against the reason.",
+      "Verify source owner authority, scope, proof and current grant before opening the protected payload. This draft is intake metadata.",
+      "For a signed deferral, record explicit acceptance under Step 58 #02 by the applicable RI-01/02 and producer reviewers. The finding remains unverified for the omitted Original claim.",
+      "Record evidence and reviewer disposition before updating Step 58. The CI and release authorizations remain separate."
+    ]
+  },
+  "sources": {
+    "A01": {
+      "guide_line": 3182,
+      "custodians": [
+        "original prepared request and fill/account custodian"
+      ],
+      "producer_reviewers": [
+        "Q121 execution and preparation",
+        "WFO"
+      ],
+      "blocked_reason": "ORIGINAL_PREPARED_FEE_ALIAS_AND_SAME_FILL_NOT_ADMITTED",
+      "required_scope": [
+        "Original prepared pct-equity WFO request and producer/run revision.",
+        "Canonical one-way and legacy round-trip alias inputs and resolved rate, plus the actual fill/account fee receipt for that same run.",
+        "Bind request, account, order and fill IDs, currency, amount quantum and clocks."
+      ],
+      "exit_oracle": "Reconcile notional 2000, one-way rate 4 bps and fee 0.8 on the matched original fill. Preserve the existing affected selection regression where applicable.",
+      "existing_evidence": [
+        {
+          "path": "docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.md",
+          "sha256": "5ebead584fc447ffedf30ad0b3886c8f45211c3e78a635956d3e064bb9e555a2"
+        }
+      ],
+      "registered_assets": [],
+      "status": "NEEDS_REPRO",
+      "original_claim": "EXCLUDED",
+      "received_original_manifest_and_grant": null,
+      "received_signed_path_disposition": null,
+      "accepted_owner_disposition": null
+    },
+    "A04": {
+      "guide_line": 3185,
+      "custodians": [
+        "original corrective-exit trace and historical account/venue custodian"
+      ],
+      "producer_reviewers": [
+        "Q121 physical action and receipt owners",
+        "source account/venue owner"
+      ],
+      "blocked_reason": "ORIGINAL_CORRECTIVE_EXIT_AND_MATCHED_CLIENT_FEEDBACK_NOT_ADMITTED",
+      "required_scope": [
+        "Original Regime Lab corrective command and same physical account/venue producer/run.",
+        "Matched order, actual fill, cancel and report trail with retention policy.",
+        "Bind event, availability and client receipt clocks on the original trace."
+      ],
+      "exit_oracle": "Reconcile each actual lifecycle state and client-visible feedback to the intended corrective exit on the same trace.",
+      "existing_evidence": [
+        {
+          "path": "docs/upgrades/ri/ri-next-local-p01-current-interfaces.json",
+          "sha256": "9a789d6da2f52fe840620c7b119265f3ab5b3066fbfd14d93466888edc6a3465"
+        },
+        {
+          "path": "docs/upgrades/ri/ri-full-closure-p01-bindings-135.md",
+          "sha256": "0e3dd162f4640a25b03106187acab0b2560ca3afa4f3bd66e13dd2afc11f5cc7"
+        }
+      ],
+      "registered_assets": [],
+      "status": "NEEDS_REPRO",
+      "original_claim": "EXCLUDED",
+      "received_original_manifest_and_grant": null,
+      "received_signed_path_disposition": null,
+      "accepted_owner_disposition": null
+    },
+    "A06": {
+      "guide_line": 3187,
+      "custodians": [
+        "original market data and route/config custodian"
+      ],
+      "producer_reviewers": [
+        "Q121 preparation",
+        "WFO"
+      ],
+      "blocked_reason": "ORIGINAL_SHARED_DIRECT_PREPARED_ROUTE_AND_EXECUTION_FACTS_NOT_ADMITTED",
+      "required_scope": [
+        "Original matching data, configuration, actual public routes and revisions for direct and prepared arms.",
+        "Exact resolved resolution/fidelity, profile, clock, funding, sizing and actual filled quantity for both arms."
+      ],
+      "exit_oracle": "On the matched original inputs, reconcile resolution/fidelity, availability and execution clocks, funding, sizing and filled quantity across direct and prepared.",
+      "existing_evidence": [
+        {
+          "path": "docs/upgrades/ri/ri-next-local-p01-current-interfaces.json",
+          "sha256": "9a789d6da2f52fe840620c7b119265f3ab5b3066fbfd14d93466888edc6a3465"
+        }
+      ],
+      "registered_assets": [],
+      "status": "NEEDS_REPRO",
+      "original_claim": "EXCLUDED",
+      "received_original_manifest_and_grant": null,
+      "received_signed_path_disposition": null,
+      "accepted_owner_disposition": null
+    },
+    "Regime Lab": {
+      "guide_line": 3297,
+      "custodians": [
+        "Regime Lab archive custodian"
+      ],
+      "producer_reviewers": [
+        "Regime Lab source owner when distinct"
+      ],
+      "blocked_reason": "REGISTERED_ARCHIVE_DIGESTS_WITHOUT_ADMITTED_LOCATOR_OR_GRANT",
+      "required_scope": [
+        "Registered Original audit report L05 and sections supporting the claimed findings.",
+        "A separately scoped L07 archive member when cited as evidence for the claim."
+      ],
+      "exit_oracle": "Verify the authorized L05 locator and exact SHA-256. If L07 is relied upon, verify its separate digest, allowed member and scope. Map exposed findings to the existing regressions by source and claim.",
+      "existing_evidence": [
+        {
+          "path": "docs/upgrades/ri/ri-full-closure-p02-originals.json",
+          "sha256": "480a336d303d6beb2a6753454c15641fea54ac79081da6eabd63fa51f07499d9",
+          "pointer": "/verification/archived_lab"
+        }
+      ],
+      "registered_assets": [
+        {
+          "guide_ref": "L05",
+          "registered_name": "REGIME_LAB_ACTUAL_SOURCE_AUDIT_VI.md",
+          "expected_sha256": "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+          "scope": "audit report and approved sections",
+          "authorized_locator": null
+        },
+        {
+          "guide_ref": "L07",
+          "registered_name": "regime-lab-main.zip",
+          "expected_sha256": "2765bd069a5caf16921c3df03dfafd8f090f4fdd2de5e1550a5ce390c87a980f",
+          "scope": "only a separately granted archive member when cited by the claim",
+          "guide_registered_member": "configs/lab09_claim_report.json",
+          "authorized_locator": null
+        }
+      ],
+      "status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE",
+      "original_claim": "EXCLUDED",
+      "received_original_manifest_and_grant": null,
+      "received_signed_path_disposition": null,
+      "accepted_owner_disposition": null
+    }
+  }
+}
