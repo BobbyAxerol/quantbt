@@ -1,0 +1,488 @@
+{
+  "artifact": {
+    "core_packages": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "214cd901572635ec1c713f87c0b7e9e90dd76e8e36adef81f8b0ae0e5982f03c",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "09fd6d2d6c90aa5c7ad32e4c16cb3984daa9d4f56f3f67041045ada7bd977cd7",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "214cd901572635ec1c713f87c0b7e9e90dd76e8e36adef81f8b0ae0e5982f03c"
+    },
+    "exact_package_index": {
+      "bytes": 99246,
+      "path": ".maturin/convergence-acceptance/attempt-008/core-artifacts.json",
+      "sha256": "973efa4046dbc38874f9e94158f87b7a8cd31fc44e747f1ea089df918f204206"
+    },
+    "independent_installs": {
+      "direct": {
+        "bytes": 8230,
+        "path": ".maturin/convergence-acceptance/attempt-008/abi-direct.json",
+        "sha256": "859a69a1a7dc277bd2091592b481656fd61d0e403a510e624d92790d77ce182c"
+      },
+      "rebuilt": {
+        "bytes": 8233,
+        "path": ".maturin/convergence-acceptance/attempt-008/abi-rebuilt.json",
+        "sha256": "0e54eb2f8ab140cab45ab8acba1c1a9e3ce2c38bee4ac992baf904ba5f6d6098"
+      }
+    },
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "86c16a4a0a1fa79d5f016e15217c4756a2530d0f5ef1eca021de2998f388f05f",
+      "sha256": "3c775daee5b2489064e524c1282c943a5bfefe03db4ed1b56c15f56eea30a04b",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    },
+    "native_build_source": "75f1fba3c26241e45dbee4f2b6ffb66825fac58e",
+    "package_source_members": 843
+  },
+  "ci": {
+    "cpython": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "remote_runs": 0,
+    "status": "SEPARATE_EXACT_APPROVAL_PENDING_LOCAL_AUTHORITY_GATES",
+    "workflow_names": [
+      "CI",
+      "Native Event API 0.4 Gate"
+    ]
+  },
+  "cleanup": {
+    "attempt-006": {
+      "observed_free_bytes_delta": 137105408,
+      "observed_free_inodes_delta": 5817,
+      "receipt": {
+        "bytes": 8207,
+        "path": ".maturin/convergence-acceptance/attempt-006/cleanup-receipt.json",
+        "sha256": "cc766c8d3c3c9666cb4c12a660f56fde88b5bc774a5496c52039d8fb017675e7"
+      }
+    },
+    "attempt-007": {
+      "observed_free_bytes_delta": 20480,
+      "observed_free_inodes_delta": 5,
+      "receipt": {
+        "bytes": 5287,
+        "path": ".maturin/convergence-acceptance/attempt-007/cleanup-receipt.json",
+        "sha256": "2f325eb62cc5b3a05742c6188254aa13547fb3403664a1f93836f53fa69348ca"
+      }
+    },
+    "attempt-008": {
+      "observed_free_bytes_delta": 138280960,
+      "observed_free_inodes_delta": 6022,
+      "receipt": {
+        "bytes": 82591,
+        "path": ".maturin/convergence-acceptance/attempt-008/cleanup-receipt.json",
+        "sha256": "0639143fcf83d2621ee59d5e51261b5d81937fdde6cc03a22c22041bc7d8eaca"
+      }
+    },
+    "attempt-009": {
+      "observed_free_bytes_delta": 130383872,
+      "observed_free_inodes_delta": 2796,
+      "receipt": {
+        "bytes": 21600,
+        "path": ".maturin/convergence-acceptance/attempt-009/cleanup-receipt.json",
+        "sha256": "2423c2ba4fbf94b319c2ca3c4e5dbced8be469a0778d25aaa8a825e109cdd326"
+      }
+    }
+  },
+  "inherited_native_qualification": {
+    "bytes": 14485,
+    "path": "docs/upgrades/convergence-75f1-receipt.json",
+    "sha256": "875010c1ea8e5c07c737482935bb0de3c23d46bac456f2aa5c9ca9c9dd748f47"
+  },
+  "integration_candidate": {
+    "branch": "integration/q121-ri-oma-convergence",
+    "sha": "65e120f2749ce69f3d8bbad716f3a47973fdc31c",
+    "tree": "77370aea62a91c3d9468201bce45fb4bbe16195d"
+  },
+  "matched_owner_evidence": {
+    "bytes": 488656,
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+  },
+  "owner_decisions": {
+    "oma": {
+      "authority_ids_open": 23,
+      "guarded_behavior": [
+        "OMA:POL-03",
+        "OMA:POL-08"
+      ],
+      "owner_groups": 10,
+      "public_policy_source": "2026-12-01",
+      "qualified_modeled_profile": [
+        "OMA:MAR-07",
+        "OMA:RES-03",
+        "OMA:INT-12/SDK-16 modeled V4 only"
+      ]
+    },
+    "q121": {
+      "broad_shared_sleeve_authority": "OPEN",
+      "phase_16_7_16_8": "OPEN",
+      "q121_a121_21": "RECIPE_EXCLUSIVE_SLEEVE_ONLY",
+      "r05": "INCONCLUSIVE"
+    },
+    "ri": {
+      "archive_changed_paths": 3,
+      "archive_missing_paths": 15988,
+      "disabled_or_profile_gated": [
+        "RI:TAG-08",
+        "RI:INT-09"
+      ],
+      "exact_ci_attachment": [
+        1,
+        11,
+        12,
+        19,
+        27,
+        28,
+        29
+      ],
+      "exact_local_package_component": "PASS_SCOPED",
+      "independent_technical_review": "PASS_SCOPED",
+      "release_signoffs_open": 29,
+      "required_conformance_not_established": [
+        "RI:ALC-05",
+        "RI:INT-02",
+        "RI:V11-01",
+        "RI:V11-16"
+      ],
+      "ri_f_first_looks": 0
+    }
+  },
+  "pre_review": {
+    "independent_rebuild_corrected_receipt_visibility": true,
+    "source_collection_error_preserved": {
+      "bytes": 1646,
+      "path": ".maturin/convergence-acceptance/attempt-006/suite-source-regressions.log",
+      "sha256": "60a8e689fde30a0add7769732247867fdec0304953dd3f59ef995cf784383b0d"
+    }
+  },
+  "q121": {
+    "current_R07_RC12": "FINITE_CURRENT_OWNER_AUDIT_SCOPE",
+    "inherited_a121_21": {
+      "field": "Q121:A121-21/expected_result/2",
+      "field_sha256": "667ef63b588759bafd789fe3fc087e3ffe389b024f091ca24248383d1683abf1",
+      "inherited_account_count": 5,
+      "original_fills_joined": 1362,
+      "rosters": {
+        "direct": {
+          "count": 132,
+          "receipt": {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-ri-reader-exact.xml",
+            "sha256": "fa762a658ad3ec241b8136414a5dd57e5dc3afb60a2878807a42e57c4a9125de"
+          }
+        },
+        "rebuilt": {
+          "count": 132,
+          "receipt": {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-ri-reader-exact.xml",
+            "sha256": "d639605fd25d74eeb49b7916e14a740b1a388d8c966fc7dd8847a01cd51f0b76"
+          }
+        }
+      },
+      "scope": "RECIPE_EXCLUSIVE_RETROSPECTIVE",
+      "source_register": {
+        "bytes": 121111,
+        "path": "docs/upgrades/q121-16/sleeve_attribution_reconciliation.json",
+        "sha256": "4ef128a468d39eb7f9ad0d4326f84b86dbd9ad435e66f74d62d072ed0cb59221"
+      },
+      "source_register_pointer": "/rows/13",
+      "whole_requirement_pass": false
+    },
+    "phase_16_7_16_8": "OPEN",
+    "r05": "INCONCLUSIVE",
+    "resource_witness": {
+      "bytes": 2452,
+      "path": ".maturin/convergence-acceptance/attempt-007/rc07-qualification.json",
+      "sha256": "25cebe5bf1a6d3d71caf84d0f51e7fbdb7a36e5c69f018a3307ab26c9e0d7200"
+    },
+    "source_j02": {
+      "bytes": 27873,
+      "path": ".maturin/convergence-acceptance/attempt-005/q121-j02-cold-bindings.json",
+      "sha256": "5490ea910f63ac6b0294cdfca6136d5d586540a3d5156ef0b2adb6c1d18e776a"
+    }
+  },
+  "restore": {
+    "roles": {
+      "direct": {
+        "funding-restore": {
+          "count": 2,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 1478,
+            "path": ".maturin/convergence-acceptance/attempt-009/funding-restore-direct.json",
+            "sha256": "f98190c985a7f2e4eb6286279343c936c230357de2f337f4d543b1ac76eb4bc7"
+          }
+        },
+        "oma-cold": {
+          "count": 1,
+          "receipt": {
+            "bytes": 278,
+            "path": ".maturin/convergence-acceptance/attempt-009/oma-cold-direct.json",
+            "sha256": "38f897ee4b1537791f1e48f25a665511022e2a0800765686fb9526b4ffe259ef"
+          }
+        },
+        "paid-cold": {
+          "count": 2,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 3416,
+            "path": ".maturin/convergence-acceptance/attempt-009/paid-cold-direct.json",
+            "sha256": "30e57431510e60d5ab76f6495ffe14ce053dab6a9e02177c59c3412d2ddce02c"
+          }
+        },
+        "prior-owner-restore": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 10127,
+            "path": ".maturin/convergence-acceptance/attempt-009/prior-owner-restore-direct.json",
+            "sha256": "2862e44c988a9b82b316b1d813c8571893a74a1eb6388ab4575c4bf32de39016"
+          }
+        },
+        "q121-cold": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 8079,
+            "path": ".maturin/convergence-acceptance/attempt-009/q121-cold-direct.json",
+            "sha256": "11cd60ffc3b08bfcc06500c7f724100a166d3df6abb66b03c0732c02f1899872"
+          }
+        },
+        "recent-restore": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 11994,
+            "path": ".maturin/convergence-acceptance/attempt-009/recent-restore-direct.json",
+            "sha256": "7d5a74c252b46cb489bfcbea23f8d684ccbb92b3aa3580dd4d0e73349645bdc5"
+          }
+        }
+      },
+      "rebuilt": {
+        "funding-restore": {
+          "count": 2,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 1479,
+            "path": ".maturin/convergence-acceptance/attempt-009/funding-restore-rebuilt.json",
+            "sha256": "89d12f17a32678cc8638ee846b99b3766bed3881861b42e7399b4259dfa79514"
+          }
+        },
+        "oma-cold": {
+          "count": 1,
+          "receipt": {
+            "bytes": 279,
+            "path": ".maturin/convergence-acceptance/attempt-009/oma-cold-rebuilt.json",
+            "sha256": "38140d6b924ffcb1fec049bdadc719ab139630bc4ceb89f6ed58e932f66d2cf6"
+          }
+        },
+        "paid-cold": {
+          "count": 2,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 3417,
+            "path": ".maturin/convergence-acceptance/attempt-009/paid-cold-rebuilt.json",
+            "sha256": "ed404ad5707e48ddca008d7e15b8724cfc555952cc035537c11ff250ff44a167"
+          }
+        },
+        "prior-owner-restore": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 10128,
+            "path": ".maturin/convergence-acceptance/attempt-009/prior-owner-restore-rebuilt.json",
+            "sha256": "536f004c12499d9660399ce164f90195469fcb6b86c3cfc8ca86f1f42ad1a558"
+          }
+        },
+        "q121-cold": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 8080,
+            "path": ".maturin/convergence-acceptance/attempt-009/q121-cold-rebuilt.json",
+            "sha256": "929ec19b265d153426e1b3f27792b48d85740dbc3616f3c1e32f9924b8bfdbd9"
+          }
+        },
+        "recent-restore": {
+          "count": 4,
+          "load_exact_historical_payload": true,
+          "receipt": {
+            "bytes": 11995,
+            "path": ".maturin/convergence-acceptance/attempt-009/recent-restore-rebuilt.json",
+            "sha256": "c39052554ca67e84650cd85be58434428f95951fa87aba183eb2deb021c23542"
+          }
+        }
+      }
+    },
+    "rollback_147": {
+      "count": 4,
+      "receipt": {
+        "bytes": 8309,
+        "path": ".maturin/convergence-acceptance/attempt-009/rollback-147.json",
+        "sha256": "80b87928906d36f30ed520988f4b0305e0e5491c49250054db05f721267c5624"
+      }
+    },
+    "slot_boundary": {
+      "bytes": 503,
+      "path": ".maturin/convergence-acceptance/attempt-009/oma-slot.json",
+      "sha256": "7219bf47a45fa9714946c2acfd0615ea7395a76baaf161d6dc76d9e50a92c54c"
+    }
+  },
+  "ri_oma_native_cash": {
+    "allocated_closed_fee_counts": [
+      0,
+      2,
+      2,
+      2,
+      4
+    ],
+    "audited_posted_fee_counts": [
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "cutoff": [
+      17,
+      18,
+      21,
+      23,
+      24
+    ],
+    "installed_and_source_same_ids": true,
+    "original_authority": "OPEN",
+    "population": [
+      91,
+      92
+    ],
+    "preserved_synthetic_fixture_outputs": {
+      "bytes": 59428,
+      "path": ".maturin/convergence-acceptance/attempt-008/fixture-output-pins.json",
+      "sha256": "8690890ac1d2750e5683cc112e89b2951266e1398bbaadb4f24ed2b90fe89796"
+    },
+    "review": {
+      "bytes": 1595,
+      "path": ".maturin/convergence-acceptance/attempt-008/local-review.json",
+      "sha256": "3c89e44b195d03e0d7973d7d43e854a40be34dfe7bf3576319910ae123c871d8"
+    },
+    "second_member_fill_ns": 21,
+    "second_member_receipt_ns": 24,
+    "signed_closed_amount_counts": [
+      [
+        null,
+        null
+      ],
+      [
+        18,
+        null
+      ],
+      [
+        18,
+        null
+      ],
+      [
+        18,
+        null
+      ],
+      [
+        18,
+        -22
+      ]
+    ],
+    "source_gates": {
+      "bytes": 351,
+      "path": ".maturin/convergence-acceptance/attempt-008/source-gates.log",
+      "sha256": "4ce9f4396167bb56dd6b7bdff823c63fc9c1458f2612e75c4a121cddac5c0597"
+    },
+    "status": "PASS_SCOPED_MODELED_V4_OWNED_SPOT",
+    "tests": {
+      "direct": {
+        "focused": {
+          "count": 7,
+          "exit": {
+            "bytes": 639,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-direct-focused.exit.json",
+            "sha256": "2262d2248563faf9222bd7406e030c252992cacae3ab84c9e931a0b5fb8519cb"
+          },
+          "junit": {
+            "bytes": 1345,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-direct-focused.xml",
+            "sha256": "ad6b2f6393f7ce1c77b3774f033b7fe9023b9e7cb65f76583252784e96b64be3"
+          }
+        },
+        "regressions": {
+          "count": 113,
+          "exit": {
+            "bytes": 644,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-direct-regressions.exit.json",
+            "sha256": "2912f98e0daaf65f0acce0ff687db16203a50503cb46781e2e8b9f0661eb6451"
+          },
+          "junit": {
+            "bytes": 18270,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-direct-regressions.xml",
+            "sha256": "19cfedfff1da4439b5f65f2eb79460594ffb213b486544ef2e666c5b71f95148"
+          }
+        }
+      },
+      "rebuilt": {
+        "focused": {
+          "count": 7,
+          "exit": {
+            "bytes": 640,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-rebuilt-focused.exit.json",
+            "sha256": "42183ac9ca51fe23e0f68038ab90eb51adff24faab84c6cebb86a3088773af30"
+          },
+          "junit": {
+            "bytes": 1345,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-rebuilt-focused.xml",
+            "sha256": "a4d3d69446ef5b0b730cd181e1e0e1f8bbe5df5f4fab4259bfea5ac51bbbe787"
+          }
+        },
+        "regressions": {
+          "count": 113,
+          "exit": {
+            "bytes": 645,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-rebuilt-regressions.exit.json",
+            "sha256": "102204cfa52f5075f0b6f096057e536b4b2859d7568acec0845df892c6bf8bd7"
+          },
+          "junit": {
+            "bytes": 18270,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-rebuilt-regressions.xml",
+            "sha256": "ccf5a43e5cd8aeea5ee403746edbab58e9de094c571526107dfc6700c6850b9e"
+          }
+        }
+      },
+      "source": {
+        "focused": {
+          "count": 7,
+          "exit": {
+            "bytes": 639,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-source-focused.exit.json",
+            "sha256": "151466b000f3bfd0859cf0e0fdd157e9c822cd7fa33165bc7b46ba3b95f1bed3"
+          },
+          "junit": {
+            "bytes": 1345,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-source-focused.xml",
+            "sha256": "a1cfcb00289566b4af4bf8ca6796e8f5fd96503e675e866255079288f9d91ea0"
+          }
+        },
+        "regressions": {
+          "count": 113,
+          "exit": {
+            "bytes": 644,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-source-regressions.exit.json",
+            "sha256": "61ea119420a6b31af98033952d01196ad62b92fa3a6b35d6a6cf3e6d034add13"
+          },
+          "junit": {
+            "bytes": 18269,
+            "path": ".maturin/convergence-acceptance/attempt-008/suite-source-regressions.xml",
+            "sha256": "5b6d7d783d895f607ed21e0e7b49b00aa3a4bf28ed5e0fcfc080f53ae4653fa0"
+          }
+        }
+      }
+    }
+  },
+  "schema": "quantbt.convergence.local-receipt-clock-and-restore.v1",
+  "status": "PASS_SCOPED_OWNER_GATES_OPEN"
+}

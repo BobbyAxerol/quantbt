@@ -76381,3 +76381,46 @@ plateau 144 chu kỳ, toàn bộ R07, performance và 16.7–16.8 ở scope
 scratch đã ngừng dùng. Đã đối chiếu 2.593 file cần giữ mỗi lượt,
 thu hồi 20.480 byte và 5 inodes. Giữ lần dừng của cleanup trong
 sandbox với phạm vi nhìn 4 tiến trình.
+
+#### D · Restore và rollback trên cặp core hội tụ mới
+
+**RUNNING.** Candidate source `65e120f` ghim core direct/rebuilt
+`214cd901` và ELF `86c16a4`. Rerun đúng 16 packet Q121 /141–/148
+trên mỗi role mới, OMA seeded trên cả hai và old-root refusal
+trên role rebuilt. Dùng lại packet có hash và test helper đã giữ
+từ lượt trước. Rollback cài sạch cặp /147 đã ghim để xác minh bốn
+packet tương thích. Q121 giữ producer/restore, OMA giữ seeded/slot
+và RI giữ các phép đọc clock theo quyền của fixture. Thực thi theo
+thứ tự serial sau cleanup lượt 008. Kiểm cả raw receipt và golden
+payload sau khi chạy.
+[Exit mục D](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#d--nghiệm-thu-chung-trên-đúng-sha-và-artifact-cuối)
+
+**Budget.** Một worker offline, không build, 120 giây một lệnh
+restore, RSS tối đa 2,5 GiB, scratch tối đa 512 MiB, giữ tối đa
+96 MiB. Dự phòng 5 GiB và 10.000 inodes. Lập inventory đường dẫn
+tại `.maturin/convergence-acceptance/attempt-009/` và dọn sau khi
+ghim logs, packet đã duyệt và dữ liệu fixture mới.
+
+**PASS_SCOPED.** Hai bản cài mới giữ đúng core/native hash và
+ABI. Mỗi role qua 16 packet Q121, một OMA seeded và đối chiếu output
+với receipt cũ. Rebuilt đạt fresh slot restore và từ chối root cũ.
+Predecessor /147 qua bốn packet từ kho đã ghim. Chỉ sửa wrapper
+rollback để stdout giữ JSON và tiếp tục lưu log lệnh gốc. Scope
+restore giữ nguyên partition và capability của từng profile.
+[Biên nhận exact candidate](../docs/upgrades/convergence-65e120f-receipt.json)
+
+**Cleanup.** Lượt 008 kiểm 172 tiến trình host và thu hồi
+138.280.960 byte. Đã giữ 390 fixture output, trong đó có archive
+bị sửa để kiểm từ chối. Lượt 009 kiểm 175 tiến trình host, giữ
+50 fixture input phát sinh cùng checkpoint, wheel, sdist và logs.
+Thu hồi 130.383.872 byte và 2.796 inodes. Consumer đã thu hồi cần
+cài sạch lại khi chạy tiếp.
+
+**Debt và quyết định.** J03 nối A121-21/field 2 tới bằng chứng
+retrospective recipe-exclusive gồm 5 account và 1.362 fill; Q121 và
+APF vẫn giữ broad shared sleeve, netting, collateral và R05. Bốn
+conformance bắt buộc RI khác với các guard ngoài profile. OMA
+giữ 23 hàng authority với rule snapshot và modeled cash đã nghiệm
+thu riêng. Các mục bắt buộc cần evidence theo owner hoặc disposition
+được guide cho phép, rồi mới trình SHA/tree để duyệt riêng CI.
+[Quyết định gộp theo owner](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)

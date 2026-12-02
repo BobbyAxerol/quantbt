@@ -264,6 +264,48 @@ tài khoản, cùng trạng thái Binance current-account brackets chưa
 xác thực. Nautilus còn gói gốc 1.230.0, quyền dùng comparator và
 review. [Sổ 23 ID và provenance](convergence-owner-evidence-join.json)
 
+### Artifact hội tụ sửa cutoff và phép khôi phục
+
+Ứng viên code `65e120f` có core direct và từ sdist cùng SHA-256
+`214cd901572635ec1c713f87c0b7e9e90dd76e8e36adef81f8b0ae0e5982f03c`.
+Có 843 thành phần core được kiểm byte. Native giữ API 0.4 và ELF
+`86c16a4` đã nghiệm thu. Hai role cài độc lập trên CPython 3.12 Linux.
+
+RI Quick trả group closed action từ audit native spot V4. Roster
+giữ hai package ở cả năm cutoff. Package 92 có economic fill tại 21
+và Quick công bố fill cùng số tiền `−22` tại receipt 24. Cả ba vai
+trò source, direct và rebuilt đạt cùng 113 ID, gồm 7 ca mới. Review
+độc lập kiểm nhầm binding, đăng ký archive, quyền của digest, phí
+và clock. Bộ kiểm source/contract đạt chín cổng. [Hợp đồng Quick](../diagnostics/RI_QUICK_PREFLIGHT.md#original-reporting-populations)
+
+Q121 RC07 và dependency RC12 có bốn lần hoàn tất native và ba kết quả
+trả qua public endpoint trong các ca terminal, protection và
+liquidation. Giữ lỗi adapter chủ động và lần recovery. Cache về 0 byte,
+các output đã giữ còn byte-equivalent và file descriptors ổn định.
+R07 rộng và R05 giữ disposition theo workload của từng cổng.
+
+Cặp core mới khôi phục 16 packet Q121 /141–/148 trên mỗi role. OMA
+seeded đạt trên cả hai role và rebuilt từ chối checkpoint slot có
+root cũ. Cặp predecessor /147 khôi phục bốn packet trong môi trường
+cài mới. Giữ biên nhận các vòng source, review, fixture và cleanup
+riêng. [Biên nhận ứng viên và từng role](convergence-65e120f-receipt.json)
+
+### Quyết định của owner trước CI
+
+| Owner | Cần chốt theo scope chứng nhận |
+| --- | --- |
+| Q121 và APF | 16.7–16.8 còn các điều khoản được liệt kê trong sổ. R05 cần comparator cùng work có counters gốc hoặc disposition đúng guide. A121-21 đã có attribution recipe-exclusive cho scope Carry, còn shared sleeve/netting phải có phân bổ từ ledger owner. |
+| RI và custodian | Chốt bốn conformance bắt buộc `RI:ALC-05`, `RI:INT-02`, `RI:V11-01`, `RI:V11-16`. Đính tệp Original đúng hash hoặc disposition theo path được phép. Chốt signed cash/FX gốc và scope transport hoặc pilot được yêu cầu. Giữ `TAG-08` disabled và `INT-09` profile-gated cho các tuple chưa đủ authority. |
+| OMA và owner profile | OKX/Binance snapshot đã đủ để kiểm bậc margin và quota mô phỏng. POL-03/POL-08 có bằng chứng hành vi từ chối khi thiếu giờ kích hoạt hoặc kênh được xác minh. Phạm vi exact venue/account, Original, BAR1M producer, WFO đại diện, Nautilus và signed RI/APF cash giữ cổng theo 10 nhóm trong sổ. |
+
+Chỉ chấp nhận disposition có thẩm quyền và đúng guide trên từng
+phạm vi. Nếu một claim bắt buộc tiếp tục thuộc phạm vi chứng nhận,
+owner cần bàn giao artifact, hash, quyền đọc và oracle theo sổ.
+RI sẽ đính kết quả CI ở signoff 1, 11, 12, 19, 27, 28 và 29 khi áp
+dụng. Các hạng mục release giữ quyết định phát hành riêng.
+[Danh sách đầu vào theo owner](convergence-owner-evidence-join.json) ·
+[RI-F protocol](ri/ri-confirmation-protocol.json)
+
 ### Điều kiện gửi CI
 
 Hoàn tất phạm vi kỹ thuật local và ghi disposition hợp lệ cho các

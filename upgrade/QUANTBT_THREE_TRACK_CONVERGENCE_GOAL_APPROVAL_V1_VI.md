@@ -126,6 +126,12 @@ Mỗi hàng dưới đây cần disposition cho từng ID áp dụng và receipt
 
 [Biên nhận và test hội tụ hiện có](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-local-trên-9550a02) · [Q121 roster](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md#kiểm-thử-cold-restore-và-cleanup) · [RI roster](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md#hợp-đồng-phải-kiểm-lại-trên-sha-ghép-cuối)
 
+Ứng viên `65e120f` có core rebuilt trùng byte, RI/OMA closed
+cash mô phỏng đạt và cặp đã qua restore/rollback. Q121 RC07 audit
+hữu hạn ghim cùng artifact. Các cổng scope bắt buộc tiếp tục theo
+bảng owner trước E. [Biên nhận fixture, artifact và cleanup](../docs/upgrades/convergence-65e120f-receipt.json) ·
+[Quyết định theo owner trước CI](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#quyết-định-của-owner-trước-ci)
+
 ## E · CI thực trên ứng viên đạt exit
 
 - [ ] Sau exit A–D, trình một gói duyệt riêng gồm exact SHA/tree, phạm vi đã nghiệm thu, dispositions owner và hai workflow. Có phê duyệt riêng cho ứng viên thì mới push, mở draft PR hoặc dispatch.
