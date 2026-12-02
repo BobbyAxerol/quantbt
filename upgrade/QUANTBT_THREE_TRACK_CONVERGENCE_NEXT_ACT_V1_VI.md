@@ -65,6 +65,11 @@ cùng đạt 18 ca, gồm hai đối chứng thiếu spendable có chủ
 đích. Cold readback giữ số gọi native mới bằng zero.
 [Biên nhận A120](../docs/upgrades/q121-16/convergence-a120-native-compound.json)
 
+A121B đã đạt ATM-10 C02/C04/C07 trên cả hai vai trò, gồm
+snapshot C02 sau khi bỏ tham chiếu owner. Giữ lượt lỗi
+kiểm origin A121 trước mở account cùng receipt cleanup.
+[Biên nhận A121/A121B](../docs/upgrades/oma/convergence-a121-atm10-installed.json)
+
 ## B · Hồ sơ owner cần bàn giao
 
 | Hàng | Đầu vào và phép kiểm chốt |

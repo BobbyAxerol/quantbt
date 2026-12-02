@@ -77599,3 +77599,18 @@ Cleanup rà 174 tiến trình, kiểm 1.192 hash, thu hồi
 request, output và đối chứng. Các profile rộng hơn
 giữ exit theo owner.
 [Biên nhận A120](../docs/upgrades/q121-16/convergence-a120-native-compound.json)
+
+#### D · A121/A121B ATM-10 trên hai bản cài A090
+
+A121 giữ lỗi harness khi so origin endpoint với origin package
+trong ABI, chưa mở account. A121B kiểm đúng origin package,
+endpoint và ELF. Hai vai trò giữ bytes request C02/C04/C07,
+lượng khớp 8/8, 5/10, 3/10 và phí, cash, NAV cùng clock gốc.
+C02 giữ chín mảng snapshot chỉ đọc sau khi bỏ tham chiếu
+native owner. Kết quả thuộc ba ca mô phỏng đã ghim.
+
+A121B chạy 10,35 giây, đỉnh RSS 200.560.640 byte. Cleanup
+rà 179 tiến trình, kiểm 165 hash, thu hồi 16.384 byte và
+bốn inode. Lượt lỗi A121 giữ log và cleanup riêng. Venue
+calibration và full ATM-10 giữ exit theo owner.
+[Biên nhận A121/A121B](../docs/upgrades/oma/convergence-a121-atm10-installed.json)

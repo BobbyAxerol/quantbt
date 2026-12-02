@@ -1295,9 +1295,16 @@ Cleanup rà 174 tiến trình, kiểm 1.192 hash và thu hồi
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,
 retry và client commit tới sau hủy. Ca hủy giữ ba unit đã
-khớp, kết thúc bảy unit còn lại. C02/C04/C07 vẫn giữ biên
-nhận public trên ELF cũ. Còn tổ hợp installed A090 và
-kiểm live owner release của C02 trong fixture mô phỏng.
+khớp, kết thúc bảy unit còn lại. A121B bổ sung C02/C04/C07
+trên hai bản cài A090, khớp lượng 8/8, 5/10 và 3/10.
+Phí 6/4/2 count và NAV 19999,94/19999,96/19999,98 khớp
+giữa hai bản. C02 xác minh chín mảng snapshot chỉ đọc,
+giữ dữ liệu sau khi bỏ tham chiếu endpoint và native owner.
+Giữ log A121 do harness so nhầm origin dừng trước mở account.
+A121B chạy sáu ca trong 10,35 giây, cleanup rà 179 tiến
+trình và kiểm 165 hash. Toàn bộ ATM-10 và authority venue
+giữ exit riêng.
+[Biên nhận A121/A121B](oma/convergence-a121-atm10-installed.json)
 
 G-DATA-AXES có ba ca native cho clock nguồn và một ca
 preflight mỗi wheel. Với BAR close 20, availability 21
