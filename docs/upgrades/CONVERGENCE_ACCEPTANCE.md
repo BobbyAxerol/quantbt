@@ -1362,6 +1362,20 @@ hồi 536.576 byte cùng 107 inode. Toàn kho sau lượt này giữ
 đã đăng ký và guard target currency trên đúng route.
 [Biên nhận A124](q121-16/convergence-a124-leg07-installed.json)
 
+### ACC-09/12 · Gắn 16 field hiện hành vào sổ Q121
+
+Ghim pointer gốc, receipt và case ID của 16 field thuộc
+bảy lane A118–A124. Cùng 60 mục kiểm trên mỗi wheel
+giữ scope conformance tổng hợp. HDA/LEG có roster định
+danh riêng. CAU-11 chỉ ghi hai refusal. A121-17 giữ
+ngưỡng materiality có khai báo ở witness lịch sử.
+
+Giữ sổ 310 clause, 734 field và 19 follow-up nguyên
+trạng. ACC-09 vẫn cần route/oracle cho mọi điều khoản
+bắt buộc. ACC-12 giữ scope review, observed integration
+và calibration có thẩm quyền riêng.
+[Bảng 16 field và pointer](q121-16/convergence-a118-a124-field-attachments.json)
+
 ### Q121 · Parent control và clock nguồn BAR
 
 ATM-10 có bốn ca Rust A090 về partial/cancel, replace total,

@@ -77754,3 +77754,17 @@ disposition được guide cho phép. Zero tài khoản,
 optimizer và CI. Không tạo scratch, giữ 131.072 byte
 trước viết receipt cleanup. Không thu hồi thêm.
 [Biên nhận A126](../docs/upgrades/q121-16/convergence-a126-r05-cold-readback.json)
+
+#### D · Q121 ACC-09/12 gắn raw receipt vào 16 field
+
+Nối 16 pointer expected-result với bảy biên nhận
+A118–A124 trên hai wheel A090. Giữ independent case ID,
+scope, guard và evidence conformance. CAU-11 giữ hai
+lịch bị từ chối. A121-17 giữ explicit threshold ở
+witness lịch sử. Giữ A121/A122 FAIL và artifact successor.
+
+Đọc lại hash và scope, không chạy lại tài khoản.
+Census 310 clause, 734 field, 19 follow-up giữ nguyên.
+ACC-09 universal và ACC-12 owner authority vẫn mở.
+Observed, calibration và CI cần chứng cứ riêng đúng scope.
+[Bảng gắn 16 field](../docs/upgrades/q121-16/convergence-a118-a124-field-attachments.json)
