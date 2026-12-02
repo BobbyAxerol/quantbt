@@ -968,6 +968,22 @@ thái kế thừa theo source, 0 lượt chạy mới. Partition này
 giữ riêng khỏi hai vai trò installed và hồ sơ Original.
 [Biên nhận kế thừa](ri/convergence-source-archive-carry-forward-receipt.json)
 
+### RI · Đủ roster local 501 ID mỗi bản cài và 130 source-only
+
+A106 đạt 257 ca native và 206 ca reader trên từng bản cài
+A090. Ghép theo ID sáu ca A088, 32 ca A101 và 463 ca A106
+khớp đúng roster installed A002 cho mỗi vai trò. Sáu ID trùng
+ở A089 chỉ tính một lần. Partition archive 130 source-only
+tiếp tục theo biên nhận kế thừa A080.
+
+Bốn shard chạy tổng 72,74 giây. Đỉnh 285.516 KiB RSS.
+Cleanup giữ 540 fixture và kiểm 560 hash của lane, thu hồi
+6.582.272 byte và 859 inode. Đo cuối ghi 535.638.016 byte
+lưu bằng chứng dưới trần 512 MiB. Roster local đạt theo
+CPython 3.12, fixture tổng hợp và đúng ELF. Original,
+signed cash/FX thực và 29 signoff vẫn theo hồ sơ owner.
+[Biên nhận phân vùng RI](ri/convergence-exact-installed-partition-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |

@@ -77105,3 +77105,19 @@ source execution và A090. Đã xác minh JUnit, raw output và
 partition installed, Original và signoff giữ bằng chứng riêng.
 Đối chiếu tĩnh, 0 lượt thực thi mới, inventory scratch rỗng.
 [Receipt source-only](../docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json)
+
+
+#### D · Chốt roster RI local trên hai bản cài A090
+
+A106 đạt 463 ID mỗi vai trò, gồm 257 ca native và 206 ca
+reader. Ghép sáu ID A088 và 32 ID A101, đủ 501 ID cho mỗi
+vai trò. Dùng file JUnit đối chiếu đúng roster A002 và
+không tính lặp A089. Source-only 130 giữ chứng cứ kế thừa
+A080 theo cây nguồn. Original, authority signed cash/FX
+và signoff tiếp tục theo mục B. RI-F giữ 0 lần first look.
+
+Budget một worker, 250 giây, 512 MiB RSS, 32 MiB scratch,
+7.602.176 byte lưu tối đa cho A106 và 5 GiB dự phòng.
+Đo cuối toàn gói 535.638.016 byte dưới trần 536.870.912 byte.
+Cleanup kiểm 560 hash và thu hồi 6.582.272 byte, 859 inode.
+[Biên nhận A106](../docs/upgrades/ri/convergence-exact-installed-partition-receipt.json)
