@@ -76890,3 +76890,37 @@ Bằng chứng ngắt từ lần giám sát dung lượng đầu và các packet
 hai bản cài đang dùng.
 [Biên nhận artifact, tests và cleanup](../docs/upgrades/convergence-bar-durable-migration-receipt.json) ·
 [Điều kiện trước CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+
+#### D · Khóa lại checkpoint, rollback và danh sách RI của 202c0b6
+
+A079 xác nhận 13 lệnh đọc gồm 16 packet Q121 trên mỗi vai trò, OMA
+seeded ở hai vai trò và OMA slot trên sdist-built. Bốn packet rollback
+`/147` giữ bằng chứng trên cặp tiền nhiệm. A077 quay lui cả bốn
+packet BAR A070 sang A060, khớp trạng thái tại hiệu lực và kết quả
+sau công bố. RI khớp 501 ID mỗi vai trò và 130 ID archive nguồn;
+các hàng signed cash/funding/membership chỉ thuộc fixture đã
+đăng ký. Budget từng lượt, lỗi đọc hash ở A076, giới hạn, log và
+cleanup giữ trong biên nhận. Q121 16.7–16.8, RI Original và 29
+signoff, OMA full BAR1M và 23 ID giữ cổng scope đã ghi.
+[Biên nhận sau cleanup](../docs/upgrades/convergence-current-restore-ri-roster-receipt.json)
+
+#### D · A069 terminal của cancel khai báo và A071
+
+Maintainer duyệt giữ failure terminal tại hiệu lực `+4 ns`, bảo
+toàn fill, phí, cash và ledger đã commit, dừng ghi sổ tiếp, chỉ đưa
+typed error về client ở `+20 ns`. Q121 sở hữu order/ledger và
+checkpoint, OMA sở hữu clock cùng hai policy feedback, RI/APF kiểm
+readback khi nhận receipt đã commit. Scope là modeled BAR có fill
+ẩn đã kết thúc đúng order và revision, với các nguồn/đồng hồ đã
+khóa ở A069.
+
+Exit gồm actor prefix cùng hai arm đến `+19 ns`, warm/cold cùng
+checkpoint, bằng chứng ledger có và không có sự kiện sau fault,
+giữ typed failure và partial đúng native, đối chứng venue policy
+hoặc receipt đã công bố, và reader tiền nhiệm từ chối pending
+terminal trước khi nhận state. Một worker, một Cargo job, 5 GiB
+và 10.000 inode dự phòng. Ghim input/ELF, lưu log kể cả FAIL và
+cleanup trước exit. Cổng CI ở mục E.
+[Guide OMA về clock và feedback](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Phạm vi hội tụ và CI](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md)

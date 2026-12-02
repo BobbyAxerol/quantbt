@@ -718,6 +718,29 @@ cả hai bản cài đang dùng, Cargo target, wheel, dữ liệu và log.
 Cleanup đối chiếu lại 2.713 hash và thu hồi 16.244.736 byte quan sát được.
 [Biên nhận A070](convergence-bar-durable-migration-receipt.json)
 
+### Đọc lại checkpoint, rollback và danh sách RI trên 202c0b6
+
+- **Q121 và OMA.** 13 lệnh đọc trên đúng ELF xác minh 16 packet
+  Q121 `/141–148` và một packet OMA seeded ở mỗi vai trò. Bản
+  sdist-built đọc thêm checkpoint slot mới và từ chối root cũ đúng
+  lỗi. Bốn packet rollback `/147` kế thừa cùng cặp tiền nhiệm.
+  A076 giữ một lỗi so hash của harness. JSON seeded chỉ đổi trường
+  ELF. A079 kiểm cả JSON và hash gốc riêng, xác nhận sáu kết quả
+  direct, rồi chạy bảy lệnh còn lại.
+- **Rollback BAR.** Bốn packet mới của A070 được đọc trong tiến
+  trình cài wheel A060 mới. Tiếp tục giữ nguyên prefix `+4 ns`,
+  fill, cash, reserve, trace và phản hồi `+20 ns` theo oracle A064.
+- **RI.** Ghép đúng ID của 501 ca trên mỗi vai trò gồm sáu từ
+  A075, 32 từ A078 và 463 từ A081. 130 ca archive nguồn chạy trong
+  tiến trình cô lập. A078 kiểm native signed cash, funding, currency
+  và membership trên fixture đã cấp. Original, cash/FX thực và 29
+  owner signoff vẫn mở.
+
+A076–A081 giữ raw log, JUnit, fixture và biên nhận âm. Cleanup dọn
+các scratch đã xét quyền và giữ hai site A070. Tất cả lượt đo chạy
+tuần tự, còn xác minh nguồn, case ID và biên nhận triển khai song song.
+[Biên nhận 18 hash](convergence-current-restore-ri-roster-receipt.json)
+
 ### Quyết định của owner trước CI
 
 | Owner | Cần chốt theo scope chứng nhận |
