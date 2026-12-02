@@ -78736,3 +78736,30 @@ nhiều nguồn, đường giá nội phút, ambiguity, shared capacity,
 risk/valuation, EX1/END và reader trên public route. Venue/account,
 Original, comparator, WFO đại diện và signed cash giữ đúng các hàng
 authority của OMA. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
+
+#### C1.1 · Warm/cold qua plan public A181B
+
+Chốt plan theo source đủ điều kiện, version, native cash-spot audit,
+policy, nhận diện request, đơn vị và clock. Định danh thông tin trong
+callback dùng riêng hàng parent đã công bố, nên đổi một hàng parent
+tương lai không ảnh hưởng lựa chọn đã nhìn thấy. Hash toàn nguồn
+tiếp tục nằm ở plan. `Bar1MCloseStreamV1` hạ các đoạn theo horizon
+vào cùng native stream V2, giữ marker caller và packet `QBTFC002`.
+Kiểm digest ngoài, plan, codec và packet trước restore. So lại state,
+generation, source identity và caller bytes trước khi mở callback.
+
+A181B đạt 281 ca source với A090 ELF. 11 ca stream gồm sáu nhánh
+warm/cold có hai cutoff và hai ca đọc packet ở tiến trình khác, gồm
+cả hai policy. Sau C3+19, fill đã nằm trong ledger, còn client nhận tại
+C3+20. Restored suffix không sinh fill lặp. Hai cleanup thu hồi
+64.417.792 byte và 42 inode. [Biên nhận A181B](../docs/upgrades/oma/convergence-a181-close-stream-source.json)
+
+Lượt installed C1.1 dùng cùng chủ sở hữu artifact A151, dựng direct
+wheel, sdist và wheel từ sdist trên commit sạch, với ELF A090 khi Rust
+giữ nguyên. Một worker, 300 giây, 1 GiB RSS, 192 MiB scratch, 12 MiB
+archive và log mới, ngoài wheel backend setuptools 82.0.1 đã ghim.
+Phần tăng từ 10 MiB dành cho sdist phụ do builder giữ và raw log.
+Dự phòng 5 GiB và 10.000 inode. Inventory chỉ gồm staging build, backend
+offline tạm, hai consumer và cache thuộc lane mới. Giữ cả ba artifact,
+native nguyên bản, log, FAIL và các receipt. So A047/A125/A128 theo
+profile và rerun C1.1, resolver, information, SDK/default và feedback.

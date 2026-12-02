@@ -1,0 +1,233 @@
+"""Continue the scoped BAR1M close plan in the existing native stream V2."""
+
+from dataclasses import asdict, dataclass, field, fields, replace
+from hashlib import sha256
+from types import MappingProxyType
+
+from ..contracts._shared import content_digest, require_digest
+from ..core.carry import CarryBundle
+from ..core.financial_audit import FinancialAuditedReplayRequestV2
+from ..core.financial_execution_binding import prepare_financial_binding
+from ..core.financial_transport import FinancialExecutionRequestV1
+from ..core.liquidity_execution import LiquidityExecutionBundle
+from ..core.order_execution import FEEDBACK_POLICIES
+from ..optimization.work_capture import _safe_note
+from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
+from ._financial_callback import dispatch_callback
+from .financial_order_adapter import FinancialOrderContext
+from .financial_stream_adapter import NativeFinancialStreamSessionV2
+
+
+_NATIVE_STATE = "quantbt.financial_input_stream_state.v2"
+_CHECKPOINT_SCHEMA = "quantbt.bar1m_close_stream_checkpoint.v1"
+
+
+@dataclass(frozen=True, slots=True)
+class _Progress:
+    schema: str
+    root_identity: str
+    generation: int
+    horizon: int
+    input_identity: str
+    execution_source: str
+    finalized: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Bar1MCloseCheckpointV1:
+    """Opaque native packet with a digest over its plan and progress custody."""
+
+    plan_fingerprint: str
+    root_horizon: int
+    root_binding: str
+    current_binding: str
+    progress: _Progress
+    parent_delivered: bool
+    caller_schema: str
+    caller_sha256: str
+    packet_sha256: str
+    packet: bytes = field(repr=False)
+
+    @property
+    def fingerprint(self):
+        return content_digest((_CHECKPOINT_SCHEMA, self.plan_fingerprint,
+            self.root_horizon, self.root_binding, self.current_binding, self.progress,
+            self.parent_delivered, self.caller_schema, self.caller_sha256, self.packet_sha256))
+
+    def manifest(self):
+        """Keep the portable metadata separate from the existing native bytes."""
+        return {"schema": _CHECKPOINT_SCHEMA, **{
+            item.name: asdict(self.progress) if item.name == "progress" else getattr(self, item.name)
+            for item in fields(self) if item.name != "packet"
+        }}
+
+    @classmethod
+    def from_manifest(cls, manifest, packet):
+        """Read exact JSON-shaped metadata, then use restore for custody checks."""
+        expected = {item.name for item in fields(cls)} - {"packet"}
+        if (cls is not Bar1MCloseCheckpointV1 or type(manifest) is not dict or type(packet) is not bytes
+                or set(manifest) != expected | {"schema"} or manifest["schema"] != _CHECKPOINT_SCHEMA):
+            raise ValueError("invalid BAR1M checkpoint manifest")
+        progress = manifest["progress"]
+        if type(progress) is not dict or set(progress) != {item.name for item in fields(_Progress)}:
+            raise ValueError("invalid BAR1M checkpoint progress manifest")
+        return cls(packet=packet, progress=_Progress(**progress), **{
+            key: manifest[key] for key in expected - {"progress"}
+        })
+
+
+def _validate_plan(prepared):
+    if type(prepared) is not PreparedBar1MCloseV1 or type(prepared.request) is not FinancialExecutionRequestV1:
+        raise TypeError("BAR1M continuation requires an exact prepared close plan")
+    component = prepared.request.financial
+    if (type(component) is not FinancialAuditedReplayRequestV2 or type(component.carry_bundle) is not CarryBundle
+            or component.carry_bundle.events):
+        raise ValueError("BAR1M continuation requires an audited component and an explicit empty CarryBundle")
+    plan = prepared.plan
+    provenance = dict(prepared.provenance)
+    binding = prepare_financial_binding(prepared.request)
+    orders = component.order_bundle
+    if (plan.contract_id != CONTRACT or plan != replace(plan, plan_fingerprint="").with_fingerprint()
+            or plan.request_fingerprint != binding.request_identity
+            or plan.capability_fingerprint != binding.transport_identity
+            or plan.projection_fingerprint != content_digest(provenance)
+            or provenance.get("parent_information_fingerprint") != prepared.information.fingerprint
+            or prepared.feedback_policy not in FEEDBACK_POLICIES
+            or provenance.get("feedback_policy") != prepared.feedback_policy
+            or orders is None or type(orders.liquidity_bundle) is not LiquidityExecutionBundle
+            or orders.liquidity_bundle.profile.fidelity != "bar_conditional"):
+        raise ValueError("BAR1M continuation plan identity mismatch")
+
+
+def _at(prepared, horizon):
+    component = prepared.request.financial
+    orders = component.order_bundle
+    if type(horizon) is not int or not max(component.audit_plan.opening_at, orders.started_at) <= horizon <= component.as_of:
+        raise ValueError("BAR1M continuation horizon is outside the prepared plan")
+    liquidity = orders.liquidity_bundle
+    # Availability admits the event. Preserve its original later client receipt.
+    cut_liquidity = replace(liquidity, events=tuple(event for event in liquidity.events if event.available_at <= horizon))
+    cut_orders = replace(orders, liquidity_bundle=cut_liquidity,
+                         decision_times=tuple(clock for clock in orders.decision_times if clock <= horizon))
+    return replace(prepared.request, financial=replace(component, as_of=horizon, order_bundle=cut_orders))
+
+
+class Bar1MCloseStreamV1:
+    """Use the full immutable prepared plan with cumulative native admission cuts."""
+
+    def __init__(self, prepared, *, horizon):
+        _validate_plan(prepared)
+        root = _at(prepared, horizon)
+        binding = prepare_financial_binding(root).identity
+        owner = NativeFinancialStreamSessionV2(root, feedback_policy=prepared.feedback_policy)
+        self._adopt(prepared, owner, horizon, binding, False)
+
+    def _adopt(self, prepared, owner, root_horizon, root_binding, parent_delivered):
+        self._prepared = prepared
+        self._owner = owner
+        self._root_horizon = root_horizon
+        self._root_binding = root_binding
+        self._parent_delivered = parent_delivered
+
+    def state(self):
+        return self._owner.state()
+
+    def append(self, horizon, *, expected_generation):
+        return self._owner.append(_at(self._prepared, horizon), expected_generation=expected_generation)
+
+    def drain(self, strategy):
+        callback = getattr(strategy, "on_order_event", None)
+        if not callable(callback):
+            raise TypeError("financial order strategy must implement on_order_event(context)")
+        prepared = self._prepared
+        maximum = prepared.request.financial.order_bundle.profile.maximum_commands_per_callback
+        instrument = dict(prepared.provenance)["instrument_id"]
+        while (observation := self._owner.advance_orders()) is not None:
+            information = prepared.information.bind_client(received_at_ns=observation.received_at,
+                decision_id=observation.decision_id, event_id=observation.event_id)
+            context = FinancialOrderContext(observation, maximum, _information=information)
+            delivered = context.parent_bar_close(instrument) is not None
+            try:
+                returned = dispatch_callback(strategy, callback, context, None)
+                commands = context._finished_commands(returned)
+            except BaseException as error:
+                try:
+                    self._owner.fail_order_callback()
+                    partial = self._owner.result()
+                    error.quantbt_financial_partial = partial.native
+                except BaseException as reporting_error:
+                    _safe_note(error, f"financial callback stopped; partial adaptation failed: {type(reporting_error).__name__}")
+                raise
+            self._owner.submit_orders(commands)
+            self._parent_delivered = self._parent_delivered or delivered
+
+    def result(self, *, finalize=False):
+        result = self._owner.result(finalize=finalize)
+        return replace(result, metadata=MappingProxyType({
+            **result.metadata,
+            **self._prepared.metadata(),
+            "information_snapshot_fingerprint": self._prepared.information.fingerprint,
+        }))
+
+    def continuation_work(self):
+        return self._owner.continuation_work()
+
+    def checkpoint(self, *, caller_schema, caller_state):
+        progress = _Progress(**self.state())
+        current = prepare_financial_binding(_at(self._prepared, progress.horizon)).identity
+        packet = self._owner.checkpoint(caller_schema=caller_schema, caller_state=caller_state)
+        return Bar1MCloseCheckpointV1(self._prepared.plan.plan_fingerprint, self._root_horizon,
+            self._root_binding, current, progress, self._parent_delivered, caller_schema,
+            sha256(caller_state).hexdigest(), sha256(packet).hexdigest(), packet)
+
+    @classmethod
+    def restore(cls, prepared, checkpoint, *, expected_sha256, caller_schema):
+        _validate_plan(prepared)
+        if type(checkpoint) is not Bar1MCloseCheckpointV1 or type(checkpoint.progress) is not _Progress:
+            raise TypeError("exact Bar1MCloseCheckpointV1 required")
+        if (checkpoint.fingerprint != require_digest(expected_sha256, "BAR1M checkpoint")
+                or checkpoint.plan_fingerprint != prepared.plan.plan_fingerprint
+                or checkpoint.caller_schema != caller_schema):
+            raise ValueError("BAR1M checkpoint seal, plan or caller codec mismatch")
+        if (type(checkpoint.packet) is not bytes or not checkpoint.packet.startswith(b"QBTFC002")
+                or sha256(checkpoint.packet).hexdigest() != checkpoint.packet_sha256):
+            raise ValueError("BAR1M native packet SHA mismatch")
+        require_digest(checkpoint.caller_sha256, "BAR1M caller")
+        progress = checkpoint.progress
+        require_digest(progress.root_identity, "BAR1M native root")
+        require_digest(progress.input_identity, "BAR1M native input")
+        provenance = dict(prepared.provenance)
+        parent_at = provenance["parent_receipt_utc_ns"] - provenance["origin_utc_ns"]
+        if (type(progress.generation) is not int or progress.generation < 0
+                or type(progress.finalized) is not bool or type(checkpoint.parent_delivered) is not bool
+                or progress.schema != _NATIVE_STATE or progress.execution_source != "native"
+                or type(progress.horizon) is not int or type(checkpoint.root_horizon) is not int
+                or progress.horizon < checkpoint.root_horizon
+                or (checkpoint.parent_delivered and progress.horizon < parent_at)):
+            raise ValueError("BAR1M checkpoint progress is outside the plan")
+        root = _at(prepared, checkpoint.root_horizon)
+        current = _at(prepared, progress.horizon)
+        if (prepare_financial_binding(root).identity != checkpoint.root_binding
+                or prepare_financial_binding(current).identity != checkpoint.current_binding):
+            raise ValueError("BAR1M checkpoint projected request mismatch")
+        owner, caller = NativeFinancialStreamSessionV2.restore(root, checkpoint.packet,
+            expected_sha256=checkpoint.packet_sha256, caller_schema=caller_schema,
+            feedback_policy=prepared.feedback_policy)
+        try:
+            if _Progress(**owner.state()) != progress or sha256(caller).hexdigest() != checkpoint.caller_sha256:
+                raise ValueError("BAR1M restored native progress or caller bytes mismatch")
+            instance = cls.__new__(cls)
+            instance._adopt(prepared, owner, checkpoint.root_horizon, checkpoint.root_binding, checkpoint.parent_delivered)
+            return instance, caller
+        except BaseException:
+            owner.close()
+            raise
+
+    def close(self):
+        self._owner.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exception):
+        self.close()

@@ -109,6 +109,25 @@ def test_future_execution_revision_cannot_change_received_parent_or_prefix(feedb
     assert (first.nav, revised.nav) == (20_000, 19_997)
 
 
+def test_future_parent_revision_is_not_in_callback_information_identity():
+    inputs = market_inputs()
+    parent, _, _ = tapes(2)
+    parent["effective_to_ns"] = START+C3+MINUTE
+    identities = []
+    for price in ("111", "112"):
+        future_close = START+C3+MINUTE
+        future = row("future-parent", START+C2, future_close, future_close+1,
+                     clock_role="strategy_information", price=price)
+        scenario = replace(inputs, parent_source=bundle("parent", ([parent, future],)))
+        actor = Actor()
+        result = endpoint().simulate(financial_request=spot_request(), strategy=actor,
+            feedback_policy="SEALED_BATCH_FEEDBACK", market_inputs=scenario)
+        identities.append((actor.trace, result.metadata["information_snapshot_fingerprint"],
+                           result.metadata["execution_plan"]["plan_fingerprint"]))
+    assert identities[0][:2] == identities[1][:2]
+    assert identities[0][2] != identities[1][2]
+
+
 @pytest.mark.parametrize("options,code", [({"assets": ("BTC", "SYNTH_QUOTE")}, "MARKET_ASSET_MISMATCH"),
     ({"clock_role": "strategy_information"}, "UNSUPPORTED_BAR_CLOSE_AVAILABILITY"),
     ({"role": "mark_price"}, "MINUTE_ROLE_NOT_REQUESTED"), ({"close": "101.5"}, "BAR1M_OFF_GRID")])

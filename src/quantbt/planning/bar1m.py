@@ -10,12 +10,14 @@ from ..contracts.bundle import _confirmed_minute_bars, _verified_content
 from ..contracts.data import DataIntervalV1, _check
 from ..contracts.information import InformationKeyV1, InformationRevisionV1, InformationViewV1
 from ..contracts.minute_resolution import resolve_minute_data
+from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionProfile
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
-from .models import (AccountModelRef, BackendDecisionReason, BackendKind, ExecutionPlan, MarketLayout,
-                     NumericPolicy, OutputRequirements, RunProfile, StrategyMode, TraceRequirements, WorkloadClass)
+from .models import (AccountModelRef, BackendDecisionReason, BackendKind, DetailLevel, ExecutionPlan, MarketLayout,
+                     NumericPolicy, OutputRequirements, PathMask, RunProfile, StrategyMode,
+                     TraceRequirements, WorkloadClass)
 
 CONTRACT = "bar1m_spot_close_v1"
 MINUTE_NS = 60_000_000_000
@@ -88,7 +90,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     request.validate_components()
     component = request.financial
     orders = component.order_bundle
-    _check(type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
+    _check(type(component) is FinancialAuditedReplayRequestV2
+           and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
            and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
            and component.admission == "model_proposal" and component.retention == "audit",
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected one modeled cash-spot account and audit retention")
@@ -97,7 +100,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     instrument, = orders.instruments
     _check(len(component.currencies) == 2 and {instrument.base, instrument.quote} == {0, 1}
            and component.reporting_currency == instrument.quote and component.risk_request is None
-           and component.product_bundle is None and not component.instruments and not component.opening_positions
+           and component.product_bundle is None and component.observation_plan is None
+           and not component.instruments and not component.opening_positions
            and not component.operations and not component.opening_reservations and not component.opening_transfer_claims
            and (component.carry_bundle is None or not component.carry_bundle.events)
            and orders.initial_risk is None and orders.risk_observation_plan is None
@@ -137,14 +141,16 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     _check(not orders.scheduled_commands and not orders.definition_events,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "the close cell uses the existing strategy and a fixed instrument grid")
 
-    parent_identity = content_digest((resolution.parent_source_sha256, inputs.base_asset_id, inputs.quote_asset_id,
-                                      str(parent_basis.price_scale), origin, received))
+    parent_basis_ref = content_digest((signal_manifest.dataset_id, inputs.base_asset_id, inputs.quote_asset_id,
+                                       str(parent_basis.price_scale)))
+    parent_identity = content_digest((parent_basis_ref, parent.to_dict(), origin, received))
     key = InformationKeyV1(inputs.instrument_id, "bar_close", "close", "parent_signal", "quote_per_base",
-        signal_manifest.dataset_id, parent_identity, parent.effective_to_ns-parent.event_ns-1, actors=("client",))
+        signal_manifest.dataset_id, parent_basis_ref, parent.effective_to_ns-parent.event_ns-1, actors=("client",))
     # Decimal precision is bounded by the mini-bundle contract; integer-ratio
     # validation above stays independent of the process decimal context.
     with localcontext() as ctx:
         ctx.prec = 160
+        ctx.Emax, ctx.Emin = 200, -200
         signal_price = Decimal(parent.payload["close"]) * parent_basis.price_scale
     view = InformationViewV1((key,), (InformationRevisionV1(key, parent.record_id, parent.record_id, 0, signal_price,
         parent.event_ns-origin, parent.effective_from_ns-origin, parent.effective_to_ns-origin,
@@ -165,12 +171,14 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         market_receipt_delay_ns=inputs.market_receipt_delay_ns, origin_utc_ns=origin,
         instrument_id=inputs.instrument_id, base_asset_id=inputs.base_asset_id, quote_asset_id=inputs.quote_asset_id,
         native_symbol=instrument.symbol, native_base_currency=instrument.base, native_quote_currency=instrument.quote,
-        parent_price_basis=parent_identity, parent_information_fingerprint=view.fingerprint,
+        parent_price_basis=parent_basis_ref, parent_information_fingerprint=view.fingerprint,
         participation_ppm=inputs.participation_ppm, feedback_policy=feedback_policy,
         price_kind="TRADE_CLOSE", ancillary_market_roles="UNUSED_IN_CASH_SPOT_CLOSE_CELL")
     plan = ExecutionPlan(CONTRACT, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
-        OutputRequirements(), TraceRequirements(), NumericPolicy(), MarketLayout.ALIGNED_OHLCV,
+        OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,
+                           active_order_detail=DetailLevel.FULL, materialize_pandas=False),
+        TraceRequirements(enabled=True, schema="financial_native_audit_v1"), NumericPolicy(), MarketLayout.ALIGNED_OHLCV,
         AccountModelRef.NATIVE_CURRENCY_CASH_SPOT, handshake.fingerprint,
         request_identity(lowered), content_digest(provenance)).with_fingerprint()
     return PreparedBar1MCloseV1(envelope, view, plan, tuple(provenance.items()), feedback_policy)

@@ -807,6 +807,13 @@ public và 269 ca tổng cộng với ELF A090. Kết quả source đã đạt,
 còn phép kiểm cùng plan qua warm/cold và hai core wheel cài độc lập.
 [Biên nhận A180B](../docs/upgrades/oma/convergence-a180-public-close-source.json)
 
+A181B bổ sung warm/cold theo cùng `prepare_bar1m_close` và
+`Bar1MCloseStreamV1`. Caller giữ manifest bằng JSON và packet native
+riêng, rồi truyền expected digest khi khôi phục. Kết quả gồm 11 ca
+stream trên source, trong đó có hai tiến trình cold tách riêng.
+Exit còn phép kiểm installed trên hai core wheel của ứng viên C1.1.
+[Biên nhận A181B](../docs/upgrades/oma/convergence-a181-close-stream-source.json)
+
 ### C2 · Nautilus SRC-07 và VAL-02
 
 Đề xuất runner fixture-only dùng public BacktestEngine
