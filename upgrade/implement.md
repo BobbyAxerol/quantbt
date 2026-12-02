@@ -77538,3 +77538,21 @@ Scope là conformance mô phỏng. Q121 và OMA giữ observed
 integration, calibration và producer full BAR1M theo gate.
 Đọc lại source, log và JUnit đã lưu, không có lượt chạy mới.
 [Biên nhận ATM-10 và clock nguồn](../docs/upgrades/q121-16/convergence-parent-and-source-clock-attachments.json)
+
+#### D · Gói duyệt local và bàn giao owner kế tiếp
+
+Đề xuất một lần duyệt local cho các ca synthetic còn
+thiếu. Ghim thứ tự LEG-05/09, public APF/report, native
+compound và ATM-10. Kho giữ đúng 512 MiB. Gói đề xuất
+trần 640 MiB với tối đa 16 MiB dành cho lượt local.
+
+Xác minh parent A047 đóng ở C2 trong khi fixture cũ đặt
+lệnh từ timer C1+2. ADR OMA đề xuất thêm ca dương C3,
+giữ no-retrofill và hai feedback mode. Nautilus giữ
+tape IOC và điều kiện wheel đủ quyền. Gói ghim bốn hàng
+RI còn thiếu và phần signed cash/Original theo owner.
+
+Trạng thái chờ duyệt. Lượt này đọc metadata và fixture
+đã niêm phong, không chạy test, mở Original hay dispatch.
+E giữ phê duyệt riêng trên đúng pin sau exit B–D.
+[Gói duyệt](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md)

@@ -1396,6 +1396,12 @@ maintainer duyệt, kèm lỗi đã ghi và hướng xử lý tương thích.
 [Danh sách đầu vào theo owner](convergence-owner-evidence-join.json) ·
 [RI-F protocol](ri/ri-confirmation-protocol.json)
 
+Gói duyệt lượt kế tiếp ghim các ca local còn thiếu và
+đề xuất 16 MiB lưu thêm trong trần 640 MiB. Hồ sơ nêu
+oracle và nguồn runner cho từng lane, đầu vào RI tối
+thiểu, và hai quyết định riêng về BAR1M và Nautilus.
+[Gói duyệt lượt kế tiếp](../../upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md)
+
 ### Điều kiện gửi CI
 
 RI signoff 01, 12 và 29 dùng A117 cho bước kiểm pin local.
