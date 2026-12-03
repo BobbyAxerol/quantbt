@@ -80938,3 +80938,10 @@ Rerun giữ phép đếm PASS/FAIL, nhận diện trùng, subtest và hai
 đường dẫn receipt tương đối. Ca đọc đủ 15 hàng tiếp tục dùng
 kho lưu gốc. Cleanup thu 192.512 byte và 47 inode, giữ log,
 JUnit và hash fixture của hai lượt.
+
+FX actual-admission đạt **6/6** selector độc lập. Hai adapter
+đúng SHA-256 từ `a2c183b` giữ chứng minh giới hạn literal.
+Guard hiện hành vẫn từ chối dùng chứng minh đó sau khi
+metadata chuyển owner. Giữ kiểm FX copy, ba trạng thái NAV
+và `HELD`. Inventory và schema witness gốc giữ cổng riêng.
+Cleanup thu 61.440 byte và 12 inode.

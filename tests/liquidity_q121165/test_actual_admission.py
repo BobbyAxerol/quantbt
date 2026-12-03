@@ -1,5 +1,7 @@
 """Exact case authorization and metadata refinement, with native denied."""
 from dataclasses import FrozenInstanceError, replace
+import hashlib
+import subprocess
 from types import SimpleNamespace as NS
 
 import pytest
@@ -30,8 +32,22 @@ def test_all_six_fixed_metadata_domains_fit_without_changing_packet_limits(case_
         a.artifact_sha256='0'*64
 
 
-def test_metadata_bound_comes_from_the_fixed_adapter_dictionaries():
-    assert 0 < metadata_literal_limit() <= 128
+def test_metadata_bound_comes_from_the_fixed_adapter_dictionaries(tmp_path):
+    profile = "a2c183b2c755a1d6e6d1dc2976a0ca6176633ca6"
+    adapters = "src/quantbt/backends"
+    expected = {
+        "financial_replay_adapter.py": "72df28fb847d432f2895a1978d9d457e6ba811e05ac1a37f88b6839fdb661190",
+        "financial_order_adapter.py": "a79b0a97e73bf8607ca8661cc2dff8120a482b332c6f2b645aacd8a78adcf1d0",
+    }
+    (tmp_path / adapters).mkdir(parents=True)
+    for name, digest in expected.items():
+        relative = f"{adapters}/{name}"
+        raw = subprocess.check_output(["git", "show", f"{profile}:{relative}"], cwd=ROOT)
+        assert hashlib.sha256(raw).hexdigest() == digest
+        (tmp_path / relative).write_bytes(raw)
+    assert 0 < metadata_literal_limit(tmp_path) <= 128
+    with pytest.raises(ValueError, match="single declared metadata dictionary"):
+        metadata_literal_limit()
 
 
 def test_restored_fx_arrays_preserve_hash_and_do_not_alias_mutable_json():
