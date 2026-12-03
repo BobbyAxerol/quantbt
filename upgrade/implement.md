@@ -79078,3 +79078,32 @@ lượt cleanup giữ raw, wheel và nguồn theo hash, thu hồi tổng
 và regression tiền nhiệm tiếp tục theo exit installed. C1.4
 protection, amend/cancel, ambiguity/risk và BAR1M đầy đủ còn mở.
 [Biên nhận A195B](../docs/upgrades/oma/convergence-a195b-modeled-suffix-causal-guards.json)
+
+##### Exit installed A195 · Cash-spot GTC và hai cutoff cold
+
+Ứng viên `27d0be3` dựng direct wheel, sdist và wheel dựng lại
+offline. Hai core wheel trùng byte, ELF cùng A195B. Mỗi vai trò
+đạt 451 ID, gồm 438 ID source, tám RI/APF/V6, bốn ca C1.4
+tách tiến trình và một ca đọc packet RI A189. Bốn ca cold
+C1.3 nằm trong roster 438. Đối chiếu đủ test ID, import origin,
+RECORD, core và ELF.
+
+Bốn packet C1.4 trùng byte giữa hai vai trò. Hai policy
+khôi phục từ lúc lệnh chờ trước close với 0 fill kế thừa và
+1 fill mới, hoặc từ C3+19 với 1 fill kế thừa và 0 fill mới.
+Cả hai giữ tổng một SELL 1@108, cùng source, report, operation
+và cash client tại C3+20. Packet RI A189 giữ bốn fill kế thừa,
+không chạy lại prefix và giữ hai giá trị net +18/−22. Đã giữ
+packet, manifest, kết quả child, archive và log. Dọn staging
+build và hai site sau kiểm host, thu hồi 139.665.408 byte và
+6.038 inode. Exit local đạt cho plain GTC. Native protection,
+amend/cancel và điều kiện risk/ambiguity tiếp tục theo §10.7.
+[Biên nhận hai wheel A195](../docs/upgrades/oma/convergence-a195-modeled-suffix-installed.json)
+
+Rà C2 độc lập đối chiếu thêm 43 hash tài liệu/bằng chứng và
+bảy wheel. SRC-07/VAL-02 đạt local trên đúng phạm vi synthetic
+IOC tuyến tính hai phía, với khác biệt một phía được ghim.
+A194E đối chiếu net cash theo clock và số dư cuối qua hai engine.
+Giữ các điều kiện venue thực, scope rộng và release theo sổ
+OMA-12. Các biên nhận A158 giữ checkout lịch sử `6d3296f`.
+[Sổ OMA-12](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
