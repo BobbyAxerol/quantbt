@@ -80490,3 +80490,54 @@ Giữ target offline A043. Log raw Native 47106295274 có SHA-256
 trong `.maturin/convergence-acceptance/gate-e-ac2dcb2`. Hosted
 Rust 1.100.1 cần được kiểm lại trên đúng successor. Sau duyệt pin,
 chạy Native trước và dispatch Core khi cả ba job qua bước Rust.
+
+###### Gate E lượt 3 · Cô lập fixture SDK của Rust unit
+
+Bobby duyệt `58585ecb6e642aa64ff26c495f22d5d8a312a90e`, tree
+`38d851063d3a81b84d8c8a6d92d83a618ec8c03f`. Đã đối chiếu remote
+sau fast-forward. Native 47108994731 xác minh checkout, P3, fmt
+và Clippy trên cả ba job. Cargo test dừng ở nhóm fixture
+`financial_audit_request`. CPython 3.11/3.12/3.13 có 12/11/11
+ca fail trong tổng 343 ca FFI mỗi job. Raw archive SHA-256
+`5c49aac59e07c672cbb2c07b0a1361212d43ef43587e1d9a4ff7ea527e5b7df1`.
+Core giữ chờ theo thứ tự đã duyệt.
+[Native Gate lượt 3](https://github.com/BobbyAxerol/quantbt/actions/runs/47108994731)
+
+Owner Q121 SDK/Native. Mục tiêu là giữ nguyên đường kiểm SDK thực
+và xử lý quyền sở hữu tạm thời của fixture đối với `sys.modules`
+và `sys.meta_path`. Tái hiện bằng binary A043 đã dùng trên
+`58585ec` với 16 test thread. Cô lập phần fixture trước khi
+attach Python và khôi phục namespace kể cả khi assertion fail.
+Giữ assertions và parallel test của hosted workflow. Phạm vi
+chỉ file fixture Rust và journal, với public route, ABI, evidence
+Q121/RI/OMA theo đúng pin trước đây.
+[Kiểm đơn vị Q121](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_NATIVE_UNIT_ADMISSION.md)
+
+Budget local offline một build worker, 300 giây, 2 GiB RSS,
+224 MiB tăng và sàn 5 GiB/10.000 inode. Chia sẻ target A043.
+Inventory dọn chỉ tmp/cache mới dưới
+`gate-e-58585ec/rust-check-scratch` sau rà PID/FD. Giữ log
+repro, archive hosted, báo cáo test và cache đang dùng. Exit là
+repro trước sửa, fmt, workspace Clippy `-D warnings`, toàn bộ
+FFI unit chạy song song và hai lượt tập trung vào fixture vừa
+sửa. Ghi biên nhận cleanup, commit và trình pin hosted theo B7.
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Binary trước sửa trả exit 101, 6/18 đạt và 12 ca fail ở 16
+luồng. Log SHA-256
+`812bbead48c9c7f37872cfdb4f164657a3f735402809a9847d71f3662c9533e9`.
+Lượt local trước chạy một test thread nên chưa phát hiện cạnh
+tranh này. Fixture mới lấy mutex trước Python attach, sao chép
+`sys.modules` trước khi lọc, và trả lỗi assertion sau cleanup
+và nhả khóa. Giữ đường kiểm SDK thật và test mô phỏng SDK cũ.
+
+Exit local trên Rust 1.97.1 và Python 3.12.13 đạt fmt, Clippy
+workspace/all targets với `-D warnings`, 343/343 FFI ở 16
+luồng và hai lượt 18/18 với cùng 16 luồng. Full FFI 40,057
+giây, RSS cao nhất 1.051.760 KiB, đĩa tăng 52.662.272 byte.
+Cleanup đối chiếu 192 PID và 23 hash log/receipt, thu 12.288
+byte và 3 inode, giữ target A043. Biên nhận ở
+`.maturin/convergence-acceptance/gate-e-58585ec`. Sau duyệt
+pin successor, chạy Native trước và ghép Core cùng pin khi
+ba job qua bước Rust. Gate E giữ mở đến khi hai workflow đạt
+và đối chiếu xong artifact trên cùng SHA/tree.

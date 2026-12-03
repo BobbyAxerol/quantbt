@@ -1,4 +1,4 @@
-//! Authored cold-ingress PyO3 tests; NOT_EXECUTED in the source-only lane.
+//! Cold-ingress PyO3 tests for financial audit requests.
 //! Real SDK records/validators are loaded from source, never an account runtime.
 
 use super::{FinancialAuditPlanV1, lower, page_arguments, request_v2, validate_component};
@@ -11,7 +11,10 @@ use quantbt_engine::account::native_currency::FinancialAuditBudgetV1;
 use std::{
     ffi::CString,
     panic::{AssertUnwindSafe, catch_unwind, resume_unwind},
+    sync::Mutex,
 };
+
+static SDK_SOURCE_LOCK: Mutex<()> = Mutex::new(());
 
 const SDK_SOURCE: &str = r#"
 from contextlib import contextmanager
@@ -34,7 +37,7 @@ def sdk_source(source_root):
     root = Path(source_root).resolve()
     def owned(name):
         return name == 'quantbt' or name.startswith('quantbt.')
-    saved = {name: module for name, module in sys.modules.items() if owned(name)}
+    saved = {name: module for name, module in sys.modules.copy().items() if owned(name)}
     blocker = NoRuntime()
     bytecode = sys.dont_write_bytecode
     try:
@@ -118,8 +121,11 @@ def sdk_source(source_root):
 "#;
 
 fn with_sdk(test: impl for<'py> FnOnce(Python<'py>, &Bound<'py, PyDict>)) {
+    // Imports can release the GIL while the fixture owns the canonical SDK modules.
+    // Take the lock before attaching so a waiting test never holds the GIL.
+    let guard = SDK_SOURCE_LOCK.lock().unwrap();
     Python::initialize();
-    Python::attach(|py| {
+    let result = Python::attach(|py| {
         let source = CString::new(SDK_SOURCE).unwrap();
         let module = PyModule::from_code(
             py,
@@ -143,10 +149,12 @@ fn with_sdk(test: impl for<'py> FnOnce(Python<'py>, &Bound<'py, PyDict>)) {
         context
             .call_method1("__exit__", (py.None(), py.None(), py.None()))
             .unwrap();
-        if let Err(payload) = result {
-            resume_unwind(payload);
-        }
+        result
     });
+    drop(guard);
+    if let Err(payload) = result {
+        resume_unwind(payload);
+    }
 }
 
 fn eval<'py>(py: Python<'py>, scope: &Bound<'py, PyDict>, expression: &str) -> Bound<'py, PyAny> {
