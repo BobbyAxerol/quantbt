@@ -79177,3 +79177,35 @@ protection và từ chối envelope A195 thiếu capability protection.
 Đã giữ lỗi oracle, wheel và raw của C/D, dọn scratch sau kiểm
 host. Hai wheel và khôi phục khác tiến trình dùng SHA/tree kế.
 [Biên nhận A196D](../docs/upgrades/oma/convergence-a196d-native-protection-source.json)
+
+##### Exit installed A196D · Native protection và khôi phục khác tiến trình
+
+Trên runtime `e62e417`, tree `768b4e4`, build offline tạo sdist
+và hai core wheel trùng SHA-256. Cả hai cài cùng native ELF
+`b59383bb…`; kiểm 846 core member, nguồn import và RECORD.
+Direct và rebuilt đạt **479/479 mỗi vai trò**, gồm 458 ID source,
+tám ID chịu ảnh hưởng RI/APF/V6, bốn restore protection ở tiến
+trình khác, bốn restore plain GTC, bốn lần đọc packet A195 và
+một lần đọc packet RI A189. Roster source có sẵn bốn restore
+C1.3 và 20 ID protection. Các ID này tính một lần trong 479.
+
+Bốn packet protection trùng byte giữa hai vai trò. Mỗi policy
+giữ 0 fill kế thừa và 2 fill mới tại C3−1, hoặc 2 fill kế thừa
+và 0 fill mới tại C3+19. Parent mua 1 tại 95. Stop 92 sinh
+child đủ điều kiện bán 1 tại tick 91. Client đọc cash tại
+C3+20. Số dư quote và NAV cuối cùng đều 19.996. Đã giữ log,
+raw JUnit, packet, manifest và proof
+child. Cổng offline dùng một worker trong 220,66 giây.
+Dọn đúng staging build và hai site sau kiểm host, quan sát thu
+hồi 140.386.304 byte và 6.090 inode. Wheel, sdist, ELF và dữ
+liệu đã ghim vẫn khớp hash.
+
+Exit local đạt trong phạm vi native ActualFillBracket đã ghi.
+OMA và Endpoint/Q121 tiếp tục giữ COR-12 10/6/0, amend/cancel
+ngoài deadline của policy, risk và ambiguity theo §10.7. RI/data
+và các owner giữ quyền áp dụng theo sổ OMA-12. Gate E cần đối
+chiếu thay đổi từ mốc B7, review exact ứng viên và phê duyệt
+riêng SHA/tree sau khi các exit trong scope trước CI đạt.
+[Biên nhận hai wheel](../docs/upgrades/oma/convergence-a196d-native-protection-installed.json) ·
+[Sổ OMA-12](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
