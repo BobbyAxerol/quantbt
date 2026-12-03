@@ -81891,3 +81891,36 @@ khi chốt bảy phần E5. Cả 64 dòng V1.2 hiện mang
 29 signoff, RI-10 `PLAN_ONLY` và RI-F zero looks tiếp tục
 theo register. [Core run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945) ·
 [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+###### Gate E B8 · Fixture committed-dispatch U04 và forecast U07
+
+Sáu ca mutation U04 dùng fixture literal của cùng request
+`U04-cash-20`. Oracle phải đạt trên bản đúng, NAV 20 và
+vị thế -1 lot, rồi mới sửa quan sát hoặc bút toán. Năm ca
+giữ các thay đổi early, late, thiếu commit, trùng commit và
+thiếu opportunity. Ca còn lại giữ NAV cuối và cố ý sửa
+bút toán. Ca đọc đúng packet U04 lịch sử và ca kiểm chi phí
+recovery lịch sử giữ nguyên đường đọc archive.
+[Kiểm committed dispatch](../tests/tools/test_u04_u07_committed.py)
+
+Lượt đầu có 55 PASS và một FAIL ở ca dispatch của
+`recovery.init`. Checkout sạch để `RECOVERY` ở false vì
+chưa có hồ sơ cũ. Fixture nay bật đúng nhánh cần kiểm và
+xác nhận recovery nhận đúng module owner. Forecast U07
+dùng request successor tái dựng và xác thực từ input công
+khai, giữ census 137/3/2, budget và chính sách giữ đủ
+output. Các ca xác thực byte manifest, blob và wheel vẫn
+đọc artefact lịch sử. Q121 sở hữu cả hai nhóm, phần giao
+với OMA là clock và RI là kết quả ledger.
+[Kiểm forecast](../tests/tools/test_u07_single_pilot.py)
+
+Rerun với plugin roster V3 lane current trên CPython 3.12
+đạt **57/57** selector mục tiêu. Mỗi lượt một worker, 90
+giây, 1 GiB address space, 16 MiB đĩa và sàn 5 GiB/10.000
+inode. Giữ JUnit và fixture của cả hai lượt. Thu hồi
+167.936 byte và 44 inode mỗi lượt. Receipt SHA-256
+`1db9c46dca02d655c3bd5379f2bb4350f23b341a4a3d35176c72995ea4faa7e3`
+và
+`c17616439cdad1f064ae05317fec74d0f4ecc97feb82e6252d06c12c693fac3b`
+nằm trong `gate-e-c63a6ac`. Các fixture này chờ chạy lại
+trên commit kế tiếp sau lượt Core `47159535945`.

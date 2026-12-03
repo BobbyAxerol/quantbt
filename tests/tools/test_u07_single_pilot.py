@@ -155,8 +155,13 @@ def test_exact_artifact_identity_is_checked_without_extraction(field, tmp_path):
 
 
 def test_single_graph_forecast_retains_full_output_and_metadata():
+    from tools.q121_runtime import u07164
+
+    original, = (case for case in u07164.original_cases() if case.key == c.SELECTED[0])
+    case = u07164.successor(original)
+    envelope, _ = u07164.validate_successor(original, case)
     observed = []
-    report = forecast(c.cases(), owner=NS(SELECTED=c.SELECTED,
+    report = forecast({case.key: (case, envelope, None)}, owner=NS(SELECTED=c.SELECTED,
         resources=lambda **kwargs: observed.append(kwargs)))
     row, = report["cases"]
     assert (row["key"], row["padded_snapshot_estimate"], row["commands"], row["opportunities"]) == (

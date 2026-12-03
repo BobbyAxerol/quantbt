@@ -5,6 +5,7 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
+from tests.tools.u04_u07_literal import literal
 from tools.q121_runtime.pilot164 import successor as c
 from tools.q121_runtime.pilot164.committed_dispatch import CommittedFillBoundary
 from tools.q121_runtime.pilot164.oracle import audit, _need
@@ -75,9 +76,19 @@ def test_full_saved_u04_packet_passes_without_account_rerun():
     assert report["terminal_position_lots"]==-1 and report["nav"]=="20"
 
 
+@pytest.fixture
+def modeled_u04():
+    case, result = literal("U04-cash-20")
+    report = audit(case, result)
+    assert report["status"] == "PASS"
+    assert report["terminal_position_lots"] == -1 and report["nav"] == "20"
+    return case, result
+
+
 @pytest.mark.parametrize("mutation",["early","late","missing-commit","duplicate-commit","missing-opportunity"])
-def test_consistent_history_rewrites_do_not_hide_missing_or_early_commits(mutation):
-    case,result=saved();b=result.observation_history.buffers
+def test_consistent_history_rewrites_do_not_hide_missing_or_early_commits(mutation, modeled_u04):
+    case, result = modeled_u04
+    b = result.observation_history.buffers
     ids=b["identities"].reshape(-1,3)[:,0].tolist()
     opportunity=ids.index(402)
     # The committed row is joined by the position transition, not a pinned generated ID.
@@ -93,8 +104,9 @@ def test_consistent_history_rewrites_do_not_hide_missing_or_early_commits(mutati
     with pytest.raises(ValueError):audit(case,result)
 
 
-def test_correct_terminal_does_not_excuse_bad_fill_posting():
-    case,result=saved();result.native.posting_counts=result.native.posting_counts.copy()
+def test_correct_terminal_does_not_excuse_bad_fill_posting(modeled_u04):
+    case, result = modeled_u04
+    result.native.posting_counts = result.native.posting_counts.copy()
     result.native.posting_counts[-1]+=1
     with pytest.raises(ValueError):audit(case,result)
 
@@ -109,6 +121,7 @@ def test_recovery_keeps_spent_slot_failure_and_prior_cost():
 
 
 def test_recovery_init_dispatch_does_not_shadow_module_owner(monkeypatch):
+    monkeypatch.setattr(c, "RECOVERY", True)
     monkeypatch.setattr(recovery,"init",lambda owner:owner)
     assert c.init() is c
 
