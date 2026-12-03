@@ -79958,3 +79958,46 @@ venue. Review thực địa dùng bản xuất read-only theo môi trường,
 đúng account/product và có scope sử dụng.
 [Biên nhận installed A203](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
 [Sổ nghiệm thu OMA](../docs/upgrades/oma/oma-12-report.md#a203--repeated-maintenance-and-full-bar1m-acceptance-gate)
+
+##### A203R · Đối chiếu Nautilus trên artifact hội tụ và phạm vi trace OKX
+
+Goal là tận dụng comparator A194 để kiểm nhanh scope SRC-07/VAL-02
+và xác định đúng dữ liệu TS cần thu. Nền `a8bad6d`, tree
+`f69270657be0c64ba1a27a51f9c3b95a1308c579`. Handoff Q121 `95d4679`,
+RI `3000958` và OMA `26aaa56` đều là ancestor. OMA giữ comparator và
+scope mô phỏng, Q121 giữ fill/fee/cash audit, TS/venue giữ trace demo.
+Dùng lại chứng cứ Nautilus 1.230.0 ghim ở A194C. Chạy lại duy nhất
+phía QuantBT trên core direct và native ELF A203, cùng tape IOC
+hai phía và nguyên oracle. So toàn trace, cash native theo thời điểm
+kinh tế, số dư/vị thế cuối, kiểm auxiliary depth không bị khớp.
+Giữ divergence một phía ở A194B và phân biệt runtime của từng receipt.
+
+Một worker offline, tối đa 80 giây, 768 MiB RSS và 96 MiB scratch,
+dự phòng 5 GiB và 10.000 inode. Chỉ dọn site và temp/cache nằm trong
+`attempt-203r/scratch` sau kiểm PID/FD, giữ wheel, sdist, source,
+log, trace, hash và failure. Exit gồm khóa input/output, kết quả cash,
+cleanup, và yêu cầu tối thiểu cho TS chạy `demo` trên một instrument.
+Bằng chứng demo chỉ áp dụng cho profile đã quan sát. Canonical
+BAR1M funding, delayed liquidation, cross/hedge và production giữ
+các cổng riêng đã ghi. Hosted CI giữ nguyên Gate E chờ hai điều kiện.
+[Guide §2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#2-source-audit-và-tham-khảo-nautilustrader) ·
+[Nautilus A194](../docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json) ·
+[A194E cash](../docs/upgrades/oma/convergence-a194e-native-cash.json) ·
+[A203 installed](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+##### Exit A203R · Đối chiếu IOC và routing hồ sơ Demo
+
+Khóa đủ 43 file bằng chứng A194/A194E và bảy wheel archive.
+Nautilus 1.230.0 giữ receipt cố định. QuantBT chạy mới trên core
+direct và ELF A203. Trace A194D giữ nguyên, gồm hai fill tại 100,
+phí 0,018 USDT mỗi fill, NAV 999,964 và vị thế/reserve cuối bằng
+zero. Mười dòng cash audit trong JSON trùng byte với A194E, giữ
+hai delta `−0.018` USDT tại +10 và +30. Giữ divergence một phía
+đã ghi. Probe tối đa 208.900 KiB RSS, cleanup thu quan sát
+44.392.448 byte và 921 inode. Không rebuild, không chạy venue.
+Ghi gói ngắn cho TS ở report. Venue execution/demo chỉ chốt
+khi có trace thật theo môi trường. Publication, Full BAR1M và
+hosted CI vẫn giữ điều kiện đã duyệt.
+[Biên nhận A203R](../docs/upgrades/oma/convergence-a203r-nautilus-reference-rebind.json) ·
+[Gói gửi TS](../docs/upgrades/oma/oma-12-report.md#nội-dung-gửi-ts-nếu-thu-trace-demo)

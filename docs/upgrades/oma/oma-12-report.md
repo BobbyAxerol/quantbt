@@ -1855,3 +1855,54 @@ exits open until their exact evidence is recorded.
 [Guide §19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#195-v12--repo-compliance-public-contract-and-default-off-release-gate) ·
 [Owner ledger](../convergence-owner-evidence-join.json) ·
 [Dated public venue policy](venue_profile_specs/okx-binance-public-2026-12-01.json)
+
+### A203R · Nautilus rebind và gói trace OKX Demo cho TS
+
+A203R verified 43 retained evidence files and seven wheel archives from
+A194–A194E, then replayed the frozen two-sided IOC tape on the installed
+A203 direct wheel and native ELF. The original Nautilus 1.230.0 run
+supplies the reference. The fresh QuantBT run preserved the complete
+A194D trace and the ten-row native cash audit byte for byte in its
+serialized form. Both fills use 100 USDT, each fee is 0.018 USDT,
+terminal NAV is 999.964 USDT and the position and reserve return to zero.
+The one-sided-book divergence stays in the receipt. SRC-07/VAL-02 can
+reuse this result within that profile. Funding entitlement, liquidation
+policy and cross/hedge require their own account oracles and source binding.
+[Installed differential rebind](convergence-a203r-nautilus-reference-rebind.json) ·
+[Original Nautilus run](convergence-a194-nautilus-ioc-differential.json) ·
+[Nautilus matching contract](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/)
+
+#### Nội dung gửi TS nếu thu trace Demo
+
+Dùng **OKX Demo Trading do sàn vận hành**, một mã linear `SWAP` như
+`BTC-USDT-SWAP` nếu có trong Demo. Giữ cấu hình account/mode/leverage
+hiện có và ghi lại. Dùng demo REST với `x-simulated-trading: 1` và WS
+Demo private. Gói đầu chỉ gồm một phiên ngắn với khối lượng demo tối
+thiểu hợp lệ. [OKX Demo Trading](https://www.okx.com/docs-v5/en/#overview-demo-trading-services)
+
+1. Lưu một ca GTC `place → amend → cancel`, tách ACK yêu cầu khỏi
+   trạng thái amend/cancel có hiệu lực. Lưu một ca IOC có fill để đối
+   soát phí và số dư. Giữ partial, reject hoặc no-fill theo đúng những gì
+   xảy ra. Không cần cố tạo partial hay thanh lý để hoàn thành gói đầu.
+2. Reconnect một lần khi có working order. Lưu WS `orders` raw đã ẩn danh,
+   REST pending orders, fills, balances và positions ở đầu/cuối và quanh
+   reconnect. Tách exchange timestamp gốc, UTC client send/receive và
+   thứ tự message. Giữ ID order/client/request/trade được ánh xạ ổn định
+   để nối bản ghi WS và REST. OKX `orders` không gửi snapshot lệnh ngay
+   khi subscribe. WS `fills` riêng có giới hạn cấp tài khoản, nên dùng
+   `orders` và REST fills để đối soát gói đầu. [OKX orders và fills](https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-order-channel)
+3. Bàn giao bản xuất read-only và manifest có `environment=demo`, mã,
+   đơn vị tick/lot, currency, mode, thời gian UTC, scope được phép dùng
+   và SHA-256 từng file. Giữ giá, lượng, `execType`, fee/currency và
+   trạng thái raw. Nếu có funding bill trong phiên, lưu thêm bill, rate,
+   timestamp và vị thế tại mốc funding. Giữ BBO/depth và mark nếu phép
+   đối chiếu cần xét giá hoặc thanh khoản. Loại API key, chữ ký,
+   passphrase và header xác thực khỏi gói bàn giao.
+
+Exit khi đối chiếu lại được thứ tự order/fill, fee, số dư và trạng thái
+sau reconnect trong đúng profile Demo. Production chỉ dùng bản xuất
+read-only đã có quyền và đúng môi trường. Venue Demo bao phủ các hàng
+áp dụng của nhóm 2/3 theo trace, còn RFQ, special settlement, funding,
+margin tier và live giữ yêu cầu theo từng cơ chế đã ghi. Gate E tiếp tục
+chờ Full BAR1M và hồ sơ áp dụng trước khi trình nghiệm thu.
+[Sổ authority](#authority-and-release-claim-boundaries)
