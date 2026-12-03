@@ -82273,3 +82273,42 @@ Manifest SHA-256
 `534c2f84569a3623d9f618c7e7a5eca14270a315ea5835b56075831425db224f`.
 Q121 giữ custody archive. RI-12 đối chiếu cả sáu job và
 bảy hàng Step 58 trên pin hội tụ kế tiếp.
+
+###### Gate E B8 · 5903c73 đạt Native, archive và RI installed
+
+Pin CI là `5903c7391c3be5821f7f347239f4dfd01e128bc0`,
+tree `1c9c4090f48b209f22b2f3fce9fa9dd9d5755a76`.
+Đã fast-forward nhánh hội tụ rồi dispatch Core
+`47179648931` và Native `47179656669`. Giữ log HTTPS
+bị từ chối vì grant OAuth thiếu scope workflow. Lượt SSH
+trên remote đã cấu hình đạt và xác minh lại đúng ref.
+Archive verifier đạt **268/268**, SHA-256 receipt
+`53cb407c7289cadef86285cad9f809541a80bd233560ba42d8b7cc35ab718d00`.
+[Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47179648931) ·
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47179656669)
+
+Native đã đạt **3/3** trên đúng pin, đối chiếu lại các
+artifact CPython 3.11, 3.12 và 3.13. Riêng U09 current
+source đạt **14/14** với ELF đã ghim từ lượt tiền nhiệm,
+gồm SIGINT tại callback, một fill giữ nguyên và trạng
+thái `INCOMPLETE`. Kiểm source runtime không đổi giữa
+hai pin. Giữ trace child và JUnit. Đây là ca chuẩn bị
+trước khi nhận kết quả Core cùng pin.
+
+Artifact Native CPython 3.12 `15763011990` chạy
+**60/60** ca riêng biệt. V11-01 có năm ca reader và bốn
+ca native. Supplement 28, critical pairs 13, outcomes 8
+và CLI 2. Đã kiểm A207 với core của pin này và ELF A204
+lịch sử. Ba request thiếu capability bị chặn trước khi
+tạo session. Ca đối chứng giữ đúng hai fill. Chỉ mục
+`gate-e-5903c73/ri-e5-candidate-local-evidence-index.json`
+SHA-256
+`29f85e35b5cc8961a1f092fa49ddc22814c0c3405540a78d64e917466482ade7`.
+
+Các lượt chạy tuần tự một worker, 1 GiB, budget đĩa
+64 MiB U09, 128 MiB V11, 160 MiB supplement và 96 MiB
+A207, giữ 5 GiB/10.000 inode. Đã lưu JUnit, fixture,
+log, byte policy và artifact gốc. Bốn receipt cleanup
+ghi tổng thu 136.867.840 byte. Core tiếp tục chạy. RI-12
+chỉ ghi `PASS_SCOPED` cho bảy hàng Step 58 sau khi
+kiểm đủ sáu job cùng pin. Sổ phát hành vẫn mở theo owner.
