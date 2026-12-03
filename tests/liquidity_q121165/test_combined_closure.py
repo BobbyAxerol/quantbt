@@ -15,25 +15,35 @@ from tools.q121_runtime.limited165.wire_capture import CapturePlan, ClosedCaptur
 from tools.q121_runtime.limited165.wire_schema import Layout, fingerprint, measure
 
 
-@pytest.fixture(scope="session")
-def reviewed_source_root(tmp_path_factory):
-    """Materialize the registered source proof inputs from their immutable Git tree."""
-    # Baseline recorded in COMBINED_BOUND_QUALIFICATION_REPORT.md.
-    commit = "5ae5fdb6d8f6c8e87b385a07499fcf946fad9a41"
-    root = tmp_path_factory.mktemp("q121165-reviewed-combined-source")
-    pins = {
+def reviewed_combined_pins():
+    return {
         output.DESIGN: output.DESIGN_SHA256,
         **output.source_pins(),
         **counts.SOURCE_PINS,
         **literals.SOURCE_PINS,
         **closure.COMPONENT_PINS,
     }
-    for name, digest in sorted(pins.items()):
+
+
+def materialize_reviewed_source(root, commit, paths):
+    digests = {}
+    for name in sorted(paths):
         content = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=output.ROOT)
-        assert hashlib.sha256(content).hexdigest() == digest, name
+        digests[name] = hashlib.sha256(content).hexdigest()
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
+    return digests
+
+
+@pytest.fixture(scope="session")
+def reviewed_source_root(tmp_path_factory):
+    """Materialize the registered source proof inputs from their immutable Git tree."""
+    # Baseline recorded in COMBINED_BOUND_QUALIFICATION_REPORT.md.
+    commit = "5ae5fdb6d8f6c8e87b385a07499fcf946fad9a41"
+    root = tmp_path_factory.mktemp("q121165-reviewed-combined-source")
+    pins = reviewed_combined_pins()
+    assert materialize_reviewed_source(root, commit, pins) == pins
     return root
 
 

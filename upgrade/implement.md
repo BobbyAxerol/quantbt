@@ -80991,3 +80991,10 @@ Lượt xác minh sau kiểm lại đủ năm input đã ghim, 22 kết quả
 JUnit và 21 mục trong archive trước khi đóng cleanup theo
 phạm vi của lượt kiểm. Scratch đã hết. Lượt đầu dừng trước
 khi ghi chênh lệch byte nên không dùng số thu hồi của lượt đó.
+
+Night165 và combined source đạt **50/50** ca. Fixture dùng
+đúng 198 file Rust cùng manifest Nhật ký Night tại
+`a8d6238`, giữ 15 ID từng lỗi và điều kiện source, request,
+getter, header và giới hạn packet. Source hội tụ vẫn từ
+chối chứng chỉ reason closure cũ. Archive giữ 592 mục
+fixture, cleanup thu 7.069.696 byte và 709 inode.
