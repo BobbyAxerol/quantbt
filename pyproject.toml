@@ -81,6 +81,7 @@ Documentation = "https://github.com/BobbyAxerol/quantbt/tree/main/docs"
 Changelog = "https://github.com/BobbyAxerol/quantbt/blob/main/CHANGELOG.md"
 
 [dependency-groups]
+apf-parquet-tests = ["pyarrow==25.0.0"]
 dev = [
     "pytest>=9.1,<10.0",
     "pytest-cov>=7.0,<8.0",

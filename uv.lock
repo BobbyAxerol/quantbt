@@ -1561,6 +1561,9 @@ viz = [
 ]
 
 [package.dev-dependencies]
+apf-parquet-tests = [
+    { name = "pyarrow" },
+]
 dev = [
     { name = "build" },
     { name = "hypothesis" },
@@ -1597,6 +1600,7 @@ requires-dist = [
 provides-extras = ["optimization", "reports", "viz", "validation", "native", "all"]
 
 [package.metadata.requires-dev]
+apf-parquet-tests = [{ name = "pyarrow", specifier = "==25.0.0" }]
 dev = [
     { name = "build", specifier = ">=1.3,<2.0" },
     { name = "hypothesis", specifier = ">=6.148,<7.0" },

@@ -80651,3 +80651,10 @@ hồi cùng bar còn theo fixture V3 lịch sử. Giữ JUnit và hash
 trong `recovery-clock-cleanup-verified.json`. Không phát sinh
 thư mục pytest riêng trong bốn nhóm; site A206 tiếp tục phục
 vụ các lượt test Core hẹp.
+
+Core APF Parquet cần PyArrow khi kiểm ghi và đọc lại bảng.
+Gắn `pyarrow==25.0.0` đã có trong lock vào nhóm dependency
+chỉ Core CI chọn. Metadata phát hành, dependency runtime và
+các cấu hình workflow khác giữ nguyên. `uv lock --check`
+offline đạt với 102 gói. Exit hosted của ca Parquet còn chờ
+workflow trên successor.

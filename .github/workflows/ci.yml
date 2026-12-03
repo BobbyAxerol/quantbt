@@ -62,10 +62,10 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        # The shared suite exercises Optuna, reporting, and plotting APIs.
+        # The shared suite exercises Optuna, reporting, plotting, and APF Parquet.
         # Keep the heavyweight optional Nautilus validation extra out of this
         # matrix; it has its own gate and creates avoidable RSS pressure.
-        run: uv sync --locked --extra optimization --extra reports --extra viz --dev
+        run: uv sync --locked --extra optimization --extra reports --extra viz --dev --group apf-parquet-tests
 
       - name: P3 source, registry, and public API gates
         if: matrix.python-version == '3.12'
