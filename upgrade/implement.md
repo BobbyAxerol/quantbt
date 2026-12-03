@@ -79815,3 +79815,57 @@ ghim, thu run/matrix và biên nhận. Release giữ gate riêng.
 [Biên nhận A201 installed](../docs/upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#a201--active-derivative-maintenance-on-the-bar1m-agenda) ·
 [Gate E và B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+##### A202 · Đối chiếu issue GitHub và chuẩn bị PR hội tụ
+
+Goal là ghép đúng issue công khai đang mở với clause, source, oracle và
+artifact của ba upgrade. Nền A201 `6a35bf9e12411a026eaa17cc654252dfef9f6651`,
+tree `5064ce8b22f644e22af21b245d0be5f998108fc9`. GitHub
+`BobbyAxerol/quantbt` có 5 issue #68–#72, 0 PR mở, default
+`main`, đích PR kỹ thuật `dev` theo template. Q121 sở hữu
+funding, spot debt và package, OMA sở hữu policy và risk scenario,
+RI/APF sở hữu readback và diagnostics. #30/#41 giữ làm hồi quy.
+Không đọc fixture Original ngoài repo.
+
+Exit là đối chiếu metadata live với snapshot W04, chạy lại roster
+W04 cùng oracle daily và rate zero của #68, hai ca atomic mô phỏng
+đối chứng #70, hai path V4 đối chứng #71B và hai oracle covariance
+#72 trên hai core A201 với ELF A201,
+ghi issue nào đủ điều kiện đề xuất đóng sau CI và phần còn thiếu
+của từng issue, chuẩn bị body PR, và pin Gate E. Giữ provenance của
+A166 và A201 theo từng artifact. Dùng duy nhất một worker offline.
+Mỗi site dùng tối đa 128 MiB scratch, 768 MiB RSS và 90 giây, tổng
+180 giây hai vai trò và tối đa 16 MiB retained. Sàn 5 GiB và
+10.000 inode. Inventory chỉ gồm site, tmp và cache trong lane A202.
+Giữ capture chronology của từng role, JUnit, wheel/sdist, log và hash.
+Kiểm PID/FD trước cleanup.
+[Scope issue §2](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-02) ·
+[Register W04](../docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+A202D bổ sung đúng hai ca D1 qua `QuantBTEndpoint.arbitrage`
+trên native_vectorized và native_event Python. Dùng lại fixture
+lệnh, vốn và carry W04, ghim actual exposure và ba kỳ funding mỗi
+ngày. Phần này bổ sung oracle daily của public portfolio đã có.
+Cài lại đúng hai core A201 và ELF A201, cùng budget và cleanup.
+
+##### Exit A202/A202D · PR draft và điều kiện đóng issue
+
+Metadata GitHub ngày 03-12-2026 UTC xác nhận #68–#72 mở, #30/#41
+đóng, không có PR mở và ref hội tụ chưa có trên GitHub. #68 khác
+raw export đúng một LF cuối, nội dung khớp. Hai workflow còn active.
+Hai core A201 cùng ELF đạt 117/117 ở A202 và 2/2 ở A202D mỗi
+vai trò. Hai ca D1 qua public arbitrage giữ funding 6 và equity
+1.006. Cleanup bốn site thu quan sát 177.451.008 byte, 3.678 inode.
+
+Trình #68 đóng sau CI và merge vào default branch. #69 còn dual
+spot margin trong cùng package. #70 cần quyết định thay thế spec
+legacy và scope atomic. #71 giữ hai clause Original/legacy.
+#72 chờ owner chốt phạm vi APF Diagnostics hoặc optimizer. PR
+hội tụ đi vào `dev` và tham chiếu cả năm. Các closing keyword
+đủ điều kiện để ở release PR vào `main`. Tạo PR vào dev cũng
+kích workflow pull_request theo filter. Trình một gói Gate E
+exact trên HEAD mới trước các thao tác remote. Chứng nhận
+release, push, dispatch và trạng thái issue chưa thay đổi.
+[PR draft và trạng thái ba upgrade](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Biên nhận A202/A202D](../docs/upgrades/convergence-a202-github-issue-pr-readback.json)

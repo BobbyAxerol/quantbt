@@ -45,8 +45,8 @@ def _portfolio(index, targets, rates, *, symbol="RENAMED-PERP", backend="native_
     ).result
 
 
-def _funding_package(backend, rates, *, use_funding=True):
-    index = pd.date_range("2024-01-01", periods=4, freq="8h", tz="UTC")
+def _funding_package(backend, rates, *, use_funding=True, frequency="8h"):
+    index = pd.date_range("2024-01-01", periods=4, freq=frequency, tz="UTC")
     spec = FundingArbitrageSpec(
         arb_id="Q12105_PUBLIC_BINDING",
         legs=(ArbitrageLeg("REFERENCE", 1.0, role="primary"),
@@ -88,6 +88,14 @@ def test_public_issue68_package_binds_enabled_only_and_preserves_explicit_zero(b
     np.testing.assert_allclose(result.equity, [1000, 1000, 1000 + 100 * rate, 1000 + 200 * rate])
     carry = result.metadata["carry_report"]
     np.testing.assert_array_equal(carry.loc[carry["symbol"] == "REFERENCE", "funding_cost"], 0.0)
+
+
+@pytest.mark.parametrize("backend", ["native_vectorized", "native_event"])
+def test_public_issue68_daily_package_preserves_all_carried_settlements(backend):
+    result = _funding_package(backend, {"CARRY-RENAMED": 0.01}, frequency="D")
+    np.testing.assert_allclose(result.positions.iloc[1], [1, -1])
+    np.testing.assert_allclose(result.funding, [0, 0, -3, -3])
+    np.testing.assert_allclose(result.equity, [1000, 1000, 1003, 1006])
 
 
 @pytest.mark.parametrize("backend", ["native_vectorized", "native_event"])
