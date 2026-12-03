@@ -347,6 +347,42 @@ pub enum OrderActionV1 {
         step: ModeledBarPathSuffixStepV1,
         failed: bool,
     },
+    ModeledBarProtectionAgendaV1 {
+        symbol: u32,
+        steps: Vec<(ModeledBarCursorV1, ModeledBarPathSuffixStepV1)>,
+        failed: bool,
+    },
+    ModeledBarProtectionVisitV1 {
+        symbol: u32,
+        agenda: u64,
+        next: u32,
+        cursor: ModeledBarCursorV1,
+        action: ModeledBarProtectionActionV1,
+        failed: bool,
+    },
+}
+
+#[derive(
+    Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Serialize, serde::Deserialize,
+)]
+pub struct ModeledBarCursorV1 {
+    pub segment: u8,
+    pub distance_ticks: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum ModeledBarProtectionActionV1 {
+    Plain(ModeledBarPathSuffixStepV1),
+    Observe {
+        price_ticks: i64,
+    },
+    Command(OrderCommandV1),
+    Continue,
+    ChildTouch {
+        order_id: u64,
+        price_ticks: i64,
+        birth: Option<u64>,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -573,6 +609,8 @@ impl OrderActionV1 {
             | Self::LiquidityMatch { .. }
             | Self::ModeledBarPathFailedV1 { .. }
             | Self::ModeledBarPathSuffixStepV1 { .. }
+            | Self::ModeledBarProtectionAgendaV1 { .. }
+            | Self::ModeledBarProtectionVisitV1 { .. }
             | Self::LiquidityPrint { .. }
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)

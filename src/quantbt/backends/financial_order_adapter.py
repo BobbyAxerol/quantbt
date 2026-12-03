@@ -6,6 +6,7 @@ import functools
 from typing import Any
 
 from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
+from ..core.order_contingent import validate_modeled_bar_path_protection_feedback
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionCommand
 from .financial_replay_adapter import adapt_native_financial_result
 from ._financial_callback import dispatch_callback
@@ -171,6 +172,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     component = financial_component(request)
     if component.order_bundle is None:
         raise TypeError("native financial orders require FinancialReplayRequest with order_bundle")
+    validate_modeled_bar_path_protection_feedback(component.order_bundle, feedback_policy)
     if component.retention != report_level:
         raise ValueError("financial_request.retention must match endpoint profile")
     if input_mode not in {"strategy", "orders"}:

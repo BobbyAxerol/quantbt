@@ -141,6 +141,8 @@ pub(super) fn prepare_carry_inputs_v1(
                     | OrderActionV1::BarLiquidityFeedbackV2 { .. }
                     | OrderActionV1::ModeledBarPathFailedV1 { .. }
                     | OrderActionV1::ModeledBarPathSuffixStepV1 { .. }
+                    | OrderActionV1::ModeledBarProtectionAgendaV1 { .. }
+                    | OrderActionV1::ModeledBarProtectionVisitV1 { .. }
             )
         ) {
             return Err(FinancialErrorV1::InvalidInput(

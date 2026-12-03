@@ -2,6 +2,8 @@
 from dataclasses import fields, is_dataclass
 import hashlib
 
+from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
+from ..contracts.numeric import RoundingMode
 from ._financial_wfo_evidence import fail
 
 
@@ -47,6 +49,9 @@ def request_identity(request):
             part(b"f", value.hex())
         elif kind is str:
             part(b"s", value)
+        elif kind is RoundingMode:
+            part(b"e", kind.__module__ + "." + kind.__qualname__)
+            part(b"s", value.value)
         elif kind is tuple or is_dataclass(value) and not isinstance(value, type):
             identity = id(value)
             if identity in active:
@@ -58,7 +63,8 @@ def request_identity(request):
                     for item in value:
                         walk(item)
                 else:
-                    if (not kind.__module__.startswith("quantbt.core.")
+                    if ((not kind.__module__.startswith("quantbt.core.")
+                         and kind not in (LevelSpecV1, QuantitySpecV1))
                             or not kind.__dataclass_params__.frozen):
                         fail("request_identity", "unsupported financial request record")
                     layout = layouts.get(kind)

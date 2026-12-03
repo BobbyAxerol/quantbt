@@ -79107,3 +79107,47 @@ A194E đối chiếu net cash theo clock và số dư cuối qua hai engine.
 Giữ các điều kiện venue thực, scope rộng và release theo sổ
 OMA-12. Các biên nhận A158 giữ checkout lịch sử `6d3296f`.
 [Sổ OMA-12](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
+
+##### A196 · Native ActualFillBracket trên đường giá suffix
+
+Nền A195 `cf8015e`, theo §10.7.1–10.7.4. Dùng một
+`ActualFillBracket` native cash-spot, parent long GTC lots, một TP
+theo tỷ lệ, stop-limit, `last`, fill-OCO và activation first/full.
+Phạm vi cần capability `modeled_bar_path_protection_v1` cùng policy
+`equal_thirds_v1`; schema GTC thường và mặc định BAR1M giữ hiện hành.
+
+Matcher/Q121 sắp từng cursor trên đường giá, trao đổi báo cáo fill
+đã commit với owner bracket hiện có. Bỏ qua giá cache trước
+activation. Command con chỉ được xét ở tick sau trigger và dùng
+cùng cap, số dư và sổ native. Checkpoint giữ agenda, cursor,
+command con, report và operation. Client nhận ACK, fill, cash và
+terminal theo publication của nguồn. Từ chối profile ngoài phạm
+vi qua typed plan trước owner.
+
+Exit kiểm cùng OHLC/OLHC có H110, L94 và buy95, TP105 chỉ khớp
+trên OLHC tại 106. Với L90, stop92 tạo sell khớp từ 91. Kiểm
+cap 0/1/2, full-fill 1/2 chưa sinh child, và hai feedback policy.
+Tech debt kế tiếp là literal COR-12 10/6/0, amend/cancel ngoài
+policy, native risk, profile và authority rộng. Native build một
+worker, trần 300 giây, 2 GiB RSS và tổng 224 MiB scratch tăng
+mới, 24 MiB evidence. Source Python dùng 64 MiB scratch, 180
+giây. Giữ 5 GiB và 10.000 inode, rehash wheel, output và raw
+logs trước cleanup. Chỉ dọn temp/cache/site thuộc lượt.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1)
+
+A196B đạt 1.066 ca Rust và 453 ca Python source trên ELF mới,
+gồm 15 ID protection. Tick 92 tạo stop-limit, tick 91 mới cho
+child khớp. Với cùng H110/L94, OHLC giữ vị thế sau buy95,
+OLHC ghi sell106. Lệnh đã chờ giữ ưu tiên nếu child mới cùng
+chạm tick 106. FullFill 1/2 chưa kích hoạt. Trace child nối
+report basis của parent, trigger, command event, revision và
+spot operation. Cold ở C3−1 và C3+19 giữ lần lượt 0/2 và 2/0
+fill kế thừa/mới; client nhận cash ở C3+20. Deadline của policy
+phải sau close cuối để không giành thứ tự với path còn hợp lệ.
+
+A196 lượt đầu giữ tám lỗi fixture thay component mà dùng lại
+handshake cũ. Đã dựng lại envelope và băm exact các record
+contingent cùng rounding mode trong plan. Bốn lượt cleanup giữ
+wheel, log, source overlay và raw XML. Exit installed và budget
+cho hậu duệ expiry trong cửa sổ publication tiếp tục lượt kế.
+[Biên nhận A196B](../docs/upgrades/oma/convergence-a196b-native-protection-source.json)

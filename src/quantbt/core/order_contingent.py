@@ -9,9 +9,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
+from ..contracts._shared import ContractError
 from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
 from ..contracts.numeric import RoundingMode
-from .order_execution import _I64_MAX, _I64_MIN, _choice, _integer, _tuple
+from .order_execution import (FEEDBACK_POLICIES, OrderExecutionCommand, OrderExecutionInstrument,
+                              _I64_MAX, _I64_MIN, _choice, _integer, _tuple)
 
 __all__ = ["FillProfitTarget", "ActualFillBracket", "CAPABILITY", "required_capabilities"]
 
@@ -91,3 +93,53 @@ def required_capabilities(request) -> tuple[str, ...]:
             if task.policy.stop_expires_at is not None:
                 required.add("order_protective_expiry_v1")
     return tuple(sorted(required))
+
+
+def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at):
+    """Admit the declared native cash-spot protection shape before session setup."""
+    from ._order_algorithm_compatibility import validate_algorithm_combinations
+    from .order_algorithms import ExecutionAlgorithmBundle, ExecutionAlgorithmTask
+
+    field = "financial.order_bundle.algorithm_bundle"
+    code = "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION"
+    bundle = orders.algorithm_bundle
+    if (type(bundle) is not ExecutionAlgorithmBundle or type(bundle.tasks) is not tuple
+            or len(bundle.tasks) != 1 or type(bundle.observations) is not tuple or bundle.observations):
+        raise ContractError(code, field, "expected one ordinary native task with no external trigger observations")
+    task = bundle.tasks[0]
+    if type(task) is not ExecutionAlgorithmTask or type(task.policy) is not ActualFillBracket or task.locus != "native":
+        raise ContractError(code, field, "expected a native ActualFillBracket task")
+    policy = task.policy
+    if (policy.activation not in ("first_fill", "full_fill") or policy.source != "last" or policy.oco != "fill"
+            or type(policy.stop_limit) is not LevelSpecV1 or policy.stop_expires_at is not None
+            or type(policy.take_profits) is not tuple or len(policy.take_profits) != 1
+            or type(policy.take_profits[0]) is not FillProfitTarget
+            or type(policy.take_profits[0].quantity) is not QuantitySpecV1
+            or policy.take_profits[0].quantity.kind != "share"):
+        raise ContractError(code, field, "expected last-price first/full-fill protection with fill OCO, "
+                            "a stop-limit and one share-based profit target")
+    if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
+            or len(orders.instruments) != 1 or type(orders.instruments[0]) is not OrderExecutionInstrument
+            or orders.instruments[0].kind != "spot"):
+        raise ContractError(code, field, "protection requires one cash-spot account and instrument")
+    template = task.template
+    if (type(template) is not OrderExecutionCommand or template.account != accounts[0]
+            or template.symbol != orders.instruments[0].symbol or template.side != 1 or template.action != "place"
+            or template.style != "limit" or template.tif != "gtc" or template.demand_unit != "lots"
+            or template.reduce_only or template.post_only):
+        raise ContractError(code, field, "expected a plain long GTC limit entry in lots on the bound account and symbol")
+    if task.starts_at < orders.started_at or task.deadline_at <= execution_end_at:
+        raise ContractError(code, field, "the native task must start within the order lifetime and expire after the execution end")
+    if orders.fee_profiles or orders.definition_events:
+        raise ContractError(code, field, "protection requires static fees and a fixed instrument grid")
+    validate_algorithm_combinations(orders)
+
+
+def validate_modeled_bar_path_protection_feedback(orders, feedback_policy):
+    from .liquidity_execution import ModeledBarPathSuffixProfileV1
+
+    if (orders is not None and orders.algorithm_bundle is not None and orders.liquidity_bundle is not None
+            and type(orders.liquidity_bundle.profile) is ModeledBarPathSuffixProfileV1
+            and (type(feedback_policy) is not str or feedback_policy not in FEEDBACK_POLICIES)):
+        raise ContractError("BAR1M_FEEDBACK_POLICY", "feedback_policy",
+                            "native protection requires explicit sequential or sealed feedback")

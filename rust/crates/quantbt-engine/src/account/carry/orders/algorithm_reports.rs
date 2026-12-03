@@ -34,7 +34,11 @@ impl OrderExecutionStateV1 {
                 {
                     next.observe_external_cancel(&submitted.command)?;
                 }
-                next.on_report(report)?;
+                if self.modeled_path_protection_enabled() {
+                    next.on_modeled_path_report(report)?;
+                } else {
+                    next.on_report(report)?;
+                }
             }
             if market || next != *state {
                 updates.push((id, next));
@@ -100,7 +104,7 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            if order.liquidity.is_some() {
+            if order.liquidity.is_some() && !self.modeled_bar_path_enabled() {
                 planned.push((ActorV1::Exchange, ClockPhaseV1::Execution, frontier.ts.0));
             }
             if let Some(native) = order
@@ -135,11 +139,13 @@ impl CarrySessionV1 {
                 }
             }
         }
-        planned.extend(
-            updates
-                .iter()
-                .map(|_| (ActorV1::Native, ClockPhaseV1::Decision, frontier.ts.0)),
-        );
+        if !order.modeled_path_protection_enabled() {
+            planned.extend(
+                updates
+                    .iter()
+                    .map(|_| (ActorV1::Native, ClockPhaseV1::Decision, frontier.ts.0)),
+            );
+        }
         for (actor, phase, at) in planned {
             let id = *next_event;
             *next_event = id

@@ -59,7 +59,8 @@ from .financial_imported_order_receipts import COMPLETED_CORRECTION_CAPABILITY a
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
 from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
-                               required_capabilities as contingent_capabilities)
+                               required_capabilities as contingent_capabilities,
+                               validate_modeled_bar_path_protection)
 from .order_recorded_algorithms import (CAPABILITY as _RECORDED_ALGORITHM_CAPABILITY,
                                       RecordedAlgorithmOrderBundleV2,
                                       required_capabilities as recorded_algorithm_capabilities)
@@ -98,6 +99,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -302,7 +304,15 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(capability)
         if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1:
             required.add(liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY)
-        required.update(liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle))
+        modeled_path_caps = liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)
+        required.update(modeled_path_caps)
+        if modeled_path_caps and orders.algorithm_bundle is not None:
+            if liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
+                raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
+                                    "native protection requires the explicit modeled path suffix")
+            validate_modeled_bar_path_protection(orders, financial.accounts,
+                                                execution_end_at=orders.liquidity_bundle.profile.execution_end_at)
+            required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)
         if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
             _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
                   prefix + "package_bundle.parent_controls")
@@ -482,6 +492,15 @@ class FinancialExecutionRequestV1:
         return cls(financial=value["financial"], handshake=handshake)
 
 
+def _guard_untyped_modeled_bar_path_protection(value: object) -> None:
+    if isinstance(value, FinancialReplayRequest):
+        orders = value.order_bundle
+        if (orders is not None and orders.algorithm_bundle is not None
+                and liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)):
+            raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
+                                "modeled BAR path protection requires a typed financial envelope")
+
+
 def financial_component(value: object) -> FinancialReplayRequest:
     """Unwrap a checked envelope, preserving the legacy component-direct path."""
     if type(value) is dict:
@@ -490,5 +509,6 @@ def financial_component(value: object) -> FinancialReplayRequest:
         value.validate()
         return value.financial
     if isinstance(value, FinancialReplayRequest):
+        _guard_untyped_modeled_bar_path_protection(value)
         return value
     raise _error("financial_request", "expected a strict envelope dict, FinancialExecutionRequestV1 or FinancialReplayRequest")

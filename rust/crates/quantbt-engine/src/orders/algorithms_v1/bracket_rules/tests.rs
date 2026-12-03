@@ -110,6 +110,72 @@ fn notice(
     }
 }
 
+#[test]
+fn modeled_bracket_uses_only_a_later_visit_even_at_the_same_price_and_close() {
+    let mut bracket = state(1, ProtectionActivationV1::FullFill);
+    let close = 10;
+    bracket
+        .on_observation(TriggerSourceV1::Last, 105, close)
+        .unwrap();
+    bracket.on_modeled_path_price(105, close).unwrap();
+    let partial = notice(
+        &bracket,
+        0,
+        1,
+        [5, 5, 0, 5],
+        Some(95),
+        close,
+        OrderReportKindV1::Filled,
+    );
+    bracket.on_modeled_path_report(&partial).unwrap();
+    assert!(!bracket.output().protection_activated);
+    assert!(
+        bracket
+            .modeled_path_trigger_levels(close)
+            .unwrap()
+            .is_empty()
+    );
+    assert!(bracket.decide(close, &[], 1).unwrap().commands.is_empty());
+
+    let complete = notice(
+        &bracket,
+        0,
+        2,
+        [10, 0, 0, 5],
+        Some(95),
+        close,
+        OrderReportKindV1::Filled,
+    );
+    bracket.on_modeled_path_report(&complete).unwrap();
+    assert!(bracket.output().protection_activated);
+    assert!(!bracket.output().profit_triggered[0]);
+    assert!(bracket.decide(close, &[], 1).unwrap().commands.is_empty());
+    let first_target = AlgorithmChildRoleV1::TakeProfit { target: 0 };
+    let levels = bracket.modeled_path_trigger_levels(close).unwrap();
+    assert!(levels.contains(&(AlgorithmChildRoleV1::Stop, 85)));
+    assert!(levels.contains(&(first_target, 105)));
+
+    bracket.on_modeled_path_price(105, close).unwrap();
+    assert!(bracket.output().profit_triggered[0]);
+    assert!(
+        !bracket
+            .modeled_path_trigger_levels(close)
+            .unwrap()
+            .contains(&(first_target, 105))
+    );
+    let decision = bracket.decide(close, &[], 1).unwrap();
+    let [command] = decision.commands.as_slice() else {
+        panic!("expected one eligible reduce-only child");
+    };
+    let OrderCommandKindV1::Place(place) = &command.kind else {
+        panic!("expected protective place");
+    };
+    assert_eq!(place.side, -1);
+    assert!(place.reduce_only);
+    assert_eq!(place.demand, OrderDemandV1::Lots(2));
+    assert_eq!(place.style, OrderStyleV1::Limit { price_ticks: 105 });
+}
+
 fn fill(
     state: &mut AlgorithmStateV1,
     child: usize,

@@ -10,6 +10,28 @@ pub(super) struct SubmissionActor {
     pub(super) local: bool,
 }
 
+#[derive(Clone, Copy)]
+pub(super) struct ModeledProtectionCommandPhase {
+    pub(super) symbol: u32,
+    pub(super) agenda: u64,
+    pub(super) next: u32,
+    pub(super) cursor: ModeledBarCursorV1,
+    pub(super) times: EventTimesV1,
+}
+
+impl ModeledProtectionCommandPhase {
+    pub(super) fn visit(self, action: ModeledBarProtectionActionV1) -> OrderActionV1 {
+        OrderActionV1::ModeledBarProtectionVisitV1 {
+            symbol: self.symbol,
+            agenda: self.agenda,
+            next: self.next,
+            cursor: self.cursor,
+            action,
+            failed: false,
+        }
+    }
+}
+
 impl CarrySessionV1 {
     /// Stage all event metadata in the existing clock once. Event IDs occupy a
     /// reserved namespace, so future external IDs cannot perturb earlier IDs.
@@ -181,8 +203,49 @@ impl CarrySessionV1 {
         extra: Vec<(OrderActionV1, EventTimesV1)>,
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
+        self.stage_order_step(cause, commands, at, actor, extra, work_origin, None)
+    }
+
+    pub(super) fn stage_modeled_protection_commands(
+        &mut self,
+        cause: u64,
+        commands: &[OrderCommandV1],
+        phase: ModeledProtectionCommandPhase,
+    ) -> FinancialResult<()> {
+        self.stage_order_step(
+            cause,
+            commands,
+            phase.times.available.0,
+            // The source-close dispatcher is the exchange actor. The
+            // co-located native policy has been reconciled within its visit.
+            SubmissionActor {
+                by: ActorV1::Exchange,
+                local: true,
+            },
+            vec![(
+                phase.visit(ModeledBarProtectionActionV1::Continue),
+                phase.times,
+            )],
+            CommandWorkOriginV1::Algorithm,
+            Some(phase),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn stage_order_step(
+        &mut self,
+        cause: u64,
+        commands: &[OrderCommandV1],
+        at: i64,
+        actor: SubmissionActor,
+        extra: Vec<(OrderActionV1, EventTimesV1)>,
+        work_origin: CommandWorkOriginV1,
+        modeled: Option<ModeledProtectionCommandPhase>,
+    ) -> FinancialResult<()> {
         let SubmissionActor { by, local } = actor;
-        self.guard_modeled_path_commands(commands)?;
+        if modeled.is_none() {
+            self.guard_modeled_path_commands(commands)?;
+        }
         if !self.imported_working_orders().is_some_and(|book| {
             book.pending_submissions()
                 .any(|event| event.event_id == cause)
@@ -207,6 +270,13 @@ impl CarrySessionV1 {
             order.prepare_submissions_with_campaign_slots(commands, at, campaign_slots)?;
         let mut actions = Vec::with_capacity(prepared.commands().len());
         for row in prepared.commands() {
+            if let Some(phase) = modeled {
+                actions.push((
+                    phase.visit(ModeledBarProtectionActionV1::Command(row.command.clone())),
+                    phase.times,
+                ));
+                continue;
+            }
             // Declared responses own the venue answer clock for named commands.
             // Local validation happens now; acceptance is still deferred.
             let declared = order.business_plan.as_ref().is_some_and(|plan| {

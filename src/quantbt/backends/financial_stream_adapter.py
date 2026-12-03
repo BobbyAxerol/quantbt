@@ -13,6 +13,7 @@ from ..core.financial_stream_binding import prepare_financial_stream_before,comp
 from ..core.financial_stream_action import validate_stream_action_plan
 from ..core.financial_action import bind_stream_action
 from ..core.financial_outcome_pages import _encode
+from ..core.order_contingent import validate_modeled_bar_path_protection_feedback
 from .financial_order_adapter import require_feedback_delivery
 from .financial_replay_adapter import _adapt_native_financial_context
 
@@ -121,10 +122,11 @@ class NativeFinancialStreamSessionV2:
         self._action_import_identity=import_identity
         before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan,
             action_import_identity=import_identity)
-        module=native_financial_module(request);require_stream_support(module)
         component,_=_component(request)
-        _require_business_frontier(component, module)
         orders=component.order_bundle
+        validate_modeled_bar_path_protection_feedback(orders,feedback_policy)
+        module=native_financial_module(request);require_stream_support(module)
+        _require_business_frontier(component, module)
         if feedback_policy is not None and orders is None:
             raise ValueError("feedback_policy requires native-currency strategy callbacks")
         require_feedback_delivery(module.NativeFeedbackSessionCore,feedback_policy)

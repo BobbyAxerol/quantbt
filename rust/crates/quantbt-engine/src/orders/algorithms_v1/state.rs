@@ -115,6 +115,10 @@ pub struct AlgorithmStateV1 {
 }
 
 impl AlgorithmStateV1 {
+    pub(crate) fn modeled_path_activation_report_id(&self) -> Option<u64> {
+        self.fill_bracket.as_ref()?.activation_first_report_id()
+    }
+
     pub fn new(spec: AlgorithmSpecV1) -> FinancialResult<Self> {
         validate(&spec)?;
         let target = count(spec.template.demand);
@@ -286,6 +290,21 @@ impl AlgorithmStateV1 {
     }
 
     pub fn on_report(&mut self, report: &OrderReportV1) -> FinancialResult<()> {
+        self.on_report_with_cached_price(report, true)
+    }
+
+    /// Reconcile native state without reusing a price from before eligibility.
+    /// The modeled path owner delivers the next eligible price separately.
+    pub(crate) fn on_modeled_path_report(&mut self, report: &OrderReportV1) -> FinancialResult<()> {
+        self.require_modeled_path_protection()?;
+        self.on_report_with_cached_price(report, false)
+    }
+
+    fn on_report_with_cached_price(
+        &mut self,
+        report: &OrderReportV1,
+        evaluate_cached_price: bool,
+    ) -> FinancialResult<()> {
         if let Some(old) = self.reports.get(&report.report_id) {
             return if old == report {
                 Ok(())
@@ -294,7 +313,7 @@ impl AlgorithmStateV1 {
             };
         }
         let mut staged = self.clone();
-        staged.apply_report(report)?;
+        staged.apply_report(report, evaluate_cached_price)?;
         staged.refresh_projection()?;
         *self = staged;
         Ok(())

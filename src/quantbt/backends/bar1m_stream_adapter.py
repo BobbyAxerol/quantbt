@@ -10,7 +10,8 @@ from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY,
+    LiquidityExecutionBundle,
     ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
@@ -106,6 +107,12 @@ def _validate_plan(prepared):
             or orders is None or type(orders.liquidity_bundle) is not LiquidityExecutionBundle
             or orders.liquidity_bundle.profile.fidelity != expected_fidelity):
         raise ValueError("BAR1M continuation plan identity mismatch")
+    protection = provenance.get("native_protection")
+    if orders.algorithm_bundle is not None or protection is not None:
+        if (expected_fidelity != MODELED_BAR_PATH_SUFFIX_CAPABILITY or orders.algorithm_bundle is None
+                or protection != MODELED_BAR_PATH_PROTECTION_CAPABILITY
+                or protection not in prepared.request.handshake.required_capabilities):
+            raise ValueError("BAR1M continuation protection policy mismatch")
     if arrival_policy is not None:
         profile = orders.liquidity_bundle.profile
         origin = provenance["origin_utc_ns"]

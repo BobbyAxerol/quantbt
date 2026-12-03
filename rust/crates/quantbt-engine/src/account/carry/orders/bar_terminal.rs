@@ -29,6 +29,8 @@ impl CarrySessionV1 {
                 CarryActionV1::Order(
                     OrderActionV1::ModeledBarPathFailedV1 { .. }
                         | OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. }
+                        | OrderActionV1::ModeledBarProtectionAgendaV1 { failed: true, .. }
+                        | OrderActionV1::ModeledBarProtectionVisitV1 { failed: true, .. }
                 )
             ) {
                 return self
@@ -199,12 +201,23 @@ impl CarrySessionV1 {
             CarryActionV1::Order(
                 OrderActionV1::LiquidityMatch { symbol }
                 | OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, .. }
+                | OrderActionV1::ModeledBarProtectionAgendaV1 { symbol, .. }
+                | OrderActionV1::ModeledBarProtectionVisitV1 { symbol, .. }
                 | OrderActionV1::ModeledBarPathFailedV1 { symbol },
             ) => symbol,
             _ => return None,
         };
-        let [source_id] = failed.causes.as_slice() else {
+        let [cause_id] = failed.causes.as_slice() else {
             return None;
+        };
+        let source_id = match &failed.action {
+            CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 { agenda, .. }) => {
+                let [source_id] = self.economic.get(agenda)?.causes.as_slice() else {
+                    return None;
+                };
+                source_id
+            }
+            _ => cause_id,
         };
         let (failed_node, Some(failed_serial)) = self.clock.registered_dispatch_v1(id)? else {
             return None;
@@ -222,7 +235,7 @@ impl CarrySessionV1 {
             || failed.source_id != ((1 << 63) | id)
             || failed_node.actor != ActorV1::Exchange
             || failed_node.phase != ClockPhaseV1::Execution
-            || failed_node.causes.as_slice() != [EventIdV1(*source_id)]
+            || failed_node.causes.as_slice() != [EventIdV1(*cause_id)]
             || failed_node.times != event_times(failed)
             || self
                 .clock
@@ -242,8 +255,11 @@ impl CarrySessionV1 {
             .economic
             .get_mut(&id)
             .expect("existing dispatched match");
-        if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 { failed, .. }) =
-            &mut event.action
+        if let CarryActionV1::Order(
+            OrderActionV1::ModeledBarPathSuffixStepV1 { failed, .. }
+            | OrderActionV1::ModeledBarProtectionAgendaV1 { failed, .. }
+            | OrderActionV1::ModeledBarProtectionVisitV1 { failed, .. },
+        ) = &mut event.action
         {
             *failed = true;
         } else {
@@ -259,6 +275,8 @@ impl CarrySessionV1 {
                 CarryActionV1::Order(
                     OrderActionV1::ModeledBarPathFailedV1 { .. }
                         | OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. }
+                        | OrderActionV1::ModeledBarProtectionAgendaV1 { failed: true, .. }
+                        | OrderActionV1::ModeledBarProtectionVisitV1 { failed: true, .. }
                 )
             ) && self.failed_event != Some(event.event_id)
         }) {

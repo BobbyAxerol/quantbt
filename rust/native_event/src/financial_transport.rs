@@ -98,6 +98,7 @@ const CAPABILITIES: &[&str] = &[
     "order_modeled_market_lifecycle_v1",
     "modeled_bar_path_v1",
     "modeled_bar_path_suffix_v1",
+    "modeled_bar_path_protection_v1",
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",
@@ -167,6 +168,9 @@ pub(crate) fn component<'py>(
             ));
         }
         // The explicit legacy component path retains its existing lowering.
+        module
+            .getattr("_guard_untyped_modeled_bar_path_protection")?
+            .call1((request,))?;
         request
             .py()
             .import("quantbt.core.fx_invalidation")?

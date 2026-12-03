@@ -13,7 +13,7 @@ from ..contracts.minute_resolution import resolve_minute_data
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
     LiquidityExecutionProfile, ModeledBarPathEventV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
@@ -126,8 +126,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            and not component.operations and not component.opening_reservations and not component.opening_transfer_claims
            and (component.carry_bundle is None or not component.carry_bundle.events)
            and orders.initial_risk is None and orders.risk_observation_plan is None
-           and orders.package_bundle is None and orders.algorithm_bundle is None and orders.business_response_plan is None,
+           and orders.package_bundle is None and orders.business_response_plan is None,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
+    protection = orders.algorithm_bundle is not None
+    _check(not protection or suffix, "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", "financial.order_bundle.algorithm_bundle",
+           "native protection requires equal_thirds_v1 on an explicit modeled path")
     available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
     _check(all(account == component.accounts[0] and currency in available_assets
                and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
@@ -231,6 +234,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             provenance.update(scope="EXECUTION_CASH_SPOT_MODELED_PATH_SUFFIX",
                               clock_model="MODELED_EQUAL_THIRDS_AT_CLOSE", modeled_arrival_policy=arrival_policy,
                               prior_corroboration_capacity="NOT_ADMITTED")
+            if protection:
+                provenance["native_protection"] = MODELED_BAR_PATH_PROTECTION_CAPABILITY
     elif explicit_interval is not None:
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")

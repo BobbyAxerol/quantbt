@@ -142,6 +142,10 @@ pub struct FillBracketStateV1 {
 }
 
 impl FillBracketStateV1 {
+    pub(super) fn activation_first_report_id(&self) -> Option<u64> {
+        self.activation_first_fill.map(|fill| fill.report_id)
+    }
+
     pub fn new(spec: FillBracketSpecV1, side: i8, requested_lots: i64) -> FinancialResult<Self> {
         if !matches!(side, -1 | 1) || requested_lots <= 0 {
             return Err(Error::InvalidInput("fill bracket side/requested lots"));

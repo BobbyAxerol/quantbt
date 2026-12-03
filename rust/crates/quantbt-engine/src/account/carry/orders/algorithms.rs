@@ -291,6 +291,9 @@ impl CarrySessionV1 {
         if order.algorithms.is_empty() {
             return Ok(());
         }
+        if order.modeled_path_protection_enabled() {
+            return self.reconcile_modeled_protection_reports(event);
+        }
         let (locus, reports, market) = match action {
             OrderActionV1::CommandArrival(_)
             | OrderActionV1::BusinessResponse { .. }

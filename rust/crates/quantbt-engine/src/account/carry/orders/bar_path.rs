@@ -1,17 +1,10 @@
 //! Ordered integer geometry for a completed, modeled BAR price path.
 
+pub(super) use crate::orders::execution_v1::ModeledBarCursorV1 as BarPathCursor;
 use crate::session::ModeledPathV1;
 
 pub(super) struct BarPath {
     vertices: [i64; 4],
-}
-
-/// A point on one source bar's path. The cursor has no wall-clock meaning.
-/// Its ordering is meaningful within that path.
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
-pub(super) struct BarPathCursor {
-    pub(super) segment: u8,
-    pub(super) distance_ticks: u64,
 }
 
 #[derive(Clone, Copy)]
@@ -73,6 +66,18 @@ impl BarPath {
             segment: 0,
             distance_ticks: 0,
         }
+    }
+
+    pub(super) fn ticks_at(&self, cursor: BarPathCursor) -> Option<i64> {
+        let segment = usize::from(cursor.segment);
+        let (&start, &end) = (self.vertices.get(segment)?, self.vertices.get(segment + 1)?);
+        (cursor.distance_ticks <= start.abs_diff(end)).then(|| {
+            if start <= end {
+                start + cursor.distance_ticks as i64
+            } else {
+                start - cursor.distance_ticks as i64
+            }
+        })
     }
 
     /// Give each segment one third of the modeled time, including flat

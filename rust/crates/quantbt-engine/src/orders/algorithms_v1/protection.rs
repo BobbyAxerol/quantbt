@@ -8,6 +8,69 @@ use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult
 use crate::orders::execution_v1::*;
 
 impl AlgorithmStateV1 {
+    pub(super) fn require_modeled_path_protection(&self) -> FinancialResult<()> {
+        if self.spec.locus != AlgorithmLocusV1::Native
+            || self.spec.template.side != 1
+            || !matches!(&self.spec.policy, AlgorithmPolicyV1::FillBracket { spec }
+                if spec.source == TriggerSourceV1::Last)
+        {
+            return Err(Error::InvalidInput("algorithm modeled path protection"));
+        }
+        Ok(())
+    }
+
+    /// Evaluate one distinct visit supplied in causal cursor order by the
+    /// modeled path owner. A repeated price at the same close can be a new
+    /// visit. It must neither be collapsed nor cached for report reconciliation.
+    pub(crate) fn on_modeled_path_price(&mut self, price: i64, at: i64) -> FinancialResult<()> {
+        self.require_modeled_path_protection()?;
+        let mut staged = self.clone();
+        staged.record_price(TriggerSourceV1::Last, price, at, false)?;
+        staged.refresh_projection()?;
+        *self = staged;
+        Ok(())
+    }
+
+    /// Native suffix thresholds that can still latch for the open protection.
+    /// The path owner selects the first crossing from the eligible cursor.
+    pub(crate) fn modeled_path_trigger_levels(
+        &self,
+        at: i64,
+    ) -> FinancialResult<Vec<(AlgorithmChildRoleV1, i64)>> {
+        self.require_modeled_path_protection()?;
+        if !self.protection.activated || self.stopped.is_some() || at >= self.spec.deadline_at {
+            return Ok(Vec::new());
+        }
+        let (_, entry_lots, _) = self.entry_totals()?;
+        let (exit_lots, _) = self.exit_totals()?;
+        if entry_lots <= exit_lots {
+            return Ok(Vec::new());
+        }
+        let Some(rules) = self.bracket_rules() else {
+            return Ok(Vec::new());
+        };
+        let mut levels = Vec::new();
+        if !self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
+            levels.push((AlgorithmChildRoleV1::Stop, rules.stop_ticks));
+        }
+        if self.protection.winner != Some(ExitFamily::Stop) {
+            let mut allocated = 0_i64;
+            for (target, spec) in rules.take_profits.iter().enumerate() {
+                if entry_lots > allocated
+                    && spec.lots > 0
+                    && !self.protection.profit_triggered[target]
+                {
+                    levels.push((
+                        AlgorithmChildRoleV1::TakeProfit { target },
+                        spec.trigger_ticks,
+                    ));
+                }
+                allocated = allocated.checked_add(spec.lots).ok_or(Error::Overflow)?;
+            }
+        }
+        Ok(levels)
+    }
+
     pub(super) fn reconcile_protection_activation(&mut self, at: i64) -> FinancialResult<()> {
         let (filled, lots, _) = self.entry_totals()?;
         let eligible = match self.spec.policy {
@@ -43,15 +106,27 @@ impl AlgorithmStateV1 {
         price: i64,
         at: i64,
     ) -> FinancialResult<()> {
+        self.record_price(source, price, at, true)
+    }
+
+    fn record_price(
+        &mut self,
+        source: TriggerSourceV1,
+        price: i64,
+        at: i64,
+        cache: bool,
+    ) -> FinancialResult<()> {
         if price <= 0 {
             return Err(Error::InvalidInput("algorithm observation price"));
         }
         self.advance(at)?;
-        let observation = Observation { price, at };
-        if self.observations[source.index()] == Some(observation) {
-            return Ok(());
+        if cache {
+            let observation = Observation { price, at };
+            if self.observations[source.index()] == Some(observation) {
+                return Ok(());
+            }
+            self.observations[source.index()] = Some(observation);
         }
-        self.observations[source.index()] = Some(observation);
         self.push_trace(
             at,
             None,

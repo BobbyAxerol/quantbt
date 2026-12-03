@@ -32,6 +32,15 @@ pub struct ModeledBarPathFillV1 {
     pub distance_ticks: u64,
     pub price_ticks: i64,
     pub modeled_arrival_at: Option<i64>,
+    pub protection: Option<ModeledProtectionFillV1>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledProtectionFillV1 {
+    pub authorization_report_id: u64,
+    pub command_event_id: u64,
+    pub revision_id: u64,
+    pub trigger: Option<(u64, ModeledBarCursorV1, i64)>,
 }
 
 fn limit_touch(path: &BarPath, place: &OrderPlaceV1) -> FinancialResult<Option<BarPathCrossing>> {
@@ -156,6 +165,12 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 ) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
                 if spec.fidelity == fidelity => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
+                if suffix.is_some_and(|(_, end)| {
+                    matches!(specs.as_slice(), [spec] if
+                        super::modeled_path_protection::valid_modeled_protection(
+                            spec, binding.symbol, request.plan.accounts[0], end))
+                }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
             CarryActionV1::Order(OrderActionV1::Submit(command)) if stable_limit(command) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
@@ -355,12 +370,16 @@ impl CarrySessionV1 {
             };
             let (_, order) = self.order_snapshot(report.order_id)?;
             let revision = order.lifecycle.current_revision().ok_or_else(invalid)?;
+            let mut protection = None;
             let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
-                CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
-                    symbol,
-                    step,
-                    ..
-                }) => {
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, step, .. }
+                    | OrderActionV1::ModeledBarProtectionVisitV1 {
+                        symbol,
+                        action: ModeledBarProtectionActionV1::Plain(step),
+                        ..
+                    },
+                ) => {
                     let ModeledBarPathSuffixStepV1::Touch {
                         segment,
                         distance_ticks,
@@ -372,6 +391,19 @@ impl CarrySessionV1 {
                     };
                     let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
                     (segment, distance_ticks, price_ticks, at)
+                }
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    action: ModeledBarProtectionActionV1::ChildTouch { .. },
+                    ..
+                }) => {
+                    let (hit, _) = self.verify_modeled_protection_touch(cause, &order)?;
+                    protection = Some(self.modeled_protection_fill_lineage(cause, &order)?);
+                    (
+                        hit.cursor.segment,
+                        hit.cursor.distance_ticks,
+                        hit.price_ticks,
+                        None,
+                    )
                 }
                 CarryActionV1::Order(
                     OrderActionV1::LiquidityMatch { symbol }
@@ -424,6 +456,7 @@ impl CarrySessionV1 {
                 distance_ticks,
                 price_ticks,
                 modeled_arrival_at,
+                protection,
             });
         }
         Ok(Some(rows))

@@ -579,6 +579,22 @@ impl FinancialReplayOutputCore {
             if let Some(at) = fill.modeled_arrival_at {
                 row.set_item("modeled_arrival_at", at)?;
             }
+            if let Some(protection) = fill.protection {
+                let proof = PyDict::new(py);
+                proof.set_item(
+                    "authorization_report_id",
+                    protection.authorization_report_id,
+                )?;
+                proof.set_item("command_event_id", protection.command_event_id)?;
+                proof.set_item("revision_id", protection.revision_id)?;
+                if let Some((event, cursor, price)) = protection.trigger {
+                    proof.set_item("trigger_event_id", event)?;
+                    proof.set_item("trigger_segment", cursor.segment)?;
+                    proof.set_item("trigger_distance_ticks", cursor.distance_ticks)?;
+                    proof.set_item("trigger_price_ticks", price)?;
+                }
+                row.set_item("protection", proof)?;
+            }
             rows.append(row)?;
         }
         let result = PyDict::new(py);

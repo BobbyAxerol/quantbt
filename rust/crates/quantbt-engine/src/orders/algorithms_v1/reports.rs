@@ -3,7 +3,11 @@ use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult
 use crate::orders::execution_v1::*;
 
 impl AlgorithmStateV1 {
-    pub(super) fn apply_report(&mut self, report: &OrderReportV1) -> FinancialResult<()> {
+    pub(super) fn apply_report(
+        &mut self,
+        report: &OrderReportV1,
+        evaluate_cached_price: bool,
+    ) -> FinancialResult<()> {
         let bound = (self.spec.maximum_actions * 16).min(MAXIMUM_ALGORITHM_REPORTS_V1);
         if self.reports.len() >= bound || report.fees.len() > 16 {
             return Err(Error::Capacity);
@@ -135,7 +139,9 @@ impl AlgorithmStateV1 {
         self.reconcile_fill_bracket(at)?;
         self.reconcile_protection_activation(at)?;
         self.reconcile_protection_rearm(at)?;
-        self.evaluate_known_protection(at)?;
+        if evaluate_cached_price {
+            self.evaluate_known_protection(at)?;
+        }
         let (filled, _, committed) = self.entry_totals()?;
         if i128::from(filled) + i128::from(committed) > i128::from(count(self.spec.template.demand))
         {

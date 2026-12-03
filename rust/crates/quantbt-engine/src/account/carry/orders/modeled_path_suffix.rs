@@ -19,13 +19,13 @@ const SUFFIX_SOURCE: FinancialErrorV1 =
 const PUBLIC_SUBMIT_CAPACITY: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY");
 
-struct Source {
-    event_id: u64,
-    open_at: i64,
-    close_at: i64,
-    epoch: u64,
-    sequence: u64,
-    geometry: BarPath,
+pub(super) struct Source {
+    pub(super) event_id: u64,
+    pub(super) open_at: i64,
+    pub(super) close_at: i64,
+    pub(super) epoch: u64,
+    pub(super) sequence: u64,
+    pub(super) geometry: BarPath,
 }
 
 impl Source {
@@ -123,10 +123,45 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let order = self.order_execution.as_ref().expect("order owner");
+        let hidden_step = |id: u64| {
+            let Some(event) = self.economic.get(&id) else {
+                return false;
+            };
+            let root = match &event.action {
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathSuffixStepV1 { .. }
+                    | OrderActionV1::ModeledBarProtectionAgendaV1 { .. },
+                ) => Some(event),
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    agenda, ..
+                }) => self.economic.get(agenda),
+                _ => None,
+            };
+            root.is_some_and(|row| row.causes.iter().any(|source| closes.contains_key(source)))
+        };
+        let protected = order
+            .algorithms
+            .values()
+            .next()
+            .filter(|_| order.modeled_path_protection_enabled());
+        let private_commands: BTreeSet<_> = if protected.is_some() {
+            self.economic
+                .values()
+                .filter_map(|event| match &event.action {
+                    CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                        action: ModeledBarProtectionActionV1::Command(command),
+                        ..
+                    }) if hidden_step(event.event_id) => Some(command.command_id),
+                    _ => None,
+                })
+                .collect()
+        } else {
+            BTreeSet::new()
+        };
         let requested = commands
             .iter()
             .map(|row| row.command_id)
-            .filter(|id| !order.commands.contains_key(id))
+            .filter(|id| !order.commands.contains_key(id) || private_commands.contains(id))
             .collect::<BTreeSet<_>>()
             .len();
         if requested == 0 {
@@ -138,24 +173,15 @@ impl CarrySessionV1 {
         let arrival = at
             .checked_add(order.profile.submit_latency_ns)
             .ok_or(FinancialErrorV1::Overflow)?;
-        let hidden_step = |id: u64| {
-            self.economic.get(&id).is_some_and(|event| {
-                matches!(
-                    event.action,
-                    CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 { .. })
-                ) && event
-                    .causes
-                    .iter()
-                    .any(|source| closes.contains_key(source))
-            })
-        };
         let mut public_total = 0usize;
         let mut public_at_arrival = 0usize;
         let mut microstep_at_arrival = 0;
         for node in self.clock.registered_events() {
             let hidden = hidden_step(node.id.0)
-                || (node.phase == ClockPhaseV1::Feedback
-                    && node.causes.iter().any(|cause| hidden_step(cause.0)));
+                || (matches!(
+                    node.phase,
+                    ClockPhaseV1::Feedback | ClockPhaseV1::ExpiryBoundary
+                ) && node.causes.iter().any(|cause| hidden_step(cause.0)));
             if !hidden {
                 public_total += 1;
                 if node.at.ts.0 == arrival {
@@ -168,24 +194,50 @@ impl CarrySessionV1 {
         // and one receipt for each on a given private source. Reserve from
         // submitted commands, which the client already knows, before testing
         // capacity. Neither a fill nor a hidden no-op buys more capacity.
-        let steps_per_close = order.commands.len().saturating_mul(2);
+        let steps_per_close = order
+            .commands
+            .len()
+            .saturating_sub(private_commands.len())
+            .saturating_mul(2);
+        // Up to two trigger visits per minute. Each policy action has a
+        // command, continuation, receipt, and at most one expiry or fill
+        // visit with its receipt. All bounds depend on the declared policy.
+        let protection_slots = protected.map_or(0, |owner| {
+            8usize.saturating_add(owner.spec().maximum_actions.saturating_mul(6))
+        });
         let private_total = steps_per_close
             .saturating_mul(2)
+            .saturating_add(protection_slots)
             .saturating_mul(closes.len());
         let publishes_at_arrival = closes.values().any(|&(_, until)| arrival == until);
         let mut private_at_arrival = 0usize;
         for &(source, publication) in closes.values() {
-            if source.available_at == arrival && steps_per_close > 0 {
-                private_at_arrival = private_at_arrival.saturating_add(steps_per_close);
+            if source.available_at == arrival && (steps_per_close > 0 || protection_slots > 0) {
+                let steps = steps_per_close.saturating_add(protection_slots);
+                private_at_arrival = private_at_arrival.saturating_add(steps);
                 // The source enqueues the dispatcher, which enqueues all
                 // suffix steps at the next microstep. Budget the same depth
                 // even when the hidden path produced no steps.
-                microstep_at_arrival = microstep_at_arrival.max(source.microstep.saturating_add(2));
+                let extra_depth = if protection_slots == 0 {
+                    0
+                } else {
+                    u32::try_from(steps).unwrap_or(u32::MAX)
+                };
+                microstep_at_arrival = microstep_at_arrival.max(
+                    source
+                        .microstep
+                        .saturating_add(2)
+                        .saturating_add(extra_depth),
+                );
             }
             // Account receipts may also inherit a later publication from a
             // different closed source on the same account.
             if publishes_at_arrival && arrival >= publication {
-                private_at_arrival = private_at_arrival.saturating_add(steps_per_close);
+                private_at_arrival = private_at_arrival
+                    .saturating_add(steps_per_close)
+                    .saturating_add(protection_slots);
+            } else if protected.is_some_and(|owner| owner.spec().deadline_at == arrival) {
+                private_at_arrival = private_at_arrival.saturating_add(protection_slots);
             }
         }
         let budget = self.clock.config();
@@ -221,7 +273,11 @@ impl CarrySessionV1 {
         true
     }
 
-    fn modeled_suffix_source(&self, event: &CarryEventV1, symbol: u32) -> FinancialResult<Source> {
+    pub(super) fn modeled_suffix_source(
+        &self,
+        event: &CarryEventV1,
+        symbol: u32,
+    ) -> FinancialResult<Source> {
         let [source_id] = event.causes.as_slice() else {
             return Err(SUFFIX_SOURCE);
         };
@@ -279,6 +335,7 @@ impl CarrySessionV1 {
 
         let source = self.modeled_suffix_source(event, symbol)?;
         let state = self.order_execution.as_ref().expect("order owner");
+        let protection = state.modeled_path_protection_enabled();
         let has_capacity = state
             .liquidity
             .as_ref()
@@ -300,6 +357,7 @@ impl CarrySessionV1 {
                 continue;
             };
             if order.place.symbol == symbol
+                && !(protection && order.place.reduce_only)
                 && order
                     .lifecycle
                     .current_revision()
@@ -368,6 +426,24 @@ impl CarrySessionV1 {
             }
         }
         steps.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+        if protection {
+            let steps = steps
+                .into_iter()
+                .map(|(key, step)| (key.cursor, step))
+                .collect();
+            return self.schedule_order_actions(
+                ActorV1::Exchange,
+                source.event_id,
+                vec![(
+                    OrderActionV1::ModeledBarProtectionAgendaV1 {
+                        symbol,
+                        steps,
+                        failed: false,
+                    },
+                    event_times(event),
+                )],
+            );
+        }
         let actions = steps
             .into_iter()
             .map(|(_, step)| {
@@ -420,46 +496,62 @@ impl CarrySessionV1 {
                     return Ok(());
                 }
                 self.verify_modeled_suffix_touch(event, symbol, &order, step)?;
-                let state = self.order_execution.as_ref().expect("order owner");
-                let remaining = state
-                    .liquidity
-                    .as_ref()
-                    .expect("liquidity")
-                    .modeled_bar_path_available(
-                        symbol,
-                        source.epoch,
-                        source.sequence,
-                        source.close_at,
-                    )?;
-                if remaining == 0 {
-                    return Ok(());
-                }
-                if self.would_self_trade(&order)? {
-                    return self.terminate_order(event, order_id, "STP_CANCEL_TAKER");
-                }
-                let level = BookLevelV1 {
-                    side: -order.place.side,
-                    price_ticks,
-                    lots: remaining,
-                };
-                self.fill_depth_order_with_remainder(
-                    event,
-                    handle,
-                    order,
-                    &[level],
-                    OrderLiquidityRoleV1::Taker,
-                    DepthFillPolicy {
-                        debit: DepthDebit::ModeledBarPath {
-                            symbol,
-                            epoch: source.epoch,
-                            sequence: source.sequence,
-                        },
-                        cancel_remainder: None,
-                    },
-                )?;
-                Ok(())
+                self.fill_modeled_suffix_touch(event, &source, handle, order, price_ticks)
             }
         }
+    }
+
+    pub(super) fn modeled_suffix_capacity(
+        &self,
+        source: &Source,
+        symbol: u32,
+    ) -> FinancialResult<i64> {
+        self.order_execution
+            .as_ref()
+            .expect("order owner")
+            .liquidity
+            .as_ref()
+            .expect("liquidity")
+            .modeled_bar_path_available(symbol, source.epoch, source.sequence, source.close_at)
+    }
+
+    pub(super) fn fill_modeled_suffix_touch(
+        &mut self,
+        event: &CarryEventV1,
+        source: &Source,
+        handle: quantbt_domain::ids::OrderHandle,
+        order: NativeOrderV1,
+        price_ticks: i64,
+    ) -> FinancialResult<()> {
+        let symbol = order.place.symbol;
+        let remaining = self.modeled_suffix_capacity(source, symbol)?;
+        if remaining == 0 {
+            return Ok(());
+        }
+        if self.would_self_trade(&order)? {
+            return self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER");
+        }
+        let side = -order.place.side;
+        self.fill_depth_order_with_remainder(
+            event,
+            handle,
+            order,
+            &[BookLevelV1 {
+                side,
+                price_ticks,
+                lots: remaining,
+            }],
+            OrderLiquidityRoleV1::Taker,
+            DepthFillPolicy {
+                debit: DepthDebit::ModeledBarPath {
+                    symbol,
+                    epoch: source.epoch,
+                    sequence: source.sequence,
+                },
+                cancel_remainder: None,
+            },
+        )?;
+        Ok(())
     }
 
     pub(super) fn verify_modeled_suffix_touch(
@@ -507,16 +599,30 @@ impl CarrySessionV1 {
         };
         let mut pending = std::collections::BTreeSet::new();
         for row in self.economic.values() {
-            if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
-                symbol,
-                step:
-                    step @ ModeledBarPathSuffixStepV1::Touch {
-                        order_id,
-                        arrival_event,
-                        ..
-                    },
-                ..
-            }) = &row.action
+            if let CarryActionV1::Order(
+                OrderActionV1::ModeledBarPathSuffixStepV1 {
+                    symbol,
+                    step:
+                        step @ ModeledBarPathSuffixStepV1::Touch {
+                            order_id,
+                            arrival_event,
+                            ..
+                        },
+                    ..
+                }
+                | OrderActionV1::ModeledBarProtectionVisitV1 {
+                    symbol,
+                    action:
+                        ModeledBarProtectionActionV1::Plain(
+                            step @ ModeledBarPathSuffixStepV1::Touch {
+                                order_id,
+                                arrival_event,
+                                ..
+                            },
+                        ),
+                    ..
+                },
+            ) = &row.action
             {
                 if let Some(id) = arrival_event {
                     // A queued touch can outlive a rejected admission. Check
@@ -545,11 +651,21 @@ impl CarrySessionV1 {
                 {
                     pending.insert(row.event_id);
                 }
-                CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
-                    symbol,
-                    step: ModeledBarPathSuffixStepV1::Admit { arrival_event },
-                    ..
-                }) => {
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathSuffixStepV1 {
+                        symbol,
+                        step: ModeledBarPathSuffixStepV1::Admit { arrival_event },
+                        ..
+                    }
+                    | OrderActionV1::ModeledBarProtectionVisitV1 {
+                        symbol,
+                        action:
+                            ModeledBarProtectionActionV1::Plain(ModeledBarPathSuffixStepV1::Admit {
+                                arrival_event,
+                            }),
+                        ..
+                    },
+                ) => {
                     let source = self.modeled_suffix_source(row, *symbol)?;
                     let (at, _) = self.modeled_suffix_arrival(*arrival_event)?;
                     source.arrival_boundary(at)?;
@@ -569,6 +685,7 @@ impl CarrySessionV1 {
         {
             return Err(SUFFIX_SOURCE);
         }
+        self.validate_modeled_protection_history()?;
         self.modeled_bar_path_fills_v1()?;
         Ok(())
     }

@@ -277,7 +277,26 @@ impl CarrySessionV1 {
                 step,
                 failed: false,
             } => self.execute_modeled_path_suffix_step(event, *symbol, step)?,
-            OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. } => {
+            OrderActionV1::ModeledBarProtectionAgendaV1 {
+                symbol,
+                failed: false,
+                ..
+            } => {
+                self.advance_modeled_protection(event, *symbol, event.event_id, 0, None)?;
+            }
+            OrderActionV1::ModeledBarProtectionVisitV1 {
+                symbol,
+                agenda,
+                next,
+                cursor,
+                action,
+                failed: false,
+            } => {
+                self.execute_modeled_protection(event, *symbol, *agenda, *next, *cursor, action)?
+            }
+            OrderActionV1::ModeledBarPathSuffixStepV1 { failed: true, .. }
+            | OrderActionV1::ModeledBarProtectionAgendaV1 { failed: true, .. }
+            | OrderActionV1::ModeledBarProtectionVisitV1 { failed: true, .. } => {
                 return Err(FinancialErrorV1::InvalidInput(
                     "modeled BAR terminal witness cannot dispatch",
                 ));
