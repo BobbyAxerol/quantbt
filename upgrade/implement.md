@@ -81186,3 +81186,16 @@ vào `gate-e-31f4d46/ri-e5-candidate-local-evidence-index.json`,
 SHA-256 `efd644bb8625f0cc12189c3f48d0a4659edb7cf191ed91a4bef710b9c228c5d0`.
 52 ca installed, probe A207 và artifact Native có receipt
 riêng. E4/E5 chờ kết quả Core và bước kiểm artifact cùng pin.
+
+Step 58 #19 có thêm **8/8** ca outcome projection trên
+artifact `15738803864`. Từ fixture sổ bút toán tổng hợp,
+phép kiểm giữ một lần gọi producer/consumer/reducer chung,
+phân bổ phí độc lập với funding có dấu, hai ca PnL đổi dấu,
+partial còn mở, kết quả sau correction và receipt đến muộn.
+Các ca này bổ sung bằng chứng đọc outcome. Native replay
+và typed readback đã có biên nhận thực thi riêng trên pin.
+
+Đã xác minh source fixture với blob Git, JUnit và ELF.
+Cleanup thu 30.248.960 byte, 919 inode. Receipt
+`ri-step58-outcomes-cleanup.json`, SHA-256
+`e479246d7263f5fb4d39a61b7b39ae11ae81c701108d62f63177fd0f325e87ee`.
