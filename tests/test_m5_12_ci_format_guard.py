@@ -24,11 +24,6 @@ def trees(sealed_data):
     }
 
 
-@pytest.fixture(scope="module")
-def current_result():
-    return guard.verify_current_source()
-
-
 def _blobs(sealed_data, name):
     entry = sealed_data["sources"][name]
     return (
@@ -55,34 +50,43 @@ def test_sealed_manifest_follows_release120_without_reissuing_artifact_claims(se
         assert sealed_data[key] is False
 
 
-def test_current_source_keeps_release120_and_snapshot_identities(sealed_data, current_result):
+def test_current_source_keeps_release120_and_snapshot_identities(sealed_data):
+    from tests.meta_selection.current_source_assertions import verify_convergence_source
+    from tools import m5_12_ci_rust_amendment as ci_rust
     from tools import m5_12_snapshot_amendment as snapshot
 
-    from tools.m5_12_ci_rust_amendment import SOURCE_COMMIT
-    assert current_result["source_commit"] == SOURCE_COMMIT
-    assert current_result["m5_12_ci_format_source_commit"] == sealed_data["source_commit"]
-    assert current_result["m5_12_release120_source_commit"] == release120.SOURCE_COMMIT
-    assert current_result["m5_12_snapshot_source_commit"] == snapshot.SOURCE_COMMIT == release120.BASELINE_COMMIT
-    assert current_result["m5_12_release120_amendment_sha256"] == release120.MANIFEST_SHA256
-    assert current_result["m5_12_snapshot_amendment_sha256"] == snapshot.MANIFEST_SHA256
-    assert current_result["m5_12_ci_format_amendment_sha256"] == amendment.MANIFEST_SHA256
-    assert set(current_result["m5_12_ci_format_changed_sources"]) == amendment.SOURCE_PATHS
-    assert current_result["current_source_qualified"] and current_result["qualified_source_count"] == 466
-    assert current_result["financial_source_changed"] and not current_result["financial_numeric_source_unchanged"]
-    assert not current_result["financial_rust_unchanged"]
-    assert current_result["historical_receipts_unchanged"] and not current_result["historical_guards_reexecuted"]
-    assert not current_result["native_artifacts_qualified"] and not current_result["publication"]
+    verify_convergence_source()
+    with pytest.raises(AssertionError, match="unreviewed API inventory bytes"):
+        guard.verify_current_source()
+
+    scopes = sealed_data["scopes"]
+    baseline = guard._committed_source_hashes(snapshot.BASELINE_COMMIT, scopes)
+    snapshot_receipt, snapshot_tree, _ = snapshot.apply_snapshot(guard, baseline, scopes)
+    release_receipt, release_tree, _ = release120.apply_release120(guard, snapshot_tree, scopes)
+    format_receipt, format_tree, format_paths = amendment.apply_ci_format(guard, release_tree, scopes)
+    rust_receipt, rust_tree, rust_paths = ci_rust.apply_ci_rust(guard, format_tree, scopes)
+
+    assert snapshot_receipt["source_commit"] == snapshot.SOURCE_COMMIT == release120.BASELINE_COMMIT
+    assert release_receipt["source_commit"] == release120.SOURCE_COMMIT == amendment.BASELINE_COMMIT
+    assert release_receipt["previous_amendment_sha256"] == snapshot.MANIFEST_SHA256
+    assert format_receipt == sealed_data and set(format_paths) == amendment.SOURCE_PATHS
+    assert rust_receipt["baseline_commit"] == sealed_data["source_commit"] == ci_rust.BASELINE_COMMIT
+    assert rust_receipt["source_commit"] == ci_rust.SOURCE_COMMIT
+    assert set(rust_paths) == ci_rust.SOURCE_PATHS and len(rust_tree) == 466
+    assert not rust_receipt["financial_numeric_source_unchanged"]
+    assert not rust_receipt["native_artifacts_qualified"] and not rust_receipt["publication"]
 
 
-def test_retained_release_manifest_and_historical_receipts_are_not_rewritten(current_result):
+def test_retained_release_manifest_and_historical_receipts_are_not_rewritten():
     raw = (guard.ROOT / release120.MANIFEST_NAME).read_bytes()
     assert raw == guard._blob(amendment.SOURCE_COMMIT, release120.MANIFEST_NAME, release120.MANIFEST_SHA256)
     qualification = guard._qualification_manifest()
-    assert set(current_result["historical_receipts"]) == set(qualification["historical_receipts"])
+    historical_receipts = guard._historical_receipts(qualification)
+    assert set(historical_receipts) == set(qualification["historical_receipts"])
     for key, entry in qualification["historical_receipts"].items():
         archived = guard._blob(qualification["baseline_commit"], entry["path"], entry["sha256"])
         assert (guard.ROOT / entry["path"]).read_bytes() == archived
-        receipt = current_result["historical_receipts"][key]
+        receipt = historical_receipts[key]
         assert receipt == dict(path=entry["path"], sha256=entry["sha256"], claim_scope="historical_only",
                                source=json.loads(archived)[entry["source_key"]])
 

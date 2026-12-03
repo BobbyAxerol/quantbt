@@ -81560,3 +81560,23 @@ chiếu riêng helper hiện hành và guard source B8. Một worker,
 và cleanup
 `26429e1dc6e1f10b5b40d1dc861d5eaa31ad363e9e59a49dc946ae54931f662e`
 trong `gate-e-868ff3e/stage3-recorded-policy-and-source-controls`.
+
+###### Gate E B8 · Guard lịch sử Release120 và pre-M512
+
+Hai bộ guard giữ ID test cũ. Source hội tụ dùng profile
+B8 có phạm vi source. Chuỗi lịch sử kiểm các bước
+snapshot, Release120, rustfmt và CI Rust, đối chiếu inventory
+466 file với Git. Guard pre-M512 gọi `apply_extraction`
+trên đúng source và metadata đã ghim, giữ ca baseline giả
+phải bị từ chối. Hai file inventory nhỏ được dựng từ Git vào
+fixture tạm, giữ nguyên logic generator và guard. Cả hai
+lượt chỉ kiểm source.
+
+Lượt CI-format đạt **56/56**, lượt pre-M512 đạt **10/10**.
+Mỗi lượt dùng một worker và 16 MiB tăng với sàn 5 GiB.
+Cleanup giữ 37 mục fixture và JUnit hai lượt. Thu lần lượt
+258.048 và 204.800 byte cùng 60 và 31 inode. Biên nhận trong
+`gate-e-868ff3e` có SHA-256 của cleanup CI-format
+`2044d2078f3c9b98e90d577c2f6f8d7815ee35662e256d46877712d3619ce6e2`
+và pre-M512
+`2d228f35396bb8bfb39970e22c8b059ce29ad6be918587dbc887079dcb4daa85`.
