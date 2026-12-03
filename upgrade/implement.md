@@ -81343,3 +81343,20 @@ Biên nhận đạt SHA-256
 `8bbcf0b90f604f7a8dcd6d57ca36ff2d4dd201e09c1a4559599c3450c3a10673`.
 Cleanup staging thu 15.273.984 byte và 929 inode, SHA-256
 `cafe3d06512fbe6037d1603ccb7dc1f070abab32bb5f20a7962761bab0da62a6`.
+
+###### Gate E B8 · Giữ pin lịch sử của guard Controller report
+
+Các ca observation và report dùng đúng blob Git của
+`7021a23b978c221150ebe61a142007710b833d41` khi current source
+lệch pin. Mỗi negative xác minh lại baseline rồi sửa đúng
+một file hoặc một trường ở bản thử. Guard report tiếp tục
+từ chối source hiện hành khi nằm ngoài pin lịch sử. Ca
+adapter trên dữ liệu tổng hợp vẫn kiểm source hiện hành.
+Ca từ chối product-managed dùng `ProductBundle(())` để chạm
+đúng cổng controller với đối tượng đã typed. Giữ nguyên 11
+ca fixed profile cần wheel và manifest trước đó.
+
+Hồi quy đạt **88/88**, gồm **15 ID** từng lỗi. Đã lưu JUnit,
+116 mục staging từ Git và hash helper. Cleanup thu
+3.760.128 byte và 242 inode. Receipt SHA-256
+`1ccc42b07cb508996fdb279ec46564d0f98878861774a71bfb497875a5420da1`.

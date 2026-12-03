@@ -8,6 +8,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from tests.q12116.controller_source_fixtures import reviewed_controller_sources
 from tools.q121_runtime import controller_controls_output as output
 from tools.q121_runtime import controller_output_golden as golden
 from tools.q121_runtime import controller_output_reports as reports
@@ -52,9 +53,14 @@ def forbid_native_import(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", guarded)
 
 
-def test_flat_exact_metadata_roster_for_all_eleven_fixed_envelopes(monkeypatch):
+@pytest.fixture(scope="module")
+def report_source_root(tmp_path_factory):
+    return reviewed_controller_sources(ROOT, reports.SOURCE_PINS, tmp_path_factory)
+
+
+def test_flat_exact_metadata_roster_for_all_eleven_fixed_envelopes(monkeypatch, report_source_root):
     forbid_native_import(monkeypatch)
-    source_keys = set(reports.source_metadata_keys())
+    source_keys = set(reports.source_metadata_keys(report_source_root))
     for case_id, envelope in pilot_roster().items():
         values = reports.metadata_values(envelope)
         assert type(values) is dict and set(values) == source_keys, case_id
@@ -118,11 +124,12 @@ def test_lowering_retains_required_risk_and_fixed_funding_contract():
 @pytest.mark.parametrize("branch", ("product", "risk", "orders", "carry", "observations"))
 def test_metadata_rejects_uncovered_request_branches(branch):
     from quantbt.core.financial_transport import FinancialExecutionRequestV1
+    from quantbt.core.product_lifecycle import ProductBundle
 
     envelope = build_request("paid_open")
     r = envelope.financial
     updates = {
-        "product": dict(product_bundle=object()), "risk": dict(risk_request=r.order_bundle.initial_risk),
+        "product": dict(product_bundle=ProductBundle(())), "risk": dict(risk_request=r.order_bundle.initial_risk),
         "orders": dict(order_bundle=None), "carry": dict(carry_bundle=None),
         "observations": dict(observation_plan=None),
     }
@@ -248,13 +255,14 @@ def test_report_count_domains_fail_closed(counts):
             count_domains=counts)
 
 
-def test_same_summary_endpoint_projection_and_authored_full_packet_roundtrip(tmp_path, monkeypatch):
+def test_same_summary_endpoint_projection_and_authored_full_packet_roundtrip(
+        tmp_path, monkeypatch, report_source_root):
     import ast
     from quantbt.backends.financial_replay_adapter import adapt_native_financial_result
 
     forbid_native_import(monkeypatch)
-    assert reports.report_source_predicate()["valid"]
-    path = ROOT / "src/quantbt/endpoint.py"
+    assert reports.report_source_predicate(report_source_root)["valid"]
+    path = report_source_root / "src/quantbt/endpoint.py"
     tree = ast.parse(path.read_bytes())
     classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "QuantBTEndpoint"]
     assert len(classes) == 1
@@ -288,9 +296,11 @@ def test_same_summary_endpoint_projection_and_authored_full_packet_roundtrip(tmp
     assert capture(authored_layout(value), restored.summary()) == summary
 
 
-def test_report_source_predicate_is_source_only_and_honestly_limited(monkeypatch):
+def test_report_source_predicate_is_source_only_and_honestly_limited(monkeypatch, report_source_root):
     forbid_native_import(monkeypatch)
-    evidence = reports.report_source_predicate()
+    if report_source_root != ROOT:
+        assert not reports.report_source_predicate(ROOT)["valid"]
+    evidence = reports.report_source_predicate(report_source_root)
     assert evidence["valid"] and evidence["changed"] == []
     assert evidence["endpoint_summary_same_callchain"] is True
     assert evidence["active_summary_branches"] == list(reports.ACTIVE_BRANCHES)
@@ -310,12 +320,13 @@ def test_report_source_predicate_is_source_only_and_honestly_limited(monkeypatch
     ("src/quantbt/endpoint.py", 'return self.result\n\n    def _result_for_report_scope',
      'return None\n\n    def _result_for_report_scope'),
 ))
-def test_source_negative_mutations_invalidate_without_native(tmp_path, monkeypatch, target, old, new):
+def test_source_negative_mutations_invalidate_without_native(
+        tmp_path, monkeypatch, target, old, new, report_source_root):
     forbid_native_import(monkeypatch)
     for relative in reports.SOURCE_PINS:
         destination = tmp_path / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / relative).read_bytes())
+        destination.write_bytes((report_source_root / relative).read_bytes())
     path = tmp_path / target
     source = path.read_text()
     assert old in source

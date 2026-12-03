@@ -1,10 +1,13 @@
 """Fixed input/source witnesses; no financial run or source mutation."""
 from copy import deepcopy
 from dataclasses import asdict
+from hashlib import sha256
+import json
 from types import SimpleNamespace
 
 import pytest
 
+from tests.q12116.controller_source_fixtures import reviewed_controller_sources
 from tools.q121_runtime import controller_fixed_profile as fixed
 from tools.q121_runtime.controller_controls import pilot_roster
 
@@ -15,8 +18,22 @@ def roster():
 
 
 @pytest.fixture(scope="module")
-def review():
-    return fixed._review(fixed.inventory.ROOT)
+def fixed_source_root(tmp_path_factory):
+    root = fixed.inventory.ROOT
+    review_bytes = (root / fixed.REVIEW).read_bytes()
+    assert sha256(review_bytes).hexdigest() == fixed.REVIEW_SHA256
+    pins = {row["path"]: row["sha256"] for row in json.loads(review_bytes)["sources"].values()}
+    staged = reviewed_controller_sources(root, pins, tmp_path_factory)
+    if staged != root:
+        path = staged / fixed.REVIEW
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(review_bytes)
+    return staged
+
+
+@pytest.fixture(scope="module")
+def review(fixed_source_root):
+    return fixed._review(fixed_source_root)
 
 
 @pytest.mark.parametrize("case_id", [f"B{i:02d}" for i in range(1,12)])
@@ -124,12 +141,13 @@ def test_observation_source_witness_rejects_changed_getter_or_caller(change, rev
         fixed.observation_witness(changed)
 
 
-def test_pinned_source_changes_invalidate_before_witness(monkeypatch):
+def test_pinned_source_changes_invalidate_before_witness(monkeypatch, fixed_source_root):
+    assert fixed._review(fixed_source_root)[1]
     digest = fixed.inventory.digest
     monkeypatch.setattr(fixed.inventory, "digest", lambda path:
         "0"*64 if str(path).endswith("carry_request.rs") else digest(path))
     with pytest.raises(fixed.Uncertified, match="source drift"):
-        fixed._review(fixed.inventory.ROOT)
+        fixed._review(fixed_source_root)
 
 
 def test_observation_contract_keeps_dtype_masks_chain_and_actual_proof_limits(review):
