@@ -100,23 +100,42 @@ def _wfo_packet(path, *, graph=None, change_manifest=None, packed_transform=None
     return _save(path, manifest)
 
 
-def _copy_verified_calendar(path, mutate):
-    relative, sha = cold.ACTUAL_SOURCES["financial"]
-    original = cold.ROOT / relative
-    raw, _ = cold._read(original, cold.MAX_MANIFEST, sha)
-    manifest = cold._json(raw)
-    values = {}
-    for name, ref in manifest["fields"].items():
-        raw, _ = cold._read(cold._member(original.parent, ref["path"]), cold.MAX_MEMBER, ref["sha256"])
-        envelope = cold._json(raw)
-        assert envelope["field"] == name
-        values[name] = envelope["value"]
-    mutate(values)
+def _calendar_packet(path, values):
+    fields = {}
     for index, (name, value) in enumerate(values.items()):
         member = path.parent / f"{index:03d}.json"
         sha = _save(member, dict(field=name, value=value))
-        manifest["fields"][name] = dict(path=member.name, sha256=sha)
+        fields[name] = dict(path=member.name, sha256=sha)
+    manifest = dict(result_type=cold.FINANCIAL_TYPE, fields=fields, errors={}, status="FULL_OUTPUT_RETAINED")
     return _save(path, manifest)
+
+
+@pytest.fixture
+def calendar_fields(tmp_path):
+    order_fields = dict(schema_version=1, profile_revision=1, order_count=1, command_count=1,
+        report_count=1, original_fill_count=1, correction_count=0, rejected_count=0, reports_available=False)
+    orders = dict(native_type="_quantbt_native.OrderExecutionOutputCore", native_fields=order_fields,
+        native_capture_errors={})
+    native = dict(schema_version=1, nav=110., collateral_adjusted_value=110., status="COMPLETE",
+        lifecycle_status="OPEN", carry_visited=1, carry_shortfalls=0, carry_rejected=0, carry_outstanding=[],
+        balance_keys=_array([[0, 0]], "<i8"), balance_counts=_array([[100, 0, 0, 0, 0, 0, 0]], "<i8"),
+        position_keys=_array([[0, 0]], "<i8"), position_lots=_array([1], "<i8"), valuation_issues=[],
+        order_execution=orders, product_status=[], product_profile_metadata=_array([], "<i8"),
+        product_profile_strike=_array([]), product_risk_valid=_array([True], "|b1"), product_risk_as_of=1,
+        product_risk_event_id=7, product_risk_base_nav=110., product_pending_claims=_array([], "<i8"),
+        product_risk_metadata=_array([[0, 1, 0]], "<i8"), product_risk_values=_array([[110., 0.]]),
+        product_scenario_ids=_array([], "<i8"), product_scenario_values=_array([]),
+        product_scenario_valid=_array([], "|b1"), product_basis_keys=_array([], "<i8"), product_trade_basis=_array([]))
+    values = dict(metadata=dict(financial_contract="native_currency_v1", family="calendar_spread",
+        family_schema=1, product_schema=1, order_schema=1, performance_status="UNAVAILABLE", instrument_units=[]),
+        native=dict(native_type="_quantbt_native.FinancialReplayOutputCore", native_fields=native,
+            native_capture_errors={}), observation_history=None)
+    path = tmp_path / "baseline" / "manifest.json"
+    source = cold.read_field_input(path, manifest_sha256=_calendar_packet(path, values))
+    assert source.role == "financial" and source.view_data is not None and not source.unavailable_roles
+    assert source.view_data.summary()["product_risk_values"] == [[110., 0.]]
+    assert source.view_data.native.balance_counts.tolist() == [[100, 0, 0, 0, 0, 0, 0]]
+    return values
 
 
 def _panel(view, key):
@@ -296,27 +315,30 @@ def test_fractional_float_buffer_is_not_silently_cast_to_integer(tmp_path):
         cold.read_field_input(path, manifest_sha256=sha)
 
 
-@pytest.mark.parametrize("mutate", [
-    lambda values: values["metadata"].pop("product_schema"),
-    lambda values: values["metadata"].update(order_schema=2),
-    lambda values: values["metadata"].update(financial_contract="untrusted"),
-    lambda values: values["native"].update(native_type="untrusted.NativeResult"),
-    lambda values: values["native"]["native_fields"].update(schema_version=2),
-    lambda values: values["native"]["native_fields"].pop("balance_counts"),
-    lambda values: values["native"]["native_fields"].pop("product_risk_valid"),
-    lambda values: values["native"]["native_fields"].update(balance_counts=_array([], "<i8")),
+@pytest.mark.parametrize("mutate, reason", [
+    (lambda values: values["metadata"].pop("product_schema"), "calendar family/product/order schema mismatch"),
+    (lambda values: values["metadata"].update(order_schema=2), "calendar family/product/order schema mismatch"),
+    (lambda values: values["metadata"].update(financial_contract="untrusted"), "financial schema mismatch"),
+    (lambda values: values["native"].update(native_type="untrusted.NativeResult"), "native snapshot schema"),
+    (lambda values: values["native"]["native_fields"].update(schema_version=2), "financial schema mismatch"),
+    (lambda values: values["native"]["native_fields"].pop("balance_counts"), "missing financial snapshot fields"),
+    (lambda values: values["native"]["native_fields"].pop("product_risk_valid"), "missing financial snapshot fields"),
+    (lambda values: values["native"]["native_fields"].update(balance_counts=_array([], "<i8")),
+        "financial snapshot array alignment"),
 ], ids=["missing-product-schema", "order-schema", "contract-schema", "foreign-native-type", "native-schema",
         "missing-balance-buffer", "missing-product-mask", "balance-alignment"])
-def test_verified_actual_calendar_copies_reject_missing_or_mismatched_schema(tmp_path, mutate):
+def test_verified_synthetic_calendar_rejects_missing_or_mismatched_schema(tmp_path, calendar_fields, mutate, reason):
     path = tmp_path / "manifest.json"
-    sha = _copy_verified_calendar(path, mutate)
-    with pytest.raises(ValueError):
+    mutate(calendar_fields)
+    sha = _calendar_packet(path, calendar_fields)
+    with pytest.raises(ValueError, match=reason):
         cold.read_field_input(path, manifest_sha256=sha)
 
 
-def test_unsupported_calendar_role_is_unavailable_without_dropping_original_fields(tmp_path):
+def test_unsupported_calendar_role_is_unavailable_without_dropping_original_fields(tmp_path, calendar_fields):
     path = tmp_path / "manifest.json"
-    sha = _copy_verified_calendar(path, lambda values: values["metadata"].update(risk_schema=1))
+    calendar_fields["metadata"]["risk_schema"] = 1
+    sha = _calendar_packet(path, calendar_fields)
     source = cold.read_field_input(path, manifest_sha256=sha)
     assert source.view_data is None
     assert set(source.retained["fields"]) == {"metadata", "native", "observation_history"}
