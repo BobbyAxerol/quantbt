@@ -4,12 +4,13 @@ The tiny capture fixture narrows synthetic list domains, not any registered
 request, profile, trace retention, financial result or production writer cap.
 """
 from dataclasses import dataclass, replace
-from pathlib import Path
 import shutil
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+
+from test_combined_closure import reviewed_source_root
 
 from quantbt.backends.financial_observations import FinancialObservationHistory
 
@@ -18,9 +19,6 @@ from tools.q121_runtime.limited165.combined_requests import CASES, build
 from tools.q121_runtime.limited165.packets import read_packet, write_packet
 from tools.q121_runtime.limited165.wire_capture import CapturePlan, ClosedCapture, SIGNED_ALIAS_ERROR, object_layout
 from tools.q121_runtime.limited165.wire_schema import Layout, canonical_dtype, measure, roster, validate_roster
-
-ROOT = Path(__file__).resolve().parents[2]
-
 
 def _walk(node, path="native"):
     yield path, node
@@ -279,9 +277,9 @@ def test_unknown_overflow_and_unregistered_exception_domains_fail_closed():
 
 
 @pytest.mark.parametrize("case_id", CASES)
-def test_registered_requests_never_promote_caps_or_templates_to_source_certificates(case_id):
+def test_registered_requests_never_promote_caps_or_templates_to_source_certificates(case_id, reviewed_source_root):
     request = build(case_id)
-    proof = output.plan_for_combined(request, case_id=case_id)
+    proof = output.plan_for_combined(request, case_id=case_id, root=reviewed_source_root)
     certificate = proof.certificate()
     assert not certificate["source_failures"]
     assert certificate["request_sha256"]
@@ -303,19 +301,19 @@ def test_registered_requests_never_promote_caps_or_templates_to_source_certifica
     assert proof.capture_plan.preflight()["status"] in {"DECLARED_WIRE_DOMAIN_FITS", "REJECT_OUTPUT_BOUND"}
 
 
-def test_request_mutation_is_not_accepted_on_matching_cardinalities():
+def test_request_mutation_is_not_accepted_on_matching_cardinalities(reviewed_source_root):
     request = build("D04")
     changed = replace(request, financial=replace(request.financial, as_of=99))
     with pytest.raises(ValueError, match="IDENTITY_CHANGED"):
-        output.plan_for_combined(changed, case_id="D04")
+        output.plan_for_combined(changed, case_id="D04", root=reviewed_source_root)
 
 
-def test_source_pin_invalidation_removes_plan_before_request_qualification(tmp_path):
-    names = set(output.source_pins(ROOT)) | {output.DESIGN}
+def test_source_pin_invalidation_removes_plan_before_request_qualification(tmp_path, reviewed_source_root):
+    names = set(output.source_pins(reviewed_source_root)) | {output.DESIGN}
     for name in names:
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, target)
+        shutil.copyfile(reviewed_source_root / name, target)
     assert output.verify_sources(tmp_path) == ()
     path = tmp_path / "rust/native_event/src/order_output/algorithms.rs"
     path.write_bytes(path.read_bytes() + b"\n// changed source\n")
@@ -325,14 +323,26 @@ def test_source_pin_invalidation_removes_plan_before_request_qualification(tmp_p
     assert proof.source_failures == ("rust/native_event/src/order_output/algorithms.rs",)
 
 
-def test_source_changes_after_planning_invalidate_the_certificate(monkeypatch):
+def test_source_changes_after_planning_invalidate_the_certificate(monkeypatch, reviewed_source_root):
     proof = output.CombinedOutputProof("synthetic", _synthetic_plan(), _small_counts(), (),
-                                     source_root=ROOT)
+                                     source_root=reviewed_source_root)
+    assert not proof.certificate()["source_failures"]
     monkeypatch.setattr(output, "verify_sources", lambda root: ("changed-source.rs",))
     record = proof.certificate()
     assert record["source_failures"] == ["changed-source.rs"]
     assert record["declared_wire_domain"] is None and record["counts"] is None
     assert record["status"] == "HOLD_OUTPUT_BOUND"
+
+
+def test_historical_pins_hold_current_checkout_before_request_qualification():
+    proof = output.plan_for_combined(object(), case_id="D04")
+    record = proof.certificate()
+    assert "src/quantbt/endpoint.py" in record["source_failures"]
+    assert record["unresolved"] == ["source_pins"]
+    assert proof.capture_plan is None and proof.counts is None
+    assert record["status"] == "HOLD_OUTPUT_BOUND"
+    assert not record["actual_source_certified"] and not record["complete_output_bound"]
+    assert record["native_execution"] == "NOT_AUTHORIZED"
 
 
 def test_declared_wire_fit_cannot_clear_proof_holds():

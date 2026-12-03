@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from test_combined_closure import reviewed_source_root
+
 from tools.q121_runtime.limited165.combined_invocation import (
     FRAME_COUNT, SOURCE_SPAN_BYTES, SITES, TRACEBACK_BYTES,
     _frame_preflight, _span_bound, source_preflight,
@@ -64,9 +66,15 @@ def test_runtime_code_identity_uses_qualified_name_and_location():
         _frame_preflight(code.replace(co_filename="x"*193), "_frame_fixture", "_frame_target")
 
 
-def test_all_five_registered_source_sites_without_engine_import():
-    sites = source_preflight(ROOT)
+def test_all_five_registered_source_sites_without_engine_import(reviewed_source_root):
+    sites = source_preflight(reviewed_source_root)
     assert len(sites) == FRAME_COUNT == 5
     assert [row["function"] for row in sites] == [row[1] for row in SITES]
     assert all(row["source_span_bytes"] <= SOURCE_SPAN_BYTES for row in sites)
     assert TRACEBACK_BYTES == 6592
+
+
+def test_current_financial_order_callsite_exceeds_the_registered_source_span():
+    with pytest.raises(ValueError, match="source span exceeds invocation domain"):
+        _span_bound(ROOT / "src/quantbt/endpoint.py",
+                    "QuantBTEndpoint.backtest", "run_native_financial_orders")

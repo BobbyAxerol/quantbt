@@ -5,13 +5,12 @@ import shutil
 
 import pytest
 
+from test_combined_closure import reviewed_source_root
+
 from tools.q121_runtime.limited165 import combined_literals as literals
 from tools.q121_runtime.limited165.combined_output import CombinedCounts, build_combined_layout
 from tools.q121_runtime.limited165.wire_capture import ClosedCapture, object_layout
 from tools.q121_runtime.limited165.wire_schema import Layout, canonical_dtype, roster, validate_roster
-
-ROOT = Path(__file__).resolve().parents[2]
-
 
 def _plan():
     return build_combined_layout(CombinedCounts(commands=1, orders=1, fills=1,
@@ -59,26 +58,28 @@ def _assert_domain(node, value):
             _assert_domain(child, item)
 
 
-def test_reviewed_source_pins_and_no_payload_witness_reads(monkeypatch):
+def test_reviewed_source_pins_and_no_payload_witness_reads(monkeypatch, reviewed_source_root):
     plan = _plan()
     read = Path.read_bytes
     seen = set()
+    assert not any(name.startswith((".maturin/", "docs/")) for name in literals.SOURCE_PINS)
+    # CapturePlan also validates against the tracked, digest-checked roster.
+    tracked_roster = literals.ROOT / "tools/q121_runtime/limited165/actual_roster.json"
+    allowed = {reviewed_source_root / name for name in literals.SOURCE_PINS} | {tracked_roster}
 
     def source_only(path):
-        name = path.relative_to(ROOT).as_posix()
-        assert name in literals.SOURCE_PINS
-        assert not name.startswith((".maturin/", "docs/"))
-        seen.add(name)
+        assert path in allowed, path
+        seen.add(path)
         return read(path)
 
     monkeypatch.setattr(Path, "read_bytes", source_only)
-    literals.tighten_static_layout(plan)
-    assert seen == set(literals.SOURCE_PINS)
+    literals.tighten_static_layout(plan, root=reviewed_source_root)
+    assert seen == allowed
 
 
-def test_fixed_schemas_have_exact_per_value_lengths_and_all_six_rosters():
+def test_fixed_schemas_have_exact_per_value_lengths_and_all_six_rosters(reviewed_source_root):
     before = _plan()
-    after = literals.tighten_static_layout(before)
+    after = literals.tighten_static_layout(before, root=reviewed_source_root)
     validate_roster(after.native)
     old, new = _classes(before), _classes(after)
     assert set(new) == set(roster()["classes"]) and len(new) == 6
@@ -118,9 +119,9 @@ def test_all_schema_names_dtypes_and_widths_match_the_source_roster():
     assert literals.ORDER_ENUM_SCHEMA[0][1][-1] == (10, "Expired")
 
 
-def test_only_catalogued_fields_change_and_all_dynamic_domains_survive():
+def test_only_catalogued_fields_change_and_all_dynamic_domains_survive(reviewed_source_root):
     before = _plan()
-    after = literals.tighten_static_layout(before)
+    after = literals.tighten_static_layout(before, root=reviewed_source_root)
     assert after.metadata is before.metadata and after.history is before.history
     assert after.masks is before.masks and after.wheel_sha256 == before.wheel_sha256
     for class_name, old in _classes(before).items():
@@ -134,12 +135,13 @@ def test_only_catalogued_fields_change_and_all_dynamic_domains_survive():
     assert _classes(after)["FinancialObservationOutputCore"] == _classes(before)["FinancialObservationOutputCore"]
     assert dict(after.root.fields)["exception"] == dict(before.root.fields)["exception"]
     assert dict(after.root.fields)["capture_errors"] == dict(before.root.fields)["capture_errors"]
-    assert literals.tighten_static_layout(after) == after
+    assert literals.tighten_static_layout(after, root=reviewed_source_root) == after
 
 
-def test_finite_labels_preserve_list_counts_and_optional_items():
+def test_finite_labels_preserve_list_counts_and_optional_items(reviewed_source_root):
     before = _plan()
-    old, new = _classes(before), _classes(literals.tighten_static_layout(before))
+    old = _classes(before)
+    new = _classes(literals.tighten_static_layout(before, root=reviewed_source_root))
     for (class_name, name), labels in literals.FINITE_LABELS.items():
         source, node = _at(old[class_name], name), _at(new[class_name], name)
         while source.kind == "list":
@@ -154,33 +156,33 @@ def test_finite_labels_preserve_list_counts_and_optional_items():
                    for _, name in literals.FINITE_LABELS)
 
 
-def test_unknown_getters_metadata_and_errors_do_not_become_closed():
+def test_unknown_getters_metadata_and_errors_do_not_become_closed(reviewed_source_root):
     plan = _plan()
     node = _change(plan.native, ("order_execution", "array_schema"), Layout("unknown"))
     node = _change(node, ("order_execution", "algorithms", "known_status"), Layout("unknown"))
     plan = replace(plan, native=node, metadata=Layout("unknown"))
-    after = literals.tighten_static_layout(plan)
+    after = literals.tighten_static_layout(plan, root=reviewed_source_root)
     assert _at(after.native, "order_execution", "array_schema").kind == "unknown"
     assert _at(after.native, "order_execution", "algorithms", "known_status").kind == "unknown"
     assert after.metadata.kind == "unknown"
     assert after.preflight()["status"] == "HOLD_OUTPUT_BOUND"
 
 
-def test_nested_unknown_static_domains_survive_and_smaller_caps_are_not_raised():
+def test_nested_unknown_static_domains_survive_and_smaller_caps_are_not_raised(reviewed_source_root):
     plan = _plan()
     schema = _at(plan.native, "order_execution", "array_schema")
     node = _change(plan.native, ("order_execution", "array_schema"),
                    replace(schema, item=Layout("unknown")))
-    after = literals.tighten_static_layout(replace(plan, native=node))
+    after = literals.tighten_static_layout(replace(plan, native=node), root=reviewed_source_root)
     assert _at(after.native, "order_execution", "array_schema").item.kind == "unknown"
     node = _change(plan.native, ("order_execution", "array_schema"), replace(schema, maximum=1))
     with pytest.raises(ValueError, match="contradictory static schema layout"):
-        literals.tighten_static_layout(replace(plan, native=node))
+        literals.tighten_static_layout(replace(plan, native=node), root=reviewed_source_root)
 
 
-def test_header_reduces_without_changing_arrays_or_wire_limits():
+def test_header_reduces_without_changing_arrays_or_wire_limits(reviewed_source_root):
     before = _plan()
-    after = literals.tighten_static_layout(before)
+    after = literals.tighten_static_layout(before, root=reviewed_source_root)
     wide, tight = before.preflight(), after.preflight()
     assert tight["header_bytes"] < wide["header_bytes"]
     assert all(tight[key] == wide[key] for key in (
@@ -189,8 +191,8 @@ def test_header_reduces_without_changing_arrays_or_wire_limits():
     assert tight["status"] == "DECLARED_WIRE_DOMAIN_FITS"
 
 
-def test_full_static_values_are_captured_not_trimmed_and_overflow_rejects():
-    plan = literals.tighten_static_layout(_plan())
+def test_full_static_values_are_captured_not_trimmed_and_overflow_rejects(reviewed_source_root):
+    plan = literals.tighten_static_layout(_plan(), root=reviewed_source_root)
     capture = ClosedCapture(plan, proof_kind="synthetic_test")
     classes = _classes(plan)
     for (class_name, name), value in literals.STATIC_VALUES.items():
@@ -209,12 +211,12 @@ def test_full_static_values_are_captured_not_trimmed_and_overflow_rejects():
         capture.value(scalar, "\n")
 
 
-def test_every_changed_or_missing_source_invalidates_without_digest_refresh(tmp_path):
+def test_every_changed_or_missing_source_invalidates_without_digest_refresh(tmp_path, reviewed_source_root):
     plan = _plan()
     for name in literals.SOURCE_PINS:
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, target)
+        shutil.copyfile(reviewed_source_root / name, target)
     assert literals.verify_sources(tmp_path) == ()
     for name in literals.SOURCE_PINS:
         target = tmp_path / name
@@ -229,11 +231,11 @@ def test_every_changed_or_missing_source_invalidates_without_digest_refresh(tmp_
     assert literals.verify_sources(tmp_path) == (missing,)
 
 
-def test_source_symlink_is_not_a_reviewed_regular_source(tmp_path):
+def test_source_symlink_is_not_a_reviewed_regular_source(tmp_path, reviewed_source_root):
     name = next(iter(literals.SOURCE_PINS))
     target = tmp_path / name
     target.parent.mkdir(parents=True)
-    target.symlink_to(ROOT / name)
+    target.symlink_to(reviewed_source_root / name)
     assert name in literals.verify_sources(tmp_path)
     with pytest.raises(ValueError, match="combined literal source pins"):
         literals.tighten_static_layout(_plan(), root=tmp_path)

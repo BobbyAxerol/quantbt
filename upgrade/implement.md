@@ -80854,3 +80854,23 @@ sửa nhầm method xuất hiện sớm hơn, nên đã thu hẹp thay đổi v�
 đối chứng từ chối. Lượt lại đạt **32/32** ca source-only.
 Giữ JUnit hai lượt FAIL và các archive synthetic. Cleanup
 lượt đạt thu 1.380.352 byte và 88 inode.
+
+Ba file reactive/C02 hiện hành đạt **30/30** trên ELF A206.
+Giữ đối chứng native score, phí/funding, future mutation và
+account contract. Cleanup cùng lượt thu hồi 92 tệp cache JIT
+Numba của A060 và scratch rỗng. Kiểm lại 772 file giữ,
+thu 4.861.952 byte và 105 inode.
+
+Bốn file combined FX đạt **80/80**. Phép kiểm lịch sử đọc
+89 blob Git chính xác đã ghim ở `5ae5fdb`, gồm bounds, ABI
+schema, literal/call sites và các mutation. Phép kiểm trên
+checkout hiện tại giữ `HOLD` ở source pins hoặc giới hạn
+source span. Lượt này không cấp chứng nhận output native
+cho nguồn đã đổi. Giữ JUnit lượt đầu có một lỗi census
+đường dẫn. Lượt cuối niêm phong 491 fixture và thu
+7.213.056 byte, 677 inode.
+
+Core CPython 3.12 trên `05f4128`, job `144276263098`, cũng
+FAIL 100/207 shard. 1.243 ID lỗi đều trùng với kết quả
+CPython 3.11. Log gốc SHA-256
+`244fade30e1e9f7142723a67d18888cb81279fe67f062c9eac12faafcdf7ffd3`.
