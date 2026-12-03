@@ -80874,3 +80874,13 @@ Core CPython 3.12 trên `05f4128`, job `144276263098`, cũng
 FAIL 100/207 shard. 1.243 ID lỗi đều trùng với kết quả
 CPython 3.11. Log gốc SHA-256
 `244fade30e1e9f7142723a67d18888cb81279fe67f062c9eac12faafcdf7ffd3`.
+
+Audit nguồn đạt **18/18**. Test dùng Git để đọc đúng 29
+preimage của ba manifest và giữ hash archive gốc. Chỉ thêm
+checksum cùng hai fixture nhỏ cho kiểm nguồn. Kiểm hiện
+hành vẫn giữ audit capture opt-in và clock của terminal
+owner. Packet traceback đạt **3/3** trên CPython 3.12.
+Đối chứng trực tiếp trên 3.11.17 và 3.13.16 trả
+`HOLD_TRACEBACK_BOUND` vì cả hai ngoài phạm vi formatter đã
+ghim. Cleanup lượt chung thu 20.480 byte và 5 inode, giữ
+JUnit, log từng interpreter và hash.

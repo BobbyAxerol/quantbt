@@ -1,4 +1,5 @@
 import hashlib
+import sys
 
 import pytest
 
@@ -11,12 +12,17 @@ def pins():
 
 def test_actual_source_call_chain_has_a_finite_six_frame_domain_without_importing_it():
     proof = s.report(pins(), message_bytes=168)
-    assert proof["status"] == "FINITE_BOUND_FOR_BOUND_FRAME_DOMAIN", proof
-    assert proof["frame_count"] == 6
-    assert proof["traceback_bytes"] < 2048
     assert proof["binding"] == "SOURCE_CANONICAL_NOT_LIVE"
     assert proof["runtime_live_binding_required_before_finance"] is True
     assert proof["native_execution_authorized"] is False
+    if sys.version_info[:2] != (3, 12):
+        assert proof["status"] == "HOLD_TRACEBACK_BOUND"
+        assert proof["unproved"] == ["CPYTHON_312_UNBOUND"]
+        assert proof["traceback_bytes"] is None
+    else:
+        assert proof["status"] == "FINITE_BOUND_FOR_BOUND_FRAME_DOMAIN", proof
+        assert proof["frame_count"] == 6
+        assert proof["traceback_bytes"] < 2048
 
 
 def test_changed_source_pin_cannot_be_replaced_by_a_forecast():
