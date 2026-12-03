@@ -79411,3 +79411,68 @@ Installed tuần tự tối đa 150 giây/role và 300 giây gộp,
 128 MiB scratch, 8 MiB retained, 2 GiB RSS. Dự phòng
 5 GiB và 10.000 inode. Chỉ dọn staging/site/cache riêng
 sau kiểm PID/FD. Rehash wheels, JUnit, fixtures và packets.
+
+##### Exit installed A197E · Publication guard delta
+
+Ứng viên `88a1f75`, tree `0f0b788` và ELF `15bddbce…`
+đạt **75/75** trên direct và rebuilt core. Có 46 ca source
+được chọn, gồm cả hai mode ở mỗi sửa namespace/work, và 29
+ca bổ sung cho detached, predecessor, RI/APF/V6. Hai role
+qua RECORD/import origin và 846 core member. Bốn packet
+COR-12 và JSON child sau chuẩn hóa PID trùng nhau, giữ
+3/0 hoặc 0/3, client cash C3+20 và NAV 20.020.
+Hai role tuần tự 166,463 giây. Host cleanup giữ đủ 55
+tệp fixture mỗi vai trò, rehash wheel/log/JUnit, thu hồi
+140.513.280 byte và 6.092 inode theo thực đo.
+
+Đóng delta lỗi publication trong phạm vi COR-12 installed.
+Giai đoạn lifecycle public tiếp tục trên exact source A197E.
+Những hàng risk, ambiguity, Original và paper/live giữ
+điều kiện theo từng claim. Hosted CI chờ gói duyệt Gate E.
+[Biên nhận A197E installed](../docs/upgrades/oma/convergence-a197e-cor12-guard-installed.json)
+
+##### A198 · Lifecycle opt-in cho cash-spot GTC trên suffix
+
+Scope đã duyệt theo Goal và guide §10.7, COR-12, TRG-04/07,
+MTX-08. Nền source là ứng viên hội tụ `88a1f75` đã đạt A197E. Q121 giữ
+accepted revision, latency, admission, reserve, fill, ledger và
+codec. OMA giữ binding opt-in, oracle và hành vi public.
+RI/APF chỉ đọc kết quả qua cutoffs và owner hiện hành.
+
+Ghim một account và instrument cash-spot, lệnh BUY/SELL GTC lots, fixed price
+grid, lựa chọn OHLC/OLHC và cùng minute volume. Dùng lại kiểu
+command Place, Amend và Cancel. Dùng native arrival latency cho từng
+action. Giữ revision trước cho đến khi amend đã được chấp nhận.
+Cancel pending còn giữ order và reserve, native nhả đúng lúc effective.
+Khi command đến cùng tick với touch đã đủ điều kiện, xử lý touch của
+revision đang làm việc trước, sau đó mới admit thay đổi. Lệnh được
+đổi dùng phần giá sau arrival, giữ priority khi giảm size cùng giá,
+cấp priority mới khi tăng size hoặc đổi giá như hợp đồng native.
+
+Ghim report vào revision lịch sử cùng command và cursor đã có. Variant
+mới của codec append sau tag hiện tại. Kiểm rollback/đọc packet của
+C1.1–C1.4 và A197 với capability cũ. Từ chối unsupported combinations
+trước native hoặc theo error được công bố của owner. Phần ghép giữa
+mutation công khai và protection, venue profiles, risk, ambiguity có
+hàng riêng trước khi claim rộng hơn.
+
+Exit gồm cancel trước/sau touch và đúng tick, amend đổi giá trước/sau
+High đã qua, partial SELL3 khớp 2 ở 108 trên rev1 rồi 1 ở 109 ở nến
+sau trên rev2. Amend tổng xuống dưới 2 giữ rev1/reserve và trả
+AMEND_TOTAL_BELOW_FILLED. Kiểm cạnh tranh cùng tick với hai thứ tự priority,
+không retrofill ở callback, cutoff trước close, sau commit trước receipt
+và cold khi có mutation chờ. Cả hai feedback policy và hai role wheel
+trên đúng ELF, chạy ca phụ thuộc Q121/RI/APF đã ghim. Giữ evidence
+tốt và lỗi theo từng capability.
+
+Mỗi lượt đóng băng SHA/tree, profile, mutation schedule, fixture, roster,
+wheel/ELF và ngân sách trước runtime. Dùng cache đã ghim và một worker.
+Native 300 giây, 224 MiB tăng mới và 24 MiB evidence, 2 GiB RSS. Source
+180 giây, 64 MiB scratch, 768 MiB RSS. Installed hai role tuần tự tối đa
+150 giây/role trong 300 giây, 128 MiB scratch và 8 MiB retained.
+Dự phòng 5 GiB và 10.000 inode. Nếu thực đo cần thay envelope, ghi
+nonpass trước lần chạy lại. Kiểm host PID/FD, chỉ dọn scratch named
+paths, ghi hash/bytes sau cleanup và giữ wheel/log/packet/FAIL.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Owner ExecutionPlan](../docs/architecture/execution-plan.md) ·
+[Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
