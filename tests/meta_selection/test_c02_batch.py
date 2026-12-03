@@ -10,8 +10,9 @@ from quantbt.core.runtime_governance import RuntimeBudgetError, RuntimeCanceledE
 from quantbt.backends.reactive_wfo_batch import ReactiveWfoCandidateBatchSchedulerV1, reactive_wfo_marker_key
 from quantbt.optimization.meta_selection.reactive_batch_witness import OriginalReactiveBatchWitnessReducer
 from quantbt.strategies.reactive_wfo import prepare_reactive_wfo_strategy
+from tests.meta_selection.reactive_reset_fixture import reactive_reset_endpoint
 from tests.test_phase76_reactive_wfo import (
-    _bars, _endpoint, _config, _TaskStrategy, _CandidateBatchReactiveFactory,
+    _bars, _config, _TaskStrategy, _CandidateBatchReactiveFactory,
     _CandidateBatchLocalErrorReactiveFactory,
 )
 
@@ -19,7 +20,7 @@ from tests.test_phase76_reactive_wfo import (
 def fixture(*, error=False, deadline=None):
     data = _bars()
     factory = (_CandidateBatchLocalErrorReactiveFactory() if error else _CandidateBatchReactiveFactory())
-    runtime = _endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=factory,
+    runtime = reactive_reset_endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=factory,
         walkforward_config=_config(mode="mode_4_is_only_robust"), symbols=["BTC"])
     engine = _ReactiveSelectionEngine(runtime=runtime, config=runtime.config)
     folds = engine.build_folds(runtime._prepared_runner.idx)
@@ -125,7 +126,7 @@ def test_c02_t06_batch_meta_global_stays_unsupported():
         strategy_lifecycle_policy="isolated_v1", scoring_backend="endpoint",
         meta_selection=dict(mode="active", native_batch_policy="reference"))
     with pytest.raises((ValueError, NotImplementedError), match="META_METHODOLOGY_UNSUPPORTED"):
-        _endpoint(data).prepare_reactive_walk_forward(data=data,
+        reactive_reset_endpoint(data).prepare_reactive_walk_forward(data=data,
             strategy_factory=_CandidateBatchReactiveFactory(), walkforward_config=config, symbols=["BTC"])
 
 

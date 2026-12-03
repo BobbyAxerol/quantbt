@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, get_event_clock_contract
 from quantbt.preparation import CachePolicy, NativeExecutionPreparationCache
 
 
@@ -17,7 +18,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-NEXT_OPEN = 3
+NEXT_CLOSE_CODE = get_event_clock_contract(EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE).contract_code
 
 
 def _template(cache: NativeExecutionPreparationCache, *, bars: int = 12):
@@ -43,7 +44,7 @@ def _template(cache: NativeExecutionPreparationCache, *, bars: int = 12):
         maintenance_ratio=0.005,
         slippage_rate=0.0001,
         use_funding=False,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_CLOSE_CODE,
     )
 
 

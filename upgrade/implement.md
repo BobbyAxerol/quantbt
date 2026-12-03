@@ -80641,3 +80641,13 @@ fixture OMA SDK. Module đích chạy riêng đạt **8/8** và năm
 module package thu thập đủ 319 ca. Cleanup fixture tổng hợp
 thu 356.352 byte và 87 inode sau rà 197 PID, giữ hash của
 35 file giả lập, JUnit và log. [Sharder](../tools/run_test_shards.py)
+
+Fixture Core W3/reactive-reset và hai kiểm điều phối benchmark
+chọn V2 tường minh cho contract numeric/IR đang hỗ trợ. Giữ
+fixture lịch sử, assertions và gốc so sánh từng arm. Bốn nhóm
+kiểm hẹp đạt **91 PASS, 3 SKIP** theo điều kiện route đã có về
+original account và same-close scalar scorer. Bảy ca HMA phản
+hồi cùng bar còn theo fixture V3 lịch sử. Giữ JUnit và hash
+trong `recovery-clock-cleanup-verified.json`. Không phát sinh
+thư mục pytest riêng trong bốn nhóm; site A206 tiếp tục phục
+vụ các lượt test Core hẹp.

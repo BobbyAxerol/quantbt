@@ -5,14 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from tests.test_phase76_reactive_wfo import _bars, _endpoint, _config, _ReactiveFactory
+from tests.meta_selection.reactive_reset_fixture import reactive_reset_endpoint
+from tests.test_phase76_reactive_wfo import _bars, _config, _ReactiveFactory
 
 
 @pytest.mark.parametrize("meta", [None, "shadow", "active"])
 @pytest.mark.parametrize("change", ["carry", "multi_symbol", "async_frames"])
 def test_c02_t06_account_preflight_before_strategy_or_native_work(meta, change, monkeypatch):
     data = _bars()
-    endpoint = _endpoint(data)
+    endpoint = reactive_reset_endpoint(data)
     config = replace(_config(mode="mode_4_is_only_robust"), optimization_schedule="per_fold_causal",
         optuna_trials=8,
         calendar_contract="exact_v2", strategy_lifecycle_policy="isolated_v1", scoring_backend="endpoint",
