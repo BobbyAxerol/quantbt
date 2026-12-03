@@ -81119,3 +81119,22 @@ của lần CI cũ. Core `47134613920` trên `31f4d46` đã vào bước
 `Test` ở cả ba job, với bản sửa giữ đủ 704 ID lịch sử.
 [Core cũ](https://github.com/BobbyAxerol/quantbt/actions/runs/47131729114) ·
 [Core đang chạy](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920)
+
+###### Gate E B8 · Hồi quy installed bổ sung cho bốn hàng RI
+
+Artifact CPython 3.12 `15738803864` trên `31f4d46` đạt
+**28/28** ca khác nhau trong 38,64 giây. Step 58 #11 có 12 ca
+depth, FOK, pending receipt, transfer và funding sau restore.
+#19 có sáu ca cash Quick, archive, funding replay và typed
+readback trên fixture tổng hợp. #27 có tám ca clock vintage,
+giới hạn catalog và khôi phục checkpoint. #28 có bốn ca
+Quick/Research publication và Forward vintage. Hai ca transfer
+được dẫn ở cả #11 và #19. Các ca gọi CLI cần đối chiếu riêng
+origin của tiến trình con. Gate E tiếp tục chờ Core và đủ
+biên nhận trên pin chung.
+
+Worker dùng một cặp wheel, kiểm origin và ELF, và giữ JUnit
+cùng fixture. Cleanup thu 31.289.344 byte và 1.132 inode,
+receipt SHA-256
+`65b02c1e10bce5f3e285875451b5e1e875627238b5a278fda84406c9894a798c`.
+[Native CI và artifact](https://github.com/BobbyAxerol/quantbt/actions/runs/47134623265)
