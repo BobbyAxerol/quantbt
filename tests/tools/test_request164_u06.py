@@ -2,6 +2,8 @@
 from dataclasses import FrozenInstanceError, fields, replace
 from fractions import Fraction
 import json
+from pathlib import Path
+import subprocess
 import sys
 
 import pytest
@@ -11,6 +13,7 @@ from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_replay import FinancialCurrency, FinancialReplayRequest
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from tools.q121_runtime.cold164 import oracles
+from tools.q121_runtime.request164.boundary import RequestBoundary
 from tools.q121_runtime.request164.cases import PreparedCase, expected
 from tools.q121_runtime.request164.u06 import (
     ACCRUAL_IDS, BORROW_ID, CONTRACT_REFS, DAY, TERMS_ID, cases,
@@ -346,6 +349,46 @@ def test_schema_validation_does_not_claim_economic_or_tier_support():
 
 
 def test_preparation_does_not_load_endpoint_backend_or_native():
+    root = Path(__file__).resolve().parents[2]
+    boundary = next((finder for finder in sys.meta_path if isinstance(finder, RequestBoundary)), None)
+    if boundary is None:
+        probe = """
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root))
+from tools.q121_runtime.request164.boundary import RequestBoundary
+
+boundary = RequestBoundary(root)
+boundary.install()
+from tools.q121_runtime.request164.u06 import cases
+
+count = len(cases())
+print(json.dumps((list(sys.modules), cases.__code__.co_filename, count, boundary.report())))
+"""
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", probe, str(root)],
+            cwd=root, capture_output=True, text=True, timeout=15,
+        )
+        assert result.returncode == 0, result.stderr
+        modules, origin, count, report = json.loads(result.stdout)
+    else:
+        # The owner's qualification worker is already cold and forbids subprocesses.
+        count = len(cases())
+        modules, origin, report = sys.modules, cases.__code__.co_filename, boundary.report()
+
     roots = ("_quantbt_native", "quantbt_native", "quantbt.endpoint", "quantbt.backends", "quantbt.engines")
-    assert not [name for name in sys.modules
+    assert not [name for name in modules
                 if any(name == root or name.startswith(root + ".") for root in roots)]
+    assert Path(origin) == root / "tools/q121_runtime/request164/u06.py"
+    assert count == 12
+    assert report["status"] == "PASS_CONTRACT_ONLY_BOUNDARY"
+    assert report["violations"] == []
+    assert report["native_execution_authorized"] is False
+    assert report["package_startup"] == "NAMESPACE_ONLY_NO_INIT"
+    assert {
+        "quantbt.core.carry", "quantbt.core.financial_replay",
+        "quantbt.core.financial_observations", "quantbt.core.product_lifecycle",
+    } <= report["loaded_source_modules"].keys()

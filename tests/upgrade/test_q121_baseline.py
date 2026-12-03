@@ -176,7 +176,8 @@ def synthetic_admission(monkeypatch):
     # Fabricated unit inputs test admission rules; never become phase receipts.
     monkeypatch.setattr(admission, "source_inventory", lambda root: {"synthetic.py": "a" * 64})
     monkeypatch.setattr(admission, "artifact_hashes", lambda root: {"core.whl": "b" * 64, "native.whl": "c" * 64})
-    identity = {"prefix": sys.prefix, "modules": {"quantbt": str(Path(sys.prefix) / "lib/site-packages/quantbt/__init__.py")},
+    installed_prefix = Path("/synthetic-b0")
+    identity = {"prefix": str(installed_prefix), "modules": {"quantbt": str(installed_prefix / "lib/site-packages/quantbt/__init__.py")},
                 "imported_core_version": "1.2.0", "distributions": {"quantbt-engine": {"editable": False}},
                 "native": {"available": True, "compatible": True, "executable": True, "version": "0.4.3", "binary_sha256": {"synthetic.so": "d" * 64}}}
     observations = {"results": [{"id": key, "actual": {"unit_fixture": True}, "expected": {"unit_fixture": True}} for key in sorted(admission.CASE_IDS)]}
@@ -223,7 +224,7 @@ def test_production_capture_rejects_review_counterexamples(synthetic_admission, 
     elif mutation == "editable": capture["b0"]["distributions"]["quantbt-engine"]["editable"] = True
     elif mutation == "incompatible_native": capture["b0"]["native"]["executable"] = False
     elif mutation == "fake_command": receipts["b0-identity"]["command"] = [sys.executable, "-I", "-B"]
-    elif mutation == "wrong_b1_origin": capture["b1"]["modules"]["quantbt"] = str(Path(sys.prefix) / "lib/quantbt/__init__.py")
+    elif mutation == "wrong_b1_origin": capture["b1"]["modules"]["quantbt"] = capture["b0"]["modules"]["quantbt"]
     if mutation in ("bad_origin", "editable", "incompatible_native", "wrong_b1_origin"):
         label = "b1" if mutation == "wrong_b1_origin" else "b0"
         receipts[label + "-identity"]["stdout"] = receipts[label + "-identity-repeat"]["stdout"] = json.dumps(capture[label])

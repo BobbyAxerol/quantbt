@@ -507,7 +507,7 @@ def test_origin_and_v4_are_frozen_detached_deepcopy_and_pickle_safe():
                                       (result, "base", None)):
         with pytest.raises(FrozenInstanceError):
             setattr(value, field, replacement)
-    with pytest.raises(ValueError, match="init=False"):
+    with pytest.raises((ValueError, TypeError), match=r"field _json .*init=False"):
         replace(result, _json="{}")
 
 

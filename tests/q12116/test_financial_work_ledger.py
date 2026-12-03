@@ -360,9 +360,9 @@ def test_source_reasons_cannot_be_cleared_by_a_later_successful_account():
 def test_derived_units_and_reasons_cannot_be_replaced_to_hide_source_work():
     lineage, financial = snapshots()
     ledger = build_financial_work_ledger(lineage, financial)
-    with pytest.raises(ValueError, match="init=False"):
+    with pytest.raises((ValueError, TypeError), match=r"field units .*init=False"):
         replace(ledger, units=ledger.units[:1])
-    with pytest.raises(ValueError, match="init=False"):
+    with pytest.raises((ValueError, TypeError), match=r"field reasons .*init=False"):
         replace(ledger, reasons=())
     assert replace(ledger).metadata() == ledger.metadata()
 

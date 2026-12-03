@@ -118,13 +118,19 @@ def _digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_history_formula_sources(root):
+    """Require each source file used by the formula to match its reviewed bytes."""
+    root = Path(root)
+    changed = [name for name, expected in SOURCE_PINS.items()
+               if _digest(root / name) != expected]
+    _need(not changed, "source invalidation: " + repr(changed))
+
+
 def authenticate_history_sources(root=ROOT):
     """Bind the source formula to the retained wheel and current exact sources."""
     root = Path(root)
     pins = verify_build_sources(root)
-    changed = [name for name, expected in SOURCE_PINS.items()
-               if _digest(root / name) != expected]
-    _need(not changed, "source invalidation: " + repr(changed))
+    verify_history_formula_sources(root)
     return dict(wheel_sha256=WHEEL_SHA256, manifest_sha256=MANIFEST_SHA256,
                 source_pins=dict(SOURCE_PINS), retained_build_source_count=len(pins))
 

@@ -1,10 +1,10 @@
 """Synthetic/source-only history induction checks; never native account runs."""
 from copy import deepcopy
 import json
-from pathlib import Path
 
 import pytest
 
+from tests.q12116.controller_source_fixtures import reviewed_controller_sources
 from tools.q121_runtime import controller_bound_history as history
 from tools.q121_runtime import controller_output_inventory as inventory
 from tools.q121_runtime.limited165.wire_schema import measure
@@ -13,6 +13,14 @@ from tools.q121_runtime.limited165.wire_schema import measure
 @pytest.fixture(scope="module")
 def requests():
     return json.loads((history.ROOT / history.MANIFEST).read_bytes())["requests"]
+
+
+@pytest.fixture(scope="module")
+def reviewed_history_formula(tmp_path_factory):
+    return reviewed_controller_sources(
+        history.ROOT, history.SOURCE_PINS, tmp_path_factory,
+        commit="9e530800eca9cd0714638853dc47d04f18bc1179",
+    )
 
 
 @pytest.mark.parametrize("case_id", [f"B{i:02d}" for i in range(1, 12)])
@@ -119,12 +127,17 @@ def test_request_domain_changes_fail_authentication(requests, mutation):
 
 
 @pytest.mark.parametrize("source", list(history.SOURCE_PINS))
-def test_every_formula_source_change_rejects(monkeypatch, source):
-    real = history._digest
-    target = history.ROOT / source
-    monkeypatch.setattr(history, "_digest", lambda path: "0" * 64 if Path(path) == target else real(path))
-    with pytest.raises(ValueError, match="source invalidation"):
-        history.authenticate_history_sources()
+def test_every_formula_source_change_rejects(reviewed_history_formula, source):
+    history.verify_history_formula_sources(reviewed_history_formula)
+    target = reviewed_history_formula / source
+    original = target.read_bytes()
+    try:
+        target.write_bytes(original + b"\n")
+        with pytest.raises(ValueError, match="source invalidation") as rejected:
+            history.verify_history_formula_sources(reviewed_history_formula)
+        assert repr([source]) in str(rejected.value)
+    finally:
+        target.write_bytes(original)
 
 
 def test_retained_wheel_identity_is_not_bypassed(monkeypatch):

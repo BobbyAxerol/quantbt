@@ -145,11 +145,23 @@ def test_copy_and_pickle_keep_explicit_absolute_expiry(records, transform):
 
 def test_only_explicit_expiry_requires_the_new_capability(records):
     business = importlib.import_module("_packet_a_protective_expiry_contract.core.order_business")
+    profile = records.execution.OrderExecutionProfile(
+        revision=1, maximum_orders=8, maximum_reports_per_order=8,
+        maximum_commands_per_callback=8, submit_latency_ns=0, cancel_latency_ns=0,
+        amend_latency_ns=0, feedback_latency_ns=0,
+    )
+    instrument = records.execution.OrderExecutionInstrument(
+        symbol=0, definition_revision=1, kind="position", instrument=0,
+        price_quantum="1", quantity_quantum="1", minimum_lots=1,
+        maximum_lots=100, minimum_quote_notional_count=0,
+    )
     for expiry, expected in [(None, ()), (5, ("order_protective_expiry_v1",))]:
         algorithms = records.algorithms.ExecutionAlgorithmBundle(
             tasks=(task(records, policy=bracket(records, stop_expires_at=expiry)),),
         )
-        bundle = SimpleNamespace(business_response_plan=None, algorithm_bundle=algorithms)
+        bundle = records.execution.OrderExecutionBundle(
+            profile=profile, instruments=(instrument,), algorithm_bundle=algorithms,
+        )
         assert business.required_order_capabilities(bundle) == expected
 
 

@@ -306,7 +306,7 @@ def test_frozen_detached_pickle_and_default_compatibility():
     default = build_financial_work_ledger(lineage, financial)
     assert type(default) is FinancialWorkLedgerV1 and "native_controller_work" not in default.metadata()
     assert default.metadata()["schema"].endswith(".v1")
-    with pytest.raises(ValueError, match="init=False"):
+    with pytest.raises((ValueError, TypeError), match=r"field _joined_json .*init=False"):
         replace(result, _joined_json="{}")
 
 

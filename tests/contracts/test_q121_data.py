@@ -354,7 +354,7 @@ def test_witness_is_not_a_verification_token_or_mutable_column_list():
     bundle = _fixture_bundle()
     fake = replace(bundle.witness, rows_sha256="0" * 64)
     assert isinstance(fake, PreparedBundleWitnessV1)
-    with pytest.raises(ValueError):
+    with pytest.raises((ValueError, TypeError), match=r"field witness .*init=False"):
         replace(bundle, witness=fake)
     object.__setattr__(bundle, "witness", fake)
     object.__setattr__(bundle, "rows", ())

@@ -81613,3 +81613,40 @@ cold Stage3 `c37fe7a609f5788e5846b6970ce375e2e8ba466cd0b5641a761b19b3bcee9bc8`,
 A02 `746343959618caedb3ab011825a8f03ec4f7130ae7b0e7d094f24de36888dad9`,
 A08 `f2384f362abbfc2d87cf94a07d4fd458f59cfcbcc44a8a0a09baf973d083e3bf`
 và cleanup chung `5311c442c2b973c9c114e48a6c173a08024e7b289304b884f7f16d35f7a16671`.
+
+###### Gate E B8 · Đối chiếu Core 3.11/3.13 và sửa fixture portable
+
+Hai job terminal của Core `47134613920` trên `31f4d46` báo
+65/209 shard lỗi ở CPython 3.11 và 66/209 ở 3.13. Hai log có
+529 tên test hoặc file lỗi chung. Bốn ca riêng của 3.13 đều
+là `dataclasses.replace` từ chối field `init=False` bằng
+`TypeError`. Các ca này tiếp tục kiểm đúng tên field và lý
+do từ chối, chấp nhận kiểu ngoại lệ của hai bản Python. Job
+Core 3.12 còn ở bước test trong lần đối chiếu. Native cùng
+pin đã đạt 3/3. [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920)
+
+Fixture expiry dùng `OrderExecutionBundle` đầy đủ và giữ hai
+kỳ vọng capability. Fixture B0 khai báo môi trường cài đặt
+tổng hợp ngoài checkout. U06 dựng 12 request trong tiến trình
+cold với `RequestBoundary` trước import, kiểm origin và báo
+cáo thật từ guard. Hai mươi ca mutation Controller dựng đúng
+blob Git `9e53080`, xác minh đủ pin, sửa byte một file tạm và
+kiểm đúng path bị từ chối. Luồng xác thực lịch sử vẫn kiểm
+seal, wheel và manifest trước khi gọi chung phép kiểm source.
+
+CPython 3.12 local đạt **116/116** ca và kiểm cấu hình roster
+V3 đã ghim. Lượt này dùng một worker, tăng tối đa 16 MiB và giữ
+sàn 5 GiB. Cleanup niêm phong 28 mục và thu 774.144 byte cùng
+59 inode. JUnit SHA-256
+`ffbe5652a69c0b4a43705768d1a5aba0299d1dd7d563d56fb5dcb217d9113b0e`
+và cleanup
+`2c6527541b04c3cc8cee91baef0066179b81e772c75a039a5d17979df57adb82`
+nằm trong `gate-e-868ff3e`.
+
+Log 3.13 có SHA-256
+`5a104e70246b10db765e54c381f3bf87e895a07edb889acd4c70edc0e558dab8`.
+Đã giữ bản tải dở trước khi tải lại. Bảng so sánh theo tên
+`core-cp311-cp313-terminal-diff.json` có SHA-256
+`f7a4ff4dee0cf63f460bb5b6fcd41417f77bd1a6957f73ba90c56727e4dd8180`.
+Số tên lỗi và số shard chỉ mô tả hai job đã kết thúc.
+Các ca phụ thuộc archive gốc và bảy hàng RI còn mở.
