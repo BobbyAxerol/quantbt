@@ -79209,3 +79209,80 @@ riêng SHA/tree sau khi các exit trong scope trước CI đạt.
 [Biên nhận hai wheel](../docs/upgrades/oma/convergence-a196d-native-protection-installed.json) ·
 [Sổ OMA-12](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit)
+
+##### A197 · COR-12: thoát từng phần và công bố cùng mốc nhận
+
+Nền hội tụ `0b86392`, Q121 `95d4679`, RI `3000958`, OMA
+`26aaa56`. OMA giữ oracle, Q121 giữ matcher, bracket và ledger,
+RI/APF đọc report theo quyền và mốc nhận. Dùng lại native
+`ActualFillBracket` với full fill, fill OCO và TP 2/5. Không
+thêm một producer hay account model. Kiểm OHLC và OLHC trên
+cùng O95/H110/L90/C100, parent GTC 10@95 có hiệu lực
+trước open, TP105 và stop92/limit91.
+
+Exit OHLC là +10@95, −4@106, −6@91 và quote 20.020.
+Sequential phải đọc inventory 10/6/0 ở cùng receipt C3+20.
+Sealed nhận ba report trong một snapshot với inventory 0.
+OLHC đối chứng +10@95, −10@91 và quote 19.960. Callback
+trước receipt thấy cùng số dư gốc. Lượt lệnh thử từ feedback
+chừa một lot chưa dùng ở phút đầu, phút sau phẳng tại 100.
+BUY94 xác minh không dùng lại phần đường giá đã xử lý.
+Giữ provenance theo từng report, cursor và operation. Kiểm
+khôi phục và các phản hồi state-dependent trên đường thử
+phù hợp nếu source cho phép. Review tách điều kiện amend/cancel
+tổng quát, risk và ambiguity theo guide.
+
+Lượt oracle một worker, ELF A196D đã ghim, không build native.
+Trần 64 MiB scratch, 768 MiB RSS, 180 giây và 5 GiB/10.000
+inode dự phòng. Chỉ dọn site native cài lại và cache/tmp của
+lượt A197 sau kiểm host. Giữ wheel/ELF, source, JUnit, log và
+kết quả không đạt. Nếu cần sửa native hoặc mở rộng roster,
+ghi budget và inventory của lượt kế trước khi chạy.
+[Guide §10.7.4](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#1074-v12--feedback-contract-sequential-vs-sealed-batch) ·
+[Quyền sở hữu ExecutionPlan](../docs/architecture/execution-plan.md) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+##### A197B · Giới hạn order/command trước publication COR-12
+
+Lượt ngày 03/12 xác nhận cả bốn oracle kinh tế và feedback A197.
+Lượt A197B dùng ELF A196D tái hiện FAIL trên hai chế độ feedback.
+Tại C3+19, cùng số dư client và cùng SELL6. Với max_orders=3,
+nhánh L90 đã tạo stop trả Capacity; L94 không tạo stop lại nhận
+lệnh. Giới hạn metadata đồng bộ dùng số order vật lý sau private
+path, nên response làm lộ child trước receipt.
+
+Tại cùng frontier, Q121 giữ ngân sách theo ID công khai của
+campaign và `maximum_actions` cho cả order và command slots.
+Giữ kiểm tra vật lý của owner. Exit cặp L90/L94 có cùng lỗi
+ngân sách đã khai báo ở giới hạn 3 và cùng stage khi đủ 9
+slot. Trong nhánh đủ slot, receipt C4+20 mới công bố reject
+thiếu tài sản hoặc ACK theo holdings thực. Lệnh SELL105
+không thể khớp ở C4 khi giá duy nhất là 100.
+
+Lượt sửa A197C dùng lại cache native đã ghim. Một worker,
+300 giây, 224 MiB tăng mới và 24 MiB evidence native, 2 GiB
+RSS. Source một worker, 180 giây, 64 MiB scratch và 768 MiB
+RSS. Dự phòng 5 GiB và 10.000 inode. Giữ wheel, log, JUnit
+red/green và input hash. Chỉ dọn cache/temp ở scratch của
+lượt và native site cài lại sau kiểm host PID/FD.
+
+A197C đạt **480/480 ca Python source**, gồm 12 ca COR-12, và
+**1.066 ca Rust**, 12 ignored theo roster. OHLC giữ nguyên
++10@95, −4@106, −6@91 và NAV 20.020. Sequential thấy
+10/6/0 cùng C3+20, sealed thấy một batch 0. Lệnh BUY94 từ
+callback chỉ được xét từ nến sau tại giá 100. Nến cũ vẫn
+còn một lot tại thời điểm công bố. Tại C3−1 và C3+19, restore giữ 0/3
+hoặc 3/0 fill kế thừa/mới, đúng thứ tự và cash như một lượt
+chạy liền mạch.
+
+L90/L94 cùng lỗi ngân sách ở ba slot và cùng stage ở chín.
+Admission kinh tế vẫn phân biệt insufficient và ACK tại C4,
+công bố ở C4+20. Giữ hai lỗi A197B trên ELF trước sửa.
+Cleanup A197C quan sát thu 32.612.352 byte và 24 inode,
+giữ wheel, ELF, JUnit, log và hash source. Trạng thái
+`PASS_SCOPED_SOURCE_AND_NATIVE`. Hai core wheel và restore
+COR-12 khác tiến trình còn nghiệm thu, với overlay đã chuẩn bị.
+Rà source còn một ca ứng viên cho namespace khi terminal
+đang chờ publication, chưa chạy. Amend/cancel tổng quát,
+risk/liquidation và ambiguity giữ exit riêng của guide.
+[Biên nhận A197C](../docs/upgrades/oma/convergence-a197c-native-protection-source.json)

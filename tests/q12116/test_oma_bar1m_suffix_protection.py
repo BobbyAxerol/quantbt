@@ -1,10 +1,12 @@
 """Public cash-spot suffix oracles for native actual-fill protection."""
 
 from dataclasses import replace
+import json
 
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts.contingent import LevelSpecV1, QuantitySpecV1
 from quantbt.contracts.numeric import RoundingMode
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
@@ -27,7 +29,8 @@ ENTRY = 100
 ARRIVAL = C2 - 1
 
 
-def protection_request(*, enabled=True, activation="first_fill", lots=1, stop_limit_distance=4, deadline=END+10):
+def protection_request(*, enabled=True, activation="first_fill", lots=1, stop_limit_distance=4, deadline=END+10,
+                       profit_share=QuantitySpecV1("share", 1)):
     request = suffix_request(ARRIVAL)
     component = request.financial
     bracket = ActualFillBracket(
@@ -36,7 +39,7 @@ def protection_request(*, enabled=True, activation="first_fill", lots=1, stop_li
         stop_limit=LevelSpecV1("distance_ticks", stop_limit_distance),
         take_profits=(FillProfitTarget(
             trigger=LevelSpecV1("distance_ticks", 10), limit=LevelSpecV1("distance_ticks", 10),
-            quantity=QuantitySpecV1("share", 1), rounding=RoundingMode.EXACT,
+            quantity=profit_share, rounding=RoundingMode.EXACT,
         ),),
     )
     spec = task(bracket, place=template(order_id=ENTRY, price_ticks=95, demand_count=lots),
@@ -48,8 +51,8 @@ def protection_request(*, enabled=True, activation="first_fill", lots=1, stop_li
         opening_balances=((0, 0, (20_000, *ZERO[1:])), (0, 1, ZERO)), order_bundle=orders))
 
 
-def protection_market(path, *, low, volume="2"):
-    market = suffix_market(path, volume=volume)
+def protection_market(path, *, low, volume="2", open_price="100"):
+    market = suffix_market(path, open_price=open_price, volume=volume)
     bars = [source.to_dict() for source in market.execution_minutes.rows]
     bars[0]["payload"]["low"] = low
     return replace(market, execution_minutes=bundle("suffix-protection", (bars,), assets=ASSETS))
@@ -80,6 +83,168 @@ def assert_fill_custody(result, path, cursors):
                 touch["segment"], touch["distance_ticks"]) == (
             fill["report_id"], 1, 1, path, C2, C3, fill["fill_price_ticks"], *cursor)
         assert operations[touch["operation_id"]]["correlation_id"] == fill["order_id"]
+
+
+def cor12_request():
+    return protection_request(activation="full_fill", lots=10, profit_share=QuantitySpecV1("share", 2, 5))
+
+
+def cor12_market(path="OHLC", *, low="90", volume="20"):
+    market = protection_market(path, low=low, volume=volume, open_price="95")
+    bars = [source.to_dict() for source in market.execution_minutes.rows]
+    bars[1]["payload"]["volume"] = "1"
+    return replace(market, execution_minutes=bundle("cor12", (bars,), assets=ASSETS))
+
+
+class ProtectionFeedbackActor:
+    def __init__(self):
+        self.received = set()
+        self.prefix = []
+        self.fill_views = []
+
+    def on_order_event(self, context):
+        observation = context.observations
+        report_ids = tuple(int(row[0]) for row, code in zip(
+            observation.received_report_ids.reshape(-1, 6),
+            observation.received_report_codes.reshape(-1, 2), strict=True,
+        ) if int(code[0]) == 3 and int(row[0]) not in self.received)
+        self.received.update(report_ids)
+        cash, inventory = (sum(context.known_balance_count(0, currency, bucket) for bucket in range(3))
+                           for currency in (0, 1))
+        at = context.received_at
+        if at < RECEIPT:
+            self.prefix.append((at, report_ids, cash, inventory))
+        if report_ids:
+            self.fill_views.append((at, report_ids, inventory, cash))
+            if len(self.fill_views) == 1:
+                # This order crosses the previous low, but the only eligible
+                # later minute is flat at 100.
+                assert context.submit(place(30, 0, price=94, lots=1).command) is None
+                assert sum(context.known_balance_count(0, 1, bucket) for bucket in range(3)) == inventory
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("path,expected,cursors,balances_after", (
+    ("OHLC", ((1, 95, 10), (-1, 106, 4), (-1, 91, 6)), ((0, 0), (0, 11), (1, 19)),
+     ((10, 19_050), (6, 19_474), (0, 20_020))),
+    ("OLHC", ((1, 95, 10), (-1, 91, 10)), ((0, 0), (0, 4)), ((10, 19_050), (0, 19_960))),
+))
+def test_cor12_modeled_partial_profit_and_residual_stop_use_received_balance(
+    feedback, path, expected, cursors, balances_after,
+):
+    request = cor12_request()
+    actor = ProtectionFeedbackActor()
+    # Leave one lot at the previous low. A retrospective fill would have
+    # both a matching price and a remaining shared lot.
+    market = cor12_market(path, volume="21")
+    result = endpoint().simulate(financial_request=request, market_inputs=market,
+                                 strategy=actor, feedback_policy=feedback)
+
+    assert fill_prices(result) == list(expected)
+    assert_fill_custody(result, path, cursors)
+    ids = tuple(row["report_id"] for row in fills(result))
+    assert actor.prefix and actor.prefix[-1][0] == PRE_RECEIPT
+    assert all((reported, cash, inventory) == ((), 20_000, 0) for _, reported, cash, inventory in actor.prefix)
+    if feedback == "SEQUENTIAL_FEEDBACK":
+        assert actor.fill_views == [(RECEIPT, (report_id,), *view)
+                                    for report_id, view in zip(ids, balances_after, strict=True)]
+    else:
+        assert actor.fill_views == [(RECEIPT, ids, *balances_after[-1])]
+    submitted, = [row for row in commands(result) if row["order_id"] == 30]
+    assert submitted["requested_at"] == RECEIPT
+    assert sum(balances(result)[(0, 0)][:3]) == result.nav == balances_after[-1][1]
+    assert balances(result)[(0, 1)] == ZERO
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("maximum_orders", (3, 9))
+def test_cor12_private_stop_cannot_change_synchronous_submission_capacity(feedback, maximum_orders):
+    request = cor12_request()
+    component = request.financial
+    orders = component.order_bundle
+    request = FinancialExecutionRequestV1(financial=replace(component, order_bundle=replace(
+        orders, profile=replace(orders.profile, maximum_orders=maximum_orders))))
+    prefixes, synchronous = [], []
+    for low in ("90", "94"):
+        prepared = prepare_bar1m_close(request, cor12_market(low=low), feedback_policy=feedback)
+        with NativeFinancialStreamSessionV2(prepared.request, feedback_policy=feedback) as owner:
+            prefix = []
+            observed_submit = None
+            while (view := owner.advance_orders()) is not None:
+                at = view.received_at
+                if at <= PRE_RECEIPT:
+                    holdings = tuple(sum(view.known_balance_count(0, currency, bucket) for bucket in range(3))
+                                     for currency in (0, 1))
+                    prefix.append((at, holdings, view.received_report_count))
+                if at != PRE_RECEIPT:
+                    owner.submit_orders(())
+                    continue
+                assert holdings == (20_000, 0)
+                sell = place(30, 0, side=-1, price=105, lots=6).command
+                try:
+                    assert owner.submit_orders((sell,)) is None
+                except ValueError as error:
+                    assert getattr(error, "quantbt_financial_partial", None) is None
+                    observed_submit = str(error)
+                    break
+                observed_submit = "staged"
+            assert observed_submit is not None
+            prefixes.append(prefix)
+            synchronous.append(observed_submit)
+            if maximum_orders == 9:
+                result = owner.result(finalize=True)
+                response, = [row for row in reports(result) if row["order_id"] == 30]
+                assert (response["economic_at"], response["available_at"], response["received_at"]) == (C4, C4, C4+20)
+                assert response["report_kind"] == (2 if low == "90" else 1)
+                if low == "90":
+                    assert response["reason"] == "INSUFFICIENT_NATIVE_CURRENCY"
+                assert all(row["order_id"] != 30 for row in fills(result))
+    assert prefixes[0] == prefixes[1]
+    assert synchronous[0] == synchronous[1]
+    if maximum_orders == 3:
+        assert "MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY" in synchronous[0]
+    else:
+        assert synchronous[0] == "staged"
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("cutoff,committed", ((C3-1, 0), (PRE_RECEIPT, 3)))
+def test_cor12_checkpoint_restores_pending_publication_with_exact_ledger(feedback, cutoff, committed):
+    request = cor12_request()
+    market = cor12_market(volume="21")
+    whole_actor = ProtectionFeedbackActor()
+    whole = endpoint().simulate(financial_request=request, market_inputs=market,
+                                strategy=whole_actor, feedback_policy=feedback)
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    warm_actor = ProtectionFeedbackActor()
+    with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+        warm.drain(warm_actor)
+        assert len(fills(warm.result())) == committed
+        assert not warm_actor.received and not warm_actor.fill_views
+        caller = json.dumps(warm_actor.prefix, separators=(",", ":")).encode("ascii")
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=caller)
+        warm.append(END, expected_generation=0)
+        warm.drain(warm_actor)
+        assert facts(warm.result(finalize=True)) == facts(whole)
+    assert warm_actor.fill_views == whole_actor.fill_views
+
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, restored = Bar1MCloseStreamV1.restore(
+        prepared, packet, expected_sha256=checkpoint.fingerprint, caller_schema=CALLER,
+    )
+    with cold:
+        assert restored == caller
+        cold_actor = ProtectionFeedbackActor()
+        cold_actor.prefix = [(at, tuple(ids), cash, base) for at, ids, cash, base in json.loads(restored)]
+        cold.append(END, expected_generation=0)
+        cold.drain(cold_actor)
+        result = cold.result(finalize=True)
+        assert cold.continuation_work()["inherited_nonzero_fills"] == committed
+        assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 3-committed
+    assert cold_actor.prefix == whole_actor.prefix
+    assert cold_actor.fill_views == whole_actor.fill_views
+    assert facts(result) == facts(whole)
+    assert result.native.modeled_bar_path_fills_v1() == whole.native.modeled_bar_path_fills_v1()
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
@@ -278,8 +443,6 @@ def test_unfilled_native_entry_remainder_cancels_at_its_registered_deadline(feed
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 def test_private_child_expiry_cannot_change_prepublication_budget_result(feedback):
-    from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
-
     base = protection_request(deadline=C4+1).financial
     outcomes = []
     for high in ("105", "104"):

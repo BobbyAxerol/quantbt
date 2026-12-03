@@ -183,6 +183,35 @@ impl CarrySessionV1 {
         // This profile only accepts ordinary Place with a single submit
         // latency. Validate that contract before budgeting those arrivals.
         self.guard_modeled_path_commands(commands)?;
+        if let Some(owner) = protected {
+            // The physical tables already contain children created by the
+            // private path. Charge the declared campaign bound instead of
+            // making the callback's return depend on which children exist.
+            let spec = owner.spec();
+            let action_limit = spec.maximum_actions as u64;
+            let order_ids = spec.template.order_id..=spec.template.order_id + action_limit;
+            let command_ids = spec.command_id_base..=spec.command_id_base + action_limit;
+            let public_orders = order
+                .orders
+                .iter()
+                .filter(|(_, row)| !order_ids.contains(&row.place.order_id))
+                .count();
+            let public_commands = order
+                .commands
+                .keys()
+                .filter(|id| !command_ids.contains(id))
+                .count();
+            let reserved = spec.maximum_actions.saturating_add(requested);
+            if public_orders.saturating_add(reserved) > order.profile.maximum_orders
+                || public_commands.saturating_add(reserved)
+                    > order
+                        .profile
+                        .maximum_orders
+                        .saturating_mul(order.profile.maximum_reports_per_order)
+            {
+                return Err(PUBLIC_SUBMIT_CAPACITY);
+            }
+        }
         let arrival = at
             .checked_add(order.profile.submit_latency_ns)
             .ok_or(FinancialErrorV1::Overflow)?;
