@@ -81972,3 +81972,33 @@ receipt public
 ở `gate-e-c63a6ac`. Các ca đọc chính archive vẫn cần
 quyền đọc ở runner tương ứng. Kết quả hosted hiện tại
 chưa gồm bản sửa này.
+
+###### Gate E B8 · Tách đầu vào của các đối chứng wheel U04–U07
+
+Tám ca sửa pin wheel, candidate, build và Rust dùng một
+fixture cục bộ có wheel RECORD, manifest, build receipt
+và pin source thật. Fixture chạy qua cùng hàm xác minh
+trước khi sửa từng pin. Chỉ nhận đúng lỗi tương ứng và
+đối chiếu file sau test. Hai ca success với wheel lịch
+sử vẫn kiểm 303 pin và sáu member. Forecast bốn packet
+dựng lại cùng request từ typed builder, giữ census
+60/75/0/137 và 1.536 KiB. Q121 giữ owner của proof wheel
+và các mã từ chối.
+[Các ca U04–U07](../tests/tools/test_u04_u07_successor.py) ·
+[Fixture wheel](../tests/tools/test_u07_single_pilot.py)
+
+Hồi quy chọn lọc **33/33** trên CPython 3.12 với roster
+V3 lane current. Một worker, 90 giây, 1 GiB address space,
+16 MiB đĩa, sàn 5 GiB và 10.000 inode. Đã giữ 42 mục
+fixture, log và JUnit, thu 225.280 byte và 55 inode.
+Cleanup SHA-256
+`fc37c1856bd1be4857ed473c2bd995abac88f16d89f08678e639bd750cbeaf6c`.
+
+Rà read-only 34 request của manifest preflight gốc.
+Có 12 request trùng byte, 22 chỉ khác field mặc định đã
+mô tả ở U07, và toàn bộ expectation trùng byte. Đã kiểm
+lại 64 blob, phát hiện 15/42 pin source hiện đã đổi. Do
+đó proof định danh của manifest tổng cần đối chiếu cả
+source gốc khi dùng cho các ca lịch sử. Receipt
+`gate-e-c63a6ac/u04-u07-request-manifest-audit.json` SHA-256
+`4303e497c622528165b61210eef60a0b01a281724758423b53925a06b7a4f76b`.

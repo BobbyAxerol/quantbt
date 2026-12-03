@@ -1,10 +1,14 @@
 """Pure controls for the single U07 successor; never stage or run an account."""
+from base64 import urlsafe_b64encode
 from contextlib import nullcontext
 from copy import deepcopy
+import csv
 from hashlib import sha256
+import io
 import json
 import sys
 from types import SimpleNamespace as NS
+from zipfile import ZipFile
 
 import pytest
 
@@ -26,6 +30,63 @@ def grant():
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, sort_keys=True))
+
+
+def authored_wheel_owner(tmp_path, monkeypatch):
+    """A complete local artifact seal for negative identity tests."""
+    monkeypatch.setattr(c.legacy, "ROOT", tmp_path)
+    source = tmp_path / "source.rs"
+    source.write_bytes(b"// identity fixture\n")
+    pins = tmp_path / "rust-pins.json"
+    write_json(pins, {source.name: c.digest(source)})
+
+    dist = "quantbt_native-0.4.4.dist-info"
+    selected = {
+        "_quantbt_native/__init__.py": b"# identity fixture\n",
+        "_quantbt_native/_quantbt_native.so": b"not loaded",
+    }
+    members = selected | {f"{dist}/METADATA": b"Name: quantbt-native\nVersion: 0.4.4\n"}
+    checksums = io.StringIO()
+    writer = csv.writer(checksums)
+    for name, raw in members.items():
+        digest = urlsafe_b64encode(sha256(raw).digest()).decode().rstrip("=")
+        writer.writerow((name, f"sha256={digest}", len(raw)))
+    writer.writerow((f"{dist}/RECORD", "", ""))
+    wheel = tmp_path / "authored.whl"
+    with ZipFile(wheel, "x") as archive:
+        for name, raw in members.items():
+            archive.writestr(name, raw)
+        archive.writestr(f"{dist}/RECORD", checksums.getvalue())
+
+    wheel_sha = c.digest(wheel)
+    build = tmp_path / "build.json"
+    write_json(build, dict(status="PASS", source_unchanged=True, rust_pins_sha256=c.digest(pins),
+        command=["maturin", "build", "--offline", "--locked", "--release"],
+        output_wheels={wheel.name: wheel_sha}))
+    candidate = tmp_path / "candidate.json"
+    write_json(candidate, dict(build_receipt=build.name, wheel=wheel.name, wheel_sha256=wheel_sha,
+        files={name: sha256(raw).hexdigest() for name, raw in selected.items()}))
+    owner = NS(ROOT=tmp_path, PARENT=tmp_path, TARGET=tmp_path / "never-extracted",
+        CANDIDATE=candidate, CANDIDATE_SHA=c.digest(candidate), WHEEL_SHA=wheel_sha,
+        BUILD_SHA=c.digest(build), RUST_PINS_SHA=c.digest(pins), RUST_PIN_COUNT=1,
+        REQUIRE_OUTPUT_SEAL=True, digest=c.digest, verify=c.verify)
+    assert verified_members(owner=owner)[1:] == (selected, len(members) + 1, 1)
+    return owner
+
+
+def assert_wrong_wheel_identity(owner, field):
+    before = {path.name: owner.digest(path) for path in owner.ROOT.iterdir()}
+    setattr(owner, field, "0" * 64)
+    message = {
+        "CANDIDATE_SHA": "retained candidate receipt changed",
+        "WHEEL_SHA": "exact retained wheel required",
+        "BUILD_SHA": "successor output seal/build/source identity differs",
+        "RUST_PINS_SHA": "successor output seal/build/source identity differs",
+    }[field]
+    with pytest.raises(ValueError, match=message):
+        verified_members(owner=owner)
+    assert not owner.TARGET.exists()
+    assert {path.name: owner.digest(path) for path in owner.ROOT.iterdir()} == before
 
 
 @pytest.fixture
@@ -135,20 +196,19 @@ def test_sealed_blob_byte_tamper_is_rejected(kind, monkeypatch):
 
 
 @pytest.mark.parametrize("field", [None, "WHEEL_SHA", "CANDIDATE_SHA", "BUILD_SHA", "RUST_PINS_SHA"])
-def test_exact_artifact_identity_is_checked_without_extraction(field, tmp_path):
+def test_exact_artifact_identity_is_checked_without_extraction(field, tmp_path, monkeypatch):
+    if field is not None:
+        assert_wrong_wheel_identity(authored_wheel_owner(tmp_path, monkeypatch), field)
+        return
+
     owner = NS(**vars(c))
     owner.TARGET = tmp_path / "never-extracted"
-    if field is not None:
-        setattr(owner, field, "0" * 64)
-        with pytest.raises(ValueError):
-            verified_members(owner=owner)
-    else:
-        candidate, selected, members, pins = verified_members(owner=owner)
-        assert candidate["wheel_sha256"] == c.WHEEL_SHA
-        assert members == 6 and pins == 303
-        assert len(selected) == 2
-        assert c.EXTENSION_SHA in candidate["files"].values()
-        assert {n: sha256(raw).hexdigest() for n, raw in selected.items()} == candidate["files"]
+    candidate, selected, members, pins = verified_members(owner=owner)
+    assert candidate["wheel_sha256"] == c.WHEEL_SHA
+    assert members == 6 and pins == 303
+    assert len(selected) == 2
+    assert c.EXTENSION_SHA in candidate["files"].values()
+    assert {n: sha256(raw).hexdigest() for n, raw in selected.items()} == candidate["files"]
     assert not owner.TARGET.exists()
     assert list(tmp_path.iterdir()) == []
 

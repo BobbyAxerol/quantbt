@@ -6,6 +6,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from tests.tools.test_u07_single_pilot import authored_wheel_owner, assert_wrong_wheel_identity
 from tools.q121_runtime.pilot164 import successor as c
 from tools.q121_runtime.pilot164.artifact import verified_members
 from tools.q121_runtime.pilot164.forecast import forecast
@@ -59,17 +60,17 @@ def test_current_output_seal_record_and_source_without_extraction(tmp_path):
 
 
 @pytest.mark.parametrize("field",["WHEEL_SHA","CANDIDATE_SHA","BUILD_SHA","RUST_PINS_SHA"])
-def test_wrong_artifact_identity_rejected_without_extracting(field,tmp_path):
-    owner=NS(**vars(c));owner.TARGET=tmp_path/"not-extracted"
-    setattr(owner,field,"0"*64)
-    with pytest.raises(ValueError):
-        verified_members(owner=owner)
-    assert not owner.TARGET.exists()
+def test_wrong_artifact_identity_rejected_without_extracting(field,tmp_path,monkeypatch):
+    assert_wrong_wheel_identity(authored_wheel_owner(tmp_path, monkeypatch), field)
 
 
 def test_fixed_graph_forecast_accounts_for_all_four_packets():
+    from tools.q121_runtime.request164.preflight import all_cases, validate_case
+
+    cases = {case.key: case for case in all_cases()}
+    index = {key: (cases[key], validate_case(cases[key]), None) for key in c.SELECTED}
     observed=[]
-    report=forecast(c.cases(),owner=NS(SELECTED=c.SELECTED,
+    report=forecast(index,owner=NS(SELECTED=c.SELECTED,
         resources=lambda **kwargs:observed.append(kwargs)))
     assert [r["padded_snapshot_estimate"] for r in report["cases"]]==[60,75,0,137]
     assert report["forecast_incremental_bytes"]==1536*1024

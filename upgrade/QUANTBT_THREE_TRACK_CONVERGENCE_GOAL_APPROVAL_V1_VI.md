@@ -258,6 +258,29 @@ tương ứng. Chốt bảy phần kỹ thuật theo các phép kiểm thực t�
 và chuyển điều kiện release còn mở vào báo cáo bàn giao.
 [Sổ RI và yêu cầu theo hàng](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
 
+#### Quyết định của Bobby về nơi chạy các ca archive
+
+Bobby duyệt nhận bằng chứng legacy qua một cổng local bắt
+buộc, sử dụng đúng archive, source và interpreter của từng
+hồ sơ. Hai workflow public và sáu job vẫn chạy trên cùng
+SHA/tree của ứng viên. B8 yêu cầu cả kết quả hosted và bằng
+chứng local trước khi E4/E5 đạt.
+
+Chỉ chuyển những ID công khai đã xác minh có assertion về
+định danh hoặc nội dung của artifact lịch sử đích danh và
+cần đầu vào hoặc interpreter đã ghim. Ghim từng node ID,
+hash file test và roster. Ghi manifest phủ đủ ID đã chuyển
+trong log của mỗi Core job. Giữ các ca có thể kiểm hành
+vi tương đương bằng fixture công khai trong matrix.
+
+Cổng local ghép từng node với đúng nguồn, môi trường và
+artefact lịch sử. Một verdict PASS cần log/JUnit xác nhận
+đúng node thực chạy và đối chiếu binding của biên nhận.
+Giữ lỗi gốc, điều kiện còn mở và provenance của từng lượt.
+ID thiếu, trùng, sai pin hoặc chưa có PASS chặn Gate E.
+Giữ raw archive và log nhạy cảm ở nơi có quyền đọc.
+[Unified plan](implement.md#gate-e--gói-duyệt-một-lần-và-chốt-ri)
+
 #### Nguồn lực, lưu bằng chứng và điều kiện cần quyết định
 
 - Dùng matrix chuẩn trên GitHub và một build worker/Cargo job local. Tái dùng tối đa ba subagent cho các việc độc lập như phân tích log, review sửa lỗi và đối chiếu RI. Một đầu mối commit, push và cập nhật journal. Dùng ngân sách build/test của kế hoạch chung. Với lượt kiểm Rust hẹp, ưu tiên dùng lại A043 nếu source/dependency và môi trường tương thích.
