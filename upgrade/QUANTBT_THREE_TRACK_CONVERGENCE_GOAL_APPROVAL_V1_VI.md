@@ -201,6 +201,81 @@ trình duyệt E của B7, cùng sổ giới hạn claim và biên nhận A179.
 - [ ] Chạy [CI](../.github/workflows/ci.yml) và [Native Event API 0.4 Gate](../.github/workflows/native.yml) trên đủ matrix CPython 3.11/3.12/3.13, giữ cổng workspace Rust, manylinux artifact và clean install của workflow. Theo dõi đến terminal; lưu run ID, attempt, SHA/tree, job/matrix, hash artifact và raw gate logs. Kiểm thất bại, sửa trong scope, niêm phong nguyên nhân và rerun workflow bị ảnh hưởng trên pin mới.
 - [ ] Đóng CI chỉ khi các job bắt buộc đạt trên cùng ứng viên đã nghiệm thu, và review đối chiếu remote artifact/ABI/clean-consumer. Chốt các signoff cần kết quả CI trên đúng tuple, giữ disposition cho phần merge/release. Commit Markdown báo cáo cuối, strict JSON receipt và liên kết unified plan. Ghi candidate, owner disposition, các scope được chứng nhận, bằng chứng, giới hạn còn có hiệu lực và rollback. Các gate CI thất bại/thiếu input vẫn mở theo đúng trạng thái.
 
+### B8 · Gói duyệt một lần cho Gate E và phần RI chờ CI
+
+- **Goal đề xuất** `q121-ri-oma-gate-e-ci-ri-closeout`
+- **Trạng thái** `APPROVAL_PENDING`
+- **Worktree và đích push** `upgrade/local/q121-ri-oma-convergence`, chỉ fast-forward lên `BobbyAxerol/quantbt:integration/q121-ri-oma-convergence`.
+- **Nền kỹ thuật** `5cbc1d9914cb7e53313115df3508b189240c7a34`, tree `f869cb0ed4445459f9e6ab1960ee56d15c80a357`. Pin khởi chạy được trình kèm gói sau khi commit tài liệu B8. Delta từ nền đến pin khởi chạy gồm tài liệu B8 và các liên kết kế hoạch. Handoff Q121 `95d4679`, RI `3000958`, OMA `26aaa56` là các mốc đối chiếu owner. [Unified plan](implement.md#gate-e--gói-duyệt-một-lần-và-chốt-ri) · [Sổ Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+**Mục tiêu.** Đưa ứng viên hội tụ qua hai workflow hosted với đủ
+sáu job CPython 3.11–3.13, xác minh gói cài trên cùng commit/tree,
+rồi chốt phần phụ thuộc CI của RI #01/11/12/19/27/28/29. Dùng
+scope mô phỏng, route công khai và các điều kiện nhận bằng chứng
+đã chốt của ba guide trong gói này. [Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[RI V1.2 §13.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion) ·
+[OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md)
+
+**Quyền sau khi Bobby duyệt.** B8 thay yêu cầu xin duyệt lại từng
+pin ở B7 cho các commit kế tiếp đáp ứng toàn bộ điều kiện dưới
+đây. Mỗi commit/tree vẫn được ghim trong journal, dispatch và
+receipt. Quyền bao gồm sửa nguyên nhân, chạy tái hiện và hồi quy,
+commit local với tác giả BobbyAxerol, push fast-forward và
+dispatch hoặc rerun hai workflow hiện hành. Giữ bằng chứng cho
+từng attempt và báo tiến độ sau thay đổi có ý nghĩa. Người thực
+hiện có thể dùng grant GitHub hiện hành cho đúng repo và ref.
+[B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+| Bước | Việc thực hiện và cổng thoát |
+| --- | --- |
+| **E1 · Ghim và chạy** | Xác minh worktree sạch, nguồn gốc commit, tree, ba handoff, ref remote và hai workflow. Ghi pin trước push. Dispatch [CI](../.github/workflows/ci.yml) và [Native Gate](../.github/workflows/native.yml) với `expected_commit` và `expected_tree`. Chạy song song khi hai luồng độc lập. Khi đang xử lý blocker Rust/fixture của Native, có thể chạy Native trước rồi gửi Core ngay sau bước Rust của cả ba job. Lượt trên SHA cũ giữ vai trò chẩn đoán. |
+| **E2 · Theo dõi đến terminal** | Lưu run ID, attempt, job, checkout và bước đang chạy. Dùng sleep 45–60 giây giữa lần kiểm, theo backoff do GitHub yêu cầu và giữ timeout của workflow. Theo dõi cả hai workflow đến terminal. Khôi phục theo ID/attempt đã lưu khi session bị gián đoạn. Đối chiếu danh sách run trước khi gửi lại lệnh dispatch chưa rõ kết quả. |
+| **E3 · Sửa và chạy lại trong scope** | Giữ log lỗi gốc. Xác định root cause và owner theo file, symbol và hợp đồng của ba nhánh. Sửa lỗi tương thích compiler/runner, fixture, đóng gói hoặc hồi quy thuộc hành vi đã duyệt. Chạy tái hiện và kiểm chịu ảnh hưởng với oracle độc lập khi lỗi chạm ledger, clock hay execution. Giữ đủ matrix, kiểm checkout, roster và độ chặt của assertions, lint, ABI và clean install. Commit tiếp nối trên nhánh hội tụ, ghi pin mới và tự chạy lại. Nếu pin đổi, cặp workflow dùng để chứng nhận phải chạy trên cùng pin mới. Lỗi hạ tầng tạm thời được đối chiếu với log trước khi rerun. |
+| **E4 · Kiểm artifact** | Hai run và sáu job bắt buộc đạt trên cùng pin. Đối chiếu `checkout.txt`, run/attempt, parity nguồn/gói, `SHA256SUMS`, wheel `RECORD`, sdist, native ELF/ABI và clean wheel/sdist smoke. Giữ raw logs, archive hash, artifact ID và manifest. Phân biệt các ca Core chạy từ source checkout với native đã cài và các ca thực sự chạy trên core wheel đã cài. |
+| **E5 · Chốt RI và bàn giao** | Đính bằng chứng từng hàng bên dưới vào sổ RI, đối chiếu với roster/log thực chạy. Ghi `PASS_SCOPED` khi đủ phần CI của hàng. Nếu còn gap kỹ thuật trong scope, bổ sung phép kiểm trên artifact/pin tương ứng. Commit báo cáo Markdown, JSON receipt và cập nhật unified plan. Commit tài liệu sau CI trỏ về đúng ứng viên đã kiểm. Kết thúc Goal khi E1–E5 đạt, báo cáo phạm vi chứng nhận và nợ còn lại trước quyết định release. |
+
+#### Phần RI được chốt bằng Gate E
+
+| Step 58 | Bằng chứng phải đính trên ứng viên đạt | Owner và phần còn theo guide |
+| --- | --- | --- |
+| **01** | Checkout, parity nguồn/gói, clean core/native và ABI. Gắn V11-01 theo biên nhận đúng artifact đã chạy. | RI-01/12 và Q121 xác nhận tuple phát hành. |
+| **11** | Native Rust/ABI/clean install, cùng log depth, recorded order reports, imported cash và durable lifecycle theo roster. | RI-12, Q121 và WFO giữ rollback, hiệu năng/WFO theo profile và các biên nhận tương ứng. |
+| **12** | Hai run, sáu job, archive review và đối chiếu cổng bắt buộc. | RI-12 và release owner chốt disposition phát hành. |
+| **19** | Log canonical producer và typed readback, gồm native replay, Quick cash, outcome projection và imported cash khi thực chạy. | RI-01/02/04/12 và Q121 giữ quyền nguồn, signed cash/FX, TWR và membership theo claim. |
+| **27** | Log provider vintage và lifecycle budget, kèm đúng checkout và artifact. | RI-02/03/12 và WFO giữ provider tuple, concurrency và portability theo scope. |
+| **28** | Log Quick, Research, Forward và APF dossier, kèm package parity và smoke. | RI-11/12 và strategy owners giữ transport production và pilot theo scope. |
+| **29** | Manifest sáu job, artifact review và đối chiếu receipt rollback, dispositions cùng Q121 pilot/critical pairs áp dụng. | RI-12, Q121, WFO và release owner giữ quyết định final delivery. |
+
+Mỗi hàng ghi run/attempt/job, selector hoặc bước workflow thực
+sự xuất hiện trong log, hash artifact, kết quả và giới hạn. Bảy
+verdict ở đây là phần kỹ thuật của Step 58. Sổ phát hành 29 mục
+giữ chữ ký theo owner, cùng các điều kiện về Original, dữ liệu
+thực và archive. RI-10 production giữ `PLAN_ONLY`. RI-F giữ
+zero looks. Với selector bắt buộc còn thiếu trong log, chạy ca
+bổ sung trên artifact đúng pin bằng fixture hoặc nguồn đã có
+quyền. Ghi đây là bằng chứng bổ sung và gắn log riêng vào hàng
+tương ứng. Chốt bảy phần kỹ thuật theo các phép kiểm thực tế
+và chuyển điều kiện release còn mở vào báo cáo bàn giao.
+[Sổ RI và yêu cầu theo hàng](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+#### Nguồn lực, lưu bằng chứng và điều kiện cần quyết định
+
+- Dùng matrix chuẩn trên GitHub và một build worker/Cargo job local. Tái dùng tối đa ba subagent cho các việc độc lập như phân tích log, review sửa lỗi và đối chiếu RI. Một đầu mối commit, push và cập nhật journal. Dùng ngân sách build/test của kế hoạch chung. Với lượt kiểm Rust hẹp, ưu tiên dùng lại A043 nếu source/dependency và môi trường tương thích.
+- Giữ sàn 5 GiB và 10.000 inode. Trước mỗi lượt ghi vùng scratch, đỉnh tăng dự báo và danh sách giữ. Dự trù tối đa 96 MiB cho một archive, 384 MiB cho lượt thu đầy đủ và 512 MiB tổng bằng chứng tăng thêm trong Gate E. Tải theo kích thước công bố, kiểm hash ngay và đọc trong archive khi phù hợp. Giữ raw FAIL, artifact chính xác, nguồn và môi trường offline. Chỉ dọn scratch đã xác minh ignored, inactive và tái tạo được. Mỗi exit ghi cleanup, hash kiểm lại và chênh lệch byte/inode thực đo. [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+- Mỗi lỗi hoặc debt ghi ID, tác động, SHA/tree/attempt, owner, evidence, bước đã thử, trạng thái và điều kiện đóng. Chỉ mở quyết định mới nếu cần đổi hợp đồng/default hoặc phạm vi chứng nhận, thiếu quyền dữ liệu/repo, remote lệch lineage, hoặc phải vượt ngân sách đã duyệt. PR, merge, release, publish, đổi version và đóng issue thực hiện qua cổng riêng.
+
+#### Nội dung Bobby duyệt và bật Goal một lần
+
+> Tôi duyệt Goal `q121-ri-oma-gate-e-ci-ri-closeout` theo B8 và
+> pin khởi chạy được trình kèm. Tôi ủy quyền toàn bộ E1–E5, gồm
+> sửa lỗi trong scope, kiểm lại, commit với tác giả BobbyAxerol,
+> push fast-forward và chạy lại hai workflow trên các commit/tree
+> tiếp nối đủ điều kiện. Ghi và báo từng pin để truy vết. Duyệt
+> này áp dụng cho các lượt sửa và rerun hợp lệ cho tới khi Gate E
+> đạt và phần phụ thuộc CI của RI #01/11/12/19/27/28/29 được chốt.
+> Theo dõi đến terminal, dùng sleep trong lúc chờ, thu bằng chứng,
+> cleanup và báo cáo trước quyết định release.
+
 ## Budget, parallel và journal
 
 - Ưu tiên join evidence sẵn theo ID trước khi rerun. Một runtime/build worker, một Cargo job và tối đa ba subagent làm rà soát/source work độc lập theo owner. Dùng một đầu mối merge. Nếu CI hỗ trợ matrix song song, theo dõi trên runner cấu hình sẵn.

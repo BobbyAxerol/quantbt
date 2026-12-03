@@ -667,6 +667,11 @@ giữ phê duyệt riêng.
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#e--ci-thực-trên-ứng-viên-đạt-exit) ·
 [CI](../.github/workflows/ci.yml) · [Native Gate](../.github/workflows/native.yml)
 
+Bobby có thể duyệt một lần theo B8 cho các pin sửa lỗi tiếp nối
+và phần RI chờ CI. Khi được duyệt, B8 thay yêu cầu xin duyệt
+lại từng pin trong phạm vi và điều kiện ghi tại gói đó.
+[Gói B8](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b8--gói-duyệt-một-lần-cho-gate-e-và-phần-ri-chờ-ci)
+
 ## C · Hai quyết định thiết kế và comparator OMA
 
 ### C1 · Full BAR1M

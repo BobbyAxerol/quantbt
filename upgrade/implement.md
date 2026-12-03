@@ -80541,3 +80541,22 @@ byte và 3 inode, giữ target A043. Biên nhận ở
 pin successor, chạy Native trước và ghép Core cùng pin khi
 ba job qua bước Rust. Gate E giữ mở đến khi hai workflow đạt
 và đối chiếu xong artifact trên cùng SHA/tree.
+
+###### Gate E · Gói duyệt một lần và chốt RI
+
+Goal đề xuất `q121-ri-oma-gate-e-ci-ri-closeout`, trạng thái
+`APPROVAL_PENDING`. Nền kỹ thuật `5cbc1d9` đạt 343/343 ca
+FFI ở 16 luồng sau sửa fixture. Ba handoff tại điểm kiểm là
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56`. Delta trình
+duyệt này thuộc tài liệu plan chung. Owner CI chủ trì tích hợp,
+Q121 giữ native/ABI, RI giữ Step 58 và OMA giữ phạm vi execution.
+
+Sau Bobby duyệt B8, dùng cùng phê duyệt cho vòng sửa, kiểm,
+fast-forward và dispatch trên các pin tiếp nối trong scope.
+Exit là hai workflow/sáu job cùng pin, kiểm custody artifact,
+chốt bảy phần RI phụ thuộc CI và commit báo cáo Markdown/JSON.
+Ghi từng lỗi và debt theo tác động, owner, evidence, trạng thái
+và điều kiện đóng. B8 ghi ngân sách, cleanup, cách chờ CI,
+điều kiện đổi phạm vi và cổng release riêng.
+[Gói B8 và nguyên văn duyệt](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b8--gói-duyệt-một-lần-cho-gate-e-và-phần-ri-chờ-ci) ·
+[Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
