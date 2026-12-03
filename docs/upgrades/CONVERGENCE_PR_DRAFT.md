@@ -1,11 +1,13 @@
 # Converge Q121 Economics/APF, RI V1.2 and OMA for QuantBT 1.2.1
 
 **Gate E approval pending for the modeled scope.** A205 verifies the
-pinned Nautilus IOC oracle and records the modeled funding oracle. The
-maintainer allows Demo/live evidence to follow for venue claims. Full
-BAR1M and release certification retain their acceptance gates. A202
-remains the issue readback of its recorded artifact pair.
-[A205 scope and evidence](oma/oma-12-report.md#a205--pinned-nautilus-oracle-and-modeled-ci-scope)
+pinned Nautilus IOC oracle. A206 extends BAR1M with multi-minute funding,
+same-minute delayed maintenance on isolated linear, and a single-market
+gross pool with a collateral-only member. The maintainer allows Demo/live
+evidence to follow for venue claims. Full BAR1M and release certification
+retain their acceptance gates. A202 remains the issue readback of its
+recorded artifact pair.
+[A206 scope](oma/oma-12-report.md#a206--recommended-bar1m-routes-and-composed-maintenance)
 
 PR base `dev`, head `integration/q121-ri-oma-convergence`. GitHub
 reported five open issues (#68–#72), no open PR, default branch `main`
@@ -70,7 +72,7 @@ Their 6 and 8 A202 cases supply regression coverage.
 | --- | --- | --- |
 | Q121 · Economics/APF, 16 phases | Native execution and account lifecycle, strict funding bindings, shared package currency flow, recorded V6 expiry/correction and rollback, named APF/reporting and Mode 4 evidence. | 16.7–16.8 and global ACC-09/12 remain open by clause. R04 historical shadow is `UNKNOWN`, R05 remains `INCONCLUSIVE_BENCHMARK`, and R06/R07 full-result and resource claims retain their gates. Q121, WFO/performance and venue/data own the corresponding exits. |
 | RI · Regime Intelligence, 12 tracks | Opt-in causal tapes and cutoff/vintage readers, catalog, dossier, archive and membership checks, synthetic native cash/FX and APF/WFO readback. V11-01 had 9/9 per A198 role. A201 reran the affected RI/APF/V6 subset. | 29 release signoffs remain open. Seven bind CI when applicable (#01/11/12/19/27/28/29). Original A01/A04/A06 and Regime Lab, signed actual cash/FX, and real membership/archive retain claim-specific authority. RI-10 production is `PLAN_ONLY`. RI-F has zero holdout looks. RI-01/12, Q121 and custodians own the handoff. |
-| OMA · Institutional simulation, 12 tracks | Dated OKX/Binance policy fixtures, reserve/risk and native lifecycle scenarios, modeled cash-spot C1.1/COR-12, amend/cancel with ActualFillBracket, A201/A203 isolated-linear BAR1M partial IOC and independent re-checks, both feedback modes and restore. A204 adds one authored isolated-linear intraminute funding pair. A204R rebinds the synthetic Nautilus IOC overlap. | Full BAR1M stays opt-in. Funded episode attribution across currencies, wider funding schedules, delayed arrival after breach and broader cross/hedge policies require their own oracles. The release ledger has 23 authority IDs plus three group gates, including Original, observed venue/account rights, representative WFO and signed actual facts. Owners OMA, Q121, RI/APF and the relevant data/venue owners. |
+| OMA · Institutional simulation, 12 tracks | Dated OKX/Binance policy fixtures, native lifecycle and cash-spot C1.1/COR-12, amend/cancel with ActualFillBracket, modeled partial IOC, both feedback modes and restore. A206 covers multiple funding minutes, one isolated same-minute delayed action and one shared gross collateral pool. A204R/A205 retain the synthetic Nautilus IOC comparison. | BAR1M stays opt-in. Cross-minute arrival, coherent multi-market cross, physical hedge sides and multi-currency funded attribution retain their own oracles. The release registry has 23 evidence IDs plus three group exits. Owners OMA, Q121, RI/APF and the relevant data/venue owners. |
 
 [Q121 handoff](q121-16/Q121_CONVERGENCE_HANDOFF.md) ·
 [Q121 pre-CI review](q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) ·
@@ -127,6 +129,10 @@ PYTEST
   A205 replayed the one-sided IOC control on the A204 direct wheel and
   reproduced the recorded first divergence with Nautilus. A204R retains
   the exact two-sided IOC agreement and ten native cash audit rows.
+- A206 passed 169 source checks and 169 on each independently installed
+  core role. The rebuilt and direct core wheels are byte-identical. The
+  candidate also passed 1,066 Rust tests with 12 ignored and replayed the
+  two-sided Nautilus IOC comparison against the installed A206 pair.
 
 [A201 source](oma/convergence-a201-active-bar-maintenance-source.json) ·
 [A201 installed](oma/convergence-a201-active-bar-maintenance-installed.json) ·
@@ -134,7 +140,8 @@ PYTEST
 [Installed A203](oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
 [Installed A204](oma/convergence-a204-bar1m-funding-installed.json) ·
 [A204R Nautilus](oma/convergence-a204r-nautilus-ioc-rebind.json) ·
-[A205 oracle and CI preflight](oma/convergence-a205-nautilus-gate-e-readback.json)
+[A205 oracle and CI preflight](oma/convergence-a205-nautilus-gate-e-readback.json) ·
+[A206 installed and oracle receipt](oma/convergence-a206-bar1m-composed-risk.json)
 
 ## Checklist
 

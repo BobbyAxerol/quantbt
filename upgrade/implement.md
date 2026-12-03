@@ -80286,3 +80286,37 @@ Wheel native ghim SHA-256
 `eb2f22ac6e5117a7bb661648bc382d56b1c735e1eed58041efb2e25ce0bcf8e7`.
 Tiếp tục core direct, sdist, rebuilt và kiểm installed.
 [Hướng dẫn dùng BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m)
+
+###### A206R oracle IOC trên artifact mới
+
+Scope A205 giữ IOC mô phỏng hai phía và sai khác một phía. Lặp lại
+ca hai phía và mười dòng cash của A204R trên direct A206, so raw
+A194D/E và vết Nautilus đã ghim. Một worker offline, 80 giây,
+768 MiB RSS, 96 MiB scratch, sàn 5 GiB/10.000 inode. Giữ log,
+archive và wheel. Rà PID/FD trước dọn site/tmp/cache dưới
+`attempt-206-risk-oracle/scratch`.
+
+###### Exit installed A206 · Ghi nhận và trình lại Gate E
+
+Runtime `06718b1`, tree `bf110b77713e1c89908bd46977a3bfa154293994`.
+Core direct và rebuilt từ sdist trùng byte, cài riêng offline và đạt
+169/169 mỗi vai trò. Kiểm cả RECORD, member, import origin và native
+ELF. A206R trên direct khớp hai fill IOC và mười dòng cash A194C/D/E
+với NautilusTrader 1.230.0 đã ghim. Cleanup hai wheel và oracle thu
+184.406.016 byte và 6.854 inode. Sổ source giữ cả 13 fail đầu và hai
+fail fixture. Hồ sơ machine pin wheel/sdist/ELF, roster và cleanup.
+
+OMA và Q121 chốt ba phạm vi mô phỏng trên. RI/APF giữ attribution
+episode đa tiền tệ ngoài exit. Delayed qua close, coherent cross nhiều
+instrument, physical hedge theo side và ghép funding/delay vào gross
+pool giữ exit riêng. Registry giữ 23 ID ở bảy nhóm và ba exit nhóm
+7/8/10. A206 bổ sung phần mô phỏng ở nhóm 7. Claim Original, venue,
+RFQ, settlement, WFO đại diện và signed cash giữ bằng chứng theo
+owner. BAR1M được khuyến nghị trên route đủ dữ liệu trong phần docs.
+
+Trình Gate E trên SHA/tree mới sau commit receipt theo B7, cho CI
+kỹ thuật đúng phạm vi đã nghiệm thu. Hai workflow sử dụng CPython
+3.11–3.13. Báo kết quả trước quyết định merge và release.
+[Biên nhận A206](../docs/upgrades/oma/convergence-a206-bar1m-composed-risk.json) ·
+[Hướng dẫn BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)

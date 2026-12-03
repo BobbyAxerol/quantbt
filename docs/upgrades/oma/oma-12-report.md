@@ -1976,3 +1976,40 @@ wider funding schedules and episode attribution, and cross/hedge
 margin. Release certification retains its own gate.
 [A205 receipt and custody](convergence-a205-nautilus-gate-e-readback.json) ·
 [Gate E package](../../../upgrade/implement.md#exit-a205--hồ-sơ-trình-gate-e)
+
+### A206 · Recommended BAR1M routes and composed maintenance
+
+For higher-timeframe strategies with resting limits, supported protection
+or revisions, the endpoint guide recommends an explicit one-minute
+execution source on the qualified Rust strategy audit route. Parent
+signals retain their timeframe and receipt clock. An OHLC/OLHC pair of
+modeled paths can expose execution sensitivity within the remaining
+one-minute ambiguity. Public capability selection remains explicit.
+[When to use BAR1M](../../ohlcv_execution.md#when-to-use-bar1m)
+
+| Profile | Executed source oracle | Remaining exit |
+| --- | --- | --- |
+| Isolated linear scheduled funding | Two minutes book debits of 2 and 6 on actual entitlement lots 10 and 6. An outstanding source receipt holds later dependent feedback, including an unfunded minute. Warm/cold restore preserves both clocks and postings. | Multi-currency funded episode attribution and broader funding correction schedules. |
+| Isolated linear with delayed arrival | The native engine evaluates detection at an earlier modeled cursor and retains its witness when the bar seals. Arrival uses the current account and an arrival-eligible quote, with recovered headroom, zero depth, partial IOC, intervening cancel and funding, and warm/cold controls. | Arrival across a minute close, with an outstanding native intent and re-evaluation after intervening events. |
+| One-market shared gross pool | The trading campaign and collateral-only member retain their own cash. The common pool can cure an individual deficit. A deeper breach fills four lots at the independent quote, leaving the other member intact. The negative controls exclude ineligible collateral and refuse member orders. | Coherent multi-market cross, explicit physical position sides, and combined pooled funding or delayed arrival. |
+
+The A206 source roster passed 169 cases, and the engine passed 1,066
+Rust tests with 12 ignored. The earlier occurrence of a duplicated
+cross-ingress restriction and the later TP in the shielded fixture
+remain in the failed receipts. The modeled qualifications advance
+group 7. The 23 evidence IDs are distributed across seven groups, and
+three additional group exits cover modeled BAR1M, representative WFO,
+and exact signed-cash/review scope. The pinned Nautilus IOC overlap
+retains its scoped witness. Original, observed venue, RFQ/finality,
+special settlement, representative WFO and signed account facts are
+evaluated against their own claims.
+[Source exit and limits](../../../upgrade/implement.md#exit-source-a206fa206r) ·
+[Authority registry](../convergence-owner-evidence-join.json)
+
+The direct and sdist-rebuilt wheels are byte-identical. Independent
+installs both passed the same 169 cases after verification of wheel
+RECORD, installed members, import origins and native ELF. The same
+two-sided IOC tape on the A206 direct wheel matched the pinned
+NautilusTrader 1.230.0 comparison and the ten native cash rows.
+The one-sided A205 witness remains recorded on its original tuple.
+[A206 installed and oracle receipt](convergence-a206-bar1m-composed-risk.json)
