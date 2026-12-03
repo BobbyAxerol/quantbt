@@ -354,6 +354,10 @@ impl CausalClock {
             .map(|entry| (entry.dispatch_order, &entry.event))
     }
 
+    pub(crate) fn registered_events(&self) -> impl Iterator<Item = &ClockEventV1> {
+        self.entries.values().map(|entry| &entry.event)
+    }
+
     pub(crate) fn registered_event_count_v2(&self) -> usize {
         self.entries.len()
     }

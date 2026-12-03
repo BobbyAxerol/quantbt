@@ -337,8 +337,13 @@ impl FinancialFeedbackOwner {
         match py.detach(|| self.session.submit_order_commands(&commands)) {
             Ok(()) => Ok(()),
             Err(error) => {
+                let private = self.session.modeled_suffix_callback_partial_is_private();
                 self.stop_failed_callback();
-                Err(self.error_with_partial(py, error))
+                Err(if private {
+                    PyValueError::new_err(format!("financial order session: {error}"))
+                } else {
+                    self.error_with_partial(py, error)
+                })
             }
         }
     }
@@ -360,6 +365,16 @@ impl FinancialFeedbackOwner {
         if !self.done && !self.failed {
             return Err(PyRuntimeError::new_err(
                 "actual financial result is unavailable to an active client callback",
+            ));
+        }
+        if self
+            .session
+            .order_execution()
+            .is_some_and(|order| order.callback_failed())
+            && self.session.modeled_suffix_callback_partial_is_private()
+        {
+            return Err(PyRuntimeError::new_err(
+                "failed callback partial requires the modeled BAR publication",
             ));
         }
         if self.done

@@ -79058,3 +79058,23 @@ số dư ví theo từng mốc trong Nautilus. Vị thế và reserve cuối b�
 zero. Giữ trace A194D và ghim receipt riêng cho phép đọc cash
 native. Site offline đã dọn sau kiểm PID và 22 hash.
 [Biên nhận cash A194E](../docs/upgrades/oma/convergence-a194e-native-cash.json)
+
+##### Exit source A195B · Cùng phản hồi trước publication
+
+A195 chạy 1.065 ca Rust, 12 ignored theo roster, và dựng ELF
+offline mới. Ca Rust xác nhận packet QBTFC002 gốc restore một
+fill kế thừa. Khi sửa riêng tọa độ touch rồi tính lại hash,
+restore từ chối và đích giữ nguyên. Trace native kiểm lại source,
+tọa độ, report và bút toán đã ghi.
+
+A195B đạt 438/438 Python source trên đúng ELF A195. Có 26 ca
+suffix, gồm cap 0 với ngân sách ba event, arrival đúng close,
+đối chứng fill/miss cùng phản hồi ngân sách total/microstep và
+không đọc được partial vật lý trước công bố. A195 source đầu
+giữ 430 pass và tám TypeError do fixture thiếu tham số bucket.
+A195B sửa fixture và chạy lại đủ roster trên cùng ELF. Cả ba
+lượt cleanup giữ raw, wheel và nguồn theo hash, thu hồi tổng
+64.892.928 byte và 45 inode. Hai wheel, cold khác tiến trình
+và regression tiền nhiệm tiếp tục theo exit installed. C1.4
+protection, amend/cancel, ambiguity/risk và BAR1M đầy đủ còn mở.
+[Biên nhận A195B](../docs/upgrades/oma/convergence-a195b-modeled-suffix-causal-guards.json)

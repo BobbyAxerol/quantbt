@@ -4,6 +4,10 @@ use super::*;
 use crate::orders::execution_v1::*;
 use crate::orders::liquidity_v1::{LiquidityBookEventV1, LiquidityEventKindV1};
 use quantbt_domain::ids::{AccountId, CurrencyId};
+
+#[path = "stream_checkpoint_modeled_suffix_tests.rs"]
+mod modeled_suffix_tests;
+
 const OWNER_SCHEMA: &str = "test.financial.owner.v2";
 const CALLER_SCHEMA: &str = "test.financial.caller.v2";
 fn caller(bytes: Vec<u8>) -> CallerStateV1 {

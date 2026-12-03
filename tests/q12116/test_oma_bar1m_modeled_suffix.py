@@ -5,6 +5,7 @@ from dataclasses import replace
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.liquidity_execution import MODELED_BAR_PATH_SUFFIX_CAPABILITY
 from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.planning.bar1m import prepare_bar1m_close
@@ -198,3 +199,156 @@ def test_checkpoint_restores_pending_arrival_and_then_held_receipt(feedback):
             assert result.native.modeled_bar_path_fills_v1() == whole.native.modeled_bar_path_fills_v1()
             assert cold.continuation_work()["physical_suffix"].original_nonzero_fills == 1 - generation
             assert actor.trace == whole_actor.trace
+
+
+def _with_clock_budget(request, **limits):
+    component = request.financial
+    return replace(request, financial=replace(component, order_bundle=replace(component.order_bundle, **limits)))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_zero_capacity_still_admits_without_scheduling_a_touch(feedback):
+    # At C3 the source, match dispatcher and admission consume three slots.
+    # With zero executable volume, no candidate touch can consume a fourth.
+    request = _with_clock_budget(suffix_request(EARLY), max_events_per_timestamp=3)
+    traces = []
+    for high in ("110", "104"):
+        actor = sell_actor(EARLY)
+        result = endpoint().simulate(financial_request=request, market_inputs=suffix_market(high=high, volume="0"),
+                                     strategy=actor, feedback_policy=feedback)
+        accepted, = reports(result)
+        assert (accepted["order_id"], accepted["report_kind"], accepted["economic_at"],
+                accepted["available_at"], accepted["received_at"]) == (30, 1, C3, C3, RECEIPT)
+        assert fill_facts(result) == []
+        assert result.native.modeled_bar_path_fills_v1()["rows"] == []
+        assert balances(result) == {(0, 0): (20_000, *ZERO[1:]), (0, 1): (0, 1, *ZERO[2:])}
+        assert result.nav == 20_100
+        traces.append(actor.trace)
+    assert traces[0] == traces[1]
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_arrival_at_close_belongs_to_the_exclusive_next_open(feedback):
+    request, market = suffix_request(C3), suffix_market()
+    for next_open in ("110", "100"):
+        bars = [source.to_dict() for source in market.execution_minutes.rows]
+        bars[1]["payload"].update(open=next_open, high="110", low="90", volume="1")
+        modeled = replace(market, execution_minutes=bundle("modeled-suffix", (bars,), assets=ASSETS))
+        actor = sell_actor(C3, price=110)
+        result = endpoint().simulate(financial_request=request, market_inputs=modeled,
+                                     strategy=actor, feedback_policy=feedback)
+        command, = commands(result)
+        assert (command["order_id"], command["requested_at"]) == (30, C3-1)
+        accepted, = [row for row in reports(result) if row["report_kind"] == 1]
+        assert (accepted["economic_at"], accepted["available_at"], accepted["received_at"]) == (C4, C4, C4+20)
+        assert all(quote == 20_000 for at, _, quote in actor.trace if at < C4+20)
+        touches = result.native.modeled_bar_path_fills_v1()["rows"]
+        if next_open == "110":
+            # C3 already completed and C4's Open is its only 110 touch.
+            assert fill_facts(result) == [] and touches == []
+            assert balances(result)[(0, 1)] == (0, 1, *ZERO[2:])
+        else:
+            assert fill_facts(result) == [(30, C4, C4, C4+20, 110, 1)]
+            touch, = touches
+            assert (touch["modeled_arrival_at"], touch["source_event_id"], touch["source_sequence"],
+                    touch["bar_open_at"], touch["bar_close_at"], touch["segment"], touch["distance_ticks"]) == (
+                        C3, 2, 2, C3, C4, 0, 10)
+            assert balances(result)[(0, 0)] == (20_110, *ZERO[1:])
+            assert result.nav == 20_110
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("maximum_events, accepts", ((15, False), (20, True)))
+def test_private_clock_budget_does_not_surface_in_the_prepublication_submit(feedback, maximum_events, accepts):
+    # Retain the full two-minute request so the future C4 input and timer stay
+    # in the graph. At C3+19 the hit arm holds 15 nodes and the miss arm 13.
+    request = _with_clock_budget(suffix_request(EARLY, PRE_RECEIPT+1), maximum_events=maximum_events)
+    early_sell = place(30, 0, side=-1, price=108, lots=1).command
+    timer_buy = place(31, 0, price=95, lots=1).command
+    traces = []
+    for high in ("110", "104"):
+        prepared = prepare_bar1m_close(request, suffix_market(high=high), feedback_policy=feedback)
+        with NativeFinancialStreamSessionV2(prepared.request, feedback_policy=feedback) as owner:
+            trace = []
+            while (view := owner.advance_orders()) is not None:
+                at = view.received_at
+                trace.append((at, view.known_balance_count(0, 0, 0), view.received_report_count))
+                if at == PRE_RECEIPT:
+                    assert view.known_balance_count(0, 0, 0) == 20_000
+                    # Valid Place shape, sufficient previously known cash, and
+                    # the same receive frontier independent of the hidden bar.
+                    if accepts:
+                        owner.submit_orders((timer_buy,))
+                    else:
+                        with pytest.raises(ValueError, match="MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY") as exc:
+                            owner.submit_orders((timer_buy,))
+                        assert getattr(exc.value, "quantbt_financial_partial", None) is None
+                        with pytest.raises(RuntimeError, match="failed callback partial requires"):
+                            owner.result()
+                    break
+                owner.submit_orders((early_sell,) if at == EARLY-1 else ())
+            else:
+                pytest.fail("C3+19 timer was suppressed before the common publication")
+            traces.append(trace)
+    assert traces[0] == traces[1]
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("max_microstep, accepts", ((2, False), (4, True)))
+def test_zero_latency_close_submit_uses_public_microstep_budget(feedback, max_microstep, accepts):
+    # With no queued intraminute arrival, H110 schedules a private touch and
+    # H104 does not. A zero-latency command at C3 needs the same public bound
+    # even if sealed delivery has already drained the private touch.
+    entry_time = C2-2
+    request = suffix_request()
+    profile = replace(request.financial.order_bundle.profile, submit_latency_ns=0)
+    request = _with_clock_budget(request, profile=profile, max_microstep=max_microstep,
+                                 decision_times=(entry_time, C3, PRE_RECEIPT, C4+19))
+    preopen_sell = place(30, 0, side=-1, price=108, lots=1).command
+    close_buy = place(31, 0, price=95, lots=1).command
+    traces = []
+    for high in ("110", "104"):
+        prepared = prepare_bar1m_close(request, suffix_market(high=high), feedback_policy=feedback)
+        with NativeFinancialStreamSessionV2(prepared.request, feedback_policy=feedback) as owner:
+            trace = []
+            while (view := owner.advance_orders()) is not None:
+                at = view.received_at
+                quote = view.known_balance_count(0, 0, 0)
+                reserved_base = view.known_balance_count(0, 1, 1)
+                trace.append((at, quote, reserved_base, view.received_report_count))
+                if at == C3:
+                    assert (quote, reserved_base) == (20_000, 1)
+                    if accepts:
+                        owner.submit_orders((close_buy,))
+                    else:
+                        with pytest.raises(ValueError, match="MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY") as exc:
+                            owner.submit_orders((close_buy,))
+                        assert getattr(exc.value, "quantbt_financial_partial", None) is None
+                        with pytest.raises(RuntimeError, match="failed callback partial requires"):
+                            owner.result()
+                    break
+                owner.submit_orders((preopen_sell,) if at == entry_time else ())
+            else:
+                pytest.fail("C3 timer was suppressed before publication")
+            traces.append(trace)
+    assert traces[0] == traces[1]
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_prepublication_strategy_failure_has_no_exchange_truth_partial(feedback):
+    class AbortAtTimer(TimedActor):
+        def on_order_event(self, context):
+            super().on_order_event(context)
+            if context.received_at == PRE_RECEIPT:
+                raise RuntimeError("strategy timer abort")
+
+    traces = []
+    for high in ("110", "104"):
+        actor = AbortAtTimer((EARLY, place(30, 0, side=-1, price=108, lots=1).command))
+        with pytest.raises(RuntimeError, match="strategy timer abort") as exc:
+            endpoint().simulate(financial_request=suffix_request(EARLY),
+                                market_inputs=suffix_market(high=high),
+                                strategy=actor, feedback_policy=feedback)
+        assert getattr(exc.value, "quantbt_financial_partial", None) is None
+        traces.append(actor.trace)
+    assert traces[0] == traces[1]

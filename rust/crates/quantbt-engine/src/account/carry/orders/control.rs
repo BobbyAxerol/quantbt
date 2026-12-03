@@ -130,6 +130,7 @@ impl CarrySessionV1 {
         let (_, at) = order
             .last_decision
             .ok_or(FinancialErrorV1::InvalidInput("missing decision frontier"))?;
+        self.guard_modeled_suffix_callback_capacity(at, commands)?;
         if self.failed_event.is_some() {
             if self.modeled_bar_path_enabled() {
                 self.guard_modeled_path_commands(commands)?;
