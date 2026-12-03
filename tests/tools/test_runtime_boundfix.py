@@ -3,11 +3,28 @@ import ast
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
 
 from tools.q121_runtime import runtime_boundfix as fix
 from tools.q121_runtime import runtime_pexec as runtime
+
+
+RUNTIME_SOURCE = "tools/q121_runtime/runtime_pexec.py"
+PREIMAGE_COMMIT = "6eba15d986fd28e4fd1347896c85628b295bac1f"
+PREIMAGE_SHA256 = "e1bf883092c7770de5d6c9a44e7c0a09648a071d62e6effd0059d2ef82b924b3"
+RECOVERY_COMMIT = "9efdcde37e8902dbb96f610b06c5dab7ad1a191e"
+RECOVERY_SHA256 = "5e1e4415b441f18c553df764dab18c76dd2f5db0ebc1336affee6f645db5a53d"
+
+
+def _committed_runtime(commit):
+    return subprocess.check_output(["git", "show", f"{commit}:{RUNTIME_SOURCE}"], cwd=runtime.ROOT)
+
+
+def _function_asts(source):
+    return {node.name: ast.dump(node, include_attributes=False)
+        for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)}
 
 
 def test_registered_source_trace_arithmetic():
@@ -73,13 +90,32 @@ def test_17_reused_nodes_are_unchanged_not_rerun():
 
 def test_request_oracle_and_non_bound_helpers_do_not_change():
     lane = runtime.ROOT / ".maturin/q121-16-8/attempt-001/runtime-bounds-source-01"
-    old = ast.parse((lane / "original-runtime-pexec.py").read_bytes())
-    new = ast.parse(Path(runtime.__file__).read_bytes())
-    before = {n.name: ast.dump(n, include_attributes=False) for n in old.body if isinstance(n, ast.FunctionDef)}
-    after = {n.name: ast.dump(n, include_attributes=False) for n in new.body if isinstance(n, ast.FunctionDef)}
+    preimage_path = lane / "original-runtime-pexec.py"
+    assert not preimage_path.is_symlink()
+    if preimage_path.exists():
+        old_source = preimage_path.read_bytes()
+    else:
+        old_source = _committed_runtime(PREIMAGE_COMMIT)
+    assert hashlib.sha256(old_source).hexdigest() == PREIMAGE_SHA256
+
+    current_source = Path(runtime.__file__).read_bytes()
+    recovered_source = current_source
+    if hashlib.sha256(recovered_source).hexdigest() != RECOVERY_SHA256:
+        recovered_source = _committed_runtime(RECOVERY_COMMIT)
+    assert hashlib.sha256(recovered_source).hexdigest() == RECOVERY_SHA256
+
+    before = _function_asts(old_source)
+    recovered = _function_asts(recovered_source)
     for name, expected in before.items():
         if name != "capture_plan":
-            assert after[name] == expected
+            assert recovered[name] == expected, name
+
+    # Later P-EXEC work changed run for diagnostic custody and validate_packet
+    # for snapshot tombstones. The source-bound helpers still match recovery.
+    current = _function_asts(current_source)
+    for name, expected in recovered.items():
+        if name not in {"run", "validate_packet"}:
+            assert current[name] == expected, name
 
 
 def test_unknown_installed_bound_is_not_promoted():

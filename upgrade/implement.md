@@ -81027,3 +81027,19 @@ Giữ log từ chối gốc, JUnit và biên nhận kiểm hash. Cleanup
 thu 20.480 byte và 5 inode. Dispatch tiếp theo phải dùng cả
 hai workflow trên cùng pin có sửa roster.
 [Native của 868ff3e](https://github.com/BobbyAxerol/quantbt/actions/runs/47131737632)
+
+Đã fast-forward lên `31f4d4611d874913f4cb7ae078932fbede114ae2`,
+tree `2fc779f83c56d700590c7a0bec08b21f50e00fcb`. Hai workflow
+mới dùng đủ matrix và cổng checkout. Bản đồ RI đã đối
+chiếu lại 14 hash test trên pin mới. Lượt Core trước vẫn
+được theo dõi và giữ riêng để truy vết.
+[Core mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920) ·
+[Native mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47134623265)
+
+PRE04 đạt **16/16** ca với chuỗi kiểm nguồn gốc. Cả 13 đột
+biến đều khôi phục đúng preimage của thử nghiệm dương và bị
+từ chối khi thêm thay đổi ngoài phạm vi. Runtime boundfix
+đạt **1/1** ca source, dùng bản Git khớp SHA preimage, giữ
+oracle AST cũ và kiểm riêng helper hiện hành. Các kiểm JUnit
+và packet gốc vẫn theo custody. Hai cleanup thu 40.960 byte
+và 10 inode cộng theo từng lượt. Giữ các hash nguồn và JUnit.
