@@ -111,7 +111,7 @@ def test_imported_action_rejects_lost_prior_authority(mismatch):
     else:
         orders = data.order_bundle
         data = replace(data, order_bundle=replace(orders, profile=replace(orders.profile, feedback_latency_ns=6)))
-        error, message = OutcomeUnavailable, 'full-state durable restore'
+        error, message = OutcomeUnavailable, 'pending account receipts require a sealed native stream handoff'
     changed = replace(prior, financial=data)
     original = _first_owner(changed, plan).with_action_fx_basis((changed,))
     with pytest.raises(error, match=message):

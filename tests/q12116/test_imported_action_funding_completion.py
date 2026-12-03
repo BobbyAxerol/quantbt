@@ -5,6 +5,7 @@ import pickle
 import pytest
 
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.financial_action_fx import FX_PREFIX_KEY
 from quantbt.core.financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY_KEY
 
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance
@@ -48,8 +49,8 @@ def _as_legacy(prefix, prior):
     assert witness[4] == 0
     terminal = tuple((account, 14, witness[6]) if account == 0 else (account, at, ordinal)
                      for account, at, ordinal in receipts.terminal)
-    legacy = type(receipts)(receipts.identity, receipts.pending, terminal, receipts.exit_accounts,
-                            receipts.unknown_pending)
+    # Model only the older discharge fields while preserving the native handoff.
+    legacy = replace(receipts, terminal=terminal, funding_discharges=())
     return replace(prefix, receipts=ImportedActionReceiptsV1(rows=((identity, legacy),)))
 
 
@@ -93,12 +94,16 @@ def test_imported_funding_current_prefix_keeps_its_original_completion_without_f
 @pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'pooled-cross'))
 def test_detached_legacy_zero_funding_without_its_clock_has_no_closed_metrics(cross):
     first, _, final, plan = _owners(cross)
-    prior = _first_owner(first, plan)
-    with_fx = prior.with_action_fx_basis((first,))
-    prefix = _as_legacy(with_fx.action_prefix_for_import(), prior)
-    view = _run(final, plan).with_action_history(prior)
-    view = replace(view, metadata={**view.metadata, RECEIPT_HISTORY_KEY: prefix.receipts})
+    prior = _first_owner(first, plan).with_action_fx_basis((first,))
+    prefix = _as_legacy(prior.action_prefix_for_import(), prior)
+    with NativeFinancialStreamSessionV2(final, execution_source='recorded_reports', outcome_plan=plan,
+                                        imported_action_prefix=prefix) as owner:
+        _advance(owner)
+        view = owner.result(finalize=True)
+    metadata = dict(view.metadata)
+    del metadata[FX_PREFIX_KEY]
+    view = replace(view, metadata=metadata)
     for group in (view.closed_outcomes(), view.closed_outcomes(start_ns=24, end_ns=50)):
-        assert group['closed_action']['status'] == 'unavailable'
+        assert group['closed_action']['status'] == 'unavailable', group['closed_action']
         assert 'original funding discharge clock' in group['closed_action']['reason']
         assert group['closed_action']['metrics'] == []

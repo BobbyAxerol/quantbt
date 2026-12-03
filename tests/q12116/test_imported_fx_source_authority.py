@@ -8,7 +8,7 @@ from quantbt.core.carry import CarryEvent
 from quantbt.core.financial_replay import FinancialPrice, native_financial_module
 from quantbt.core.financial_stream_binding import prepare_financial_stream_before
 from quantbt.core.fx_invalidation import CAPABILITY
-from quantbt.core.outcome_source import OutcomeInvalid
+from quantbt.core.outcome_source import OutcomeUnavailable
 
 from .test_imported_fx_opening_continuity import _foreign_fee, _opening_fx
 from .test_imported_product_preflight import CLOCKS, SUCCESSOR_FILL_OPERATION_ID, cases
@@ -79,9 +79,8 @@ def test_import_preserves_native_fx_source_through_admission_and_durable_restore
                                              action_import_identity=prefix.identity)
     with pytest.raises(ValueError, match=CONFLICT):
         native_financial_module(wrong).NativeFeedbackSessionCore.from_financial_stream_v2(wrong, before, prefix)
-    joined = _run(wrong, plan).with_action_history(prior)
-    with pytest.raises(OutcomeInvalid, match=CONFLICT):
-        joined.with_action_fx_basis(wrong)
+    with pytest.raises(OutcomeUnavailable, match='pending order receipts require a sealed native stream handoff'):
+        _run(wrong, plan).with_action_history(prior)
 
     with _restore(root, saved, config) as owner:
         state = owner.state()

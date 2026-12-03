@@ -185,7 +185,9 @@ def test_imported_native_boundary_covers_recorded_reports_and_order_placement_wi
 def test_native_boundary_is_retained_through_an_intermediate_owner_without_products():
     source,(_,_,_,middle),plan=cases(True)
     prior=_run(source,plan).with_action_fx_basis(source)
-    bridge=_run(middle,plan).with_action_history(prior).with_action_fx_basis(middle)
+    with NativeFinancialStreamSessionV2(middle, **_config(prior, plan)) as owner:
+        _advance(owner)
+        bridge = owner.result(finalize=True).with_action_fx_basis((middle,))
     assert _values(bridge.closed_outcomes()['closed_action'])==[2,-27,13,.5]
     component=middle.financial
     bound=component.order_bundle

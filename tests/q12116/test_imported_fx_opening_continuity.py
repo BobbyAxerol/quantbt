@@ -41,7 +41,8 @@ def _opening_fx(request, quote):
 @pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'cross'))
 def test_sealed_opening_quote_is_checked_before_sdk_native_and_restore_admission(cross):
     source, (root, _, _, terminal), plan = cases(cross)
-    prior = _run(source, plan).with_action_fx_basis(source)
+    original = _run(source, plan)
+    prior = original.with_action_fx_basis(source)
     prefix = prior.action_prefix_for_import()
     config = dict(execution_source='recorded_reports', outcome_plan=plan, imported_action_prefix=prefix)
     with NativeFinancialStreamSessionV2(root, **config) as owner:
@@ -65,12 +66,13 @@ def test_sealed_opening_quote_is_checked_before_sdk_native_and_restore_admission
         native.NativeFeedbackSessionCore.from_financial_stream_v2(wrong, before, prefix)
     with pytest.raises(OutcomeInvalid, match='opening FX differs from sealed predecessor'):
         _restore(_opening_fx(root, replace(quote, value=10.)), saved, config)
-    unbound = _run(wrong, plan).with_action_history(prior)
-    with pytest.raises(OutcomeInvalid, match='opening FX differs from sealed predecessor'):
-        unbound.with_action_fx_basis(wrong)
+    with pytest.raises(OutcomeUnavailable, match='pending order receipts require a sealed native stream handoff'):
+        _run(wrong, plan).with_action_history(prior)
 
+    with pytest.raises(OutcomeUnavailable, match='terminal order feedback requires the sealed original dispatch clock'):
+        original.action_prefix_for_import()
     with pytest.raises(OutcomeUnavailable, match='foreign opening capital requires explicit historical'):
-        _run(source, plan).action_prefix_for_import()
+        prefix.history.reconcile()
 
 
 def test_unfunded_foreign_currency_still_requires_an_original_fx_source():
