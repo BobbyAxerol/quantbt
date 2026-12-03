@@ -79790,3 +79790,28 @@ với partial IOC theo đúng reason hiện có. Giữ các lượt lỗi và
 lượt dừng, cleanup quan sát 131.190.784 byte, 96 inode.
 Cổng tiếp theo là exact installed trên hai vai trò core.
 [Biên nhận A201 source](../docs/upgrades/oma/convergence-a201-active-bar-maintenance-source.json)
+
+##### Exit installed A201 · Active BAR1M và gói trình CI
+
+Runtime `8e3c039af5938fd9c4e7f256b21d4d0cd78e9b40`, tree `73258011959eca75c19df7b02ea0ccd0293497d7`.
+Hai core wheel direct và dựng lại từ sdist khớp byte, cài tuần
+tự với cùng ELF. Mỗi vai trò đạt 175/175, gồm 19 A201, 47 A200
+và joint risk, cùng lifecycle, checkpoint đời trước và RI/APF/V6
+chịu ảnh hưởng. Giữ origin, RECORD, JUnit, log, các failure và
+artifact theo hash. Cleanup build/hai site thu quan sát
+141.479.936 byte và 6.144 inode.
+Tổng phần source và installed thu 272.670.720 byte.
+Kiểm local benchmark governance cũng đạt.
+
+Đóng debt active BAR1M theo profile isolated linear synthetic
+một mandate với quote/depth độc lập. Giữ nợ riêng cho funding
+intraminute, repeat/delayed liquidation, cross/hedge và authority
+venue/paper/live. Q121 giữ owner action, OMA giữ scope/cursor và
+RI/APF giữ cutoff. Chỉ mở các phạm vi đó khi có profile và oracle
+đúng cơ chế. Hai action hosted của Gate E chờ duyệt trên đúng
+commit/tree HEAD sau commit receipt. Scope duyệt là push ref hội
+tụ và dispatch `ci.yml` và `native.yml` theo B7 với SHA/tree đã
+ghim, thu run/matrix và biên nhận. Release giữ gate riêng.
+[Biên nhận A201 installed](../docs/upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
+[Sổ OMA](../docs/upgrades/oma/oma-12-report.md#a201--active-derivative-maintenance-on-the-bar1m-agenda) ·
+[Gate E và B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)

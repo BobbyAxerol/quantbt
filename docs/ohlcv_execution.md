@@ -430,3 +430,5 @@ source records through the receipt cutoff. The qualified scope covers
 one synthetic isolated linear position and one mandate. Intraminute
 funding, cross and hedge margin, observed venue execution and paper/live
 authority require separate qualification.
+
+[Installed A201 scope and artifact evidence](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json)
