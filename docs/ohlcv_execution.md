@@ -438,7 +438,18 @@ Use the same `Bar1MCloseStreamV1` for cumulative admission and checkpoint
 restore. The source plan is fixed, and partial results expose eligible
 source records through the receipt cutoff. The qualified scope covers
 one synthetic isolated linear position. Submit latency after a breach,
-intraminute funding, cross and hedge margin, observed venue execution
-and paper/live authority require separate qualification.
+cross and hedge margin, observed venue execution and paper/live authority
+require separate qualification.
+
+For a single authored funding pair, set `active_maintenance.funding`
+to `Bar1MFundingInputsV1`. It binds an entitlement and its payment
+within one execution minute. Entitlement snapshots actual lots at its
+modeled cursor. A later or same-cursor maintenance check cites the
+payment in its causes and reads the cash after booking. The native ledger
+books at the sealed close and retains the funding source IDs. Client
+funding and dependent fill/order feedback use the later of the source
+receipt and the bar publication frontier. The request requires `bar1m_intraminute_funding_v1`. The native
+cash and carry audit cover this case. Funded episode attribution for
+this multi-currency modeled route remains unavailable.
 
 [Installed A201 scope and artifact evidence](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json)

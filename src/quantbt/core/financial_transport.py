@@ -104,6 +104,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
+    carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -314,6 +315,9 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         active_maintenance = liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY in modeled_path_caps
         if active_maintenance:
             required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
+            if financial.carry_bundle is not None and any(
+                    event.kind in carry.FUNDING_PAIR_KINDS for event in financial.carry_bundle.events):
+                required.add(carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY)
         if modeled_path_caps and orders.algorithm_bundle is not None:
             lifecycle = active_maintenance or liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps
             if not lifecycle and liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:

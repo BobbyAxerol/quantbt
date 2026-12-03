@@ -181,6 +181,7 @@ impl CarrySessionV1 {
                                     Plain(
                                         ModeledBarPathSuffixStepV1::Admit { .. }
                                         | ModeledBarPathSuffixStepV1::RiskObservation { .. }
+                                        | ModeledBarPathSuffixStepV1::Funding { .. }
                                         | ModeledBarPathSuffixStepV1::Maintenance { .. },
                                     ) => true,
                                     Plain(
@@ -406,6 +407,7 @@ impl CarrySessionV1 {
                         return Err(SCOPE);
                     }
                     if let ModeledBarPathSuffixStepV1::RiskObservation { source_event }
+                    | ModeledBarPathSuffixStepV1::Funding { source_event }
                     | ModeledBarPathSuffixStepV1::Maintenance { source_event } = step
                     {
                         let raw = self.modeled_risk_input(&source, *source_event)?;
@@ -420,6 +422,10 @@ impl CarrySessionV1 {
                                     ModeledBarPathSuffixStepV1::RiskObservation { .. },
                                     CarryActionV1::MarkObservation { .. }
                                         | CarryActionV1::FxObservation { .. }
+                                ) | (
+                                    ModeledBarPathSuffixStepV1::Funding { .. },
+                                    CarryActionV1::FundingEntitlement { .. }
+                                        | CarryActionV1::FundingPayment { .. }
                                 )
                             )
                         {
@@ -540,6 +546,9 @@ impl CarrySessionV1 {
                 match *step {
                     ModeledBarPathSuffixStepV1::RiskObservation { source_event } => {
                         self.execute_modeled_risk_observation(&source, source_event)?;
+                    }
+                    ModeledBarPathSuffixStepV1::Funding { source_event } => {
+                        self.execute_modeled_funding(&source, source_event)?;
                     }
                     ModeledBarPathSuffixStepV1::Maintenance { source_event } => {
                         let phase = ModeledProtectionCommandPhase {

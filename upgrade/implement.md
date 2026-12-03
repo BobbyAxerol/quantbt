@@ -80001,3 +80001,71 @@ khi có trace thật theo môi trường. Publication, Full BAR1M và
 hosted CI vẫn giữ điều kiện đã duyệt.
 [Biên nhận A203R](../docs/upgrades/oma/convergence-a203r-nautilus-reference-rebind.json) ·
 [Gói gửi TS](../docs/upgrades/oma/oma-12-report.md#nội-dung-gửi-ts-nếu-thu-trace-demo)
+
+##### A204 · Entitlement và booking funding trong agenda BAR1M
+
+Goal là nối một cặp funding entitlement/payment tổng hợp vào profile
+isolated-linear đã ghim, trước maintenance theo đúng thứ tự thực thi.
+Nền `aff5f30`, tree `2ea8e39daf13435c1c7b2907d6e35054468654fb`.
+Handoff Q121 `95d4679`, RI `3000958` và OMA `26aaa56` là ancestor.
+Q121 giữ lot snapshot và ledger, OMA giữ tape/clock và oracle,
+RI/APF giữ quyền đọc theo cutoff. Phạm vi này dùng đúng native carry
+owner, QBTFC002 và hai feedback mode. Không đổi opt-in hay profile.
+
+Một cặp authored entitlement/payment, cùng execution minute, clock
+nguồn và identity riêng. Native lấy actual lots tại cursor, booking
+trên sealed close như các modeled fill, giữ đồng thời coarse booking
+clock và raw event clock trong sổ. Funding và phản hồi phụ thuộc dùng mốc công bố phút hoặc receipt nguồn
+nếu muộn hơn. Capacity trước publication giữ cùng dự trù với amount
+zero và amount có debit. Prefix chỉ có entitlement được giữ đến close. Payment đã đến trước maintenance phải
+tham gia risk check sau booking. Không nhân funding theo số bar.
+Oracle §12.6 đặt 10 lot tại 100, cash 200, mark 81 và
+maintenance 8,1, cho H = +1,9. Funding 2 hạ cash 198 và H = −0,1.
+IOC dùng quote riêng. Ca funding trước entry có entitlement zero.
+Kiểm warm/cold, cùng-clock payment và maintenance, noncausal pair,
+publication và compatibility. Native trace/cash audit là gate A204.
+Funded episode attribution nhiều currency là cổng reader riêng.
+Nautilus A194 chỉ dùng lại trong giao IOC đã chứng minh.
+
+Budget offline một worker. Native 300 giây, 2 GiB RSS, 224 MiB tăng
+và 24 MiB retained. Source 180 giây, 768 MiB RSS, 64 MiB scratch.
+Core 120 giây, 1 GiB RSS, 192 MiB. Hai site installed nối tiếp,
+150 giây, 768 MiB RSS và 128 MiB mỗi vai trò. Giữ 5 GiB/10.000 inode.
+Inventory chỉ có tmp/cache, site và core staging của lane A204.
+Kiểm PID/FD trước dọn và ghim log, failed attempts, JUnit, wheel,
+sdist và ELF. TS Demo tiếp tục chờ bàn giao. Gate E giữ nguyên.
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Oracle cùng ledger A199](../docs/upgrades/oma/convergence-a199-risk-and-scenarios-installed.json) ·
+[A203](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+##### Exit source A204 · Funding trên actual lots
+
+Rust đạt 1.066 ca với 12 ignored. Source đạt 613/613 trên ELF
+mới. Gồm 18 ca A204 trên hai feedback mode. Oracle không funding
+vẫn giữ 10 lot với H = +1,9. Có funding, cash giảm đúng 2 một
+lần và H = −0,1 trước IOC. Quote 82 dùng 4 lot, cash 126 và
+6 lot còn lại. Khi entry đến sau entitlement, payment giữ zero.
+Funding và phản hồi phụ thuộc tới client ở publication mở rộng nếu
+receipt nguồn muộn hơn. Capacity giữ đồng nhất với debit và zero.
+Native từ chối entitlement lẻ ở close. Warm/cold giữ cùng ledger, raw
+clock và identity payment. A203 ELF đạt 36 ca cũ và từ chối capability
+funding mới trước callback. Ba lần smoke được giữ, gồm một lỗi
+import và sáu ca fixture đã sửa. Giữ thêm lần source trước rà soát
+capacity. Cleanup source và rollback thu 262.483.968 byte và
+174 inode. A204 còn gate đóng gói/cài wheel độc lập.
+[Biên nhận source và rollback](../docs/upgrades/oma/convergence-a204-bar1m-funding-source.json)
+
+##### A204R · Đối chứng lại IOC trên artifact A204
+
+Dùng lại tape và 43 file evidence, bảy wheel archive Nautilus 1.230.0
+của A194. Chạy lại phía QuantBT trên core direct và ELF A204 sau
+installed. Exit là toàn trace A194D và 10 dòng cash A194E trùng,
+giữ divergence một phía và provenance gốc. Một worker offline,
+tối đa 80 giây, 768 MiB RSS và 96 MiB scratch, sàn 5 GiB/10.000 inode.
+Inventory chỉ gồm site/tmp/cache dưới `attempt-204r/scratch`. Giữ
+artifact và log, xác minh PID/FD trước cleanup. Oracle kinh tế
+funding dùng ledger literal riêng theo §12.6. Bản pin Nautilus
+cache/publication rate qua data engine, và không có derivative
+funding posting tương đương trong backtest pin đã kiểm.
+[Biên nhận A203R](../docs/upgrades/oma/convergence-a203r-nautilus-reference-rebind.json)

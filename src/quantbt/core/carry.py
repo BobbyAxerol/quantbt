@@ -6,6 +6,10 @@ Payload units/kinds are versioned in docs/upgrades/q121-05/carry_contracts.md.
 from dataclasses import dataclass, field
 
 
+BAR1M_INTRAMINUTE_FUNDING_CAPABILITY = "bar1m_intraminute_funding_v1"
+FUNDING_PAIR_KINDS = frozenset(("funding_entitlement", "funding_payment"))
+
+
 @dataclass(frozen=True, slots=True)
 class CarryEvent:
     event_id: int

@@ -31,6 +31,7 @@ mod liquidity_queue;
 mod matching;
 mod metadata;
 mod modeled_path_execution;
+mod modeled_path_funding;
 mod modeled_path_lifecycle;
 mod modeled_path_maintenance;
 mod modeled_path_protection;

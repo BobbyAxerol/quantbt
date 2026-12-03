@@ -419,6 +419,9 @@ pub enum ModeledBarPathSuffixStepV1 {
     Maintenance {
         source_event: u64,
     },
+    Funding {
+        source_event: u64,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);

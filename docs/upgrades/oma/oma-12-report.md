@@ -1906,3 +1906,34 @@ read-only đã có quyền và đúng môi trường. Venue Demo bao phủ các 
 margin tier và live giữ yêu cầu theo từng cơ chế đã ghi. Gate E tiếp tục
 chờ Full BAR1M và hồ sơ áp dụng trước khi trình nghiệm thu.
 [Sổ authority](#authority-and-release-claim-boundaries)
+
+### A204 · Modeled intraminute funding before maintenance
+
+A204 binds one authored entitlement/payment pair to the same native
+agenda as protection and maintenance. Entitlement uses actual lots at
+its modeled cursor. The original events retain their raw clocks and IDs.
+Payment books once at the sealed close. The later of the source receipt
+and the bar publication frontier governs funding and dependent order/fill
+feedback. The funding source clocks retain their original values. Maintenance
+cites a due in-minute payment and assesses the post-payment state.
+
+At mark 81, the isolated ten-lot fixture moves from headroom +1.9 to
+−0.1 in settlement currency after a funding debit of 2. With four lots
+of independent depth at 82, the modeled IOC leaves six lots and cash
+126, with zero fees in this literal oracle. A position opened after
+entitlement gets a zero payment even when it is open before booking.
+The checkpoint checks cover entitlement-only admission, pending payment
+feedback and delayed publication. A prepublication submit at the capacity
+threshold has the same result with zero funding and a funding debit. A203 remains the rollback for existing
+profiles and refuses the new funding capability before a callback.
+
+A194 continues to supply the IOC/cash differential. The source inside
+the pinned Nautilus 1.230.0 wheel caches and publishes funding-rate
+updates. The reviewed pinned backtest path supplies no equivalent
+native derivative funding posting, so the literal OMA account oracle
+owns this comparison. Native cash and carry audit are qualified in this
+modeled scope. Funding episode attribution across currencies, order
+arrival latency after breach, cross and hedge margin, and observed
+Demo/production traces retain their own exits.
+[Source receipt](convergence-a204-bar1m-funding-source.json) ·
+[A203R Nautilus differential](convergence-a203r-nautilus-reference-rebind.json)

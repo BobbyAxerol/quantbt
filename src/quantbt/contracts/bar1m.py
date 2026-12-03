@@ -5,7 +5,7 @@ from typing import Literal
 
 from ._shared import require_identifier
 from .bundle import QualifiedMiniBundle, _instant
-from .data import DataIntervalV1, _check, _integer
+from .data import DataIntervalV1, _check, _decimal, _integer
 from .point_risk import PointRiskMarketInputsV1
 from ..core.carry import CarryEvent
 from ..core.order_execution import OrderExecutionOpportunity
@@ -38,6 +38,41 @@ class Bar1MExecutableQuoteV1:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MFundingInputsV1:
+    """One authored funding entitlement and payment on the native carry tape."""
+
+    entitlement: CarryEvent
+    payment: CarryEvent
+
+    def __post_init__(self):
+        entitlement, payment = self.entitlement, self.payment
+        for name, event, kind in (("entitlement", entitlement, "funding_entitlement"),
+                                  ("payment", payment, "funding_payment")):
+            _check(type(event) is CarryEvent and event.kind == kind
+                   and type(event.payload) is tuple and all(type(value) is int for value in event.payload)
+                   and type(event.causes) is tuple and type(event.fees) is tuple and not event.fees
+                   and type(event.microstep) is int and event.microstep == 0
+                   and type(event.revision) is int and event.revision == 0 and event.law == "per_period",
+                   "BAR1M_FUNDING_SOURCE", name, "expected an exact uncorrected native funding event")
+            _check(all(type(value) is int and 0 < value <= MAX_BAR1M_EXTERNAL_ID
+                       for value in (event.event_id, event.source_id))
+                   and type(event.source_sequence) is int and 0 <= event.source_sequence < (1 << 63),
+                   "BAR1M_FUNDING_SOURCE", name, "funding source and event IDs are required")
+            _check(all(type(value) is int and -(1 << 63) <= value < (1 << 63)
+                       for value in (event.economic_at, event.available_at, event.received_at))
+                   and event.economic_at <= event.available_at <= event.received_at,
+                   "BAR1M_FUNDING_CLOCK", name, "expected explicit source economic, availability and receipt clocks")
+        _check(len(entitlement.payload) == 3 and entitlement.causes == () and entitlement.rate == "0"
+               and type(entitlement.reference) is str and _decimal(entitlement.reference, "entitlement.reference") > 0
+               and payment.payload == payment.causes == (entitlement.event_id,)
+               and payment.event_id != entitlement.event_id and payment.reference == "0" and type(payment.rate) is str,
+               "BAR1M_FUNDING_SOURCE", "funding", "payment must bind one specific entitlement and rate")
+        _decimal(payment.rate, "payment.rate")
+        _check(entitlement.economic_at == entitlement.available_at < payment.economic_at,
+               "BAR1M_FUNDING_CLOCK", "funding", "funding entitlement must precede the payment")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MActiveMaintenanceInputsV1:
     """Bind maintenance mandates to independent qualified mark, FX and depth.
 
@@ -50,6 +85,7 @@ class Bar1MActiveMaintenanceInputsV1:
     maintenance: CarryEvent
     executable_quotes: tuple[Bar1MExecutableQuoteV1, ...]
     additional_checks: tuple[CarryEvent, ...] = ()
+    funding: Bar1MFundingInputsV1 | None = None
 
     @property
     def checks(self) -> tuple[CarryEvent, ...]:
@@ -72,6 +108,11 @@ class Bar1MActiveMaintenanceInputsV1:
                "BAR1M_RISK_QUOTE", "executable_quotes", "declare at most one modeled quote per mandate")
         for quote in self.executable_quotes:
             quote.__post_init__()
+        funding = getattr(self, "funding", None)
+        if funding is not None:
+            _check(type(funding) is Bar1MFundingInputsV1, "BAR1M_FUNDING_SOURCE", "funding",
+                   "expected one authored funding pair")
+            funding.__post_init__()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -152,4 +193,4 @@ class Bar1MCloseInputsV1:
             _instant(self.parent_receipt_ns, "parent_receipt_ns")
 
 
-__all__ = ["Bar1MCloseInputsV1", "Bar1MActiveMaintenanceInputsV1", "Bar1MExecutableQuoteV1"]
+__all__ = ["Bar1MCloseInputsV1", "Bar1MActiveMaintenanceInputsV1", "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1"]

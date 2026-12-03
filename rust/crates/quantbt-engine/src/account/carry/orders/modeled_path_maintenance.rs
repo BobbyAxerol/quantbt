@@ -33,6 +33,8 @@ impl CarrySessionV1 {
                 event.action,
                 CarryActionV1::MarkObservation { .. }
                     | CarryActionV1::FxObservation { .. }
+                    | CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingPayment { .. }
                     | CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_) | OrderActionV1::Opportunity(_)
                     )

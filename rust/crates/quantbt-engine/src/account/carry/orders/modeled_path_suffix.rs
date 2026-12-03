@@ -7,6 +7,7 @@ use super::{
     depth_fills::{DepthDebit, DepthFillPolicy},
     metadata::event_times,
     modeled_path_execution::limit_touch_from,
+    modeled_path_funding::modeled_liquidity_open,
     modeled_path_lifecycle::revision_touch,
     scheduling::public_order_latency,
 };
@@ -278,6 +279,18 @@ impl CarrySessionV1 {
                 ) && event.causes.iter().any(|cause| hidden_step(*cause))
             })
         };
+        // A payment can be a no-op. Charge the potential feedback in the
+        // declared private reserve regardless of whether cash actually moved.
+        let hidden_funding_receipt = |id: u64| {
+            self.economic.get(&id).is_some_and(|event| {
+                matches!(event.action, CarryActionV1::FundingPayment { .. })
+                    && closes.values().any(|(bar, _)| {
+                        modeled_liquidity_open(bar).is_some_and(|open| {
+                            (open..bar.available_at).contains(&event.available_at)
+                        })
+                    })
+            })
+        };
         for node in self.clock.registered_events() {
             let hidden = hidden_step(node.id.0)
                 || (matches!(
@@ -286,7 +299,18 @@ impl CarrySessionV1 {
                 ) && node
                     .causes
                     .iter()
-                    .any(|cause| hidden_step(cause.0) || hidden_expiry(cause.0)));
+                    .any(|cause| hidden_step(cause.0) || hidden_expiry(cause.0)))
+                || (node.phase == ClockPhaseV1::Feedback
+                    && self.economic.get(&node.id.0).is_some_and(|event| {
+                        matches!(
+                            event.action,
+                            CarryActionV1::Order(OrderActionV1::AccountFeedback { .. })
+                        )
+                    })
+                    && node
+                        .causes
+                        .iter()
+                        .any(|cause| hidden_funding_receipt(cause.0)));
             if !hidden {
                 public_total += 1;
                 if let Some((_, public_at_arrival, microstep_at_arrival)) =
@@ -600,8 +624,19 @@ impl CarrySessionV1 {
                         )
                     }
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => (
-                        1,
+                        3,
                         ModeledBarPathSuffixStepV1::Maintenance {
+                            source_event: row.event_id,
+                        },
+                    ),
+                    CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingPayment { .. } => (
+                        if matches!(row.action, CarryActionV1::FundingEntitlement { .. }) {
+                            1
+                        } else {
+                            2
+                        },
+                        ModeledBarPathSuffixStepV1::Funding {
                             source_event: row.event_id,
                         },
                     ),
@@ -701,6 +736,7 @@ impl CarrySessionV1 {
                 self.execute_lifecycle_touch(event, symbol, &source, step)
             }
             ModeledBarPathSuffixStepV1::RiskObservation { .. }
+            | ModeledBarPathSuffixStepV1::Funding { .. }
             | ModeledBarPathSuffixStepV1::Maintenance { .. } => Err(SUFFIX_SOURCE),
         }
     }

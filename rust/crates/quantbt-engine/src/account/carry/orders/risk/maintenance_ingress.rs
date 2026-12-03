@@ -275,6 +275,18 @@ fn validate_modeled_authority(
     let mut marks = 0;
     let mut fx = 0;
     let mut liquidity_id = None;
+    let due_funding = |row: &CarryEventV1| {
+        matches!(row.action, CarryActionV1::FundingPayment { .. })
+            && minute_open < row.available_at
+            && row.available_at <= at
+    };
+    if bundle
+        .events
+        .iter()
+        .any(|source| due_funding(source) && !event.causes.contains(&source.event_id))
+    {
+        return invalid("modeled BAR maintenance must bind due funding");
+    }
     for source in bundle
         .events
         .iter()
@@ -324,6 +336,7 @@ fn validate_modeled_authority(
                 | OrderActionV1::ConfigureRiskObservationsV2(_)
                 | OrderActionV1::ConfigureLiquidity(_),
             ) => {}
+            CarryActionV1::FundingPayment { .. } if due_funding(source) => {}
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }

@@ -91,11 +91,14 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        Ok(event
+        let bar_receipt = event
             .available_at
             .checked_add(state.profile.feedback_latency_ns)
             .ok_or(FinancialErrorV1::Overflow)?
-            .max(event.received_at))
+            .max(event.received_at);
+        Ok(self
+            .funding_publication_at(event)
+            .map_or(bar_receipt, |receipt| receipt.max(bar_receipt)))
     }
 
     pub(super) fn bar_exposed_accounts(&self, symbol: u32, close: i64) -> Vec<AccountId> {
