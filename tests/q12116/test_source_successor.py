@@ -2,7 +2,8 @@
 import pytest
 import math
 
-from tools.q121_runtime import source16, current_source
+from tests.meta_selection.current_source_assertions import verify_convergence_source
+from tools.q121_runtime import current_source, source16
 
 
 def test_old_version_only_envelope_rejects_new_financial_source_and_requires_exact_successor():
@@ -10,9 +11,15 @@ def test_old_version_only_envelope_rejects_new_financial_source_and_requires_exa
     # Never expand source16.ALLOWED or reissue its historical invariance claim.
     with pytest.raises(ValueError, match="outside version envelope"):
         source16.verify()
-    value = current_source.verify()
+    # profile() verifies the historical manifest against its complete Git source inventory.
+    historical = current_source.profile()
+    assert historical.source_commit == "952c0dd05feb0a1a69db15c7b2231021a74aa7a0"
+    assert len(historical.members) == 777
+    with pytest.raises(AssertionError, match="unreviewed/missing current source paths"):
+        historical.verify()
+
+    value = verify_convergence_source()
     assert value["pair"] == {"core": "1.2.1", "native": "0.4.4"}
-    assert value["members"] == 777
     assert not value["historical_financial_invariance_claim_reissued"]
 
 

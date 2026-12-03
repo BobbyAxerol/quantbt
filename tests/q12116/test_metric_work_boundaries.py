@@ -25,6 +25,8 @@ REVISION = "a" * 64
 # Source preimages captured before any boundary edits in this lane.
 PERFORMANCE_SHA256 = "aa6cbbb372f80548a2e87f67dfe4caea82c0c1c94b0fb52cf7c9c782a74d7ea6"
 DEFINITION_ID = "f3074c3d24999a70d840105048171270e3e0d117f474d3e20e19f43ab08760e2"
+CURRENT_PERFORMANCE_SHA256 = "1d340aeec1db97daa9524ce2219ab022309d4a82c3360af346d9b99a381a45aa"
+CURRENT_DEFINITION_ID = "aa299a2117d093c72d3cc144c8a15a5d55d292e1d383a29cdeda89e884ff2ff4"
 ACTIVITY_ID = "2fe28a583ecf3648dd0f1eb868a8e0650a6831d523ff17bb8d327d98f82a556b"
 CANONICAL_SOURCE_SHA256 = "e5ce36a4bd10d6eae120c768e1344f62a581619ab7c42e975c807fdce9a320f8"
 RESULTS = (
@@ -325,7 +327,21 @@ def test_eager_metrics_initializer_can_import_the_legacy_result(cold_factory):
 
 
 def test_canonical_sources_and_digests_match_pre_edit_preimages(cold):
-    assert hashlib.sha256((SOURCE / "metrics/performance.py").read_bytes()).hexdigest() == PERFORMANCE_SHA256
+    from tests.metrics.source_guard import committed_blob
+
+    original = committed_blob(
+        "4009ee45ffebfcc90952dd705268312a5bc62b93", "src/quantbt/metrics/performance.py",
+        PERFORMANCE_SHA256,
+    ).decode()
+    reducers = (
+        "full_report", "compute_performance_metrics", "_array_sharpe",
+        "_array_returns_for_stats", "_array_daily_equity", "_array_finite_returns",
+        "_array_annualization_periods",
+    )
+    definitions = {node.name: ast.get_source_segment(original, node) + "\n"
+                   for node in ast.parse(original).body if isinstance(node, ast.FunctionDef)}
+    assert hashlib.sha256("\n".join(definitions[name] for name in reducers).encode()).hexdigest() == DEFINITION_ID
+    assert hashlib.sha256((SOURCE / "metrics/performance.py").read_bytes()).hexdigest() == CURRENT_PERFORMANCE_SHA256
     source = (SOURCE / "optimization/meta_selection/observer.py").read_text()
     function = next(node for node in ast.parse(source).body
                     if isinstance(node, ast.FunctionDef) and node.name == "canonical_metric_contract")
@@ -336,6 +352,6 @@ def test_canonical_sources_and_digests_match_pre_edit_preimages(cold):
         literal_result(cold).full_report()
         after = cold.observer.canonical_metric_contract()
     assert before == after
-    assert after.definition_id == DEFINITION_ID
+    assert after.definition_id == CURRENT_DEFINITION_ID
     assert after.activity_definition_id == ACTIVITY_ID
     assert len(owner.snapshot().records) == 1

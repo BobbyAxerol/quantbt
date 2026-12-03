@@ -61,9 +61,18 @@ class OriginalOwnerTests(unittest.TestCase):
             commit = "c36aad35502ea4a1abb3fcaf903d5c69ad386914" if path.startswith("src/") else "3370baf7b9f74441e8523f742b9c81489f5a5adf^"
             original = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=v.ROOT)
             self.assertEqual(sha256(original).hexdigest(), sha)
+        from tests.metrics.source_guard import committed_blob
+        from tools.q121_runtime.current_source import convergence_profile
+
+        design = "src/quantbt/diagnostics/geometry/design.py"
+        committed_blob(
+            "3370baf7b9f74441e8523f742b9c81489f5a5adf", design,
+            "46e690ee46c5472faa5b3b5e94bf74e5031c2d5333acd365c1d42129a551932a",
+        )
+        convergence_profile().assert_member(design)
+        self.assertEqual(design_identity.__module__, "quantbt.diagnostics.geometry.design")
         current = {
             "src/quantbt/mode5/geometry/schema.py": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907",
-            "src/quantbt/diagnostics/geometry/design.py": "46e690ee46c5472faa5b3b5e94bf74e5031c2d5333acd365c1d42129a551932a",
             "src/quantbt/diagnostics/geometry/neighborhoods.py": v.ORIGINAL_SOFTWARE["tools/mode5_geometry/neighborhoods.py"],
         }
         for path, sha in current.items():

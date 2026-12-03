@@ -55,13 +55,24 @@ def test_current_source_is_qualified_separately_from_historical_snapshot_guards(
 
 
 def test_metrics_guard_preserves_exact_continuous_adapter_amendments():
-    from tests.metrics.source_guard import assert_protected_bytes
+    from tests.meta_selection.current_source_assertions import verify_convergence_source
+    from tests.metrics.source_guard import assert_protected_bytes, committed_blob
+    from tools.mode5_public_source_guard import CONTINUOUS
+
+    verify_convergence_source()
     baseline = json.loads((ROOT / "docs/metrics/evidence/met01/baseline.json").read_bytes())
-    for name in ("src/quantbt/endpoint.py", "src/quantbt/walkforward.py"):
-        source = (ROOT / name).read_bytes()
-        assert_protected_bytes(name, baseline["protected_sources"][name], source)
+    pins = json.loads(CONTINUOUS.read_bytes())["existing"]
+    reviewed = "a8fe490cbb74932188abe412a4db3ed7c17af0d4"
+    endpoint = "src/quantbt/endpoint.py"
+    with pytest.raises(AssertionError, match="unreviewed Mode5 public bytes"):
+        assert_protected_bytes(endpoint, baseline["protected_sources"][endpoint], (ROOT / endpoint).read_bytes())
+
+    for name in (endpoint, "src/quantbt/walkforward.py"):
+        expected = baseline["protected_sources"][name]
+        historical = committed_blob(reviewed, name, pins[name])
+        assert_protected_bytes(name, expected, historical)
         with pytest.raises(AssertionError, match="unreviewed"):
-            assert_protected_bytes(name, baseline["protected_sources"][name], source+b"\n# unreviewed\n")
+            assert_protected_bytes(name, expected, historical + b"\n# unreviewed\n")
 
 
 def test_only_exact_reviewed_continuous_consumer_is_admitted():

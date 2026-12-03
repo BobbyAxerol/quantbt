@@ -82211,3 +82211,25 @@ byte. Cleanup SHA-256
 `cbfaaecd5743c262202fb7ed5016c44238a33dfbb7563070ab45ec3513382015`.
 Q121 còn phải kiểm U03 trên public score projection hiện
 hành, giữ biên nhận gốc và chạy lại CI theo pin mới.
+
+###### Gate E B8 · Chốt phép kiểm score hiện hành và các guard source còn lại
+
+Lượt kiểm lại đạt **25/25** trên current source và ELF
+CPython 3.12 từ artifact Native `15759324893`. U02 kiểm
+payment, correction, clock, fill, phí và ledger trước
+và sau mỗi biên. U03 kiểm hai fill, cash, NAV, đổi định
+danh family, cùng generic ở đơn vị tiền ×100. Reader
+score phân loại đúng phần dữ liệu có thể đọc và phần
+report bị lược theo profile. Không dùng reader lịch sử
+để suy ra chứng nhận các field mới ngoài scope.
+
+Sáu guard source giữ preimage Git và assertion về
+authority, dispatch Numba, roadmap và metric definition.
+Lượt đầu có một lỗi fingerprint metrics vì reducer
+hiện hành đã đổi bytes. Đã giữ lỗi và kiểm riêng digest
+reducer cũ với digest runtime hiện hành. Một worker,
+150 giây, 1 GiB, 96 MiB và sàn 5 GiB/10.000 inode cho lượt
+đạt. Cleanup thu 15.953.920 byte, receipt SHA-256
+`b199eb9bb247cbf2a4303db907b55794c6c778ca0034425397f15d4e02cdf49f`.
+Các phép so trên artifact lịch sử Q121 và cặp hosted trên
+pin kế tiếp còn phải chốt.

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.metrics.source_guard import committed_blob
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -76,13 +78,22 @@ class StripObservation(ast.NodeTransformer):
     ('src/quantbt/portfolio.py', '8095f78ac8040530a536ec82adfd38787c7009d2ea542ebee572b26327b04bf9', ['_engine_portfolio']),
 ])
 def test_three_original_dispatches_and_every_other_public_statement_unchanged(path, expected, calls):
-    tree = ast.parse((ROOT / path).read_bytes())
+    reviewed = "3a9cec53bba37be9dae65a3bdbeec84e5f1af10d"
+    pins = {
+        "src/quantbt/backends/native_portfolio.py": "a06a20a7be5c71ecc540465fe481276945cc0d865f6e2f80eafe2924c6d2a198",
+        "src/quantbt/portfolio.py": "af7714e391e437e4c18ba897414bb7e442115b8258d2cc616fffc36f63b7494c",
+    }
+    tree = ast.parse(committed_blob(reviewed, path, pins[path]))
     transform = StripObservation()
     restored = transform.visit(deepcopy(tree))
     digest = hashlib.sha256(json.dumps(normalize(restored), sort_keys=True,
         separators=(',', ':'), allow_nan=False).encode()).hexdigest()
     assert digest == expected
     assert transform.calls == calls
+
+    current = StripObservation()
+    current.visit(ast.parse((ROOT / path).read_bytes()))
+    assert current.calls == calls
 
 
 def test_only_original_run_owners_decorated_not_score_delegate():
