@@ -7,6 +7,8 @@ import fcntl
 import gzip
 import json
 from pathlib import Path
+import subprocess
+import sys
 from types import ModuleType, SimpleNamespace
 
 import numpy as np
@@ -253,34 +255,51 @@ def test_loaded_production_namespace_requires_verifiable_target_origin(tmp_path,
         runtime.verify_module_origins(tmp_path / "site")
 
 
-def test_bootstrap_retains_only_exact_interpreter_roots(tmp_path, monkeypatch):
+def _cold_bootstrap(target, checkout, dependency, *, reject_switch=False):
+    code = """
+from pathlib import Path
+import sys
+
+repo, target, checkout, dependency = map(Path, sys.argv[1:5])
+stdlib = tuple(dict.fromkeys(path.resolve() for path in map(Path, sys.path) if path.is_dir()))
+sys.path.insert(0, str(repo))
+from tools.q121_runtime import runtime_installed as runtime
+
+assert Path(runtime.__file__).resolve() == repo / "tools/q121_runtime/runtime_installed.py"
+runtime.interpreter_roots = lambda: {dependency, *stdlib}
+sys.path[:] = [str(checkout), "", str(dependency), str(target.parent / "untrusted"), *map(str, stdlib)]
+assert runtime.bootstrap_only(target, checkout) == target
+assert sys.path == list(map(str, (target, dependency, *stdlib)))
+assert isinstance(sys.meta_path[0], runtime.TargetOnlyFinder)
+if sys.argv[5] == "True":
+    try:
+        runtime.bootstrap_only(dependency, checkout)
+    except ValueError as error:
+        assert "cannot switch" in str(error)
+    else:
+        raise AssertionError("bootstrapped worker accepted a different target")
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-c", code, str(runtime.ROOT),
+         str(target), str(checkout), str(dependency), str(reject_switch)],
+        cwd=checkout, capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_bootstrap_retains_only_exact_interpreter_roots(tmp_path):
     target, checkout, dependency = (tmp_path / n for n in ("site", "repo", "dependency"))
     for path in (target, checkout, dependency):
         path.mkdir()
-    monkeypatch.setattr(runtime, "_BOOTSTRAP", None)
-    monkeypatch.setattr(runtime, "interpreter_roots", lambda: {dependency})
-    monkeypatch.setattr(runtime.sys, "path", [str(checkout), "", str(dependency), str(tmp_path / "untrusted")])
-    monkeypatch.setattr(runtime.sys, "meta_path", list(runtime.sys.meta_path))
-    monkeypatch.setattr(runtime.sys, "dont_write_bytecode", True)
-    assert runtime.bootstrap_only(target, checkout) == target
-    assert runtime.sys.path == [str(target), str(dependency)]
-    assert isinstance(runtime.sys.meta_path[0], runtime.TargetOnlyFinder)
-    with pytest.raises(ValueError, match="cannot switch"):
-        runtime.bootstrap_only(dependency, checkout)
+    _cold_bootstrap(target, checkout, dependency, reject_switch=True)
 
 
-def test_exact_interpreter_dependency_site_inside_checkout_is_preserved(tmp_path, monkeypatch):
+def test_exact_interpreter_dependency_site_inside_checkout_is_preserved(tmp_path):
     checkout, target = tmp_path / "repo", tmp_path / "site"
     dependency = checkout / ".venv/lib/python3.12/site-packages"
     dependency.mkdir(parents=True)
     target.mkdir()
-    monkeypatch.setattr(runtime, "_BOOTSTRAP", None)
-    monkeypatch.setattr(runtime, "interpreter_roots", lambda: {dependency})
-    monkeypatch.setattr(runtime.sys, "path", [str(checkout), str(dependency)])
-    monkeypatch.setattr(runtime.sys, "meta_path", list(runtime.sys.meta_path))
-    monkeypatch.setattr(runtime.sys, "dont_write_bytecode", True)
-    runtime.bootstrap_only(target, checkout)
-    assert runtime.sys.path == [str(target), str(dependency)]
+    _cold_bootstrap(target, checkout, dependency)
 
 
 @pytest.mark.parametrize("unit", ("ns", "us", "ms", "s"))

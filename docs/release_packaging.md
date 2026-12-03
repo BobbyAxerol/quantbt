@@ -1,24 +1,23 @@
 # QuantBT Packaging And Release
 
-This document describes the current single-source package and native-first
-release workflow. The owner-approved prepared pair is `1.2.0 / 0.4.3`.
-Earlier1.1.2receipts remain historical, not renamed qualification. Mode 5,
-reporting and ACC-01 account changes require M5-12
-qualification of the final source and matching artifacts before release.
-Start with the [1.2.0 qualification supplement](mode5/M5_12_RELEASE120_REPORT.md)
-and historical [M5-12 preparation](mode5/M5_12_PREPARATION.md). Historical NEXT-03,
-Phase 55B/78 and QMS examples below are not instructions to reuse old proof or
-overwrite published artifacts.
+This document describes the single-source package and native-first release
+workflow. The current Q121 candidate is `quantbt-engine==1.2.1` with
+`quantbt-native==0.4.4`. See the
+[candidate acceptance status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [native release handoff](migration/native_release_handoff.md) for its
+artifact, compatibility and release gates.
+
+The [1.2.0 qualification supplement](mode5/M5_12_RELEASE120_REPORT.md),
+[M5-12 preparation](mode5/M5_12_PREPARATION.md) and the earlier NEXT-03,
+Phase 55B/78 and QMS examples record their original release scopes.
 
 ## Phase 55B Public Native Pair
 
-Current preparation is `quantbt-engine==1.2.0 / quantbt-native==0.4.3`, with
-default compiled QMS capability and no implicit meta activation. Financial
-Python/Rust source has changed in ACC-01; a versioned ABI alone does not
-establish artifact compatibility or qualification.
-It is not published yet; follow the [QMS release handoff](meta_selection/RELEASE_HANDOFF.md)
-for current exact-wheel/W3 gates. The predecessor examples and Phase 55B/78
-receipts below describe their historical releases, not reusable release proof.
+The historical `quantbt-engine==1.2.0 / quantbt-native==0.4.3` preparation
+enabled compiled QMS capability by default and kept meta activation explicit.
+Financial Python and Rust changes in ACC-01 required qualification of the exact
+matching artifacts. See the [QMS release handoff](meta_selection/RELEASE_HANDOFF.md)
+for the recorded exact-wheel and W3 gates.
 
 The predecessor `quantbt-engine==1.1.1` declares `quantbt-native==0.4.2` as a
 direct runtime dependency using a Linux x86_64 / CPython 3.11-3.13 marker.
@@ -189,7 +188,7 @@ from quantbt import QuantBTEndpoint
 - Source layout is `src/quantbt`.
 - Root production source is retired; `src/quantbt` is the only importable
   implementation tree.
-- The prepared package release line is `1.2.0`, continuing the existing GitHub
+- The current candidate package release line is `1.2.1`, continuing the GitHub
   release series without changing the public Python import contract.
 - Earlier `0.1.x` references belong to the pre-PyPI packaging plan and were not
   published.
@@ -197,9 +196,9 @@ from quantbt import QuantBTEndpoint
   historical `1.0.7rc2` candidate. Phase 55B adds native-first public upload
   and Poetry consumer proof for the `1.1.1` governed-native patch release.
 - Python is the canonical/full-featured implementation for the first release.
-- `quantbt-native==0.4.3` is the exact wheel-only Linux x86_64 dependency for
-  prepared core `1.2.0`; its native-first OIDC upload and consumer proof are mandatory
-  before a release is represented as publicly available.
+- `quantbt-native==0.4.4` is the exact wheel-only Linux x86_64 companion for
+  candidate core `1.2.1`. Public release status requires native-first OIDC
+  publication and consumer proof for the approved pair.
 
 NEXT-03 retired the reviewed root source mirror after a clean candidate-wheel,
 canonical-origin, and type-identity proof. Distribution artifacts are built

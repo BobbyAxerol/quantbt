@@ -81418,3 +81418,42 @@ SHA-256 của `ci-parity.xml` là
 `82072d72205e76166831fa2d8fa12cabc9e9e000f115eed0e2b1e47c75cd7f37`
 và `cleanup.json` là
 `276d29d2c5ea913cb6a8251e1c15aa10d643f0653863be4df051ce6703ca1835`.
+
+###### Gate E B8 · Report parity, public API và bootstrap runtime
+
+Hai ca Phase 49B của Core 3.11 giữ phép so sánh đầy đủ các
+metric và population. Báo cáo completed có thêm annotation
+outcome với status unavailable đúng authority. Route vectorized
+còn khai báo `close_target_v2`, admission tuần tự và
+`observed_intrabar_order=False`. Ca Phase 55B đối chiếu tài liệu
+cặp ứng viên `1.2.1 / 0.4.4` và quy trình native-first với
+guide cài đặt. Lịch sử `1.2.0 / 0.4.3` giữ phạm vi gốc.
+[Packaging](../docs/release_packaging.md) ·
+[Core 3.11](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920/job/144353201726)
+
+Mode 5 kiểm đủ API từ hai baseline, gồm đúng delta mặc định
+V3 sang V2 của `prepare_execution_plan`. Chữ ký và export
+hiện hành đối chiếu Git `92d78daf`. Bản test Q121 runtime đưa
+hai ca bootstrap dương vào tiến trình Python cô lập và giữ
+stdlib hợp lệ. Đối chứng trong cùng collection với module
+Stage3 đã nạp QuantBT, cùng ca từ chối tiến trình đã nạp
+production, giữ nguyên guard của runtime.
+
+Lượt đầu ghi 39 đạt và 11 lỗi, trong đó hai ca bootstrap
+thiếu stdlib trong fixture và chín ca Stage3 thiếu packet
+lịch sử. Lượt sau đạt **41/41** source và native smoke trên
+ELF `94112550…`; chín ca Stage3 được thu thập để tái hiện
+thứ tự import và nằm ngoài lượt chạy local mục tiêu. Chín ca
+giữ nguyên trong hosted roster và tiếp tục chờ Stage3 có
+packet gốc. Các verdict này thuộc owner Core CI, Q121
+reporting/runtime và release docs. E5 của RI tiếp tục OPEN.
+
+Một worker, 120 giây, 1 GiB address-space limit, ngân sách
+64 MiB ban đầu và 16 MiB bổ sung, sàn 5 GiB. Sau khi kiểm
+192 PID và niêm phong 168 mục fixture, đã bỏ bản cài tạm
+`source-diagnostics-02/scratch`. Khoảng trống tăng thực đo
+17.100.800 byte và 305 inode. Giữ raw FAIL, wheel và JUnit
+hai lượt. SHA-256 của JUnit đạt là
+`3c408eeb7a6fa5373d608c7751c1173dc853fb6a4b3afb58c9aa0521eccbe463`
+và cleanup là
+`993f544b6fed999202b61e9ce318c3f825b550feb202ca2ca52d8d306f7cb16c`.

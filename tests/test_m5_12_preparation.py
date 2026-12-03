@@ -47,11 +47,36 @@ def test_method_binding_and_async_breaks_are_detected(before, after):
 @pytest.mark.parametrize("baseline", ["v1.1.1", "8f7df9d"])
 def test_endpoint_baselines_are_additive(baseline):
     result = api.audit(baseline)
-    assert not result["breaking_signature_change"]
+    breaking = {name: delta["breaking"] for name, delta in result["changed_signatures"].items()
+                if delta["breaking"]}
+    assert result["breaking_signature_change"]
+    assert breaking == {"prepare_execution_plan": ["removed or changed parameter: timing_contract"]}
+    plan = result["changed_signatures"]["prepare_execution_plan"]
+    before = api.parameters(args(plan["before"]))
+    after = api.parameters(args(plan["after"]))
+    assert before["timing_contract"] == ("keyword_only", ast.dump(ast.Constant("event_lifecycle_v3_next_open")))
+    assert after["timing_contract"] == ("keyword_only", ast.dump(ast.Name(
+        id="EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE", ctx=ast.Load())))
+    assert not result["removed_methods"]
     assert not result["removed_exports"]
-    assert result["public_method_count"] == 48
-    if baseline == "8f7df9d":
-        assert not result["added_methods"] and not result["changed_signatures"]
+    added = {"event_driven_chronological", "intrabar_bracket_chronological"}
+    if baseline == "v1.1.1":
+        added.add("research_report")
+    assert set(result["added_methods"]) == added
+
+    # This reviewed source includes V3 retirement and the BAR1M market_inputs API.
+    reviewed_commit = "92d78dafdfe89800bb27ce50560b4230314e7b23"
+    reviewed_endpoint = subprocess.check_output(["git", "show", f"{reviewed_commit}:{api.ENDPOINT}"], cwd=ROOT)
+    reviewed_exports = subprocess.check_output(["git", "show", f"{reviewed_commit}:{api.INIT}"], cwd=ROOT)
+    reviewed_methods = api.methods(reviewed_endpoint)
+    current_methods = api.methods((ROOT / api.ENDPOINT).read_bytes())
+    assert result["public_method_count"] == len(reviewed_methods) == 50
+    assert current_methods.keys() == reviewed_methods.keys()
+    for name, method in current_methods.items():
+        reviewed = reviewed_methods[name]
+        assert ast.dump(method.args) == ast.dump(reviewed.args), name
+        assert api.callable_contract(method) == api.callable_contract(reviewed), name
+    assert api.exports((ROOT / api.INIT).read_bytes()) == api.exports(reviewed_exports)
 
 
 def test_inventory_is_generated_and_refresh_is_metadata_only():
