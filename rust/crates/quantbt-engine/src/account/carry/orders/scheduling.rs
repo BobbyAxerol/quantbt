@@ -116,6 +116,14 @@ impl CarrySessionV1 {
         commands: &[OrderCommandV1],
         at: i64,
     ) -> FinancialResult<()> {
+        self.guard_client_order_commands(commands)?;
+        self.stage_actor_order_commands(cause, commands, at, ActorV1::Client, false)
+    }
+
+    pub(super) fn guard_client_order_commands(
+        &self,
+        commands: &[OrderCommandV1],
+    ) -> FinancialResult<()> {
         self.guard_bar_controller_commands(commands)?;
         self.guard_close_all_external_commands(commands)?;
         if let Some(order) = &self.order_execution {
@@ -173,7 +181,7 @@ impl CarrySessionV1 {
                 }
             }
         }
-        self.stage_actor_order_commands(cause, commands, at, ActorV1::Client, false)
+        Ok(())
     }
 
     pub(super) fn stage_actor_order_commands(

@@ -79348,3 +79348,37 @@ trước receipt. Lượt red dùng ELF A197C và một worker,
 180 giây, 64 MiB scratch, 768 MiB RSS, 5 GiB/10.000 inode
 dự phòng. Chỉ dọn cache/temp/site A197D red đã rà host.
 Giữ JUnit, red log, fixture, native wheel/ELF và hash source.
+
+Red A197D tái hiện hai lỗi. L94 trả staged với reserved ID,
+L96 từ chối cùng ID. Trước submit, prefix và hai report khớp.
+Đối chứng riêng L94 vẫn giữ terminal đúng receipt và fill C3.
+Sửa bằng chính guard kiểm namespace client ở cả hai nhánh,
+giữ nguyên thử nghiệm của normal owner. Không đổi ledger,
+native ABI hoặc checkpoint. Green dùng một worker và cache
+offline hiện có, native 300 giây, 224 MiB tăng mới + 24 MiB
+evidence, 2 GiB RSS. Source 180 giây, 64 MiB, 768 MiB RSS,
+5 GiB/10.000 inode dự phòng. Dọn đúng cache/temp/site của lượt
+sau kiểm PID/FD. Giữ nguồn, log, wheel và red/green XML.
+
+Green A197D đạt **482/482 source**, gồm đúng hai ca namespace
+trên hai feedback policy, và **1.066 Rust**, 12 ignored. L94
+và L96 cùng từ chối namespace ngay tại C4+19, không có partial
+trong lỗi submit. Đối chứng riêng tiếp tục công bố terminal L94
+đúng receipt, giữ một fill C3, không ghi thêm fill của C4.
+Đã niêm phong hai FAIL trên ELF A197C, wheel ELF mới, hash
+source và XML. Cleanup ba lượt thu quan sát 65.212.416 byte,
+45 inode. Hai wheel A197C vẫn là proof installed COR-12.
+Delta namespace sẽ được ghim lại ở lượt installed kế.
+[Biên nhận A197D](../docs/upgrades/oma/convergence-a197d-terminal-namespace-source.json)
+
+##### A197E · Rà work getters tại callback lỗi
+
+Rà độc lập thấy đường đọc continuation/work trên driver đã lỗi
+có thể khác quyền với result đang bị giữ. Kiểm lại trên ELF
+A197D bằng cặp L90/L94 tại C3+19 và cùng typed capacity
+error. Exit là cả hai work getters trả cùng quyền truy cập
+trước receipt, còn audit hợp lệ sau khi đóng horizon và
+terminal phát hành vẫn đọc được theo hợp đồng. Red một worker,
+180 giây, 64 MiB scratch, 768 MiB RSS, 5 GiB/10.000 inode
+dự phòng. Giữ log, JUnit, fixture, wheel và chỉ dọn cache/temp/site
+thuộc lượt sau kiểm PID/FD.

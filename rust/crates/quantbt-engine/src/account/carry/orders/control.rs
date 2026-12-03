@@ -133,6 +133,7 @@ impl CarrySessionV1 {
         self.guard_modeled_suffix_callback_capacity(at, commands)?;
         if self.failed_event.is_some() {
             if self.modeled_bar_path_enabled() {
+                self.guard_client_order_commands(commands)?;
                 self.guard_modeled_path_commands(commands)?;
                 // IDs and shape can still be validated without making new
                 // orders or inspecting hidden account effects.
