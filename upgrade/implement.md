@@ -62811,8 +62811,8 @@ setup and all studies, candidate and predecessor median CPU are 10.75 s and
 Endpoint/WFO, RI and OMA. Cleanup receipts cover the three diagnostic lanes.
 RI verified the scoped rollback and reader evidence from sealed records.
 [Mode 4 receipt](../docs/upgrades/oma/oma-12-mode4-cold-cost.json) ·
-[RI rollback readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
-[RI reader readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
+[RI rollback readback](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[RI reader readback](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
 
 **Successor overlap at resource audit.** Q121 `cb51755` with the in-progress
 business acknowledgement work intersects OMA in maintenance risk, the
@@ -62825,11 +62825,11 @@ the composition ledger for the reviewed, approved OMA-12 tuple.
 The follow-up source review sees the same contract overlap in Python
 `OrderBusinessResponsePlan` and `required_order_capabilities`. The successor
 roster must also check typed response-to-revision binding before native
-dispatch. [Updated parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+dispatch. [Updated parallel handoff](../upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 Q121 `130087e` now carries that typed amend work. The read-only comparison
 at the lifecycle lane still finds the response, capability and maintenance
 intersections. Retests remain bound to a separately approved successor.
-[Q121 modeled amend owner receipt](../../../../docs/upgrades/q121-16/MODELED_AMEND_BUSINESS_ACK_REPORT.md)
+[Q121 modeled amend owner receipt](../docs/upgrades/q121-16/MODELED_AMEND_BUSINESS_ACK_REPORT.md)
 
 **Scoped VAL-01, VAL-05 and VAL-06.** The exact source passes 18 selected
 Rust cases. Cache reports match full recomputation after marks, FX, debt,
@@ -62883,7 +62883,7 @@ and the full route's remaining exit tests.
 RI rehashed the minute and comparator-side evidence at `70ceeac` and
 confirmed the same group-7 and comparator owner gates.
 [Minute, native stream and reader evidence](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json) ·
-[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md)
+[RI archive readback](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md)
 
 **Group 10 preflight and native cash cutoffs.** Source and both installed
 roles each reject 48 malformed expiry requests before any native import.
@@ -62897,7 +62897,7 @@ and cash-cap controls. [Group-10 witness](../docs/upgrades/oma/oma-12-ingress-an
 RI independently recomputes the retained cutoff economics and guard scope
 at `6dd6816`. The paired producer adoption and signed reader decision
 remain with their owners.
-[RI cash cutoff and expiry readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
+[RI cash cutoff and expiry readback](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
 
 **Group 8 fixed reactive WFO.** The 180-bar synthetic Phase 76 fixture
 matches across the exact `/112` and OMA-12 installed pairs for the public
@@ -62914,7 +62914,7 @@ review and the explicit fine-route workload with Endpoint/WFO, RI and OMA.
 [Scoped reactive WFO receipt](../docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json)
 RI readback `0e68ee5` verifies the 48 retained study-stage references and
 recomputes the four-process timings within the same synthetic scope.
-[RI reactive WFO readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md)
+[RI reactive WFO readback](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md)
 
 Read-only overlap review at Q121 `a081c8a` and RI `2e7e2b6` finds ten
 source conflict hunks across eight Q121 files and two RI conflict hunks
@@ -62925,8 +62925,8 @@ A future approved composition also needs the affected transport, maintenance,
 checkpoint and receipt tests in the parallel handoff. The producer's
 `financial_replay.py` ingress blob still matches `/122`, so the separate
 producer adoption gate for bare expiry remains open.
-[Parallel handoff and affected tests](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
-[Q121 modeled spot FX](../../../../docs/upgrades/q121-16/MODELED_ACTION_FX_CONVERSION_REPORT.md)
+[Parallel handoff and affected tests](../upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[Q121 modeled spot FX](../docs/upgrades/q121-16/MODELED_ACTION_FX_CONVERSION_REPORT.md)
 
 **W4/W7 installed examples and SDK-15 predecessor archive.** Both exact
 candidate installs run the existing fixed-fact, APF and RI Quick examples
@@ -62943,7 +62943,7 @@ scope and independent reviewer acceptance remain open.
 [Installed predecessor archive and example receipt](../docs/upgrades/oma/oma-12-installed-archive-migration.json)
 RI readback `daf34b1` verifies the predecessor archive, APF report parity and
 the scoped Quick outputs from the original retained files.
-[RI archive readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md)
+[RI archive readback](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md)
 
 **SDK-02 and SDK-14 live compatibility.** The exact predecessor and both
 installed candidate wheels match 50 public endpoint signatures and defaults,
@@ -63000,7 +63000,7 @@ client receipts at cutoff 26. Its corrected verifier preserves the
 one-shot terminal ordinal differences and its first prefix-verification
 failure. The readback covers the same-owner case. RI-05 authority,
 distinct-owner acceptance and independent review remain open.
-[RI cold hedge and receipt readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md)
+[RI cold hedge and receipt readback](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md)
 
 Q121 `01851b6` adds the opt-in terminal-receipt handoff for a distinct native
 owner. Its changed transport and stream identity intersect the OMA
@@ -63009,7 +63009,7 @@ the modeled package restoration witness, and RI owns signed cutoff
 readback. Test same-owner restore, pending receipts across a new owner,
 fee currency and known cash, then verify RI cutoff on any separately
 approved composition.
-[Q121 terminal owner handoff](../../../../docs/upgrades/q121-16/MODELED_TERMINAL_HANDOFF_REPORT.md)
+[Q121 terminal owner handoff](../docs/upgrades/q121-16/MODELED_TERMINAL_HANDOFF_REPORT.md)
 
 **POL-04 modeled rule transition.** The same GTC fills three of seven
 lots under definition 1. Definition 2 preserves instrument identity and
@@ -63356,7 +63356,7 @@ blob. RI's distinct installed `/135` tuple records 114 accumulated
 bare-component admissions without authority. The local OMA guard
 remains on `e1842fa`; Q121 owns adoption. Repeat ingress, valid expiry,
 checkpoint and RI cutoff checks if a successor is separately approved.
-[Refreshed parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+[Refreshed parallel handoff](../upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
 **Read-only merge readiness after goal resume.** Rehashed all 15
 review XMLs and the exact source/core/native artifact references for
@@ -75817,7 +75817,7 @@ bindings remain open. Zero independent looks. OMA `e061ec8` verifies
 its expiry and native cash reader controls on /122 and independently
 notes the /142 overlap at the risk-plan ingress. Q121 owns adoption on
 /142 and RI/APF owns the signed native cash population readback.
-[OMA owner comparison](../../oma-v1.2/docs/upgrades/oma/oma-12-current-reader-cutoffs.json) ·
+[OMA owner comparison](../docs/upgrades/oma/oma-12-current-reader-cutoffs.json) ·
 [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
@@ -80617,3 +80617,8 @@ log nằm trong lane `gate-e-05f4128`. Cleanup site A090 rà
 Giữ site A206 đang dùng cho hồi quy Core. Lượt Core kiểm
 thử gộp dừng ở 105 giây trước JUnit, giữ nguyên log và exit
 124. Phần đó tiếp tục theo shard hẹp và giữ các lỗi quan sát.
+
+Core báo 14 liên kết chưa portable trong unified plan. Đã
+trỏ chúng về các file tracked trong cùng checkout sau khi đối
+chiếu từng đích với bản ở worktree owner theo byte. Kiểm target
+và anchor trên unified plan, gói B8 và gói next act đều đạt.
