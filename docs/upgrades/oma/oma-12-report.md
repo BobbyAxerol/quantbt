@@ -1937,3 +1937,15 @@ arrival latency after breach, cross and hedge margin, and observed
 Demo/production traces retain their own exits.
 [Source receipt](convergence-a204-bar1m-funding-source.json) ·
 [A203R Nautilus differential](convergence-a203r-nautilus-reference-rebind.json)
+
+Both installed core roles passed 210 cases on the same A204 native ELF.
+The selected cases include all 18 funded BAR1M cases and affected
+lifecycle, RI/APF and recorded V6 readback and checkpoint controls.
+A204R replayed the archived A194 two-sided IOC tape on the A204 direct
+wheel. The complete QuantBT trace and ten-row cash audit still match
+the earlier comparison on the pinned Nautilus 1.230.0 evidence. The
+one-sided-book divergence remains recorded. A receipt after the
+following modeled close and wider funding schedules retain their own
+coverage gates. TS Demo remains pending and Gate E stays on hold.
+[Installed funding](convergence-a204-bar1m-funding-installed.json) ·
+[A204R IOC rebind](convergence-a204r-nautilus-ioc-rebind.json)

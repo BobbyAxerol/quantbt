@@ -80015,10 +80015,11 @@ owner, QBTFC002 và hai feedback mode. Không đổi opt-in hay profile.
 Một cặp authored entitlement/payment, cùng execution minute, clock
 nguồn và identity riêng. Native lấy actual lots tại cursor, booking
 trên sealed close như các modeled fill, giữ đồng thời coarse booking
-clock và raw event clock trong sổ. Funding và phản hồi phụ thuộc dùng mốc công bố phút hoặc receipt nguồn
-nếu muộn hơn. Capacity trước publication giữ cùng dự trù với amount
-zero và amount có debit. Prefix chỉ có entitlement được giữ đến close. Payment đã đến trước maintenance phải
-tham gia risk check sau booking. Không nhân funding theo số bar.
+clock và raw event clock trong sổ. Funding và phản hồi phụ thuộc
+dùng mốc công bố phút hoặc receipt nguồn nếu muộn hơn. Capacity trước
+publication giữ cùng dự trù với amount zero và amount có debit. Prefix
+chỉ có entitlement được giữ đến close. Payment đã đến trước maintenance
+phải tham gia risk check sau booking. Không nhân funding theo số bar.
 Oracle §12.6 đặt 10 lot tại 100, cash 200, mark 81 và
 maintenance 8,1, cho H = +1,9. Funding 2 hạ cash 198 và H = −0,1.
 IOC dùng quote riêng. Ca funding trước entry có entitlement zero.
@@ -80069,3 +80070,24 @@ funding dùng ledger literal riêng theo §12.6. Bản pin Nautilus
 cache/publication rate qua data engine, và không có derivative
 funding posting tương đương trong backtest pin đã kiểm.
 [Biên nhận A203R](../docs/upgrades/oma/convergence-a203r-nautilus-reference-rebind.json)
+
+##### Exit installed A204 và A204R
+
+Hai core wheel direct và dựng lại từ sdist trùng hash. Mỗi vai
+trò đạt 210/210 trên ELF runtime `4dc6032`, gồm đúng 18 case
+funding, 36 case A201/A203 và phạm vi Q121, RI/APF, V6 đã ghim.
+Xác minh RECORD, import origin và ELF. Cleanup build và hai site
+thu 141.565.952 byte và 6.144 inode sau kiểm PID/FD.
+
+A204R dùng lại Nautilus 1.230.0 đã ghim và chạy QuantBT mới trên
+core direct A204. Toàn trace IOC hai phía và 10 dòng cash audit
+trùng A194D/E. Giữ hai fee 0,018 USDT, NAV 999,964, vị thế/reserve
+cuối zero và divergence một phía theo bản gốc. Cleanup A204R
+thu 44.392.448 byte, 921 inode.
+
+A204 hoàn tất phạm vi một cặp funding isolated-linear. Attribution
+theo episode nhiều currency, nguồn funding có receipt qua close kế,
+arrival trì hoãn sau breach và cross/hedge giữ oracle của từng cơ
+chế. TS Demo chờ trace. Gate E và release vẫn giữ điều kiện cũ.
+[Biên nhận installed](../docs/upgrades/oma/convergence-a204-bar1m-funding-installed.json) ·
+[Biên nhận A204R](../docs/upgrades/oma/convergence-a204r-nautilus-ioc-rebind.json)
