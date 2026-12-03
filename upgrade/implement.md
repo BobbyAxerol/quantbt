@@ -80710,3 +80710,12 @@ trên pin hội tụ. Guard chỉ nhận các file đó với đúng blob
 Ca lỗi đã chạy lại đạt. Test Mode 5 đối chiếu blob đã ghim
 ở Q121-16.2 và kiểm mutation riêng. Kết quả là bằng chứng
 kiểm định nguồn, các artifact phát hành có cổng riêng.
+
+Fixture callback, static runner và chronology scalar giữ
+module lạnh, capability handshake và điều kiện từ chối trước
+owner. Chạy cả ba file đạt **235/235**. Nhóm terminal audit
+giữ oracle per-fill cũ, kiểm riêng transfer phi giao dịch
+khi thanh lý, phí/funding, vị thế và fill sau terminal.
+Mock feedback giữ một lần gọi delegate. Nhóm audit/feedback
+và terminal accounting đạt **367/367**. Custody toàn lượt ở
+`source-and-cold-cleanup.json`, giữ raw FAIL, log và JUnit.

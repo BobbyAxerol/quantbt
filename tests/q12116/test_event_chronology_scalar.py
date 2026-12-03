@@ -179,7 +179,7 @@ def test_fake_native_scalar_selection_rejects_unencoded_scope_before_owner_creat
     selection = replace(engine._backend_selection, requested="rust", resolved="rust")
     command = OrderCommand(timestamp=prepared.idx[2], action=OrderAction.CANCEL_ALL, **scope)
     compiled = compile_order_commands(prepared.idx, (command,), {"A": 0})
-    selections, creations = [], []
+    selections, capabilities_read, creations = [], [], []
 
     def select(**kwargs):
         selections.append(kwargs)
@@ -189,16 +189,22 @@ def test_fake_native_scalar_selection_rejects_unencoded_scope_before_owner_creat
         creations.append(kwargs)
         forbidden()
 
+    def capabilities():
+        capabilities_read.append(True)
+        return {}
+
     monkeypatch.setattr(scalar, "resolve_native_event_backend", select)
+    monkeypatch.setattr(bridge, "_require_r1_extension", lambda: SimpleNamespace(capabilities=capabilities))
     monkeypatch.setattr(engine, "_create_reactive_session", create)
     monkeypatch.setattr(scalar, "advance_static", forbidden)
-    with pytest.raises(NotImplementedError, match="CANCEL_ALL tag/metadata scopes.*native command ABI") as caught:
+    with pytest.raises(NotImplementedError, match="CANCEL_ALL scopes require native_event_cancel_creator_scope_v1") as caught:
         score(engine, prepared, compiled_commands=compiled)
     assert len(selections) == 1
     assert selections[0]["requested"] == "rust"
     assert selections[0]["workload_id"] == "event_chronological_v4"
     assert selections[0]["strategy_mode"] == "static_commands"
     assert selections[0]["profile"] == "score"
+    assert capabilities_read == [True]
     assert creations == []
     assert not hasattr(caught.value, "quantbt_partial_owner")
     telemetry = engine.runtime_diagnostics["telemetry"]
@@ -601,6 +607,8 @@ def test_storage_only_preserves_v4_cancel_scope_metadata_without_an_account(prep
         chronology=prepared.profile if chronological else None, compact_score_state=compact,
         symbol_to_col={"A": 0}, parent_outcomes=ParentOutcomeStore(), command_seq=0,
         pending=[], orders=[], retain_terminal_orders=False, id_to_order={},
+        closed_order_groups=set(), actual_fill_groups={},
+        strategy_inventory=SimpleNamespace(enabled=False) if chronological else None,
         _parent_attachment_rejected=lambda command, aliases: False,
         _event=lambda *args, **kwargs: events.append((args, kwargs)))
     # Invoke storage only on this holder: no session initialization, matching, or bar processing.

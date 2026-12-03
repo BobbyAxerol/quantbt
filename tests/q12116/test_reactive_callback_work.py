@@ -95,6 +95,8 @@ def cold(monkeypatch):
     module(".core.reactive", NativeEventStrategyError=CallbackError)
     module(".strategies.commands", CommandBatchView=tuple, CommandWriter=Writer)
     module(".strategies.context", StrategyContextView=View)
+    for name in ("schema", "fill_group_policy", "owned_protection", "orders"):
+        load(f".core.{name}", f"src/quantbt/core/{name}.py")
     requirements = load(".strategies.requirements", "src/quantbt/strategies/requirements.py")
     capture = load(".optimization.work_capture", "src/quantbt/optimization/work_capture.py")
     driver = load(".strategies.driver", "src/quantbt/strategies/driver.py")

@@ -147,10 +147,11 @@ def exact_method(request, runner):
     path = ROOT / "src/quantbt/backends/_native_event_rust.py"
     tree = ast.parse(path.read_bytes())
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "RustFullRunner")
-    node = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "run_tape_typed")
+    names = ("run_tape_typed", "_capture_ambiguity")
+    methods = {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in names}
     namespace = dict(__name__="_q12116_exact_static_method", __package__="quantbt.backends",
                      NativeEventRustBackendError=RuntimeError)
-    exec(compile(ast.Module(body=[node], type_ignores=[]), str(path), "exec",
+    exec(compile(ast.Module(body=[methods[name] for name in names], type_ignores=[]), str(path), "exec",
         flags=__import__("__future__").annotations.compiler_flag), namespace)
     preparations = []
 
@@ -159,9 +160,11 @@ def exact_method(request, runner):
         return request, runner
 
     owner = NS(native_static_abi="0.5", _typed_request=prepared,
+        native_order_ambiguity_capture_limit=None,
         _last_typed_diagnostics={}, _typed_diagnostics={}, preparations=preparations)
-    owner.run_tape_typed = MethodType(namespace["run_tape_typed"], owner)
-    return owner, node
+    for name in names:
+        setattr(owner, name, MethodType(namespace[name], owner))
+    return owner, methods["run_tape_typed"]
 
 
 @pytest.mark.parametrize("ambient", [False, True])

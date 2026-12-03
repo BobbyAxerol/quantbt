@@ -1058,10 +1058,16 @@ def test_mocked_wrappers_bind_before_one_original_delegate_and_propagate_keyword
             actual_component,
             command_validator,
             actual_work,
+            *,
+            information_view,
+            feedback_policy,
+            committed_stream,
         ):
             assert actual_module is module and actual_strategy is strategy
             assert callback is strategy.on_order_event and actual_component is component
             assert command_validator is validator and actual_work is work
+            assert information_view is None and feedback_policy is None
+            assert committed_stream is False
             return execute(value), 3
 
         delegate = Mock(side_effect=feedback)
