@@ -44,9 +44,10 @@ def result_shell(result_type, metadata):
 
 
 def test_current_endpoint_and_result_accessors_match_reviewed_q121_source():
-    from tools.q121_runtime.current_source import assert_reviewed_member
+    from tools.q121_runtime.current_source import convergence_profile
+    source = convergence_profile()
     for path in ('src/quantbt/endpoint.py', 'src/quantbt/core/types.py', 'src/quantbt/core/results.py'):
-        current = ast.parse(assert_reviewed_member(path).decode())
+        current = ast.parse(source.assert_member(path).decode())
         methods = []
         for node in current.body:
             if isinstance(node, ast.ClassDef):

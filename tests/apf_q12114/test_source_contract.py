@@ -6,8 +6,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_financial_and_wfo_authorities_match_reviewed_q121_successor():
-    from tools.q121_runtime.current_source import verify
-    result = verify()
+    from tools.q121_runtime.current_source import B8_SOURCE_COMMIT, convergence_profile
+    result = convergence_profile().verify()
+    assert result["source_commit"] == B8_SOURCE_COMMIT
     assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
     assert not result["native_artifacts_qualified"]
 

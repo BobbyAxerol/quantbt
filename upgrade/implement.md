@@ -80690,3 +80690,23 @@ ordered risk và quantity boundary đạt **242/242**. Giữ 10
 packet tổng hợp, log và JUnit theo hash. Cleanup thu
 73.728 byte/18 inode. Biên nhận `intrabar-preparation-cleanup.json`
 trong lane `gate-e-0e71b81`.
+
+Core B8 giữ hai phạm vi kiểm định danh nguồn. Manifest transport
+Q121-16.2 cũ và receipt MET vẫn gắn với commit đã ghi. Các test
+current-source của MET, APF và RI đọc profile hội tụ tường minh,
+ghim nền B8 `05f4128` và source successor `94c0122`. Chỉ năm
+file nguồn/đóng gói đã ghi ở các commit B8 nằm trong delta giữa
+hai pin. Exit kiểm ancestry, exact blob, inventory, hash từng
+file làm việc và kỳ vọng lịch sử. Kiểm Mode 5 lịch sử đọc đúng
+blob của profile Q121-16.2. Rerun offline một worker, 240 giây,
+1 GiB RSS, 128 MiB tăng, giữ sàn 5 GiB/10.000 inode. Inventory
+scratch của đợt này gồm thư mục test mới dưới lane
+`gate-e-0e71b81`. Giữ log, JUnit và receipt cũ.
+
+Lượt kiểm profile có **457 PASS** và một lỗi danh sách
+consumer của MET. Đã đối chiếu 15 consumer reporting đã có
+trên pin hội tụ. Guard chỉ nhận các file đó với đúng blob
+đã ghim, vẫn từ chối consumer khác và giữ kiểm import nhẹ.
+Ca lỗi đã chạy lại đạt. Test Mode 5 đối chiếu blob đã ghim
+ở Q121-16.2 và kiểm mutation riêng. Kết quả là bằng chứng
+kiểm định nguồn, các artifact phát hành có cổng riêng.

@@ -236,13 +236,14 @@ def test_met02_t09_t10_seeded_public_wfo_proposals_objective_selection_account_u
 
 
 def test_met02_t08_t10_protected_sources_privacy_no_hot_consumer_or_oracle_import():
-    from tools.q121_runtime.current_source import assert_reviewed_member
+    from tools.q121_runtime.current_source import convergence_profile
+    source = convergence_profile()
     baseline = json.loads((ROOT / "docs/metrics/evidence/met02/baseline.json").read_text())
     for path, value in baseline["protected_sources"].items():
         if path in {"tests/metrics/fixtures/manual.json", "tests/metrics/reference_oracle.py"}:
             assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == value
         else:
-            assert_reviewed_member(path, value)
+            source.assert_member(path, value)
     forbidden = {"quantstats", "matplotlib", "_quantbt_native", "nautilus_trader"}
     for path in (ROOT / "src/quantbt/metrics/reporting").glob("*.py"):
         text = path.read_text()

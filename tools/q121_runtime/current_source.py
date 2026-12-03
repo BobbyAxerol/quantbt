@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 import hashlib
 import json
@@ -15,6 +15,15 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = "docs/upgrades/q121-16-2/transport_source_contract_v2.json"
 MANIFEST_SHA256 = "a0bff182c4af46c49112e9819e34683052e711cffd86db3769657532c76d80e3"
 SCOPES = ("src", "rust", "contracts", "pyproject.toml", "uv.lock", "MANIFEST.in")
+B8_APPROVAL_COMMIT = "05f4128c599c1d0d8ddbcb32c6a951147c1e0713"
+B8_SOURCE_COMMIT = "94c01229d167ce1313f89b67435cab2a511f1008"
+B8_SOURCE_CHANGES = frozenset({
+    "pyproject.toml",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/optimization/meta_selection/observer.py",
+    "src/quantbt/preparation/native_intrabar_requests.py",
+    "uv.lock",
+})
 
 
 def sha(data: bytes) -> str:
@@ -124,6 +133,26 @@ def profile() -> SourceProfile:
     if sha(raw) != MANIFEST_SHA256:
         raise AssertionError("current source contract digest differs")
     return _decode_profile(ROOT, raw)
+
+
+@lru_cache(maxsize=1)
+def convergence_profile() -> SourceProfile:
+    """Bind Gate E source checks to the approved convergence tuple and repairs."""
+    from tools.portfolio_repair_source_guard import _committed_source_hashes
+
+    historical = profile()
+    for ancestor, descendant in (
+        (historical.source_commit, B8_APPROVAL_COMMIT),
+        (B8_APPROVAL_COMMIT, B8_SOURCE_COMMIT),
+        (B8_SOURCE_COMMIT, "HEAD"),
+    ):
+        subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
+    approved = _committed_source_hashes(B8_APPROVAL_COMMIT, SCOPES)
+    successor = _committed_source_hashes(B8_SOURCE_COMMIT, SCOPES)
+    delta = {name for name in approved.keys() | successor.keys() if approved.get(name) != successor.get(name)}
+    if delta != B8_SOURCE_CHANGES:
+        raise AssertionError(f"unreviewed/missing Gate E source changes: {sorted(delta ^ B8_SOURCE_CHANGES)}")
+    return replace(historical, source_commit=B8_SOURCE_COMMIT, members=MappingProxyType(successor))
 
 
 def assert_reviewed_member(name: str, expected_legacy: str | None = None) -> bytes:

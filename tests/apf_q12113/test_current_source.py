@@ -8,8 +8,9 @@ BASELINE = "b618ca6"
 
 
 def test_financial_and_scientific_source_matches_reviewed_q121_successor():
-    from tools.q121_runtime.current_source import verify
-    result = verify()
+    from tools.q121_runtime.current_source import B8_SOURCE_COMMIT, convergence_profile
+    result = convergence_profile().verify()
+    assert result["source_commit"] == B8_SOURCE_COMMIT
     assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
     assert not result["historical_financial_invariance_claim_reissued"]
 
