@@ -81360,3 +81360,61 @@ Hồi quy đạt **88/88**, gồm **15 ID** từng lỗi. Đã lưu JUnit,
 116 mục staging từ Git và hash helper. Cleanup thu
 3.760.128 byte và 242 inode. Receipt SHA-256
 `1ccc42b07cb508996fdb279ec46564d0f98878861774a71bfb497875a5420da1`.
+
+###### Gate E B8 · Worker WFO, fixture Q121 và thu hồi consumer
+
+Core `47134613920` trên `31f4d46` lỗi ở bước test của CPython
+3.11 và 3.13. Log job 3.11 `144353201726` ghi **65/209 shard**
+lỗi. Bản raw có SHA-256
+`508e66b5a9a21fb765181aa257d002be6a6c39abe66b196cdac1838f42eee40e`.
+Native `47134623265` đạt 3/3 trên cùng pin. CPython 3.12 của
+Core vẫn ở bước test tại mốc 21:15 UTC ngày 03-12-2026.
+[Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920) ·
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47134623265) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b8--gói-duyệt-một-lần-cho-gate-e-và-phần-ri-chờ-ci)
+
+Owner Core CI giữ PyArrow 25.0.0 cho APF Parquet. Biến môi
+trường `JE_ARROW_MALLOC_CONF=background_thread:false` chỉ đặt ở
+bước test. Đối chứng trên CPython 3.12 xác nhận PyArrow tạo
+`jemalloc_bg_thd` và guard từ chối fork khi luồng này hiện diện.
+Với biến CI, guard thấy một luồng và cho phép fork. C02 dùng
+fixture V2 next-close hiện hành để kiểm transport, RNG và vòng
+đời worker. Fixture và roster V3 lịch sử giữ nguyên. PRE04,
+C02, C03 và xuất APF Parquet đạt **7/7** từ source checkout cùng
+native ELF artifact `15738803864`, SHA-256
+`9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd`.
+
+Owner Q121 kiểm lại U03 và các fixture khi schema thay đổi.
+Registry U03 chấp nhận trường business response ở trạng thái
+`None` và từ chối transform plan đã khai báo bằng
+`DimensionError` tới khi có dimension contract. Wire D04/D06/D08
+dùng lại fixture xác minh Git `5ae5fdb6`. Alias Carry 16.7
+khai báo generation đã bound, giữ source task vật lý gốc.
+Các guard Rust đọc được format hiện hành và Controller tiếp tục
+từ chối schema lạ hoặc snapshot V2 thiếu audit rows/budget.
+Hồi quy đạt **589/589**. Score continuation collect đủ bốn ca,
+ba ca retention công khai đạt. Ca replay score lịch sử vẫn cần
+intent, packet và wheel gốc. Ba handoff giữ các mốc `95d4679`,
+`3000958` và `26aaa56`. Thay đổi trên nhánh hội tụ nằm ở
+workflow Core, research helper U03 và test. Owner RI giữ E5
+OPEN tới khi cùng một pin đạt cả hai workflow và kiểm custody.
+
+Ngân sách bổ sung 64 MiB cho cài Native, 32 MiB cho hồi quy
+fixture, 16 MiB cho score, một lượt kiểm tại mỗi thời điểm và
+sàn 5 GiB. RSS lớn nhất ghi nhận 311.504 KiB. Đã kiểm 194 PID,
+gói 535 file/link fixture với hash từng mục và xác minh lại
+113 bằng chứng giữ. Đã bỏ scratch Arrow và bản cài recovery
+cũ của `05f4128`, có thể cài lại từ wheel gốc đã kiểm.
+Thu thực đo **213.184.512 byte và 1.584 inode**. Còn
+6.695.096.320 byte sau cleanup. Giữ A043 cho Rust offline,
+wheel/sdist gốc, log PASS/FAIL và dữ liệu đã ghim.
+
+Biên nhận trong `gate-e-31f4d46/arrow-fork-probe`.
+SHA-256 của `ci-parity.xml` là
+`caa7ba2e4afbfee61c68847110915be94177964d8227e45657835353f9c01eeb`,
+`focused-fixtures.xml` là
+`622bc1096349f307e80a968f7f5042d2fa31aecec7c991a43e0ec85d924a5f5c`,
+`score-current.xml` là
+`82072d72205e76166831fa2d8fa12cabc9e9e000f115eed0e2b1e47c75cd7f37`
+và `cleanup.json` là
+`276d29d2c5ea913cb6a8251e1c15aa10d643f0653863be4df051ce6703ca1835`.

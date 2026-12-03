@@ -37,10 +37,16 @@ def test_legacy_result_without_controller_does_not_gain_new_report_fields():
     assert "bar_controller" not in result.summary()
 
 
-@pytest.mark.parametrize("snapshot", [{"schema_version": 2}, {"schema_version": True}, []])
+@pytest.mark.parametrize("snapshot", [{"schema_version": 3}, {"schema_version": True}, []])
 def test_unknown_controller_report_schema_rejects(snapshot):
     result = NativeFinancialReplayResult(native(snapshot), MappingProxyType(dict(bar_controller_schema=1)))
     with pytest.raises(RuntimeError, match="report schema"):
+        result.summary()
+
+
+def test_controller_audit_v2_requires_audit_rows_and_budget():
+    result = NativeFinancialReplayResult(native({"schema_version": 2}), MappingProxyType(dict(bar_controller_schema=2)))
+    with pytest.raises(ValueError, match="controller audit v2 snapshot required"):
         result.summary()
 
 

@@ -9,6 +9,8 @@ from tools.q121_runtime.limited165.wire_schema import Layout, measure, wire_boun
 from tools.q121_runtime.limited165.wire_capture import CapturePlan, ClosedCapture, object_layout
 from tools.q121_runtime.limited165.wire_pretty import pretty_upper
 
+from test_combined_closure import reviewed_source_root
+
 
 @pytest.mark.parametrize("node,value", (
     (Layout("str", maximum=5), '\\"\n\u00e9'),
@@ -78,10 +80,10 @@ def test_lossless_guard_metadata_compression(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("case", ["D04", "D06", "D08"])
-def test_only_nonatomic_trade_trace_reasons_are_null(case):
+def test_only_nonatomic_trade_trace_reasons_are_null(case, reviewed_source_root):
     from tools.q121_runtime.limited165.combined_closure import plan_for
     from tools.q121_runtime.limited165.combined_requests import build
-    proof = plan_for(build(case), case_id=case)
+    proof = plan_for(build(case), case_id=case, root=reviewed_source_root)
     orders = dict(proof.capture_plan.native.fields)["order_execution"]
     assert dict(orders.fields)["command_early_rejections"].item.maximum == 36
     assert dict(orders.fields)["report_reasons"].item.maximum == 128

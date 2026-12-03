@@ -62,7 +62,7 @@ def work_shape(*, proposals=3584, observers=504, selected=28, external=4,
         gid = generation()
         physical_task = account("candidate_is", (gid,))
         tasks.append(LogicalTask(len(tasks) + 1, "candidate_is", (), (gid,),
-            disposition="ALIAS", outcome="REUSED", source_task_id=physical_task))
+            disposition="ALIAS", outcome="REUSED", source_task_id=physical_task, generations_bound=True))
     for _ in range(observers):
         account("observer_forward", (generation(),))
     for _ in range(selected):

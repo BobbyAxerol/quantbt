@@ -168,6 +168,8 @@ class Denomination:
                 factor = Fraction(1)
             changes["reference"] = scaled(value.reference, factor)
         elif type(value) is o.OrderExecutionBundle:
+            if value.business_response_plan is not None:
+                raise DimensionError("unregistered order business response plan dimensions")
             if value.fee_profiles or value.definition_events or value.recorded_reports or value.liquidity_bundle is not None or value.algorithm_bundle is not None:
                 raise DimensionError("unregistered effective rules/recorded/liquidity/algorithm profile")
         elif type(value) is p.PackageExecutionBundle:

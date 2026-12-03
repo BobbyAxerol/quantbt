@@ -17,6 +17,7 @@ from quantbt.contracts.identity import AccountIdentityV1, AssetIdentityV1, Instr
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_family import FamilyAccountBinding, FamilyAssetBinding, FamilyExecutionSpec, FamilyInstrumentBinding
 from quantbt.core.financial_replay import FinancialCurrency, FinancialInstrument, FinancialPrice, FinancialReplayRequest
+from quantbt.core.order_business import OrderBusinessResponsePlan
 from quantbt.core.order_execution import OrderExecutionBundle, OrderExecutionFee, OrderExecutionInstrument, OrderExecutionOpportunity, OrderExecutionProfile
 from quantbt.core.package_execution import PackageExecutionBundle, PackageFinancial, PackagePlan
 from quantbt.core.product_lifecycle import ProductBundle, ProductEvent, ProductProfile
@@ -109,6 +110,7 @@ def test_typed_registry_is_closed_and_immutable():
 def test_denomination_transforms_cash_quanta_fx_not_counts_rates_or_clocks():
     original = fixture_request()
     transformed = u.Denomination(original).transform(original)
+    assert original.order_bundle.business_response_plan is transformed.order_bundle.business_response_plan is None
     assert Fraction(transformed.currencies[0].quantum) == 1
     assert transformed.currencies[1:] == original.currencies[1:]
     assert transformed.opening_balances == original.opening_balances
@@ -182,6 +184,9 @@ def test_preexpiry_calendar_definition_has_explicit_linear_price_dimension():
     (lambda q: replace(q, instruments=(replace(q.instruments[0], product="inverse"),)), "product/multiplier"),
     (lambda q: replace(q, carry_bundle=CarryBundle((CarryEvent(9, "unknown", (), 1, 1, 1, 1),))), "carry payload"),
     (lambda q: replace(q, order_bundle=replace(q.order_bundle, initial_risk=replace(q.order_bundle.initial_risk, factor_bands=(object(),)))), "risk-factor"),
+    (lambda q: replace(q, order_bundle=replace(
+        q.order_bundle, business_response_plan=OrderBusinessResponsePlan(responses=()),
+    )), "order business response plan dimensions"),
 ])
 def test_unknown_dimensions_fail_closed_even_before_baseline(mutation, message):
     request = mutation(fixture_request())

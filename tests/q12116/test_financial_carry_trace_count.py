@@ -106,8 +106,9 @@ def test_native_count_is_sampled_before_flat_export_not_derived_by_python():
     root = Path(__file__).resolve().parents[2]
     text = (root / "rust/native_event/src/financial_output.rs").read_text()
     assert "pub carry_trace_rows_v1: usize" in text
-    assert text.index("self.carry_trace_rows_v1=report.trace.len();") < text.index(
-        "for row in report.trace"
+    compact = "".join(text.split())
+    assert compact.index("self.carry_trace_rows_v1=report.trace.len();") < compact.index(
+        "forrowinreport.trace{"
     )
     assert (
         '"financial_carry_trace_rows_v1"'

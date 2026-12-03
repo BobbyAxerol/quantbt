@@ -57,7 +57,7 @@ def _registry():
     row(o.OrderExecutionBundle,
         "decision_times started_at maximum_events max_events_per_timestamp max_microstep schema_version",
         "profile instruments scheduled_commands opportunities initial_risk risk_observation_plan package_bundle",
-        "fee_profiles definition_events liquidity_bundle algorithm_bundle recorded_reports")
+        "fee_profiles definition_events liquidity_bundle algorithm_bundle recorded_reports business_response_plan")
     row(OrderRiskObservationPlan, "source schema_version")
     row(FinancialObservationPlan, "opening_at grid_times capture_events maximum_snapshots schema_version")
     row(FinancialObservationPlanV2, "opening_at grid_times capture_events maximum_snapshots maximum_cells schema_version")
