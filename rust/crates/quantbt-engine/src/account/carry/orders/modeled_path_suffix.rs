@@ -135,6 +135,16 @@ impl CarrySessionV1 {
                 CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
                     agenda, ..
                 }) => self.economic.get(agenda),
+                CarryActionV1::Order(OrderActionV1::CommandArrival(_)) => {
+                    return event.causes.iter().any(|cause| {
+                        self.economic.get(cause).is_some_and(|wake| {
+                            self.modeled_protection_deadline_wake(wake)
+                                && closes.values().any(|&(source, publication)| {
+                                    (source.available_at..=publication).contains(&wake.available_at)
+                                })
+                        })
+                    });
+                }
                 _ => None,
             };
             root.is_some_and(|row| row.causes.iter().any(|source| closes.contains_key(source)))
@@ -148,10 +158,13 @@ impl CarrySessionV1 {
             self.economic
                 .values()
                 .filter_map(|event| match &event.action {
-                    CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
-                        action: ModeledBarProtectionActionV1::Command(command),
-                        ..
-                    }) if hidden_step(event.event_id) => Some(command.command_id),
+                    CarryActionV1::Order(
+                        OrderActionV1::ModeledBarProtectionVisitV1 {
+                            action: ModeledBarProtectionActionV1::Command(command),
+                            ..
+                        }
+                        | OrderActionV1::CommandArrival(command),
+                    ) if hidden_step(event.event_id) => Some(command.command_id),
                     _ => None,
                 })
                 .collect()
@@ -176,12 +189,23 @@ impl CarrySessionV1 {
         let mut public_total = 0usize;
         let mut public_at_arrival = 0usize;
         let mut microstep_at_arrival = 0;
+        let hidden_expiry = |id: u64| {
+            self.economic.get(&id).is_some_and(|event| {
+                matches!(
+                    event.action,
+                    CarryActionV1::Order(OrderActionV1::Expire { .. })
+                ) && event.causes.iter().any(|cause| hidden_step(*cause))
+            })
+        };
         for node in self.clock.registered_events() {
             let hidden = hidden_step(node.id.0)
                 || (matches!(
                     node.phase,
                     ClockPhaseV1::Feedback | ClockPhaseV1::ExpiryBoundary
-                ) && node.causes.iter().any(|cause| hidden_step(cause.0)));
+                ) && node
+                    .causes
+                    .iter()
+                    .any(|cause| hidden_step(cause.0) || hidden_expiry(cause.0)));
             if !hidden {
                 public_total += 1;
                 if node.at.ts.0 == arrival {
@@ -236,7 +260,11 @@ impl CarrySessionV1 {
                 private_at_arrival = private_at_arrival
                     .saturating_add(steps_per_close)
                     .saturating_add(protection_slots);
-            } else if protected.is_some_and(|owner| owner.spec().deadline_at == arrival) {
+            } else if protected.is_some_and(|owner| {
+                let deadline = owner.spec().deadline_at;
+                arrival == deadline
+                    || deadline.checked_add(order.profile.feedback_latency_ns) == Some(arrival)
+            }) {
                 private_at_arrival = private_at_arrival.saturating_add(protection_slots);
             }
         }

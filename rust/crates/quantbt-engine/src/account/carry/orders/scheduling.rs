@@ -243,7 +243,9 @@ impl CarrySessionV1 {
         modeled: Option<ModeledProtectionCommandPhase>,
     ) -> FinancialResult<()> {
         let SubmissionActor { by, local } = actor;
-        if modeled.is_none() {
+        if modeled.is_none()
+            && !(by == ActorV1::Native && self.permits_modeled_deadline_cancels(cause, commands))
+        {
             self.guard_modeled_path_commands(commands)?;
         }
         if !self.imported_working_orders().is_some_and(|book| {

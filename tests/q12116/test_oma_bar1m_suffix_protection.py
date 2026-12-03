@@ -255,3 +255,75 @@ def test_stop_limit_remains_unfilled_when_its_trigger_is_the_last_eligible_price
                    if row["order_id"] == child["order_id"] and row["report_kind"] == 1]
     assert (acceptance["economic_at"], acceptance["received_at"]) == (C3, RECEIPT)
     assert sum(balances(result)[(0, 1)][:3]) == 1
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_unfilled_native_entry_remainder_cancels_at_its_registered_deadline(feedback):
+    deadline = C4+1
+    actor = TimedActor()
+    result = endpoint().simulate(
+        financial_request=protection_request(activation="full_fill", lots=2, deadline=deadline),
+        market_inputs=protection_market("OHLC", low="94", volume="1"),
+        strategy=actor, feedback_policy=feedback,
+    )
+    assert fill_prices(result) == [(1, 95, 1)]
+    cancellation, = [row for row in reports(result) if row["economic_at"] == deadline]
+    assert cancellation["order_id"] == ENTRY
+    assert cancellation["working_count"] == 0
+    # Effective at C4+1 with ordinary one-nanosecond feedback, still
+    # held by the final source's C4+20 publication.
+    assert cancellation["received_at"] == C4+20
+    assert balances(result) == {(0, 0): (19_905, *ZERO[1:]), (0, 1): (1, *ZERO[1:])}
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_private_child_expiry_cannot_change_prepublication_budget_result(feedback):
+    from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+
+    base = protection_request(deadline=C4+1).financial
+    outcomes = []
+    for high in ("105", "104"):
+        market = protection_market("OHLC", low="94")
+        bars = [source.to_dict() for source in market.execution_minutes.rows]
+        bars[1]["payload"].update(high=high, volume="1")
+        market = replace(market, execution_minutes=bundle("suffix-protection-expiry", (bars,), assets=ASSETS))
+        branch = []
+        # The lower bound includes every physically registered event. This
+        # sweep crosses the synchronous budget, which also covers pending facts.
+        for limit in range(77, 86):
+            request = FinancialExecutionRequestV1(financial=replace(
+                base, order_bundle=replace(base.order_bundle, maximum_events=limit)))
+            prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+            with NativeFinancialStreamSessionV2(prepared.request, feedback_policy=feedback) as owner:
+                while (view := owner.advance_orders()) is not None:
+                    if view.received_at != C4+19:
+                        owner.submit_orders(())
+                        continue
+                    assert (view.known_balance_count(0, 0, 0), view.known_balance_count(0, 1, 0),
+                            view.known_balance_count(0, 1, 1)) == (19_905, 1, 0)
+                    try:
+                        owner.submit_orders((place(30, 0, price=95, lots=1).command,))
+                    except ValueError as error:
+                        assert "MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY" in str(error)
+                        assert getattr(error, "quantbt_financial_partial", None) is None
+                        branch.append(False)
+                    else:
+                        branch.append(True)
+                    break
+                else:
+                    pytest.fail("prepublication timer was suppressed by a private expiry")
+        assert set(branch) == {True, False}
+        outcomes.append(branch)
+    assert outcomes[0] == outcomes[1]
+
+
+def test_native_protection_refuses_raw_component_even_with_explicit_feedback():
+    from _quantbt_native import _quantbt_native as native
+
+    prepared = prepare_bar1m_close(protection_request(), protection_market("OHLC", low="90"),
+                                  feedback_policy="SEQUENTIAL_FEEDBACK")
+    with pytest.raises(ValueError, match="SCHEMA_HANDSHAKE_REQUIRED"):
+        native.NativeFeedbackSessionCore.from_financial_request(
+            prepared.request.financial, feedback_policy="SEQUENTIAL_FEEDBACK")
+    owner = native.NativeFeedbackSessionCore.from_financial_request(suffix_request().financial)
+    owner.close()

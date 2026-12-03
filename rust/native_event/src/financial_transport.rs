@@ -98,7 +98,7 @@ const CAPABILITIES: &[&str] = &[
     "order_modeled_market_lifecycle_v1",
     "modeled_bar_path_v1",
     "modeled_bar_path_suffix_v1",
-    "modeled_bar_path_protection_v1",
+    MODELED_BAR_PROTECTION,
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",
@@ -144,6 +144,35 @@ pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyD
 const MODELED_ACTION_RECEIPTS: &str = "financial_modeled_action_receipts_v1";
 pub(crate) const MODELED_TERMINAL_HANDOFF: &str = "financial_imported_modeled_terminal_receipts_v1";
 pub(crate) const MODELED_WORKING_HANDOFF: &str = "financial_imported_modeled_working_orders_v1";
+const MODELED_BAR_PROTECTION: &str = "modeled_bar_path_protection_v1";
+
+// The same ELF can receive ordinary raw components from an earlier core.
+// Inspect the established fields without requiring a new Python helper.
+fn has_modeled_protection(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+    if !request.hasattr("order_bundle")? {
+        return Ok(false);
+    }
+    let orders = request.getattr("order_bundle")?;
+    if orders.is_none()
+        || !orders.hasattr("algorithm_bundle")?
+        || orders.getattr("algorithm_bundle")?.is_none()
+        || !orders.hasattr("liquidity_bundle")?
+    {
+        return Ok(false);
+    }
+    let book = orders.getattr("liquidity_bundle")?;
+    if book.is_none() {
+        return Ok(false);
+    }
+    let fidelity = book
+        .getattr("profile")?
+        .getattr("fidelity")?
+        .extract::<String>()?;
+    Ok(matches!(
+        fidelity.as_str(),
+        "modeled_bar_path_v1" | "modeled_bar_path_suffix_v1"
+    ))
+}
 
 pub(crate) fn component<'py>(
     request: &Bound<'py, PyAny>,
@@ -168,9 +197,11 @@ pub(crate) fn component<'py>(
             ));
         }
         // The explicit legacy component path retains its existing lowering.
-        module
-            .getattr("_guard_untyped_modeled_bar_path_protection")?
-            .call1((request,))?;
+        if has_modeled_protection(request)? {
+            return Err(error(
+                "SCHEMA_HANDSHAKE_REQUIRED: modeled BAR path protection requires a typed financial envelope",
+            ));
+        }
         request
             .py()
             .import("quantbt.core.fx_invalidation")?
@@ -213,6 +244,7 @@ pub(crate) fn component<'py>(
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
     let mut modeled_working = false;
+    let mut modeled_protection = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -225,6 +257,7 @@ pub(crate) fn component<'py>(
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
         modeled_working |= cap == MODELED_WORKING_HANDOFF;
+        modeled_protection |= cap == MODELED_BAR_PROTECTION;
     }
     if modeled_handoff && !modeled_receipts {
         return Err(error(
@@ -236,8 +269,14 @@ pub(crate) fn component<'py>(
             "modeled working handoff requires modeled terminal receipt authority",
         ));
     }
+    let component = envelope.getattr("financial")?;
+    if !modeled_protection && has_modeled_protection(&component)? {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_protection_v1",
+        ));
+    }
     Ok((
-        envelope.getattr("financial")?,
+        component,
         committed_risk,
         modeled_receipts,
         modeled_handoff,

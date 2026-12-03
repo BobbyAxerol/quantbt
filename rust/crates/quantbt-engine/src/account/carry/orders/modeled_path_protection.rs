@@ -76,6 +76,25 @@ impl CarrySessionV1 {
         order.algorithms.values().next().ok_or(SCOPE)
     }
 
+    pub(super) fn modeled_protection_deadline_wake(&self, event: &CarryEventV1) -> bool {
+        matches!(event.action, CarryActionV1::Order(OrderActionV1::AlgorithmWake {
+            policy_id, locus: AlgorithmLocusV1::Native,
+        }) if self.protection_owner().is_ok_and(|owner| {
+            owner.spec().policy_id == policy_id && owner.spec().deadline_at == event.available_at
+        }))
+    }
+
+    pub(super) fn permits_modeled_deadline_cancels(
+        &self,
+        cause: u64,
+        commands: &[OrderCommandV1],
+    ) -> bool {
+        self.economic.get(&cause).is_some_and(|event| self.modeled_protection_deadline_wake(event))
+            && self.protection_owner().is_ok_and(|owner| commands.iter().all(|row| {
+                matches!(row.kind, OrderCommandKindV1::Cancel { order_id } if owner.owns_order(order_id))
+            }))
+    }
+
     fn protection_agenda(&self, id: u64, symbol: u32) -> FinancialResult<(Source, &Agenda)> {
         let agenda = self.economic.get(&id).ok_or(SCOPE)?;
         let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionAgendaV1 {

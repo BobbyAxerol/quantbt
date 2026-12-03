@@ -79151,3 +79151,29 @@ contingent cùng rounding mode trong plan. Bốn lượt cleanup giữ
 wheel, log, source overlay và raw XML. Exit installed và budget
 cho hậu duệ expiry trong cửa sổ publication tiếp tục lượt kế.
 [Biên nhận A196B](../docs/upgrades/oma/convergence-a196b-native-protection-source.json)
+
+##### A196C · Deadline và ngân sách trước publication
+
+Policy native được quyền cancel đúng order của mình tại deadline
+đã khai báo. Đợi receipt vẫn theo clock ledger hiện hành. Kiểm
+parent GTC còn 1 lot tại C4+1, trả reserve và client nhận report
+C4+20 theo publication của nguồn. Với child GTD được tạo hoặc bỏ qua tại C4, ngân sách callback
+trước receipt tính cả command/expiry và hậu duệ của cùng nguồn.
+So cùng dải ngân sách về cả phía chấp nhận và từ chối cho hai
+feedback policy. Budget và inventory dùng đúng A196B.
+
+A196D kiểm đường native raw và capability trên envelope. ELF mới
+đọc field đã có của core tiền nhiệm. Protection bắt buộc khai báo
+capability riêng. Oracle deadline giữ latency gốc 1 ns và source
+publication C4+20. Hai lỗi oracle C4+21 của A196C giữ riêng.
+
+A196D đạt 458/458 Python source trên ELF mới, gồm 20 ID
+protection. Rust đạt 1.066 ca và 12 ignored theo roster. Cả hai
+policy đều giữ report cancel C4+20, trả reserve và không thêm
+fill. Cùng dải ngân sách, hai nhánh có và thiếu child expiry cho
+cùng phản hồi trước publication. Smoke core A195 trên ELF mới
+chạy được raw thường và mở được suffix thường. Native từ chối raw
+protection và từ chối envelope A195 thiếu capability protection.
+Đã giữ lỗi oracle, wheel và raw của C/D, dọn scratch sau kiểm
+host. Hai wheel và khôi phục khác tiến trình dùng SHA/tree kế.
+[Biên nhận A196D](../docs/upgrades/oma/convergence-a196d-native-protection-source.json)
