@@ -367,16 +367,7 @@ impl FinancialFeedbackOwner {
                 "actual financial result is unavailable to an active client callback",
             ));
         }
-        if self
-            .session
-            .order_execution()
-            .is_some_and(|order| order.callback_failed())
-            && self.session.modeled_suffix_callback_partial_is_private()
-        {
-            return Err(PyRuntimeError::new_err(
-                "failed callback partial requires the modeled BAR publication",
-            ));
-        }
+        self.guard_failed_callback_publication()?;
         if self.done
             && self
                 .stream
@@ -538,6 +529,20 @@ impl FinancialFeedbackOwner {
         self.failed = true;
     }
 
+    fn guard_failed_callback_publication(&self) -> PyResult<()> {
+        if self
+            .session
+            .order_execution()
+            .is_some_and(|order| order.callback_failed())
+            && self.session.modeled_suffix_callback_partial_is_private()
+        {
+            return Err(PyRuntimeError::new_err(
+                "failed callback partial requires the modeled BAR publication",
+            ));
+        }
+        Ok(())
+    }
+
     pub fn actual_work_snapshot(&self) -> crate::financial_work::FinancialActualWorkCore {
         crate::financial_work::FinancialActualWorkCore::new(self.session.actual_work_snapshot())
             .with_controller_work(self.session.bar_controller_actual_work_snapshot())
@@ -552,6 +557,7 @@ impl FinancialFeedbackOwner {
                 "actual work is unavailable to an active financial client",
             ));
         }
+        self.guard_failed_callback_publication()?;
         Ok(self.actual_work_snapshot())
     }
 }

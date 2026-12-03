@@ -76,6 +76,9 @@ def check_terminal_control(prepared, feedback, second_low):
             partial = error.quantbt_financial_partial
             touch, = partial.modeled_bar_path_fills_v1()["rows"]
             assert (touch["bar_close_at"], touch["price_ticks"]) == (C3, 95)
+            work = owner.continuation_work()["physical_suffix"]
+            assert work.original_nonzero_fills == 1
+            assert owner._open().financial_actual_work_snapshot().original_nonzero_fills == 1
         else:
             assert second_low == "96", "Low94 did not enter the private terminal branch"
             assert fill_facts(owner.result(finalize=True)) == expected_first_fill

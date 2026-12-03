@@ -142,6 +142,7 @@ impl FinancialFeedbackOwner {
                 "continuation work is unavailable to an active financial client",
             ));
         }
+        self.guard_failed_callback_publication()?;
         let d = PyDict::new(py);
         d.set_item("schema", "quantbt.financial_continuation_work.v1")?;
         let inherited = self.session.inherited_continuation_work_v1();

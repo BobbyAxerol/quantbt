@@ -1,0 +1,112 @@
+{
+  "base_commit_tree": [
+    "38f84f18dc07a5dd1b9912f48c04b190a114240d",
+    "10e241f154eb14fecaa7a5960abe5248cc48c2ae"
+  ],
+  "cleanup": {
+    "attempt-197e": {
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pids": 175,
+      "pinned_files": 6,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-197e-red-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32600064,
+      "observed_free_inodes": 21,
+      "pids": 176,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-197e-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32600064,
+      "observed_free_inodes": 21,
+      "pids": 175,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "elf_sha256": "15bddbcec455325991f989da208bddcebb1d77d240a7f1381cd68ee14fc7b319",
+  "engine_receipt_sha256": "0caec78b1165a3bcd6fce3f594af669de6f712cb646d9da3d2db8814c6127f21",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-197e-prep/cleanup_green.py": "5be51c90a37afc7fcd47614487f20c5190cbd6b95b92fcf9b6c70781c9ad62da",
+    ".maturin/convergence-acceptance/attempt-197e-prep/cleanup_red.py": "5ae1de96eee272998d810a24d5c4c6620f511eed769d7d581feff4f5cce789b7",
+    ".maturin/convergence-acceptance/attempt-197e-prep/run_native.py": "bae08736c02331ee9f5950c4b4e14de2d4a0f8cfc5e98c2891f506d668ba97cc",
+    ".maturin/convergence-acceptance/attempt-197e-prep/run_red.py": "e448e9034f3fb9abb4eb4ce2a4cd6fd000e621cb108d964d34505e7f7f600829",
+    ".maturin/convergence-acceptance/attempt-197e-prep/run_source.py": "eb7533e885f0a68a582f52919f33a5f756ebe5c4b98777f7727f5f3013a8609a",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/cleanup.json": "4e3f0143b28aa89c385e7a2217aa9b8bc0f4c20a948667e26a85e8d3f3668cc8",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/entry.json": "fa67edc9e0389e5b6bb7177b4c98c1883cafa03fc81e286e993221e7c0233f21",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/install.log": "d328dcf0458ba239cf161c97ecaecd6759d8e88d9291fccb695a30209eabb2e4",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/pytest.log": "70259237c586440a46b2a428df33ccc126582456f5c3be9f02ed3b378b394cc8",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/pytest.time": "4214b096239b9acf8631e95bf5eac4d1185570cb90fe67d25ba6647481c67570",
+    ".maturin/convergence-acceptance/attempt-197e-red-source/pytest.xml": "61d9b2ccd2ce765dcdd78909910fa9dd994ba9e6bbf639e024d8f60af2d8780a",
+    ".maturin/convergence-acceptance/attempt-197e-source/cleanup.json": "c25421a78055e2beb48e3352f102ccd50a4045261a089b8528f344996b9019b5",
+    ".maturin/convergence-acceptance/attempt-197e-source/entry.json": "88249b56fb9c3782d10f147acfd54b84a96530621eaf3c27703883a4f5648ec7",
+    ".maturin/convergence-acceptance/attempt-197e-source/install.log": "9d7a4fe0088a09ced4453c58df7351a98b86d729ef070fd12290a5566f5c8d45",
+    ".maturin/convergence-acceptance/attempt-197e-source/pytest.log": "f00a8d4e3afd71467d93486acb833fbf1a3ce39fbdae5d310005abb07f61c44d",
+    ".maturin/convergence-acceptance/attempt-197e-source/pytest.time": "262e6e7b49a0130469babc4581aa301f45774868fe5dfdfac6aca358a6d0e392",
+    ".maturin/convergence-acceptance/attempt-197e-source/pytest.xml": "075b07511eec1400397c956fec925b943218e6274e52acde4bcc382a6135c132",
+    ".maturin/convergence-acceptance/attempt-197e/cleanup.json": "12863d9d60e8e549f626c0ead20a58d13fb33b04370b3d5fd74f40fbd344f86b",
+    ".maturin/convergence-acceptance/attempt-197e/entry.json": "4e4e7b40623623dd1ae4be438cf1af55d2347aff2f0b387f4ad8730bec6e8f3b",
+    ".maturin/convergence-acceptance/attempt-197e/native.json": "26fafd862e8fe2d8ccc71e5954f6f544ae47be8f8fce890970947fe009e5da54",
+    ".maturin/convergence-acceptance/attempt-197e/native.log": "b1f69c1f6809e93cf9f59275b2f107a268fb5ba44325891ce3bea3eaa5598ec1",
+    ".maturin/convergence-acceptance/attempt-197e/native.time": "9ccb43133c156922aa5603d87de48672d463bb130070be87b2ec2ccc63fce233",
+    ".maturin/convergence-acceptance/attempt-197e/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "0a58abb23c3b880860c3e721dc37eb0eee7c22b16ef2b56842bb2062b8b8f742",
+    ".maturin/convergence-acceptance/attempt-197e/wheel.json": "ce0825d2a3bd3883fd19d4c3306b8072cf6d1ddb8829c812e8bd306e71853004"
+  },
+  "fixed_cases": [
+    "test_failed_callback_cannot_read_private_modeled_bar_work[SEALED_BATCH_FEEDBACK]",
+    "test_failed_callback_cannot_read_private_modeled_bar_work[SEQUENTIAL_FEEDBACK]"
+  ],
+  "fixture": {
+    "cutoff_ns": 180000000019,
+    "getters": [
+      "continuation_work",
+      "financial_actual_work_snapshot"
+    ],
+    "published_natural_terminal_work": 1,
+    "red_private_fills": {
+      "L90": 3,
+      "L94": 2
+    }
+  },
+  "inherited_engine_passed": 1066,
+  "native_wheel": ".maturin/convergence-acceptance/attempt-197e/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "0a58abb23c3b880860c3e721dc37eb0eee7c22b16ef2b56842bb2062b8b8f742",
+  "plan_pre_result_sha256": "9afe88a944c8546cdabece97ae46c75d00acee136b7f9b62a5b5560261f5fbe0",
+  "python_passed": 484,
+  "red_native_sha256": "c2fde03b81396ae39494f26873fbc65482c9c8dd314715b695afee34b72fa947",
+  "remaining": "Affected installed delta on both roles using exact rebuilt artifact and prior packet custody.",
+  "rust_ignored": 12,
+  "schema": "quantbt.convergence.a197e.private_work.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_NATIVE",
+  "tested_overlay_sha256": {
+    "rust/native_event/src/feedback_financial.rs": "6f661b3b4048c50a50593f8f9481f8b595ee5e559e7e304cad0a27ef1afa9a86",
+    "rust/native_event/src/feedback_financial/checkpoint.rs": "33ac38ee0fa6d1ab608f2a6f819e4ad58f0f6a605e8453f71bba04b3340353b3",
+    "tests/q12116/test_oma_bar1m_private_failed_work.py": "74234b6e14ee5823c38cd42b70841cb0098503e9106f04f94c0fb134fedcc54b",
+    "tests/q12116/test_oma_bar1m_terminal_namespace.py": "675057f3de95585006b1a9457eaff671fb359e21800c27fa026b3fe174b4c30c"
+  }
+}

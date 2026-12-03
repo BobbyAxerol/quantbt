@@ -79382,3 +79382,32 @@ terminal phát hành vẫn đọc được theo hợp đồng. Red một worker,
 180 giây, 64 MiB scratch, 768 MiB RSS, 5 GiB/10.000 inode
 dự phòng. Giữ log, JUnit, fixture, wheel và chỉ dọn cache/temp/site
 thuộc lượt sau kiểm PID/FD.
+
+Red A197E đạt hai tái hiện. Client thấy cùng prefix và cùng
+capacity error. Cả hai getter lộ 3 fill L90 và 2 fill L94.
+Dùng chung guard mốc publication của result cho hai work
+getters. Giữ đối chứng terminal thực sự đã công bố đọc được
+bộ đếm một fill. Build lại native companion offline một worker,
+300 giây, 224 MiB tăng mới + 24 MiB evidence, 2 GiB RSS.
+Rust engine dùng lại proof A197D cho mã bất biến.
+Source 180 giây, 64 MiB scratch, 768 MiB RSS. Dự phòng
+5 GiB/10.000 inode. Giữ red/green JUnit, hash và wheel.
+
+Green A197E đạt **484/484 source** trên ELF `15bddbce…`.
+Hai getter từ chối L90/L94 cùng lý do ở C3+19. Hai control
+terminal A197D tiếp tục đọc một fill tại đúng publication
+sau khi đổi ELF. Mã engine không đổi từ A197D, dùng lại
+1.066 Rust PASS và 12 ignored theo roster. Cleanup ba lượt
+thu quan sát 65.212.416 byte và 45 inode. Source exit đạt.
+[Biên nhận A197E](../docs/upgrades/oma/convergence-a197e-private-work-source.json)
+
+Installed delta ghim exact runtime và ELF trên wheel direct
+và wheel dựng từ sdist. Roster chọn 46 ID source chịu
+ảnh hưởng, cộng đúng ca detached/cross của C1.3/C1.4,
+protection và COR-12, tám RI/APF/V6 và packet A195/A189.
+Giữ proof full 505 của A197C theo đúng artifact lịch sử.
+Build core một worker, 120 giây, 192 MiB và 1 GiB RSS.
+Installed tuần tự tối đa 150 giây/role và 300 giây gộp,
+128 MiB scratch, 8 MiB retained, 2 GiB RSS. Dự phòng
+5 GiB và 10.000 inode. Chỉ dọn staging/site/cache riêng
+sau kiểm PID/FD. Rehash wheels, JUnit, fixtures và packets.
