@@ -80751,3 +80751,37 @@ trong XML gốc. Ledger đối chiếu SHA-256
 `726cd963094efa6719320864b80c31e24cc366ef70db5e84685717267394552c`
 trong lane. Các ID này vẫn thuộc hồ sơ lịch sử và các phép
 kiểm Core ứng viên vẫn dùng roster đầy đủ.
+
+Kiểm V11-01 trên wheel trực tiếp CPython 3.12 từ Native job
+`144295227043`, artifact `15731610251`, đúng pin `0e71b81`.
+Đạt **5/5** ở site chỉ có core, guard không cho import native,
+và **4/4** ở site ghép ELF `94112550…`. Giữ JUnit, import
+origin và checkpoint owned-spot tổng hợp. Thu hồi 41.922.560
+byte và 1.827 inode sau xác minh custody. Đây là lượt
+readback trên artifact Native đã qua kiểm, phần CI chung của
+RI vẫn chờ Core và tuple cuối.
+
+Chạy E06 intrabar và hai ca E07 intrabar trên source hiện
+tại với ELF A206 đạt **18/18**. Giữ kiểm model trưởng thành,
+revision, RNG, số liệu gốc và đối chứng thay dữ liệu tương
+lai. Lượt này không sửa oracle và không thay trạng thái
+timeout của các file còn lại.
+
+Biên nhận lịch sử bổ sung đối chiếu 136 ID còn lại với
+JUnit exact đã giữ, SHA-256
+`fb35ca4891e3f7bc238caac280e73b764ca9c28f15ede5562835d81aedbda2f6`.
+Trong 136 ID có 124 hash mã test khớp pin và 83 hash JUnit
+được metadata gốc ghim. Tổng 358 ID định vị được JUnit lịch
+sử. Đối chiếu này chưa đổi roster hosted và chưa thay phép
+kiểm ứng viên. Ưu tiên fixture tổng hợp tương đương khi nguồn
+và oracle cho phép.
+
+Preparation synthetic đọc comparator lịch sử từ Git blob
+`b5a6bf49` khi checkout thiếu bản archive. Cả hai đường
+đọc dùng cùng SHA-256 gốc. Probe đường dẫn `dir_fd` dựng
+dữ liệu tổng hợp, chạy audit hook của worker trong tiến trình
+riêng và xác nhận từ chối trước khi mở payload. Với CPython
+thiếu `sys.monitoring`, giữ ca kiểm refusal khởi chạy
+worker, còn các ca callback chạy trên phiên bản có API.
+Lượt CPython 3.12 đạt **26/26**. Giữ probe/JUnit theo hash,
+cleanup thu 122.880 byte và 30 inode. CPython 3.11 chờ CI.

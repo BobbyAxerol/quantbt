@@ -5,6 +5,24 @@ from pathlib import Path
 import sys
 
 
+def real_source_guard(root, protected_basenames, allowed_normalization, denied_payload_opens):
+    source = root / ".maturin/q121-16-5/attempt-001/one-day-source-01"
+    allowed_books = {source / "normalized/book-0.jsonl.gz", source / "normalized/book-1.jsonl.gz"}
+    allowed_basenames = {p.name for p in allowed_books}
+
+    def no_real_source(event, args):
+        if event == "open" and isinstance(args[0], (str, bytes)):
+            path = Path(args[0].decode() if isinstance(args[0], bytes) else args[0]).resolve()
+            payload = path.name in protected_basenames or (
+                path.is_relative_to(source) and str(path).endswith((".payload", ".jsonl.gz")))
+            allowed = allowed_normalization and (path in allowed_books or str(args[0]) in allowed_basenames)
+            if payload and not allowed:
+                denied_payload_opens.append(str(args[0]))
+                raise RuntimeError("REAL_SOURCE_READ_REQUIRES_SEPARATE_LAUNCH_APPROVAL")
+
+    return no_real_source
+
+
 def main():
     from .preparation165_control import ROOT, LANE, SCRATCH, verify_entry
     from .campaign164_store import json_bytes, write_file
@@ -22,18 +40,7 @@ def main():
     sys.addaudithook(audit)
     protected_basenames = {Path(name).name for name in entry["market_payload_stat_identities"]}
     denied_payload_opens = []
-    def no_real_source(event, args):
-        if event == "open" and isinstance(args[0], (str, bytes)):
-            path = Path(args[0].decode() if isinstance(args[0], bytes) else args[0]).resolve()
-            source = ROOT / ".maturin/q121-16-5/attempt-001/one-day-source-01"
-            allowed_books = {source / "normalized/book-0.jsonl.gz", source / "normalized/book-1.jsonl.gz"}
-            payload = path.name in protected_basenames or (
-                path.is_relative_to(source) and (str(path).endswith(".payload") or str(path).endswith(".jsonl.gz")))
-            allowed = registration is not None and (path in allowed_books or str(args[0]) in {p.name for p in allowed_books})
-            if payload and not allowed:
-                denied_payload_opens.append(str(args[0]))
-                raise RuntimeError("REAL_SOURCE_READ_REQUIRES_SEPARATE_LAUNCH_APPROVAL")
-    sys.addaudithook(no_real_source)
+    sys.addaudithook(real_source_guard(ROOT, protected_basenames, registration is not None, denied_payload_opens))
     guard = ExecutionDeny(ROOT).install()
     try:
         code = 0
