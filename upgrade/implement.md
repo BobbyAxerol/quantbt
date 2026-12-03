@@ -81224,3 +81224,14 @@ workflow đạt. Lượt đối chứng trên trạng thái Core đang chạy
 dừng trước khi ghi manifest E4; lượt rà riêng Native đạt ba
 job. SHA-256 của trình kiểm là
 `5da3d3e8b007e8cd0c2212758749d323fd09c9fc7653c691619663c9b11a055a`.
+
+Biên nhận chẩn đoán `core-old-clusters-local-vs-custody-index.json`
+đối chiếu **273 ID** từng lỗi ở Core `47112948357` với JUnit
+local đạt theo đúng ID, trong bảy file về metrics, intrabar,
+C01, quarterly Mode 4 và callback. Hai nhóm **92 ID** gồm
+59 ca controller history và 33 ca U07 full trace dừng ở đọc
+fixture lịch sử trong log cũ. Các ca lịch sử giữ nguyên hash
+và contract gốc. Đối chiếu nhóm này với log của Core hiện
+tại trước khi quyết định phần cần xử lý tiếp. Receipt
+SHA-256 `500c3de2aa714b81369b296b48a5128701e751be71c53577bc2dcee62e6961a1`.
+[Core gốc dùng chẩn đoán](https://github.com/BobbyAxerol/quantbt/actions/runs/47112948357)
