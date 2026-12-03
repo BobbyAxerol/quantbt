@@ -80903,3 +80903,11 @@ sau đó đã lấy lại được nhiều đầu vào từ Git đúng hash.
 Các suite cần file lịch sử còn phải có đường xác minh
 archive và source pin riêng. Sổ RI chưa có tuple sáu job
 chung SHA/tree.
+
+Packet A V2 đạt **6/6** trên CPython 3.12. Kiểm lại đúng
+165 file Rust đã ghim trên `9f7655f`, các manifest và
+formatter của lượt gốc. Phép kiểm giữ 15 request, dự toán
+81 MiB và zero execution. Các nhánh mới chỉ xác minh
+refusal khi constructor hoặc formatter ngoài phạm vi
+ghim. Cleanup giữ JUnit và 208 fixture, thu 2.514.944
+byte và 251 inode.
