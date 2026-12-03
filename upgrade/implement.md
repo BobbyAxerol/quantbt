@@ -79584,3 +79584,49 @@ vì source sản phẩm trùng exact. Hai site cài mới chạy
 vai trò. Một worker, 120 giây tổng, 64 MiB scratch,
 768 MiB RSS, dự phòng 5 GiB/10.000 inode. Dọn đúng
 site/cache sau kiểm host, giữ XML/log/scenario và artifacts.
+
+##### Exit installed A199 · Scenario, reserve, funding và risk
+
+Hai vai trò đạt **84/84** trên core và ELF A198. Giữ từng
+ledger OHLC/OLHC với PnL +20/−40. Bốn JSON scenario trên
+hai wheel khớp byte với source theo feedback. Lượt A199
+direct đạt; rebuilt đã cài nhưng test chưa bắt đầu vì hai
+site đồng thời chiếm quá 64 MiB scratch. Giữ terminal
+FAIL_RETAINED và JUnit direct. A199B cài rebuilt riêng
+sau cleanup, dùng cùng roster, SHA/tree và artifact, đạt
+84/84. Hai cleanup thu quan sát 132.866.048 byte và 2.753
+inode. Cổng installed đạt theo hai receipt vai trò.
+
+Kết luận áp dụng cash-spot hai path khai báo, static native
+margin/perpetual và dated-futures recorded theo oracle đã
+ghim. Kết quả economic, fees, mark, funding, retained
+exposure và receipt đi cùng ledger native. Fine risk source
+trên đường công khai và ghép active risk vào BAR1M vẫn theo
+gate tiếp. Signed paper/live còn quyền nguồn.
+[A199 installed](../docs/upgrades/oma/convergence-a199-risk-and-scenarios-installed.json)
+
+##### A200 · Point marks và FX có clock riêng trên native orders
+
+Binding tiếp theo dùng market_inputs opt-in trên public
+native orders hiện có. Ghim QualifiedMiniBundle byte
+ownership, mark/FX role, ánh xạ native instrument/currency,
+clock origin, age, horizon, source ID và lần revision.
+Tạo các CarryEvent mark/FX đã có và ghép với funding và
+maintenance người gọi cung cấp. Q121 giữ command, causal
+check, reserve/risk và ledger. Eligibility dùng clock nguồn
+đúng role. OMA giữ scenario và source binding. RI đọc
+provenance/cutoff. Dùng committed risk report cho số dư,
+mark và FX hoặc trả trạng thái thiếu. Không đổi route
+mặc định hoặc kế thừa risk từ trade High/Low.
+
+Exit là default route parity, same-ledger compare với typed
+CarryEvent độc lập, hold/fee/funding/liquidation theo đúng
+profile, mark/FX/source cutoff mutation, missing/stale/error
+trước owner khi áp dụng, warm/cold và audit/plan hash.
+Stage point source giữ claim separate mark path cho strategy,
+lifecycle ghép protection, product-managed, cross/hedge
+authority và paper records theo từng exit. Khi chạy test
+ghi roster, exact artifacts, runtime và từng cleanup
+inventory theo runbook.
+[Guide §10.9](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#109-v12--independent-resolution-axes-not-a-universal-minute-loop) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution)
