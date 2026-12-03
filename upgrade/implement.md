@@ -81323,3 +81323,23 @@ gian gốc. Đã giữ FAIL đó và xác định rõ điều kiện lịch sử
 trước khi chạy lại các ca độc lập. Cleanup mỗi lượt thu
 434.176 byte và 70 inode. Receipt lượt đạt SHA-256
 `1455fa2d471f88ea663fb462047c4af84fcd83daa3773b82d2eed5d46be2be9c`.
+
+###### Gate E B8 · Dựng lại 59 ca Controller history từ Git
+
+Staging chỉ đọc dựng đúng `9e530800eca9cd0714638853dc47d04f18bc1179`,
+tree `d82df1924b15aab8049cfb4ffa11ca2ae16a2244`. Đã xác minh
+823 blob Git, gồm đủ 812 pin build và 20 pin công thức, rồi
+ghép đúng ba đầu vào local là seal, manifest request và wheel
+lịch sử. Ba file archive tổng cộng 2.836.413 byte. Worker
+cấm import QuantBT/native, subprocess và network.
+
+Kết quả **59/59 ID gốc**, cùng file test, hash và oracle.
+Đây là cách tái hiện bằng chứng lịch sử với đầu vào tối thiểu.
+Hosted Core cần có quyền đọc ba file, và GitHub Actions trả
+zero run cho commit lịch sử đã tra. Cổng CI của `31f4d46`
+tiếp tục chờ kết quả riêng. Giữ ba file archive, log và JUnit.
+
+Biên nhận đạt SHA-256
+`8bbcf0b90f604f7a8dcd6d57ca36ff2d4dd201e09c1a4559599c3450c3a10673`.
+Cleanup staging thu 15.273.984 byte và 929 inode, SHA-256
+`cafe3d06512fbe6037d1603ccb7dc1f070abab32bb5f20a7962761bab0da62a6`.
