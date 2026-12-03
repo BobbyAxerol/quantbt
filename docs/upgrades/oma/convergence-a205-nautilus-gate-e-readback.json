@@ -1,0 +1,196 @@
+{
+  "attempt": "A205",
+  "candidate_runtime": {
+    "commit": "4dc60320d253d0814fc6dc45991c8fe08f395243",
+    "core_wheel_sha256": "a79376f80a77d3029be244819ca751be687b0e8f5633a0e2c382972246a5624f",
+    "installed_cases_per_role": 210,
+    "native_elf_sha256": "728192bfab0d91dfe67c1a14f52f76ad068706ee549f835744eec1f4b73210e6",
+    "native_wheel_sha256": "ada937fa56ae61e8259c0c7aadd5d201dd0c2149c4c9ab3ce4b6480e86b57f1b",
+    "tree": "3919a67cd8b7c30a7ff89af6d03483c578516593"
+  },
+  "checkout_before_evidence_commit": "098bab5584af523d3ce5225973e718711f02ae6c",
+  "ci_preflight": {
+    "core_shards": 206,
+    "expected_inputs": [
+      "expected_commit",
+      "expected_tree"
+    ],
+    "github": {
+      "captured_utc": "2026-12-03T15:45:11.357119+00:00",
+      "dev": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "integration": null,
+      "main": "d0e6bf8b0290993fcdd0ab1ef2e4c7aa003457a8",
+      "workflows": {
+        "ci.yml": {
+          "id": 306975164,
+          "name": "CI",
+          "path": ".github/workflows/ci.yml",
+          "state": "active"
+        },
+        "native.yml": {
+          "id": 326151391,
+          "name": "Native Event API 0.4 Gate",
+          "path": ".github/workflows/native.yml",
+          "state": "active"
+        }
+      }
+    },
+    "native_route": "tests/native_event",
+    "python_matrix": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "selected_core_files": [
+      "tests/q12116/test_oma_bar1m_active_maintenance.py",
+      "tests/q12116/test_oma_bar1m_intraminute_funding.py",
+      "tests/q12116/test_oma_joint_funding_risk.py"
+    ],
+    "status": "STATIC_READBACK_ONLY",
+    "workflows_sha256": {
+      ".github/workflows/ci.yml": "835b75e56a96f9cd60e805e667532435a5d2568a472a870263924d0ad10896af",
+      ".github/workflows/native.yml": "3fad9b80a973c8442b1b39b09d2241588d960b63c98d26a5d0a1f030eac0471a"
+    }
+  },
+  "cleanup": {
+    "after": [
+      5997920256,
+      5478973
+    ],
+    "before": [
+      5953527808,
+      5478052
+    ],
+    "install_elapsed_seconds": 0.31,
+    "inventory": [
+      "cache",
+      "mpl",
+      "numba",
+      "probe-tmp",
+      "site",
+      "tmp",
+      "uv"
+    ],
+    "observed_free_bytes": 44392448,
+    "observed_free_inodes": 921,
+    "peak_rss_kib": 210568,
+    "pids": 179,
+    "probe_elapsed_seconds": 3.05,
+    "protected_file_count": 73,
+    "source_unchanged": true,
+    "status": "PASS_CUSTODY"
+  },
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-205-oracle/cleanup.json": "bdab101c15d566b1c7624f54b217ab67116e7e250e28b9244960131a0c7880bc",
+    ".maturin/convergence-acceptance/attempt-205-oracle/direct-result.json": "0942f661c1b04c9926499fb190ffbe934284ec7f73aaef4937b56d1d257606fd",
+    ".maturin/convergence-acceptance/attempt-205-oracle/entry.json": "f57e5f1bbefd0d17deb0f65f08c2639727175b85928815f34232d07a8f3cbe01",
+    ".maturin/convergence-acceptance/attempt-205-oracle/execution.json": "4e392470d474133f9ec4bab812490d0fdbe2c371ab7143e0835d07a472406f4e",
+    ".maturin/convergence-acceptance/attempt-205-prep/ci-core-roster.txt": "86a4565ee18c54a10bb3f5e8f99394a570017110569d680d86549b47d3aba126",
+    ".maturin/convergence-acceptance/attempt-205-prep/github-readback.json": "1f6b0c58bbe8e81787b31d7dc268e49e47b1eea21a5eff926ba4dd43d7fdd8c9",
+    ".maturin/convergence-acceptance/attempt-205-prep/native-roster.txt": "ece22767753f5d19ea598916025e0038133a7fb5b1acf680574d7d07109d1e9c",
+    ".maturin/convergence-acceptance/attempt-205-prep/run.py": "a33684dda8a8602671eaa3648fb36253aed431d7f60bdb17fda4753e60a70418",
+    "docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json": "6f8c0f4e1916d46029e58d6ba23eb22619ce2e0f01400a5ea4fad6f29f61a150",
+    "docs/upgrades/oma/convergence-a204-bar1m-funding-installed.json": "fdefae39daf7ed6c23017e0ed94e7e07d25147b6c85765557853ad45c94aee46",
+    "docs/upgrades/oma/convergence-a204-bar1m-funding-source.json": "87843e7feb316f45d7192a5c03be264a531b952a51635f065ea207b11fef6959",
+    "docs/upgrades/oma/convergence-a204r-nautilus-ioc-rebind.json": "01a9b2f4f4b170bb3f870e2518fee0029d4c6512ceb2aa40faf5c57356429efc"
+  },
+  "funding_oracle": {
+    "closing_cash": "126",
+    "closing_position_lots": 6,
+    "funding_debit": "2",
+    "headroom_after": "-0.1",
+    "headroom_before": "1.9",
+    "method": "A204 literal OMA guide §12.6 on the native ledger of the authored isolated-linear case."
+  },
+  "one_sided_ioc": {
+    "first_divergence": {
+      "actual": [
+        [
+          1,
+          "OrderAccepted",
+          10,
+          10
+        ],
+        [
+          2,
+          "OrderRejected",
+          30,
+          30
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "OrderAccepted",
+          10,
+          10
+        ],
+        [
+          1,
+          "OrderFilled",
+          10,
+          10
+        ],
+        [
+          2,
+          "OrderAccepted",
+          30,
+          30
+        ],
+        [
+          2,
+          "OrderFilled",
+          30,
+          30
+        ]
+      ],
+      "field": "lifecycle"
+    },
+    "method": "A205 freshly replayed installed QuantBT and compared with the retained actual A194B Nautilus run.",
+    "nautilus_fill_count": 0,
+    "quantbt_closing_nav_usdt": "999.964",
+    "quantbt_fees_usdt": [
+      "0.018",
+      "0.018"
+    ],
+    "quantbt_fill_count": 2
+  },
+  "status": "LOCAL_MODELED_ORACLE_PASS_SCOPE_LIMITED_CI_APPROVAL_PENDING",
+  "tree_before_evidence_commit": "dab00853750f89b8920bd30377694e8be937cc30",
+  "two_sided_ioc": {
+    "closing_nav_usdt": "999.964",
+    "fees_usdt": [
+      "0.018",
+      "0.018"
+    ],
+    "matching_fills": 2,
+    "matching_native_cash_rows": 10,
+    "method": "A204R freshly replayed installed QuantBT and compared with the retained actual A194C Nautilus run."
+  },
+  "upstream": {
+    "funding_rate_source": {
+      "lines": [
+        2771,
+        2778
+      ],
+      "member": "nautilus_trader/data/engine.pyx",
+      "observed_behavior": "Caches and publishes a FundingRateUpdate.",
+      "sha256": "37737b67fd3214dcef620dd6c9afc5d2afda28618c97d22dfb61b4a26643eacc",
+      "symbol": "_handle_funding_rate"
+    },
+    "matching_source": {
+      "condition": "The configured FillModel branch requires an initialized bid and ask.",
+      "lines": [
+        6303,
+        6318
+      ],
+      "member": "nautilus_trader/backtest/engine.pyx",
+      "sha256": "3df8ff9af614bd47cc8a2f3c3054f1bc64f6a4cb2b8212d30a21cc6715f1eb71",
+      "symbol": "determine_market_fills_with_simulation"
+    },
+    "release": "1.230.0",
+    "source_commit": "8160730c7c550480b0a439fb11086a4c4de15f0b",
+    "wheel": "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+    "wheel_sha256": "8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9"
+  }
+}

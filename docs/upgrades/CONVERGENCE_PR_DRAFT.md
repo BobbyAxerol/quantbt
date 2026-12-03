@@ -1,9 +1,11 @@
 # Converge Q121 Economics/APF, RI V1.2 and OMA for QuantBT 1.2.1
 
-**Gate E on hold.** The maintainer requires Full BAR1M and applicable
-external evidence before the next acceptance review. A202 remains the
-issue readback of its recorded artifact pair.
-[OMA acceptance gate](oma/oma-12-report.md#a203--repeated-maintenance-and-full-bar1m-acceptance-gate)
+**Gate E approval pending for the modeled scope.** A205 verifies the
+pinned Nautilus IOC oracle and records the modeled funding oracle. The
+maintainer allows Demo/live evidence to follow for venue claims. Full
+BAR1M and release certification retain their acceptance gates. A202
+remains the issue readback of its recorded artifact pair.
+[A205 scope and evidence](oma/oma-12-report.md#a205--pinned-nautilus-oracle-and-modeled-ci-scope)
 
 PR base `dev`, head `integration/q121-ri-oma-convergence`. GitHub
 reported five open issues (#68–#72), no open PR, default branch `main`
@@ -121,13 +123,18 @@ PYTEST
   passed 595 source cases and 192 cases per core role. Legacy isolated
   maintenance and repeat-capability refusal passed with the A201 ELF.
   The A202 issue roster retains its A201 artifact identity.
+- A204 passed 210 cases per installed core role on the same native ELF.
+  A205 replayed the one-sided IOC control on the A204 direct wheel and
+  reproduced the recorded first divergence with Nautilus. A204R retains
+  the exact two-sided IOC agreement and ten native cash audit rows.
 
 [A201 source](oma/convergence-a201-active-bar-maintenance-source.json) ·
 [A201 installed](oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [A202 issue roster and raw receipts](convergence-a202-github-issue-pr-readback.json) ·
 [Installed A203](oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
 [Installed A204](oma/convergence-a204-bar1m-funding-installed.json) ·
-[A204R Nautilus](oma/convergence-a204r-nautilus-ioc-rebind.json)
+[A204R Nautilus](oma/convergence-a204r-nautilus-ioc-rebind.json) ·
+[A205 oracle and CI preflight](oma/convergence-a205-nautilus-gate-e-readback.json)
 
 ## Checklist
 

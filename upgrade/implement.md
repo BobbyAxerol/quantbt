@@ -80091,3 +80091,70 @@ arrival trì hoãn sau breach và cross/hedge giữ oracle của từng cơ
 chế. TS Demo chờ trace. Gate E và release vẫn giữ điều kiện cũ.
 [Biên nhận installed](../docs/upgrades/oma/convergence-a204-bar1m-funding-installed.json) ·
 [Biên nhận A204R](../docs/upgrades/oma/convergence-a204r-nautilus-ioc-rebind.json)
+
+##### A205 · Kiểm đúng oracle Nautilus và chuẩn bị trình Gate E
+
+Theo quyết định mới của Bobby, hồ sơ OKX Demo/live có thể bổ sung
+sau cho claim venue. Gói trình Gate E chỉ xin chạy CI kỹ thuật cho
+phạm vi mô phỏng đã kiểm. Full BAR1M và chứng nhận phát hành giữ
+exit theo guide. Nền `098bab5`, tree
+`dab00853750f89b8920bd30377694e8be937cc30`. Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56` là ancestor. OMA giữ comparator và
+scope evidence, Q121 giữ native fill/fee/cash, RI/APF giữ readback.
+
+Goal A205 là đọc lại rule matching trong exact wheel Nautilus
+1.230.0, khóa vết A194B một phía và A194C hai phía, rồi chạy lại
+case một phía qua artifact QuantBT A204. Kiểm first divergence,
+fill/fees, trạng thái lệnh và ledger. Dùng A204R cho vết hai phía
+trên cùng tuple. A204 funding tiếp tục dùng oracle literal §12.6
+của native owner. Không đổi implementation hay version.
+
+Một worker offline, 80 giây, 768 MiB RSS và 96 MiB scratch.
+Sàn 5 GiB và 10.000 inode. Chỉ dọn site/tmp/cache dưới
+`attempt-205-oracle/scratch` sau kiểm PID/FD. Giữ source, log,
+wheel/sdist, trace đạt/lỗi và hash. Exit gồm receipt, cleanup,
+kiểm roster CI local và gói xin duyệt push/dispatch theo B7.
+[Guide §2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#2-source-audit-và-tham-khảo-nautilustrader) ·
+[A194](../docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json) ·
+[A204R](../docs/upgrades/oma/convergence-a204r-nautilus-ioc-rebind.json) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md) ·
+[B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+##### Exit A205 · Hồ sơ trình Gate E
+
+A205 đạt exit local. Hash wheel NautilusTrader 1.230.0 và source
+trong wheel trùng pin. Nhánh có FillModel của
+`determine_market_fills_with_simulation` yêu cầu cả bid và ask.
+A204R khớp hai fill IOC, phí 0,018 USDT mỗi fill, mười dòng cash
+audit và NAV cuối 999,964 USDT với vết A194C đã lưu. A205 cài
+lại core direct và ELF A204 để chạy tape một phía. Sai khác đầu
+tiên đúng ở lifecycle của A194B. Nautilus nhận entry nhưng không
+fill, rồi từ chối reduce-only exit. QuantBT khớp hai lệnh. Owner
+OMA giữ sai khác theo fixture. Oracle §12.6 giữ verdict funding
+và maintenance theo native ledger của Q121.
+
+Cài wheel và probe mất lần lượt 0,31 và 3,05 giây, peak worker
+210.568 KiB. Cleanup xác minh 73 hash, thu 44.392.448 byte và
+921 inode, giữ đủ sàn. Bản ghép giữ runtime A204 đã kiểm 210/210
+trên mỗi vai trò wheel. Roster local liệt kê 206 shard core hiện
+hành, có các ca funding, active maintenance và joint funding/risk.
+Native workflow chọn `tests/native_event` và có gate Rust cùng
+installed pair. GitHub ghi hai workflow đang active và chưa có ref
+hội tụ lúc đọc. Đây là kiểm trước dispatch.
+
+| Scope kỹ thuật trình CI | Cổng còn mở theo owner |
+| --- | --- |
+| Q121 giữ clause W04/A202 và regression trên tuple A204 theo từng receipt. | Q121 giữ 16.7–16.8 và ACC-12 theo clause. Performance owner giữ R05 `INCONCLUSIVE_BENCHMARK`. |
+| RI giữ V11-01 và RI/APF/V6 readback đã kiểm. Gắn bảy hàng Step 58 với bằng chứng CI khi áp dụng. | RI và custodian giữ 29 signoff phát hành cùng các claim Original, signed cash/FX, membership và archive thực. RI-10 giữ `PLAN_ONLY`. |
+| OMA giữ vòng đời, risk và funding BAR1M trên đúng các fixture đã công bố, cùng oracle IOC của A204R/A205. OKX Demo/live có thể bàn giao sau cho claim venue. | OMA, Q121 và owner liên quan giữ exit Full BAR1M, các profile cross/hedge, funding rộng hơn, arrival trì hoãn và 23 ID authority theo 10 nhóm. |
+
+Xin duyệt một lần theo B7 để push ref `integration/q121-ri-oma-convergence`
+và dispatch CI cùng Native Event API 0.4 Gate trên CPython 3.11–3.13.
+Đưa exact commit/tree sau commit receipt vào hai input. Thu run, job,
+log và artifact theo checkout đã duyệt. Dừng và đối chiếu nếu hosted
+không chấp nhận pin hoặc checkout sai. Quyết định merge, chứng nhận và
+phát hành theo gate sau khi báo cáo kết quả CI.
+[Biên nhận A205](../docs/upgrades/oma/convergence-a205-nautilus-gate-e-readback.json) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) ·
+[Dự thảo PR](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)

@@ -1949,3 +1949,30 @@ following modeled close and wider funding schedules retain their own
 coverage gates. TS Demo remains pending and Gate E stays on hold.
 [Installed funding](convergence-a204-bar1m-funding-installed.json) ·
 [A204R IOC rebind](convergence-a204r-nautilus-ioc-rebind.json)
+
+### A205 · Pinned Nautilus oracle and modeled CI scope
+
+The NautilusTrader 1.230.0 wheel and its embedded Cython source match
+the recorded hashes. In `backtest/engine.pyx:6303–6318`,
+`determine_market_fills_with_simulation` requires both an initialized
+bid and ask when a FillModel is configured. A204R reran the sealed
+two-sided fixture on installed QuantBT against the retained A194C
+Nautilus execution. Two IOC fills, 0.018 USDT per fill, ten native cash
+audit rows and closing NAV 999.964 USDT agree.
+
+A205 reran the one-sided control on the same A204 core and ELF. Against
+the retained A194B Nautilus run, the first divergence is lifecycle.
+Nautilus accepted the entry without a fill and rejected the reduce-only
+exit. QuantBT filled both orders against available opposite-side depth.
+Both releases retain their tested behavior. The modeled derivative
+funding and maintenance verdict uses the separate literal account
+oracle in §12.6 of the guide.
+
+Gate E approval is pending for the modeled scope. The maintainer
+allows Demo/live evidence to follow for the observed venue claims.
+The registry retains 23 authority IDs across ten groups. Full BAR1M
+stays opt-in with separate exits for delayed arrival after a breach,
+wider funding schedules and episode attribution, and cross/hedge
+margin. Release certification retains its own gate.
+[A205 receipt and custody](convergence-a205-nautilus-gate-e-readback.json) ·
+[Gate E package](../../../upgrade/implement.md#exit-a205--hồ-sơ-trình-gate-e)
