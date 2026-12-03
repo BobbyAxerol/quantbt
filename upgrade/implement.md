@@ -80884,3 +80884,22 @@ owner. Packet traceback đạt **3/3** trên CPython 3.12.
 `HOLD_TRACEBACK_BOUND` vì cả hai ngoài phạm vi formatter đã
 ghim. Cleanup lượt chung thu 20.480 byte và 5 inode, giữ
 JUnit, log từng interpreter và hash.
+
+Mode 4 và domain accounting đạt **58/58** trên ELF A206,
+gồm cổng từ chối V3. Ca roll dùng V4 với clock mở giả lập
+cách close 30 phút và path `OLHC`. Cả V2 và V4 giữ nguyên
+oracle vị thế Q1/Q2, phí một chiều tổng 0,154, equity
+1.001,846 và trạng thái flatten. Giữ JUnit lần thử còn dùng
+V3 và kết quả từ chối hiện hành. Cleanup lượt cuối thu
+20.480 byte và 5 inode.
+
+Core run `47112948357` đã terminal FAIL cả ba CPython.
+Mỗi job FAIL 100/207 shard, giao cả ba là 1.243 ID lỗi.
+Zip log chính thức SHA-256
+`5ff5eb0fdbd4e91dba2a11e1009cbc57009265554944043b77e71fffbaf1dfa8`
+và receipt `741840065760b6e7545c715b4f94701cbef6c94d88370f85329e43acb71ee8b7`.
+Đợt này giữ làm chẩn đoán trên pin khởi chạy. Các suite
+sau đó đã lấy lại được nhiều đầu vào từ Git đúng hash.
+Các suite cần file lịch sử còn phải có đường xác minh
+archive và source pin riêng. Sổ RI chưa có tuple sáu job
+chung SHA/tree.
