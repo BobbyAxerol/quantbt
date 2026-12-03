@@ -81259,3 +81259,33 @@ kiểm trên hai zip cũ xác nhận đủ ba matrix, mỗi job có
 V3 từ chối ở `47131729114`. Trình đọc lưu kết quả tiến trình
 shard và chỉ ghi failure có tên trong log. Core `47134613920`
 vẫn được theo dõi trên đúng pin đã dispatch.
+
+###### Gate E B8 · Paid expiry A176 và rollback trước cutover
+
+Artifact `15738803864` của `31f4d46` đọc checkpoint trước
+cutover, xuất checkpoint ở generation 1 rồi áp dụng đúng
+một suffix đến generation 2. Cặp A090 đọc độc lập checkpoint
+trước cutover. Cả hai giữ đúng caller, claim, cash, FX và
+clock theo oracle của ca recorded V6 `reopened-same-side`.
+Net PnL là 78, có đúng hai fill ở suffix, zero settlement
+trùng và zero tài nguyên reserve còn giữ. Phạm vi fallback
+là checkpoint trước cutover theo handoff.
+[Quy tắc rollback Q121](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md)
+
+Lượt đầu kiểm xong oracle của writer nhưng dừng khi ghi
+hai hash archive trùng tên trường. A090 đã đạt ngay lượt
+đó. Lần chuẩn bị lại dừng trước admission do đường dẫn
+receipt bị đổi tên. Các lỗi và binary lượt đầu được giữ.
+Lượt sau tách tên hai hash, giữ đường dẫn receipt gốc và
+đạt cả hai vai trò. Hai checkpoint xuất từ writer trùng
+SHA-256 `dcc35df78775aa4f1fbb84063c857a23b4691cc1f01e40ea79ef9212716b6457`.
+
+Biên nhận đạt SHA-256
+`1aaedf9b1462a90a27c763a29266ffa0e96805d0c3317c3868a9968dc483f66a`.
+Cleanup lượt đạt thu 84.553.728 byte và 1.840 inode,
+SHA-256 `2c8ca486a7f9a9358be7b2985d146c381b8d0f1dbe488031c959aa6bb4e592bb`.
+
+Trình đọc log Core cũng đã xử lý BOM đầu dòng. Lượt đọc lại
+đối chiếu từng dòng exit code với roster của cả ba matrix
+cho hai run cũ, giữ bản đọc đầu thiếu một exit row CPython
+3.12 và giữ nguyên zip gốc.
