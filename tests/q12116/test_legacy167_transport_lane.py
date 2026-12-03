@@ -1,12 +1,31 @@
 """Exact Rust source/transport roster checks, without importing the extension."""
+import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 import json
+import subprocess
 
 import pytest
 
 from tools.q121_runtime import legacy167_transport_lane as lane
 from tools.q121_runtime import controller_error_ingress as source
+
+
+PREIMAGE_COMMIT = "142cbe8a6428b8ba951afc6bf9ae021660e36f80"
+
+
+def historical_source(name):
+    original, expected = lane.SOURCE[name]
+    path = lane.PREIMAGES / name
+    assert not path.is_symlink()
+    if path.exists():
+        raw = path.read_bytes()
+    else:
+        raw = subprocess.check_output(
+            ["git", "show", f"{PREIMAGE_COMMIT}:{original}"], cwd=lane.ROOT,
+        )
+    assert hashlib.sha256(raw).hexdigest() == expected
+    return raw.decode("utf-8")
 
 
 def tokens(path):
@@ -46,9 +65,9 @@ def test_offline_ffi_only_registration_and_test_binary_linkage():
 
 def test_preimages_and_import_roster_are_exact_and_outside_cleanup():
     context = lane.Context()
-    for name, (_original, expected) in lane.SOURCE.items():
+    for name in lane.SOURCE:
         path = lane.PREIMAGES / name
-        assert lane.q.digest(path) == expected
+        historical_source(name)
         assert all(not path.is_relative_to(root) for root in context.roots)
     assert lane.TEST_IMPORTS == ("tests/q12116/__init__.py",)
     assert all((lane.ROOT / name).is_file() for name in lane.TEST_IMPORTS)
@@ -56,7 +75,7 @@ def test_preimages_and_import_roster_are_exact_and_outside_cleanup():
 
 @pytest.mark.parametrize("name", ["score_columns", "as_dict", "row_from_score", "row_from_intrabar", "errors"])
 def test_existing_score_and_dictionary_adaptation_bodies_are_unchanged(name):
-    old = tokens(lane.PREIMAGES / "prepared_evaluation.rs")
+    old = source.rust._tokens(historical_source("prepared_evaluation.rs"))
     current = tokens(lane.ROOT / "rust/native_event/src/prepared_evaluation.rs")
     assert source._canon(source._body(current, name)) == source._canon(source._body(old, name))
     if name == "score_columns":
@@ -71,10 +90,12 @@ def assert_direct(path, cls, method, adapter, route):
         let request = self.inner.clone();
         execution_work_capture::run_direct(
             py, work_capture.as_deref(),
-            || execution_work_capture::WorkIdentity::direct(
-                self.inner.fingerprint_hex(),
-                quantbt_domain::execution_work::ExecutionWorkRouteV1::ROUTE,
-            ),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::ROUTE,
+                )
+            },
             move |probe| match probe {
                 Some(probe) => request.execute_observed(probe),
                 None => request.execute(),
@@ -101,9 +122,16 @@ def test_three_direct_methods_share_capture_delegate_and_keep_native_execution_e
 ])
 def test_direct_source_proof_rejects_disabled_capture_missing_signature_or_wrong_adapter(tmp_path, before, after):
     text = (lane.ROOT / "rust/native_event/src/lib.rs").read_text()
-    assert before in text
+    owner, marker, target = text.partition("impl NativeTargetExecutionRequestCore {")
+    assert marker
+    signature = "    #[pyo3(signature = (*, work_capture=None))]\n    fn execute_typed("
+    prefix, marker, remainder = target.partition(signature)
+    assert marker
+    body, close, suffix = remainder.partition("\n    }\n")
+    method = signature + body + close
+    assert close and method.count(before) == 1
     path = tmp_path / "source.rs"
-    path.write_text(text.replace(before, after, 1))
+    path.write_text(owner + "impl NativeTargetExecutionRequestCore {" + prefix + method.replace(before, after, 1) + suffix)
     with pytest.raises(AssertionError):
         assert_direct(path, "NativeTargetExecutionRequestCore", "execute_typed", "direct_target_typed_output", "DirectTarget")
 

@@ -80845,3 +80845,12 @@ guard cũ từ chối ứng viên hiện tại. Lượt chung có thêm
 niêm phong 41 fixture tổng hợp theo hash, giữ các JUnit
 FAIL và thu 1.380.352 byte cùng 88 inode. Ba ca legacy cần
 chạy lại với kỳ vọng token phản ánh Rustfmt.
+
+Legacy target transport xác minh đúng hai SHA-256 preimage
+từ Git `142cbe8` khi checkout thiếu bản lưu. Các ca kiểm
+vẫn so nguyên token thân method. Hai phép mutation trước đó
+sửa nhầm method xuất hiện sớm hơn, nên đã thu hẹp thay đổi vào
+`NativeTargetExecutionRequestCore.execute_typed` và giữ ba
+đối chứng từ chối. Lượt lại đạt **32/32** ca source-only.
+Giữ JUnit hai lượt FAIL và các archive synthetic. Cleanup
+lượt đạt thu 1.380.352 byte và 88 inode.
