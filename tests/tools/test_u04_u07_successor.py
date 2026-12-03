@@ -1,4 +1,5 @@
 """Four-case grant negative controls; no extraction, native import or finance."""
+from hashlib import sha256
 import json
 import os
 from types import SimpleNamespace as NS
@@ -187,7 +188,17 @@ def test_cold_gate_requires_exact_four_intent_bound_packets(mutation,tmp_path,mo
     monkeypatch.setattr(c,"ROOT",tmp_path);monkeypatch.setattr(c,"LANE",tmp_path/"lane")
     monkeypatch.setattr(c,"ENTRY",c.LANE/"entry.json")
     c.LANE.mkdir();c.ENTRY.write_text("{}");sha=c.digest(c.ENTRY)
-    rows={r["key"]:r for r in json.loads(c.MANIFEST.read_text())["cases"]}
+    rows = {
+        key: {
+            "key": key,
+            "request_sha256": sha256(f"request:{key}".encode()).hexdigest(),
+            "expected_sha256": sha256(f"expected:{key}".encode()).hexdigest(),
+        }
+        for key in c.SELECTED
+    }
+    manifest = tmp_path / "synthetic-case-manifest.json"
+    manifest.write_text(json.dumps({"cases": list(rows.values())}))
+    monkeypatch.setattr(c, "MANIFEST", manifest)
     ledger=c.LANE/"native-session-intents";ledger.mkdir()
     for i,key in enumerate(c.SELECTED,1):
         output=c.LANE/"commands"/f"case-{i:02}";output.mkdir(parents=True)

@@ -6,11 +6,16 @@ import json
 import pytest
 
 from tools.q121_runtime import clock164_guard as owner
-from tools.q121_runtime.clock164_inputs import amend,corrected,original,prove_patch,validate_sources
+from tools.q121_runtime.clock164_inputs import amend, corrected, prove_patch, validate_sources
+from tools.q121_runtime.stage3164_shared import make_shared
+from tests.tools.test_spot164_facts import market
 
 
 @pytest.fixture(scope='module')
-def pilots():return {s:original('portfolio',s)[1] for s in ('base','adverse')}
+def pilots():
+    # These controls mutate typed source fields on a literal synthetic tape.
+    tape = market()
+    return {scenario: make_shared(tape, scenario) for scenario in ('base', 'adverse')}
 
 
 @pytest.mark.parametrize('scenario',['base','adverse'])

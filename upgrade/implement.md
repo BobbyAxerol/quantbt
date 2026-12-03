@@ -81235,3 +81235,27 @@ và contract gốc. Đối chiếu nhóm này với log của Core hiện
 tại trước khi quyết định phần cần xử lý tiếp. Receipt
 SHA-256 `500c3de2aa714b81369b296b48a5128701e751be71c53577bc2dcee62e6961a1`.
 [Core gốc dùng chẩn đoán](https://github.com/BobbyAxerol/quantbt/actions/runs/47112948357)
+
+###### Gate E B8 · Đầu vào tổng hợp cho guard Clock164 và U04/U07
+
+Dùng tape tổng hợp đã track để dựng hai case typed của
+Clock164. Giữ nguyên toàn bộ assertion về clock, thứ tự
+nguồn, sửa đúng một trường và từ chối sửa lần hai. Cold gate
+U04/U07 tự dựng manifest bốn intent có hash riêng cho các
+packet vốn đã được tạo trong test. Giữ đủ ca đạt, thiếu,
+trùng và sai request. Hai đối chứng Clock164 đọc packet gốc
+và các ca U04/U07 kiểm thẩm quyền artifact giữ nguyên.
+
+Chạy với preflight roster V3 đạt **29/29**, gồm đúng **21 ID**
+từng lỗi ở Core gốc. Đối chiếu AST cho thấy Clock164 chỉ đổi
+fixture và U04/U07 chỉ đổi input của ca cold gate. Giữ
+82 mục fixture cùng JUnit. Cleanup thu 606.208 byte và 149
+inode. Receipt SHA-256
+`89d849fe57969695f8a4afe6ab9d7075e96fdd35b0cee26c9fd9ac4ddf6111c9`.
+
+Đã chuẩn bị phân loại log chính thức theo từng shard. Lượt
+kiểm trên hai zip cũ xác nhận đủ ba matrix, mỗi job có
+100/207 shard đỏ ở `47112948357` và 209/209 shard bị roster
+V3 từ chối ở `47131729114`. Trình đọc lưu kết quả tiến trình
+shard và chỉ ghi failure có tên trong log. Core `47134613920`
+vẫn được theo dõi trên đúng pin đã dispatch.
