@@ -80719,3 +80719,11 @@ khi thanh lý, phí/funding, vị thế và fill sau terminal.
 Mock feedback giữ một lần gọi delegate. Nhóm audit/feedback
 và terminal accounting đạt **367/367**. Custody toàn lượt ở
 `source-and-cold-cleanup.json`, giữ raw FAIL, log và JUnit.
+
+Hai module FX public/package dùng capture tạm riêng khi
+chạy pytest thông thường. Harness lịch sử vẫn dùng đích
+capture và giới hạn của nó. Các phép thử vẫn ghi input và
+kết quả trước assertion, giữ giới hạn số lần gọi và refusal
+đổi đích. **45/45** ca local đạt. Niêm phong 189 file tổng
+hợp của lượt source/FX, kiểm lại digest rồi thu hồi
+3.022.848 byte và 206 inode.
