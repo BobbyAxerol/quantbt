@@ -136,10 +136,10 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at):
 
 
 def validate_modeled_bar_path_protection_feedback(orders, feedback_policy):
-    from .liquidity_execution import ModeledBarPathSuffixProfileV1
+    from .liquidity_execution import ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1
 
     if (orders is not None and orders.algorithm_bundle is not None and orders.liquidity_bundle is not None
-            and type(orders.liquidity_bundle.profile) is ModeledBarPathSuffixProfileV1
+            and type(orders.liquidity_bundle.profile) in (ModeledBarPathSuffixProfileV1, ModeledBarPathLifecycleProfileV1)
             and (type(feedback_policy) is not str or feedback_policy not in FEEDBACK_POLICIES)):
         raise ContractError("BAR1M_FEEDBACK_POLICY", "feedback_policy",
                             "native protection requires explicit sequential or sealed feedback")

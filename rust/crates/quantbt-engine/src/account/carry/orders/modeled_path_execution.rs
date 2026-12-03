@@ -180,12 +180,11 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
                 if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
-                if !lifecycle
-                    && suffix.is_some_and(|(_, end)| {
-                        matches!(specs.as_slice(), [spec] if
+                if suffix.is_some_and(|(_, end)| {
+                    matches!(specs.as_slice(), [spec] if
                         super::modeled_path_protection::valid_modeled_protection(
                             spec, binding.symbol, request.plan.accounts[0], end))
-                    }) => {}
+                }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
             CarryActionV1::Order(OrderActionV1::Submit(command))
                 if modeled_command(command, lifecycle) => {}
@@ -396,24 +395,6 @@ impl CarrySessionV1 {
                 .ok_or_else(invalid)?;
             let mut protection = None;
             let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
-                CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
-                    symbol,
-                    step:
-                        step @ ModeledBarPathSuffixStepV1::RevisionTouch {
-                            revision_id,
-                            segment,
-                            distance_ticks,
-                            price_ticks,
-                            ..
-                        },
-                    ..
-                }) => {
-                    if *revision_id != report.revision_id {
-                        return Err(invalid());
-                    }
-                    let at = self.verify_lifecycle_touch(cause, *symbol, &order, step)?;
-                    (*segment, *distance_ticks, *price_ticks, at)
-                }
                 CarryActionV1::Order(
                     OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, step, .. }
                     | OrderActionV1::ModeledBarProtectionVisitV1 {
@@ -421,19 +402,31 @@ impl CarrySessionV1 {
                         action: ModeledBarProtectionActionV1::Plain(step),
                         ..
                     },
-                ) => {
-                    let ModeledBarPathSuffixStepV1::Touch {
+                ) => match step {
+                    ModeledBarPathSuffixStepV1::RevisionTouch {
+                        revision_id,
                         segment,
                         distance_ticks,
                         price_ticks,
                         ..
-                    } = *step
-                    else {
-                        return Err(invalid());
-                    };
-                    let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
-                    (segment, distance_ticks, price_ticks, at)
-                }
+                    } => {
+                        if *revision_id != report.revision_id {
+                            return Err(invalid());
+                        }
+                        let at = self.verify_lifecycle_touch(cause, *symbol, &order, step)?;
+                        (*segment, *distance_ticks, *price_ticks, at)
+                    }
+                    ModeledBarPathSuffixStepV1::Touch {
+                        segment,
+                        distance_ticks,
+                        price_ticks,
+                        ..
+                    } => {
+                        let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
+                        (*segment, *distance_ticks, *price_ticks, at)
+                    }
+                    ModeledBarPathSuffixStepV1::Admit { .. } => return Err(invalid()),
+                },
                 CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
                     action: ModeledBarProtectionActionV1::ChildTouch { .. },
                     ..

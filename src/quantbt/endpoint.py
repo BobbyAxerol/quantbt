@@ -2643,8 +2643,9 @@ class QuantBTEndpoint:
             the eligible same-clock view before consuming the next timestamp.
         market_inputs:
             Optional ``Bar1MCloseInputsV1`` on the native-currency strategy
-            audit route. Supplies the parent information and separate trade
-            minute for the explicit synthetic cash-spot close model.
+            audit route for the synthetic cash-spot close model. On the
+            native-currency static orders audit route, ``PointRiskMarketInputsV1``
+            supplies qualified synthetic mark and FX points for isolated linear risk.
         """
         mode = self.config.mode.lower().strip()
         reject_retired_event_contract(self.config.execution_contract)
@@ -2687,11 +2688,16 @@ class QuantBTEndpoint:
                 or self.config.metadata.get("financial_family_spec") is not None
                 or self.config.metadata.get("financial_order_input_mode") != "strategy"):
             raise ValueError("feedback_policy requires isolated native-currency strategy callbacks")
-        if market_inputs is not None and (not financial_orders
-                or self.config.metadata.get("financial_family_spec") is not None
-                or self.config.metadata.get("financial_order_input_mode") != "strategy"
-                or self.config.report_level != "audit"):
-            raise ValueError("market_inputs requires isolated native-currency strategy audit execution")
+        point_risk_inputs = False
+        if market_inputs is not None:
+            from .contracts.point_risk import PointRiskMarketInputsV1
+
+            point_risk_inputs = type(market_inputs) is PointRiskMarketInputsV1
+            required_input_mode = "orders" if point_risk_inputs else "strategy"
+            if (not financial_orders or self.config.metadata.get("financial_family_spec") is not None
+                    or self.config.metadata.get("financial_order_input_mode") != required_input_mode
+                    or self.config.report_level != "audit"):
+                raise ValueError(f"market_inputs requires isolated native-currency {required_input_mode} audit execution")
         if financial_orders:
             if outcome_plan is not None and self.config.metadata.get("financial_family_spec") is not None:
                 raise ValueError("outcome_plan requires a single explicit native request")
@@ -2703,7 +2709,14 @@ class QuantBTEndpoint:
                     settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
                 raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
             resolution = None
-            if market_inputs is not None:
+            if point_risk_inputs:
+                if venue_binding is not None:
+                    raise ValueError("point risk market_inputs supports a synthetic scope without venue_binding")
+                from .planning.point_risk import prepare_point_risk
+
+                resolution = prepare_point_risk(financial_request, market_inputs)
+                financial_request = resolution.request
+            elif market_inputs is not None:
                 if information_view is not None or venue_binding is not None:
                     raise ValueError("market_inputs owns the parent information and execution data for the modeled route")
                 from .planning.bar1m import prepare_bar1m_close

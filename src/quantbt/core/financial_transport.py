@@ -101,6 +101,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -308,15 +309,15 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         modeled_path_caps = liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)
         required.update(modeled_path_caps)
         if modeled_path_caps and orders.algorithm_bundle is not None:
-            if liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps:
-                raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_LIFECYCLE", prefix + "algorithm_bundle",
-                                    "native limit lifecycle requires ordinary orders without protection")
-            if liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
+            lifecycle = liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps
+            if not lifecycle and liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
             validate_modeled_bar_path_protection(orders, financial.accounts,
                                                 execution_end_at=orders.liquidity_bundle.profile.execution_end_at)
             required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)
+            if lifecycle:
+                required.add(liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY)
         if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
             _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
                   prefix + "package_bundle.parent_controls")

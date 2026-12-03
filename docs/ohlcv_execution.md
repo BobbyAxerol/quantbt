@@ -359,3 +359,41 @@ and client receipts keep their existing close/publication boundaries.
 The qualified scope and artifact evidence are recorded with the option.
 [A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
 [A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)
+
+The equal-thirds lifecycle path can also carry one native
+`ActualFillBracket` on the same cash-spot account. Ordinary GTC orders can
+amend or cancel. The bracket owns its parent and reserved child IDs. Both
+share the minute's participation limit and the native balance. An
+amendment can reserve proceeds from a protective fill once that fill is
+committed at its path cursor. Publication to the strategy still follows
+the receipt frontier. The combined request requires the native
+`modeled_bar_path_lifecycle_protection_v1` capability. This cash-spot
+route rejects active derivatives maintenance before starting the owner.
+
+## Independently timed marks and FX for native orders
+
+`PointRiskMarketInputsV1` is an opt-in for the same static Rust
+native-currency orders endpoint in audit mode. Use it with an audited
+synthetic isolated linear account and an explicit V2 risk policy and
+report request. Bind a qualified `financial_assessment` point mark to
+the instrument and, when supplied, bind a separate point FX source to
+the settlement currency. Declare a UTC origin, a whole-minute risk
+interval and stable native source, event and revision IDs. The mark has
+one point per declared minute. FX has its own point schedule.
+
+The planner admits updates at their source availability time and
+preserves their economic, knowledge and received clocks in provenance.
+Funding and maintenance events still enter through the financial request.
+The native risk report uses committed point prices with their age limits
+and reports unavailable inputs when their eligible observations expire.
+Liquidation execution uses the explicit executable opportunities on the
+native order tape. A trade bar cannot supply mark, FX or executable
+liquidation authority on this route. Read the plan fingerprint and
+projected point records in `result.metadata`. Existing default orders
+keep the existing risk path without this optional input.
+
+For continuation, pass qualified inputs with cumulative audited horizons
+to `quantbt.planning.point_risk.prepare_point_risk` and pass each lowered
+request to the existing `NativeFinancialStreamSessionV2`. Keep the source
+identity and ID ranges stable across horizons. The native checkpoint
+preserves committed risk state and pending receipts.

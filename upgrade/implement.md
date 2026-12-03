@@ -79630,3 +79630,62 @@ ghi roster, exact artifacts, runtime và từng cleanup
 inventory theo runbook.
 [Guide §10.9](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#109-v12--independent-resolution-axes-not-a-universal-minute-loop) ·
 [Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution)
+
+##### A200B · BAR1M lifecycle, ActualFillBracket và reserve trên cùng agenda
+
+Ghim A199 `12d6c08cd24d2944be4e22481a07a66c774ffbb1`,
+tree `fd8ac7eed6e368f7b1e1d43823c6488d67c8d408`. Q121 sở hữu
+agenda native, revision, fill, reserve, cash, checkpoint và ABI.
+OMA sở hữu public BAR1M plan, fixture synthetic và provenance.
+RI/APF đọc các receipt ở cutoff hiện có. Nhánh Q121/RI giữ nguyên
+checkpoint bàn giao. Capability opt-in mới yêu cầu đồng thời các
+capability lifecycle, protection và composition trước khi tạo owner.
+
+Exit A200 gồm oracle so với typed carry trực tiếp, một isolated
+linear perpetual synthetic, mark và FX có economic/known/available/
+received riêng, age/future-data guard, funding, partial maintenance
+IOC, fee, cash và warm/cold. Exit A200B gồm cả hai feedback, amend hủy
+trước/sau touch, policy giữ lệnh cha/con, COR-12 10/6/0, cash thực sẵn
+có trước/sau TP để admit amendment, receipt trễ và warm/cold.
+Kiểm profile active derivative BAR1M từ chối trước callback. Ghép
+mark/FX mid-minute, active liquidation vào agenda BAR1M cần authority,
+executable quote/capacity và capability riêng. Ghi debt với owner,
+route, assertion, log và điều kiện mở lại trong báo cáo OMA.
+
+Native offline một worker, 300 giây, 2 GiB RSS, 224 MiB tăng thêm,
+24 MiB bằng chứng. Giữ cache target đang dùng, wheel, log và hash.
+Source offline một worker, tối đa 180 giây/lượt, 768 MiB RSS và
+64 MiB scratch. Installed dùng đúng native ELF, core direct/rebuilt
+riêng từng site, 150 giây mỗi vai trò, 768 MiB RSS, 128 MiB scratch,
+24 MiB bằng chứng đóng gói/installed. Dự phòng mỗi lượt 5 GiB và
+10.000 inode. Inventory theo lane A200 gồm scratch tmp/cache, native
+source site và cache môi trường, installed site/cache và sdist
+sandbox khi đóng gói. Trước dọn kiểm PID/FD và rehash giữ source,
+fixture, wheel/sdist, XML/log và receipt lỗi. CI/release giữ gate riêng.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide §10.9](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#109-v12--independent-resolution-axes-not-a-universal-minute-loop) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Đóng gói core offline dùng worker riêng tối đa 120 giây,
+1 GiB RSS, 192 MiB tăng thêm gồm đầu ra. Inventory chỉ gồm
+backend wheel giải nén, temp/cache, build tree và sdist sandbox
+của lane A200. Giữ direct/rebuilt wheel, sdist và raw logs.
+Roster installed thêm các ca point/composition, joint native risk
+và các ca chịu ảnh hưởng từ checkpoint A198, RI/APF và recorded V6.
+
+##### Exit source A200/A200B · Mark/FX và lịch ghép BAR1M
+
+Native Rust đạt 1.066 ca, 12 ca ignored theo cấu hình crate.
+Source trên ELF mới đạt 559/559, gồm 19 ca point-source, 23 ca
+composition và 5 ca joint funding/risk. Hai lượt smoke 19/19 và
+42/42. Cùng một ledger, point mark 81 và FX 2 khả dụng ở các mốc
+riêng, funding −2, IOC khớp 4 lot ở 82, phí 2, còn 6 lot và cash
+124. Stale mark/FX làm risk report unavailable. Restore sau fill
+trước receipt giữ đúng prefix và không tạo fill lần hai.
+BAR1M mô hình OHLC kiểm cả sequential và sealed, 10/6/0, quyền
+policy, priority cùng tick, reserve cash trước/sau TP và restore
+khi amend hoặc feedback còn chờ. Native audit giữ revision từng fill.
+Cleanup native/source/smoke thu quan sát 98.119.680 byte, 66 inode.
+Cổng kế tiếp là đóng gói và kiểm installed đủ hai core role.
+[Biên nhận A200 source](../docs/upgrades/oma/convergence-a200-point-risk-composition-source.json)

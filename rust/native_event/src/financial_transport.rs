@@ -100,6 +100,7 @@ const CAPABILITIES: &[&str] = &[
     "modeled_bar_path_suffix_v1",
     MODELED_BAR_LIFECYCLE,
     MODELED_BAR_PROTECTION,
+    MODELED_BAR_LIFECYCLE_PROTECTION,
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",
@@ -147,6 +148,7 @@ pub(crate) const MODELED_TERMINAL_HANDOFF: &str = "financial_imported_modeled_te
 pub(crate) const MODELED_WORKING_HANDOFF: &str = "financial_imported_modeled_working_orders_v1";
 const MODELED_BAR_PROTECTION: &str = "modeled_bar_path_protection_v1";
 const MODELED_BAR_LIFECYCLE: &str = "modeled_bar_path_lifecycle_v1";
+const MODELED_BAR_LIFECYCLE_PROTECTION: &str = "modeled_bar_path_lifecycle_protection_v1";
 
 // Older cores may supply raw components. Inspect their established fields
 // so deciding whether a typed envelope is required needs no new SDK helper.
@@ -253,6 +255,7 @@ pub(crate) fn component<'py>(
     let mut modeled_working = false;
     let mut modeled_protection = false;
     let mut modeled_lifecycle = false;
+    let mut modeled_lifecycle_protection = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -267,6 +270,7 @@ pub(crate) fn component<'py>(
         modeled_working |= cap == MODELED_WORKING_HANDOFF;
         modeled_protection |= cap == MODELED_BAR_PROTECTION;
         modeled_lifecycle |= cap == MODELED_BAR_LIFECYCLE;
+        modeled_lifecycle_protection |= cap == MODELED_BAR_LIFECYCLE_PROTECTION;
     }
     if modeled_handoff && !modeled_receipts {
         return Err(error(
@@ -288,6 +292,11 @@ pub(crate) fn component<'py>(
     if protection && !modeled_protection {
         return Err(error(
             "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_protection_v1",
+        ));
+    }
+    if lifecycle && protection && !modeled_lifecycle_protection {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_lifecycle_protection_v1",
         ));
     }
     Ok((

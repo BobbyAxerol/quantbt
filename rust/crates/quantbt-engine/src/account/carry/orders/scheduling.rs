@@ -173,17 +173,22 @@ impl CarrySessionV1 {
                 }
                 for state in order.algorithms.values() {
                     let spec = state.spec();
+                    let order_ids = spec.template.order_id
+                        ..=spec.template.order_id + spec.maximum_actions as u64;
                     if (spec.command_id_base..=spec.command_id_base + spec.maximum_actions as u64)
                         .contains(&command.command_id)
                         || matches!(&command.kind, OrderCommandKindV1::Place(place)
-                            if (spec.template.order_id..=spec.template.order_id + spec.maximum_actions as u64).contains(&place.order_id))
+                            if order_ids.contains(&place.order_id))
+                        || self.modeled_path_lifecycle_enabled()
+                            && matches!(&command.kind, OrderCommandKindV1::Cancel { order_id }
+                                if order_ids.contains(order_id))
                     {
                         return Err(FinancialErrorV1::InvalidInput(
                             "external command overlaps algorithm namespace",
                         ));
                     }
                     if matches!(&command.kind, OrderCommandKindV1::Amend { order_id, .. }
-                        if (spec.template.order_id..=spec.template.order_id + spec.maximum_actions as u64).contains(order_id))
+                        if order_ids.contains(order_id))
                     {
                         return Err(FinancialErrorV1::InvalidInput(
                             "external algorithm child amendment unsupported; policy owns revisions",

@@ -13,8 +13,9 @@ from ..contracts.minute_resolution import resolve_minute_data
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
-    LiquidityExecutionProfile, ModeledBarPathEventV1, ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
+    LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionProfile, ModeledBarPathEventV1,
+    ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
@@ -134,8 +135,6 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            and orders.package_bundle is None and orders.business_response_plan is None,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
     protection = orders.algorithm_bundle is not None
-    _check(lifecycle_policy is None or not protection, "UNSUPPORTED_MODELED_BAR_PATH_LIFECYCLE",
-           "financial.order_bundle.algorithm_bundle", "native limit lifecycle requires ordinary orders without protection")
     _check(not protection or suffix, "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", "financial.order_bundle.algorithm_bundle",
            "native protection requires equal_thirds_v1 on an explicit modeled path")
     available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
@@ -246,6 +245,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                                   modeled_lifecycle_policy=lifecycle_policy)
             if protection:
                 provenance["native_protection"] = MODELED_BAR_PATH_PROTECTION_CAPABILITY
+                if lifecycle_policy is not None:
+                    provenance["native_lifecycle_protection"] = MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY
     elif explicit_interval is not None:
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")

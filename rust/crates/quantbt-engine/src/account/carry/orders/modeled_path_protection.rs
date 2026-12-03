@@ -179,9 +179,12 @@ impl CarrySessionV1 {
                             || (hit.cursor == *at
                                 && match action {
                                     Plain(ModeledBarPathSuffixStepV1::Admit { .. }) => true,
-                                    Plain(ModeledBarPathSuffixStepV1::Touch {
-                                        order_id, ..
-                                    }) => self.order_snapshot(*order_id).is_ok_and(|(_, plain)| {
+                                    Plain(
+                                        ModeledBarPathSuffixStepV1::Touch { order_id, .. }
+                                        | ModeledBarPathSuffixStepV1::RevisionTouch {
+                                            order_id, ..
+                                        },
+                                    ) => self.order_snapshot(*order_id).is_ok_and(|(_, plain)| {
                                         (item.sequence, id) < (plain.sequence, *order_id)
                                     }),
                                     _ => false,

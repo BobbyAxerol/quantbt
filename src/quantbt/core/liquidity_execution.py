@@ -19,12 +19,14 @@ __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
     "ModeledBarPathLifecycleProfileV1", "LiquidityExecutionEvent", "ModeledBarPathEventV1",
     "LiquidityExecutionBundle", "MODELED_BAR_PATH_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_LIFECYCLE_CAPABILITY",
+    "MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY",
 ]
 
 MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
 MODELED_BAR_PATH_SUFFIX_CAPABILITY = "modeled_bar_path_suffix_v1"
 MODELED_BAR_PATH_PROTECTION_CAPABILITY = "modeled_bar_path_protection_v1"
 MODELED_BAR_PATH_LIFECYCLE_CAPABILITY = "modeled_bar_path_lifecycle_v1"
+MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY = "modeled_bar_path_lifecycle_protection_v1"
 _MODELED_PATH_FIDELITIES = (
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
 )

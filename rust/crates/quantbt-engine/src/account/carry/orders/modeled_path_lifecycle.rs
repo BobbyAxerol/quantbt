@@ -241,6 +241,14 @@ impl CarrySessionV1 {
                         step: ModeledBarPathSuffixStepV1::Admit { arrival_event: admitted },
                         failed: false,
                     }
+                    | OrderActionV1::ModeledBarProtectionVisitV1 {
+                        symbol: admitted_symbol,
+                        action: ModeledBarProtectionActionV1::Plain(
+                            ModeledBarPathSuffixStepV1::Admit { arrival_event: admitted },
+                        ),
+                        failed: false,
+                        ..
+                    }
                 ) if admitted_symbol == symbol && admitted == arrival_event)
                 || serial(admit.event_id).is_none_or(|admitted| admitted >= touch_serial)
             {

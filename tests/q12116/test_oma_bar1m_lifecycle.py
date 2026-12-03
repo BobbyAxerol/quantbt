@@ -271,8 +271,15 @@ def test_lifecycle_native_requires_typed_capability_and_explicit_feedback():
 def test_lifecycle_and_protection_combination_requires_a_separate_capability():
     from tests.q12116.test_oma_bar1m_suffix_protection import protection_request
 
-    with pytest.raises(ValueError, match="UNSUPPORTED_MODELED_BAR_PATH_LIFECYCLE"):
-        prepare_bar1m_close(protection_request(), lifecycle_market(), feedback_policy="SEQUENTIAL_FEEDBACK")
+    prepared = prepare_bar1m_close(protection_request(), lifecycle_market(), feedback_policy="SEQUENTIAL_FEEDBACK")
+    handshake = prepared.request.handshake
+    combined = "modeled_bar_path_lifecycle_protection_v1"
+    assert combined in handshake.required_capabilities
+    assert dict(prepared.provenance)["native_lifecycle_protection"] == combined
+    capabilities = tuple(item for item in handshake.required_capabilities if item != combined)
+    with pytest.raises(ValueError, match="MISSING_REQUIRED_CAPABILITY.*modeled_bar_path_lifecycle_protection_v1"):
+        FinancialExecutionRequestV1(financial=prepared.request.financial,
+            handshake=replace(handshake, required_capabilities=capabilities))
 
 
 def test_legacy_suffix_checkpoint_does_not_restore_under_lifecycle_plan():

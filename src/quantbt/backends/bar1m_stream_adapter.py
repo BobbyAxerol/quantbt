@@ -11,9 +11,9 @@ from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
-    MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle, ModeledBarPathLifecycleProfileV1,
-    ModeledBarPathSuffixProfileV1,
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
+    MODELED_BAR_PATH_PROTECTION_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
+    ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..optimization.work_capture import _safe_note
@@ -118,10 +118,17 @@ def _validate_plan(prepared):
             or orders.liquidity_bundle.profile.fidelity != expected_fidelity):
         raise ValueError("BAR1M continuation plan identity mismatch")
     protection = provenance.get("native_protection")
+    combined = provenance.get("native_lifecycle_protection")
+    expected_combined = (MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY
+                         if protection is not None and lifecycle_policy is not None else None)
+    capabilities = prepared.request.handshake.required_capabilities
+    if combined != expected_combined or (combined is not None and combined not in capabilities):
+        raise ValueError("BAR1M continuation lifecycle protection policy mismatch")
     if orders.algorithm_bundle is not None or protection is not None:
-        if (expected_fidelity != MODELED_BAR_PATH_SUFFIX_CAPABILITY or orders.algorithm_bundle is None
+        if (expected_fidelity not in (MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY)
+                or orders.algorithm_bundle is None
                 or protection != MODELED_BAR_PATH_PROTECTION_CAPABILITY
-                or protection not in prepared.request.handshake.required_capabilities):
+                or protection not in capabilities):
             raise ValueError("BAR1M continuation protection policy mismatch")
     if arrival_policy is not None:
         profile = orders.liquidity_bundle.profile

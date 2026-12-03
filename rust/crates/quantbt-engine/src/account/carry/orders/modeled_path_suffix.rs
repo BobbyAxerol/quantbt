@@ -202,9 +202,26 @@ impl CarrySessionV1 {
                 .keys()
                 .filter(|id| !command_ids.contains(id))
                 .count();
-            let reserved = spec.maximum_actions.saturating_add(requested);
-            if public_orders.saturating_add(reserved) > order.profile.maximum_orders
-                || public_commands.saturating_add(reserved)
+            let new_orders = if self.modeled_path_lifecycle_enabled() {
+                commands
+                    .iter()
+                    .filter(|row| requested_ids.contains(&row.command_id))
+                    .filter_map(|row| match &row.kind {
+                        OrderCommandKindV1::Place(place) => Some(place.order_id),
+                        _ => None,
+                    })
+                    .collect::<BTreeSet<_>>()
+                    .len()
+            } else {
+                requested
+            };
+            if public_orders
+                .saturating_add(spec.maximum_actions)
+                .saturating_add(new_orders)
+                > order.profile.maximum_orders
+                || public_commands
+                    .saturating_add(spec.maximum_actions)
+                    .saturating_add(requested)
                     > order
                         .profile
                         .maximum_orders
@@ -711,17 +728,32 @@ impl CarrySessionV1 {
         let mut pending = std::collections::BTreeSet::new();
         let mut revision_touches = BTreeSet::new();
         for row in self.economic.values() {
-            if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
-                symbol,
-                step:
-                    step @ ModeledBarPathSuffixStepV1::RevisionTouch {
-                        order_id,
-                        revision_id,
-                        arrival_event,
-                        ..
-                    },
-                ..
-            }) = &row.action
+            if let CarryActionV1::Order(
+                OrderActionV1::ModeledBarPathSuffixStepV1 {
+                    symbol,
+                    step:
+                        step @ ModeledBarPathSuffixStepV1::RevisionTouch {
+                            order_id,
+                            revision_id,
+                            arrival_event,
+                            ..
+                        },
+                    ..
+                }
+                | OrderActionV1::ModeledBarProtectionVisitV1 {
+                    symbol,
+                    action:
+                        ModeledBarProtectionActionV1::Plain(
+                            step @ ModeledBarPathSuffixStepV1::RevisionTouch {
+                                order_id,
+                                revision_id,
+                                arrival_event,
+                                ..
+                            },
+                        ),
+                    ..
+                },
+            ) = &row.action
             {
                 self.validate_lifecycle_touch_candidate(row, *symbol, step)?;
                 let source = self.modeled_suffix_source(row, *symbol)?;

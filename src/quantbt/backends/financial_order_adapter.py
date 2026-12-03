@@ -89,11 +89,19 @@ class FinancialOrderContext:
 
 
 def _feedback_execution(request, module, strategy, callback, component, command_validator, work,
-                        information_view=None, feedback_policy=None):
-    factory = getattr(module, "NativeFeedbackSessionCore", None)
-    if factory is None or not hasattr(factory, "from_financial_request"):
-        raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
-    require_feedback_delivery(factory, feedback_policy)
+                        information_view=None, feedback_policy=None, *, static_stream=False):
+    if static_stream:
+        from .financial_stream_adapter import NativeFinancialStreamSessionV2
+
+        construct = NativeFinancialStreamSessionV2
+    else:
+        factory = getattr(module, "NativeFeedbackSessionCore", None)
+        if factory is None or not hasattr(factory, "from_financial_request"):
+            raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
+        require_feedback_delivery(factory, feedback_policy)
+        construct = factory.from_financial_request
+        if feedback_policy is not None:
+            construct = functools.partial(construct, feedback_policy=feedback_policy)
     result_attempted, last_result = False, None
     def call(name, delegate, *args):
         nonlocal result_attempted, last_result
@@ -103,13 +111,15 @@ def _feedback_execution(request, module, strategy, callback, component, command_
         if name == "result":
             last_result = value
         return value
-    construct = factory.from_financial_request
-    if feedback_policy is not None:
-        construct = functools.partial(construct, feedback_policy=feedback_policy)
-    owner = call("construct", construct, request)
+    session = call("construct", construct, request)
+    owner = session._open() if static_stream else session
     calls, original = 0, None
     try:
         while (observation := call("advance", owner.advance_orders)) is not None:
+            if static_stream:
+                # Resolve stream frontiers without scheduling any user work.
+                call("submit", owner.submit_orders, ())
+                continue
             information = None if information_view is None else information_view.bind_client(
                 received_at_ns=observation.received_at, decision_id=observation.decision_id,
                 event_id=observation.event_id)
@@ -130,6 +140,11 @@ def _feedback_execution(request, module, strategy, callback, component, command_
                 raise
             calls += 1
             call("submit", owner.submit_orders, commands)
+        if static_stream:
+            if work is None:
+                owner.finalize_financial_stream_v2()
+            else:
+                work.call("result", owner.finalize_financial_stream_v2)
         native = call("result", owner.financial_result)
         if work is not None:
             work.result(native)
@@ -149,7 +164,7 @@ def _feedback_execution(request, module, strategy, callback, component, command_
         raise
     finally:
         try:
-            call("close", owner.close)
+            call("close", session.close)
         except BaseException as error:
             if work is not None:
                 work.cleanup_failed(error)
@@ -212,11 +227,20 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     from ..core.financial_execution_binding import prepare_financial_binding
     binding = prepare_financial_binding(request)
     calls = 0
+    from ..optimization.financial_work_capture import financial_execution_work
+
     if input_mode == "orders":
-        native = run_financial_replay(request)
+        committed_risk = (type(request) is FinancialExecutionRequestV1
+                          and "financial_stream_committed_risk_report_v1" in request.handshake.required_capabilities)
+        if committed_risk:
+            module = native_financial_module(request)
+            with financial_execution_work(request, module, "static") as work:
+                native, calls = _feedback_execution(request, module, strategy, callback, component,
+                    command_validator, work, static_stream=True)
+        else:
+            native = run_financial_replay(request)
     else:
         module = native_financial_module(request)
-        from ..optimization.financial_work_capture import financial_execution_work
         with financial_execution_work(request, module, "feedback") as work:
             native, calls = _feedback_execution(request, module, strategy, callback,
                 component, command_validator, work,

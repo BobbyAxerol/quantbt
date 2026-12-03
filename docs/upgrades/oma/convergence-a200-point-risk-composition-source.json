@@ -1,0 +1,144 @@
+{
+  "base_commit_tree": [
+    "12d6c08cd24d2944be4e22481a07a66c774ffbb1",
+    "fd8ac7eed6e368f7b1e1d43823c6488d67c8d408"
+  ],
+  "cleanup": {
+    "attempt-200": {
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pids": 174,
+      "pinned_files": 9,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-200-smoke": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32702464,
+      "observed_free_inodes": 21,
+      "pids": 174,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-200-smoke-composition": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32702464,
+      "observed_free_inodes": 21,
+      "pids": 173,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-200-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32702464,
+      "observed_free_inodes": 21,
+      "pids": 173,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "elf_sha256": "1aa7c3f86dc91d4d8f2c9920dc36653605cdefa9baf00fb94bd9c0af3aa1f6b1",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/cleanup.json": "84ef4f487e0cfc60a9b4891a916c8073cc04eb152363f57e7da2c07bcfdeb694",
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/entry.json": "e7976afa0632b4721311bfc3502baea481743397a167af5694f68e6305c53081",
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/install.log": "223dfd14a406e2e6d48b0678698f433b9d33d23fb245d102ce9855c1ac5929dc",
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/pytest.log": "b14db4b844da16ce7207ff416dadcaa0a3ae29899d0ff2b4962e86f3c7bba7c5",
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/pytest.time": "9329b3a2a18c83c43c3429714de093884f7de99a0f664dcdc2befc69cf16d10b",
+    ".maturin/convergence-acceptance/attempt-200-smoke-composition/pytest.xml": "a693944a32bf810ea6904d11cecf63a62c408deeb5f91362ab97889b798d4b83",
+    ".maturin/convergence-acceptance/attempt-200-smoke/cleanup.json": "e77d60ff4d823f3e8319ed2932fc38cc14c595541fea2f50a59c3e7ac9896871",
+    ".maturin/convergence-acceptance/attempt-200-smoke/entry.json": "4923fc9e2dae92d15bfa47d9d6aeba9f14d7cda1aa11ebc3f6aa918bba452ef1",
+    ".maturin/convergence-acceptance/attempt-200-smoke/install.log": "f0dc52636bd1232dbaaa9fba43f7077df7a68a7442a7cb754b87c8695d074637",
+    ".maturin/convergence-acceptance/attempt-200-smoke/pytest.log": "9b5e4804799e0d2d524ea13e2fca5afab018dd531d23e1d57a6c7d9c85c6a83e",
+    ".maturin/convergence-acceptance/attempt-200-smoke/pytest.time": "f5da85db94b1b823b36ee66e96592c0c5f1f02e5525f854e107f570fd8d4af3b",
+    ".maturin/convergence-acceptance/attempt-200-smoke/pytest.xml": "812a40fca9533ac9bc6bdbbabbd7b47e2830e4fca25a341fadd9599c78b2d7e2",
+    ".maturin/convergence-acceptance/attempt-200-source/cleanup.json": "84ef4f487e0cfc60a9b4891a916c8073cc04eb152363f57e7da2c07bcfdeb694",
+    ".maturin/convergence-acceptance/attempt-200-source/entry.json": "87395814b30f37fdb586b1d6536efe2787fe95806e5c42a0120b55b103ac8249",
+    ".maturin/convergence-acceptance/attempt-200-source/install.log": "2d427d85b585e272f7847ca0edba2dd8f0a9cf04219acf18316107b7d4cf37f7",
+    ".maturin/convergence-acceptance/attempt-200-source/pytest.log": "7724ed0e7be804e64e4d1f8c96dd67e49ff25695a3f07bbd67e30a7b53d1a860",
+    ".maturin/convergence-acceptance/attempt-200-source/pytest.time": "bad28de9791aa9a6e30f5d85726ae7056af9c1c981ce8892d1f0e01b189c0dcd",
+    ".maturin/convergence-acceptance/attempt-200-source/pytest.xml": "88072f63ffd2ed8d11dc111cc64f7386d2378f18204036dcda8b427ff1abfc90",
+    ".maturin/convergence-acceptance/attempt-200/cleanup.json": "53154fefbe1f9c12c862fdc1df633d165dbe68961bdd38b9e70d5617108b29c0",
+    ".maturin/convergence-acceptance/attempt-200/entry.json": "5981267aebfb7e2f7d27e744f82a9bfcaca94fcbbc2a1217ed0c37f5397534b7",
+    ".maturin/convergence-acceptance/attempt-200/native.json": "53300f152698744740f2870e78f23769987eebf5ccef330e717ef5f12e0bb85e",
+    ".maturin/convergence-acceptance/attempt-200/native.log": "14882e68591e21c89b5f1bbfc104d493167ab4c082d0acf6735706975b7c00ce",
+    ".maturin/convergence-acceptance/attempt-200/native.time": "5e3e0552e32abc366521a477a96427ee01af7ba4bcda4b2e0059d13295aaad17",
+    ".maturin/convergence-acceptance/attempt-200/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "3088ae8cf35aaf4aefb3451df2f18d539045563a091c808816efd61ebe36ade9",
+    ".maturin/convergence-acceptance/attempt-200/rust-engine.json": "b554396773cf9003ea0b3920f6f5e38e2214029e9301b94f51c49b39ad5b362f",
+    ".maturin/convergence-acceptance/attempt-200/rust-engine.log": "338c0f7444bd80ed51999ca4ea4a7ffa29d3cf1ae3d54a397f7352b6187a82e1",
+    ".maturin/convergence-acceptance/attempt-200/rust-engine.time": "d3c018127f2ae2ebf28bc8b7952de1a57acef7785591e93656817a8e1e5299c4",
+    ".maturin/convergence-acceptance/attempt-200/wheel.json": "e7fb214134ecf729229c60900d0c8b1612a4f7a2d7faabbeacc3c7094281d3bc"
+  },
+  "installed": "PENDING",
+  "native_sha256": "3088ae8cf35aaf4aefb3451df2f18d539045563a091c808816efd61ebe36ade9",
+  "out_of_scope": [
+    "active derivative BAR1M maintenance",
+    "paper or recorded venue source authority",
+    "hosted CI or release"
+  ],
+  "rust_cases": {
+    "failed": 0,
+    "ignored": 12,
+    "passed": 1066
+  },
+  "scopes": [
+    "STATIC_MODELED_LINEAR_ISOLATED_POINT_RISK",
+    "MODELED_CASH_SPOT_BAR1M_LIFECYCLE_PROTECTION"
+  ],
+  "smoke_cases": {
+    "attempt-200-smoke": 42,
+    "attempt-200-smoke-composition": 19
+  },
+  "source_cases": 559,
+  "status": "PASS_SCOPED",
+  "tested_overlay_sha256": {
+    "docs/ohlcv_execution.md": "926213560acb23cb11929c8ebf9c43d08445b791e7c9824f3b128a1bd61a2e81",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_execution.rs": "7f5adbd52362c80bb386bb319ee122495b82cbd05a2f3d4e1eb0cc27d285a8aa",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_lifecycle.rs": "041cc4445c00d382831ba37b78d91df77a5c717e8e9e01d081f1dab16649006e",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs": "b99b6c7a6b50d66c875a4a9e2a6af038116ffdc918db281e143d760e81fa8334",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs": "2656f162ef1e05a7dcbd9a52144d99de861eca29afa91b72753069c9527bc4a1",
+    "rust/crates/quantbt-engine/src/account/carry/orders/scheduling.rs": "3a0b326416f6077b32b924037d962e891efdbaa158923cf11f4364c50481f848",
+    "rust/native_event/src/financial_transport.rs": "c2c7366ee2fd244b2c1e72d3a8a5e9468d4df2e1e21d8a54ce6afebc61be250b",
+    "src/quantbt/backends/bar1m_stream_adapter.py": "f84e69db41f8e6e404fbc9bddc04e7dae15758af5b5b94004821d7d3755e4c1a",
+    "src/quantbt/backends/financial_order_adapter.py": "8e2307a4c59adafcc35fd7cc3c6587f2a58c5025df32ef6b4022277d8e2e34b9",
+    "src/quantbt/contracts/point_risk.py": "695c11b557fda7344ea2a4a2025e570a55cd8e46939b7c02978b2f37572f3ce1",
+    "src/quantbt/core/financial_transport.py": "ecfba5c53c6dbe8b97edbc61e0cebb27e548b1435a39d0552d687ffda5b536a5",
+    "src/quantbt/core/liquidity_execution.py": "20d741072f2f47cf031631876ed7249871be2c0b08c814e38ba810a436ccf711",
+    "src/quantbt/core/order_contingent.py": "f5ebc7a95ec6d170143d38a2aefdbfbb96f1439203e47a9ca7a3de3ba690195a",
+    "src/quantbt/endpoint.py": "c080c6e90a041629051db4432024122f27fd63018596d6c13a8a21c6a7c793c4",
+    "src/quantbt/planning/bar1m.py": "ed50a009ebbc5ff2fb7bfaca6685161da83bca4c17da31b0fb64c83dde63f1e5",
+    "src/quantbt/planning/models.py": "614cb1de5e040b1e1f0c9aa0bc6b0766882b13f98fede0b846f2997b6cc0a391",
+    "src/quantbt/planning/point_risk.py": "9a7aa36322622c30b1c0ee0d739228d035ac9b0327f430df5dcaf02c71bc8190",
+    "tests/q12116/test_oma_bar1m_lifecycle.py": "f7c50983419903dbd2ff9c5b4c85dd75b77fde8b7f7e1e99ac5984038609d397",
+    "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+    "tests/q12116/test_oma_qualified_point_risk.py": "c57bf4ac3ead0e5059fb8711b947f03c3997c217f6f20b12a2e47018b55736ff",
+    "upgrade/implement.md": "17447ae3688f898ce242ab67c8f3eab3ba5287131be7384874936b48640ed685"
+  }
+}
