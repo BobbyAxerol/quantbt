@@ -80925,3 +80925,16 @@ fixture và loại kiểm đã ghi. Dùng bảng so để chọn ca chạy
 lại trên ứng viên, không suy ra trạng thái cho 926 ID còn
 lại. Ledger nằm trong lane
 `gate-e-0e71b81/focused-junit-vs-core-baseline.json`.
+
+Visual calendar đạt **9/9** với fixture tổng hợp đi qua
+reader xác minh hash. Tám mutation chạm đúng guard schema.
+Vai trò không hỗ trợ giữ field gốc và trạng thái
+`UNAVAILABLE`. Ca visual trên account/calendar/WFO gốc và
+bốn ca cold repack V1/V2 vẫn cần artifact đã niêm phong.
+Cleanup lượt tổng hợp thu 466.944 byte và 97 inode.
+
+Bốn selector Night Report đạt **4/4** trên root tạm.
+Rerun giữ phép đếm PASS/FAIL, nhận diện trùng, subtest và hai
+đường dẫn receipt tương đối. Ca đọc đủ 15 hàng tiếp tục dùng
+kho lưu gốc. Cleanup thu 192.512 byte và 47 inode, giữ log,
+JUnit và hash fixture của hai lượt.
