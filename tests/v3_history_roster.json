@@ -645,6 +645,16 @@
       ],
       "sha256": "c8e4bcc21834b5dfa049e29d7b8df184980baa426c166a6e8c82537da5007808"
     },
+    "tests/native_event/test_parent_activation_projection.py": {
+      "group": "native_event",
+      "nodes": [
+        "test_replacement_child_activation_reports_resolved_parent[late-reactive-event_lifecycle_v3_next_open]",
+        "test_replacement_child_activation_reports_resolved_parent[late-static-event_lifecycle_v3_next_open]",
+        "test_replacement_child_activation_reports_resolved_parent[waiting-reactive-event_lifecycle_v3_next_open]",
+        "test_replacement_child_activation_reports_resolved_parent[waiting-static-event_lifecycle_v3_next_open]"
+      ],
+      "sha256": "0e78624286f0f02e3e60777ff8868630d6334e2b73e617844cb294d7e7aecdd2"
+    },
     "tests/native_event/test_parent_outcomes.py": {
       "group": "native_event",
       "nodes": [
@@ -712,6 +722,16 @@
         "test_parent_revision_and_cycle_boundaries[waiting_alias-static-event_lifecycle_v3_next_open]"
       ],
       "sha256": "c2632599a341f03109e9bf294ba7ed12ac797bc3ce47a8a211bdb3106e334698"
+    },
+    "tests/native_event/test_phase54a5_differential_corpus.py": {
+      "group": "native_event",
+      "nodes": [
+        "test_full_session_differential_corpus_locks_python_adapter_typed_and_prepared[ioc_gtd_cancel_and_reduce_only_rejection]",
+        "test_full_session_differential_corpus_locks_python_adapter_typed_and_prepared[multisymbol_parent_oco_funding]",
+        "test_typed_profiles_are_one_pass_and_do_not_force_audit_replay[ioc_gtd_cancel_and_reduce_only_rejection]",
+        "test_typed_profiles_are_one_pass_and_do_not_force_audit_replay[multisymbol_parent_oco_funding]"
+      ],
+      "sha256": "72eccc955abd2ea857497ab04e948cb0cd1bc271692a654526e35c87d3cfc989"
     },
     "tests/native_event/test_reduce_only_margin_release.py": {
       "group": "native_event",
@@ -864,6 +884,6 @@
       "sha256": "c228e8e9b2a40baa8187a8b090d2ce22167fcf178eda926b3c103b6fc89b574f"
     }
   },
-  "historical_count": 689,
+  "historical_count": 697,
   "schema": "quantbt.test-v3-history.v1"
 }

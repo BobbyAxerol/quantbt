@@ -80560,3 +80560,60 @@ và điều kiện đóng. B8 ghi ngân sách, cleanup, cách chờ CI,
 điều kiện đổi phạm vi và cổng release riêng.
 [Gói B8 và nguyên văn duyệt](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b8--gói-duyệt-một-lần-cho-gate-e-và-phần-ri-chờ-ci) ·
 [Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+###### Gate E B8 · Chẩn đoán test hiện hành trên 05f4128
+
+Bobby duyệt B8 và bật Goal `q121-ri-oma-gate-e-ci-ri-closeout`.
+Pin `05f4128c599c1d0d8ddbcb32c6a951147c1e0713`, tree
+`730067fa506a896228fc58f7f505c96d46a14abe`, đã lên ref hội
+tụ. Sáu job xác minh checkout đúng pin. Native qua bước Rust
+ở cả ba bản Python. CPython 3.13 dừng ở tám ID còn yêu cầu
+V3 chạy thành công. Log exact SHA-256
+`bd197e25191ff6b2d165ebd0c49782afcd7ec53589062646130d4b7408005b17`.
+Core cùng pin tiếp tục chạy. Core CPython 3.11 của `93840a6`
+báo 100/207 shard lỗi. Raw log SHA-256
+`9018d0d09e2ef155ee2c04c4d98e93dd05e4e1a425a06b7215997cfa48816330`.
+Diff từ pin cũ giữ source Python và workflow giống pin B8,
+nên dùng log để chọn ca tái hiện trước khi sửa.
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47112956972) ·
+[Core B8](https://github.com/BobbyAxerol/quantbt/actions/runs/47112948357) ·
+[Core chẩn đoán](https://github.com/BobbyAxerol/quantbt/actions/runs/47103642915/job/144243607404)
+
+Các mốc ba nhánh vẫn Q121 `95d4679`, RI `3000958`, OMA
+`26aaa56`. Q121/OMA xử lý roster retirement và fixture Native
+theo A153. RI/APF xử lý đường đọc outcome của WFO, cùng hợp
+đồng vận chuyển Q121/OMA ở guard market input. Core CI xử lý
+fixture cô lập và lỗi import order dựa trên log. Hồ sơ nghiên
+cứu và các ca archive cần exact artifact được đối chiếu theo
+từng ID trước khi quyết định cách chạy. Giữ oracle, kiểm thiếu
+quyền và quy tắc ledger của scope hiện hành.
+[Roster A153](../docs/upgrades/convergence-a153-v3-roster.json) ·
+[B8](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#b8--gói-duyệt-một-lần-cho-gate-e-và-phần-ri-chờ-ci)
+
+Budget cho mỗi lượt kiểm hẹp offline là một runtime worker,
+240 giây, 1 GiB RSS và tối đa 128 MiB tăng, giữ sàn 5 GiB và
+10.000 inode. Ghi exact selectors, input hash và scratch trước
+khi chạy. Inventory chỉ gồm cache/tmp/site mới dưới lane B8
+được xác minh ignored và inactive. Giữ log lỗi, archive và
+artifact sealed. Exit theo từng nguyên nhân gồm trước/sau,
+cleanup, commit và rà delta trước dispatch successor.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+Native 47112956972 đã terminal. Cả ba job cùng đạt 1.030
+ca Python và lỗi đúng tám ID V3 trong `Current Native Event
+suite`. Archive đầy đủ SHA-256
+`83806f41fe124265a8bb352249be83efeb81ac7f6aed9540a9ba32f3334d7218`.
+Đã ghim tám ID đó vào roster lịch sử, giữ lời gọi và oracle
+V3, đồng thời thêm bốn đối chứng next-close cho corpus parity
+giữa Python, Rust adapter, typed và prepared. Parent activation
+giữ bốn ca next-close hiện hành. Scope độc lập với lựa chọn
+Open/Close gồm parent ID, revision target và parity tài khoản.
+
+Local CPython 3.12 đạt **9/9** ca hiện hành trên source hiện
+tại và ELF A206, gồm một ca IR/portfolio có sẵn. Tám ID lịch
+sử đạt **8/8** trên đúng cặp wheel A090. JUnit, hash input và
+log nằm trong lane `gate-e-05f4128`. Cleanup site A090 rà
+191 PID, thu 43.655.168 byte và 908 inode, kiểm lại hash.
+Giữ site A206 đang dùng cho hồi quy Core. Lượt Core kiểm
+thử gộp dừng ở 105 giây trước JUnit, giữ nguyên log và exit
+124. Phần đó tiếp tục theo shard hẹp và giữ các lỗi quan sát.
