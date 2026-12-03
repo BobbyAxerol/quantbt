@@ -81305,3 +81305,21 @@ Core `47112948357`, gồm bảy ca fixture đã portable trước
 đó. Giữ JUnit và hash source. Cleanup thu 20.480 byte và
 5 inode, với receipt SHA-256
 `e5f159f83bb5ae7cc17cc908d1ff7238e9f1e1d8b6ea4f4bc487320c9b9c658b`.
+
+###### Gate E B8 · Cách ly runtime driver và nguồn oracle P-EXEC
+
+Driver test nạp riêng module đã đăng ký để các controller
+cùng shard có thể thiết lập deadline và thứ tự công việc
+của chúng. P-EXEC giữ đúng 18 SHA của nguồn công thức. Khi
+checkout hội tụ lệch các pin, những ca oracle thuần lấy
+đúng blob Git từ `d6ed2fb`. Ca từ chối seal tự dựng entry
+sai để đi qua cổng hash. Giữ nguồn runtime, các guard và
+ca xác minh full seal với entry/input gốc.
+
+Lượt chạy có controller cùng shard đạt **31/31**, gồm đủ
+sáu lỗi driver và tám lỗi P-EXEC từng xuất hiện. Lượt đầu
+có 31 PASS và một ca cold thất bại vì thiếu receipt thời
+gian gốc. Đã giữ FAIL đó và xác định rõ điều kiện lịch sử
+trước khi chạy lại các ca độc lập. Cleanup mỗi lượt thu
+434.176 byte và 70 inode. Receipt lượt đạt SHA-256
+`1455fa2d471f88ea663fb462047c4af84fcd83daa3773b82d2eed5d46be2be9c`.

@@ -1,7 +1,16 @@
 """Negative finite-grant admissions; no runtime/financial imports."""
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
 import pytest
 
-from tools.q121_runtime import runtime_driver as d
+
+source = Path(__file__).resolve().parents[2] / "tools/q121_runtime/runtime_driver.py"
+# Successor controllers in the same shard configure the shared driver at import.
+spec = spec_from_file_location("tools.q121_runtime._driver_contract_test", source)
+assert spec is not None and spec.loader is not None
+d = module_from_spec(spec)
+spec.loader.exec_module(d)
 
 
 def test_first_gate_is_collect():

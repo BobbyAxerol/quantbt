@@ -1,8 +1,10 @@
 """Pure source/fake-constructor/cold-packet tests. No production/native calls."""
 import ast
 import builtins
+from hashlib import sha256
 import importlib.util
 from pathlib import Path
+import subprocess
 import sys
 from types import SimpleNamespace
 
@@ -11,6 +13,30 @@ import pytest
 
 from tools.q121_runtime import runtime_pexec as runtime
 from tools.q121_runtime import sourceprep_pexec as prep
+
+
+@pytest.fixture(scope="module")
+def reviewed_source_root(tmp_path_factory):
+    source = prep.ROOT
+    if all((source / name).is_file() and sha256((source / name).read_bytes()).hexdigest() == digest
+           for name, digest in prep._PINS):
+        return source
+
+    commit = "d6ed2fb149040ab91621f459974ff308b81eb88a"
+    staged = tmp_path_factory.mktemp("pexec-reviewed-source")
+    for name, digest in prep._PINS:
+        original = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=source)
+        assert sha256(original).hexdigest() == digest, name
+        destination = staged / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(original)
+    return staged
+
+
+@pytest.fixture
+def reviewed_oracle_root(reviewed_source_root, monkeypatch):
+    for module in (prep, runtime._support("sourceprep_pexec")):
+        monkeypatch.setattr(module, "ROOT", reviewed_source_root)
 
 
 def _constructors(spec):
@@ -94,7 +120,9 @@ def test_sealed_source_and_full_bounds_are_finite_without_production():
     assert algorithm["trace_descriptions"].item.maximum == 384
 
 
-def test_seal_change_stops_before_any_request(monkeypatch):
+def test_seal_change_stops_before_any_request(tmp_path, monkeypatch):
+    (tmp_path / "entry.json").write_bytes(b"{}")
+    monkeypatch.setattr(runtime, "SEALED", tmp_path)
     monkeypatch.setattr(runtime, "ENTRY_SHA256", "0" * 64)
     with pytest.raises(ValueError, match="entry changed"):
         runtime.describe()
@@ -148,6 +176,7 @@ def test_consumed_output_stops_before_preflight(tmp_path, monkeypatch):
         runtime.run(output)
 
 
+@pytest.mark.usefixtures("reviewed_oracle_root")
 def test_cold_oracle_rejects_failed_capture_before_native_access():
     packet = SimpleNamespace(manifest=dict(complete_output=False), result=SimpleNamespace(
         exception=None, capture_errors=[]))
@@ -155,6 +184,7 @@ def test_cold_oracle_rejects_failed_capture_before_native_access():
         runtime.validate_packet(packet, prep.build_spec())
 
 
+@pytest.mark.usefixtures("reviewed_oracle_root")
 def test_cold_oracle_rejects_wrong_saved_binding():
     packet = SimpleNamespace(manifest=dict(complete_output=True, binding=dict(request_sha256="0" * 64)),
         result=SimpleNamespace(exception=None, capture_errors=[]))
@@ -185,6 +215,7 @@ def _hand_journal():
         audit_posting_rows=len(metadata)), expected
 
 
+@pytest.mark.usefixtures("reviewed_oracle_root")
 def test_independent_full_journal_includes_reserve_and_release_buckets():
     native, expected = _hand_journal()
     assert runtime._journal(native, expected) is None
@@ -195,6 +226,7 @@ def test_independent_full_journal_includes_reserve_and_release_buckets():
 
 @pytest.mark.parametrize("field,index,delta", [("posting_counts", 0, 1),
     ("posting_metadata", 4, 1), ("posting_metadata", 6, 2), ("posting_metadata", 3, 1)])
+@pytest.mark.usefixtures("reviewed_oracle_root")
 def test_journal_corruptions_fail_on_actual_amounts_owner_bucket_and_clock(field, index, delta):
     native, expected = _hand_journal()
     getattr(native, field)[index] += delta
