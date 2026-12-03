@@ -79002,3 +79002,51 @@ Sáu consumer phải cài lại từ đúng wheel nếu chạy lại. Lượt ki
 đầu lỗi import parser JUnit và chưa xóa file. A193B đạt custody.
 Nautilus cần đạt dự báo và cổng dung lượng riêng ngay trước tải.
 [Biên nhận A193B](../docs/upgrades/oma/convergence-a193b-scratch-custody.json)
+
+##### A195 · Kiểm ngân sách client và tính toàn vẹn của suffix
+
+Nguồn nền A192 là `d280b8c`. Theo §10.7, callback dùng ngân sách
+được tính từ nguồn đóng phút đang chờ công bố và danh sách lệnh đã
+submit. Giới hạn tổng event, số event cùng timestamp và microstep
+được kiểm bằng cận trên chung cho hai nhánh fill/miss. Lỗi
+`MODELED_BAR_PATH_SUFFIX_PUBLIC_SUBMISSION_CAPACITY` là quyết
+định trên ngân sách đã khai báo. Nếu callback kết thúc trước
+publication, client không nhận partial ledger vật lý qua exception
+hay getter. Lỗi đóng phiên do xử lý kinh tế vẫn công bố đúng mốc.
+Cap khối lượng bằng 0 giữ admission và không xếp touch.
+
+Exit kế tiếp gồm cap 0 với ba slot clock, arrival đúng biên C3,
+hai mức ngân sách total và microstep trước publication, hai feedback
+policy và packet QBTFC002 mang tọa độ touch đã đổi. Kiểm giữ state
+đích, báo cáo và operation đã commit. Chạy lại C1.1–C1.3 cùng
+transport, declared feedback và A069/A071 áp dụng. Lượt đầu dùng một
+worker, 300 giây native, 180 giây source, 224 MiB tăng mới khi build,
+24 MiB evidence, 64 MiB scratch source và dự phòng 5 GiB/10.000
+inode. Scratch chỉ gồm temp/cache và site mới của lượt này. Giữ
+wheel, JUnit, raw receipt và kết quả lỗi. Hai wheel và cold khác
+tiến trình là lượt tiếp theo trên tuple đã ghim.
+[Guide và exit native](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1)
+
+##### C2 · Đối chứng Nautilus A194–A194D
+
+A193C thu hồi thêm 18.960.384 byte từ hai hardlink cùng inode của
+một executable ví dụ Rust cũ. Source, fingerprint Cargo và
+1.856 file ghim giữ đúng hash. A194 hết thời gian đọc sau
+84.934.656 byte. A194B giữ receipt lỗi, tải nối tiếp theo Range,
+xác minh toàn bộ bảy wheel và chạy public BacktestEngine. Tape L2
+một phía cho BUY nhận ACK ở +10 và no-fill, sau đó SELL reduce-only
+bị từ chối ở +30. Mã Nautilus trong exact wheel cần cả bid và ask
+để chuyển sang fill theo depth.
+
+A194C/A194D kiểm cùng fixture hai phía trên Nautilus và đường
+public IOC QuantBT A021. Hai bên giữ hai fill ±1 BTC tại 100
+USDT, phí 0,018 USDT từng fill, NAV 999,964 và vị thế/reserve
+về zero. Một lot bổ sung mỗi phía đối diện không bị khớp.
+Giữ chênh lệch tape gốc và giới hạn theo SRC-07/VAL-02. Một
+worker, tối đa 16 MiB phần ngoài forecast, dự phòng 5 GiB và
+10.000 inode. A194B dùng tối đa 356.312 KiB RSS, trong 44,971
+giây, dự phòng thấp nhất 5.386.694.656 byte. Sau rà PID và hash,
+thu hồi 759.853.056 byte site Nautilus và 41.357.312 byte
+site QuantBT. Giữ bảy wheel và các receipt đạt/lỗi. Review
+phạm vi rộng vẫn theo group 9. CI từ xa giữ gate riêng.
+[Biên nhận đối chứng](../docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json)

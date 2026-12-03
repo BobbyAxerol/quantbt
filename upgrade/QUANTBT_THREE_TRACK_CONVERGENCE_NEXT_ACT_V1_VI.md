@@ -884,6 +884,28 @@ và runner `2042b6402f10a0b2a15637a4b31dcf8976051043e06afa907c08e2b08cf15266`.
 [Wheel PyPI](https://pypi.org/project/nautilus_trader/1.230.0/#files) ·
 [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
 
+#### Kết quả A194–A194D
+
+A194 dừng khi tải, giữ 84.934.656 byte đầu cùng receipt lỗi.
+A194B lấy phần còn lại theo đoạn HTTPS đã ghim, xác minh bảy
+wheel và RECORD, rồi chạy NautilusTrader 1.230.0. Trên tape
+L2 một phía, BUY nhận ACK ở +10 mà không có fill. SELL
+reduce-only bị từ chối ở +30. Mã trong wheel yêu cầu cả bid
+và ask trước khi fill model đọc depth. Giữ kết quả phân kỳ
+của đúng tape gốc.
+
+A194C/A194D dùng cùng hai nguồn với mỗi bên thêm một lot ở
+giá cách một tick trên phía đối diện. Hai bản chạy đều khớp
+1 BTC tại giá 100 USDT ở +10 và −1 BTC tại cùng giá ở +30,
+phí 0,018 USDT mỗi fill, vị thế và reserve về zero, NAV
+999,964 USDT. Depth bổ sung không bị khớp. Lượt QuantBT qua
+probe public A021 trên core/native gốc cho cùng financial
+trace sau khi áp dụng nguồn hai phía. Chứng cứ áp dụng cho
+IOC mô phỏng trong phạm vi này. Venue, tier margin và các
+profile lifecycle rộng vẫn theo cổng riêng. Giữ đủ bảy wheel,
+các raw result và lỗi. Xóa site riêng sau kiểm host và hash.
+[Biên nhận C2](../docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json)
+
 ## Câu duyệt phần local
 
 > Tôi duyệt phần A của gói này, trần 640 MiB và tối đa
