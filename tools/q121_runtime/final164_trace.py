@@ -101,10 +101,10 @@ def audit_u07(case, result, *, expected=None):
     """
     if case.key != CASE:
         raise ValueError("only the saved U07 main successor is in scope")
-    from quantbt.contracts._shared import canonical_json
+    from .pilot164.u07 import archived_request_bytes
     from .request164.preflight import validate_case
     if (sha256(case.expected_json.encode()).hexdigest() != BINDING["expected_sha256"]
-            or sha256(canonical_json(validate_case(case)).encode()).hexdigest() != BINDING["request_sha256"]):
+            or sha256(archived_request_bytes(validate_case(case))).hexdigest() != BINDING["request_sha256"]):
         raise ValueError("frozen successor input/expectation binding differs")
     contract = expected_u07()
     if expected is not None and expected != contract:

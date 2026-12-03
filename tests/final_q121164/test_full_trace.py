@@ -1,4 +1,4 @@
-"""Parent-run only: synthetic controls and read-only saved-U07 cold checks.
+"""Synthetic controls and parent-run read-only saved-U07 cold checks.
 
 Collection performs no packet read, numerical run, native import or execution.
 The saved fixture never calls a financial endpoint, restores a wheel or writes
@@ -6,6 +6,7 @@ an archive. Synthetic mappings below are separately authored, not constructed
 by copying the comparator's expected fields into an alleged actual result.
 """
 from copy import deepcopy
+from dataclasses import replace
 from fractions import Fraction
 import sys
 
@@ -169,6 +170,76 @@ def saved_positive(saved):
     return report
 
 
+@pytest.fixture(scope="module")
+def modeled_u07_trace():
+    from hashlib import sha256
+
+    from quantbt.contracts._shared import canonical_json
+    from tests.tools.u04_u07_literal import array, literal
+    from tools.q121_runtime.pilot164.u07 import archived_request_bytes
+    from tools.q121_runtime.u07164 import successor, validate_successor
+
+    original, result = literal(trace.CASE)
+    candidate = successor(original)
+    request, _ = validate_successor(original, candidate)
+    # The current typed envelope serializes the absent business response plan.
+    encoded = canonical_json(request)
+    assert sha256(encoded.encode()).hexdigest() == (
+        "0ca1d64d054f1d21cf5f7a5d5c19cc457828ce7810d64ad67c7bf405a4809824")
+    assert sha256(archived_request_bytes(request)).hexdigest() == trace.BINDING["request_sha256"]
+    assert sha256(candidate.expected_json.encode()).hexdigest() == trace.BINDING["expected_sha256"]
+
+    native = result.native
+    order = native.order_execution
+    # Five authored reports on the one account/symbol. The rejected total amend
+    # remains the latest command, but the fill and cancel keep order revision 1.
+    ids = order.report_ids.reshape(-1, 6)
+    ids[3:, 3] = 10001
+    ids[3:, 5] = 4
+    order.report_ids_valid.reshape(-1, 6)[:3, 5] = False
+    order.report_codes_valid.reshape(-1, 2)[:, 1] = order.report_fill_price_valid
+    order.report_fill_price_ticks[~order.report_fill_price_valid] = 0
+    order.report_quantities = array([
+        (2, 0, 2, 0, 0), (0, 0, 0, 1, 0), (2, 0, 2, 0, 0),
+        (2, 1, 1, 0, 1), (2, 1, 0, 1, 1),
+    ]).ravel()
+    order.report_keys = array([(0, 0)] * 5, "uint32").ravel()
+    for name, columns, values in (
+        ("report_keys_valid", ("symbol", "account"), [True] * 10),
+        ("report_sides_valid", ("side",), [True] * 5),
+        ("report_fill_price_valid", ("fill_price_ticks",), order.report_fill_price_valid),
+    ):
+        order.array_schema.append((name, "bool", len(columns), columns))
+        setattr(order, name, array(values, "bool"))
+    # At each release the native journal debits the reserved bucket first.
+    release_order = [0, 1, 3, 2, 4, 5, 6, 8, 7]
+    native.posting_metadata = native.posting_metadata.reshape(-1, 7)[release_order].ravel()
+    native.posting_counts = native.posting_counts.reshape(-1, 2)[release_order].ravel()
+    native.risk_summary.update(execution_integration_pending=True, planner={"status": "NotRequested"})
+
+    expected = trace.expected_u07()
+    positive = trace.audit_u07(candidate, result, expected=expected)
+    assert positive["status"] == "PASS_COLD_BOUNDED_FULL_COMMON_CONTRACT", (
+        positive["first_divergence"], positive["history_oracle"])
+    return candidate, result, expected, positive
+
+
+def test_u07_archive_rejects_an_explicit_business_response_plan(modeled_u07_trace):
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
+    from quantbt.core.order_business import OrderBusinessResponsePlan
+    from tools.q121_runtime.pilot164.u07 import archived_request_bytes
+    from tools.q121_runtime.request164.preflight import validate_case
+
+    case, _, _, _ = modeled_u07_trace
+    request = validate_case(case)
+    orders = replace(
+        request.financial.order_bundle, business_response_plan=OrderBusinessResponsePlan(responses=()),
+    )
+    changed = FinancialExecutionRequestV1(financial=replace(request.financial, order_bundle=orders))
+    with pytest.raises(ValueError, match="sealed U07 request cannot carry"):
+        archived_request_bytes(changed)
+
+
 def test_saved_packet_full_positive_is_cold_and_input_bound(saved, saved_positive):
     case, result, expected = saved
     assert case.key == trace.CASE
@@ -199,15 +270,15 @@ def test_saved_packet_full_positive_is_cold_and_input_bound(saved, saved_positiv
     ("report_ids", 3 * 6 + 3, 10000, "report:4", "command_id", 5),
     ("report_ids", 3 * 6 + 4, 2, "report:4", "revision_id", 5),
 ])
-def test_saved_report_negative_controls(saved, saved_positive, buffer, index, value, event, field, at):
-    case, original, expected = saved
+def test_saved_report_negative_controls(modeled_u07_trace, buffer, index, value, event, field, at):
+    case, original, expected, positive = modeled_u07_trace
     result = deepcopy(original)
     order = result.native.order_execution
     changed = getattr(order, buffer).copy()
     changed.flat[index] = value
     setattr(order, buffer, changed)
     failure_report = trace.audit_u07(case, result, expected=expected)
-    _assert_first(failure_report, saved_positive, event, field, at)
+    _assert_first(failure_report, positive, event, field, at)
     assert failure_report["history_oracle"]["status"] == "NOT_RUN_ON_PRIOR_DIVERGENCE"
 
 
@@ -230,13 +301,13 @@ def _assert_first(report, positive, event, field, at):
     ("risk_unit_values", 3, 13., "terminal:account-risk", "risk.buffer.initial_margin", 8),
     ("risk_unit_valid", 3, False, "terminal:account-risk", "risk.valid", 8),
 ])
-def test_saved_posting_position_and_risk_buffer_negatives(saved, saved_positive, buffer, index, value, event, field, at):
-    case, original, expected = saved
+def test_saved_posting_position_and_risk_buffer_negatives(modeled_u07_trace, buffer, index, value, event, field, at):
+    case, original, expected, positive = modeled_u07_trace
     result = deepcopy(original)
     changed = getattr(result.native, buffer).copy()
     changed.flat[index] = value
     setattr(result.native, buffer, changed)
-    _assert_first(trace.audit_u07(case, result, expected=expected), saved_positive, event, field, at)
+    _assert_first(trace.audit_u07(case, result, expected=expected), positive, event, field, at)
 
 
 @pytest.mark.parametrize("name,value,field", [
@@ -246,11 +317,11 @@ def test_saved_posting_position_and_risk_buffer_negatives(saved, saved_positive,
     ("profile_revision", 1, "risk.profile_revision"),
     ("status", "MarginBreach", "risk.unit_status"),
 ])
-def test_saved_terminal_risk_is_actual_not_canceled_prospective_completion(saved, saved_positive, name, value, field):
-    case, original, expected = saved
+def test_saved_terminal_risk_is_actual_not_canceled_prospective_completion(modeled_u07_trace, name, value, field):
+    case, original, expected, positive = modeled_u07_trace
     result = deepcopy(original)
     result.native.risk_summary["actual"]["units"][0][name] = value
-    _assert_first(trace.audit_u07(case, result, expected=expected), saved_positive, "terminal:account-risk", field, 8)
+    _assert_first(trace.audit_u07(case, result, expected=expected), positive, "terminal:account-risk", field, 8)
 
 
 @pytest.mark.parametrize("name", ["posting_count", "audit_posting_rows"])

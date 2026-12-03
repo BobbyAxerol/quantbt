@@ -48,8 +48,18 @@ def owner():
     return sys.modules[__name__]
 
 
-def cases():
+def archived_request_bytes(envelope):
+    """Project the typed request to the sealed U07 request format."""
     from quantbt.contracts._shared import canonical_json
+
+    request = json.loads(canonical_json(envelope))
+    orders = request["financial"]["order_bundle"]
+    if orders.pop("business_response_plan", None) is not None:
+        raise ValueError("sealed U07 request cannot carry a business response plan")
+    return canonical_json(request).encode()
+
+
+def cases():
     from ..campaign164_store import BlobStore
     from ..u07164 import cases as successors, original_cases, validate_successor
     if digest(MANIFEST) != MANIFEST_SHA:
@@ -61,7 +71,7 @@ def cases():
     case = candidates[SELECTED[0]]
     envelope, _ = validate_successor(originals[case.key],case)
     if (row["request_sha256"] != REQUEST_SHA or row["expected_sha256"] != EXPECTED_SHA
-            or canonical_json(envelope).encode() != BlobStore(MANIFEST.parent/"blobs").get(row["request_ref"])
+            or archived_request_bytes(envelope) != BlobStore(MANIFEST.parent/"blobs").get(row["request_ref"])
             or case.expected_json.encode() != BlobStore(ROOT/row["expected_store"]).get(row["expected_ref"])):
         raise ValueError("exact successor request/expectation differs")
     return {case.key:(case,envelope,row)}

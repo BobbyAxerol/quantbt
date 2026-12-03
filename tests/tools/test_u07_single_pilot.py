@@ -62,7 +62,6 @@ def intent():
 
 
 def test_exact_singleton_grant_rebuilds_typed_sealed_successor():
-    from quantbt.contracts._shared import canonical_json
     from tools.q121_runtime import u07164
     from tools.q121_runtime.campaign164_store import BlobStore
     from tools.q121_runtime.request164.preflight import validate_case
@@ -78,11 +77,11 @@ def test_exact_singleton_grant_rebuilds_typed_sealed_successor():
     case, envelope, row = indexed[c.SELECTED[0]]
     original = next(x for x in u07164.original_cases() if x.key == case.key)
     rebuilt, _ = u07164.validate_successor(original, case)
-    raw = canonical_json(envelope).encode()
-    assert raw == canonical_json(rebuilt).encode()
+    raw = c.archived_request_bytes(envelope)
+    assert raw == c.archived_request_bytes(rebuilt)
     assert raw == BlobStore(c.MANIFEST.parent / "blobs").get(row["request_ref"])
     assert sha256(raw).hexdigest() == row["request_sha256"] == c.REQUEST_SHA
-    assert raw != canonical_json(validate_case(original)).encode()
+    assert raw != c.archived_request_bytes(validate_case(original))
     assert row["original_number"] == 28
     assert case.expected_json == original.expected_json
     expected = BlobStore(c.ROOT / row["expected_store"]).get(row["expected_ref"])

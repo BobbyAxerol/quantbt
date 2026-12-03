@@ -81924,3 +81924,51 @@ và
 `c17616439cdad1f064ae05317fec74d0f4ecc97feb82e6252d06c12c693fac3b`
 nằm trong `gate-e-c63a6ac`. Các fixture này chờ chạy lại
 trên commit kế tiếp sau lượt Core `47159535945`.
+
+###### Gate E B8 · Đọc lại đúng request và packet U07 đã lưu
+
+Đối chiếu trên archive Q121 trong cùng repository. Request
+hiện tại bổ sung đúng `business_response_plan: null` ở
+`/financial/order_bundle`. Hash của typed request là
+`0ca1d64d054f1d21cf5f7a5d5c19cc457828ce7810d64ad67c7bf405a4809824`.
+Bỏ đúng field mặc định của phiên bản mới tạo lại từng byte
+của request U07 đã niêm phong, SHA-256
+`7bc2983007d200d7677c4b4904fc4ece830cff879fb9cbb3023aa68104158db3`.
+Reader và oracle từ chối trước sửa. Lượt tái hiện SHA-256
+`8b2322753a44c06b1805832854e35883715ad380d2c2ebac66798ac354e70bc3`.
+[Biên nhận gốc U07](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
+
+Loader U07 và trace audit dùng cùng phép chiếu định dạng
+archive để so đúng byte cũ, từ chối mọi business response
+plan được khai báo. Giữ hash request, expectation, packet,
+entry, native và oracle lịch sử. Sau sửa, đọc lại packet
+`b08aaffccf2b129f534ec659db26de1eaf01a21fe9d7e530dcbf7f7fb55b9e05`
+ở tiến trình cold, kiểm 34 snapshot và chín bút toán. Ca
+đổi byte ở request hoặc expected blob vẫn bị chặn. Q121
+giữ authority và archive của lượt gốc. OMA và RI nhận
+bằng chứng hậu kiểm ở phạm vi được ghép trên ứng viên.
+[Binding U07](../tools/q121_runtime/pilot164/u07.py) ·
+[Trace audit](../tools/q121_runtime/final164_trace.py)
+
+26 ca gồm 25 đột biến và một ca từ chối plan tường minh,
+dùng result tổng hợp được viết độc lập với oracle. Mọi
+đột biến qua đúng projection và full trace audit, so
+trường sai đầu tiên, clock và prefix. Các ca report tiếp
+tục xác nhận history oracle dừng khi đã thấy sai khác.
+Giữ toàn bộ ID cũ và thêm một regression cho plan.
+Lượt public đạt **48/48** selector chọn. Lượt kết hợp
+public và archive đạt **59/59**. Hai lần thử trước có một
+lỗi dựng fixture plan mỗi lượt, đã lưu JUnit và sửa bằng
+constructor typed tự tính capability.
+
+Budget mỗi lượt một worker, 90 giây, 1 GiB address space,
+16 MiB đĩa và sàn 5 GiB/10.000 inode. Lượt cuối xác minh
+lại hash chín đầu vào archive sau cleanup, zero native
+import. Thu 4.096 byte của lượt archive và 20.480 byte của
+lượt public. Receipt archive SHA-256
+`cd25320fe76ea6bdb4ff2ec7f3129bfef6ebfd33dea8da55d0f36ab9d3945572`,
+receipt public
+`929710a785e7692983c7471a6df2d1d1fb9497f107655e7687bcbb6c5989653a`
+ở `gate-e-c63a6ac`. Các ca đọc chính archive vẫn cần
+quyền đọc ở runner tương ứng. Kết quả hosted hiện tại
+chưa gồm bản sửa này.
