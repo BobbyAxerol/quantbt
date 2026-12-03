@@ -82041,3 +82041,39 @@ và
 chiếu manifest hai phía. Cần ghép từng biên nhận local trên
 pin cuối và giữ các verdict FAIL lịch sử riêng. Cổng E4/E5
 vẫn mở.
+
+###### Gate E B8 · Chạy 4a86ba3 và ghép bằng chứng Joint
+
+Đã fast-forward đúng nhánh hội tụ từ `c63a6ac` tới
+`4a86ba314400bb504708911427520d35b736324a`, tree
+`4ed7d919b898844ea1e1e48a5065a55d10a54d5c`.
+GitHub xác minh workflow và checkout của đúng pin qua
+preflight. Core `47171871932` và Native `47171879308`
+đã có đủ ba job mỗi workflow. Lượt `c63a6ac` tiếp tục
+được giữ theo ID cũ để đọc kết quả khi kết thúc. Lượt
+mới kiểm dấu xác minh roster trong log của cả ba Core job
+trước khi nhận kết quả hosted.
+[Core mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47171871932) ·
+[Native mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47171879308)
+
+Cổng local đã chạy **23/23** ca Joint FX/schedule trên
+source owner `95d4679`, CPython 3.12.13. Bốn file test
+trùng byte với ứng viên. Hai đầu vào gốc tổng 5.085.310
+byte khớp pin ghi trong admission, và worker giữ guard
+chặn native, subprocess và runtime I/O. Lượt đầu có đủ
+23 PASS trong JUnit, sau đó guard từ chối lệnh Git hậu
+kiểm chạy trong worker. Đã lưu lần đó và chuyển kiểm
+Git ra tiến trình ngoài. Rerun đạt, source và hash hai
+đầu vào xác minh lại sau cleanup. Mỗi lượt một worker,
+90 giây, 1 GiB, 64 MiB đĩa và sàn 5 GiB/10.000 inode.
+Thu 4.096 byte và một inode mỗi lượt. Cleanup lượt đạt
+SHA-256
+`c621c857d5049ec56a75e224301cccfa1f4c74faf47959bcbcfcab32986f3cc4`.
+
+Ghép 23 ca Joint và tám ca đọc archive U07 đã kiểm thành
+**31/261** biên nhận local trên roster ứng viên. Chỉ mục
+`gate-e-4a86ba3/core-archive-local-partial.json` SHA-256
+`9151bc37c333798d4ced5d0c9630f14674a35e02d265e6f9a4345a51f9aa9ae3`.
+Còn 230 ID phải nối proof hoặc tái hiện. Q121 giữ bằng
+chứng gốc và RI-12 kiểm cổng kết hợp trước khi chốt bảy
+hàng Step 58. Kết quả hiện tại chưa phải verdict Gate E.
