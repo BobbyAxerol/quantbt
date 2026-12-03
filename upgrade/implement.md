@@ -81580,3 +81580,36 @@ Cleanup giữ 37 mục fixture và JUnit hai lượt. Thu lần lượt
 `2044d2078f3c9b98e90d577c2f6f8d7815ee35662e256d46877712d3619ce6e2`
 và pre-M512
 `2d228f35396bb8bfb39970e22c8b059ce29ad6be918587dbc887079dcb4daa85`.
+
+###### Gate E B8 · Calendar Stage3 và Controller trên wheel ứng viên
+
+Đối chiếu các tool oracle với Git, rồi cài đúng hai wheel
+CPython 3.12 trong artifact `15738803864` trên `31f4d46`.
+Source tool dùng cho các oracle giữ nguyên từ pin này. Một
+runner thực thi ba account synthetic theo thứ tự. Mỗi account
+ghi request và intent trước khi gọi endpoint công khai.
+
+| Ca | Kết quả và giới hạn |
+| --- | --- |
+| Stage3 calendar trước expiry | Bốn fill đã ghi, dư (+15.000/-15.000) lot, basis 100/110, phí 2,17 USDC, cash 20.022,83 và NAV 20.097,83 USDC. Oracle độc lập kiểm 58 trạng thái, gồm 57 NAV hợp lệ và một trạng thái mark stale. Tiến trình cold có guard chặn import native kiểm lại packet, ba lệnh callback và ca đổi phí một đơn vị. [Oracle calendar](../tools/q121_runtime/stage3164_calendar_actual.py) |
+| Controller A02 | Static audit kết thúc flat với NAV bằng cash 997,9528 USD, ba fill và phí 0,0472 USD. Oracle kiểm toàn bộ chuỗi bút toán và inventory. [Oracle Controller](../tools/q121_runtime/controller_work_oracle.py) |
+| Controller A08 | Callback dừng ở mốc đã khai báo. Packet giữ lỗi và `INCOMPLETE`, NAV null, cash 997,9688 USD, hai fill, phí 0,0312 USD và dư 400 lot. Giữ đúng bản đồ lỗi và committed prefix. [Hồ sơ Controller](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md) |
+
+Scope Stage3 trước expiry dùng giá và depth tổng hợp. Kết
+quả định lượng áp dụng cho phép mô phỏng và readback trong
+phạm vi trên. Map còn mở một witness race hủy chứa đủ ID,
+mask và clock native. Dữ liệu venue và packet lịch sử tiếp
+tục áp dụng theo claim. Cặp proof chưa thay trạng thái của
+Core hosted hoặc RI E5.
+
+Budget Stage3 100 giây và 64 MiB, Controller hai lượt tối
+đa 45 giây mỗi lượt và 32 MiB tăng. Mỗi lượt 1 GiB address
+space, sàn 5 GiB. Sau khi kiểm 189 PID và hash 70 file
+retained, đã thu **30.265.344 byte** và 923 inode từ đúng
+site chung. Đã giữ packet, receipt, raw log và wheel gốc.
+Biên nhận `gate-e-31f4d46/stage3-calendar-current-oracle`
+và `controller-current-oracle` có SHA-256 lần lượt cho
+cold Stage3 `c37fe7a609f5788e5846b6970ce375e2e8ba466cd0b5641a761b19b3bcee9bc8`,
+A02 `746343959618caedb3ab011825a8f03ec4f7130ae7b0e7d094f24de36888dad9`,
+A08 `f2384f362abbfc2d87cf94a07d4fd458f59cfcbcc44a8a0a09baf973d083e3bf`
+và cleanup chung `5311c442c2b973c9c114e48a6c173a08024e7b289304b884f7f16d35f7a16671`.
