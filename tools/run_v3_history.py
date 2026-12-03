@@ -47,9 +47,11 @@ def main() -> int:
     from tools import v3_test_roster
 
     rows = args.selectors.read_text().splitlines()
-    supported = v3_test_roster.load_history(ROOT, groups=frozenset({"native_event", "numeric_visible_row"}))
+    supported = v3_test_roster.load_history(
+        ROOT, groups=frozenset({"native_event", "numeric_visible_row", "hma_compact_feedback"})
+    )
     if not rows or len(rows) != len(set(rows)) or not set(rows) <= supported:
-        parser.error("selectors must name unique registered Native Event or numeric-row cases for A090")
+        parser.error("selectors must name unique cases registered for the A090 artifact")
     require_installed_members(args.core_wheel, CORE_SHA256, site, "quantbt")
     require_installed_members(args.native_wheel, NATIVE_SHA256, site, "_quantbt_native")
     verify_module_origins(site)

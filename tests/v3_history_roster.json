@@ -771,6 +771,19 @@
       ],
       "sha256": "3e39e45ca3d1abee31ce49dc186f0a2062bca2c98f7877a9f1eb74d39d9f3ba8"
     },
+    "tests/test_hma_perf_compact_feedback.py": {
+      "group": "hma_compact_feedback",
+      "nodes": [
+        "test_actual_native_account_and_lifecycle[amend_cancel-delta]",
+        "test_actual_native_account_and_lifecycle[bracket-delta]",
+        "test_actual_native_account_and_lifecycle[flat-delta]",
+        "test_actual_native_account_and_lifecycle[funding-delta]",
+        "test_actual_native_account_and_lifecycle[liquidation-delta]",
+        "test_actual_native_account_and_lifecycle[reject-delta]",
+        "test_same_bar_actual_fill_feedback_retry[delta]"
+      ],
+      "sha256": "f87c893eb99131f9aa38097c9dad89ba69026a14c042943a92141dfb5e55ff5e"
+    },
     "tests/test_perf_03_reactive_boundary.py": {
       "group": "reactive_and_wfo",
       "nodes": [
@@ -884,6 +897,6 @@
       "sha256": "c228e8e9b2a40baa8187a8b090d2ce22167fcf178eda926b3c103b6fc89b574f"
     }
   },
-  "historical_count": 697,
+  "historical_count": 704,
   "schema": "quantbt.test-v3-history.v1"
 }
