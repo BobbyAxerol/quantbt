@@ -322,7 +322,7 @@ def prepare_intrabar_request(
         scalar_contract += ("multi_tp_v1", 1)
         field_order += ("multi_tp_targets",)
     if risk_order_policy==2 or multi_tp_targets is not None:
-        from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
+        from ..contracts.requested_quantity import REQUESTED_QUANTITY_RULE_V2
         scalar_contract += ('requested_quantity_rule',REQUESTED_QUANTITY_RULE_V2)
     key = None
     if bool(reuse_request):

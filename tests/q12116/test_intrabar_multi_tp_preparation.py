@@ -100,14 +100,28 @@ def rig(api):
                 raise ValueError("fake authoritative request rejection")
             owned_arrays = tuple(_owned(array) for array in arrays)
             owned_kwargs = {name: _owned(value) for name, value in kwargs.items()}
+            quantity_rule = None
+            if owned_kwargs.get("multi_tp_targets") is not None or owned_kwargs.get("risk_order_policy") == 2:
+                quantity_rule = "bounded_ulp_lot_floor_v2"
             return SimpleNamespace(
                 fingerprint=_fingerprint(market, owned_arrays, owned_kwargs),
                 arrays=owned_arrays, kwargs=owned_kwargs,
+                requested_quantity_rule_v2=lambda: quantity_rule,
             )
 
     def capabilities():
         state.capability_calls += 1
         return state.capabilities
+
+    def requested_quantity_descriptor():
+        return {
+            "schema": "quantbt.native_event.requested_quantity_descriptor.v2",
+            "authority": "shared_native_numeric",
+            "rule": "bounded_ulp_lot_floor_v2",
+            "max_quantized_count": 9_007_199_254_740_991,
+            "legacy_default_unchanged": True,
+            "surfaces": ("owned_targets", "ordered_intrabar"),
+        }
 
     native = SimpleNamespace(
         FullPreparedMarketCore=object,
@@ -115,6 +129,7 @@ def rig(api):
         NativeExecutionRequestCore=object,
         NativeIntrabarRequestCore=Core,
         capabilities=capabilities,
+        event_requested_quantity_descriptor_v2=requested_quantity_descriptor,
     )
     cache = api.owner.NativeExecutionPreparationCache(
         api.cache_types.CachePolicy(max_bytes=1_000_000, max_entries=32), module=native,

@@ -80681,3 +80681,12 @@ trên cặp wheel A090. Đã đăng ký theo ID/hash và chạy lại qua
 ID. Giữ các đối chứng codec hiện hành và điều kiện fused riêng.
 Cleanup site lịch sử thu 43.667.456 byte và 911 inode sau rà
 191 PID. Log, JUnit và hash nằm trong lane `gate-e-0e71b81`.
+
+Cold preparation lấy requested-quantity rule từ module
+contract sở hữu hằng số. Fixture multi-TP kiểm descriptor
+thật về schema, type và value trên fake core. Giữ các kỳ vọng
+về capability, constructor và copy. Hồi quy multi-TP,
+ordered risk và quantity boundary đạt **242/242**. Giữ 10
+packet tổng hợp, log và JUnit theo hash. Cleanup thu
+73.728 byte/18 inode. Biên nhận `intrabar-preparation-cleanup.json`
+trong lane `gate-e-0e71b81`.
