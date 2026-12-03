@@ -81215,3 +81215,12 @@ Lượt installed chạy 51,73 giây, giữ JUnit và biên nhận
 Thu 30.248.960 byte, 919 inode. Đây là hồi quy kỹ thuật PRE02
 thuộc Q121. Core vẫn theo dõi riêng qua workflow đã dispatch.
 [Core đang chạy](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920)
+
+Đã kiểm lại ba job Native theo log thành viên và artifact
+từ kho GitHub. Trình kiểm `validate-hosted-pair.py` đối chiếu
+SHA/tree, attempt, sáu job, bước bắt buộc và hash từng gói.
+Nó ghi riêng hash wheel/ELF của Core và Native khi cả hai
+workflow đạt. Lượt đối chứng trên trạng thái Core đang chạy
+dừng trước khi ghi manifest E4; lượt rà riêng Native đạt ba
+job. SHA-256 của trình kiểm là
+`5da3d3e8b007e8cd0c2212758749d323fd09c9fc7653c691619663c9b11a055a`.
