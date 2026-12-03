@@ -80459,3 +80459,34 @@ dưới `.maturin/convergence-acceptance/gate-e-93840a6`.
 Host 1.100.1 còn cần lượt exact mới trên successor.
 [CI chính](https://github.com/BobbyAxerol/quantbt/actions/runs/47103642915) ·
 [Native Gate lượt 1](https://github.com/BobbyAxerol/quantbt/actions/runs/47103649748)
+
+###### Gate E lượt 2 · Lint FFI được phát hiện sau quantbt-engine
+
+Bobby duyệt commit `ac2dcb22b0b5053c35b07cf2f41da75046255f72`
+và tree `246bcb40bb4a6be91e2cf1f3efbf9f9cfb6421a0`. Hosted
+CI `47106287538` và Native `47106295274` chạy trên pin đó.
+Native qua các diagnostic atomic/fixed-width trước đây, sau đó
+dừng ở hai lỗi `needless_range_loop` trong reactive FFI. Q121 giữ
+chủ sở hữu native wake/order clock. Khóa bằng chứng ba nhánh như
+lượt đầu. Sửa hai loop cùng số symbol, cùng thứ tự và cùng ranh
+giới writer length. Giữ `-D warnings`.
+
+Local một worker offline, 240 giây, 2 GiB RSS, 224 MiB tăng và
+sàn 5 GiB/10.000 inode. Dùng lại target A043. Chỉ dọn tmp/cache
+mới dưới `gate-e-ac2dcb2/rust-check-scratch` sau PID/FD. Exit
+local gồm fmt, Clippy workspace, test Rust native với purelib
+khóa của venv, log và cleanup. Sau commit giữ tác giả BobbyAxerol
+và trình SHA/tree successor cho lượt hosted kế.
+[Native Gate lượt 2](https://github.com/BobbyAxerol/quantbt/actions/runs/47106295274) ·
+[CI chính lượt 2](https://github.com/BobbyAxerol/quantbt/actions/runs/47106287538)
+
+Exit local đạt fmt, Clippy workspace/all targets với `-D warnings`
+và 343 ca Rust native trên 1.97.1. Clippy 34,532 giây, test
+101,585 giây, RSS cao nhất 1.536.868 KiB, đĩa tăng tối đa
+66.678.784 byte. Biên nhận `rust-check-cleanup.json` kiểm hash
+nguồn, log và archive sau khi thu hồi 12.288 byte và 3 inode.
+Giữ target offline A043. Log raw Native 47106295274 có SHA-256
+`5091b3f29c3345dcb19dde7da4d48b625687920ce15792b177052fe811887661`
+trong `.maturin/convergence-acceptance/gate-e-ac2dcb2`. Hosted
+Rust 1.100.1 cần được kiểm lại trên đúng successor. Sau duyệt pin,
+chạy Native trước và dispatch Core khi cả ba job qua bước Rust.

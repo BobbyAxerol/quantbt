@@ -3325,9 +3325,9 @@ impl ReactiveNumericRunnerCore {
         // Validate every structural timing field before scheduling any row.
         // Dynamic quantity/margin admission remains per-command below so a
         // normal business rejection never becomes accidental batch atomicity.
-        for row in 0..writer.length {
+        for &requested in &writer.effective_bar[..writer.length] {
             Self::effective_bar_for_request(
-                writer.effective_bar[row],
+                requested,
                 source_bar,
                 default_effective_bar,
                 allow_future,
