@@ -2013,3 +2013,21 @@ two-sided IOC tape on the A206 direct wheel matched the pinned
 NautilusTrader 1.230.0 comparison and the ten native cash rows.
 The one-sided A205 witness remains recorded on its original tuple.
 [A206 installed and oracle receipt](convergence-a206-bar1m-composed-risk.json)
+
+### A207 · One-way short maintenance quote
+
+On the installed A206 wheel an ordinary GTC opened a one-way short
+of ten lots at 100. The current mark of 145 breached maintenance.
+The planner refused the buy-side executable quote. A declared bid
+left the short at ten lots and reported no tradable remainder.
+
+The planner now accepts an executable quote in either direction on
+the same native grid. The native order still chooses its reducing
+side from actual lots and checks side, price and executable depth.
+The ask at 126 reduces four lots, posts two fees of 2 across entry
+and maintenance, and leaves six short lots, cash 242 and realized
+loss 104. The wrong-side bid retains ten short lots and cash 348.
+Both feedback modes were tested. This extends one-way quote binding
+while physical hedge mode retains its separate position-side gate.
+[Maintenance contract](../../ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
+[Installed A207 and rollback](../convergence-a207-pre-ci-correctness-review.json)

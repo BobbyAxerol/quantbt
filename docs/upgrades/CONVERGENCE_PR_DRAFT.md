@@ -1,17 +1,19 @@
 # Converge Q121 Economics/APF, RI V1.2 and OMA for QuantBT 1.2.1
 
-**Gate E approval pending for the modeled scope.** A205 verifies the
-pinned Nautilus IOC oracle. A206 extends BAR1M with multi-minute funding,
-same-minute delayed maintenance on isolated linear, and a single-market
-gross pool with a collateral-only member. The maintainer allows Demo/live
-evidence to follow for venue claims. Full BAR1M and release certification
-retain their acceptance gates. A202 remains the issue readback of its
-recorded artifact pair.
-[A206 scope](oma/oma-12-report.md#a206--recommended-bar1m-routes-and-composed-maintenance)
+**Gate E approval pending for the modeled scope.** A206 qualifies
+multi-minute funding, same-minute delayed maintenance on isolated
+linear, and a single-market gross pool. A207 adds an installed
+correctness review and repairs quote binding for one-way short
+maintenance. Full BAR1M, physical hedge and release certification
+retain their acceptance gates. Demo/live evidence follows the venue
+claims it supports.
+[A206 scope](oma/oma-12-report.md#a206--recommended-bar1m-routes-and-composed-maintenance) ·
+[A207 exact pre-CI review](convergence-a207-pre-ci-correctness-review.json)
 
-PR base `dev`, head `integration/q121-ri-oma-convergence`. GitHub
-reported five open issues (#68–#72), no open PR, default branch `main`
-and latest release `v1.2.0` at the A202 readback. The local candidate
+PR base `dev`, head `integration/q121-ri-oma-convergence`. A207's
+read-only GitHub check on 3 December 2026 found five open issues
+(#68–#72), no open PR, default branch `main` and latest release
+`v1.2.0`. The local candidate
 declares `quantbt-engine 1.2.1` and `quantbt-native 0.4.4`. The three
 handoffs are ancestors of this branch.
 [GitHub metadata](https://github.com/BobbyAxerol/quantbt) ·
@@ -41,9 +43,10 @@ opt-in market and policy contracts through the same SDK and ledger.
 | Area | Candidate behavior |
 | --- | --- |
 | Signals and sizing | Supplied decisions, explicit quantity and opportunity contracts, and public endpoints. BAR1M uses a qualified parent close, separate trade minutes and opt-in modeled execution. |
-| Execution and fill timing | Use V4 and verified opening clocks for new chronological next-open runs. V3 execution fails early. BAR1M keeps the declared OHLC/OLHC order and separate client receipt frontier. A201 qualifies one OHLC isolated-linear maintenance mandate using independent mark/FX and executable quote depth. |
-| Fees, funding and borrowing | Post actual modeled fills and fees on the native ledger. Funding binds eligible carried lots and symbol identity. Spot inventory, loan principal, interest and repayment have separate authority. |
-| Package and portfolio risk | Executable triangular `FamilyExecutionSpec` spends the actual net output of each leg. Prefunded simulated atomic packages and venue matching are separate contracts. The declared coherent joint-path model and legacy independent-extrema stress retain separate meanings. |
+| Execution and fill timing | V4 uses verified opening clocks and executes an eligible scheduled exit at Open before later wick movement. A breach already present at Open takes precedence. OCO uses the first eligible modeled price. V3 execution fails early. BAR1M keeps its declared path, participation and client receipt frontier. |
+| Fees, funding and borrowing | Native fill economics include the actual fill side, quantity, price, fee and residual position. Funding binds carried lots and exact symbols. Borrow interest accrues on the principal applicable to the elapsed interval. Spot inventory, principal, interest and repayment have separate authority. |
+| Margin, liquidation and portfolio | A207 covers the applicable one-way close sides and A206 covers isolated delayed checks and one-market gross pooling. Independent mark/FX and executable depth retain their clocks. Coherent fixed-fact and V4 joint-path evidence cover their declared routes. Physical hedge sides and active multi-market portfolio liquidation retain separate exits. |
+| Package execution | Executable triangular `FamilyExecutionSpec` spends the actual net output of each leg. The tested atomic rollback scope covers simulated two-leg packages. |
 | APF and RI | Read-only qualified return, contribution and risk analysis with explicit roles, membership and cutoffs. Signed production facts and deployment retain owner gates. |
 
 [Q121 guide](../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-02) ·
@@ -59,6 +62,19 @@ opt-in market and policy contracts through the same SDK and ledger.
 | [#70 Executable TriangularArbSpec and atomic execution](https://github.com/BobbyAxerol/quantbt/issues/70) | A202 has 13 triangular/net-output cases and two separate simulated two-leg atomic rollback controls per role. The native `FamilyExecutionSpec` fixture posts three fills and the modeled cycle 100 → 198 → 588.06 → 97.0299, including a partial residual oracle. | **Keep open pending scope decision.** The legacy `TriangularArbSpec` remains schema-only. Approve the executable native family as its documented replacement under the guide, or qualify a legacy adapter. A three-leg atomic claim needs a separately declared execution policy, fee and rollback oracle, and venue authority if venue atomicity is claimed. Owners Q121 package/SDK and OMA. |
 | [#71 Rebase hedge drift and independent-wick liquidation](https://github.com/BobbyAxerol/quantbt/issues/71) | A202 has 27 receipt/rebase/debt hedge cases and six joint-risk or coherent-path controls per role. The native receipt family measures actual residual exposure and hedge fills. The V4 owner on both paths keeps opposing +10/−10 lots and equity 1,000 with two fills and no liquidation on a shared flat-return path. A201 covers a different, single-instrument maintenance profile. | **Keep open with two acceptance items.** For the reported legacy hedge, bind lawful Original inputs or approve a scoped migration to an explicit rehedge policy. For the legacy portfolio wick case, verify the public migration or fix the exact legacy path with a coherent common-shock and a real basis-breach control. Existing `freeze_on_entry` and independent-extrema behavior are distinct policies. Owners Q121 risk/execution, OMA, and original-data owner when applicable. |
 | [#72 Correlation, mutual information and MPT](https://github.com/BobbyAxerol/quantbt/issues/72) | A202 has ten APF cases per role, including signed dependence, MI, cash-aware contribution, PSD covariance, signed risk contributions and shared-account comparisons. APF exposes equal-weight and inverse-volatility research allocations. | **Can close after CI if the maintainer accepts the Diagnostics scope.** The live issue has a title with no body or comments. If the expectation includes constrained minimum-variance, risk-budget or regularized mean–variance optimization, keep that feature open with an explicit separate acceptance case. Owners RI/APF and portfolio research. |
+
+### PR routing and closing keywords
+
+- The integration PR into `dev` references #68–#72 with the dispositions
+  above and carries the exact CI receipts.
+- The later promotion PR into the default branch `main` uses `Closes #68`
+  after exact CI and promotion approval. Recheck the current issue state
+  and bind both D1 backends and the alias controls to that promotion tree.
+- Follow-up PRs for #69, #70 and #71 carry only their own accepted issue
+  clauses. #72 remains referenced until the maintainer settles whether
+  the requested MPT includes optimization.
+
+[GitHub closing-keyword rules](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 
 Historical [#30](https://github.com/BobbyAxerol/quantbt/issues/30) and
 [#41](https://github.com/BobbyAxerol/quantbt/issues/41) are already closed.
@@ -133,6 +149,14 @@ PYTEST
   core role. The rebuilt and direct core wheels are byte-identical. The
   candidate also passed 1,066 Rust tests with 12 ignored and replayed the
   two-sided Nautilus IOC comparison against the installed A206 pair.
+- A207 on runtime `21b050d` passed 119 issue checks, 49 Python
+  chronology checks, 179 BAR1M and boundary checks, and 15 price-grid,
+  fee, borrow and FX checks on the direct wheel. The byte-identical
+  sdist-rebuilt wheel passed the 24 #68 checks and all four new short
+  controls in a separate install. Native V4 ran ten opening and OCO
+  cases and refused four V3 identifiers. The predecessor A204 ELF
+  refused all three new BAR1M capabilities and passed its original
+  single funding pair.
 
 [A201 source](oma/convergence-a201-active-bar-maintenance-source.json) ·
 [A201 installed](oma/convergence-a201-active-bar-maintenance-installed.json) ·
@@ -141,7 +165,8 @@ PYTEST
 [Installed A204](oma/convergence-a204-bar1m-funding-installed.json) ·
 [A204R Nautilus](oma/convergence-a204r-nautilus-ioc-rebind.json) ·
 [A205 oracle and CI preflight](oma/convergence-a205-nautilus-gate-e-readback.json) ·
-[A206 installed and oracle receipt](oma/convergence-a206-bar1m-composed-risk.json)
+[A206 installed and oracle receipt](oma/convergence-a206-bar1m-composed-risk.json) ·
+[A207 exact pre-CI review](convergence-a207-pre-ci-correctness-review.json)
 
 ## Checklist
 

@@ -80376,3 +80376,44 @@ issue selectors đạt, hai setup error vì biến capture của Rust owner,
 được lưu để chạy lại đúng cấu hình. Cleanup site baseline và
 source thu 44.589.056 byte, 929 inode. Dùng lại sealed native
 wheel cho lượt package mới. [BAR1M active maintenance](../docs/ohlcv_execution.md#modeled-bar1m-active-maintenance)
+
+Lượt installed đầu đạt đủ 119 issue IDs, 49 chronology Python
+và 14 record Rust (10 V4, 4 V3 refusal). Lane risk gộp vượt
+timeout 95 giây trước JUnit. Giữ raw và chạy lại theo hai shard
+độc lập, dùng chính wheel đã kiểm và site được xác minh. Risk
+BAR1M tối đa 120 giây, price grid/debt/FX tối đa 40 giây, mỗi
+shard một worker, 768 MiB RSS, 128 MiB scratch. Rà PID/FD và
+đưa site của lane đầu về inventory scratch trước cleanup.
+
+###### Exit A207 · Gói trình duyệt CI và phân tuyến PR
+
+Runtime `21b050d`, tree `d9a560e2b83ebd967271454e42686a6658ea533f`.
+Direct cài mới đạt 119 issue IDs, 49 V4/V3 Python, 179 BAR1M và
+cutoff, 15 giá/phí/debt/FX. Rust V4 public giữ exit Open đối chứng
+Low 99/60, breach tại Open và OCO đảo input, 10 ca cùng 4 V3
+refusal. Rebuilt từ sdist trùng hash direct, đạt 24 ca #68 và bốn
+ca one-way short. ELF A206 giữ bằng chứng 1.066 Rust. ELF A204 từ
+chối multi-minute funding, delayed và cross trước session, rồi đạt
+control một cặp funding cũ.
+
+Giữ hai setup error từ biến capture thiếu và lần timeout trước JUnit.
+Shard sau đạt đầy đủ. Đã verify record/hash và dọn staging/site/caches
+sau PID/FD, thu 229.179.392 byte và 7.792 inode qua hai lượt A207.
+
+Đề xuất Gate E cho phạm vi mô phỏng đã nghiệm thu. Tạm giữ release
+cho tới khi có CI exact, review/scope và signoff áp dụng. Legacy V2
+còn cảnh báo về thứ tự cực trị. Physical hedge cùng instrument, cross
+nhiều market, venue calibration và các route legacy của #71 còn mở.
+RI giữ 29 signoff, OMA giữ 23 ID và các exit theo nhóm. Không chuyển
+đối chứng mô phỏng thành claim venue/paper/live.
+
+GitHub readback ngày 03-12-2026 ghi #68–#72 đang mở, zero PR, default
+`main`, hai workflow active. PR hội tụ vào `dev` mang `Refs`. PR
+thăng cấp vào `main` dùng `Closes #68` sau CI và duyệt merge. #69,
+#70, #71 giữ điều kiện theo clause, #72 cần chốt nghĩa MPT. SSH xác
+thực `BobbyAxerol` ở lượt read-only. Phiên API cần quyền Actions và
+PR cho bước dispatch và mở PR. Trình một lần push ref hội tụ và
+dispatch hai workflow trên SHA/tree sau commit biên nhận theo B7.
+[Biên nhận A207](../docs/upgrades/convergence-a207-pre-ci-correctness-review.json) ·
+[Dự thảo PR](../docs/upgrades/CONVERGENCE_PR_DRAFT.md#pr-routing-and-closing-keywords) ·
+[B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
