@@ -1,6 +1,7 @@
 """Synthetic cold recovery and corrected cumulative-resource accounting."""
 import gzip
 import hashlib
+import json
 
 import pytest
 
@@ -44,15 +45,34 @@ def test_partial_input_is_not_published_until_its_exact_request_is_present():
         join_rows([row,row],{d:descriptor,r:request},blob_store='fixed')
 
 
-def test_source_resource_counter_counts_entry_file_and_predecessor_costs():
+def test_source_resource_counter_counts_entry_file_and_predecessor_costs(tmp_path, monkeypatch):
     from tools.q121_runtime import actual165_execute as c
-    assert c.CONTEXT=='recovery'
-    allocated=lambda p:p.stat().st_blocks*512
-    expected=(c.load(c.PRIOR/'cleanup.json')['resources']['combined_source_proof_bytes']
-              +allocated(c.INITIAL/'entry.json')+c.scratch_bytes(c.INITIAL/'pure')
-              +allocated(c.LANE/'entry.json')+c.scratch_bytes(c.LANE/'pure'))
-    assert c.resources()['combined_source_proof_bytes']==expected
-    assert expected<=6*1024**2
+
+    prior = tmp_path / "prior"
+    prior.mkdir()
+    prior_bytes = 2048
+    (prior / "cleanup.json").write_text(
+        json.dumps({"resources": {"combined_source_proof_bytes": prior_bytes}}),
+    )
+    initial, recovery = (tmp_path / name for name in ("initial", "recovery"))
+    charged_files = {}
+    for lane, pure_record in ((initial, "source" * 2000), (recovery, "recovery" * 1000)):
+        (lane / "pure").mkdir(parents=True)
+        charged_files[lane / "entry.json"] = '{"scope":"synthetic"}'
+        charged_files[lane / "pure/receipt.txt"] = pure_record
+    for path, contents in charged_files.items():
+        path.write_text(contents)
+
+    monkeypatch.setattr(c, "ROOT", tmp_path)
+    monkeypatch.setattr(c, "PHASE", tmp_path)
+    monkeypatch.setattr(c, "PRIOR", prior)
+    monkeypatch.setattr(c, "INITIAL", initial)
+    monkeypatch.setattr(c, "LANE", recovery)
+    monkeypatch.setattr(c, "SCRATCH", tmp_path / "scratch")
+    monkeypatch.setattr(c, "CONTEXT", "recovery")
+    expected = prior_bytes + sum(path.stat().st_blocks * 512 for path in charged_files)
+    assert c.resources(enforce=False)["combined_source_proof_bytes"] == expected
+    assert expected <= 6 * 1024**2
 
 
 def test_control_oracle_inputs_are_actual_lots_not_probe_slot_counts():

@@ -1,10 +1,10 @@
 from pathlib import Path
 from types import SimpleNamespace
-import sys
 
 import pytest
 
 from tools.q121_runtime.cold164.boundary import ColdViolation
+from tools.q121_runtime.cold164 import canonical_boundary
 from tools.q121_runtime.cold164.canonical_boundary import CanonicalColdBoundary, MODULES, PACKAGES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,9 +34,14 @@ def test_parent_packages_only_get_actual_namespace_paths():
 
 def test_preloaded_wrong_module_is_not_allowed_even_if_its_name_is_allowed(monkeypatch):
     guard = CanonicalColdBoundary(ROOT)
-    monkeypatch.setitem(sys.modules, "quantbt.diagnostics.apf.contracts", SimpleNamespace(__file__="/tmp/impostor.py"))
+    name = "quantbt.diagnostics.apf.contracts"
+    modules = {name: SimpleNamespace(__file__=str(guard.path(name)))}
+    monkeypatch.setattr(canonical_boundary, "sys", SimpleNamespace(modules=modules))
+    guard.inspect()
+    modules[name] = SimpleNamespace(__file__="/tmp/impostor.py")
     with pytest.raises(ColdViolation, match="origin/hash"):
         guard.inspect()
+    assert guard.violations == ["loaded source origin/hash differs: " + name]
 
 
 @pytest.mark.parametrize("event,args", [("socket.connect", ()), ("subprocess.Popen", ()),

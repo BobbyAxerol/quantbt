@@ -81676,3 +81676,54 @@ lịch sử. Cả sáu job đã bắt đầu trong lượt mới. Các biên
 nhận pin, push, dispatch và watcher nằm ở `gate-e-c63a6ac`.
 [Core mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945) ·
 [Native mới](https://github.com/BobbyAxerol/quantbt/actions/runs/47159541237)
+
+###### Gate E B8 · Stage3 race hủy và hồi quy ingress
+
+Probe portfolio Stage3 dùng tape tổng hợp đã sửa thứ tự
+source theo `clock164_inputs.amend` và đúng hai wheel
+CPython 3.12 của `31f4d46`. Fill của lệnh đang chờ hủy
+xảy ra ở `request + 0,5 ms`, trước khi hủy có hiệu lực ở
+`request + 1 ms`. Giữ task 201, order 51456, lệnh hủy 301
+và đúng mask. Fee 12.000 đơn vị native ghi một lần. Cả
+hai phản hồi hủy và clock nhận khớp oracle. Cold audit
+kiểm 414 trạng thái quan sát, bốn fill và NAV cuối
+19.998,91773606 USDT. Bốn ca âm kiểm parent mask, clock
+yêu cầu, hiệu lực và nhận report. Dữ liệu tổng hợp xác
+nhận hành vi mô phỏng và đọc lại packet trong phạm vi này.
+
+Budget một account, một worker, 100 giây, 1 GiB address
+space và 64 MiB đĩa tăng với sàn 5 GiB. Đã hash 34 file
+giữ, kiểm 193 PID và thu 30.265.344 byte cùng 923 inode.
+Cold SHA-256
+`85d16b35b5e68cb3d71d79e96e726cfa9aff0033caab95825fed04e3638b10c6`
+và cleanup
+`41763ba621132b81a359c3c8032daf31ffd46570ca21931535ed5fa4619e4766`
+trong `gate-e-31f4d46/stage3-shared-current-oracle`.
+
+Hồi quy source **29/29** kiểm ingress sau refactor gồm
+đúng năm loại action công khai và binding sau combined
+preflight. Cold boundary kiểm origin/hash của đúng module
+được nạp trước. Q12115, Mode 5, MLR02 và QMS03/QMS06
+đối chiếu byte Git cũ, phép thử đột biến và việc guard cũ
+từ chối nguồn hội tụ. Biên nhận
+`portable-ingress-and-reviewed-source` lưu JUnit và cleanup
+`2c3360bbd190dfc57fd1612cb320d28dae8790269ca2eb652be2a261eec250f7`.
+
+Sửa cổng đọc tar để giới hạn số header, loại member và
+metadata 16 KiB ở bước xử lý header trước khi đọc payload.
+Các phiên bản CPython trên runner gọi bước này qua decoder
+nội bộ. Fixture recovery giữ phép tính đủ chi phí source
+tích lũy qua các file tổng hợp có block allocation thật.
+Hồi quy **28/28** cùng 10 subtest đạt. Bộ đọc archive đạt
+**17/17** cùng 10 subtest trên từng thư viện chuẩn 3.11.18
+và 3.13.18 đã ghim, chạy trên interpreter local 3.12.13.
+Lượt hosted `c63a6ac` bắt đầu trước các thay đổi này.
+[Mã tarfile CPython 3.11.18](https://github.com/python/cpython/blob/v3.11.18/Lib/tarfile.py#L1232-L1269)
+
+Các lượt source dùng một worker, tăng 16 MiB mỗi lượt và
+giữ sàn 5 GiB. Lượt tương thích thư viện tăng tối đa
+8 MiB. Đã giữ log, JUnit và hai file upstream đã hash.
+Cleanup thu lần lượt 40.960, 81.920 và 20.480 byte.
+Hai biên nhận cuối có SHA-256
+`bc997cf8d22fd276adbc62fcf2828e81a823398d677c23ea3a87904eb45face1`
+và `e3e3811de0fa4b702fe2ddcf6914b5190bf87bc58277e6f52f0094d77b64320b`.

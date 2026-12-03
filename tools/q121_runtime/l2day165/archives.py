@@ -55,19 +55,18 @@ def members(path, kind, budget, *, prefix_only=False):
     if kind == "book400":
         headers_seen = [0]
         class BoundedTarInfo(tarfile.TarInfo):
-            @classmethod
-            def frombuf(cls, buf, encoding, errors):
-                info = super().frombuf(buf, encoding, errors)
+            def _proc_member(self, archive):
+                # Recent tarfile versions decode headers without calling the public frombuf hook.
                 headers_seen[0] += 1
                 if headers_seen[0] > 128:
                     raise ArchiveError("ARCHIVE_HEADER_COUNT_EXCEEDED")
                 metadata = {tarfile.XHDTYPE, tarfile.XGLTYPE, tarfile.GNUTYPE_LONGNAME}
-                if info.type in metadata:
-                    if info.size > 16384:
+                if self.type in metadata:
+                    if self.size > 16384:
                         raise ArchiveError("TAR_METADATA_SIZE_EXCEEDED")
-                elif info.type not in {tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE}:
+                elif self.type not in {tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE}:
                     raise ArchiveError("NONREGULAR_TAR_MEMBER")
-                return info
+                return super()._proc_member(archive)
         compressed = gzip.GzipFile(filename=path, mode="rb")
         reader = MeteredReader(compressed, budget)
         try:

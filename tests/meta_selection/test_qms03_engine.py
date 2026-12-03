@@ -425,11 +425,21 @@ def test_q3_t08_pending_portable_maturity_and_observer_failed_attempt_retained(
 
 
 def test_q3_t08_phase_scope_does_not_modify_execution_financial_or_sampler_sources():
+    from hashlib import sha256
     import json
+    from tests.meta_selection.current_source_assertions import current_source_rejects_historical_certificate
+    from tools import portfolio_repair_source_guard as guard
     from tools.m5_12_source_guard import verify_current_source
-    source = verify_current_source()
-    assert source["current_source_qualified"] and source["financial_source_changed"]
-    assert source["historical_receipts_unchanged"] and not source["native_artifacts_qualified"]
+
+    source = current_source_rejects_historical_certificate(verify_current_source)
+    qualification = guard._qualification_manifest()
+    raw = guard.MANIFEST.read_bytes()
+    assert sha256(raw).hexdigest() == guard.MANIFEST_SHA256
+    repair = json.loads(raw)["sources"]["src/quantbt/core/engine.py"]
+    name = "src/quantbt/core/engine.py"
+    archived = guard._blob(qualification["baseline_commit"], name, repair["before_sha256"])
+    assert guard._blob(qualification["source_commit"], name, repair["after_sha256"]) != archived
+    assert baseline.git("show", f"{source['source_commit']}:{name}") != archived
     prefix = "benchmarks/optimization/meta_selection/"
     receipt_name = prefix + "qms03_gate_receipt.json"
     created = baseline.git("log", "--diff-filter=A", "--format=%H", "--", receipt_name).decode().splitlines()

@@ -190,27 +190,49 @@ def test_deadline_before_first_ask_is_observable_no_fake_score(tmp_path):
     assert caught.value.mode5_metadata["compute_bill"]["original_account_observations"] == 0
 
 
-def test_reviewed_source_guard_rejects_unreviewed_bytes():
+@pytest.fixture
+def reviewed_continuous_amendment():
+    import json
+    import subprocess
+    from tools.mode5_public_source_guard import CONTINUOUS, ROOT
+
+    commit = "7cc906bfa940160b7100a0452387aa3e60431703"
+    raw = subprocess.check_output(
+        ["git", "show", f"{commit}:{CONTINUOUS.relative_to(ROOT)}"], cwd=ROOT,
+    )
+    assert raw == CONTINUOUS.read_bytes()
+    return commit, json.loads(raw)
+
+
+def test_reviewed_source_guard_rejects_unreviewed_bytes(reviewed_continuous_amendment):
+    from tests.meta_selection.current_source_assertions import verify_convergence_source
+    from tests.metrics.source_guard import committed_blob
     from tools.mode5_public_source_guard import ROOT, without_public_additions
+
+    verify_convergence_source()
     name = "src/quantbt/endpoint.py"
-    source = (ROOT / name).read_bytes()
+    with pytest.raises(AssertionError, match="unreviewed Mode5 public bytes"):
+        without_public_additions((ROOT / name).read_bytes(), name)
+    commit, amendment = reviewed_continuous_amendment
+    source = committed_blob(commit, name, amendment["existing"][name])
     assert without_public_additions(source, name) != source
     with pytest.raises(AssertionError, match="unreviewed Mode5 public bytes"):
         without_public_additions(source + b"\n# unreviewed mutation\n", name)
 
 
-def test_continuous_amendment_preserves_parent_and_rejects_unreviewed_modules():
-    import json
+def test_continuous_amendment_preserves_parent_and_rejects_unreviewed_modules(reviewed_continuous_amendment):
     import subprocess
-    from tools.mode5_public_source_guard import ROOT, CONTINUOUS, without_continuous
-    amendment = json.loads(CONTINUOUS.read_text())
-    for name in amendment["existing"]:
-        source = (ROOT / name).read_bytes()
+    from tests.metrics.source_guard import committed_blob
+    from tools.mode5_public_source_guard import ROOT, without_continuous
+
+    commit, amendment = reviewed_continuous_amendment
+    for name, expected in amendment["existing"].items():
+        source = committed_blob(commit, name, expected)
         parent = subprocess.check_output(["git", "show", amendment["entry"]+":"+name], cwd=ROOT)
         assert without_continuous(source, name) == parent
         assert without_continuous(parent, name) == parent
-    for name in amendment["new"]:
-        source = (ROOT / name).read_bytes()
+    for name, expected in amendment["new"].items():
+        source = committed_blob(commit, name, expected)
         assert without_continuous(source, name) == b""
         with pytest.raises(AssertionError, match="unreviewed Mode5 public bytes"):
             without_continuous(source + b"\n# unreviewed mutation\n", name)
