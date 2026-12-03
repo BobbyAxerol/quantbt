@@ -1,14 +1,26 @@
 """Pure successor arithmetic/source guards; execution belongs to the main agent."""
 import ast
 import hashlib
+import subprocess
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from tools.q121_runtime.packet_public import successor_bounds as s
 from tools.q121_runtime.packet_public.n07_facts import purposes
 from tools.q121_runtime.packet_public.requests import build
+
+
+@pytest.fixture(scope="module")
+def historical_packet_source(tmp_path_factory):
+    # Source commit bound by the final Packet A V2 report.
+    commit = "9f7655f31ffd4aae3f5c0a1a101b0081f0768625"
+    root = tmp_path_factory.mktemp("packet-a-v2-normal-source")
+    for name in s.SOURCE_FILES:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=s.ROOT))
+    return root
 
 
 def test_independent_cardinality_equations_and_reachable_occurrences():
@@ -61,15 +73,18 @@ def test_missing_authentication_and_semantic_gaps_remain_holds():
     assert proof["complete_error_custody_certified"] is False
 
 
-def test_reviewed_source_induction_qualifies_only_normal_bounds():
-    pins = {name: hashlib.sha256((s.ROOT/name).read_bytes()).hexdigest() for name in s.SOURCE_FILES}
-    proof = s.certificate("G02", variant="future", trusted_pins=pins)
+def test_reviewed_source_induction_qualifies_only_normal_bounds(historical_packet_source):
+    pins = {name: hashlib.sha256((historical_packet_source/name).read_bytes()).hexdigest()
+            for name in s.SOURCE_FILES}
+    proof = s.certificate("G02", variant="future", trusted_pins=pins, root=historical_packet_source)
     assert proof["normal_source_certified"] is True, proof
     assert proof["status"] == "PROVED_NORMAL_SOURCE_BOUNDS_ONLY"
     assert proof["native_execution_authorized"] is False
     assert proof["complete_error_custody_certified"] is False
     pins[s.SEMANTIC_PROOF] = "0"*64
-    assert s.certificate("G02", variant="future", trusted_pins=pins)["normal_source_certified"] is False
+    changed = s.certificate("G02", variant="future", trusted_pins=pins, root=historical_packet_source)
+    assert changed["normal_source_certified"] is False
+    assert f"authenticated source pin: {s.SEMANTIC_PROOF}" in changed["unresolved"]
 
 
 def test_unknown_purpose_and_changed_request_are_not_admitted():
@@ -81,8 +96,14 @@ def test_unknown_purpose_and_changed_request_are_not_admitted():
     assert s.identity(request) != s.identity(different)
 
 
-def test_source_guard_checks_projection_in_addition_to_hashes():
-    s._renderer_guard(Path(s.ROOT))
+def test_source_guard_checks_projection_in_addition_to_hashes(historical_packet_source):
+    s._renderer_guard(historical_packet_source)
+    current_pins = {name: hashlib.sha256((s.ROOT/name).read_bytes()).hexdigest() for name in s.SOURCE_FILES}
+    current = s.certificate("G02", variant="future", trusted_pins=current_pins)
+    assert current["status"] == "HOLD_SOURCE_CERTIFICATE"
+    assert "closed summary top-level branches" in current["unresolved"]
+    assert not current["normal_source_certified"]
+    assert not current["native_execution_authorized"] and not current["complete_error_custody_certified"]
     tree = ast.parse('def f(values, names):\n    return dict(zip(names, values))\n')
     with pytest.raises(s.Unknown, match="closed renderer"):
         s._whole_function(tree, 'def f(values, names):\n    return dict(zip(names, values, strict=True))\n')

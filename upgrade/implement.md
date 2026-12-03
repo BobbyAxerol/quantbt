@@ -80911,3 +80911,17 @@ formatter của lượt gốc. Phép kiểm giữ 15 request, dự toán
 refusal khi constructor hoặc formatter ngoài phạm vi
 ghim. Cleanup giữ JUnit và 208 fixture, thu 2.514.944
 byte và 251 inode.
+
+Packet A successor bounds đạt **29/29**. 44 blob Git của
+`9f7655f` giữ proof output lịch sử và đối chứng hash bị sửa.
+Checkout hiện thời vẫn trả `HOLD_SOURCE_CERTIFICATE` dù cấp
+đủ hash, do nhánh projection đã thay đổi. Cleanup thu
+868.352 byte và 75 inode, giữ JUnit cùng 45 fixture.
+
+Đã so 18 JUnit local với index Core 3.11 trên pin khởi
+chạy. Có 330 ID lỗi cũ khớp chính xác với PASS ở các lượt
+local tương ứng. Mỗi JUnit chỉ có hiệu lực trong pin,
+fixture và loại kiểm đã ghi. Dùng bảng so để chọn ca chạy
+lại trên ứng viên, không suy ra trạng thái cho 926 ID còn
+lại. Ledger nằm trong lane
+`gate-e-0e71b81/focused-junit-vs-core-baseline.json`.
