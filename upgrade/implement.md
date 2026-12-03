@@ -81836,3 +81836,58 @@ trong `gate-e-c63a6ac/carry167-current-source-shard*`. Đây là
 bằng chứng local cho shard này. Còn đối chiếu log hosted
 cùng ứng viên theo E4. Owner Q121/WFO giữ phần benchmark R05
 và phase 16.7.
+
+###### Gate E B8 · Đối chiếu bằng chứng RI trên wheel c63a6ac
+
+Đã cài offline một site từ artifact CPython 3.12
+`15754024073`, Native run `47159541237` attempt 1 và job
+`144442870260`. Pin `c63a6acecd66e1737102925a46b04cbd457693cd`,
+tree `60e0f2c1fa3912572cfa0d16028eee64d76eb0aa`. Cả **51/51**
+ca bổ sung đạt qua bốn tiến trình cold lần lượt. Mỗi tiến
+trình kiểm module origin và native ELF, từng selector đồng
+nhất với JUnit. Hai ca CLI kiểm riêng origin của cả hai
+tiến trình con. Giữ cùng roster, các kỳ vọng và fixture đã
+ghim theo Step 58. [Artifact Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47159541237)
+
+Ghép với V11-01 đã đạt, sổ có **60 ID khác nhau** trên cùng
+artifact. Số ca theo hàng có thể giao nhau.
+
+| Step 58 | Bằng chứng local trên đúng pin |
+| --- | --- |
+| #01 | Chín ca V11-01 đã có biên nhận theo hai role. |
+| #11 | 12 ca depth, FOK, pending receipt, transfer và funding sau restore. |
+| #12 | Chờ manifest hai workflow và sáu job. |
+| #19 | 15 ca gồm cash, producer, typed readback và tám ca outcome projection. |
+| #27 | Tám ca provider vintage, lifecycle budget và checkpoint. |
+| #28 | Sáu ca Quick, Research, Forward và APF, gồm hai ca CLI. |
+| #29 | 13 ca trên bốn critical pair và một lượt quay lui A207. Đối chiếu đủ 64 dòng V1.2 theo owner, chứng cứ và disposition hiện hành. |
+
+Lượt A207 dùng đúng Core wheel từ artifact trên cùng Native
+A204 được lưu. Manifest kiểm lại 27 file fixture giữa các
+pin. Ba capability BAR1M mới bị từ chối trước session.
+Control funding A204 chạy hai fill và stdout khớp biên nhận
+gốc, SHA-256
+`98651111488e3a01491f1182f36784e992050bf7479bf9ab880e8628fcd77a17`.
+Biên nhận fallback A176 dành riêng cho checkpoint recorded V6.
+[Hồ sơ A207](../docs/upgrades/convergence-a207-pre-ci-correctness-review.json)
+
+Lượt RI dùng một worker, tổng budget 545 giây, 1 GiB
+address space và 160 MiB đĩa. A207 giữ một worker, 90 giây,
+1 GiB và 96 MiB. Cả hai giữ sàn 5 GiB, 10.000 inode và
+niêm phong bằng chứng trước cleanup. RI giữ 208 mục fixture
+và thu 31.850.496 byte cùng 1.212 inode. A207 thu 47.079.424
+byte và 921 inode. Hai receipt cleanup SHA-256
+`3ba0f1f9ba585d7029ce577d4e1124d363bf433184a18139d21a3ff505eb4cdd`
+và
+`9356b7f66a4a312db03c19e9d64b2e2fcfd869955a7f62f7e16f6300324ed4fb`.
+Chỉ mục `gate-e-c63a6ac/ri-e5-candidate-local-evidence-index.json`
+có SHA-256
+`9e1df56b2b9e26b226f4203015ac820f0a8930b1eccfe97cf38d86ffb6da2ef9`.
+
+Core trên pin này đang ở bước Test cả ba job. Gate E vẫn
+cần E4 cùng SHA/tree và rà log, artifact cùng RI-12 trước
+khi chốt bảy phần E5. Cả 64 dòng V1.2 hiện mang
+`SCOPED_EVIDENCE_FULL_GATE_OPEN`. Quyền nguồn thực, pilot,
+29 signoff, RI-10 `PLAN_ONLY` và RI-F zero looks tiếp tục
+theo register. [Core run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
