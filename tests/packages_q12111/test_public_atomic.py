@@ -8,12 +8,12 @@ from dataclasses import replace
 
 import pytest
 
-from test_public_packages import (
-    balances, command, instrument, opportunity, request, rows, run,
-)
 from quantbt.core.order_execution import OrderExecutionFee, OrderExecutionScheduledCommand
 from quantbt.core.package_events import PackageQuote
 from quantbt.core.package_execution import PackageExecutionBundle, PackagePlan, PackageTrade
+from tests.packages_q12111.test_public_packages import (
+    balances, command, instrument, opportunity, request, rows, run,
+)
 
 
 ZERO = (0, 0, 0, 0, 0, 0, 0)

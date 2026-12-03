@@ -3,8 +3,6 @@ from dataclasses import replace
 
 import pytest
 
-from test_public_packages import (balances, command, instrument, opportunity, request,
-                                 rows, run)
 from quantbt.core.financial_replay import FinancialInstrument, FinancialPrice
 from quantbt.core.order_execution import (OrderExecutionScheduledCommand,
     OrderExecutionCommand, OrderExecutionInstrument)
@@ -12,6 +10,9 @@ from quantbt.core.package_execution import PackagePlan, PackageTrade, PackageHed
 from quantbt.core.product_lifecycle import ProductFactor
 from quantbt.core.risk import (RiskRequest,RiskFrame,RiskProfile,CollateralSchedule,
     CollateralTier,MarginParameters)
+from tests.packages_q12111.test_public_packages import (
+    balances, command, instrument, opportunity, request, rows, run,
+)
 
 
 def hedge_request(*,locus="client"):

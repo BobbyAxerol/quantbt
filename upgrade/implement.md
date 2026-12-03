@@ -80632,3 +80632,12 @@ source hiện tại và ELF A206, gồm quarterly WFO, ba ca thiếu
 path và hai ca BAR refusal. Bộ window rộng hơn giữ exit 124
 trước JUnit, chưa nhận PASS. Log/inputs/JUnit và biên nhận
 cleanup của lượt focused nằm trong lane `gate-e-05f4128`.
+
+Đã bổ sung guard/config hiện hành vào các fixture trích method
+và cô lập row-profile audit hook trong một shard riêng. C01
+vẫn có trong roster, chạy độc lập đạt **46/46**. Sáu module
+fixture đạt **163/163**. Đã dùng import theo package cho chuỗi
+fixture OMA SDK. Module đích chạy riêng đạt **8/8** và năm
+module package thu thập đủ 319 ca. Cleanup fixture tổng hợp
+thu 356.352 byte và 87 inode sau rà 197 PID, giữ hash của
+35 file giả lập, JUnit và log. [Sharder](../tools/run_test_shards.py)

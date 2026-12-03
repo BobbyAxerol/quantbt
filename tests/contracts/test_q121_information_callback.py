@@ -8,6 +8,7 @@ import pytest
 
 from quantbt.backends.financial_order_adapter import FinancialOrderContext, _feedback_execution, run_native_financial_orders
 from quantbt.contracts import InformationKeyV1, InformationRevisionV1, InformationViewV1
+from quantbt.endpoint import EndpointConfig
 from tests.q12116.test_venue_attached_route import route
 from tests.q12116.test_venue_attached_binding import binding, request
 
@@ -121,7 +122,7 @@ def test_callback_bound_object_retains_no_future_owner_even_in_its_private_field
     ("fill_replay", {"fill_replay_accounting_backend": "native_currency_v1"}),
 ])
 def test_information_keyword_rejects_unsupported_routes_before_backend(mode, metadata):
-    endpoint = NS(config=NS(mode=mode, metadata=metadata, native_order_ambiguity_capture_limit=None))
+    endpoint = NS(config=EndpointConfig(mode=mode, metadata=metadata))
     with pytest.raises(ValueError, match="information_view requires"):
         route()(endpoint, information_view=view()[0])
 
@@ -131,7 +132,7 @@ def test_exact_route_passes_view_only_when_explicit_and_preserves_legacy_call(mo
     def registered_stub(r, **kwargs):
         calls.append((r, kwargs)); return "PURE_ROUTE_STUB"
     monkeypatch.setitem(sys.modules, "quantbt.backends.financial_order_adapter", NS(run_native_financial_orders=registered_stub))
-    endpoint = NS(config=NS(mode="orders", report_level="score", native_order_ambiguity_capture_limit=None,
+    endpoint = NS(config=EndpointConfig(mode="orders", report_level="score",
         metadata=dict(event_accounting_backend="native_currency_v1", financial_order_input_mode="strategy")), result=None)
     v, _, _ = view(); strategy = NS(on_order_event=lambda c: None); r = request(binding())
     assert route()(endpoint, financial_request=r, strategy=strategy, information_view=v) == "PURE_ROUTE_STUB"

@@ -17,9 +17,9 @@ from quantbt.core.product_lifecycle import ProductFactor
 from quantbt.core.risk import (
     CollateralSchedule, CollateralTier, MarginParameters, RiskFrame, RiskProfile, RiskRequest,
 )
-from test_public_atomic import atomic_request, trace_times, with_quotes
-from test_public_hedge import hedge_request
-from test_public_packages import balances, command, run
+from tests.packages_q12111.test_public_atomic import atomic_request, trace_times, with_quotes
+from tests.packages_q12111.test_public_hedge import hedge_request
+from tests.packages_q12111.test_public_packages import balances, command, run
 
 
 I64_MAX, U64_MAX = (1 << 63) - 1, (1 << 64) - 1

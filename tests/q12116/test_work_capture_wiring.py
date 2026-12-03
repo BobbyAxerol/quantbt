@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt.backends._financial_wfo_ownership import claim_financial_wfo_actor
 from quantbt.optimization.wfo_work_lineage import generation_cursor, finish_generation
 from quantbt.optimization.work_lineage import account_scope
 
@@ -223,11 +224,16 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
         if fails == phase:
             raise ValueError("literal " + phase + " failure")
     request = SimpleNamespace(observation_plan=SimpleNamespace(grid_times=(2, 3), opening_at=1), as_of=3)
+
+    class Actor:
+        def on_order_event(self, context):
+            return ()
+
     def prepare(retention):
         action("prepare")
         def factory():
             action("factory")
-            return SimpleNamespace(on_order_event=lambda context: ())
+            return Actor()
         return SimpleNamespace(request=request, strategy_factory=factory if callback else None)
     def execute(endpoint, request, *, strategy):
         action("execution")
@@ -244,7 +250,7 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
              account_scope=account_scope, financial_component=lambda request: request,
              FinancialCallbackPolicy=definitions("src/quantbt/backends/_financial_callback.py", {"FinancialCallbackPolicy"}, {})["FinancialCallbackPolicy"],
              execute_financial_wfo_account=execute, score_financial_wfo=score,
-             register_financial_result=register,
+             register_financial_result=register, claim_financial_wfo_actor=claim_financial_wfo_actor,
              FinancialWfoResultV1=lambda *args: args, MappingProxyType=__import__("types").MappingProxyType))
     window = SimpleNamespace(prepare=prepare, parts=(), route="event_driven", source_signature="b" * 64,
         schema="literal_window", period=SimpleNamespace(opening_at_ns=1, closing_at_ns=3, first_action_at_ns=2))

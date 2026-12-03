@@ -32,8 +32,10 @@ CHRONOLOGY_CAPTURE_TESTS = {
     "q12116/test_event_chronology_owner.py",
     "q12116/test_event_chronology_public.py",
 }
-# These suites replace or mutate the canonical package namespace for source-only checks.
+# These source-only suites change process-wide import state or policy.
 SOURCE_NAMESPACE_TESTS = {
+    # The sealed row-profile worker applies an irreversible process audit hook.
+    "liquidity_q121165/test_row_order_frontier.py",
     "q12116/test_carry167_actual_public_types.py",
     "q12116/test_carry167_field_metadata_declaration.py",
     "q12116/test_carry167_full_preparation.py",

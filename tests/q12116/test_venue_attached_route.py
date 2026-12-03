@@ -7,6 +7,9 @@ import sys
 import pytest
 
 from quantbt.adapters.venue_attached import VenueAttachedBindingV1
+from quantbt.core.event_contracts import reject_retired_event_contract
+from quantbt.core.order_contingent import validate_modeled_bar_path_protection_feedback
+from quantbt.endpoint import EndpointConfig, _validate_native_order_ambiguity_config
 from tests.q12116.test_venue_attached_binding import binding, request
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,6 +21,7 @@ def adapter(log):
     node = next(n for n in ast.parse(path.read_bytes()).body
                 if isinstance(n, ast.FunctionDef) and n.name == "run_native_financial_orders")
     namespace = dict(__package__="quantbt.backends", FinancialReplayRequest=FinancialReplayRequest,
+        validate_modeled_bar_path_protection_feedback=validate_modeled_bar_path_protection_feedback,
         run_financial_replay=lambda r: log.append(("registered_stub_not_account", r)) or "raw-stub",
         adapt_native_financial_result=lambda r, raw, extra_metadata, execution_binding: dict(
             raw=raw, metadata=extra_metadata, execution_binding=execution_binding))
@@ -80,7 +84,11 @@ def route():
         body=body + [ast.Return(value=ast.Constant(value="nonfinancial-fallthrough"))],
         decorator_list=[], returns=None, type_params=[])
     module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), function], type_ignores=[])
-    namespace = dict(__package__="quantbt", _validate_native_order_ambiguity_config=lambda c: None)
+    namespace = dict(
+        __package__="quantbt",
+        reject_retired_event_contract=reject_retired_event_contract,
+        _validate_native_order_ambiguity_config=_validate_native_order_ambiguity_config,
+    )
     exec(compile(ast.fix_missing_locations(module), str(path), "exec"), namespace)
     return namespace[function.name]
 
@@ -91,7 +99,7 @@ def route():
     ("fill_replay", {"fill_replay_accounting_backend": "native_currency_v1"}),
 ])
 def test_nonfinancial_family_wfo_binding_rejected_before_backend(mode, metadata):
-    endpoint = NS(config=NS(mode=mode, metadata=metadata, native_order_ambiguity_capture_limit=None))
+    endpoint = NS(config=EndpointConfig(mode=mode, metadata=metadata))
     with pytest.raises(ValueError, match="venue_binding requires"):
         route()(endpoint, venue_binding=binding())
 
@@ -103,7 +111,7 @@ def test_existing_financial_route_passes_exact_binding_and_request(monkeypatch):
     monkeypatch.setitem(sys.modules, "quantbt.backends.financial_order_adapter",
         NS(run_native_financial_orders=registered_stub))
     b = binding(); r = request(b)
-    endpoint = NS(config=NS(mode="orders", report_level="score", native_order_ambiguity_capture_limit=None,
+    endpoint = NS(config=EndpointConfig(mode="orders", report_level="score",
         metadata=dict(event_accounting_backend="native_currency_v1", financial_order_input_mode="orders")), result=None)
     assert route()(endpoint, financial_request=r, venue_binding=b) == "typed-static-result-stub"
     assert calls == [(r, dict(strategy=None, input_mode="orders", report_level="score", venue_binding=b))]

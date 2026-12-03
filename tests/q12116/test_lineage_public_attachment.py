@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 import pytest
 
+from quantbt.optimization.reactive_result_report_work import transfer_financial_result
 from quantbt.optimization.work_capture import capture_actual_work, current_capture, work_span
 
 
@@ -35,13 +36,13 @@ def test_exact_source_window_labels_use_economic_parts_not_presentation_index(co
 
 @pytest.fixture
 def attach():
-    # Execute only the unchanged function node; backend imports cross the cold boundary.
+    # Execute only the attachment function with its original custody dependencies.
     tree = ast.parse(SOURCE.read_text(), filename=str(SOURCE))
     functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
                  and node.name == "attach_financial_wfo_result"]
     assert len(functions) == 1
     namespace = {"replace": replace, "MappingProxyType": MappingProxyType,
-                 "current_capture": current_capture}
+                 "current_capture": current_capture, "transfer_financial_result": transfer_financial_result}
     method = ast.Module(body=functions, type_ignores=[])
     exec(compile(method, str(SOURCE), "exec"), namespace)
     return namespace["attach_financial_wfo_result"]
