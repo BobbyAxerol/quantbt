@@ -1,0 +1,46 @@
+{
+  "cleanup": {
+    "observed_free_bytes": 41357312,
+    "observed_free_inodes": 909,
+    "pids": 175,
+    "source_unchanged": true,
+    "status": "PASS_CUSTODY"
+  },
+  "comparison": "A194C/A194D two-sided IOC",
+  "deltas_by_economic_time": [
+    [
+      10,
+      -1800000
+    ],
+    [
+      30,
+      -1800000
+    ]
+  ],
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-194-prep/read_quantbt_postings.py": "c128766e4bce952581b26ac29d8aef1d484bd5bfb5b5bbaec95ba57c62cfc8e9",
+    ".maturin/convergence-acceptance/attempt-194-prep/run_quantbt_postings.py": "4245e40c0f3d655d96ee706ada9cccec493c8021906a49a06318635488d92e8e",
+    ".maturin/convergence-acceptance/attempt-194/a194e/cash-postings.json": "1249593f91098fd53622c06194b21d522d3d6e2fbabaae6c57e1dd3f36f71fab",
+    ".maturin/convergence-acceptance/attempt-194/a194e/cleanup.json": "047e5df6f8bef0b655ab2a0d39ac79d600af2b4fe3d9187c4cf991cac00c4312",
+    ".maturin/convergence-acceptance/attempt-194/a194e/direct-result.json": "ea21985756a9d3dda0516f7fc3c6e63624d8a6df327474d616089efa8b30a686",
+    ".maturin/convergence-acceptance/attempt-194/a194e/entry.json": "dafe307d2f2eddcdb587812ab9dc1d5d4ae81d8a160ba08a14c01d1750bb8dfc",
+    ".maturin/convergence-acceptance/attempt-194/a194e/execution.json": "206d58e62954849d54cd34919369ce7bc12fb46b23623127b11266fb51bd56dd",
+    ".maturin/convergence-acceptance/attempt-194/a194e/install.json": "57642c7d138bb0c8dc698fc471d3e696ab497f360fd18ce6d22d8edc33a85311",
+    ".maturin/convergence-acceptance/attempt-194/a194e/install.log": "667279d891e676165408ad1d282aa5ab6c448c52d67494b2fa73fa2a6432d211",
+    ".maturin/convergence-acceptance/attempt-194/a194e/install.time": "24d10e6fa55ea436e6b7f780d4f0a681a43c3ce6d47f98e600cd15c9ced99ce1",
+    ".maturin/convergence-acceptance/attempt-194/a194e/probe.json": "245af2ba63f275851a7ae98c31df1dc999e6ca15760c383217baec4f9a1ce2d1",
+    ".maturin/convergence-acceptance/attempt-194/a194e/probe.log": "92ba9292927f3a3c7812e5b6bafaa9c2f28966137b5ff8a8f7f79c6802840983",
+    ".maturin/convergence-acceptance/attempt-194/a194e/probe.time": "8666f0bcc1f253b82944eb751132122e4ff733e441b09ef57b0cd0c7a86ffbaa",
+    ".maturin/convergence-acceptance/attempt-194/a194e/tape.json": "bf9a28a339d487f01ab98e3b650c8574f953ffd0dddff64f6209a910c0460e4f"
+  },
+  "native_bucket_end": {
+    "Available": 99996400000,
+    "Locked": 0,
+    "Reserved": 0
+  },
+  "native_rows": 10,
+  "same_a194d_trace": true,
+  "schema": "quantbt.convergence.c2.native_cash_readback.v1",
+  "status": "MATCHED_NATIVE_CASH_POSTINGS",
+  "unit": "USDT 0.00000001"
+}

@@ -79050,3 +79050,11 @@ thu hồi 759.853.056 byte site Nautilus và 41.357.312 byte
 site QuantBT. Giữ bảy wheel và các receipt đạt/lỗi. Review
 phạm vi rộng vẫn theo group 9. CI từ xa giữ gate riêng.
 [Biên nhận đối chứng](../docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json)
+
+A194E đọc trực tiếp đủ 10 dòng `account.cash_postings` từ cùng
+tuple QuantBT và fixture A194D. Sau đối chiếu từng bucket theo
+operation, cash ròng giảm đúng 0,018 USDT tại +10 và +30, trùng
+số dư ví theo từng mốc trong Nautilus. Vị thế và reserve cuối bằng
+zero. Giữ trace A194D và ghim receipt riêng cho phép đọc cash
+native. Site offline đã dọn sau kiểm PID và 22 hash.
+[Biên nhận cash A194E](../docs/upgrades/oma/convergence-a194e-native-cash.json)
