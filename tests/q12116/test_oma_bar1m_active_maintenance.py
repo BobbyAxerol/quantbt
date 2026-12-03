@@ -6,6 +6,7 @@ import json
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.bar1m import Bar1MActiveMaintenanceInputsV1, Bar1MExecutableQuoteV1
 from quantbt.contracts.bundle import QualifiedMiniBundle
@@ -16,7 +17,7 @@ from quantbt.contracts.point_risk import PointRiskMarketInputsV1, PointRiskSourc
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_algorithms import ActualFillBracket, ExecutionAlgorithmBundle, FillProfitTarget
 from quantbt.core.order_execution import FEEDBACK_POLICIES, OrderExecutionCommand, OrderExecutionFee
-from quantbt.core.order_maintenance import maintenance_check
+from quantbt.core.order_maintenance import BAR1M_REPEATED_CAPABILITY, maintenance_check
 from quantbt.core.risk import MarginParameters
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills, reports, task, template
@@ -38,6 +39,7 @@ MARK_AT, QUOTE_AT, MANDATE_AT = C2 + 20 * SECOND, C2 + 24 * SECOND, C2 + 25 * SE
 ORDINARY_AT, CANCEL_AT = C2 - 6, C2 + 12 * SECOND
 CALLER = "quantbt.test.bar1m_active_maintenance.v1"
 CAPABILITY = "modeled_bar_path_active_maintenance_v1"
+RETRY, RETRY_MANDATE = 301, 601
 
 
 def derivative_bundle(name, groups):
@@ -141,6 +143,27 @@ def active_request():
         base, order_bundle=orders, risk_request=replace(risk, frame=replace(risk.frame, as_of=END)),
         opening_balances=((0, 1, (300, *ZERO[1:])),),
     ))
+
+
+def repeated_inputs(*, minute_offset=0, depth=2, future_mark="65", reuse_quote=False):
+    inputs = maintenance_inputs(future_mark=future_mark)
+    active = inputs.active_maintenance
+    quote_at = QUOTE_AT + (MINUTE if minute_offset else 10 * SECOND)
+    quotes = active.executable_quotes
+    causes = (MARK_ID + minute_offset, FX_ID + minute_offset)
+    if reuse_quote:
+        causes += (quotes[0].event.event_id,)
+    elif depth:
+        quote = _quote(2, quote_at, -1, depth, 67)
+        quote = replace(quote, available_at=quote_at + 2, received_at=quote_at + 3, maximum_age_ns=2 * SECOND)
+        causes += (quote.event_id,)
+        quotes += (Bar1MExecutableQuoteV1(event=quote, known_at=quote_at + 1, source_record_id="quote-2-at-67"),)
+    retry = maintenance_check(
+        event_id=RETRY_MANDATE, source_id=active.maintenance.source_id, source_sequence=1, at=quote_at + SECOND,
+        account=0, symbol=0, order_id=RETRY, task_id=RETRY, command_id=RETRY,
+        maximum_lots=10, limit_ticks=67, causes=causes,
+    )
+    return replace(inputs, active_maintenance=replace(active, additional_checks=(retry,), executable_quotes=quotes))
 
 
 class RiskActor:
@@ -314,6 +337,126 @@ def test_active_maintenance_checkpoint_keeps_one_cash_and_fee_history(feedback, 
         assert facts(outcome) == facts(expected)
         assert actual_health(outcome) == pytest.approx(actual_health(expected))
         assert actor.caller() == actual_actor.caller()
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("minute_offset", (0, 1), ids=("same-minute", "following-minute"))
+def test_repeated_maintenance_uses_residual_position_and_new_depth(feedback, minute_offset):
+    inputs = repeated_inputs(minute_offset=minute_offset)
+    request = active_request()
+    prepared = prepare_bar1m_close(request, inputs, feedback_policy=feedback)
+    assert BAR1M_REPEATED_CAPABILITY in prepared.request.handshake.required_capabilities
+    result, actor = execute(request, inputs, feedback)
+    assert result.metadata["bar1m_active_maintenance_v1"]["declared_maintenance_event_ids"] == (MANDATE_ID, RETRY_MANDATE)
+    material = fills(result)
+    assert [(row["order_id"], row["fill_price_ticks"], row["fill_delta_lots"]) for row in material] == [
+        (ENTRY, 100, 10), (REDUCTION, 66, 4), (RETRY, 67, 2),
+    ]
+    last_close = C3 + minute_offset * MINUTE
+    last_receipt = RECEIPT + minute_offset * MINUTE
+    assert _clock(material[-1]) == (last_close, last_close, last_receipt)
+    position, = _rows(result, "account.terminal_positions")
+    cash, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 1]
+    assert (position["lots"], position["realized_native_count"], cash["available"], cash["reserved"]) == (4, -202, 92, 0)
+    assert [row["count"] for row in _rows(result, "account.fees")] == [2, 2, 2]
+    terminal, = [row for row in reports(result)
+                 if row["order_id"] == RETRY and row["reason"] == "IMMEDIATE_REMAINDER_CANCELED"]
+    assert (terminal["filled_count"], terminal["terminal_unfilled_count"]) == (2, 4)
+    assert len([row for row in reports(result) if row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"]) == 1
+    traced = [row["maintenance"] for row in result.native.modeled_bar_path_fills_v1()["rows"] if "maintenance" in row]
+    assert [(row["mandate_event_id"], row["quote_event_id"]) for row in traced] == [
+        (MANDATE_ID, inputs.active_maintenance.executable_quotes[0].event.event_id),
+        (RETRY_MANDATE, inputs.active_maintenance.executable_quotes[1].event.event_id),
+    ]
+    assert actor.prefix[-1] == [PRE_RECEIPT, 0, 300, []]
+    assert actor.fill_views[-1][:3] == [last_receipt, 4, 92]
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("before_retry_mandate", (True, False), ids=("before-mandate", "before-receipt"))
+def test_repeated_maintenance_warm_and_cold_do_not_replay_first_ioc(feedback, before_retry_mandate):
+    request, inputs = active_request(), repeated_inputs(minute_offset=1)
+    prepared = prepare_bar1m_close(request, inputs, feedback_policy=feedback)
+    expected, actual_actor = execute(request, inputs, feedback)
+    cutoff = QUOTE_AT + MINUTE + 3 if before_retry_mandate else PRE_RECEIPT + MINUTE
+    actor = RiskActor()
+    with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+        warm.drain(actor)
+        assert len(fills(warm.result())) == (2 if before_retry_mandate else 3)
+        assert actor.fill_views[-1][:3] == [RECEIPT, 6, 160]
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=actor.caller())
+        warm.append(END, expected_generation=0)
+        warm.drain(actor)
+        assert facts(warm.result(finalize=True)) == facts(expected)
+        assert actor.caller() == actual_actor.caller()
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, caller = Bar1MCloseStreamV1.restore(
+        prepared, packet, expected_sha256=packet.fingerprint, caller_schema=CALLER,
+    )
+    with cold:
+        actor = RiskActor.restore(caller)
+        cold.append(END, expected_generation=0)
+        cold.drain(actor)
+        assert facts(cold.result(finalize=True)) == facts(expected)
+        assert actor.caller() == actual_actor.caller()
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("mark,depth,reason", (
+    ("95", 2, None),
+    ("65", 0, "NO_TRADABLE_REMAINDER"),
+), ids=("recovered-headroom", "still-breached-with-zero-depth"))
+def test_repeated_maintenance_needs_current_breach_and_local_depth(feedback, mark, depth, reason):
+    result, _ = execute(active_request(), repeated_inputs(minute_offset=1, future_mark=mark, depth=depth), feedback)
+    assert [row["order_id"] for row in fills(result)] == [ENTRY, REDUCTION]
+    retry_reports = [row for row in reports(result) if row["order_id"] == RETRY]
+    if reason is None:
+        assert retry_reports == []
+    else:
+        terminal, = [row for row in retry_reports if row["reason"] == reason]
+        assert (terminal["filled_count"], terminal["terminal_unfilled_count"]) == (0, 6)
+    position, = _rows(result, "account.terminal_positions")
+    cash, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 1]
+    assert (position["lots"], cash["available"]) == (6, 160)
+
+
+def test_repeated_maintenance_cannot_spend_quote_twice():
+    with pytest.raises(ContractError, match="a quote can fund at most one"):
+        prepare_bar1m_close(active_request(), repeated_inputs(reuse_quote=True),
+                            feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+def test_native_repeated_maintenance_rejects_a_quote_replay_with_another_event_id():
+    feedback = "SEQUENTIAL_FEEDBACK"
+    prepared = prepare_bar1m_close(active_request(), repeated_inputs(), feedback_policy=feedback)
+    component = prepared.request.financial
+    orders = component.order_bundle
+    first, second = orders.opportunities
+    alias = replace(first, event_id=second.event_id, source_id=second.source_id)
+    lowered = replace(component, order_bundle=replace(orders, opportunities=(first, alias)))
+    request = replace(prepared.request, financial=lowered)
+    with pytest.raises(ValueError, match="maintenance quote already binds"):
+        with NativeFinancialStreamSessionV2(request, feedback_policy=feedback) as stream:
+            stream.state()
+
+
+@pytest.mark.parametrize("identity", ("order_id", "task_id", "command_id"))
+def test_repeated_maintenance_reserves_future_ids_on_both_routes(identity):
+    class ConflictingActor:
+        def on_order_event(self, context):
+            command = place(ORDINARY, 0, price=70, lots=1).command
+            context.submit(replace(command, **{identity: RETRY}))
+
+    feedback = "SEQUENTIAL_FEEDBACK"
+    request, inputs = active_request(), repeated_inputs(minute_offset=1)
+    error = "callback cannot use reserved maintenance identities"
+    with pytest.raises(ValueError, match=error):
+        endpoint().simulate(financial_request=request, market_inputs=inputs, strategy=ConflictingActor(),
+                            feedback_policy=feedback)
+    prepared = prepare_bar1m_close(request, inputs, feedback_policy=feedback)
+    with Bar1MCloseStreamV1(prepared, horizon=C3 - 1) as stream:
+        with pytest.raises(ValueError, match=error):
+            stream.drain(ConflictingActor())
 
 
 @pytest.mark.parametrize("options,error", (

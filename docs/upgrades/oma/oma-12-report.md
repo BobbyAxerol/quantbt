@@ -1819,3 +1819,33 @@ scope can move to Gate E when the exact candidate checkout is approved.
 
 [Source receipt](convergence-a201-active-bar-maintenance-source.json) ·
 [Installed receipt](convergence-a201-active-bar-maintenance-installed.json)
+
+### A203 · Repeated maintenance and Full BAR1M acceptance gate
+
+A203 adds declared re-checks for the isolated linear BAR1M profile. The
+native agenda uses the residual lots and cash from earlier IOC outcomes.
+Separate liquidity identities prevent a retry with another event ID from
+reusing depth. Finite execution and cumulative callbacks reserve the same
+mandate IDs. The source oracle covers both feedback policies, checks in one
+minute and across minutes, zero depth, recovered headroom, and warm/cold
+continuation with undelivered receipts. A model with submit latency after
+breach still needs its own trigger, arrival and re-evaluation contract.
+[Public contract](../../ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
+[Source and A201 rollback](convergence-a203-repeated-bar-maintenance-source.json)
+
+Bobby requires Full BAR1M and the applicable external evidence before the
+next acceptance review. BAR1M remains opt-in under guide §19.5. Keep
+publication and the 23 authority IDs with their three additional group
+exits open until their exact evidence is recorded.
+
+| Outstanding exit | Owner and required evidence |
+| --- | --- |
+| Intraminute funding | Q121 and OMA bind native entitlement and payment into the private path and deliver cash at the publication frontier. RI/APF binds actual-lot attribution to the agenda order. Check the guide's mark 81 with headroom +1.9, funding −2, resulting headroom −0.1 and separate executable quote. Include before-entry and warm/cold cases. |
+| Delayed action | Q121 and OMA qualify explicit detection and arrival clocks, intervening order/funding events, a repeat check on the current ledger, and the executable quote at arrival. Keep recovery, partial and zero-depth oracles. |
+| Cross and physical hedge | Q121 native risk and OMA policy qualify coherent multi-instrument prices and shared collateral first, then separate physical sides with the dated venue policy. Test common shock and true basis breach, outstanding reservations, funding and restore. |
+| Venue, paper and live | Venue/data and Q121 supply an authorized read-only export for each claimed environment and account/product. Bind dated account-effective policy, opening and reconnect states, order lifecycle, economic and receipt clocks, fill, fee, cash/FX and applicable funding/settlement. The public OKX/Binance policy snapshot and modeled Nautilus IOC remain reusable within their stated scope. The reviewed repository records contain no qualifying venue demo or production execution export. |
+
+[Guide §12.6 and §12.7](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Guide §19.5](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#195-v12--repo-compliance-public-contract-and-default-off-release-gate) ·
+[Owner ledger](../convergence-owner-evidence-join.json) ·
+[Dated public venue policy](venue_profile_specs/okx-binance-public-2026-12-01.json)

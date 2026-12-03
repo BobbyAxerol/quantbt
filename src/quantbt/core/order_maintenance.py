@@ -8,6 +8,8 @@ from .risk import CrossMarginRiskProfileV1
 KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
+BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
+MAX_BAR1M_MAINTENANCE_CHECKS = 8
 
 
 def maintenance_check(*, event_id: int, source_id: int, source_sequence: int, at: int,
@@ -89,9 +91,9 @@ def required_capabilities(request):
             or (not active_bar and (orders.algorithm_bundle is not None or orders.decision_times))
             or orders.profile.report_mode != "incremental"):
         raise ValueError("maintenance IOC requires static modeled incremental orders with live V2 gross risk")
-    if active_bar and (len(events) != 1 or orders.algorithm_bundle is None or orders.profile.submit_latency_ns != 0
+    if active_bar and (orders.algorithm_bundle is None or orders.profile.submit_latency_ns != 0
                        or orders.business_response_plan is not None):
-        raise ValueError("active BAR maintenance requires one immediate mandate with native protection")
+        raise ValueError("active BAR maintenance requires immediate mandates with native protection")
     occupied_orders = {row.command.order_id for row in orders.scheduled_commands}
     occupied_tasks = {row.command.task_id for row in orders.scheduled_commands if row.command.action == "place"}
     occupied_commands = {row.command.command_id for row in orders.scheduled_commands}
@@ -133,4 +135,8 @@ def required_capabilities(request):
             raise ValueError("maintenance business response must bind its mandate identity and follow its decision clock")
     if orders.profile.submit_latency_ns:
         return (CAPABILITY, LATENCY_CAPABILITY)
+    if active_bar and len(seen_events) > 1:
+        if len(seen_events) > MAX_BAR1M_MAINTENANCE_CHECKS:
+            raise ValueError("modeled BAR maintenance exceeds the mandate bound")
+        return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)
     return (CAPABILITY,)

@@ -2709,6 +2709,7 @@ class QuantBTEndpoint:
                     settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
                 raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
             resolution = None
+            command_validator = None
             if point_risk_inputs:
                 if venue_binding is not None:
                     raise ValueError("point risk market_inputs supports a synthetic scope without venue_binding")
@@ -2722,6 +2723,7 @@ class QuantBTEndpoint:
                 from .planning.bar1m import prepare_bar1m_close
                 resolution = prepare_bar1m_close(financial_request, market_inputs, feedback_policy=feedback_policy)
                 financial_request, information_view = resolution.request, resolution.information
+                command_validator = resolution.maintenance_command_validator()
             action_before = prepare_financial_action(outcome_plan, financial_request)
             from .backends.financial_order_adapter import run_native_financial_orders
             self.result = None
@@ -2735,6 +2737,7 @@ class QuantBTEndpoint:
                 self.result = run_native_financial_orders(financial_request, strategy=strategy,
                     input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level,
                     venue_binding=venue_binding,
+                    **({"command_validator": command_validator} if command_validator is not None else {}),
                     **({"information_view": information_view} if information_view is not None else {}),
                     **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
             self.result = bind_financial_action(self.result, action_before)

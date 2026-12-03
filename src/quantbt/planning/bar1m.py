@@ -19,6 +19,7 @@ from ..core.liquidity_execution import (
     ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
+from ..core.order_maintenance import KIND as MAINTENANCE_KIND
 from ..metrics._financial_wfo_identity import request_identity
 from .bar1m_active_maintenance import (CONTRACT as ACTIVE_MAINTENANCE_CONTRACT, PreparedBar1MActiveRiskV1,
                                        bind_active_maintenance, validate_active_maintenance_scope)
@@ -96,6 +97,21 @@ class PreparedBar1MCloseV1:
     provenance: tuple[tuple[str, str | int | None], ...]
     feedback_policy: str
     active_risk_evidence: PreparedBar1MActiveRiskV1 | None = None
+
+    def maintenance_command_validator(self):
+        """Reserve the same mandate identities for finite and cumulative admission."""
+        if self.active_risk_evidence is None:
+            return None
+        rows = tuple(row.payload for row in self.request.financial.carry_bundle.events
+                     if row.kind == MAINTENANCE_KIND)
+        orders, tasks, commands = ({payload[index] for payload in rows} for index in (2, 3, 4))
+
+        def validate(batch):
+            if any(command.order_id in orders or command.task_id in tasks or command.command_id in commands
+                   for command in batch):
+                raise ValueError("BAR1M_RISK_IDENTITY: callback cannot use reserved maintenance identities")
+
+        return validate
 
     def metadata(self, *, horizon=None):
         metadata = {"execution_plan": self.plan.to_dict(), "bar1m_close_v1": dict(self.provenance)}

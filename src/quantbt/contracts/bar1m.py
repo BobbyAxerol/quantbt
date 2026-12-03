@@ -9,7 +9,7 @@ from .data import DataIntervalV1, _check, _integer
 from .point_risk import PointRiskMarketInputsV1
 from ..core.carry import CarryEvent
 from ..core.order_execution import OrderExecutionOpportunity
-from ..core.order_maintenance import validate_maintenance_check
+from ..core.order_maintenance import MAX_BAR1M_MAINTENANCE_CHECKS, validate_maintenance_check
 
 
 MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
@@ -39,24 +39,37 @@ class Bar1MExecutableQuoteV1:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MActiveMaintenanceInputsV1:
-    """Bind one maintenance mandate to independent qualified mark, FX and depth.
+    """Bind maintenance mandates to independent qualified mark, FX and depth.
 
     An empty executable quote tuple explicitly declares zero covered depth.
     The modeled trade path has its own liquidity and does not fund maintenance.
+    Additional mandates use disjoint identities at strictly later frontiers.
     """
 
     point_risk: PointRiskMarketInputsV1
     maintenance: CarryEvent
     executable_quotes: tuple[Bar1MExecutableQuoteV1, ...]
+    additional_checks: tuple[CarryEvent, ...] = ()
+
+    @property
+    def checks(self) -> tuple[CarryEvent, ...]:
+        return (self.maintenance, *getattr(self, "additional_checks", ()))
 
     def __post_init__(self):
         _check(type(self.point_risk) is PointRiskMarketInputsV1, "BAR1M_RISK_SCOPE", "point_risk",
                "expected qualified point mark and scope-appropriate FX inputs")
         self.point_risk.__post_init__()
-        validate_maintenance_check(self.maintenance)
-        _check(type(self.executable_quotes) is tuple and len(self.executable_quotes) <= 1
+        additional = getattr(self, "additional_checks", ())
+        _check(type(additional) is tuple and len(additional) < MAX_BAR1M_MAINTENANCE_CHECKS,
+               "BAR1M_RISK_MANDATE", "additional_checks", "expected a bounded tuple of additional mandates")
+        checks = self.checks
+        for check in checks:
+            validate_maintenance_check(check)
+        _check(all(left.available_at < right.available_at for left, right in zip(checks, checks[1:])),
+               "BAR1M_RISK_MANDATE", "additional_checks", "mandate clocks must be strictly increasing")
+        _check(type(self.executable_quotes) is tuple and len(self.executable_quotes) <= len(checks)
                and all(type(quote) is Bar1MExecutableQuoteV1 for quote in self.executable_quotes),
-               "BAR1M_RISK_QUOTE", "executable_quotes", "declare one modeled quote or explicit zero covered depth")
+               "BAR1M_RISK_QUOTE", "executable_quotes", "declare at most one modeled quote per mandate")
         for quote in self.executable_quotes:
             quote.__post_init__()
 

@@ -102,6 +102,7 @@ const CAPABILITIES: &[&str] = &[
     MODELED_BAR_PROTECTION,
     MODELED_BAR_LIFECYCLE_PROTECTION,
     MODELED_BAR_ACTIVE_MAINTENANCE,
+    "bar1m_repeated_maintenance_v1",
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",

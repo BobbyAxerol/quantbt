@@ -40,8 +40,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         }
         _ => None,
     });
-    if modeled_bounds.is_some() && checks.len() != 1 {
-        return invalid("modeled BAR maintenance requires one explicit mandate");
+    if modeled_bounds.is_some() && checks.len() > 8 {
+        return invalid("modeled BAR maintenance exceeds the mandate bound");
     }
     let mut config = None;
     let mut source_v2 = false;
@@ -130,6 +130,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     }
     let mut frontiers = BTreeSet::new();
     let mut checks_by_command = BTreeMap::new();
+    let mut modeled_quotes = BTreeSet::new();
     for (event, check) in checks.values() {
         if event.economic_at != event.available_at
             || event.available_at != event.received_at
@@ -197,7 +198,12 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             {
                 return invalid("modeled BAR maintenance overlaps bracket identity");
             }
-            validate_modeled_authority(event, check, bundle, open, end, request)?;
+            if let Some(quote) =
+                validate_modeled_authority(event, check, bundle, open, end, request)?
+                && !modeled_quotes.insert(quote)
+            {
+                return invalid("modeled BAR maintenance quote already binds another mandate");
+            }
         }
         checks_by_command.insert(check.command_id, (*event, *check));
     }
@@ -244,7 +250,7 @@ fn validate_modeled_authority(
     open: i64,
     end: i64,
     request: &FinancialReplayRequestV1,
-) -> FinancialResult<()> {
+) -> FinancialResult<Option<u64>> {
     const MINUTE: i64 = 60_000_000_000;
     let at = event.available_at;
     if !(open..end).contains(&at) {
@@ -252,6 +258,9 @@ fn validate_modeled_authority(
     }
     let elapsed = i128::from(at) - i128::from(open);
     let minute_open = at - (elapsed % i128::from(MINUTE)) as i64;
+    if at == minute_open {
+        return invalid("modeled BAR mandate must be strictly inside a minute");
+    }
     let close = minute_open
         .checked_add(MINUTE)
         .ok_or(FinancialErrorV1::Overflow)?;
@@ -265,7 +274,7 @@ fn validate_modeled_authority(
         .settlement;
     let mut marks = 0;
     let mut fx = 0;
-    let mut quotes = 0;
+    let mut liquidity_id = None;
     for source in bundle
         .events
         .iter()
@@ -304,7 +313,11 @@ fn validate_modeled_authority(
                     && i128::from(at) - i128::from(source.economic_at)
                         <= i128::from(quote.maximum_age_ns) =>
             {
-                quotes += 1
+                if liquidity_id.replace(quote.liquidity_id).is_some() {
+                    return invalid(
+                        "modeled BAR maintenance requires at most one quote per mandate",
+                    );
+                }
             }
             CarryActionV1::Order(
                 OrderActionV1::Configure { .. }
@@ -314,20 +327,10 @@ fn validate_modeled_authority(
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }
-    let opportunities = bundle
-        .events
-        .iter()
-        .filter(|row| {
-            matches!(
-                &row.action,
-                CarryActionV1::Order(OrderActionV1::Opportunity(_))
-            )
-        })
-        .count();
-    if marks != 1 || fx != 1 || quotes > 1 || quotes != opportunities {
+    if marks != 1 || fx != 1 {
         return invalid(
             "modeled BAR maintenance requires distinct qualified mark, FX and optional quote causes",
         );
     }
-    Ok(())
+    Ok(liquidity_id)
 }

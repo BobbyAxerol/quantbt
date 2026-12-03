@@ -1,5 +1,10 @@
 # Converge Q121 Economics/APF, RI V1.2 and OMA for QuantBT 1.2.1
 
+**Gate E on hold.** The maintainer requires Full BAR1M and applicable
+external evidence before the next acceptance review. A202 remains the
+issue readback of its recorded artifact pair.
+[OMA acceptance gate](oma/oma-12-report.md#a203--repeated-maintenance-and-full-bar1m-acceptance-gate)
+
 PR base `dev`, head `integration/q121-ri-oma-convergence`. GitHub
 reported five open issues (#68–#72), no open PR, default branch `main`
 and latest release `v1.2.0` at the A202 readback. The local candidate

@@ -41,6 +41,15 @@ class PreparedBar1MActiveRiskV1:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class PreparedBar1MRepeatedRiskV1(PreparedBar1MActiveRiskV1):
+    declared_maintenance_event_ids: tuple[int, ...]
+
+    def metadata(self, horizon):
+        return dict(PreparedBar1MActiveRiskV1.metadata(self, horizon),
+                    declared_maintenance_event_ids=self.declared_maintenance_event_ids)
+
+
 def validate_active_maintenance_scope(component, inputs):
     orders = component.order_bundle
     _check(len(component.instruments) == 1 and orders.instruments[0].kind == "position"
@@ -73,18 +82,12 @@ def validate_active_maintenance_scope(component, inputs):
            "BAR1M_RISK_SCOPE", "point_risk", "point and trade instruments, origins and reporting FX must agree")
 
 
-def bind_active_maintenance(component, inputs):
-    """Project a single declared in-minute check using native source identities."""
-    active = inputs.active_maintenance
+def _bind_mandate(component, mandate, points, quote_events):
     orders = component.order_bundle
-    profile = orders.liquidity_bundle.profile
-    validate_modeled_bar_path_protection(orders, component.accounts,
-                                        execution_end_at=profile.execution_end_at, active_maintenance=True)
-    mandate = active.maintenance
     at = mandate.available_at
     bar = next((row for row in orders.liquidity_bundle.events if row.bar_open_at < at < row.economic_at), None)
     _check(bar is not None and at <= component.as_of and mandate.microstep == 0,
-           "BAR1M_RISK_MANDATE", "maintenance", "bind one maintenance action strictly inside a covered execution minute")
+           "BAR1M_RISK_MANDATE", "maintenance", "bind each maintenance action strictly inside a covered execution minute")
     instrument, = orders.instruments
     account, symbol, *_ = mandate.payload
     task, = orders.algorithm_bundle.tasks
@@ -96,7 +99,6 @@ def bind_active_maintenance(component, inputs):
            and mandate.payload[3] != task.template.task_id
            and mandate.payload[4] not in range(task.command_id_base, task.command_id_base + task.maximum_actions + 1),
            "BAR1M_RISK_IDENTITY", "maintenance", "maintenance event and order identities must be owned and disjoint")
-    quote_events = tuple(quote.event for quote in active.executable_quotes)
     for quote in quote_events:
         _check(quote.symbol == symbol and quote.side == -1
                and quote.event_id != mandate.event_id and quote.source_id != mandate.source_id
@@ -108,23 +110,53 @@ def bind_active_maintenance(component, inputs):
         _check(bar.bar_open_at <= quote.economic_at and quote.received_at <= at
                and at - quote.economic_at <= quote.maximum_age_ns,
                "BAR1M_RISK_QUOTE_CLOCK", "executable_quotes", "quote must be received and current at the check in its minute")
-    witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
-    _check(all(point.event.event_id <= MAX_BAR1M_EXTERNAL_ID and point.event.source_id <= MAX_BAR1M_EXTERNAL_ID
-               for point in points), "BAR1M_RISK_IDENTITY", "point_risk", "point identity exceeds the native order namespace")
     latest = {}
     for point in points:
         if bar.bar_open_at <= point.event.economic_at <= point.event.available_at <= at:
             latest[point.event.kind] = point.event
-    _check(set(latest) == {binding.requirement.kind for binding in active.point_risk.bindings}
+    _check(set(latest) == {"mark", "fx"}
            and set(mandate.causes) == {*(event.event_id for event in latest.values()), *(event.event_id for event in quote_events)},
            "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes", "check must bind each available point and explicit quote source")
     _check(all(bar.economic_at - event.economic_at <= event.payload[1] for event in latest.values()),
            "BAR1M_RISK_PRICE_COVERAGE", "maintenance.causes",
            "mark and FX used by the mandate must cover the native posting frontier at close")
+
+
+def bind_active_maintenance(component, inputs):
+    """Project checked maintenance frontiers using native source identities."""
+    active = inputs.active_maintenance
+    orders = component.order_bundle
+    profile = orders.liquidity_bundle.profile
+    validate_modeled_bar_path_protection(orders, component.accounts,
+                                        execution_end_at=profile.execution_end_at, active_maintenance=True)
+    checks = active.checks
+    quotes = {quote.event.event_id: quote.event for quote in active.executable_quotes}
+    _check(len(quotes) == len(active.executable_quotes)
+           and len({quote.liquidity_id for quote in quotes.values()}) == len(quotes)
+           and len({quote.source_record_id for quote in active.executable_quotes}) == len(quotes)
+           and len({row.event_id for row in checks}) == len(checks)
+           and not quotes.keys() & {row.event_id for row in checks},
+           "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
+    witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
+    _check(all(point.event.event_id <= MAX_BAR1M_EXTERNAL_ID and point.event.source_id <= MAX_BAR1M_EXTERNAL_ID
+               for point in points), "BAR1M_RISK_IDENTITY", "point_risk", "point identity exceeds the native order namespace")
+    bound_quotes = set()
+    for mandate in checks:
+        quote_ids = quotes.keys() & set(mandate.causes)
+        _check(len(quote_ids) <= 1 and not quote_ids & bound_quotes,
+               "BAR1M_RISK_QUOTE", "executable_quotes", "a quote can fund at most one maintenance mandate")
+        _bind_mandate(component, mandate, points, tuple(quotes[quote_id] for quote_id in quote_ids))
+        bound_quotes.update(quote_ids)
+    _check(bound_quotes == quotes.keys(), "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
+           "each explicit quote must bind one maintenance mandate")
     carry = component.carry_bundle if component.carry_bundle is not None else CarryBundle(())
-    component = replace(component, order_bundle=replace(orders, opportunities=quote_events),
-                        carry_bundle=replace(carry, events=(mandate,)))
+    component = replace(component, order_bundle=replace(orders, opportunities=tuple(quotes.values())),
+                        carry_bundle=replace(carry, events=checks))
     interval = active.point_risk.risk_interval
-    evidence = PreparedBar1MActiveRiskV1(content_digest(witness), witness.manifest_sha256, rows_sha256,
-        interval.start_ns, interval.end_ns, mandate.event_id, active.executable_quotes, points)
+    evidence_args = (content_digest(witness), witness.manifest_sha256, rows_sha256,
+                     interval.start_ns, interval.end_ns, checks[0].event_id, active.executable_quotes, points)
+    if len(checks) == 1:
+        evidence = PreparedBar1MActiveRiskV1(*evidence_args)
+    else:
+        evidence = PreparedBar1MRepeatedRiskV1(*evidence_args, tuple(mandate.event_id for mandate in checks))
     return replace(component, carry_bundle=_merge_carry(component, points)), evidence

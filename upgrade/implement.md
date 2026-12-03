@@ -79869,3 +79869,65 @@ exact trên HEAD mới trước các thao tác remote. Chứng nhận
 release, push, dispatch và trạng thái issue chưa thay đổi.
 [PR draft và trạng thái ba upgrade](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
 [Biên nhận A202/A202D](../docs/upgrades/convergence-a202-github-issue-pr-readback.json)
+
+##### A203 · BAR1M opt-in, nhiều lượt maintenance trên cùng ledger
+
+Bobby yêu cầu đóng các cổng kỹ thuật Full BAR1M và bằng chứng
+venue/paper/live trước khi trình nghiệm thu tiếp. Gate E tại A202
+chờ phạm vi mới. Guide §19.5 giữ BAR1M opt-in. A203 giữ nguyên
+profile isolated linear, một bracket, hai feedback mode và native
+agenda. Owner Q121 giữ thứ tự và cash/fee/position, OMA giữ
+mandate, mark/FX, quote và oracle, RI/APF giữ cutoff. Nền `ffb75b6`,
+tree `5b9a86003bffa9c394bf6407b98bb638507754c5`. Handoff Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` là ancestor. Runtime
+`src`/`rust` giữ nguyên từ ứng viên A201. Scope giao ở admission,
+maintenance, checkpoint và cutoff, tích hợp native trước đọc RI/APF.
+
+Exit A203 yêu cầu nhiều check khai báo, tối đa tám, mỗi check có
+identity, clock, mark/FX đủ thời hạn và depth độc lập hoặc zero depth.
+Re-check dùng position/cash đã ghi từ lượt trước. Theo dõi NOOP khi
+không còn breach, partial, zero depth, hai vòng tin client và restore.
+Mỗi quote có một chủ đích tiêu thụ. Giữ capability tách biệt với A201
+cho runtime cũ từ chối trước tạo session. Exit source gồm Rust, BAR1M,
+risk/maintenance, warm/cold. Exact installed cần hai vai trò core với
+ELF mới, affected Q121/RI/OMA roster và rollback trước CI. Budget một
+worker offline, Rust/build 300 giây, 2 GiB RSS, 224 MiB đĩa thêm và
+24 MiB retained. Source 180 giây, 768 MiB RSS, 64 MiB scratch/site.
+Core 120 giây, 192 MiB, 1 GiB RSS. Installed 150 giây và 128 MiB mỗi
+site nối tiếp. Sàn 5 GiB/10.000 inode. Inventory giới hạn scratch lane
+A203 gồm tmp, pytest site, cache và core staging. Giữ log/ERR, JUnit,
+source, wheel/sdist, ELF và target dùng chung. Kiểm PID/FD và hash
+trước cleanup, ghi bytes/inodes thấy thực tế.
+
+Nợ sau A203 được ghi theo owner, ảnh hưởng, input và test mở lại.
+Funding nội phút cần native actual-lot entitlement/payment cùng cursor.
+Delayed action cần phân biệt thời điểm phát hiện, đến, đánh giá lại,
+khớp và receipt. Cross/hedge cần ledger đồng bộ nhiều leg đúng mode
+và policy. Evidence venue/paper/live dùng hồ sơ quan sát có quyền và
+đủ lineage theo sổ OMA. Oracle offline giữ nhãn mô phỏng. Trình trạng
+thực và phần còn mở của 23 ID/10 nhóm trước Gate E.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Guide §19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#195-v12--repo-compliance-public-contract-and-default-off-release-gate) ·
+[Authority ledger](../docs/upgrades/convergence-owner-evidence-join.json) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+##### Exit source A203 · Re-check isolated linear và rollback A201
+
+Mandate sau chạy ở cursor riêng, dùng position và cash đã ghi từ
+lượt trước. Fixture native vào 10 lot ở 100, giảm 4 ở 66 rồi giảm
+2 ở 67. Ledger còn 4 lot, realized PnL −202, cash 92 và ba khoản
+phí 2. Kiểm hai lượt trong cùng minute và qua hai minute, kiểm
+không có IOC khi headroom hồi phục, cùng zero-depth khi còn breach.
+Mỗi quote có liquidity identity riêng. SDK giữ toàn bộ ID mandate
+trước callback ở cả finite và prefix. Warm/cold giữ đúng fill,
+liquidity, fee và publication frontier ở hai chế độ feedback.
+
+Source với native ELF mới đạt 595/595, gồm 36 ca active, trong đó
+17 ca thêm A203. Rust đạt 1.066 với 12 ignored. A201 ELF qua 19 ca
+cũ và từ chối hai mandate bằng `MISSING_NATIVE_CAPABILITY` trước
+callback. Giữ hai lượt FAIL của fixture depth bằng 0 và cutoff
+trước campaign start. Các lỗi fixture đã sửa và kiểm lại toàn bộ.
+Cleanup các lane source/Rust/rollback quan sát thu 131.219.456 byte
+và 90 inode. Còn gate hai core wheel và installed affected readback.
+[Biên nhận source và rollback](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-source.json)

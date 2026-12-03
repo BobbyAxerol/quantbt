@@ -188,6 +188,7 @@ class Bar1MCloseStreamV1:
 
     def _adopt(self, prepared, owner, root_horizon, root_binding, parent_delivered):
         self._prepared = prepared
+        self._validate_commands = prepared.maintenance_command_validator()
         self._owner = owner
         self._root_horizon = root_horizon
         self._root_binding = root_binding
@@ -214,6 +215,8 @@ class Bar1MCloseStreamV1:
             try:
                 returned = dispatch_callback(strategy, callback, context, None)
                 commands = context._finished_commands(returned)
+                if self._validate_commands is not None:
+                    self._validate_commands(commands)
             except BaseException as error:
                 try:
                     self._owner.fail_order_callback()

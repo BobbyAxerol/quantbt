@@ -68,6 +68,7 @@ from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgo
                              required_capabilities as close_all_capabilities)
 from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
+                                BAR1M_REPEATED_CAPABILITY,
                                 required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
@@ -146,6 +147,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _RECORDED_ALGORITHM_CAPABILITY,
     _CLOSE_ALL_CAPABILITY,
     _MAINTENANCE_CAPABILITY,
+    BAR1M_REPEATED_CAPABILITY,
     _MAINTENANCE_LATENCY_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,

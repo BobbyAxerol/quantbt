@@ -405,10 +405,10 @@ preserves committed risk state and pending receipts.
 Set `Bar1MCloseInputsV1.active_maintenance` with a
 `Bar1MActiveMaintenanceInputsV1` sidecar to simulate an isolated linear
 position using the same Rust strategy endpoint. The sidecar supplies
-qualified mark and settlement FX points, one in-minute native
-`maintenance_check` mandate, and an independent
-`Bar1MExecutableQuoteV1` with synthetic price, depth and source clocks.
-An empty quote tuple declares zero executable depth. Use the equal-thirds
+qualified mark and settlement FX points, an in-minute native
+`maintenance_check` mandate, and independent `Bar1MExecutableQuoteV1`
+records with synthetic price, depth and source clocks. A mandate
+without a quote declares zero executable depth. Use the equal-thirds
 path and lifecycle policy with one native `ActualFillBracket`. The
 profile starts flat with settlement cash, uses a fixed grid and submits
 the mandate without additional order latency.
@@ -424,11 +424,21 @@ configured publication frontier. Source observations retain their own
 economic, availability and receipt clocks. The native fill audit
 identifies the mandate and the independent quote for each maintenance fill.
 
+To re-check maintenance at later cursors, pass `additional_checks`
+with distinct order, task and command IDs. The first and additional
+mandates form a strictly increasing sequence of at most eight checks.
+Each mandate cites the current mark and FX for its minute and may cite
+one independent quote. Each quote belongs to one mandate. A fresh
+check uses the current residual lots and cash after earlier postings.
+If the account has recovered, the check creates no order. The
+`bar1m_repeated_maintenance_v1` capability is required for this plan.
+`declared_maintenance_event_ids` lists the plan's mandate roster.
+
 Use the same `Bar1MCloseStreamV1` for cumulative admission and checkpoint
 restore. The source plan is fixed, and partial results expose eligible
 source records through the receipt cutoff. The qualified scope covers
-one synthetic isolated linear position and one mandate. Intraminute
-funding, cross and hedge margin, observed venue execution and paper/live
-authority require separate qualification.
+one synthetic isolated linear position. Submit latency after a breach,
+intraminute funding, cross and hedge margin, observed venue execution
+and paper/live authority require separate qualification.
 
 [Installed A201 scope and artifact evidence](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json)
