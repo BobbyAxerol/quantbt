@@ -81727,3 +81727,38 @@ Cleanup thu lần lượt 40.960, 81.920 và 20.480 byte.
 Hai biên nhận cuối có SHA-256
 `bc997cf8d22fd276adbc62fcf2828e81a823398d677c23ea3a87904eb45face1`
 và `e3e3811de0fa4b702fe2ddcf6914b5190bf87bc58277e6f52f0094d77b64320b`.
+
+###### Gate E B8 · Native và RI V11-01 trên c63a6ac
+
+Native attempt 1 đạt cả ba job CPython 3.11–3.13 trên
+`c63a6acecd66e1737102925a46b04cbd457693cd`, tree
+`60e0f2c1fa3912572cfa0d16028eee64d76eb0aa`. Đã đối chiếu checkout,
+gói cài, sdist, wheel RECORD và ELF/ABI cho ba artifact. Biên nhận
+Native SHA-256
+`6a06b519110f0d7e76afcb982a6274356edc72c3a208db2432cbe2fd5c17f32d`.
+[Native run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159541237)
+
+V11-01 đạt **9/9** khi cài offline từ artifact CPython 3.12
+`15754024073`, job `144442870260`. Năm ca dùng core wheel trong
+tiến trình không import native. Bốn ca dùng cùng core wheel và
+native wheel để kiểm chuỗi cash, restore và depth đến muộn.
+Chạy một worker, dự báo tối đa 128 MiB đĩa, 1 GiB bộ nhớ và
+sàn trống 5 GiB. Đã lưu log, JUnit, archive fixture và đối chiếu
+hash trước và sau cleanup. Thu hồi 41.897.984 byte và 1.823 inode.
+Biên nhận cleanup SHA-256
+`5a2a7a2c796eba73a810ee7de3adf8f4a15b6031672382e2cbc42682cfbf37bc`
+trong `gate-e-c63a6ac`. RI #01 nhận bằng chứng V11-01 này khi có
+đủ E4. Core cùng pin đang chạy, Gate E và bảy hàng RI còn mở.
+[Core run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945)
+
+Core thu các suite U04/U07, Stage3 và Controller theo cùng
+profile đã có ở nền B8 `5cbc1d9`. Khi ca kiểm chứng minh hành
+vi hiện hành, fixture mang được qua runner công khai phải giữ
+cùng public route, oracle và đối chứng âm theo hợp đồng đó.
+Khi ca kiểm chứng minh đọc được packet của một lượt cũ hoặc
+xác thực đúng artifact của lượt đó, điều kiện định danh thuộc
+claim lịch sử. Kết quả trên packet mới chỉ chứng minh phạm vi
+thực sự đã chạy. RI-12 và Q121 đối chiếu hai loại bằng chứng
+khi gắn kết quả vào Step 58.
+[Core roster](../tools/run_test_shards.py) ·
+[Ca đọc calendar nguyên bản](../tests/tools/test_stage3164_immutable_history.py)
