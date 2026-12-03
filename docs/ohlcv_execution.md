@@ -463,6 +463,13 @@ configured publication frontier. Source observations retain their own
 economic, availability and receipt clocks. The native fill audit
 identifies the mandate and the independent quote for each maintenance fill.
 
+Maintenance reduces the current one-way position. An open long needs a
+sell IOC backed by bid depth. An open short needs a buy IOC backed by
+ask depth. A quote on the opposite side supplies zero executable depth.
+The `ActualFillBracket` used by this profile still has a long entry
+template. Ordinary GTC orders may establish a net short while that
+template is unfilled.
+
 To re-check maintenance at later cursors, pass `additional_checks`
 with distinct order, task and command IDs. The first and additional
 mandates form a strictly increasing sequence of at most eight checks.
@@ -509,7 +516,8 @@ funded episode attribution remains unavailable.
 
 [Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
-[Installed A204 funding](upgrades/oma/convergence-a204-bar1m-funding-installed.json)
+[Installed A204 funding](upgrades/oma/convergence-a204-bar1m-funding-installed.json) ·
+[Installed A206](upgrades/oma/convergence-a206-bar1m-composed-risk.json)
 
 ## Modeled BAR1M cross gross pool
 

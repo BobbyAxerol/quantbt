@@ -120,13 +120,13 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
            and mandate.payload[4] not in range(task.command_id_base, task.command_id_base + task.maximum_actions + 1),
            "BAR1M_RISK_IDENTITY", "maintenance", "maintenance event and order identities must be owned and disjoint")
     for quote in quote_events:
-        _check(quote.symbol == symbol and quote.side == -1
+        _check(quote.symbol == symbol
                and quote.event_id != mandate.event_id and quote.source_id != mandate.source_id
                and all(quote.event_id != row.event_id and quote.source_id != row.source_id
                        for row in orders.liquidity_bundle.events)
                and (instrument.lower_price_ticks is None or instrument.lower_price_ticks <= quote.price_ticks)
                and (instrument.upper_price_ticks is None or quote.price_ticks <= instrument.upper_price_ticks),
-               "BAR1M_RISK_QUOTE", "executable_quotes", "expected an independent executable sell-side quote on the native grid")
+               "BAR1M_RISK_QUOTE", "executable_quotes", "expected an independent executable quote on the native grid")
         _check(bar.bar_open_at <= quote.economic_at and quote.received_at <= at
                and at - quote.economic_at <= quote.maximum_age_ns,
                "BAR1M_RISK_QUOTE_CLOCK", "executable_quotes", "quote must be received and current at the check in its minute")

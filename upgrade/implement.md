@@ -80320,3 +80320,59 @@ kỹ thuật đúng phạm vi đã nghiệm thu. Hai workflow sử dụng CPytho
 [Biên nhận A206](../docs/upgrades/oma/convergence-a206-bar1m-composed-risk.json) ·
 [Hướng dẫn BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+##### A207 · Rà correctness và PR trước Gate E
+
+Ứng viên rà `11b5306`, tree `bd37c437b780b3ae44a9c6242ac31448d49ae5f4`.
+Handoff Q121 `95d4679`, RI `3000958`, OMA `26aaa56` giữ origin. Xin
+duyệt CI sau khi phân biệt defect trên route được công bố với giả định
+đã khai báo và profile chưa hỗ trợ. Q121 giữ execution/ledger, OMA
+giữ profile, RI/APF giữ readback. Exit là kết quả canary thực chạy,
+danh sách blocker, quyền close từng issue và gói SHA/tree mới nếu đổi.
+
+Dùng lại core direct và ELF A206 đã ghim. Chạy đúng 119 ID issue A202
+trên ứng viên, một tiến trình native khi áp dụng. Kiểm V4 Open trước
+wick, Open thực sự breach, OCO hai path, phí và future close cùng
+V3 retirement trong tiến trình Python riêng. Chọn canary BAR1M cho
+namespace, cutoff và các giả thuyết cụ thể do rà source tìm được.
+Giữ riêng output lỗi. Đọc GitHub công khai và đối chiếu từng clause,
+base/default branch và workflow. Gate E và release có phê duyệt riêng
+theo B7.
+
+Một worker offline, 180 giây cho canary, 768 MiB RSS,
+128 MiB scratch, 64 MiB capture giữ lại, sàn 5 GiB/10.000 inode.
+Chỉ dọn site/tmp/cache của `attempt-207-pre-ci/scratch` sau PID/FD.
+Giữ SHA, log, capture, wheel/sdist, JUnit và biên nhận cleanup.
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Guide §12.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#127-v11--bar1m-portfolio-coherent-marks-inverse-fx-và-stress-scenarios) ·
+[B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+###### A207S · Sửa binding chiều giá thanh lý one-way
+
+Ca public callback trên direct A206 tái hiện GTC SELL 10 tại 100,
+cash 348 và vị thế −10. Mark 145 gây breach. Quote BUY bị planner
+từ chối trước callback, quote SELL tạo IOC không có liquidity hợp
+lệ. Native đã có reducing side từ dấu lots và kiểm price/side của
+quote. Sửa đúng planner dùng native owner hiện có. Kiểm short
+IOC mua 4 tại 126, còn −6 lot, realized −104, phí 2 mỗi fill và
+cash 242. Đối chứng quote sai chiều với hai feedback mode và
+regression long/cross/delay/funding. Native wheel giữ nguyên.
+
+Một worker source, 60 giây, 768 MiB RSS và cùng scratch của A207
+đã đăng ký. Core direct/sdist/rebuilt, một worker offline, tối đa
+120 giây, 1 GiB RSS, 192 MiB staging. Fresh installed dùng một
+worker nối tiếp, 180 giây, 128 MiB scratch, tối đa 64 MiB capture
+giữ lại. Sàn 5 GiB/10.000 inode. Dọn staging/site/cache của từng
+lane sau PID/FD. Giữ JUnit, capture, wheel và log lỗi cũ. Chạy lại
+119 ID issue, chronology tách Python và Rust, BAR1M, phí và debt/FX
+theo selector. Kiểm giới hạn profile hedge trong hồ sơ release.
+
+Source 66/66 trên ELF A206. Hai feedback đều giữ position −10
+với quote không đúng chiều, và −6/cash 242 khi có ask4 ở 126.
+Giữ raw tái hiện callback và lần thử scheduled bị scope guard.
+Lượt baseline đạt 49 chronology và 6 BAR1M boundary. 117/119
+issue selectors đạt, hai setup error vì biến capture của Rust owner,
+được lưu để chạy lại đúng cấu hình. Cleanup site baseline và
+source thu 44.589.056 byte, 929 inode. Dùng lại sealed native
+wheel cho lượt package mới. [BAR1M active maintenance](../docs/ohlcv_execution.md#modeled-bar1m-active-maintenance)

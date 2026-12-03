@@ -500,3 +500,55 @@ def test_active_maintenance_checks_native_risk_age_at_posting_frontier():
     request = replace(request, financial=replace(component, order_bundle=replace(orders, initial_risk=risk)))
     with pytest.raises(ValueError, match="BAR1M_RISK_PRICE_COVERAGE"):
         prepare_bar1m_close(request, maintenance_inputs(), feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("quote_side", (-1, 1), ids=("wrong-side-bid", "eligible-ask"))
+def test_active_maintenance_reduces_a_one_way_short_using_only_the_ask(feedback, quote_side):
+    base = active_request()
+    component = base.financial
+    orders = component.order_bundle
+    campaign, = orders.algorithm_bundle.tasks
+    campaign = replace(campaign, template=replace(campaign.template, price_ticks=55, demand_count=5))
+    orders = replace(orders, decision_times=(ORDINARY_AT, PRE_RECEIPT),
+                     algorithm_bundle=replace(orders.algorithm_bundle, tasks=(campaign,)))
+    request = replace(base, financial=replace(component, order_bundle=orders,
+                      opening_balances=((0, 1, (350, *ZERO[1:])),)))
+
+    market = maintenance_inputs(first_mark="145", future_mark="145", future_high="120")
+    active = market.active_maintenance
+    quote, = active.executable_quotes
+    quote = replace(quote, event=replace(quote.event, side=quote_side, price_ticks=126))
+    check = replace(active.maintenance, payload=(*active.maintenance.payload[:-1], 150))
+    market = replace(market, active_maintenance=replace(active, maintenance=check, executable_quotes=(quote,)))
+
+    class ShortActor:
+        def on_order_event(self, context):
+            if context.received_at == ORDINARY_AT:
+                context.submit(place(ORDINARY, 0, side=-1, price=100, lots=10).command)
+            elif context.received_at == PRE_RECEIPT:
+                assert not context.known_position_count(0, 0)
+
+    result = endpoint().simulate(financial_request=request, market_inputs=market,
+                                 strategy=ShortActor(), feedback_policy=feedback)
+    entry, *reductions = fills(result)
+    assert (entry["order_id"], entry["side"], entry["fill_price_ticks"], entry["fill_delta_lots"]) == (
+        ORDINARY, -1, 100, 10,
+    )
+    assert _clock(entry) == (C3, C3, RECEIPT)
+    cash, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 1]
+    position, = _rows(result, "account.terminal_positions")
+    fees = [row["count"] for row in _rows(result, "account.fees")]
+    if quote_side == 1:
+        reduction, = reductions
+        assert (reduction["order_id"], reduction["side"], reduction["fill_price_ticks"], reduction["fill_delta_lots"]) == (
+            REDUCTION, 1, 126, 4,
+        )
+        assert _clock(reduction) == (C3, C3, RECEIPT)
+        assert (cash["available"], cash["reserved"], position["lots"], position["realized_native_count"]) == (242, 0, -6, -104)
+        assert fees == [2, 2]
+    else:
+        assert reductions == []
+        assert any(row["order_id"] == REDUCTION and row["reason"] == "NO_TRADABLE_REMAINDER" for row in reports(result))
+        assert (cash["available"], cash["reserved"], position["lots"], position["realized_native_count"]) == (348, 0, -10, 0)
+        assert fees == [2]
