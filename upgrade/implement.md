@@ -79286,3 +79286,65 @@ Rà source còn một ca ứng viên cho namespace khi terminal
 đang chờ publication, chưa chạy. Amend/cancel tổng quát,
 risk/liquidation và ambiguity giữ exit riêng của guide.
 [Biên nhận A197C](../docs/upgrades/oma/convergence-a197c-native-protection-source.json)
+
+##### Exit installed A197C · COR-12 trên hai vai trò core
+
+Runtime `7d98831`, tree `ef94ad3`, native ELF `65c7bc92…`.
+Hai wheel core trùng byte sau build offline trực tiếp và từ
+sdist, 846 member đối chiếu origin và RECORD. Hai vai trò
+đạt **505/505**, gồm 480 ID source, tám ca RI/APF/V6, bốn
+ca ghi và đọc lại checkpoint COR-12 ở child riêng, các ca
+protection/plain đã có, packet A195 và một packet RI A189.
+
+Cả bốn packet COR-12 trùng byte giữa hai vai trò. C3−1
+restore 0 fill kế thừa/3 fill mới, C3+19 giữ 3/0. Entry
+10@95, TP 4@106 và stop 6@91 giữ thứ tự và provenance.
+Sequential thấy 10/6/0 và sealed thấy 0 tại cùng C3+20.
+Số dư quote và NAV cuối 20.020. Installed runner chạy tuần
+tự 258,508 giây trên CPython 3.12. Cleanup build và hai
+site giữ artifact, 67 tệp fixture mỗi vai trò, JUnit, hash
+và log. Thu hồi quan sát 140.771.328 byte và 6.124 inode.
+
+Đạt exit COR-12 cho native cash spot theo cấu hình đã ghim.
+Ca namespace trong private terminal tiếp tục A197D.
+Amend/cancel tổng quát, risk/liquidation, ambiguity và các
+profile còn lại giữ exit riêng. Full BAR1M mặc định tắt.
+[Biên nhận installed](../docs/upgrades/oma/convergence-a197c-cor12-installed.json)
+
+Rà song song RI đối chiếu **29/29 hàng** theo ID/dòng
+guide, gắn tám ca mới và packet A189 theo từng claim local.
+Bảy mục #01/11/12/19/27/28/29 giữ phần cần CI khi áp dụng.
+Sổ chưa có chữ ký phát hành, hồ sơ Original mới hoặc lần
+xem holdout. Bảy ca còn thiếu để rebind đủ V11-01 và bốn
+ca late receipt, FX vintage, expiry/correction ghim cho
+ứng viên kỹ thuật cuối. Không chạy lại tám ca đã đạt chỉ
+để lập sổ.
+[Sổ 29 hàng](../docs/upgrades/ri/convergence-a197c-step58-evidence-join.json) ·
+[Phạm vi Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+Đối chiếu paper giữ phạm vi riêng theo profile. Spot có lát
+Binance ETHUSDT công khai 130 cập nhật book và 209 trades
+dùng làm input mô phỏng taker. Recorded spot, margin/FX,
+V6 futures và cold append có receipt local theo profile.
+Trong bộ manifest đã rà chưa thấy receipt paper/demo/live
+xác thực có đầy đủ fill, phí, cash/FX, vị thế và reconnect.
+Q121/OMA và account custodian ghim account, profile, clocks,
+IDs, fee/FX vintage, vị thế và chuỗi reconnect khi lưu một
+receipt được cấp quyền. RI kiểm cutoff, lineage và archive
+của chính receipt. Kết quả mô phỏng và recorded giữ nhãn
+provenance tương ứng.
+[Lát Binance](../docs/upgrades/q121-09/observed_mini_slice_qualification.json) ·
+[Recorded lifecycle](../docs/upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_REPORT.md) ·
+[Phạm vi adapter](../docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md)
+
+##### A197D · ID dành riêng khi terminal đang chờ publication
+
+Owner Q121 dùng lại kiểm tra namespace client của đường thường.
+Exit hai nến cùng prefix C4+19, chỉ L94 giữ terminal private
+vì hết report slots. Cùng ID dành riêng phải bị từ chối với
+cùng reason ở L94/L96, trước và sau sửa giữ lỗi terminal và
+fill đã ghi ở C3. Kiểm cả hai feedback policy và partial
+trước receipt. Lượt red dùng ELF A197C và một worker,
+180 giây, 64 MiB scratch, 768 MiB RSS, 5 GiB/10.000 inode
+dự phòng. Chỉ dọn cache/temp/site A197D red đã rà host.
+Giữ JUnit, red log, fixture, native wheel/ELF và hash source.

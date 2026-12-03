@@ -125,3 +125,24 @@ gồm V6 cross/restore và các ca A186C. A190 dùng chính packet
 A183 tiền nhiệm để kiểm một fill kế thừa và receipt đúng C3+20.
 Các ca này bổ sung bằng chứng local cho candidate đang làm và giữ
 phạm vi 29 hàng theo sổ. [Biên nhận A189/A190](../oma/convergence-a189-a190-modeled-path-installed.json)
+
+### A197C · Nối bằng chứng installed mới vào Step 58
+
+Runtime `7d98831` và ELF `65c7bc92…` đạt 505 ID trên mỗi
+core wheel. Tám ca chịu ảnh hưởng kiểm cancellation/correction,
+late receipt, Quick native cash, archive membership, APF funding
+và V6 restore. Mỗi role đọc một packet RI A189, giữ bốn fill
+kế thừa và không chạy lại prefix. Sổ máy ghép đủ 29 ID/dòng
+guide và gắn từng selector thực chạy vào phần local có liên quan.
+Bằng chứng A166/A178/A179 giữ provenance của ứng viên gốc.
+[Installed A197C](../oma/convergence-a197c-cor12-installed.json) ·
+[Join Step 58](convergence-a197c-step58-evidence-join.json)
+
+V11-01 còn bảy selector để rebind đủ trên ứng viên mới, gồm
+hai đọc cash native và năm đối chứng không nạp native. Handoff
+giữ bốn ca kiểm vintage, late receipt, expiry và correction
+cho phần chịu ảnh hưởng của ứng viên cuối. 29 chữ ký phát hành
+giữ `OPEN`. Bảy hàng #01/11/12/19/27/28/29 chỉ gắn kết quả
+hosted CI sau khi có lượt exact được duyệt. Không phát sinh
+Original mới hoặc RI-F look. RI-10 production giữ `PLAN_ONLY`.
+[Handoff RI](RI_CONVERGENCE_HANDOFF.md#hợp-đồng-phải-kiểm-lại-trên-sha-ghép-cuối)
