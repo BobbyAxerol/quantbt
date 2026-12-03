@@ -80828,3 +80828,20 @@ lỗi cũ. Lượt kiểm thành công chạy 63,02 giây, RSS tối đa
 293.336 KiB. Cleanup thu 20.480 byte và 5 inode. Cuối lượt
 xác minh lại input, ELF, source diff và JUnit. Hai nhóm
 được ghi là local hồi quy, Gate E giữ mở.
+
+Core CPython 3.11 của run `47112948357`, job `144276263842`,
+kết thúc FAIL trên pin khởi chạy `05f4128`. Log gốc SHA-256
+`8f0d235bef3a3e85a8d4e52a1542abdd60229ff5952fc92113fa8d844cd6cfef`.
+100/207 shard lỗi. Index có lại 1.255 ID chẩn đoán cũ và
+thêm một hash source guard cho `reactive_hot_loop.rs`.
+Các sửa local sau pin này chưa có trong lượt hosted.
+
+C05 đạt **18/18** và QMS02 đạt **9/9** selector chịu ảnh
+hưởng. Giữ bảng sampler/kế toán lịch sử, kiểm thêm khai báo
+OHLCV và mặc định liquidation của route hiện hành. Ca kiểm
+source đọc profile B8, xác minh receipt lịch sử và kiểm
+guard cũ từ chối ứng viên hiện tại. Lượt chung có thêm
+29 PASS và ba FAIL của legacy Rust body assertion. Đã
+niêm phong 41 fixture tổng hợp theo hash, giữ các JUnit
+FAIL và thu 1.380.352 byte cùng 88 inode. Ba ca legacy cần
+chạy lại với kỳ vọng token phản ánh Rustfmt.
