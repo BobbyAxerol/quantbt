@@ -81479,3 +81479,64 @@ JUnit SHA-256
 `b947eeac2646d60bea660cc5cf95f6a0d28d0b4dc7305037b1968ba0c842c4e2`
 và cleanup
 `96f52e9ae41b53101140c402127863b7340dc9168cf5e24639b59e6250e4c922`.
+
+###### Gate E B8 · QMS release guard và đối chứng U07 bằng wheel ứng viên
+
+QMS dùng đúng fixture release `1.1.2/0.4.3` và
+`1.2.0/0.4.3` để kiểm lỗi C04 được truyền ra từ đúng môi
+trường. E01 đối chiếu receipt trước và sau trên blob đã
+nghiệm thu. Test release hiện hành đối chiếu package, Cargo
+và registry cho cặp `1.2.1/0.4.4`, default features và
+trạng thái publication. Arbitrage giữ các test capability
+hiện hành và chạy guard AST lịch sử giữa hai commit đã ghim.
+**66/66** ca đạt, có đối chứng âm cho cả hai họ guard.
+
+Hai snapshot source tổng hợp trong suite release tăng lên
+43.704.320 byte, vượt dự báo 16 MiB của lượt. Guard cleanup
+dừng trước khi xóa vì vượt giới hạn đóng gói 12 MiB. Lượt
+cleanup tiếp theo giữ sàn 5 GiB, dành tối đa 48 MiB và hash
+đủ 2.977 mục fixture trước khi thu hồi **36.106.240 byte**
+và 3.305 inode. Biên nhận
+`gate-e-868ff3e/release-and-arbitrage-source-controls` có
+JUnit SHA-256
+`08ae28c7f5c2d36e5012096bcc7182a8e9032066c1623ccf441c30a8d5452e25`
+và cleanup
+`8ce25e4835a62317ff05bb25b6810cd8781306036568ccd1139b2303776e0f79`.
+
+U07 dùng một lệnh mô phỏng qua
+`QuantBTEndpoint.event_driven(input_mode="orders", backend="rust")`
+với native currency và request tổng hợp của U07. Core và
+Native chạy từ đúng hai wheel trong artifact `15738803864`
+trên `31f4d46`. Lưu packet mới, đọc trong tiến trình riêng
+với zero native import và dùng lại oracle đã viết từ công
+thức trước đó. NAV **24**, IM **12**, MM **5** và phí **100**
+đơn vị native khớp. Oracle đạt **34** trạng thái quan sát
+và **9** bút toán. Sửa phí một đơn vị bị bắt ở đúng field
+`fee_counts`. Owner Q121 U07 giữ packet và SHA gốc cho claim
+đọc archive cũ. Phép kiểm này xác nhận producer hiện hành
+và cold readback của packet nó vừa tạo.
+
+Budget U07 một worker, một lệnh, 90 giây, 1 GiB address space,
+64 MiB tăng và sàn 5 GiB. Cleanup kiểm 189 PID và 25 file
+giữ, thu **30.265.344 byte** và 923 inode. Packet hiện hành
+có SHA-256
+`485e267de51f28f927334683e190dbd937f72d0c93644feeae35f0cdfeed83bf`,
+oracle cold
+`dc8043b94b0fa7e94716e88988d18848ef2f2ec38df4bc63a047516a0db02fb3`
+và cleanup
+`81d62451199891262b7542deb5a82ed515bfa46e99db7afbb2aa65dfceb1c3e1`
+trong `gate-e-31f4d46/u07-current-public-oracle`.
+
+Scope khi rà thay thế fixture trên GitHub-hosted Ubuntu
+giữ theo từng điều kiện của test. Core khám phá các file
+`tests/test_*.py` theo cây test từ trước B8. [Core roster](../tools/run_test_shards.py)
+
+| Nhóm | Bằng chứng ứng viên và điều kiện còn mở |
+| --- | --- |
+| U07 | Đã tái hiện ca chính trên wheel với oracle và cold packet hiện hành ở trên. Các biến thể âm trên packet nguyên bản và tính toàn vẹn archive cũ giữ biên nhận đúng pin. |
+| Stage3 | Đã có native pending cancel, late fill với phí ghi một lần, restore, collateral/FX và trả tiền futures đã expiry. Ba đối chiếu hẹp còn rà là một race hủy giữ đủ ID/mask/clock trong cùng witness, cặp kỳ hạn trước expiry có NAV và basis từng bước từ native, và replay policy calendar/shared trên tape tổng hợp với ca sai một đơn vị. Hash từ dữ liệu venue và packet cũ vẫn thuộc claim của lượt lịch sử. [Critical pairs RI](#gate-e-b8--hồi-quy-installed-bổ-sung-cho-bốn-hàng-ri) |
+| Controller | Fixture công khai có oracle độc lập cho cash/phí, lỗi callback giữ prefix, audit budget, join shared ledger và restore. Bộ seal và wheel của lượt Controller cũ vẫn giữ định danh riêng. [Fixture literal](../tests/q12116/test_financial_controller_public_controls.py) |
+
+Ma trận CI và quy tắc roster đang theo B8 hiện hành. Chỉ
+đổi cách chấm khi có mapping case, owner và bằng chứng
+giữ đủ từng điều kiện. Gate E và bảy hàng RI tiếp tục OPEN.

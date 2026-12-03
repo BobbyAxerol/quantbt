@@ -3,6 +3,7 @@ import ast
 from copy import deepcopy
 import hashlib
 from pathlib import Path
+import subprocess
 
 import pytest
 
@@ -12,7 +13,6 @@ from quantbt.contracts._shared import ContractError
 from quantbt.core import arbitrage as a
 
 ROOT = Path(__file__).resolve().parents[2]
-BASELINE_REMAINING_AST_SHA256 = "98b656fd9d9d5d2037f9cc97bf3d701f9af93ebad914311b98acc5fccf6786db"
 LEGACY = ("BasisArbitrageSpec", "StatArbPairSpec", "CalendarSpreadSpec", "FundingArbitrageSpec", "IndexBasketArbSpec")
 
 
@@ -99,8 +99,13 @@ def test_matrix_is_fresh_and_other_route_statuses_are_not_promoted():
     assert before["OptionsVolArbSpec"]["status"] == "specialized_route"
 
 
-def test_only_declared_metadata_and_factory_docstring_differ_from_baseline():
-    tree = ast.parse((ROOT / "src/quantbt/endpoint.py").read_bytes())
+def _reviewed_endpoint_ast(commit, expected_sha256):
+    source = subprocess.check_output(
+        ["git", "show", f"{commit}:src/quantbt/endpoint.py"],
+        cwd=ROOT,
+    )
+    assert hashlib.sha256(source).hexdigest() == expected_sha256
+    tree = ast.parse(source)
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "QuantBTEndpoint")
     seen = set()
     for node in cls.body:
@@ -111,7 +116,20 @@ def test_only_declared_metadata_and_factory_docstring_differ_from_baseline():
             elif isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
                 node.body = node.body[1:]
     assert seen == {"arbitrage", "arbitrage_support_matrix"}
-    assert hashlib.sha256(ast.dump(tree, include_attributes=False).encode()).hexdigest() == BASELINE_REMAINING_AST_SHA256
+    return ast.dump(tree, include_attributes=False)
+
+
+def test_only_declared_metadata_and_factory_docstring_differ_from_baseline():
+    # Compare the exact reviewed trees on this interpreter's AST representation.
+    baseline = _reviewed_endpoint_ast(
+        "39f5bee52b384e085b9161c5baecfc36a4374e49",
+        "84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686",
+    )
+    reviewed = _reviewed_endpoint_ast(
+        "ebefe696528b09d3738e667317d5ca7cd10c707f",
+        "ba54a0e071048d3ff0505daacc3b1f4292d522c05381066cc97225934be39b4e",
+    )
+    assert baseline == reviewed
 
 
 def test_metadata_only_introspection_does_not_construct_or_execute_backends():

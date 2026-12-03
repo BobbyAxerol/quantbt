@@ -148,11 +148,18 @@ def test_e01_t05_release_entrypoint_cannot_ignore_consumer_failure(tmp_path, mon
 
     registry = json.loads(release.PRODUCT_REGISTRY.read_text())
     registry["versions"]["core_package"]["version"] = core_version
+    registry["versions"]["native_package"]["version"] = "0.4.3"
     registry_path = tmp_path / "product-registry.json"
     registry_path.write_text(json.dumps(registry))
     monkeypatch.setattr(release, "PRODUCT_REGISTRY", registry_path)
+    supply_chain = {
+        "build_provenance": {
+            "cargo_lock_sha256": sha256((ROOT / "rust" / "Cargo.lock").read_bytes()).hexdigest(),
+        },
+        "rust_workspace": {"unsafe_code_policy": "forbid", "unsafe_inventory": []},
+    }
     monkeypatch.setattr(release, "_release_dependencies", lambda: (
-        lambda: [], lambda: {}, lambda: {}, None, lambda *a, **k: {}))
+        lambda: [], lambda: {}, lambda: supply_chain, None, lambda *a, **k: {}))
     monkeypatch.setattr(release, "_artifact_evidence", lambda *a: (Path("core.whl"), Path("native.whl"), []))
     monkeypatch.setattr(release, "_build_venv", lambda python, target, **kwargs: target / "bin/python")
     monkeypatch.setattr(release, "_run_json_script", lambda *a, **k: {})
@@ -163,9 +170,10 @@ def test_e01_t05_release_entrypoint_cannot_ignore_consumer_failure(tmp_path, mon
         calls.append((prefix, kwargs))
         assert kwargs["logs"] == tmp_path / "qms-release-consumers"
         assert kwargs["core"] == core_version and kwargs["native"] == "0.4.3"
+        assert prefix == [kwargs["workspace"] / "exact-pair" / "bin/python"]
         raise ValueError("C04 proof failed")
 
     monkeypatch.setattr(proof, "qualify", fail)
-    with pytest.raises(ValueError, match="C04 proof failed"):
+    with pytest.raises(ValueError, match="^C04 proof failed$"):
         release.certify_release(tmp_path, python=Path("/python"))
     assert len(calls) == 1
