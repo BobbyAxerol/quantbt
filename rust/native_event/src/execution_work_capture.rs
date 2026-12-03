@@ -53,7 +53,7 @@ fn canonical_hash(value: &str) -> Result<[u8; 32], String> {
         _ => None,
     };
     let mut hash = [0; 32];
-    for (dest, pair) in hash.iter_mut().zip(value.as_bytes().chunks_exact(2)) {
+    for (dest, pair) in hash.iter_mut().zip(value.as_bytes().as_chunks::<2>().0) {
         let high = nibble(pair[0]);
         let low = nibble(pair[1]);
         match (high, low) {
@@ -66,7 +66,7 @@ fn canonical_hash(value: &str) -> Result<[u8; 32], String> {
 
 fn allocate_call_id(source: &AtomicU64) -> Result<u64, String> {
     source
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+        .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
             if id == 0 { None } else { id.checked_add(1) }
         })
         .map_err(|_| "execution work call identifier exhausted".to_owned())

@@ -207,7 +207,9 @@ fn decode_tape(
         return Err("chronological request matrix/expiry shapes disagree".to_owned());
     }
     if codes
-        .chunks_exact(full::CODE_WIDTH)
+        .as_chunks::<{ full::CODE_WIDTH }>()
+        .0
+        .iter()
         .any(|row| u32::try_from(row[12]).is_err())
     {
         return Err("chronological source command index must fit u32 without coercion".to_owned());

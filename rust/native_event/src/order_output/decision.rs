@@ -193,7 +193,9 @@ impl OrderDecisionCore {
         }
         let row = self
             .known_balance_keys
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .position(|key| key[0] == account && key[1] == u32::from(currency));
         let Some(row) = row else {
             return Ok(Some(0));
@@ -206,7 +208,9 @@ impl OrderDecisionCore {
     fn known_position_count(&self, account: u32, instrument: u32) -> Option<i64> {
         let row = self
             .known_position_keys
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .position(|key| key[0] == account && key[1] == instrument);
         let Some(row) = row else {
             return Some(0);

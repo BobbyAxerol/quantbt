@@ -53,8 +53,8 @@ impl Sha256 {
     }
     fn block(&mut self, b: &[u8; 64]) {
         let mut w = [0u32; 64];
-        for (i, x) in b.chunks_exact(4).enumerate() {
-            w[i] = u32::from_be_bytes(x.try_into().unwrap());
+        for (i, &x) in b.as_chunks::<4>().0.iter().enumerate() {
+            w[i] = u32::from_be_bytes(x);
         }
         for i in 16..64 {
             let x = w[i - 15];

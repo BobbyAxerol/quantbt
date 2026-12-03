@@ -80417,3 +80417,45 @@ dispatch hai workflow trên SHA/tree sau commit biên nhận theo B7.
 [Biên nhận A207](../docs/upgrades/convergence-a207-pre-ci-correctness-review.json) ·
 [Dự thảo PR](../docs/upgrades/CONVERGENCE_PR_DRAFT.md#pr-routing-and-closing-keywords) ·
 [B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+##### Gate E lượt 1 · Ứng viên 93840a6 và tương thích Rust stable
+
+Bobby duyệt push và chạy hai workflow trên commit
+`93840a67b3ef329644a7d206e36cd5ace450cd25`, tree
+`8d9c4f1874b9ce9edb6faf2b892e40bbebf84344`. Hai run là
+47103642915 và 47103649748. Cả sáu job qua bước exact checkout.
+Native Gate dừng ở Clippy stable 1.100.1 do deprecation
+`fetch_update` và lint const `chunks_exact`. Giữ kết quả remote
+của đúng SHA, không lấy artifact local thay thế verdict.
+
+Sửa local hai lỗi tương thích đã biết trên integration. Thay đủ
+năm call token owner bằng `try_update` với cùng ordering và checked
+overflow. Dùng `as_chunks` ở các chỗ fixed-width do lint chỉ ra và
+counterpart FFI có cùng kiểu. Giữ xử lý remainder và checkpoint.
+Q121 giữ identity/codec, OMA và RI giữ hợp đồng đọc. Handoff Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` vẫn ghim. Gate giữ
+`-D warnings`, test và hai workflow hiện có. Nếu cần đổi ứng viên,
+trình SHA/tree mới cho Bobby trước dispatch tiếp.
+
+Local một worker offline, 300 giây, 2 GiB RSS, tăng tối đa 256 MiB
+gồm metadata build. Giữ lại target cache offline A043 và log. Chỉ
+dọn tmp/cache mới trong lane gate-e-93840a6/rust-check-scratch sau
+kiểm PID/FD. Sàn 5 GiB và 10.000 inode. Chạy cargo fmt, lint
+workspace, Rust engine tests đã ghim nếu budget cho phép. Hosted
+archiving giữ cả log lỗi và SHA, 384 MiB tổng, 96 MiB mỗi file.
+[B7](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Sửa xong 13 file Rust. Đổi năm API atomic và 12 call site
+fixed-width trong engine và FFI. Rust local 1.97.1 đạt
+`cargo fmt --all --check`, Clippy toàn workspace/all targets với
+`-D warnings` và 1.066 ca engine, 12 ignored. Clippy local hoàn
+tất trong 129,855 giây. Test engine 74,325 giây. Cleanup chỉ thu
+12.288 byte và 3 inode từ tmp/cache. Giữ cache đang dùng,
+`rust-check-terminal.json`, `rust-check-cleanup.json` và archive
+log Native SHA-256
+`e02d76869114ea1d096886f02a1e5a96f3ecca9c9a2fe3936a66fb039d7b7886`
+dưới `.maturin/convergence-acceptance/gate-e-93840a6`.
+Host 1.100.1 còn cần lượt exact mới trên successor.
+[CI chính](https://github.com/BobbyAxerol/quantbt/actions/runs/47103642915) ·
+[Native Gate lượt 1](https://github.com/BobbyAxerol/quantbt/actions/runs/47103649748)

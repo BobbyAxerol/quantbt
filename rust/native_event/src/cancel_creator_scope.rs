@@ -40,13 +40,14 @@ pub(crate) fn decode(
 }
 
 pub(crate) fn validate_rows(scopes: &CancelCreatorScopeV1, codes: &[i64]) -> PyResult<()> {
-    if !codes.len().is_multiple_of(16) {
+    let (rows, remainder) = codes.as_chunks::<16>();
+    if !remainder.is_empty() {
         return Err(PyValueError::new_err(
             "cancel creator scope requires exact command rows",
         ));
     }
     let mut actions = BTreeMap::new();
-    for row in codes.chunks_exact(16) {
+    for row in rows {
         if u32::try_from(row[12]).is_err() || actions.insert(row[12], row[0]).is_some() {
             return Err(PyValueError::new_err(
                 "scoped command source indices must be unique and exact",

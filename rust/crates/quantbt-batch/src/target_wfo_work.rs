@@ -16,7 +16,7 @@ static NEXT_WORK_ID: AtomicU64 = AtomicU64::new(1);
 
 pub(crate) fn next_work_id() -> Result<u64, String> {
     NEXT_WORK_ID
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+        .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
         .map_err(|_| "target WFO work identity exhausted".to_owned())
 }
 

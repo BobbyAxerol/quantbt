@@ -139,7 +139,7 @@ impl BarInputStreamV1 {
 pub(super) fn fresh_owner(avoid: Option<u64>) -> Result<u64, String> {
     loop {
         let owner = NEXT_OWNER
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
             .map_err(|_| "bar input owner namespace exhausted".to_owned())?;
         if owner != 0 && Some(owner) != avoid {
             return Ok(owner);

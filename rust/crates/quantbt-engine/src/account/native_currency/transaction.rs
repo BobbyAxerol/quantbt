@@ -110,7 +110,7 @@ impl FinancialAccountV1 {
             }
         }
         let owner = NEXT_OWNER
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
             .map_err(|_| FinancialErrorV1::Overflow)?;
         let account = Self {
             revised_audit: None,

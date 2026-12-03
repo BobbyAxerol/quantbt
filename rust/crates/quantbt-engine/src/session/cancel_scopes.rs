@@ -42,8 +42,9 @@ impl FullSession {
         if self.chronology.is_none() {
             return Err("cancel creator scopes require the chronological owner".to_owned());
         }
-        if !codes
-            .chunks_exact(CODE_WIDTH)
+        let (rows, _) = codes.as_chunks::<CODE_WIDTH>();
+        if !rows
+            .iter()
             .any(|row| scopes.creators_for(row[12]).is_some())
         {
             return Ok(());
@@ -58,7 +59,7 @@ impl FullSession {
                 return Err("scoped cancellation requires unique live creator indices".to_owned());
             }
         }
-        for row in codes.chunks_exact(CODE_WIDTH) {
+        for row in rows {
             if u32::try_from(row[12]).is_err() || !identities.insert(row[12]) {
                 return Err(
                     "scoped cancellation source indices must be unique and exact".to_owned(),

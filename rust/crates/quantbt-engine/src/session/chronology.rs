@@ -1504,7 +1504,7 @@ impl FullSession {
         }
         self.owned_begin_bar(bar)?;
         if self.forced_closeout_fee_v1().is_some() || self.capacity_closeout_fee_v2().is_some() {
-            for row in codes.chunks_exact(CODE_WIDTH) {
+            for row in codes.as_chunks::<CODE_WIDTH>().0 {
                 if row[6..11].iter().any(|id| *id >= SYSTEM_ORDER_ID_BASE_V1) {
                     return Err(
                         "caller identities overlap reserved native system-order namespace"

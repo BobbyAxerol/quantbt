@@ -352,7 +352,8 @@ mod tests {
                 }
                 let payload = emit(py, &native).unwrap();
                 let values = integers(py, &payload);
-                for (index, row) in values.as_slice().unwrap().chunks_exact(6).enumerate() {
+                let (rows, _) = values.as_slice().unwrap().as_chunks::<6>();
+                for (index, row) in rows.iter().enumerate() {
                     assert_eq!(row[0], i64::try_from(index).unwrap());
                     assert_eq!(row[1], -1);
                     assert_eq!(row[2], id);

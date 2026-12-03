@@ -13,11 +13,10 @@ pub fn decode(
     {
         return Err("bounded aligned owned-policy sidecar required".to_owned());
     }
+    let (code_rows, _) = codes.as_chunks::<{ w::CODE_WIDTH }>();
+    let (value_rows, _) = values.as_chunks::<{ w::VALUE_WIDTH }>();
     let mut rows = Vec::with_capacity(count);
-    for (c, v) in codes
-        .chunks_exact(w::CODE_WIDTH)
-        .zip(values.chunks_exact(w::VALUE_WIDTH))
-    {
+    for (c, v) in code_rows.iter().zip(value_rows) {
         let flags = c[3];
         if flags < 0 || flags & !511 != 0 || v.iter().any(|v| !v.is_finite()) {
             return Err("finite values and known owned-policy bits required".to_owned());
