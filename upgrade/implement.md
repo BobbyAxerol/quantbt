@@ -81056,3 +81056,36 @@ Packet A error provenance đạt **12/12** cùng 19 subtest.
 giữ các ca đổi hash, thiếu/thừa source và build script.
 Checkout hiện hành vẫn ở `UNKNOWN` với lỗi `UNCERTIFIED`.
 Cleanup thu 20.480 byte và 5 inode.
+
+###### Gate E B8 · Native và RI readback trên 31f4d46
+
+Native `47134623265` attempt 1 đạt cả ba job CPython 3.11–3.13.
+Ba artifact `15739663564`, `15738803864`, `15738008706` đã qua
+đối chiếu checkout, manifest, RECORD, source parity, ABI và ELF.
+SHA-256 log chính thức là
+`4c357ec130a5f93804b440998e96f026618fb8b999e386f299cb019512a29ea6`;
+biên nhận custody `custody-native.yml-47134623265-attempt1.json` là
+`a7833712f715797efe1b354e2f69fae145848a1989eeef695d1041228293ed2b`.
+[Native CI](https://github.com/BobbyAxerol/quantbt/actions/runs/47134623265)
+
+V11-01 dùng artifact CPython 3.12 của job `144353238026`, commit
+`31f4d4611d874913f4cb7ae078932fbede114ae2` và tree
+`2fc779f83c56d700590c7a0bec08b21f50e00fcb`. Đạt **5/5** ca reader
+core-only trong chế độ cấm nạp native và **4/4** ca trên cặp wheel
+đã cài với ELF đúng hash. Lượt cleanup đầu dừng khi reader
+không sinh thư mục pytest. Đã giữ trạng thái lỗi và archive
+dở dang. Lượt sau xác minh JUnit hai vai trò, archive checkpoint
+tổng hợp và hash các file giữ, rồi dọn hai site tạm. Free space
+tăng 41.914.368 byte và 1.823 inode, receipt SHA-256
+`5be891e21100391e86390010e36fcb32b701f0d2ae211289af820c0bfc6cbdd7`.
+Đây là bằng chứng bổ sung cho RI Step 58 #01. Core trên cùng
+pin vẫn đang chạy. E4, bảy hàng kỹ thuật E5 và signoff phát hành
+tiếp tục mở theo B8.
+[Core CI](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+PRE02 intrabar causal đạt **3/3** ca với source đã ghim. Hồi quy
+kiểm fit/apply theo cửa sổ trưởng thành, tính nhân quả khi đổi
+OHLCV/funding về sau và đối chứng accounting độc lập. JUnit và
+log giữ ở `gate-e-868ff3e/pre02-intrabar-causal.*`, cleanup tăng
+20.480 byte và 5 inode.
