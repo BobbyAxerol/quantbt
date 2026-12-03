@@ -81150,3 +81150,15 @@ có SHA-256
 `5dd9f34681ae511ba534bfe7577d1cb6956a6383046de1ac61b4e2ff0c32ca4f`.
 Kết quả #28 local đủ sáu ca đúng artifact. Phần hosted và
 quyết định production transport vẫn theo B8 và sổ Step 58.
+
+Step 58 #29 có thêm **13/13** ca critical pair trên cùng
+artifact. Bốn nhóm theo Q121 §42.5 gồm funding trước partial
+fill khi đổi policy, receipt/debt và margin ở ba hình thức
+claim, cancel/hedge với báo đến muộn, và triangle có phí ở
+currency vật lý. Các ca dùng fixture tổng hợp theo guide.
+Pilot thực và các đối chứng Original vẫn mang provenance của
+từng receipt. Giữ JUnit, chín hash file fixture/test từ Git
+và cùng ELF CPython 3.12. Cleanup thu 30.248.960 byte và
+919 inode, receipt SHA-256
+`8a2caf86ae01a1317328fd2e5ba1812b763b1532233185a59cc9fa2627c24551`.
+[Guide Q121 §42.5](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#425-real-strategy-pilot-registry)
