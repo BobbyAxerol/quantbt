@@ -81199,3 +81199,19 @@ và typed readback đã có biên nhận thực thi riêng trên pin.
 Cleanup thu 30.248.960 byte, 919 inode. Receipt
 `ri-step58-outcomes-cleanup.json`, SHA-256
 `e479246d7263f5fb4d39a61b7b39ae11ae81c701108d62f63177fd0f325e87ee`.
+
+###### Gate E B8 · Đối chiếu các ca PRE02 còn thiếu
+
+Đã nối 15 ID intrabar từng lỗi ở Core `47112948357` với ba
+ca source đã ghi và **12/12** ca mới từ wheel/ELF của artifact
+`15738803864`. Kiểm thêm các cutoff, future OHLCV/funding,
+đối chứng correction thực sự đổi fit, off/shadow giữ RNG và
+account gốc, cùng bắt buộc gọi Rust và so với reference ở
+cả ba cutoff. Source fixture trùng hash Git của `31f4d46`.
+
+Lượt installed chạy 51,73 giây, giữ JUnit và biên nhận
+`pre02-remaining-cleanup.json` SHA-256
+`79cf17dd062ea8d3eb8e803220955a5fc7cec63ab16ee59cea60394621afa3eb`.
+Thu 30.248.960 byte, 919 inode. Đây là hồi quy kỹ thuật PRE02
+thuộc Q121. Core vẫn theo dõi riêng qua workflow đã dispatch.
+[Core đang chạy](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920)
