@@ -81138,3 +81138,15 @@ cùng fixture. Cleanup thu 31.289.344 byte và 1.132 inode,
 receipt SHA-256
 `65b02c1e10bce5f3e285875451b5e1e875627238b5a278fda84406c9894a798c`.
 [Native CI và artifact](https://github.com/BobbyAxerol/quantbt/actions/runs/47134623265)
+
+Step 58 #28 bổ sung **2/2** ca CLI trên cùng artifact.
+Ca APF đối chiếu byte của dossier, manifest và commit marker.
+Ca publication kiểm short write, retry và quyền đọc snapshot.
+Hai tiến trình con xác nhận origin của `quantbt`, APF và
+`__main__` nằm trong đúng site wheel đã ghim. Giữ JUnit,
+fixture và log origin của cả hai. Cleanup thu 30.810.112
+byte và 999 inode. Receipt `ri-step58-cli-cleanup.json`
+có SHA-256
+`5dd9f34681ae511ba534bfe7577d1cb6956a6383046de1ac61b4e2ff0c32ca4f`.
+Kết quả #28 local đủ sáu ca đúng artifact. Phần hosted và
+quyết định production transport vẫn theo B8 và sổ Step 58.
