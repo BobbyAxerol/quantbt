@@ -1667,7 +1667,7 @@ All ten groups stay open for full OMA acceptance.
 | 4 | PAK-06, PAK-08 | Q121, venue and OMA need the firm quote/validity, filled legs, signed fees and settlement/finality chain. Simulated RFQ/settlement controls retain their scope. |
 | 5 | ECOA-07 | RI, alpha/data, Q121 and APF need group 1 plus comparable original cohorts, matched capital/cutoff/horizon, excluded membership and replay rights. |
 | 6 | LIQ-06, LIQ-07 | Q121, venue/data and OMA need the registered special-settlement product/channel, bills and timing/revisions, actual takeover/FX/repayment and residual liabilities. |
-| 7 | Group exit | A182C/A183 close local C1.1 public producer. A185 covers consecutive closes, A189/A190 qualify explicit OHLC/OLHC for stable pre-open cash-spot limits, and A195 qualifies plain GTC arrival suffix. A196D qualifies a native cash-spot ActualFillBracket. A197C closes literal COR-12 with 505 IDs per role and detached recovery. A198 qualifies ordinary GTC amend/cancel on both installed roles, with two accepted revisions and detached receipts. A199 keeps two explicit path ledgers and qualifies the static margin/funding/maintenance and recorded product controls on the same artifact pair. The lifecycle-with-protection composition, fine risk-data public route and wider profiles still have §10.7/§12.6 gates. Full BAR1M remains default-off. [A197C COR-12](convergence-a197c-cor12-installed.json) · [A198 lifecycle](convergence-a198-native-lifecycle-installed.json) · [A199 risk and scenarios](convergence-a199-risk-and-scenarios-installed.json) |
+| 7 | Group exit | A182C/A183 close local C1.1 public producer. A185 covers consecutive closes, A189/A190 qualify explicit OHLC/OLHC for stable pre-open cash-spot limits, and A195 qualifies plain GTC arrival suffix. A196D qualifies a native cash-spot ActualFillBracket. A197C closes literal COR-12 with 505 IDs per role and detached recovery. A198 qualifies ordinary GTC amend/cancel on both installed roles, with two accepted revisions and detached receipts. A199 keeps two explicit path ledgers and qualifies the static margin/funding/maintenance and recorded product controls on the same artifact pair. A200 qualifies independent mark/FX on the isolated linear native route and the cash-spot lifecycle, protection and reserve combination on both installed roles. Active derivative BAR1M maintenance and wider profiles retain their §10.7/§12.6 gates. Full BAR1M remains default-off. [A197C COR-12](convergence-a197c-cor12-installed.json) · [A198 lifecycle](convergence-a198-native-lifecycle-installed.json) · [A199 risk and scenarios](convergence-a199-risk-and-scenarios-installed.json) |
 | 8 | Group exit | A188B checks the authored 180-bar V2 fixture with Modes 1/4/5, scalar and fixed batch, and fresh/prepared audit on each core role. It records matched work and bounded cost. Endpoint/WFO, RI and OMA need the representative workload, modes, schedules, retention, data rights, seeds, metrics and resource envelope for the broader claim. [A188B](convergence-a188b-fixed-wfo-roles.json) |
 | 9 | SRC-07, VAL-02 | Local `PASS_SCOPED` for the registered synthetic linear MARKET IOC overlap. A194B preserves the one-sided divergence on the pinned Nautilus 1.230.0 wheel. A194C/A194D match fills, lifecycle, fees and terminal NAV on the two-sided fixture without consuming the added depth. A194E matches native net cash by economic clock and terminal balance. An independent readback checked 43 evidence hashes and seven wheel digests. The broader venue and release decisions retain their authority gates. [Differential](convergence-a194-nautilus-ioc-differential.json) · [Native cash](convergence-a194e-native-cash.json) |
 | 10 | Group exit | The Q121 guard is adopted and modeled local readback exists. Q121, RI/APF and OMA must bind authority for signed cash/membership/cutoff if claimed, and the reviewer must bind the exact integrated tuple and selected scope. |
@@ -1758,3 +1758,30 @@ read outside the registered evidence, runtime or hosted action was required
 for this review.
 [Installed SDK-15 and artifact receipt](../convergence-a156-acc09-sdk15-installed.json) ·
 [Exact owner ledger](../convergence-owner-evidence-join.json)
+
+### A200 · Qualified point risk and BAR1M lifecycle composition
+
+The static native orders SDK now accepts independent qualified mark and
+FX point sources. Source clocks, age, native target and revisions bind
+to the ExecutionPlan. In the synthetic isolated linear oracle, mark 81
+and FX 2 become available at distinct cutoffs. Funding posts −2 before
+maintenance. The executable quote of 82 closes 4 of 10 lots, charges
+fee 2 and leaves 6 lots and 124 settlement cash. A stale interval reports
+risk unavailable. Cold restore retains the prefix fill and releases its
+pending receipt once.
+
+The modeled OHLC cash-spot fixture uses one native agenda for ordinary
+amend/cancel and ActualFillBracket. Both feedback policies preserve the
+10/6/0 inventory sequence, same-price native priority and the close and
+receipt boundary. Earlier amendments cannot spend unsettled TP proceeds.
+Later amendments draw from committed cash. Warm and cold restore keep
+the revision and held receipt. Namespace guards reject external changes
+to bracket-owned IDs.
+
+| Open scope | Owner | Reopen evidence |
+|---|---|---|
+| Active derivative maintenance combined with BAR1M lifecycle/protection | Q121 native risk and execution, OMA source and scenario, RI/APF cutoff readers | Bind independent point mark/FX and executable quote/depth to explicit native cursor precedence. Prove derivative position and policy eligibility, same-ledger partial fill, liquidation fees/cash, and receipt-preserving warm/cold restore. The current cash-spot route rejects the derivative request before the strategy callback. |
+
+[Public route](../../ohlcv_execution.md#independently-timed-marks-and-fx-for-native-orders) ·
+[Source receipt](convergence-a200-point-risk-composition-source.json) ·
+[Installed receipt](convergence-a200-point-risk-composition-installed.json)

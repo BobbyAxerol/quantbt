@@ -397,3 +397,5 @@ to `quantbt.planning.point_risk.prepare_point_risk` and pass each lowered
 request to the existing `NativeFinancialStreamSessionV2`. Keep the source
 identity and ID ranges stable across horizons. The native checkpoint
 preserves committed risk state and pending receipts.
+
+[Installed A200 scope and artifact evidence](upgrades/oma/convergence-a200-point-risk-composition-installed.json)

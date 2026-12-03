@@ -79689,3 +79689,23 @@ khi amend hoặc feedback còn chờ. Native audit giữ revision từng fill.
 Cleanup native/source/smoke thu quan sát 98.119.680 byte, 66 inode.
 Cổng kế tiếp là đóng gói và kiểm installed đủ hai core role.
 [Biên nhận A200 source](../docs/upgrades/oma/convergence-a200-point-risk-composition-source.json)
+
+##### Exit installed A200/A200B · Cùng ELF, hai vai trò core
+
+Runtime `92d78dafdfe89800bb27ce50560b4230314e7b23`, tree `2b10914beb11b09c857994d204e8fbb1e197224a`.
+Direct và wheel dựng từ sdist khớp byte. Mỗi vai trò cài offline
+cùng ELF, kiểm import origin/RECORD trước và sau, đạt 156/156.
+Roster gồm 47 ca A200/joint risk, checkpoint đời trước, probe
+RI/APF và recorded V6. Cleanup quan sát thu 141.156.352 byte,
+6.138 inode cho build và hai site. Giữ wheel/sdist,
+ELF, XML, log và fixture theo hash.
+
+A200 đạt trong phạm vi isolated linear synthetic static. A200B đạt
+cho lifecycle, bracket và reserve trên cash-spot BAR1M ở hai chế độ
+feedback. Debt active derivative BAR1M vẫn mở. Q121 giữ owner
+maintenance và match, OMA giữ source/cursor, RI/APF giữ cutoff
+readback. Cổng mở lại cần quote/depth thực thi, điểm mark/FX riêng
+và oracle partial liquidation, phí/cash và warm/cold trên agenda chung.
+CI và release chưa chạy.
+[Biên nhận A200 installed](../docs/upgrades/oma/convergence-a200-point-risk-composition-installed.json) ·
+[Sổ OMA](../docs/upgrades/oma/oma-12-report.md#a200--qualified-point-risk-and-bar1m-lifecycle-composition)
