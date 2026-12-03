@@ -231,9 +231,11 @@ def test_swallowing_denied_attempt_still_fails_child_receipt(tmp_path, monkeypat
     entry.write_text("{}")
     monkeypatch.setenv("Q121_STAGE1_PURE_OWNER", "APPROVED_SERIAL_GUARD")
     monkeypatch.setenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
-    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    # Model the cold child's module roster without changing the running test process.
+    monkeypatch.setattr(pure, "sys", SimpleNamespace(dont_write_bytecode=True, modules={"json": json}))
     monkeypatch.setattr(sys, "argv", ["pure", "--role", "tests", "--entry", str(entry), "--boundary", str(output)])
     assert pure.main() == 1
     report = json.loads(output.read_bytes())
     assert report["command_exit_code"] == 0 and report["status"] == "FAIL_RETAINED"
     assert report["violation_count"] == 1 and report["financial_execution"] == "NOT_AUTHORIZED"
+    assert report["violations"] == [{"event": "subprocess.Popen", "detail": "network/process operation"}]

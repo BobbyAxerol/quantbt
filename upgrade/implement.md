@@ -82184,3 +82184,30 @@ byte và 174 inode. Cleanup SHA-256
 `bcd87a8cbb594855e862a7b059d100f4abb0a10a6d9eada9fa961b7c8719ab0c`.
 Các thay đổi Core local chờ chạy trên pin kế tiếp với đủ
 matrix và cổng archive.
+
+###### Gate E B8 · RI V11-01 và kiểm guard Core theo nguồn đã ghim
+
+V11-01 trên artifact `15759324893` đạt **9/9** ca,
+gồm năm ca core-only và bốn ca core+native. Reader không
+import native. Vai trò native xác minh ABI và ELF. Hai
+vai trò chạy tuần tự, tối đa 90 giây và 1 GiB mỗi vai trò,
+128 MiB scratch và sàn 5 GiB/10.000 inode. Giữ fixture,
+log và JUnit. Thu 41.897.984 byte, 1.823 inode. Cleanup
+`gate-e-4a86ba3/ri-v11-01-cleanup.json` SHA-256
+`defff198c81eb858b993795e3317c39f829eef1000e0036729327e62c1d25781`.
+RI-01/12 giữ bằng chứng scope này theo pin `4a86ba3`.
+
+Core chạy các guard Portfolio trên đúng snapshot 466
+file và vẫn kiểm việc từ chối dùng proof cũ với nguồn
+hội tụ. Các phép kiểm nguồn Packet A, P-EXEC và spot dùng
+đúng source lịch sử hoặc tiến trình tách riêng theo hợp
+đồng của ca. Trong lượt tập trung có **567 PASS**, 26
+subtest PASS và một lỗi U03 do reader lịch sử gặp field
+native mới. U02 fixture tổng hợp đạt trong lượt này.
+Giữ nguyên exit 1, log và JUnit. Không dùng nó làm
+verdict U03. Một worker, 240 giây, 1 GiB, 160 MiB và sàn
+5 GiB/10.000 inode. Giữ 260 fixture và thu 18.698.240
+byte. Cleanup SHA-256
+`cbfaaecd5743c262202fb7ed5016c44238a33dfbb7563070ab45ec3513382015`.
+Q121 còn phải kiểm U03 trên public score projection hiện
+hành, giữ biên nhận gốc và chạy lại CI theo pin mới.

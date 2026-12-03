@@ -1,5 +1,6 @@
 """Pure surface witnesses: no QuantBT/native imports or runtime instances."""
 
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -85,15 +86,32 @@ def test_complete_json_proof_without_construction_getters_or_finance(modules):
     assert json.loads(json.dumps(proof)) == proof
 
 
-def test_constants_match_rust_and_admission_rosters():
-    source = (ROOT / "rust/native_event/src/financial_transport.rs").read_text()
+def rust_descriptor(source):
     version_block = source.split("const VERSIONS:", 1)[1].split("];", 1)[0]
     fields = re.findall(r'\("([^"]+)", "([^"]+)"\)', version_block)
-    expected = dict(fields, native_api="0.4", core_abi="0.5")
-    assert surface.DESCRIPTOR_FIELDS == expected
     cap_block = source.split("const CAPABILITIES:", 1)[1].split("];", 1)[0]
-    assert list(surface.CAPABILITIES) == re.findall(r'"([^"]+)"', cap_block)
-    admission = json.loads((ROOT / "docs/upgrades/q121-16-5/packet_a_native_admission.json").read_text())
+    return dict(fields, native_api="0.4", core_abi="0.5",
+                required_capabilities=re.findall(r'"([^"]+)"', cap_block))
+
+
+def test_constants_match_rust_and_admission_rosters(modules):
+    path = "rust/native_event/src/financial_transport.rs"
+    digest = "017cdcf6e6f42d19d620bf3db6dda9bab88031ac982f0e1d18ef9f78e5c49656"
+    source = (ROOT / path).read_bytes()
+    current = rust_descriptor(source.decode("utf-8"))
+    if current != descriptor():
+        modules[0].q121_boundary_descriptor = lambda: rust_descriptor(source.decode("utf-8"))
+        with pytest.raises(ValueError, match="capabilities must be a list of exactly 19 strings"):
+            check(modules)
+    if sha256(source).hexdigest() != digest:
+        from tests.metrics.source_guard import committed_blob
+
+        source = committed_blob("ecf57d1d4901c1048a8badc3dfa0ffb8fecaabff", path, digest)
+    assert rust_descriptor(source.decode("utf-8")) == descriptor()
+    admission_raw = (ROOT / "docs/upgrades/q121-16-5/packet_a_native_admission.json").read_bytes()
+    assert sha256(admission_raw).hexdigest() == (
+        "4538eddb426ca9dbfc0c130da7668cc7d2358222aefa6dc73b36724f6c7338b8")
+    admission = json.loads(admission_raw)
     compiled = admission["compiled_surface"]
     assert len(surface.DESCRIPTOR_FIELDS) == compiled["expected_descriptor_version_fields"] == 7
     assert len(surface.CAPABILITIES) == compiled["expected_capabilities"] == 19

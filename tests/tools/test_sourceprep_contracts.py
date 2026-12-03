@@ -1,6 +1,7 @@
 """Pure acceptance specifications; no simulator, optimizer or native import."""
 from dataclasses import FrozenInstanceError, replace
 import json
+from pathlib import Path
 import sys
 
 import pytest
@@ -93,8 +94,34 @@ def test_source_contract_does_not_activate_telemetry_or_regate_old_timings():
     assert plan["public_metadata_activation"] is False
     assert plan["old_comparisons"] == "UNCHANGED_6_PASS_28_INCONCLUSIVE"
     assert json.loads(json.dumps(plan, allow_nan=False)) == plan
-    assert not any(name == "quantbt" or name.startswith(("quantbt.", "_quantbt_native", "optuna"))
-                   for name in sys.modules)
+    blocked = {"quantbt", "_quantbt_native", "quantbt_native", "optuna"}
+    if blocked.isdisjoint(name.split(".")[0] for name in sys.modules):
+        return
+
+    # Hosted Core can warm these modules before the source-only tests run.
+    # The sealed source-only worker is already cold and forbids child processes.
+    import subprocess
+
+    root = Path(__file__).resolve().parents[2]
+    script = """
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root))
+from tools.q121_runtime import sourceprep_contracts
+
+assert Path(sourceprep_contracts.__file__).resolve() == (
+    root / "tools/q121_runtime/sourceprep_contracts.py")
+plan = sourceprep_contracts.telemetry_plan()
+print(json.dumps(dict(plan=plan, imports=list(sys.modules)), allow_nan=False))
+"""
+    result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", script, str(root)],
+                            check=True, capture_output=True, text=True, timeout=10)
+    cold = json.loads(result.stdout)
+    assert cold["plan"] == plan
+    assert blocked.isdisjoint(name.split(".")[0] for name in cold["imports"])
 
 
 def test_installed_roster_binds_real_current_seal_without_running_it(tmp_path):

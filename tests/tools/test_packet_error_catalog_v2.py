@@ -111,9 +111,24 @@ class SourceTableTests(unittest.TestCase):
         self.assertEqual(bounds["ascii_enclosure_message_bytes"], max(70, 61 + 4, 68 + 8))
 
     def test_reference_pins_and_inspected_examples(self):
-        for path, digest in catalog.REFERENCE_PINS:
-            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
-        replay = (ROOT / "rust/crates/quantbt-engine/src/account/native_currency/replay.rs").read_text()
+        pins = dict(catalog.REFERENCE_PINS)
+        current = {path: (ROOT / path).read_bytes() for path in pins}
+        replay_path = "rust/crates/quantbt-engine/src/account/native_currency/replay.rs"
+        replay_digest = "bf9d74229f31fa88e5e3ef286902b705ef62237c404c13a58729464df46b85e0"
+        replay = (ROOT / replay_path).read_bytes()
+        sources = current
+        if any(hashlib.sha256(raw).hexdigest() != pins[path] for path, raw in current.items()):
+            from tests.metrics.source_guard import committed_blob
+
+            with self.assertRaisesRegex(catalog.Uncertified, "SOURCE_PIN_MISMATCH"):
+                catalog.source_literal_table(current, pins=pins)
+            commit = "663ee2ac41ce676cecb7143b655cfe0718586098"
+            sources = {path: committed_blob(commit, path, digest) for path, digest in pins.items()}
+            replay = committed_blob(commit, replay_path, replay_digest)
+        for path, digest in pins.items():
+            self.assertEqual(hashlib.sha256(sources[path]).hexdigest(), digest)
+        self.assertEqual(hashlib.sha256(replay).hexdigest(), replay_digest)
+        replay = replay.decode("utf-8")
         for value in catalog.KNOWN_SOURCE_EXAMPLES:
             self.assertIn('"' + value + '"', replay)
 

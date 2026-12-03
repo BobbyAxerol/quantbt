@@ -6,13 +6,15 @@ import json
 
 import pytest
 
+from support.portfolio_qualification import verify_historical_portfolio_source
+
 from tools import m5_12_ci_rust_amendment as amendment
 from tools import portfolio_repair_source_guard as guard
 
 
-def test_exact_current_rust_source_keeps_historical_format_identity():
+def test_exact_current_rust_source_keeps_historical_format_identity(tmp_path, monkeypatch):
     from tools.m5_12_ci_format_amendment import MANIFEST_SHA256, SOURCE_COMMIT
-    result = guard.verify_current_source()
+    result = verify_historical_portfolio_source(tmp_path, monkeypatch)
     assert result["source_commit"] == amendment.SOURCE_COMMIT
     assert result["m5_12_ci_format_source_commit"] == amendment.BASELINE_COMMIT == SOURCE_COMMIT
     assert result["m5_12_ci_format_amendment_sha256"] == MANIFEST_SHA256

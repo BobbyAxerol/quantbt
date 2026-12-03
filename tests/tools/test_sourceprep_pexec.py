@@ -1,6 +1,7 @@
-"""Pure source-prep tests, authored but NOT RUN; intended for --noconftest.
+"""Pure source-prep tests for the original --noconftest lane and hosted Core.
 
-No QuantBT/native imports, constructors, simulator, optimizer, or subprocesses.
+No QuantBT/native imports, constructors, simulator, or optimizer. Hosted Core may
+read exact reviewed Git source blobs outside the sealed source-only lane.
 """
 import ast
 import builtins
@@ -13,8 +14,24 @@ import pytest
 from tools.q121_runtime import sourceprep_pexec as prep
 
 
-def test_exact_independent_arithmetic_and_completion():
-    trace = prep.expected_trace(prep.build_spec())
+def test_exact_independent_arithmetic_and_completion(tmp_path, monkeypatch):
+    spec = prep.build_spec()
+    trace = prep.expected_trace(spec)
+    if trace["status"] == "HOLD":
+        from tests.metrics.source_guard import committed_blob
+
+        assert trace["reason"] == "SOURCE_PROOF_CHANGED_REVIEW_REQUIRED"
+        assert trace["source"] in dict(prep._PINS)
+        assert trace["runtime_status"] == "NOT_RUN"
+        assert trace["native_admission"] == "NOT_AUTHORIZED"
+        assert not {"fills", "cash_count", "nav_count", "parent_completion"}.intersection(trace)
+        commit = "d6ed2fb149040ab91621f459974ff308b81eb88a"
+        for relative, digest in prep._PINS:
+            dest = tmp_path / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(committed_blob(commit, relative, digest))
+        monkeypatch.setattr(prep, "ROOT", tmp_path)
+        trace = prep.expected_trace(spec)
     assert trace["status"] == "EXPECTED_SOURCE_ONLY"
     assert [(row["economic_at"], row["lots"], row["price_ticks"])
             for row in trace["fills"]] == [(2, 2, 100), (7, 2, 100), (12, 1, 111)]
