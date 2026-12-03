@@ -31,6 +31,7 @@ mod liquidity_queue;
 mod matching;
 mod metadata;
 mod modeled_path_execution;
+mod modeled_path_lifecycle;
 mod modeled_path_protection;
 mod modeled_path_suffix;
 pub use modeled_path_execution::ModeledBarPathFillV1;

@@ -10,6 +10,17 @@ pub(super) struct SubmissionActor {
     pub(super) local: bool,
 }
 
+pub(super) fn public_order_latency(
+    profile: &OrderExecutionProfileV1,
+    command: &OrderCommandV1,
+) -> i64 {
+    match command.kind {
+        OrderCommandKindV1::Place(_) => profile.submit_latency_ns,
+        OrderCommandKindV1::Cancel { .. } => profile.cancel_latency_ns,
+        OrderCommandKindV1::Amend { .. } => profile.amend_latency_ns,
+    }
+}
+
 #[derive(Clone, Copy)]
 pub(super) struct ModeledProtectionCommandPhase {
     pub(super) symbol: u32,
@@ -297,11 +308,7 @@ impl CarrySessionV1 {
             let latency = if local || declared {
                 0
             } else {
-                match row.command.kind {
-                    OrderCommandKindV1::Place(_) => order.profile.submit_latency_ns,
-                    OrderCommandKindV1::Cancel { .. } => order.profile.cancel_latency_ns,
-                    OrderCommandKindV1::Amend { .. } => order.profile.amend_latency_ns,
-                }
+                public_order_latency(&order.profile, &row.command)
             };
             let effective = at.checked_add(latency).ok_or(FinancialErrorV1::Overflow)?;
             actions.push((

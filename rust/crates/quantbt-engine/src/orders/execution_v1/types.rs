@@ -397,6 +397,14 @@ pub enum ModeledBarPathSuffixStepV1 {
         distance_ticks: u64,
         price_ticks: i64,
     },
+    RevisionTouch {
+        order_id: u64,
+        revision_id: u64,
+        arrival_event: Option<u64>,
+        segment: u8,
+        distance_ticks: u64,
+        price_ticks: i64,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);

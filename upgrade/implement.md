@@ -79476,3 +79476,36 @@ paths, ghi hash/bytes sau cleanup và giữ wheel/log/packet/FAIL.
 [Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Owner ExecutionPlan](../docs/architecture/execution-plan.md) ·
 [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+A198 đạt **512/512 ca Python source**, gồm 28 lifecycle
+mới, và **1.066 Rust**, 12 ignored. SDK bật bằng
+`modeled_lifecycle_policy="native_limit_lifecycle_v1"`
+trên `equal_thirds_v1`. Native yêu cầu capability
+`modeled_bar_path_lifecycle_v1` trong typed envelope
+và feedback tường minh. Giữ default và schema checkpoint
+cũ. Audit nối fill theo revision hiệu lực tại dispatch,
+command/revision history, source cursor và operation native.
+
+Hai policy đều xác nhận cancel đến trước touch tránh fill.
+Đến đúng hoặc sau touch giữ fill rev1 đã đủ điều kiện.
+Amend tại prefix chỉ khớp revision mới trên suffix.
+SELL3 có hai fill 2@108 rev1 rồi 1@109 rev2, NAV 20.325.
+Amend xuống dưới 2 giữ rev1/reserve. Giảm size cùng giá
+giữ priority, tăng size cấp priority mới. Report vẫn công
+bố ở C3+20 hay C4+20. Warm/cold bảo toàn pending amend,
+đường giá và ledger. Cleanup source/native thu quan sát
+32.706.560 byte và 24 inode. Source exit đạt.
+[Biên nhận A198 source](../docs/upgrades/oma/convergence-a198-native-lifecycle-source.json)
+
+Installed delta dùng exact SDK, core và ELF của ứng viên
+A198. Chọn 28 lifecycle và 46 ca guard/feedback trước đó,
+giữ các ca detached bar/COR-12/protection, predecessor và
+tám RI/APF/V6. Thêm bốn cold lifecycle trên hai cutoff,
+hai feedback policy và hai Quick native V11-01 đã ghim.
+Scope hỗ trợ public cash-spot GTC. Mutation ghép protection
+và risk/liquidation giữ exit theo guide. Build một worker,
+120 giây, 192 MiB, 1 GiB RSS. Installed tuần tự tối đa
+150 giây mỗi role, 300 giây chung, 128 MiB scratch,
+8 MiB retained và 2 GiB RSS. Thu hồi staging/site sau
+kiểm PID/FD và rehash artifacts, XML, packets, raw logs.
+Giữ tối thiểu 5 GiB/10.000 inode.

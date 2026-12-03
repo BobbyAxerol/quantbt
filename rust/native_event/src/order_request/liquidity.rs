@@ -5,26 +5,37 @@ use quantbt_engine::orders::{execution_v1::OrderActionV1, liquidity_v1::*};
 use quantbt_engine::session::ModeledPathV1;
 
 pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
-    let fidelity = match text(row, "fidelity")?.as_str() {
+    let fidelity_name = text(row, "fidelity")?;
+    let fidelity = match fidelity_name.as_str() {
         "synthetic" => LiquidityFidelityV1::Synthetic,
         "observed_l1" => LiquidityFidelityV1::ObservedL1,
         "observed_l2" => LiquidityFidelityV1::ObservedL2,
         "bar_conditional" => LiquidityFidelityV1::BarConditional,
         "modeled_bar_path_v1" => LiquidityFidelityV1::ModeledBarPathV1,
-        "modeled_bar_path_suffix_v1" => {
+        "modeled_bar_path_suffix_v1" | "modeled_bar_path_lifecycle_v1" => {
             let execution_open_at = signed(row, "execution_open_at")?;
             let execution_end_at = signed(row, "execution_end_at")?;
+            let lifecycle = fidelity_name == "modeled_bar_path_lifecycle_v1";
             if execution_end_at
                 .checked_sub(execution_open_at)
                 .is_none_or(|span| span <= 0 || span % 60_000_000_000 != 0)
             {
-                return Err(error(
-                    "modeled bar path suffix whole-minute execution interval",
-                ));
+                return Err(error(if lifecycle {
+                    "modeled bar path lifecycle whole-minute execution interval"
+                } else {
+                    "modeled bar path suffix whole-minute execution interval"
+                }));
             }
-            LiquidityFidelityV1::ModeledBarPathSuffixV1 {
-                execution_open_at,
-                execution_end_at,
+            if lifecycle {
+                LiquidityFidelityV1::ModeledBarPathLifecycleV1 {
+                    execution_open_at,
+                    execution_end_at,
+                }
+            } else {
+                LiquidityFidelityV1::ModeledBarPathSuffixV1 {
+                    execution_open_at,
+                    execution_end_at,
+                }
             }
         }
         _ => return Err(error("liquidity fidelity")),

@@ -46,12 +46,19 @@ impl LiquidityExecutionCore {
                 LiquidityFidelityV1::BarConditional => "bar_conditional",
                 LiquidityFidelityV1::ModeledBarPathV1 => "modeled_bar_path_v1",
                 LiquidityFidelityV1::ModeledBarPathSuffixV1 { .. } => "modeled_bar_path_suffix_v1",
+                LiquidityFidelityV1::ModeledBarPathLifecycleV1 { .. } => {
+                    "modeled_bar_path_lifecycle_v1"
+                }
             },
             maximum_levels: output.spec.maximum_levels,
             maximum_age_ns: output.spec.maximum_age_ns,
             participation_ppm: output.spec.participation_ppm,
             modeled_execution_interval: match output.spec.fidelity {
                 LiquidityFidelityV1::ModeledBarPathSuffixV1 {
+                    execution_open_at,
+                    execution_end_at,
+                }
+                | LiquidityFidelityV1::ModeledBarPathLifecycleV1 {
                     execution_open_at,
                     execution_end_at,
                 } => Some((execution_open_at, execution_end_at)),

@@ -5,7 +5,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 
 from ..contracts._shared import content_digest
-from ..contracts.bar1m import Bar1MCloseInputsV1
+from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY, Bar1MCloseInputsV1
 from ..contracts.bundle import _confirmed_minute_bars, _verified_content
 from ..contracts.data import DataIntervalV1, _check
 from ..contracts.information import InformationKeyV1, InformationRevisionV1, InformationViewV1
@@ -14,7 +14,7 @@ from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY, LiquidityExecutionBundle, LiquidityExecutionEvent,
-    LiquidityExecutionProfile, ModeledBarPathEventV1, ModeledBarPathSuffixProfileV1,
+    LiquidityExecutionProfile, ModeledBarPathEventV1, ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
@@ -111,6 +111,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                          and path in ("OHLC", "OLHC")),
            "BAR1M_MODELED_ARRIVAL_POLICY", "modeled_arrival_policy",
            "equal_thirds_v1 requires an explicit modeled path")
+    lifecycle_policy = getattr(inputs, "modeled_lifecycle_policy", None)
+    _check(lifecycle_policy is None or (type(lifecycle_policy) is str
+           and lifecycle_policy == MODELED_BAR_PATH_LIFECYCLE_POLICY and suffix),
+           "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
+           "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
            and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
@@ -129,6 +134,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            and orders.package_bundle is None and orders.business_response_plan is None,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
     protection = orders.algorithm_bundle is not None
+    _check(lifecycle_policy is None or not protection, "UNSUPPORTED_MODELED_BAR_PATH_LIFECYCLE",
+           "financial.order_bundle.algorithm_bundle", "native limit lifecycle requires ordinary orders without protection")
     _check(not protection or suffix, "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", "financial.order_bundle.algorithm_bundle",
            "native protection requires equal_thirds_v1 on an explicit modeled path")
     available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
@@ -203,9 +210,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     profile_args = dict(revision=1, model_id=1, maximum_age_ns=MINUTE_NS,
                         participation_ppm=inputs.participation_ppm)
     if suffix:
-        profile = ModeledBarPathSuffixProfileV1(
-            execution_open_at=execution.start_ns-origin, execution_end_at=execution.end_ns-origin,
-            **profile_args)
+        profile_type = ModeledBarPathSuffixProfileV1 if lifecycle_policy is None else ModeledBarPathLifecycleProfileV1
+        profile = profile_type(execution_open_at=execution.start_ns-origin, execution_end_at=execution.end_ns-origin,
+                               **profile_args)
     else:
         fidelity = MODELED_BAR_PATH_CAPABILITY if path is not None else "bar_conditional"
         profile = LiquidityExecutionProfile(fidelity=fidelity, **profile_args)
@@ -234,6 +241,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             provenance.update(scope="EXECUTION_CASH_SPOT_MODELED_PATH_SUFFIX",
                               clock_model="MODELED_EQUAL_THIRDS_AT_CLOSE", modeled_arrival_policy=arrival_policy,
                               prior_corroboration_capacity="NOT_ADMITTED")
+            if lifecycle_policy is not None:
+                provenance.update(scope="EXECUTION_CASH_SPOT_MODELED_PATH_LIFECYCLE",
+                                  modeled_lifecycle_policy=lifecycle_policy)
             if protection:
                 provenance["native_protection"] = MODELED_BAR_PATH_PROTECTION_CAPABILITY
     elif explicit_interval is not None:

@@ -17,14 +17,17 @@ from .order_execution import (
 
 __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
-    "LiquidityExecutionEvent", "ModeledBarPathEventV1", "LiquidityExecutionBundle",
-    "MODELED_BAR_PATH_PROTECTION_CAPABILITY",
+    "ModeledBarPathLifecycleProfileV1", "LiquidityExecutionEvent", "ModeledBarPathEventV1",
+    "LiquidityExecutionBundle", "MODELED_BAR_PATH_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_LIFECYCLE_CAPABILITY",
 ]
 
 MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
 MODELED_BAR_PATH_SUFFIX_CAPABILITY = "modeled_bar_path_suffix_v1"
 MODELED_BAR_PATH_PROTECTION_CAPABILITY = "modeled_bar_path_protection_v1"
-_MODELED_PATH_FIDELITIES = (MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY)
+MODELED_BAR_PATH_LIFECYCLE_CAPABILITY = "modeled_bar_path_lifecycle_v1"
+_MODELED_PATH_FIDELITIES = (
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+)
 _MINUTE_NS = 60_000_000_000
 
 
@@ -60,7 +63,7 @@ class LiquidityExecutionProfile:
     revision: int
     model_id: int
     fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional",
-                      "modeled_bar_path_v1", "modeled_bar_path_suffix_v1"]
+                      "modeled_bar_path_v1", "modeled_bar_path_suffix_v1", "modeled_bar_path_lifecycle_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -76,8 +79,9 @@ class LiquidityExecutionProfile:
             _integer(self.participation_ppm, "participation_ppm", high=1_000_000)
             if self.fidelity not in ("bar_conditional", *_MODELED_PATH_FIDELITIES):
                 raise ValueError("participation_ppm is only valid for bar fidelity")
-        if self.fidelity == MODELED_BAR_PATH_SUFFIX_CAPABILITY and type(self) is not ModeledBarPathSuffixProfileV1:
-            raise TypeError("modeled bar path suffix requires an exact configured profile")
+        profile_type = _MODELED_PATH_PROFILE_TYPES.get(self.fidelity)
+        if profile_type is not None and type(self) is not profile_type:
+            raise TypeError(f"{self.fidelity.removesuffix('_v1').replace('_', ' ')} requires an exact configured profile")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -99,6 +103,19 @@ class ModeledBarPathSuffixProfileV1(LiquidityExecutionProfile):
         span = self.execution_end_at - self.execution_open_at
         if not 0 < span <= _I64_MAX or span % _MINUTE_NS:
             raise ValueError("modeled bar path suffix requires a positive whole-minute execution interval")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathLifecycleProfileV1(ModeledBarPathSuffixProfileV1):
+    """Opt-in ordinary native GTC lifecycle on the same equal-thirds grid."""
+
+    fidelity: Literal["modeled_bar_path_lifecycle_v1"] = field(default=MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, init=False)
+
+
+_MODELED_PATH_PROFILE_TYPES = {
+    MODELED_BAR_PATH_SUFFIX_CAPABILITY: ModeledBarPathSuffixProfileV1,
+    MODELED_BAR_PATH_LIFECYCLE_CAPABILITY: ModeledBarPathLifecycleProfileV1,
+}
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -226,7 +243,7 @@ class LiquidityExecutionBundle:
     explicitly declared bar profile and participation cap.
     """
 
-    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1
+    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1
     events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 
@@ -239,9 +256,10 @@ class LiquidityExecutionBundle:
         if self.profile.fidelity in _MODELED_PATH_FIDELITIES:
             if self.profile.participation_ppm is None or any(type(event) is not ModeledBarPathEventV1 for event in self.events):
                 raise ValueError("modeled bar path requires explicit participation and only modeled path events")
-            if self.profile.fidelity == MODELED_BAR_PATH_SUFFIX_CAPABILITY:
-                if type(self.profile) is not ModeledBarPathSuffixProfileV1:
-                    raise TypeError("modeled bar path suffix requires an exact configured profile")
+            profile_type = _MODELED_PATH_PROFILE_TYPES.get(self.profile.fidelity)
+            if profile_type is not None:
+                if type(self.profile) is not profile_type:
+                    raise TypeError(f"{self.profile.fidelity.removesuffix('_v1').replace('_', ' ')} requires an exact configured profile")
                 self.profile.__post_init__()
                 opening = self.profile.execution_open_at
                 end = self.profile.execution_end_at

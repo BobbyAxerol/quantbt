@@ -5,13 +5,14 @@ from hashlib import sha256
 from types import MappingProxyType
 
 from ..contracts._shared import content_digest, require_digest
+from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY,
-    LiquidityExecutionBundle,
+    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
+    MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle, ModeledBarPathLifecycleProfileV1,
     ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
@@ -93,10 +94,19 @@ def _validate_plan(prepared):
     orders = component.order_bundle
     path = provenance.get("intraminute_path")
     arrival_policy = provenance.get("modeled_arrival_policy")
+    lifecycle_policy = provenance.get("modeled_lifecycle_policy")
     expected_fidelity = "bar_conditional"
+    expected_profile = ModeledBarPathSuffixProfileV1
     if path in ("OHLC", "OLHC"):
         expected_fidelity = (MODELED_BAR_PATH_SUFFIX_CAPABILITY if arrival_policy == "equal_thirds_v1"
                              else MODELED_BAR_PATH_CAPABILITY)
+    if lifecycle_policy is not None:
+        if (type(lifecycle_policy) is not str or lifecycle_policy != MODELED_BAR_PATH_LIFECYCLE_POLICY
+                or expected_fidelity != MODELED_BAR_PATH_SUFFIX_CAPABILITY
+                or MODELED_BAR_PATH_LIFECYCLE_CAPABILITY not in prepared.request.handshake.required_capabilities):
+            raise ValueError("BAR1M continuation lifecycle policy mismatch")
+        expected_fidelity = MODELED_BAR_PATH_LIFECYCLE_CAPABILITY
+        expected_profile = ModeledBarPathLifecycleProfileV1
     if (plan.contract_id != CONTRACT or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
             or plan.capability_fingerprint != binding.transport_identity
@@ -116,7 +126,7 @@ def _validate_plan(prepared):
     if arrival_policy is not None:
         profile = orders.liquidity_bundle.profile
         origin = provenance["origin_utc_ns"]
-        if (arrival_policy != "equal_thirds_v1" or type(profile) is not ModeledBarPathSuffixProfileV1
+        if (arrival_policy != "equal_thirds_v1" or type(profile) is not expected_profile
                 or profile.execution_open_at != provenance["execution_start_utc_ns"] - origin
                 or profile.execution_end_at != provenance["execution_close_utc_ns"] - origin
                 or any(event.path != path for event in orders.liquidity_bundle.events)):

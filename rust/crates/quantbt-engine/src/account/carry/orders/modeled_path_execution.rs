@@ -84,6 +84,19 @@ fn stable_limit(command: &OrderCommandV1) -> bool {
     )
 }
 
+fn modeled_command(command: &OrderCommandV1, lifecycle: bool) -> bool {
+    stable_limit(command)
+        || lifecycle
+            && matches!(
+                command.kind,
+                OrderCommandKindV1::Cancel { .. }
+                    | OrderCommandKindV1::Amend {
+                        total: OrderDemandV1::Lots(_),
+                        ..
+                    }
+            )
+}
+
 pub(in crate::account::carry) fn validate_modeled_path_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
@@ -99,6 +112,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
         return Ok(());
     };
     let suffix = fidelity.modeled_suffix_bounds();
+    let lifecycle = fidelity.has_modeled_order_lifecycle();
     const MINUTE: i128 = 60_000_000_000;
     let mut suffix_closes = std::collections::BTreeSet::new();
     if let Some((open, end)) = suffix {
@@ -166,13 +180,15 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
                 if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
-                if suffix.is_some_and(|(_, end)| {
-                    matches!(specs.as_slice(), [spec] if
+                if !lifecycle
+                    && suffix.is_some_and(|(_, end)| {
+                        matches!(specs.as_slice(), [spec] if
                         super::modeled_path_protection::valid_modeled_protection(
                             spec, binding.symbol, request.plan.accounts[0], end))
-                }) => {}
+                    }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
-            CarryActionV1::Order(OrderActionV1::Submit(command)) if stable_limit(command) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(command))
+                if modeled_command(command, lifecycle) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
             CarryActionV1::Order(OrderActionV1::Liquidity(row))
                 if row.symbol == binding.symbol && event.received_at > event.available_at =>
@@ -237,7 +253,10 @@ impl CarrySessionV1 {
         &self,
         commands: &[OrderCommandV1],
     ) -> FinancialResult<()> {
-        if self.modeled_bar_path_enabled() && !commands.iter().all(stable_limit) {
+        let lifecycle = self.modeled_path_lifecycle_enabled();
+        if self.modeled_bar_path_enabled()
+            && !commands.iter().all(|row| modeled_command(row, lifecycle))
+        {
             return Err(COMMAND);
         }
         Ok(())
@@ -369,9 +388,32 @@ impl CarrySessionV1 {
                 return Err(invalid());
             };
             let (_, order) = self.order_snapshot(report.order_id)?;
-            let revision = order.lifecycle.current_revision().ok_or_else(invalid)?;
+            let revision = order
+                .lifecycle
+                .revision_history()
+                .iter()
+                .find(|row| row.id.0 == report.revision_id)
+                .ok_or_else(invalid)?;
             let mut protection = None;
             let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
+                CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
+                    symbol,
+                    step:
+                        step @ ModeledBarPathSuffixStepV1::RevisionTouch {
+                            revision_id,
+                            segment,
+                            distance_ticks,
+                            price_ticks,
+                            ..
+                        },
+                    ..
+                }) => {
+                    if *revision_id != report.revision_id {
+                        return Err(invalid());
+                    }
+                    let at = self.verify_lifecycle_touch(cause, *symbol, &order, step)?;
+                    (*segment, *distance_ticks, *price_ticks, at)
+                }
                 CarryActionV1::Order(
                     OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, step, .. }
                     | OrderActionV1::ModeledBarProtectionVisitV1 {

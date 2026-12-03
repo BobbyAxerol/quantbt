@@ -7,6 +7,8 @@ use super::{
     depth_fills::{DepthDebit, DepthFillPolicy},
     metadata::event_times,
     modeled_path_execution::limit_touch_from,
+    modeled_path_lifecycle::revision_touch,
+    scheduling::public_order_latency,
 };
 use crate::{
     account::{carry::*, native_currency::*},
@@ -29,7 +31,7 @@ pub(super) struct Source {
 }
 
 impl Source {
-    fn arrival_boundary(&self, at: i64) -> FinancialResult<BarPathBoundary> {
+    pub(super) fn arrival_boundary(&self, at: i64) -> FinancialResult<BarPathBoundary> {
         self.geometry
             .arrival_boundary(self.open_at, self.close_at, at)
             .ok_or(SUFFIX_SOURCE)
@@ -171,17 +173,16 @@ impl CarrySessionV1 {
         } else {
             BTreeSet::new()
         };
-        let requested = commands
+        let mut requested_ids = commands
             .iter()
             .map(|row| row.command_id)
             .filter(|id| !order.commands.contains_key(id) || private_commands.contains(id))
-            .collect::<BTreeSet<_>>()
-            .len();
+            .collect::<BTreeSet<_>>();
+        let requested = requested_ids.len();
         if requested == 0 {
             return Ok(());
         }
-        // This profile only accepts ordinary Place with a single submit
-        // latency. Validate that contract before budgeting those arrivals.
+        // Validate command shapes before budgeting the public arrivals.
         self.guard_modeled_path_commands(commands)?;
         if let Some(owner) = protected {
             // The physical tables already contain children created by the
@@ -212,12 +213,23 @@ impl CarrySessionV1 {
                 return Err(PUBLIC_SUBMIT_CAPACITY);
             }
         }
-        let arrival = at
-            .checked_add(order.profile.submit_latency_ns)
-            .ok_or(FinancialErrorV1::Overflow)?;
+        let mut arrivals = BTreeMap::<i64, (usize, usize, u32)>::new();
+        if self.modeled_path_lifecycle_enabled() {
+            for command in commands {
+                if requested_ids.remove(&command.command_id) {
+                    let arrival = at
+                        .checked_add(public_order_latency(&order.profile, command))
+                        .ok_or(FinancialErrorV1::Overflow)?;
+                    arrivals.entry(arrival).or_default().0 += 1;
+                }
+            }
+        } else {
+            let arrival = at
+                .checked_add(order.profile.submit_latency_ns)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            arrivals.insert(arrival, (requested, 0, 0));
+        }
         let mut public_total = 0usize;
-        let mut public_at_arrival = 0usize;
-        let mut microstep_at_arrival = 0;
         let hidden_expiry = |id: u64| {
             self.economic.get(&id).is_some_and(|event| {
                 matches!(
@@ -237,13 +249,15 @@ impl CarrySessionV1 {
                     .any(|cause| hidden_step(cause.0) || hidden_expiry(cause.0)));
             if !hidden {
                 public_total += 1;
-                if node.at.ts.0 == arrival {
-                    public_at_arrival += 1;
-                    microstep_at_arrival = microstep_at_arrival.max(node.at.microstep);
+                if let Some((_, public_at_arrival, microstep_at_arrival)) =
+                    arrivals.get_mut(&node.at.ts.0)
+                {
+                    *public_at_arrival += 1;
+                    *microstep_at_arrival = (*microstep_at_arrival).max(node.at.microstep);
                 }
             }
         }
-        // Each retained Place can contribute at most an admission, a touch
+        // Each retained command can contribute at most an admission, a touch
         // and one receipt for each on a given private source. Reserve from
         // submitted commands, which the client already knows, before testing
         // capacity. Neither a fill nor a hidden no-op buys more capacity.
@@ -262,53 +276,58 @@ impl CarrySessionV1 {
             .saturating_mul(2)
             .saturating_add(protection_slots)
             .saturating_mul(closes.len());
-        let publishes_at_arrival = closes.values().any(|&(_, until)| arrival == until);
-        let mut private_at_arrival = 0usize;
-        for &(source, publication) in closes.values() {
-            if source.available_at == arrival && (steps_per_close > 0 || protection_slots > 0) {
-                let steps = steps_per_close.saturating_add(protection_slots);
-                private_at_arrival = private_at_arrival.saturating_add(steps);
-                // The source enqueues the dispatcher, which enqueues all
-                // suffix steps at the next microstep. Budget the same depth
-                // even when the hidden path produced no steps.
-                let extra_depth = if protection_slots == 0 {
-                    0
-                } else {
-                    u32::try_from(steps).unwrap_or(u32::MAX)
-                };
-                microstep_at_arrival = microstep_at_arrival.max(
-                    source
-                        .microstep
-                        .saturating_add(2)
-                        .saturating_add(extra_depth),
-                );
-            }
-            // Account receipts may also inherit a later publication from a
-            // different closed source on the same account.
-            if publishes_at_arrival && arrival >= publication {
-                private_at_arrival = private_at_arrival
-                    .saturating_add(steps_per_close)
-                    .saturating_add(protection_slots);
-            } else if protected.is_some_and(|owner| {
-                let deadline = owner.spec().deadline_at;
-                arrival == deadline
-                    || deadline.checked_add(order.profile.feedback_latency_ns) == Some(arrival)
-            }) {
-                private_at_arrival = private_at_arrival.saturating_add(protection_slots);
-            }
-        }
         let budget = self.clock.config();
         if public_total
             .saturating_add(private_total)
             .saturating_add(requested)
             > budget.max_events
-            || public_at_arrival
-                .saturating_add(private_at_arrival)
-                .saturating_add(requested)
-                > budget.max_events_per_timestamp
-            || arrival == at && microstep_at_arrival >= budget.max_microstep
         {
             return Err(PUBLIC_SUBMIT_CAPACITY);
+        }
+        for (arrival, (requested_here, public_at_arrival, mut microstep_at_arrival)) in arrivals {
+            let publishes_at_arrival = closes.values().any(|&(_, until)| arrival == until);
+            let mut private_at_arrival = 0usize;
+            for &(source, publication) in closes.values() {
+                if source.available_at == arrival && (steps_per_close > 0 || protection_slots > 0) {
+                    let steps = steps_per_close.saturating_add(protection_slots);
+                    private_at_arrival = private_at_arrival.saturating_add(steps);
+                    // The source enqueues the dispatcher, which enqueues all
+                    // suffix steps at the next microstep. Budget the same depth
+                    // even when the hidden path produced no steps.
+                    let extra_depth = if protection_slots == 0 {
+                        0
+                    } else {
+                        u32::try_from(steps).unwrap_or(u32::MAX)
+                    };
+                    microstep_at_arrival = microstep_at_arrival.max(
+                        source
+                            .microstep
+                            .saturating_add(2)
+                            .saturating_add(extra_depth),
+                    );
+                }
+                // Account receipts may also inherit a later publication from a
+                // different closed source on the same account.
+                if publishes_at_arrival && arrival >= publication {
+                    private_at_arrival = private_at_arrival
+                        .saturating_add(steps_per_close)
+                        .saturating_add(protection_slots);
+                } else if protected.is_some_and(|owner| {
+                    let deadline = owner.spec().deadline_at;
+                    arrival == deadline
+                        || deadline.checked_add(order.profile.feedback_latency_ns) == Some(arrival)
+                }) {
+                    private_at_arrival = private_at_arrival.saturating_add(protection_slots);
+                }
+            }
+            if public_at_arrival
+                .saturating_add(private_at_arrival)
+                .saturating_add(requested_here)
+                > budget.max_events_per_timestamp
+                || arrival == at && microstep_at_arrival >= budget.max_microstep
+            {
+                return Err(PUBLIC_SUBMIT_CAPACITY);
+            }
         }
         Ok(())
     }
@@ -368,7 +387,10 @@ impl CarrySessionV1 {
         })
     }
 
-    fn modeled_suffix_arrival(&self, id: u64) -> FinancialResult<(i64, &OrderCommandV1)> {
+    pub(super) fn modeled_suffix_arrival(
+        &self,
+        id: u64,
+    ) -> FinancialResult<(i64, &OrderCommandV1)> {
         let event = self.economic.get(&id).ok_or(SUFFIX_SOURCE)?;
         let CarryActionV1::Order(OrderActionV1::CommandArrival(command)) = &event.action else {
             return Err(SUFFIX_SOURCE);
@@ -393,6 +415,7 @@ impl CarrySessionV1 {
         let source = self.modeled_suffix_source(event, symbol)?;
         let state = self.order_execution.as_ref().expect("order owner");
         let protection = state.modeled_path_protection_enabled();
+        let lifecycle = self.modeled_path_lifecycle_enabled();
         let has_capacity = state
             .liquidity
             .as_ref()
@@ -426,14 +449,22 @@ impl CarrySessionV1 {
                         cursor: touch.cursor,
                         arrival_step: false,
                         priority_at: i64::MIN,
-                        priority: rank as u64,
+                        priority: if lifecycle {
+                            order.sequence
+                        } else {
+                            rank as u64
+                        },
                     },
-                    Touch {
-                        order_id: order.place.order_id,
-                        arrival_event: None,
-                        segment: touch.cursor.segment,
-                        distance_ticks: touch.cursor.distance_ticks,
-                        price_ticks: touch.price_ticks,
+                    if lifecycle {
+                        revision_touch(&order.place, None, touch)
+                    } else {
+                        Touch {
+                            order_id: order.place.order_id,
+                            arrival_event: None,
+                            segment: touch.cursor.segment,
+                            distance_ticks: touch.cursor.distance_ticks,
+                            price_ticks: touch.price_ticks,
+                        }
                     },
                 ));
             }
@@ -457,27 +488,43 @@ impl CarrySessionV1 {
                 .commands
                 .get(&command.command_id)
                 .ok_or(SUFFIX_SOURCE)?;
-            let OrderCommandKindV1::Place(place) = &command.kind else {
+            if !lifecycle && !matches!(command.kind, OrderCommandKindV1::Place(_)) {
                 return Err(SUFFIX_SOURCE);
+            }
+            if !has_capacity || submitted.early_rejection.is_some() {
+                continue;
+            }
+            let (place, retained_rank) = if lifecycle {
+                let Some(candidate) = self.lifecycle_arrival_place(&source, command)? else {
+                    continue;
+                };
+                candidate
+            } else {
+                let OrderCommandKindV1::Place(place) = &command.kind else {
+                    return Err(SUFFIX_SOURCE);
+                };
+                (place.clone(), None)
             };
-            if has_capacity
-                && submitted.early_rejection.is_none()
-                && place.symbol == symbol
-                && let Some(touch) = limit_touch_from(&source.geometry, place, bound)?
+            if place.symbol == symbol
+                && let Some(touch) = limit_touch_from(&source.geometry, &place, bound)?
             {
                 steps.push((
                     StepOrder {
                         cursor: touch.cursor,
                         arrival_step: false,
-                        priority_at: at,
-                        priority: arrival_event,
+                        priority_at: retained_rank.map_or(at, |_| i64::MIN),
+                        priority: retained_rank.unwrap_or(arrival_event),
                     },
-                    Touch {
-                        order_id: place.order_id,
-                        arrival_event: Some(arrival_event),
-                        segment: touch.cursor.segment,
-                        distance_ticks: touch.cursor.distance_ticks,
-                        price_ticks: touch.price_ticks,
+                    if lifecycle {
+                        revision_touch(&place, Some(arrival_event), touch)
+                    } else {
+                        Touch {
+                            order_id: place.order_id,
+                            arrival_event: Some(arrival_event),
+                            segment: touch.cursor.segment,
+                            distance_ticks: touch.cursor.distance_ticks,
+                            price_ticks: touch.price_ticks,
+                        }
                     },
                 ));
             }
@@ -532,6 +579,7 @@ impl CarrySessionV1 {
                 let (at, command) = self.modeled_suffix_arrival(arrival_event)?;
                 let command = command.clone();
                 source.arrival_boundary(at)?;
+                self.guard_modeled_path_commands(std::slice::from_ref(&command))?;
                 if !self
                     .order_execution
                     .as_mut()
@@ -548,12 +596,18 @@ impl CarrySessionV1 {
                 price_ticks,
                 ..
             } => {
+                if self.modeled_path_lifecycle_enabled() {
+                    return Err(SUFFIX_SOURCE);
+                }
                 let (handle, order) = self.order_snapshot(order_id)?;
                 if !order.lifecycle.lifecycle().is_working() {
                     return Ok(());
                 }
                 self.verify_modeled_suffix_touch(event, symbol, &order, step)?;
                 self.fill_modeled_suffix_touch(event, &source, handle, order, price_ticks)
+            }
+            ModeledBarPathSuffixStepV1::RevisionTouch { .. } => {
+                self.execute_lifecycle_touch(event, symbol, &source, step)
             }
         }
     }
@@ -655,7 +709,31 @@ impl CarrySessionV1 {
             return Ok(());
         };
         let mut pending = std::collections::BTreeSet::new();
+        let mut revision_touches = BTreeSet::new();
         for row in self.economic.values() {
+            if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
+                symbol,
+                step:
+                    step @ ModeledBarPathSuffixStepV1::RevisionTouch {
+                        order_id,
+                        revision_id,
+                        arrival_event,
+                        ..
+                    },
+                ..
+            }) = &row.action
+            {
+                self.validate_lifecycle_touch_candidate(row, *symbol, step)?;
+                let source = self.modeled_suffix_source(row, *symbol)?;
+                if !revision_touches.insert((
+                    source.event_id,
+                    *order_id,
+                    *revision_id,
+                    *arrival_event,
+                )) {
+                    return Err(SUFFIX_SOURCE);
+                }
+            }
             if let CarryActionV1::Order(
                 OrderActionV1::ModeledBarPathSuffixStepV1 {
                     symbol,
@@ -681,6 +759,9 @@ impl CarrySessionV1 {
                 },
             ) = &row.action
             {
+                if self.modeled_path_lifecycle_enabled() {
+                    return Err(SUFFIX_SOURCE);
+                }
                 if let Some(id) = arrival_event {
                     // A queued touch can outlive a rejected admission. Check
                     // its source geometry using the retained submitted Place.

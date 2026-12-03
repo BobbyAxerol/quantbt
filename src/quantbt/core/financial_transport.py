@@ -100,6 +100,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -307,6 +308,9 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         modeled_path_caps = liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)
         required.update(modeled_path_caps)
         if modeled_path_caps and orders.algorithm_bundle is not None:
+            if liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps:
+                raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_LIFECYCLE", prefix + "algorithm_bundle",
+                                    "native limit lifecycle requires ordinary orders without protection")
             if liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
@@ -492,13 +496,16 @@ class FinancialExecutionRequestV1:
         return cls(financial=value["financial"], handshake=handshake)
 
 
-def _guard_untyped_modeled_bar_path_protection(value: object) -> None:
-    if isinstance(value, FinancialReplayRequest):
-        orders = value.order_bundle
-        if (orders is not None and orders.algorithm_bundle is not None
-                and liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)):
-            raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
-                                "modeled BAR path protection requires a typed financial envelope")
+def _guard_untyped_modeled_bar_path(value: FinancialReplayRequest) -> None:
+    orders = value.order_bundle
+    if orders is None or orders.liquidity_bundle is None:
+        return
+    if orders.liquidity_bundle.profile.fidelity == liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY:
+        raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
+                            "modeled BAR path lifecycle requires a typed financial envelope")
+    if orders.algorithm_bundle is not None and liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle):
+        raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
+                            "modeled BAR path protection requires a typed financial envelope")
 
 
 def financial_component(value: object) -> FinancialReplayRequest:
@@ -509,6 +516,6 @@ def financial_component(value: object) -> FinancialReplayRequest:
         value.validate()
         return value.financial
     if isinstance(value, FinancialReplayRequest):
-        _guard_untyped_modeled_bar_path_protection(value)
+        _guard_untyped_modeled_bar_path(value)
         return value
     raise _error("financial_request", "expected a strict envelope dict, FinancialExecutionRequestV1 or FinancialReplayRequest")

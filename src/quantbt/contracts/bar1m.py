@@ -8,6 +8,9 @@ from .bundle import QualifiedMiniBundle, _instant
 from .data import DataIntervalV1, _check, _integer
 
 
+MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MCloseInputsV1:
     """Keep supplied parent information separate from minute execution data.
@@ -20,7 +23,8 @@ class Bar1MCloseInputsV1:
     An explicit modeled path selects the private order of OHLC price touches.
     An explicit arrival policy binds in-minute orders to the eligible suffix
     of that path. The three segment durations describe the simulation model.
-    Account, latency and size limits stay in their existing native owners.
+    The optional lifecycle policy admits ordinary GTC amend and cancel on
+    that suffix. Account, latency and size limits stay in their native owners.
     """
 
     parent_source: QualifiedMiniBundle
@@ -37,6 +41,7 @@ class Bar1MCloseInputsV1:
     execution_interval: DataIntervalV1 | None = None
     modeled_path: Literal["OHLC", "OLHC"] | None = None
     modeled_arrival_policy: Literal["equal_thirds_v1"] | None = None
+    modeled_lifecycle_policy: Literal["native_limit_lifecycle_v1"] | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -57,6 +62,12 @@ class Bar1MCloseInputsV1:
             _check(type(arrival_policy) is str and arrival_policy == "equal_thirds_v1"
                    and self.modeled_path is not None, "BAR1M_MODELED_ARRIVAL_POLICY",
                    "modeled_arrival_policy", "equal_thirds_v1 requires an explicit modeled path")
+        lifecycle_policy = getattr(self, "modeled_lifecycle_policy", None)
+        if lifecycle_policy is not None:
+            _check(type(lifecycle_policy) is str and lifecycle_policy == MODELED_BAR_PATH_LIFECYCLE_POLICY
+                   and arrival_policy == "equal_thirds_v1" and self.modeled_path in ("OHLC", "OLHC"),
+                   "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
+                   "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

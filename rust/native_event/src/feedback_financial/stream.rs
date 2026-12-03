@@ -897,6 +897,13 @@ impl FinancialFeedbackOwner {
                 .and_then(|boundary| boundary.working_book()),
             true,
         )?;
+        if self.feedback_delivery == OrderFeedbackDeliveryV1::Legacy
+            && crate::financial_replay::has_modeled_bar_lifecycle(carry.as_ref())
+        {
+            return Err(error(
+                "modeled BAR path lifecycle requires explicit causal feedback delivery",
+            ));
+        }
         check_source(carry.as_ref(), &source)?;
         let algorithms = source == "recorded_reports"
             && carry.as_ref().is_some_and(|b| {

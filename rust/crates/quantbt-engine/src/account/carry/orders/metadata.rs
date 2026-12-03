@@ -92,7 +92,14 @@ impl CarrySessionV1 {
     pub(super) fn order_ordinal(
         &self,
     ) -> FinancialResult<crate::orders::lifecycle_v1::EconomicOrdinalV1> {
-        u64::try_from(self.clock.dispatched_count())
+        self.order_ordinal_at_dispatch(self.clock.dispatched_count())
+    }
+
+    pub(super) fn order_ordinal_at_dispatch(
+        &self,
+        dispatched_count: usize,
+    ) -> FinancialResult<crate::orders::lifecycle_v1::EconomicOrdinalV1> {
+        u64::try_from(dispatched_count)
             .ok()
             .and_then(|n| {
                 n.checked_add(

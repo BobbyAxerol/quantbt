@@ -347,3 +347,14 @@ The audit exposes `modeled_arrival_at` for a fill from an order admitted
 in that minute. Source checks cover this route and checkpoint cuts.
 Installed qualification and native protection are tracked in the guide.
 [C1.4 source receipt](upgrades/oma/convergence-a192-modeled-suffix-source.json)
+
+`modeled_lifecycle_policy="native_limit_lifecycle_v1"` adds ordinary
+cash-spot GTC limit amendment and cancellation to that explicit
+equal-thirds path. The request uses the existing per-command latency
+and needs a typed native capability with sequential or sealed feedback.
+A touch already eligible at the effective tick executes first. Valid
+amendments use the remaining path and native priority rules. The audit
+retains the accepted revision of earlier fills. Commands, ledger effects
+and client receipts keep their existing close/publication boundaries.
+The qualified scope and artifact evidence are recorded with the option.
+[A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json)

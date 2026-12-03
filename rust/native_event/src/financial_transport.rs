@@ -98,6 +98,7 @@ const CAPABILITIES: &[&str] = &[
     "order_modeled_market_lifecycle_v1",
     "modeled_bar_path_v1",
     "modeled_bar_path_suffix_v1",
+    MODELED_BAR_LIFECYCLE,
     MODELED_BAR_PROTECTION,
     "order_campaign_entry_slots_v1",
     "order_depth_definition_epoch_v1",
@@ -145,33 +146,33 @@ const MODELED_ACTION_RECEIPTS: &str = "financial_modeled_action_receipts_v1";
 pub(crate) const MODELED_TERMINAL_HANDOFF: &str = "financial_imported_modeled_terminal_receipts_v1";
 pub(crate) const MODELED_WORKING_HANDOFF: &str = "financial_imported_modeled_working_orders_v1";
 const MODELED_BAR_PROTECTION: &str = "modeled_bar_path_protection_v1";
+const MODELED_BAR_LIFECYCLE: &str = "modeled_bar_path_lifecycle_v1";
 
-// The same ELF can receive ordinary raw components from an earlier core.
-// Inspect the established fields without requiring a new Python helper.
-fn has_modeled_protection(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+// Older cores may supply raw components. Inspect their established fields
+// so deciding whether a typed envelope is required needs no new SDK helper.
+fn modeled_bar_features(request: &Bound<'_, PyAny>) -> PyResult<(bool, bool)> {
     if !request.hasattr("order_bundle")? {
-        return Ok(false);
+        return Ok((false, false));
     }
     let orders = request.getattr("order_bundle")?;
-    if orders.is_none()
-        || !orders.hasattr("algorithm_bundle")?
-        || orders.getattr("algorithm_bundle")?.is_none()
-        || !orders.hasattr("liquidity_bundle")?
-    {
-        return Ok(false);
+    if orders.is_none() || !orders.hasattr("liquidity_bundle")? {
+        return Ok((false, false));
     }
     let book = orders.getattr("liquidity_bundle")?;
     if book.is_none() {
-        return Ok(false);
+        return Ok((false, false));
     }
     let fidelity = book
         .getattr("profile")?
         .getattr("fidelity")?
         .extract::<String>()?;
-    Ok(matches!(
+    let lifecycle = fidelity == MODELED_BAR_LIFECYCLE;
+    let protection = matches!(
         fidelity.as_str(),
-        "modeled_bar_path_v1" | "modeled_bar_path_suffix_v1"
-    ))
+        "modeled_bar_path_v1" | "modeled_bar_path_suffix_v1" | MODELED_BAR_LIFECYCLE
+    ) && orders.hasattr("algorithm_bundle")?
+        && !orders.getattr("algorithm_bundle")?.is_none();
+    Ok((lifecycle, protection))
 }
 
 pub(crate) fn component<'py>(
@@ -197,7 +198,13 @@ pub(crate) fn component<'py>(
             ));
         }
         // The explicit legacy component path retains its existing lowering.
-        if has_modeled_protection(request)? {
+        let (lifecycle, protection) = modeled_bar_features(request)?;
+        if lifecycle {
+            return Err(error(
+                "SCHEMA_HANDSHAKE_REQUIRED: modeled BAR path lifecycle requires a typed financial envelope",
+            ));
+        }
+        if protection {
             return Err(error(
                 "SCHEMA_HANDSHAKE_REQUIRED: modeled BAR path protection requires a typed financial envelope",
             ));
@@ -245,6 +252,7 @@ pub(crate) fn component<'py>(
     let mut modeled_handoff = false;
     let mut modeled_working = false;
     let mut modeled_protection = false;
+    let mut modeled_lifecycle = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -258,6 +266,7 @@ pub(crate) fn component<'py>(
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
         modeled_working |= cap == MODELED_WORKING_HANDOFF;
         modeled_protection |= cap == MODELED_BAR_PROTECTION;
+        modeled_lifecycle |= cap == MODELED_BAR_LIFECYCLE;
     }
     if modeled_handoff && !modeled_receipts {
         return Err(error(
@@ -270,7 +279,13 @@ pub(crate) fn component<'py>(
         ));
     }
     let component = envelope.getattr("financial")?;
-    if !modeled_protection && has_modeled_protection(&component)? {
+    let (lifecycle, protection) = modeled_bar_features(&component)?;
+    if lifecycle && !modeled_lifecycle {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_lifecycle_v1",
+        ));
+    }
+    if protection && !modeled_protection {
         return Err(error(
             "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_protection_v1",
         ));

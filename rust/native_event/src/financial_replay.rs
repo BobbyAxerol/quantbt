@@ -1,12 +1,16 @@
 use crate::{carry_request, financial_output::FinancialReplayOutputCore, financial_request};
 use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::account::carry::{
-    run_budgeted_financial_carry_v1, run_financial_carry_with_final_observer_v1,
+    CarryActionV1, CarryBundleV1, run_budgeted_financial_carry_v1,
+    run_financial_carry_with_final_observer_v1,
 };
 use quantbt_engine::account::native_currency::{
     FinancialObservationPlan, run_budgeted_financial_replay_v1,
 };
-use quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1;
+use quantbt_engine::orders::{
+    execution_v1::{OrderActionV1, WorkingOrderHandoffV1},
+    liquidity_v1::LiquidityFidelityV1,
+};
 
 pub(crate) struct LoweredFinancialRequestV1 {
     pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
@@ -79,6 +83,15 @@ pub(crate) fn lower_request(
     })
 }
 
+pub(crate) fn has_modeled_bar_lifecycle(carry: Option<&CarryBundleV1>) -> bool {
+    carry.is_some_and(|bundle| {
+        bundle.events.iter().any(|event| {
+            matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                if matches!(spec.fidelity, LiquidityFidelityV1::ModeledBarPathLifecycleV1 { .. }))
+        })
+    })
+}
+
 #[pyfunction]
 pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
@@ -97,6 +110,11 @@ pub(crate) fn run_financial_account_v1(
     if committed_stream_risk {
         return Err(PyValueError::new_err(
             "committed risk reporting requires a native financial input stream",
+        ));
+    }
+    if has_modeled_bar_lifecycle(carry.as_ref()) {
+        return Err(PyValueError::new_err(
+            "modeled BAR path lifecycle requires explicit causal feedback delivery",
         ));
     }
     let (output, captured) = py.detach(|| {

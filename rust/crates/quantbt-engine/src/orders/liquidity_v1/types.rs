@@ -11,6 +11,10 @@ pub enum LiquidityFidelityV1 {
         execution_open_at: i64,
         execution_end_at: i64,
     },
+    ModeledBarPathLifecycleV1 {
+        execution_open_at: i64,
+        execution_end_at: i64,
+    },
 }
 
 impl LiquidityFidelityV1 {
@@ -21,13 +25,23 @@ impl LiquidityFidelityV1 {
     pub fn is_modeled_path(self) -> bool {
         matches!(
             self,
-            Self::ModeledBarPathV1 | Self::ModeledBarPathSuffixV1 { .. }
+            Self::ModeledBarPathV1
+                | Self::ModeledBarPathSuffixV1 { .. }
+                | Self::ModeledBarPathLifecycleV1 { .. }
         )
+    }
+
+    pub(crate) fn has_modeled_order_lifecycle(self) -> bool {
+        matches!(self, Self::ModeledBarPathLifecycleV1 { .. })
     }
 
     pub(crate) fn modeled_suffix_bounds(self) -> Option<(i64, i64)> {
         match self {
             Self::ModeledBarPathSuffixV1 {
+                execution_open_at,
+                execution_end_at,
+            }
+            | Self::ModeledBarPathLifecycleV1 {
                 execution_open_at,
                 execution_end_at,
             } => Some((execution_open_at, execution_end_at)),
