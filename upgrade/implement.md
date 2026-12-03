@@ -80998,3 +80998,16 @@ Night165 và combined source đạt **50/50** ca. Fixture dùng
 getter, header và giới hạn packet. Source hội tụ vẫn từ
 chối chứng chỉ reason closure cũ. Archive giữ 592 mục
 fixture, cleanup thu 7.069.696 byte và 709 inode.
+
+C02/C03 source guard đạt **19/19** và legacy bridge/target
+đạt **18/18**. Ba fixture QMS dùng đúng blob được từng lớp
+guard yêu cầu. Bốn preimage legacy từ Git khớp các hash lưu.
+Giữ các ca từ chối sửa ngoài phạm vi, receipt gốc và JUnit
+lần thử còn ba lỗi fixture. Cleanup lượt chung thu 327.680
+byte và 80 inode.
+
+Đã niêm phong 791 mục trong scratch pytest A060. Script đã
+khớp tám blob nguồn với `9015f88`, rà 178 PID và xác minh
+lại 55 file giữ sau cleanup. Giữ cả hai file tạm compiler
+0 byte trong archive, cùng biên nhận lượt rà đầu dừng trước
+khi sửa. Thu thêm 8.650.752 byte và 1.262 inode.

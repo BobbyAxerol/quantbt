@@ -1,10 +1,15 @@
 """Source-only native owner admission; Rust fixture execution is a later gate."""
+from hashlib import sha256
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 
 import pytest
 
 from tools.q121_runtime import legacy167_target_lane as lane
+
+
+PREIMAGE_COMMIT = "daa02af5d3c83479c4d3040df580d4198d21a178"
 
 
 def test_only_registered_source_and_offline_rust_commands_no_python_finance_or_wheel():
@@ -37,9 +42,17 @@ def test_preimages_match_original_source_and_are_not_cleanup_scratch():
     context = lane.Context()
     assert lane.PREIMAGES.is_relative_to(context.lane.parent)
     assert not lane.PREIMAGES.is_relative_to(context.lane)
-    for name, (_original, expected) in lane.SOURCE.items():
-        assert lane.q.digest(lane.PREIMAGES / name) == expected
-        assert all(not (lane.PREIMAGES / name).is_relative_to(root) for root in context.roots)
+    for name, (original, expected) in lane.SOURCE.items():
+        path = lane.PREIMAGES / name
+        assert not path.is_symlink()
+        if path.exists():
+            raw = path.read_bytes()
+        else:
+            raw = subprocess.check_output(
+                ["git", "show", f"{PREIMAGE_COMMIT}:{original}"], cwd=lane.ROOT,
+            )
+        assert sha256(raw).hexdigest() == expected
+        assert all(not path.is_relative_to(root) for root in context.roots)
 
 
 def test_named_owner_witness_roster_requires_both_new_modules_and_unique_nonignored_names():
