@@ -79564,3 +79564,23 @@ Nếu cần mở rộng native profile, ghi source binding và
 budget của lượt tiếp theo.
 [Guide §12.5–12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#125-v11--bar1m-mtm-external-flows-và-drawdown-trên-cùng-account) ·
 [Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+A199 đạt **84/84 source** trên ELF A198. Hai feedback
+giữ từng ledger OHLC/OLHC với NAV 20.020/19.960,
+PnL +20/−40 và first fill divergence tại exit đầu.
+A199 joint native funding ghi −2 một lần, trước lệnh
+maintenance cùng mốc. Quote 82 có depth 4 ghi fill
+và phí 2, còn sáu lot. Zero depth giữ nguyên mười lot
+và shortfall 0,1. Hai cutoff cold giữ 0/1 hoặc 1/0
+fill kế thừa/mới. Roster còn kiểm quota/interest,
+margin tier, reserve/phí, FX và dated-futures recorded.
+Cả hai scenario JSON, JUnit và log giữ theo hash.
+Cleanup thu quan sát 32.825.344 byte, 29 inode.
+[Biên nhận A199 source](../docs/upgrades/oma/convergence-a199-risk-and-scenarios-source.json)
+
+Installed dùng lại core direct/rebuilt và ELF A198
+vì source sản phẩm trùng exact. Hai site cài mới chạy
+84 ID theo JUnit nguồn và rehash JSON scenario của từng
+vai trò. Một worker, 120 giây tổng, 64 MiB scratch,
+768 MiB RSS, dự phòng 5 GiB/10.000 inode. Dọn đúng
+site/cache sau kiểm host, giữ XML/log/scenario và artifacts.
