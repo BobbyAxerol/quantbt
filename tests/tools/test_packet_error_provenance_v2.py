@@ -1,18 +1,49 @@
 """Cold source-only tests; no endpoint, account, wheel, or native imports."""
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tarfile
+import tempfile
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+PACKET_A_SOURCE_COMMIT = "9f7655f31ffd4aae3f5c0a1a101b0081f0768625"
 MODULE = ROOT / "tools/q121_runtime/packet_public/error_provenance_v2.py"
 SPEC = importlib.util.spec_from_file_location("_packet_error_provenance_v2_cold", MODULE)
 provenance = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = provenance
 SPEC.loader.exec_module(provenance)
+
+
+def historical_snapshot():
+    metadata_paths = [path for path, _ in provenance.EXPECTED_METADATA]
+    paths = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", "--name-only", PACKET_A_SOURCE_COMMIT, "--",
+         *provenance.SOURCE_ROOTS, *provenance.BUILD_SCRIPT_PATHS, *metadata_paths],
+        cwd=ROOT,
+    ).decode("utf-8").split("\0")
+    files = [path for path in paths if provenance.roster_candidate(path) or path in metadata_paths]
+    archive = subprocess.check_output(
+        ["git", "archive", "--format=tar", PACKET_A_SOURCE_COMMIT, "--", *files], cwd=ROOT,
+    )
+    with tempfile.TemporaryDirectory(prefix="quantbt-packet-a-source-") as directory:
+        root = Path(directory)
+        with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as tree:
+            for name in files:
+                member = tree.getmember(name)
+                assert member.isfile(), name
+                source = tree.extractfile(member)
+                assert source is not None, name
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with source:
+                    path.write_bytes(source.read())
+        return provenance.read_snapshot(root)
 
 
 class FrozenTableTests(unittest.TestCase):
@@ -124,7 +155,11 @@ class LexicalGuardTests(unittest.TestCase):
 class SnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sources, cls.metadata, cls.build_scripts = provenance.read_snapshot(ROOT)
+        cls.live_report = provenance.qualify(ROOT)
+        if cls.live_report["source_closed"]:
+            cls.sources, cls.metadata, cls.build_scripts = provenance.read_snapshot(ROOT)
+        else:
+            cls.sources, cls.metadata, cls.build_scripts = historical_snapshot()
 
     def test_actual_pinned_source_snapshot_closes_only_fixed_path_provenance(self):
         report = provenance.validate_snapshot(self.sources, metadata=self.metadata,
@@ -141,6 +176,15 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(report["native_execution"], "NOT_AUTHORIZED")
         self.assertIn("TRACEBACK_BINDING", report["external_obligations"])
         self.assertEqual(len(report["metadata_pins"]), 2)
+        if not self.live_report["source_closed"]:
+            self.assertEqual(self.live_report["status"], "UNKNOWN")
+            self.assertEqual(self.live_report["unexpected_error"], "UNCERTIFIED")
+            self.assertEqual(self.live_report["native_execution"], "NOT_AUTHORIZED")
+            self.assertEqual(len(self.live_report["unproved"]), 1)
+            self.assertIn(self.live_report["unproved"][0], (
+                "SOURCE_ROSTER_MISMATCH", "SOURCE_PIN_MISMATCH",
+                "CARGO_METADATA_MISMATCH", "BUILD_SCRIPT_GATE_UNPROVED",
+            ))
 
     def test_changed_missing_or_extra_source_is_unknown(self):
         path = provenance.QUANTITY
@@ -156,20 +200,22 @@ class SnapshotTests(unittest.TestCase):
             report = provenance.validate_snapshot(sources, metadata=self.metadata, build_scripts=())
             self.assertEqual(report["status"], "UNKNOWN")
             self.assertFalse(report["source_closed"])
+            self.assertEqual(report["unproved"], ["SOURCE_ROSTER_MISMATCH"])
 
     def test_metadata_and_no_build_gates_are_required(self):
         changed = dict(self.metadata)
         path = "rust/crates/quantbt-engine/Cargo.toml"
         changed[path] += b"\n[build-dependencies]\n"
-        for metadata, builds in (
-            (changed, ()),
-            (self.metadata, None),
-            (self.metadata, ("rust/crates/quantbt-engine/build.rs",)),
+        for metadata, builds, reason in (
+            (changed, (), "CARGO_METADATA_MISMATCH"),
+            (self.metadata, None, "BUILD_SCRIPT_GATE_UNPROVED"),
+            (self.metadata, ("rust/crates/quantbt-engine/build.rs",), "BUILD_SCRIPT_GATE_UNPROVED"),
         ):
             report = provenance.validate_snapshot(self.sources, metadata=metadata, build_scripts=builds)
             self.assertEqual(report["status"], "UNKNOWN")
             self.assertEqual(report["unexpected_error"], "UNCERTIFIED")
             self.assertEqual(report["account_status"], "FAIL_FOR_EVERY_FINANCIAL_EXCEPTION")
+            self.assertEqual(report["unproved"], [reason])
 
     def test_literal_and_pair_tables_have_canonical_serializations(self):
         literal_bytes = json.dumps(provenance.INVALID_INPUT_LITERALS, ensure_ascii=True,

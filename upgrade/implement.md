@@ -81043,3 +81043,16 @@ từ chối khi thêm thay đổi ngoài phạm vi. Runtime boundfix
 oracle AST cũ và kiểm riêng helper hiện hành. Các kiểm JUnit
 và packet gốc vẫn theo custody. Hai cleanup thu 40.960 byte
 và 10 inode cộng theo từng lượt. Giữ các hash nguồn và JUnit.
+
+Scalar report Event V2 đạt **26/26** ca trên ELF A206.
+Phép so sánh giữ các giá trị score, phí, funding, liquidation
+và đối chứng trường report sai. Hai trường cold của Event
+V2 được kiểm riêng theo scope `DECLARED_MODEL_ONLY` và outcome
+`unavailable` đúng authority. Cleanup probe và hồi quy thu
+40.960 byte và 10 inode cộng theo từng lượt.
+
+Packet A error provenance đạt **12/12** cùng 19 subtest.
+Đọc 165 file Rust và hai Cargo manifest từ Git `9f7655f`;
+giữ các ca đổi hash, thiếu/thừa source và build script.
+Checkout hiện hành vẫn ở `UNKNOWN` với lỗi `UNCERTIFIED`.
+Cleanup thu 20.480 byte và 5 inode.
