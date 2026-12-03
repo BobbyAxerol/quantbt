@@ -80158,3 +80158,49 @@ phát hành theo gate sau khi báo cáo kết quả CI.
 [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) ·
 [Dự thảo PR](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
 [Gate E](QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md#b7--quyết-định-của-bobby-và-gói-trình-gate-e)
+
+##### A206 · Khuyến nghị BAR1M opt-in và xử lý các exit Full BAR1M
+
+Goal theo quyết định Bobby là giúp user và agent chọn BAR1M trên route
+hợp lệ cho tín hiệu khung lớn và execution 1m, đồng thời tiếp tục
+nghiệm thu các cơ chế còn thiếu. Nền hội tụ `c624ca5`, tree
+`96cd3d2e67aebe174bb83e9d782cfd4cf3588a70`. Đã đối chiếu đầu Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` và handoff. Q121 giữ native
+agenda và order/cash/risk ledger. OMA giữ market plan, policy và
+oracle. RI/APF giữ cutoff, receipt và funded episode readback. Route
+public là Rust strategy audit với `Bar1MCloseInputsV1`. WFO/RI/APF
+và endpoint mặc định giữ luồng preparation hiện có theo §19.5.
+
+Exit tài liệu gồm README, trang endpoint, hướng dẫn OHLCV và AGENTS
+cùng trỏ đúng route và mức hỗ trợ. Ví dụ parent 15m chỉ dùng execution
+minutes đủ điều kiện sau signal clock. Kiểm link và chạy fixture C1.1
+cùng lifecycle cash-spot với A204 đã ghim. Budget một worker offline,
+80 giây, 768 MiB RSS, 96 MiB scratch, sàn 5 GiB/10.000 inode. Chỉ
+dọn site/tmp/cache dưới `attempt-206-docs/scratch` sau rà PID/FD. Giữ
+wheel, source, JUnit và log. Ghi receipt và số byte/inode thực thu.
+
+| Exit kỹ thuật tiếp tục | Owner và oracle cần đạt |
+| --- | --- |
+| Funding nhiều kỳ thuộc phạm vi 1m | Q121/OMA dùng từng entitlement theo actual lots, payment độc lập và một ledger. Kiểm hai phút, quan hệ cause, duplicate, hạch toán đúng một lần, receipt đến muộn, warm/cold và readback RI/APF. |
+| Thanh lý tới sau breach | Q121/OMA tách detection và arrival. Kiểm funding/lệnh/mark chen giữa, tính lại headroom tại arrival, IOC giới hạn theo quote/depth tại arrival, partial, recovered, zero depth, phí/cash và restore. |
+| Cross/hedge | Q121/OMA dùng cùng account/collateral. Kiểm common-shock giữ equity, basis breach thật, residual, gross sides, reserve, funding/FX và restore. Khóa profile và phạm vi source theo §12.7. |
+| Authority | OMA dùng lại registry 23 ID thuộc bảy nhóm và ba exit nhóm 7/8/10. Mỗi claim ghi owner, bằng chứng thực chạy và phần điều kiện còn mở. Hồ sơ của Original, venue, RFQ, settlement, WFO đại diện và signed cash theo phạm vi tương ứng. |
+
+[Hướng dẫn BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Guide §12.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#127-v11--bar1m-portfolio-coherent-marks-inverse-fx-và-stress-scenarios) ·
+[Guide §19.5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#195-v12--repo-compliance-public-contract-and-default-off-release-gate) ·
+[Sổ authority](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+###### Exit tài liệu A206
+
+Đã kiểm anchor của bốn tài liệu. Fixture public close, lifecycle và
+lifecycle/protection đạt 69/69 trên source với ELF A204 và 69/69
+trên cặp wheel direct A204 cài offline. Lượt installed xác minh import
+origin, hash wheel và ELF. Sau rà 184 PID, cleanup thu 44.388.352 byte,
+920 inode và xác minh lại hash source tài liệu, test, log, JUnit và
+wheel. Receipt đặt ở `.maturin/convergence-acceptance/attempt-206-docs`,
+hash cleanup `107f038c970e7a8c483ba1915bc99ca88cd23ace7f12e5b258ca987b962976bf`,
+hash installed `1ddf62add1d77655b9e809d82086e12ba123d6471a37de9719a8783b16378357`.
+Các exit runtime và authority tiếp tục theo bảng A206.

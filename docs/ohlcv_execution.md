@@ -275,6 +275,44 @@ See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 [intrabar assumptions](fast_intrabar.md) and
 [candidate migration](upgrades/q121-16/migration.md).
 
+## When to use BAR1M
+
+**Opt in to BAR1M when a higher-timeframe strategy depends on execution within
+that interval.** Typical cases include resting GTC limits, amend/cancel timing,
+partial fills and a supported actual-fill TP/SL bracket. One-minute data narrows
+the sequence of possible touches and lets the selected model apply minute-level
+volume limits. This can expose fill and PnL differences hidden in a 15-minute
+or hourly candle and help design a paper execution comparison.
+
+Keep the signal at its original timeframe. For a signal received at the UTC
+10:15 close of a 15-minute bar, the first execution minute in the close route
+is 10:15–10:16. A new order from that signal cannot use a price touch in
+10:14–10:15. The native ledger records eligible execution at the modeled close
+and the actor sees each report at its configured receipt frontier. Supply the
+complete minute coverage, use the declared participation cap and inspect the
+result's order/fill clocks and source fingerprints.
+
+| Workload | Route to select |
+| --- | --- |
+| Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
+| Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
+| Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), within its declared policy and funding scope. |
+| Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
+| Finer risk inputs on a static native order tape | [Independent mark and FX point inputs](#independently-timed-marks-and-fx-for-native-orders) with executable opportunities on the tape. |
+
+Trade OHLCV gives an interval and volume. It leaves queue priority, venue
+latencies and the path inside each minute unobserved. Keep the two modeled path
+results separately where a limit, TP and SL can compete. Use qualified
+independent mark/FX for derivatives risk and an eligible executable quote for
+liquidation. For venue calibration, compare the modeled fill, fee, receipt and
+state to a trace from the corresponding venue and account profile.
+
+The example below uses the existing strategy endpoint. BAR1M is selected by
+passing the typed `market_inputs`. Default strategy, WFO, and RI/APF calls keep
+their existing market preparation. The [runnable cash-spot fixture](../tests/q12116/test_oma_bar1m_public_close.py)
+checks that the actor sees the signal at the parent close, the order uses the
+execution minute, and the fill remains hidden until its receipt clock.
+
 ## Modeled BAR1M cash-spot close
 
 `Bar1MCloseInputsV1` from `quantbt.contracts.bar1m` selects the modeled
@@ -452,4 +490,6 @@ receipt and the bar publication frontier. The request requires `bar1m_intraminut
 cash and carry audit cover this case. Funded episode attribution for
 this multi-currency modeled route remains unavailable.
 
-[Installed A201 scope and artifact evidence](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json)
+[Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
+[Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
+[Installed A204 funding](upgrades/oma/convergence-a204-bar1m-funding-installed.json)

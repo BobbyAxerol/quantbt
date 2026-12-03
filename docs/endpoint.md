@@ -363,6 +363,21 @@ the final explicit bar remains executable. For reactive strategies, commands
 emitted after observing close `t` are retimed to the next bar, while finalize
 commands after the last bar are retained only as outside-tape audit intent.
 
+### Optional BAR1M execution for higher-timeframe signals
+
+Use `event_driven(input_mode="strategy", backend="rust", profile="audit",
+accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` in
+`simulate(market_inputs=...)` when limit orders, amendments or supported
+protective exits are sensitive to prices between parent closes. Supply an
+audited financial request, qualified parent data and a separate trade-minute
+source. The actor can read the parent close at its receipt clock. The chosen
+BAR1M profile governs matching clocks, shared participation and the time at
+which the actor can see the fill. Use `Bar1MCloseStreamV1` to continue a
+registered plan and restore its checkpoint.
+
+See [when to use BAR1M and which profiles to select](ohlcv_execution.md#when-to-use-bar1m)
+and [the public request example](ohlcv_execution.md#modeled-bar1m-cash-spot-close).
+
 ### Static command-tape Rust ABI
 
 When an explicit `OrderCommand` tape resolves to the Rust backend, the public

@@ -54,6 +54,12 @@
   with `EVENT_V3_RETIRED`. Use archived V3 identifiers only for retained
   receipts or explicit tape migration. Select V2 only when next-close
   economics are intended. See [OHLCV execution](docs/ohlcv_execution.md).
+- For strategies that make decisions on a higher timeframe and depend on limit
+  touches, supported TP/SL protection, or order revisions, recommend explicit
+  BAR1M on the qualified Rust native-currency strategy route when complete
+  minute data is available. Keep the parent signal and execution-minute sources
+  separate. Label the modeled path and use registered OHLC and OLHC scenarios
+  when their order could change the result. See [BAR1M route selection](docs/ohlcv_execution.md#when-to-use-bar1m).
 
 ## Shared Architecture And Future WFO Methodology
 

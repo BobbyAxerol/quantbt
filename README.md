@@ -350,6 +350,7 @@ implementation language.
 | Explicit Rust intrabar bracket | `intrabar_bracket_rust(...)` | one-symbol `IntrabarIntentTape` | typed whole-tape Rust, explicit-only |
 | Explicit fill/funding accounting audit | `fill_replay(accounting_backend="rust_v2")` | typed fill + funding tapes | Rust linear account authority |
 | Stateful event strategy (default) | `event_driven(input_mode="strategy")` | strategy protocol | Python callback engine |
+| Higher-timeframe signals with minute execution | `event_driven(input_mode="strategy", backend="rust", accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` | qualified parent signal and separate trade minutes | explicit BAR1M for the supported account and order profiles |
 | Numeric every-bar reactive strategy (explicit) | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | numeric context + primitive command writer | Rust simulation/accounting; Python decision |
 | Stateful reactive WFO (explicit) | `endpoint.prepare_reactive_walk_forward(...)` | prepared R1/R2/R3 strategy factory | Rust account scoring with reset-flat fold accounts; Python decision |
 | Canonical command tape | `event_driven(input_mode="orders")` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
@@ -531,6 +532,14 @@ creator-based tag/prefix/campaign/cycle/level `CANCEL_ALL` scopes on V4: filters
 apply to actual working orders at dispatch, not a prior callback snapshot.
 AMEND retains creator identity; REPLACE creates a new one. Missing capability
 rejects explicitly. See the [current scoped report](docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md).
+
+For strategies that decide on 15-minute, hourly or coarser bars and depend on
+the order of limit touches, partial fills or protective exits, use the
+[supported BAR1M profiles](docs/ohlcv_execution.md#when-to-use-bar1m) when you
+have complete minute data. Keep strategy signals on the parent timeframe and
+opt in to the separate minute execution source. The smaller bars constrain more
+of the modeled sequence and help identify which results are sensitive to the
+execution assumptions before paper or live validation.
 
 The explicit Rust intrabar route also accepts `IntrabarMultiTpPlanV1`: exact
 grid target quotas and remaining-stop/runner behavior resolve from actual entry
