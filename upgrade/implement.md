@@ -82233,3 +82233,43 @@ reducer cũ với digest runtime hiện hành. Một worker,
 `b199eb9bb247cbf2a4303db907b55794c6c778ca0034425397f15d4e02cdf49f`.
 Các phép so trên artifact lịch sử Q121 và cặp hosted trên
 pin kế tiếp còn phải chốt.
+
+###### Gate E B8 · Archive đạt 261/261 và đăng ký 7 ID Final164
+
+Packet A và liquidity đạt **7/7** trong lượt cuối, dùng
+484 file Git đúng pin và 29 đầu vào gốc. Hai lượt lỗi
+trước được giữ riêng. Lượt cuối bổ sung đúng tài liệu
+policy cùng hash và sửa cách guard nhận đích ghi qua
+directory descriptor để chỉ nhận đúng thư mục chẩn đoán.
+Giữ bằng chứng, không chạy lại tài khoản. Cleanup lượt
+đạt thu 9.302.016 byte, 614 inode và có SHA-256
+`f5fffe09d91e38d28c3ef6bfb6fca7637013b017fcf1bf88ae9c15694430d440`.
+Verifier trả `PASS_CORE_ARCHIVE_LOCAL` **261/261** cho
+pin `4a86ba3`. Receipt SHA-256
+`c5db0ea8fbba2b865754f29413f6e41f1641b9187f0b07d65ad5bfd675851b61`.
+
+Đăng ký thêm bảy node Final164 dùng byte gốc không có
+trên runner công khai. Năm ca cold đã khớp source và
+JUnit lịch sử. Hai ca U02/U03 chạy **2/2** trên artifact
+CPython 3.12 `15759324893`. Dùng đúng 61 đầu vào gốc và
+bốn lượt simulate trong scope đã ghim. U03 đọc lại hai
+packet family và chạy generic trên ứng viên. Adapter
+fixture chỉ lược field mới `business_response_plan` khi
+`null` để đối chiếu hash request cũ. Giữ raw FAIL U02
+trước đây, PASS cold và PASS installed mới riêng. Một
+worker và 128 MiB đĩa, sàn 5 GiB/10.000 inode. Cleanup
+thu 30.167.040 byte và 900 inode, SHA-256
+`472e43a69b36fc54d1c0061aacb2610d03cdfbe5a6606a13a66675baf438ff34`.
+Hai ca U02/U03 tổng hợp tiếp tục được collect trên Core.
+
+Manifest mới có **268 ID ở 45 file**, thu đúng trên 25
+shard. Sáu ca contract đạt. Đã giữ lần lệnh chọn thừa
+đường dẫn test không tồn tại và kết quả chạy lại đúng
+file. Một worker, 180 giây cho collection, 1 GiB,
+32 MiB đĩa, sàn 5 GiB/10.000 inode. Cleanup giữ 79
+file bằng chứng, thu 876.544 byte. Receipt SHA-256
+`ae5eba08e254d9d22dba2668950ed463eb31da632ef7cdb6fdcf451575bed959`.
+Manifest SHA-256
+`534c2f84569a3623d9f618c7e7a5eca14270a315ea5835b56075831425db224f`.
+Q121 giữ custody archive. RI-12 đối chiếu cả sáu job và
+bảy hàng Step 58 trên pin hội tụ kế tiếp.

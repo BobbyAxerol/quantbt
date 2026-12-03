@@ -27,6 +27,49 @@
       ],
       "sha256": "d518ccaf4fab49c2d242271edda75d893658ad0dad2af46143d9e9d11008e5f0"
     },
+    "tests/final_q121164/test_public_causality.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_u02_fixed_lots_successor_real_payment_and_correction_preserve_prefix"
+      ],
+      "sha256": "91c1c216cfac15224d4f824e8aeb10d522f679ededd0dc9e55a340cef3c185b2"
+    },
+    "tests/final_q121164/test_saved_cancel_recovery.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_saved_cancel_money_and_exchange_versus_client_clocks"
+      ],
+      "sha256": "df38c5dd23efcccc4cc1c7606482e96683c435d5ea17a638966d3e875985be3b"
+    },
+    "tests/final_q121164/test_saved_risk_recovery.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_saved_fee_only_provenance_and_remaining_accounting"
+      ],
+      "sha256": "2d516db65b25b117411f902689f5da7e7f863c82a61b089720cdd2accbcfb303"
+    },
+    "tests/final_q121164/test_saved_u02_recovery.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_three_successor_packets_complete_funding_money_without_rerun"
+      ],
+      "sha256": "05a4709993b7806b9f2714e3ebb916bb3fcf84deb74b37660c37c71592a44fd9"
+    },
+    "tests/final_q121164/test_score_continuation.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_score_remaining_generic_matches_saved_family_visible_economics"
+      ],
+      "sha256": "bbaab94798f7c131bcf5dfb3b226e0eaaf8b1496593395e13fa1a76cb2da3e4c"
+    },
+    "tests/final_q121164/test_u02_successor_preflight.py": {
+      "group": "other-final164",
+      "nodes": [
+        "test_fixed_sell_lots_preserves_budget_at_available_limit_and_is_affordable",
+        "test_real_source_prefix_band_restores_exact_original_request"
+      ],
+      "sha256": "d0d654f3c0f7cf9fa4d1b3bcade4ef4754c3854db62aacdb7b0d2fb2fcf8eb1a"
+    },
     "tests/liquidity_q121165/test_actual_admission.py": {
       "group": "q121-other",
       "legacy_source_sha256": {
@@ -1005,6 +1048,6 @@
       "sha256": "bc12eab8b3f3d58cdf30cda1d9541d99aa51a6bf44cb0e5abaa4c10a237914b7"
     }
   },
-  "historical_count": 261,
+  "historical_count": 268,
   "schema": "quantbt.test-core-archive.v1"
 }
