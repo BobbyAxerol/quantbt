@@ -81762,3 +81762,54 @@ thực sự đã chạy. RI-12 và Q121 đối chiếu hai loại bằng chứng
 khi gắn kết quả vào Step 58.
 [Core roster](../tools/run_test_shards.py) ·
 [Ca đọc calendar nguyên bản](../tests/tools/test_stage3164_immutable_history.py)
+
+###### Gate E B8 · Fixture Core mang được qua runner công khai
+
+Từ log Core `47134613920` của CPython 3.12, đã xử lý 44
+ca lỗi bằng đầu vào sẵn có. Hai ca thứ tự nguồn Stage3 dựng
+cùng pilot base/adverse từ tape tổng hợp và giữ nguyên danh
+sách vi phạm clock mong đợi. Ca sidecar gửi một giá trị NAV
+có mask vào writer và kiểm lỗi trước khi có packet hoặc blob
+store. Ba ca này cùng sáu ca liên quan đạt **9/9**.
+[Lifecycle Stage3](../tests/tools/test_shared164_lifecycle.py) ·
+[Sidecar](../tests/tools/test_shared164_successor.py)
+
+36 ca pending cancel dựng một fill 1 lot trong cửa sổ hủy và
+phí 12.000 đơn vị native. Oracle chạy trên bản đúng trước
+khi sửa clock, ID, mask, revision, side hoặc lệnh đã gửi.
+Bốn ca parser Controller ghim enum Rust của Git `9e53080` để
+kiểm marker sai, lý do lạ và ownership của partial. Lượt test
+chung đạt **40/40**. Ca roster wire xác minh đủ tám blob theo
+đúng thứ tự từ `23278ab`, giữ pin wheel, danh mục getter và
+từ chối layout thiếu. Cả file wire đạt **88/88**. Đối chiếu
+AST giữ nguyên tên test và decorator của cả năm file.
+[Pending cancel](../tests/tools/test_shared164_pending_cancel.py) ·
+[Controller](../tests/q12116/test_controller_error_shapes.py) ·
+[Wire roster](../tests/liquidity_q121165/test_actual_wire.py)
+
+Các thay đổi thuộc test Q121, đối chiếu hợp đồng clock phía
+OMA và bề mặt RI đọc lại. Ba handoff ở `95d4679`, `26aaa56`
+và `3000958`. Các ca đọc kết quả lịch sử giữ điều kiện gốc.
+Nhóm pending cancel còn 13 ca của log cũ cần packet hoặc hồ
+sơ đã lưu. Nhóm Controller error shapes còn 25 ca thuộc
+hợp đồng nguồn cũ, gồm 23 ca đi qua guard formatter ghim
+CPython 3.12 và byte `traceback.py`. Nếu rà lại khả năng chạy
+trên matrix, giữ ràng buộc phiên bản lẫn bằng chứng gốc của
+formatter. Owner Q121 giữ custody và oracle, RI-12 đối chiếu
+phạm vi dùng ở Step 58.
+[Guard formatter](../tools/q121_runtime/packet_public/error_catalog_v2.py)
+
+Ba lượt dùng một worker lần lượt, tối đa 120 giây, 1 GiB
+address space, 16 MiB đĩa mỗi lượt cùng sàn 5 GiB và 10.000
+inode. Giữ log, JUnit và archive fixture đã kiểm hash. Cleanup
+thu lần lượt 90.112, 200.704 và 790.528 byte. Biên nhận SHA-256
+trong `gate-e-c63a6ac` lần lượt là
+`626aa8fa8cba28dccde914ad6ca6558d21e0bbcfcbdb60ec1dcfd18f08ffa266`,
+`2d2db61568b5c8dd04cd43c39d93d0567373e99dbf35c1f38beb8cbd8553a519`
+và
+`e37a3cd86a12f3900a5274d532e34bda6e222207361cad557b6a361cbe3c5a3e`.
+Lần preflight của lượt giữa đã dừng trước pytest vì tên
+module trong manifest sai, sau đó kiểm lại với tên đúng.
+Lượt Core `47159535945` trên `c63a6ac` đang chạy cả ba job
+ở bước Test. Các thay đổi fixture này thuộc commit tiếp nối.
+[Core run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945)

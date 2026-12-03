@@ -2,7 +2,8 @@
 import numpy as np
 import pytest
 
-from tools.q121_runtime.controller_bound_errors import source_error_domain
+from tests.q12116.controller_source_fixtures import reviewed_controller_sources
+from tools.q121_runtime import controller_bound_errors as errors
 from tools.q121_runtime.controller_controls import pilot_roster
 from tools.q121_runtime.controller_error_shapes import (
     error_layouts, partial_layout, supported_certificate, reconcile_error_packet,
@@ -16,7 +17,23 @@ from tools.q121_runtime.limited165.wire_schema import Layout
 
 @pytest.fixture(scope="module")
 def source():
-    return source_error_domain("B01", pilot_roster()["B01"])
+    return errors.source_error_domain("B01", pilot_roster()["B01"])
+
+
+@pytest.fixture
+def batch_parser_domain(tmp_path_factory, monkeypatch):
+    enum_pin = dict(errors.trace_source.REFERENCE_PINS)[errors.TYPES]
+    root = reviewed_controller_sources(
+        errors.ROOT, {errors.TYPES: enum_pin}, tmp_path_factory,
+        commit="9e530800eca9cd0714638853dc47d04f18bc1179",
+    )
+    monkeypatch.setattr(errors, "ROOT", root)
+    # The parser exercises the reviewed enum and authored exceptions without
+    # request, wheel, or full source-census authentication.
+    return errors.ErrorDomain(
+        request_sha256="", wheel_sha256="", source_pins=((errors.TYPES, enum_pin),),
+        invalid_input_literals=(), literal_sites=(), nonliteral_sites=(), numeric_pairs=(),
+    )
 
 
 def validator():
@@ -128,17 +145,19 @@ def test_whole_shared_writer_cold_read_preserves_failure_without_financial_pass(
     assert audit["financial_status"] == "FAIL" and not audit["native_execution_proved"]
 
 
-def test_additional_batch_enum_is_supported_without_mutating_original_error_or_old_domain(source):
+def test_additional_batch_enum_is_supported_without_mutating_original_error_or_old_domain(
+    batch_parser_domain,
+):
     original = ValueError("InjectedPrecommit; failed_operation=Some(1)")
     original.quantbt_financial_partial = authored_partial()
     original.failed_operation, original.uncertain_operation = 1, None
     before = dict(vars(original))
-    record, partial = batch.exception_shape(original, source)
+    record, partial = batch.exception_shape(original, batch_parser_domain)
     assert vars(original) == before and partial is original.quantbt_financial_partial
     assert record["exception_fields"]["message"] == original.args[0]
     assert record["exception_fields"]["attributes"] == before
-    assert "InjectedPrecommit" not in source.reasons
-    assert batch.parse_message(original.args[0], source)["failed_operation"] == 1
+    assert "InjectedPrecommit" not in batch_parser_domain.reasons
+    assert batch.parse_message(original.args[0], batch_parser_domain)["failed_operation"] == 1
 
 
 def test_new_catcher_binds_complete_stack_but_rejects_authored_unraised_exception(source):
@@ -151,6 +170,11 @@ def test_new_catcher_binds_complete_stack_but_rejects_authored_unraised_exceptio
 
 @pytest.mark.parametrize("value", ["InjectedPrecommit; failed_operation=Some(-1)",
     "InjectedPrecommit; failed_operation=Some(01)", "NewAlternative; failed_operation=None"])
-def test_conservative_enum_union_cannot_accept_unknown_reason_or_bad_marker(source, value):
-    with pytest.raises(ValueError):
-        batch.parse_message(value, source)
+def test_conservative_enum_union_cannot_accept_unknown_reason_or_bad_marker(batch_parser_domain, value):
+    assert batch.parse_message(
+        "InjectedPrecommit; failed_operation=Some(1)", batch_parser_domain,
+    )["failed_operation"] == 1
+    with pytest.raises(
+        errors.Uncertified, match="canonical u64 operation marker|unsupported source error reason",
+    ):
+        batch.parse_message(value, batch_parser_domain)

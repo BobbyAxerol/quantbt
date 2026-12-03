@@ -25,7 +25,11 @@ def test_original_packet_lifecycle_keeps_physical_before_client_receipt():
     ('adverse','INVALID_SOURCE_SEQUENCE_TIME_ORDER')])
 def test_registered_source_order_contradiction_is_preserved_not_silently_repaired(scenario,status):
     from tools.q121_runtime.shared164_lifecycle import source_order
-    _,pilot,_=sources_and_pilot('portfolio',scenario);answer=source_order(pilot)
+    from tools.q121_runtime.stage3164_shared import make_shared
+    from tests.tools.test_spot164_facts import market
+
+    pilot = make_shared(market(), scenario)
+    answer = source_order(pilot)
     assert answer['status']==status
     if scenario=='adverse':
         assert answer['violations']==[dict(source_id=2,previous_sequence=30001,previous_event=30001,

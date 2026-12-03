@@ -151,12 +151,16 @@ def test_cold_packet_preserves_old_behavior_failure(tmp_path):
 
 def test_masked_extra_buffer_never_silently_discards_mask(tmp_path):
     import numpy as np
-    from tools.q121_runtime.stage3164_native_packet import read_packet,write_packet
-    from tools.q121_runtime.campaign164_packet import read_entry,read_policy
-    folder=owner.original.LANE/'portfolio-base-family';result=read_packet(folder)
-    result.native.account_nav=np.ma.array(result.native.account_nav,mask=True)
+    from tests.tools.test_stage3164_native_oracle import fixture
+    from tools.q121_runtime.stage3164_native_packet import write_packet
+
+    result = fixture()
+    result.native.account_nav = np.ma.array([20_000.0], mask=[True])
+    output = tmp_path / 'invalid'
+    store = tmp_path / 'blobs'
     with pytest.raises(ValueError,match='masked extra'):
-        write_packet(tmp_path/'invalid',result,store_dir=tmp_path/'blobs',entry=read_entry(folder),policy=read_policy(folder))
+        write_packet(output, result, store_dir=store, entry={'request': '{}'}, policy={})
+    assert not output.exists() and not store.exists()
 
 
 @pytest.mark.parametrize('mode',['live','deepcopy','pickle'])

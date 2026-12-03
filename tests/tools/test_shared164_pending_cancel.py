@@ -29,6 +29,52 @@ def witness(pilot):
     return result, order, int(late), int(cancel), int(place), times
 
 
+@pytest.fixture(scope='module')
+def modeled_pilot():
+    from tests.tools.test_spot164_facts import market
+    from tools.q121_runtime.clock164_inputs import amend
+    from tools.q121_runtime.stage3164_shared import make_shared
+
+    return amend(make_shared(market(), 'adverse'))
+
+
+@pytest.fixture
+def modeled_witness(modeled_pilot):
+    from tests.tools.test_stage3164_command_audit import witness as submitted_commands
+
+    native, _, _ = submitted_commands()
+    order = native.order_execution
+    setup = modeled_pilot.policy_setup
+    profile = modeled_pilot.request.order_bundle.profile
+    available = setup.cancel_at + profile.cancel_latency_ns // 2
+    received = available + profile.feedback_latency_ns
+    order.command_times[:, 0] = (setup.entry_at, setup.cancel_at)
+    order.command_counts[0, 1] = setup.upper_ticks[0]
+    order.reports_available = True
+    order.correction_count = 0
+    order.original_fill_count = 1
+    # One independently authored one-lot buy at 3,000 with a 0.0004 quote tariff.
+    order.report_ids = np.array([[5, 51456, 201, 301, 1, 5]], dtype=np.uint64)
+    order.report_ids_valid = np.ones((1, 6), dtype=bool)
+    order.report_codes = np.array([[3, 1]], dtype=np.uint8)
+    order.report_codes_valid = np.ones((1, 2), dtype=bool)
+    order.report_keys = np.array([[0, 0]], dtype=np.uint32)
+    order.report_keys_valid = np.ones((1, 2), dtype=bool)
+    order.report_times = np.array([[available, available, received]], dtype=np.int64)
+    order.report_sides = np.array([1], dtype=np.int8)
+    order.report_sides_valid = np.ones(1, dtype=bool)
+    order.report_fill_delta_lots = np.array([1], dtype=np.int64)
+    order.report_fill_price_ticks = np.array([300_000], dtype=np.int64)
+    order.report_fill_price_valid = np.ones(1, dtype=bool)
+    order.report_fee_report_ids = np.array([5], dtype=np.uint64)
+    order.report_fee_currencies = np.array([0], dtype=np.uint32)
+    order.report_fee_counts = np.array([12_000], dtype=np.int64)
+    _, (fill,) = reports(native, modeled_pilot.request)
+    assert (fill.task, fill.fill.lots, fill.economic, fill.available, fill.received) == (
+        201, 1, available, available, received)
+    return native, order, order.report_times
+
+
 def test_saved_race_reconciles_money_and_two_responses_without_rewriting(pilot, witness):
     result, order, _, _, _, _ = witness
     bits = lambda: {n: None if getattr(order, n) is None else getattr(order, n).tobytes()
@@ -48,29 +94,31 @@ def test_saved_race_reconciles_money_and_two_responses_without_rewriting(pilot, 
     ('report_ids', 3, 302), ('report_ids', 4, 2), ('report_ids_valid', 3, False),
     ('report_keys', 0, 1), ('report_keys', 1, 1), ('report_keys_valid', 0, False),
     ('report_sides', None, -1), ('report_sides_valid', None, False)])
-def test_late_fill_cannot_use_foreign_identity_mask_revision_or_side(pilot, witness, field, column, value):
-    result, order, late, *_ = witness
+def test_late_fill_cannot_use_foreign_identity_mask_revision_or_side(modeled_pilot, modeled_witness, field, column, value):
+    native, order, _ = modeled_witness
     array = _array(order, field, 6 if field.startswith('report_ids') else 2
                    if field.startswith('report_keys') else 1, kind='biu')
-    if column is None: array[late] = value
-    else: array[late, column] = value
-    with pytest.raises((AssertionError, ValueError)): reports(result.native, pilot.request)
+    if column is None: array[0] = value
+    else: array[0, column] = value
+    with pytest.raises((AssertionError, ValueError)): reports(native, modeled_pilot.request)
 
 
 @pytest.mark.parametrize('fault', ['before-request', 'at-request', 'at-effective',
     'after-effective', 'available-at-effective', 'feedback'])
-def test_pending_window_is_strict_and_uses_native_availability(pilot, witness, fault):
-    result, order, late, _, _, times = witness
-    requested = pilot.policy_setup.cancel_at
-    effective = requested + pilot.request.order_bundle.profile.cancel_latency_ns
-    if fault == 'feedback': times[late, 2] += 1
+def test_pending_window_is_strict_and_uses_native_availability(modeled_pilot, modeled_witness, fault):
+    native, _, times = modeled_witness
+    profile = modeled_pilot.request.order_bundle.profile
+    requested = modeled_pilot.policy_setup.cancel_at
+    effective = requested + profile.cancel_latency_ns
+    if fault == 'feedback': times[0, 2] += 1
     elif fault == 'available-at-effective':
-        times[late, 1:] = (effective, effective + pilot.request.order_bundle.profile.feedback_latency_ns)
+        times[0, 1:] = (effective, effective + profile.feedback_latency_ns)
     else:
         at = {'before-request': requested - 1, 'at-request': requested,
               'at-effective': effective, 'after-effective': effective + 1}[fault]
-        times[late] = (at, at, at + pilot.request.order_bundle.profile.feedback_latency_ns)
-    with pytest.raises((AssertionError, ValueError)): reports(result.native, pilot.request)
+        times[0] = (at, at, at + profile.feedback_latency_ns)
+    with pytest.raises(AssertionError, match='outside the strict pending-cancel/feedback window'):
+        reports(native, modeled_pilot.request)
 
 
 @pytest.mark.parametrize('row,field,column,value', [
@@ -83,14 +131,14 @@ def test_pending_window_is_strict_and_uses_native_availability(pilot, witness, f
     ('place', 'command_ids', 3, 2), ('place', 'command_keys', 0, 1),
     ('place', 'command_codes', 0, 2), ('place', 'command_keys_valid', 0, False),
     ('place', 'command_sides', None, -1), ('place', 'command_times', 0, 0)])
-def test_provenance_requires_actual_submitted_place_and_cancel(pilot, witness, row, field, column, value):
-    result, order, _, cancel, place, _ = witness
-    i = cancel if row == 'cancel' else place
+def test_provenance_requires_actual_submitted_place_and_cancel(modeled_pilot, modeled_witness, row, field, column, value):
+    native, order, _ = modeled_witness
+    i = 1 if row == 'cancel' else 0
     width = 4 if field.startswith(('command_ids', 'command_codes')) else 1 if 'sides' in field else 2
     array = _array(order, field, width, kind='biu')
     if column is None: array[i] = value
     else: array[i, column] = value
-    with pytest.raises((AssertionError, ValueError)): reports(result.native, pilot.request)
+    with pytest.raises((AssertionError, ValueError)): reports(native, modeled_pilot.request)
 
 
 @pytest.mark.parametrize('fault', ['missing-cancel', 'duplicate-command', 'duplicate-response', 'response-mask'])
@@ -110,11 +158,11 @@ def test_no_missing_duplicate_or_masked_cancel_proof(pilot, witness, fault):
     with pytest.raises((AssertionError, ValueError)): check()
 
 
-def test_missing_native_command_columns_fail_with_explicit_provenance_error(pilot, witness):
-    result, order, *_ = witness
+def test_missing_native_command_columns_fail_with_explicit_provenance_error(modeled_pilot, modeled_witness):
+    native, order, _ = modeled_witness
     del order.command_ids
     with pytest.raises(AssertionError, match='missing pending-cancel submitted command facts'):
-        reports(result.native, pilot.request)
+        reports(native, modeled_pilot.request)
 
 
 @pytest.mark.parametrize('field', ['report_fill_delta_lots', 'report_fee_counts', 'posting_counts'])

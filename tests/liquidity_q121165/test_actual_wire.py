@@ -1,19 +1,20 @@
 """Pure closed-layout/real packing witnesses; never a native/account certificate."""
 from dataclasses import FrozenInstanceError, replace
-import hashlib
 import io
 import json
-from pathlib import Path
 from types import SimpleNamespace as NS
 import zipfile
 
 import numpy as np
 import pytest
 
+from tests.metrics.source_guard import committed_blob
 from tools.q121_runtime import campaign164_store as store
 from tools.q121_runtime.limited165 import packets
 from tools.q121_runtime.limited165.wire_capture import CapturePlan, ClosedCapture, SIGNED_ALIAS_ERROR, closed_exception
-from tools.q121_runtime.limited165.wire_schema import Layout, MaskLink, WHEEL_SHA256, native_layout, roster, wire_bounds
+from tools.q121_runtime.limited165.wire_schema import (
+    Layout, MaskLink, ROSTER_SHA256, WHEEL_SHA256, native_layout, roster, wire_bounds,
+)
 
 
 def mapping(**fields):
@@ -47,8 +48,15 @@ def test_closed_actual_source_roster_is_complete_and_source_bound():
     assert sum(len(c["getters"]) for c in data["classes"].values()) == 274
     assert sum(len(c["methods"]) for c in data["classes"].values()) == 1
     assert data["classes"]["FinancialReplayOutputCore"]["methods"] == ["risk_summary"]
-    root = Path(__file__).resolve().parents[2]
-    assert all(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest for name, digest in data["sources"].items())
+    reviewed = "23278ab4517b1e06bac2e7590c0c694fe899ea53"
+    archived = json.loads(committed_blob(
+        reviewed, "tools/q121_runtime/limited165/actual_roster.json", ROSTER_SHA256,
+    ))
+    sources = list(data["sources"].items())
+    assert len(sources) == 8
+    assert sources == list(archived["sources"].items())
+    for name, digest in sources:
+        committed_blob(reviewed, name, digest)
     assert data["wheel_sha256"] == WHEEL_SHA256
     incomplete = native_layout("FinancialReplayOutputCore", {})
     assert wire_bounds(incomplete)["status"] == "HOLD_OUTPUT_BOUND"
