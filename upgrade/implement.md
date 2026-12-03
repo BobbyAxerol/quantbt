@@ -81457,3 +81457,25 @@ hai lượt. SHA-256 của JUnit đạt là
 `3c408eeb7a6fa5373d608c7751c1173dc853fb6a4b3afb58c9aa0521eccbe463`
 và cleanup là
 `993f544b6fed999202b61e9ce318c3f825b550feb202ca2ca52d8d306f7cb16c`.
+
+###### Gate E B8 · Ghim lại guard lịch sử Mode 5
+
+Owner Mode 5 kiểm bốn source đã nghiệm thu qua blob ký danh
+trong manifest, exact parent và các ca sửa byte. Guard Metrics
+giữ chuẩn hóa AST cho cả bốn source và từ chối đột biến.
+Hai chuẩn hóa inventory và diagnostic export đối chiếu Git
+của Release120 và Mode 5 theo đủ digest. Inventory hiện hành
+tái tạo đúng JSON và Markdown. Source B8 dùng profile
+current-only và guard của chứng nhận cũ tiếp tục từ chối
+source ngoài phạm vi. Giữ riêng kết quả source với các
+verdict về artifact đã cài.
+
+Chạy một worker, tăng tối đa 16 MiB, sàn 5 GiB và 10.000
+inode. Hồi quy đạt **35/35**, gồm tám ca trước đó lỗi trên
+Core 3.11. Đã hash lại chín mục fixture trong archive tổng
+hợp và thu thực đo 163.840 byte, 23 inode. Biên nhận
+`gate-e-868ff3e/mode5-inventory-historical-guards` có
+JUnit SHA-256
+`b947eeac2646d60bea660cc5cf95f6a0d28d0b4dc7305037b1968ba0c842c4e2`
+và cleanup
+`96f52e9ae41b53101140c402127863b7340dc9168cf5e24639b59e6250e4c922`.

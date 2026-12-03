@@ -9,10 +9,11 @@ import zipfile
 import pytest
 
 from tools import check_endpoint_compatibility as api
+from tools import generate_public_api_inventory as inventory
+from tools import m5_12_release120_amendment as release120
 from tools import portfolio_repair_source_guard as guard
 from tools import public_inventory_source_amendment as amendment
 from tools.check_release_artifacts import inspect_artifact
-from tools.generate_public_api_inventory import generated_outputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,34 +80,63 @@ def test_endpoint_baselines_are_additive(baseline):
     assert api.exports((ROOT / api.INIT).read_bytes()) == api.exports(reviewed_exports)
 
 
-def test_inventory_is_generated_and_refresh_is_metadata_only():
-    for path, value in generated_outputs().items():
+def _release120_blob(name):
+    digest = release120.manifest(guard)["sources"][name]["after_sha256"]
+    return guard._blob(release120.SOURCE_COMMIT, name, digest)
+
+
+def test_inventory_is_generated_and_refresh_is_metadata_only(tmp_path, monkeypatch):
+    from tests.meta_selection.current_source_assertions import current_source_rejects_historical_certificate
+
+    for path, value in inventory.generated_outputs().items():
         assert path.read_text() == value
-    result = guard.verify_current_source()
-    assert result["current_source_qualified"] and not result["native_artifacts_qualified"]
-    assert result["source_metadata_amendments"] == [dict(
+    current_source_rejects_historical_certificate(guard.verify_current_source)
+
+    for name in (amendment.NAME, amendment.EXPORT_NAME):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(_release120_blob(name))
+    monkeypatch.setattr(inventory, "ROOT", tmp_path)
+    monkeypatch.setattr(inventory, "PACKAGE_INIT", tmp_path / amendment.EXPORT_NAME)
+    monkeypatch.setattr(inventory, "JSON_OUTPUT", tmp_path / amendment.NAME)
+    updated, metadata_amendments = amendment.current_inventory_amendment(
+        {amendment.NAME: amendment.BEFORE_SHA256}, tmp_path)
+    assert updated == {amendment.NAME: amendment.AFTER_SHA256}
+    assert metadata_amendments == [dict(
         path=amendment.NAME, before_sha256=amendment.BEFORE_SHA256,
         after_sha256=amendment.AFTER_SHA256, financial_source_changed=False)]
 
 
 def test_inventory_normalization_rejects_unknown_source():
-    raw = (ROOT / amendment.NAME).read_bytes()
-    from tools.m5_12_release120_amendment import without_release120
-    historical = without_release120(raw, amendment.NAME, guard)
-    original = amendment.without_inventory_refresh(historical, amendment.NAME, guard)
-    assert sha256(original).hexdigest() == amendment.BEFORE_SHA256
-    for name, value in [(amendment.NAME, raw+b"\n"), ("src/quantbt/__init__.py", raw)]:
-        assert amendment.without_inventory_refresh(value, name, guard) == value
+    name = amendment.NAME
+    raw = _release120_blob(name)
+    historical = release120.without_release120(raw, name, guard)
+    assert sha256(historical).hexdigest() == amendment.AFTER_SHA256
+    original = amendment.without_inventory_refresh(historical, name, guard)
+    assert original == guard._blob(amendment.BASELINE_COMMIT, name, amendment.BEFORE_SHA256)
+
+    current = (ROOT / name).read_bytes()
+    assert current not in (raw, historical, original)
+    assert release120.without_release120(current, name, guard) == current
+    assert release120.without_release120(raw + b"\n", name, guard) == raw + b"\n"
+    for other_name, value in [(name, current), (name, historical + b"\n"), (amendment.EXPORT_NAME, historical)]:
+        assert amendment.without_inventory_refresh(value, other_name, guard) == value
 
 
 def test_legacy_diagnostic_export_reconciliation_is_exact():
-    raw = (ROOT / amendment.EXPORT_NAME).read_bytes()
-    from tools.m5_12_release120_amendment import without_release120
-    historical = without_release120(raw, amendment.EXPORT_NAME, guard)
-    before = amendment.without_diagnostic_root_exports(historical, amendment.EXPORT_NAME, guard)
-    assert sha256(before).hexdigest() == amendment.EXPORT_PARENT_SHA256
-    assert amendment.without_diagnostic_root_exports(raw+b"\n", amendment.EXPORT_NAME, guard) == raw+b"\n"
-    assert amendment.without_diagnostic_root_exports(raw, "unrelated.py", guard) == raw
+    name = amendment.EXPORT_NAME
+    raw = _release120_blob(name)
+    historical = release120.without_release120(raw, name, guard)
+    assert historical == guard._blob(amendment.EXPORT_COMMIT, name, amendment.EXPORT_SHA256)
+    before = amendment.without_diagnostic_root_exports(historical, name, guard)
+    assert before == guard._blob(amendment.EXPORT_PARENT, name, amendment.EXPORT_PARENT_SHA256)
+
+    current = (ROOT / name).read_bytes()
+    assert current not in (raw, historical, before)
+    assert release120.without_release120(current, name, guard) == current
+    assert release120.without_release120(raw + b"\n", name, guard) == raw + b"\n"
+    for other_name, value in [(name, current), (name, historical + b"\n"), ("unrelated.py", historical)]:
+        assert amendment.without_diagnostic_root_exports(value, other_name, guard) == value
 
 
 def test_inventory_current_admission_rejects_other_bytes(tmp_path):
