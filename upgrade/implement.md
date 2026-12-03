@@ -81162,3 +81162,21 @@ và cùng ELF CPython 3.12. Cleanup thu 30.248.960 byte và
 919 inode, receipt SHA-256
 `8a2caf86ae01a1317328fd2e5ba1812b763b1532233185a59cc9fa2627c24551`.
 [Guide Q121 §42.5](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#425-real-strategy-pilot-registry)
+
+Đã lặp A207 với wheel Core của `31f4d46`, artifact
+`15738803864`, và Native A204 đã ghim. Đối chiếu 27 file
+fixture giữa hai commit. Engine từ chối trước khi mở phiên
+ba capability BAR1M mới về funding nhiều phút, thanh lý
+có độ trễ và cross margin gross. Profile funding A204 cũ
+chạy đúng hai fill. Stdout khớp từng byte với receipt A207,
+SHA-256 `98651111488e3a01491f1182f36784e992050bf7479bf9ab880e8628fcd77a17`.
+Đây là phép quay về phiên bản native cho profile đã hỗ trợ.
+Chứng cứ downgrade checkpoint recorded V6 A175/A176 vẫn
+gắn riêng với cặp writer/reader cũ.
+
+Cleanup thu 47.079.424 byte và 921 inode. Receipt
+`a207-rollback-rebind.cleanup.json`, SHA-256
+`0c07628f7d66d8acb964615d3e15f17a2c646ae1b70780c499973135f57a34b6`.
+Step 58 #29 còn đối chiếu manifest sáu job và các receipt
+pilot theo phạm vi áp dụng trước khi chốt phần kỹ thuật.
+[Hồ sơ A207](../docs/upgrades/convergence-a207-pre-ci-correctness-review.json)
