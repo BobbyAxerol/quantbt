@@ -1,0 +1,81 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 5885534208,
+      "inodes": 5480712
+    },
+    "before": {
+      "bytes": 5862453248,
+      "inodes": 5478911
+    },
+    "observed_bytes_reclaimed": 23080960,
+    "observed_inodes_reclaimed": 1801,
+    "pids": 173
+  },
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-155/entry.json": "6bea2178e56e87180faaf06fcc9f7efa1f1bbaeb52c3c2e64b4995779f0cfcfc",
+    ".maturin/convergence-acceptance/attempt-198-installed/direct.xml": "07a5ffb64808280759b60ff328c07e150fbfc0b775c93564a102d9be9bff65ef",
+    ".maturin/convergence-acceptance/attempt-198-installed/rebuilt.xml": "b612aba77f6de56600156a7b2be4ab37d097d5ecf097c612e9bc4b68cd9d85e1",
+    ".maturin/convergence-acceptance/attempt-198-installed/selectors.json": "dd6449dcc433a4eadc7d8ec78160c70533e32ee25733aed19e49637b73837b18",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct-install.log": "437c588b3ca8d202eafc8126443cbe3f3c8099d73aeffbd63201525b09b0263a",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct-install.time": "fb002f7aabb30a852fb7300910805ad0cdfb5352aa6a0f8287ded7214290496b",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct-tests.log": "178cea843273951000521debf827e83604072c5bcdcc85f354a503eea034c1c8",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct-tests.time": "e126b0a6cbe7092d948372590138d4ecab58c4d7289635e218bb3ab52edca40f",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct.json": "be9b0ddf596bf0783832082135de86a66763ff28f22a98bebb296157203283f0",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/direct.xml": "78dcd394d94e5d9c65395293dcdea2f01f067529935d9d752b427f4c19f5c7bc",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/entry.json": "0c674b466dea9eec0f107d4d309252bee5977238d2091ba3b87cc927d8141f46",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/execution.json": "ae6e00f989565b734c903e55468ee40064864047f59f26cb790f96c30e9be8c8",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt-install.log": "69fd7932e8a8cf954fb79c628cf2e3b1d5ee3674b5705d1927ae187f121771a7",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt-install.time": "ca529aee0c4f928da5e7f1e708ebca85bfbd8beedc7d620ef5781bc8b2751131",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt-tests.log": "e28611f2d30249abf59105ff5823738026af7b8188c61888ccc6f351adfa26dc",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt-tests.time": "383635232039167bafe4c5a56b081d768c708002dda37339d8082dec92f8d701",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt.json": "ac5f60180a1f7cd91b68a504c8156d4daf270a381d0cbe64b2360c83aba4a699",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/rebuilt.xml": "c606ea5e21376264a9e28718046d07990ded21aa24a6b1c8701f581c11e3c6e1",
+    "docs/upgrades/oma/convergence-a198-native-lifecycle-installed.json": "40f51c4a31e1bb7ab9c4f8b4a1373ede77586354ff8eae998dff14b1d67e8262"
+  },
+  "exact_ids": {
+    "native": [
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+      "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity"
+    ],
+    "reader": [
+      "tests/diagnostics/test_quick_populations.py::test_static_reporting_inventory_refuses_original_stream_requests",
+      "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[component-orders]",
+      "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[component-strategy]",
+      "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[envelope-orders]",
+      "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[envelope-strategy]"
+    ]
+  },
+  "links_to_step58": [
+    "RI:SIGNOFF-01",
+    "RI:SIGNOFF-11",
+    "RI:SIGNOFF-12",
+    "RI:SIGNOFF-20",
+    "RI:SIGNOFF-28",
+    "RI:SIGNOFF-29"
+  ],
+  "pass_by_role": {
+    "direct": {
+      "native": 4,
+      "reader_without_native": 5
+    },
+    "rebuilt": {
+      "native": 4,
+      "reader_without_native": 5
+    }
+  },
+  "remaining": "Original/signed inputs, active migration, release signoffs and hosted CI stay under exact authority gates.",
+  "runtime": [
+    "cab1ba0d7b0f99c52eb50a051c80753502804cb3",
+    "e1b11adae49731da5559abac16711a13a2b028d2"
+  ],
+  "schema": "quantbt.convergence.a198.ri_v11_01_exact_readback.v1",
+  "scope": "Readback, archive membership and pre-native rejection. Prior A155 typed scope retained.",
+  "source_receipts": [
+    "docs/upgrades/oma/convergence-a198-native-lifecycle-installed.json",
+    ".maturin/convergence-acceptance/attempt-198-ri-reader/execution.json"
+  ],
+  "status": "PASS_SCOPED_READBACK_ONLY"
+}

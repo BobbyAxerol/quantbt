@@ -146,3 +146,15 @@ giữ `OPEN`. Bảy hàng #01/11/12/19/27/28/29 chỉ gắn kết quả
 hosted CI sau khi có lượt exact được duyệt. Không phát sinh
 Original mới hoặc RI-F look. RI-10 production giữ `PLAN_ONLY`.
 [Handoff RI](RI_CONVERGENCE_HANDOFF.md#hợp-đồng-phải-kiểm-lại-trên-sha-ghép-cuối)
+
+### A198 · Exact V11-01 trên ứng viên lifecycle
+
+Trên runtime `cab1ba0` và hai core wheel A198, đủ **9/9**
+ID V11-01 trên mỗi role. Bốn ca chạy native, gồm hai ca
+bổ sung cutoff 21/24. Năm đối chứng chạy trong tiến trình
+core-only có audit guard native import. Sổ ghi exact IDs,
+hai loại JUnit, hash core/ELF và cleanup. Kết luận readback
+giữ phạm vi A155. Bốn ca representative vintage/late receipt/
+expiry/correction vẫn theo exit của bản hội tụ cuối. Các
+hàng owner và CI vẫn theo Step 58.
+[Biên nhận A198 V11-01](convergence-a198-v11-01-rebind.json)

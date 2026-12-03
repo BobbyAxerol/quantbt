@@ -357,4 +357,5 @@ amendments use the remaining path and native priority rules. The audit
 retains the accepted revision of earlier fills. Commands, ledger effects
 and client receipts keep their existing close/publication boundaries.
 The qualified scope and artifact evidence are recorded with the option.
-[A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json)
+[A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
+[A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)

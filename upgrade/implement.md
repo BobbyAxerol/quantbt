@@ -79509,3 +79509,58 @@ và risk/liquidation giữ exit theo guide. Build một worker,
 8 MiB retained và 2 GiB RSS. Thu hồi staging/site sau
 kiểm PID/FD và rehash artifacts, XML, packets, raw logs.
 Giữ tối thiểu 5 GiB/10.000 inode.
+
+##### Exit installed A198 · Native amend/cancel và RI boundary
+
+Runtime `cab1ba0` và tree `e1b11ad` dựng hai wheel trùng
+byte, dùng cùng ELF `baa0d29e…`. Direct và rebuilt đạt
+**109/109**. Bao gồm 28 ID lifecycle, các guard/feedback
+A197, tám RI/APF/V6, hai Quick native và đọc lại packet
+A195/A189. Bốn packet lifecycle trùng byte. Restore từ
+C3−1 giữ 0 fill kế thừa và 2 fill mới. Từ C3+19 giữ
+1/1. Rev1 khớp 2@108, rev2 khớp 1@109, NAV 20.325.
+Amend và fill rev1 công bố tại C3+20, fill rev2 tại C4+20.
+
+Lượt installed tuần tự 206,145 giây. Build và hai site
+thu hồi quan sát 140.988.416 byte, 6.126 inode, giữ 67
+fixture mỗi role và toàn raw JUnit/log. Core-only RI
+riêng đạt năm ca không nạp native mỗi role. Cộng bốn ca
+native cùng wheel, V11-01 đủ **9/9 mỗi role**. RI cleanup
+thu 23.080.960 byte, 1.801 inode. 29 signoff phát hành
+vẫn theo authority và bảy hàng có phần cần CI khi áp dụng.
+Lifecycle local đạt cho regular cash-spot GTC. Ghép
+protection và các risk route vẫn có exit riêng.
+[Installed A198](../docs/upgrades/oma/convergence-a198-native-lifecycle-installed.json) ·
+[RI V11-01](../docs/upgrades/ri/convergence-a198-v11-01-rebind.json)
+
+##### A199 · Funding, maintenance và paired-path trên cùng ledger
+
+Ghim A198 làm nền. Q121 giữ admission, reserve, funding,
+risk/maintenance IOC và ledger. OMA giữ oracle và so sánh
+scenario. RI/APF đọc thực tế qua đúng cutoff. Lượt đầu dùng
+hai route hiện có đã công bố. Cash-spot BAR1M chạy hai lần
+theo OHLC/OLHC cùng source, mở đầu, phí và feedback, chỉ
+đổi modeled path. Ghi từng ledger, plan/cursor, điểm phân
+kỳ fill, range NAV và PnL theo hai path khai báo. Linear
+isolated native orders kiểm mark độc lập, funding trước
+maintenance cùng clock, quote thực và partial IOC. Dated
+futures kiểm đường recorded V6 có expiry, funding và FX.
+Tách claim modeled, recorded và paper/live. Full BAR1M
+strategy risk cần composition theo guide và kiểm riêng.
+
+Exit cash-spot: +20/−40 quote khi đổi path, giữ từng fill
+và nguồn, dải độ nhạy 60 theo đúng hai arm. Linear:
+mark 81, funding −2 đổi headroom +1,9 thành −0,1. Quote
+82 và depth 4 đóng 4/10, fee 2, còn 6; depth 0 giữ 10
+và shortfall. Checkpoint trước arrival và sau fill trước
+receipt. Kiểm thêm oracle threshold/gap, reserve, margin,
+phí và finite dated product trên cùng native ledger.
+
+Lượt smoke dùng ELF A198, one worker offline, 180 giây,
+64 MiB scratch, 768 MiB RSS, dự phòng 5 GiB và 10.000
+inode. Giữ JUnit/log, paired scenario JSON, wheel/ELF và
+fixture. Dọn đúng cache/temp/site của lượt sau kiểm PID/FD.
+Nếu cần mở rộng native profile, ghi source binding và
+budget của lượt tiếp theo.
+[Guide §12.5–12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#125-v11--bar1m-mtm-external-flows-và-drawdown-trên-cùng-account) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
