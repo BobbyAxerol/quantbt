@@ -1831,7 +1831,13 @@ minute and across minutes, zero depth, recovered headroom, and warm/cold
 continuation with undelivered receipts. A model with submit latency after
 breach still needs its own trigger, arrival and re-evaluation contract.
 [Public contract](../../ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
-[Source and A201 rollback](convergence-a203-repeated-bar-maintenance-source.json)
+[Source and A201 rollback](convergence-a203-repeated-bar-maintenance-source.json) ·
+[Installed A203](convergence-a203-repeated-bar-maintenance-installed.json)
+
+Both core wheel roles passed 192 identical cases on the same native ELF,
+including 36 active-maintenance cases and the affected Q121, RI and OMA
+readback and recovery controls. The installed result remains scoped to
+the registered profile and oracles.
 
 Bobby requires Full BAR1M and the applicable external evidence before the
 next acceptance review. BAR1M remains opt-in under guide §19.5. Keep

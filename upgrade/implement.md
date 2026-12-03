@@ -79931,3 +79931,30 @@ trước campaign start. Các lỗi fixture đã sửa và kiểm lại toàn b�
 Cleanup các lane source/Rust/rollback quan sát thu 131.219.456 byte
 và 90 inode. Còn gate hai core wheel và installed affected readback.
 [Biên nhận source và rollback](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-source.json)
+
+##### Exit installed A203 · Re-check isolated linear
+
+Hai core wheel direct và dựng lại từ sdist trùng SHA-256.
+Mỗi vai trò đạt 192/192 trên cùng native ELF của runtime `bc10805`.
+Roster gồm 36 ca active, 47 ca A200, hồi quy lifecycle, checkpoint
+đời trước và các ca chịu ảnh hưởng RI/APF/V6. Kiểm import origin,
+RECORD và native ELF ở từng site. Cleanup hai site và đóng gói
+quan sát thu 141.561.856 byte và 6.144 inode. Cùng source/rollback
+là 272.781.312 byte và 6.234 inode. Giữ nguyên các failure receipt.
+
+A203 đạt trong profile synthetic isolated linear với re-check khai
+báo. Full BAR1M và sổ 23 ID/10 nhóm vẫn là điều kiện trước nghiệm
+thu. Giữ Gate E. Phần kỹ thuật tiếp theo theo guide §12.6 là
+funding có hai clock riêng cho entitlement và payment. Bind native
+lot snapshot vào thứ tự thực commit của agenda. Chỉ booking một lần,
+đưa cash tới publication frontier, và làm cho RI/APF đọc được cả
+raw source lẫn effective posting. Ghim oracle mark 81, H = +1,9;
+funding −2, H = −0,1; rồi IOC trên quote độc lập. Thêm control
+funding trước entry, hai feedback mode và warm/cold qua cutoff.
+Chưa có kết quả cho funding nội phút, IOC đến muộn sau một breach,
+cross/hedge hoặc đối soát venue/paper/live. Owner và điều kiện mở
+lại ghi theo sổ OMA. Không dựa trên chứng cứ mô phỏng để đóng claim
+venue. Review thực địa dùng bản xuất read-only theo môi trường,
+đúng account/product và có scope sử dụng.
+[Biên nhận installed A203](../docs/upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
+[Sổ nghiệm thu OMA](../docs/upgrades/oma/oma-12-report.md#a203--repeated-maintenance-and-full-bar1m-acceptance-gate)

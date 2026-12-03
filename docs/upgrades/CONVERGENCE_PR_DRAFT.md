@@ -68,7 +68,7 @@ Their 6 and 8 A202 cases supply regression coverage.
 | --- | --- | --- |
 | Q121 · Economics/APF, 16 phases | Native execution and account lifecycle, strict funding bindings, shared package currency flow, recorded V6 expiry/correction and rollback, named APF/reporting and Mode 4 evidence. | 16.7–16.8 and global ACC-09/12 remain open by clause. R04 historical shadow is `UNKNOWN`, R05 remains `INCONCLUSIVE_BENCHMARK`, and R06/R07 full-result and resource claims retain their gates. Q121, WFO/performance and venue/data own the corresponding exits. |
 | RI · Regime Intelligence, 12 tracks | Opt-in causal tapes and cutoff/vintage readers, catalog, dossier, archive and membership checks, synthetic native cash/FX and APF/WFO readback. V11-01 had 9/9 per A198 role. A201 reran the affected RI/APF/V6 subset. | 29 release signoffs remain open. Seven bind CI when applicable (#01/11/12/19/27/28/29). Original A01/A04/A06 and Regime Lab, signed actual cash/FX, and real membership/archive retain claim-specific authority. RI-10 production is `PLAN_ONLY`. RI-F has zero holdout looks. RI-01/12, Q121 and custodians own the handoff. |
-| OMA · Institutional simulation, 12 tracks | Dated OKX/Binance policy fixtures, reserve/risk and native lifecycle scenarios, modeled cash-spot C1.1/COR-12, amend/cancel with ActualFillBracket, A201 active isolated-linear BAR1M partial IOC, both feedback modes and restore. Named synthetic Nautilus IOC overlap. | Full BAR1M stays opt-in. Intraminute funding, repeat/delayed liquidation and broader cross/hedge policies require their own oracles. The release ledger has 23 authority IDs plus three group gates, including Original, observed venue/account rights, representative WFO and signed actual facts. Owners OMA, Q121, RI/APF and the relevant data/venue owners. |
+| OMA · Institutional simulation, 12 tracks | Dated OKX/Binance policy fixtures, reserve/risk and native lifecycle scenarios, modeled cash-spot C1.1/COR-12, amend/cancel with ActualFillBracket, A201/A203 isolated-linear BAR1M partial IOC and independent re-checks, both feedback modes and restore. Named synthetic Nautilus IOC overlap. | Full BAR1M stays opt-in. Intraminute funding, delayed arrival after breach and broader cross/hedge policies require their own oracles. The release ledger has 23 authority IDs plus three group gates, including Original, observed venue/account rights, representative WFO and signed actual facts. Owners OMA, Q121, RI/APF and the relevant data/venue owners. |
 
 [Q121 handoff](q121-16/Q121_CONVERGENCE_HANDOFF.md) ·
 [Q121 pre-CI review](q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md) ·
@@ -117,9 +117,15 @@ PYTEST
   177,451,008 bytes and 3,678 inodes. Legacy unordered-OHLC warnings
   remain visible in the test logs.
 
+- A203 on runtime `bc10805868b03e01d8f5e1533c8d6333ce72d88d`
+  passed 595 source cases and 192 cases per core role. Legacy isolated
+  maintenance and repeat-capability refusal passed with the A201 ELF.
+  The A202 issue roster retains its A201 artifact identity.
+
 [A201 source](oma/convergence-a201-active-bar-maintenance-source.json) ·
 [A201 installed](oma/convergence-a201-active-bar-maintenance-installed.json) ·
-[A202 issue roster and raw receipts](convergence-a202-github-issue-pr-readback.json)
+[A202 issue roster and raw receipts](convergence-a202-github-issue-pr-readback.json) ·
+[Installed A203](oma/convergence-a203-repeated-bar-maintenance-installed.json)
 
 ## Checklist
 
