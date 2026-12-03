@@ -82002,3 +82002,42 @@ lại 64 blob, phát hiện 15/42 pin source hiện đã đổi. Do
 source gốc khi dùng cho các ca lịch sử. Receipt
 `gate-e-c63a6ac/u04-u07-request-manifest-audit.json` SHA-256
 `4303e497c622528165b61210eef60a0b01a281724758423b53925a06b7a4f76b`.
+
+###### Gate E B8 · Cổng local bắt buộc cho các ca archive đã định danh
+
+Bobby đã duyệt chuyển nơi chạy các ca exact archive sang
+cổng local bắt buộc. Sáu job hosted vẫn kiểm ứng viên hiện
+hành. B8 chỉ chốt khi cả hai phần đạt trên candidate/roster
+đã ghim. Core `workflow_dispatch` đối chiếu từng ID đã thu
+trước khi công bố số ca chuyển local. Cổng local yêu cầu
+PASS theo node ID, nguồn Git đã đăng ký, JUnit có hash và
+hồ sơ custody. Thiếu, trùng, skip, sai source hoặc sai
+interpreter ghim giữ Gate E mở.
+[Quyết định B8](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#quyết-định-của-bobby-về-nơi-chạy-các-ca-archive)
+
+Manifest đầu tiên gồm **261 ID ở 39 file**. Controller có
+141, Stage3/U04–U07 có 52 và nhóm Q121 khác có 68. Cả 261
+nằm trong log lỗi CPython 3.12 `47134613920` và không trùng
+704 ID V3 đã có. Thu đúng 261/261 khi collect-only theo
+23 shard Core bị ảnh hưởng. Đã giữ fixture công khai,
+mutation transport và các guard source trong hosted lane.
+Ba ca Controller chỉ cần byte Git đã ghim được kiểm ngay.
+Hồi quy contract đạt **12/12**, gồm refusal khi thiếu hoặc
+trùng ID, source drift, sai hash roster, overlap V3 và
+JUnit skip. [Roster](../tests/core_archive_roster.json) ·
+[Kiểm biên nhận local](../tools/verify_core_archive_receipt.py)
+
+Manifest SHA-256
+`ea0e0470d87a6cc88055249f846cfea748462d3e14b3256d8bec0293208a1568`.
+Collection một worker, 150 giây, 1 GiB address space,
+16 MiB đĩa, giữ sàn 5 GiB/10.000 inode. Hồi quy dùng cùng
+ngân sách đĩa và 90 giây. Đã niêm phong receipt từng shard,
+thu 671.744 byte cho collection và 172.032 byte cho hồi quy
+cuối. SHA-256 hai receipt cleanup
+`3d51b7ba282bda11e1a6547fd09afa4fed99ea9d35dee2541cf0babe9e433bdc`
+và
+`cf9514291be7114a33cef681f53deecce1dde329be490645d309be3c86515dae`
+ở `gate-e-c63a6ac`. Q121 giữ nguồn archive, RI-12 đối
+chiếu manifest hai phía. Cần ghép từng biên nhận local trên
+pin cuối và giữ các verdict FAIL lịch sử riêng. Cổng E4/E5
+vẫn mở.

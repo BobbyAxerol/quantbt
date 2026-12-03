@@ -5,6 +5,7 @@ import json
 
 import pytest
 
+from tests.metrics.source_guard import committed_blob
 from tools.q121_runtime import controller_bound_errors as errors
 from tools.q121_runtime import controller_error_routes as routes
 
@@ -133,9 +134,14 @@ def test_forwarding_body_mutation_is_held_even_with_known_literal(domain):
 def test_pattern_to_producer_mutation_cannot_claim_match_consumer():
     spec = routes.SITE_SPECS[0]
     path = routes.ENGINE + spec[0]
-    raw = (errors.ROOT / path).read_text()
+    raw = committed_blob(
+        "954168845ba5fa5b0cbc922fc695e7376c223fcc", path,
+        dict(routes.lex.SOURCE_PINS)[path],
+    ).decode("utf-8")
+    baseline = routes._site_record(spec, {path: routes.lex._tokens(raw)})
+    assert baseline["role"] == "MATCH_BINDING" and baseline["status"] == "CLOSED"
     original = "FinancialErrorV1::InvalidInput(message) => Some(message)"
-    assert original in raw
+    assert raw.count(original) == 1
     changed = raw.replace(original, "FinancialErrorV1::InvalidInput(message) => panic!()")
     with pytest.raises(errors.Uncertified, match="MATCH_CONSUMER_STRUCTURE"):
         routes._site_record(spec, {path: routes.lex._tokens(changed)})

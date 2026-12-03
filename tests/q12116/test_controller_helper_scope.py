@@ -1,6 +1,7 @@
 """Exact local-binding witness; unknown helper references remain held."""
 import pytest
 
+from tests.metrics.source_guard import committed_blob
 from tools.q121_runtime import controller_error_routes as routes
 
 
@@ -12,7 +13,11 @@ def tokens(raw=None):
 
 
 def test_local_boolean_witness_keeps_numeric_error_pair():
-    token_map = tokens()
+    raw = committed_blob(
+        "6ba85c634b60780f665fd66320468c5d9b471707", routes.errors.QUANTITY,
+        routes.lex.QUANTITY_CONTRACT_SHA256,
+    ).decode("utf-8")
+    token_map = tokens(raw)
     allowed, proof = routes._price_policy_boolean(token_map)
     assert len(allowed) == 2
     assert {token_map[path][index].line for path, index in allowed} == {649, 657}

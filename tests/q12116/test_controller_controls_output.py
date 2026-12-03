@@ -1,12 +1,12 @@
 """Authored codec/schema witnesses only. No native outputs are observed here."""
 from copy import deepcopy
-from pathlib import Path
 import re
 from types import SimpleNamespace as NS
 
 import numpy as np
 import pytest
 
+from tests.metrics.source_guard import committed_blob
 from tools.q121_runtime import campaign164_store as store
 from tools.q121_runtime import controller_controls_output as output
 from tools.q121_runtime.limited165 import packets
@@ -14,7 +14,6 @@ from tools.q121_runtime.limited165.bracket_golden import result as historical_sy
 
 REQUEST_SHA256 = "a" * 64
 PROVENANCE = dict(kind="synthetic_test", fidelity="AUTHORED_CODEC_NOT_OBSERVED_NATIVE")
-ROOT = Path(__file__).resolve().parents[2]
 
 
 def controller():
@@ -89,12 +88,19 @@ def test_whole_public_result_roundtrip_keeps_every_field_buffer_and_history(tmp_
 
 
 def test_source_rosters_match_all_rust_dictionary_fields():
-    source = (ROOT / "rust/native_event/src/bar_controller_output.rs").read_text()
+    reviewed = "f8e8c316debf0d6194d2f1a0cd1efc8bdbe8c2fc"
+    source = committed_blob(
+        reviewed, "rust/native_event/src/bar_controller_output.rs",
+        "b8717ddd22db15a791ec131d4a22add61e5aba8a9555a186dc780024cec47d2b",
+    ).decode("utf-8")
     assert set(re.findall(r'\bout\s*\.\s*set_item\s*\(\s*"([^"]+)"', source)) == set(output.CONTROLLER_FIELDS) | {"audit_budget"}
     assert set(re.findall(r'\bvalue\s*\.\s*set_item\s*\(\s*"([^"]+)"', source)) == set(output.AUDIT_FIELDS)
     assert set(controller()) == set(output.CONTROLLER_FIELDS)
     assert set(controller()["audit"][0]) == set(output.AUDIT_FIELDS)
-    financial = (ROOT / "rust/native_event/src/financial_output.rs").read_text()
+    financial = committed_blob(
+        reviewed, "rust/native_event/src/financial_output.rs",
+        "20e162a933aebc744abe3bd4355dbf06afb538ea8ecd757285819b82be8d2f2e",
+    ).decode("utf-8")
     getters = set(re.findall(r'#\[\s*getter\s*\]\s*fn\s+([a-z_][a-z0-9_]*)', financial))
     fields = set(re.findall(r'#\[\s*pyo3\s*\(\s*get\s*\)\s*\]\s*pub\s+([a-z_][a-z0-9_]*)\s*:', financial))
     assert getters | fields | {"risk_summary"} == set(output.FINANCIAL_FIELDS)

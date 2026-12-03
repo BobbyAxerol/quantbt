@@ -10,10 +10,13 @@ order inside a shard or production package behavior.
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from typing import Iterable
 
 
@@ -112,14 +115,48 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--keep-going", action="store_true", help="run all shards and summarize failures")
     parser.add_argument("--v3-test-lane", choices=("current",),
                         help="Keep the named historical V3 cases apart from current candidate tests")
+    parser.add_argument("--core-archive-current", action="store_true",
+                        help="Route the reviewed Core archive IDs to the mandatory local gate")
     parser.add_argument("--sudo-host-tests", action="store_true",
                         help="use sudo -n only for the isolated fake-worker host PID-view integration suite")
     args = parser.parse_args(argv)
     if args.max_files_per_shard <= 0:
         parser.error("--max-files-per-shard must be > 0")
+    if args.core_archive_current:
+        if args.profile != "ci-core" or args.v3_test_lane != "current":
+            parser.error("--core-archive-current requires the ci-core profile and current V3 lane")
+        with TemporaryDirectory(prefix="quantbt-core-archive-") as directory:
+            return _run_shards(args, archive_dir=Path(directory))
+    return _run_shards(args)
 
+
+def _verify_archive_collections(raw_manifest: bytes, receipts: list[Path]) -> None:
+    digest = sha256(raw_manifest).hexdigest()
+    manifest = json.loads(raw_manifest)
+    if manifest["schema"] != "quantbt.test-core-archive.v1":
+        raise ValueError("unknown Core archive roster schema")
+    expected = {f"{path}::{node}" for path, entry in manifest["files"].items() for node in entry["nodes"]}
+    observed: list[str] = []
+    for path in receipts:
+        receipt = json.loads(path.read_bytes())
+        if receipt["manifest_sha256"] != digest:
+            raise ValueError("Core archive roster changed between shards")
+        observed.extend(receipt["nodes"])
+    if (not expected or len(expected) != manifest["historical_count"] or len(observed) != len(expected)
+            or set(observed) != expected):
+        missing = sorted(expected.difference(observed))
+        extra = sorted(set(observed).difference(expected))
+        raise ValueError(f"Core archive collection mismatch: missing={missing}, extra={extra}, observed={len(observed)}")
+    print(f"CORE_ARCHIVE_ROSTER_VERIFIED manifest_sha256={digest} local_cases={len(expected)}", flush=True)
+
+
+def _run_shards(args: argparse.Namespace, *, archive_dir: Path | None = None) -> int:
     env = os.environ.copy()
     env.setdefault("MPLCONFIGDIR", "/tmp")
+    archive_manifest = (
+        (TEST_ROOT / "core_archive_roster.json").read_bytes() if archive_dir is not None else None
+    )
+    archive_receipts: list[Path] = []
     shard_number = 0
     failures: list[tuple[int, int, list[Path]]] = []
     for group in _collect(args.profile):
@@ -134,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
             pytest_options = ["-q", "--maxfail=1"] if chronology_capture else ["-q"]
             if args.v3_test_lane:
                 pytest_options.extend(("-p", "tools.v3_test_roster", f"--v3-test-lane={args.v3_test_lane}"))
+            if archive_dir is not None:
+                receipt = archive_dir / f"{shard_number}.json"
+                pytest_options.extend(("--core-archive-collection", str(receipt)))
+                archive_receipts.append(receipt)
             command = [sys.executable, "-m", runner, *pytest_options,
                        *[str(path.relative_to(PROJECT_ROOT)) for path in shard]]
             host_test = any(path.relative_to(TEST_ROOT).as_posix() in HOST_PID_VIEW_TESTS for path in shard)
@@ -159,6 +200,12 @@ def main(argv: list[str] | None = None) -> int:
                     return completed.returncode
                 failures.append((shard_number, completed.returncode, shard))
     print(f"completed {shard_number} isolated pytest shard(s)")
+    if archive_manifest is not None and not args.list:
+        try:
+            _verify_archive_collections(archive_manifest, archive_receipts)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"Core archive roster verification failed: {error}", file=sys.stderr)
+            return 1
     if failures:
         print(f"failed {len(failures)} of {shard_number} isolated pytest shard(s):", flush=True)
         for number, returncode, shard in failures:
