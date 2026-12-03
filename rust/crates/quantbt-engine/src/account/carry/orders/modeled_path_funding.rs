@@ -5,6 +5,7 @@ use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::OrderActionV1, liquidity_v1::LiquidityEventKindV1},
 };
+use std::collections::BTreeMap;
 
 const FUNDING: FinancialErrorV1 = FinancialErrorV1::InvalidInput("MODELED_BAR_FUNDING_SOURCE");
 
@@ -19,9 +20,24 @@ pub(super) fn validate_modeled_funding_ingress(
         let offset = i128::from(at) - i128::from(open);
         ((open..end).contains(&at) && offset % MINUTE != 0).then_some(offset / MINUTE)
     };
-    let mut entitlement = None;
-    let mut payment = None;
+    let mut minutes = BTreeMap::new();
     for event in &bundle.events {
+        if !matches!(
+            event.action,
+            CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
+        ) {
+            continue;
+        }
+        let offset = minute(event.available_at).ok_or(FUNDING)?;
+        if event.economic_at > event.available_at
+            || event.received_at < event.available_at
+            || event.microstep != 0
+            || event.revision != 0
+            || !event.fees.is_empty()
+        {
+            return Err(FUNDING);
+        }
+        let (entitlement, payment) = minutes.entry(offset).or_insert((None, None));
         match &event.action {
             CarryActionV1::FundingEntitlement {
                 account,
@@ -46,34 +62,21 @@ pub(super) fn validate_modeled_funding_ingress(
                     return Err(FUNDING);
                 }
             }
-            _ => continue,
+            _ => unreachable!(),
         }
-        if minute(event.available_at).is_none()
-            || event.economic_at > event.available_at
-            || event.received_at < event.available_at
-            || event.microstep != 0
-            || event.revision != 0
-            || !event.fees.is_empty()
-        {
+    }
+    for (offset, (entitlement, payment)) in minutes {
+        if let Some((paid, id)) = payment {
+            if entitlement.is_none_or(|source| {
+                source.event_id != id || source.available_at >= paid.economic_at
+            }) {
+                return Err(FUNDING);
+            }
+        } else if i128::from(request.valuation.as_of) >= i128::from(open) + (offset + 1) * MINUTE {
+            // A cumulative prefix may include the entitlement on its own until
+            // its minute seals. Earlier sealed pairs remain complete.
             return Err(FUNDING);
         }
-    }
-    if let Some((paid, id)) = payment
-        && entitlement.is_none_or(|source| {
-            source.event_id != id
-                || source.available_at >= paid.economic_at
-                || minute(source.available_at) != minute(paid.available_at)
-        })
-    {
-        return Err(FUNDING);
-    }
-    if payment.is_none()
-        && let Some(offset) = entitlement.and_then(|source| minute(source.available_at))
-        && i128::from(request.valuation.as_of) >= i128::from(open) + (offset + 1) * MINUTE
-    {
-        // A cumulative prefix may include the entitlement on its own until
-        // the minute seals. After close the modeled pair must be complete.
-        return Err(FUNDING);
     }
     Ok(())
 }
@@ -94,11 +97,21 @@ impl CarrySessionV1 {
         if !self.modeled_maintenance_enabled() {
             return None;
         }
-        self.economic.values().find_map(|row| {
-            (matches!(row.action, CarryActionV1::FundingPayment { .. })
-                && (open..bar.available_at).contains(&row.available_at))
-            .then_some(row.received_at)
-        })
+        let mut current = None;
+        let mut prior = None;
+        for row in self.economic.values().filter(|row| {
+            matches!(row.action, CarryActionV1::FundingPayment { .. })
+                && row.available_at < bar.available_at
+        }) {
+            if row.available_at < open {
+                prior = prior.max(Some(row.received_at));
+            } else {
+                current = Some(row.received_at);
+            }
+        }
+        // Even an unfunded bar can act on the residual lots and cash
+        // of a prior close whose funding-dependent results remain private.
+        current.max(prior)
     }
 
     pub(super) fn execute_modeled_funding(

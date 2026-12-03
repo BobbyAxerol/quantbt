@@ -52,9 +52,10 @@ class OrderRiskObservationPlanV2:
             raise ValueError("order-risk observations V2 require initial_risk price/rule policies")
         if bundle.recorded_reports:
             raise ValueError("order-risk observations V2 cannot reinterpret recorded facts")
-        from .risk import uses_cross_margin
+        from .risk import uses_bar1m_cross_margin, uses_cross_margin
         pooled = uses_cross_margin(risk)
-        if pooled and (bundle.package_bundle is not None or bundle.algorithm_bundle is not None):
+        if pooled and (bundle.package_bundle is not None
+                       or (bundle.algorithm_bundle is not None and not uses_bar1m_cross_margin(bundle))):
             raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
         _validate_v2_policy(risk, allow_cross=pooled, allow_tiered=True)
         packages = getattr(bundle, 'package_bundle', None)

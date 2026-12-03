@@ -444,15 +444,17 @@ impl CarrySessionV1 {
                     let (_, order) = self.order_snapshot(*order_id)?;
                     self.verify_modeled_protection_touch(row, &order)?;
                 }
-                MaintenanceOrder { source_event, .. } | MaintenanceMatch { source_event, .. } => {
+                MaintenanceOrder { source_event, .. }
+                | MaintenanceMatch { source_event, .. }
+                | MaintenanceDetection { source_event, .. } => {
                     let [cause] = row.causes.as_slice() else {
                         return Err(SCOPE);
                     };
                     let parent = self.economic.get(cause).ok_or(SCOPE)?;
-                    let stage = if matches!(action, MaintenanceOrder { .. }) {
-                        1
-                    } else {
-                        2
+                    let stage = match action {
+                        MaintenanceOrder { .. } => 1,
+                        MaintenanceMatch { .. } => 2,
+                        _ => 3,
                     };
                     if !risk_visits.insert((*source_event, stage))
                         || !matches!(&parent.action, CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
@@ -463,7 +465,19 @@ impl CarrySessionV1 {
                     {
                         return Err(SCOPE);
                     }
-                    self.validate_modeled_maintenance_action(&source, action)?;
+                    if stage == 3 {
+                        if !self.modeled_maintenance_has_arrival(*source_event) {
+                            return Err(SCOPE);
+                        }
+                    } else {
+                        let raw = self.modeled_risk_input(&source, *source_event)?;
+                        if let Some(detection) = self.modeled_maintenance_detection_id(raw)
+                            && !self.modeled_maintenance_breached(*agenda, detection)?
+                        {
+                            return Err(SCOPE);
+                        }
+                        self.validate_modeled_maintenance_action(&source, action)?;
+                    }
                 }
                 Command(_) | Continue => {
                     let [cause] = row.causes.as_slice() else {
@@ -599,6 +613,12 @@ impl CarrySessionV1 {
                     *source_event,
                     *order_id,
                 );
+            }
+            MaintenanceDetection { source_event, .. } => {
+                if !self.modeled_maintenance_has_arrival(*source_event) {
+                    return Err(SCOPE);
+                }
+                return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));
             }
             Continue => {
                 return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));

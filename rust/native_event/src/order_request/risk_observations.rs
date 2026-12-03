@@ -51,8 +51,26 @@ pub(super) fn source(
             "order-risk observations require bounded gross risk in declared NAV numeraire",
         ));
     }
+    let pooled_bar = if source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
+        && matches!((native.plan.accounts.as_slice(), risk.profiles.as_slice()),
+            ([trader, collateral], [active, member]) if *trader != *collateral
+                && active.account == *trader && member.account == *collateral
+                && matches!((&active.method, &member.method),
+                    (RiskMethodV1::CrossGross(a), RiskMethodV1::CrossGross(b)) if a == b))
+        && let Some(liquidity) = optional_attr(bundle, "liquidity_bundle")?.filter(|v| !v.is_none())
+    {
+        liquidity
+            .getattr("profile")?
+            .getattr("fidelity")?
+            .extract::<String>()?
+            == crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE
+    } else {
+        false
+    };
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
-        if (!extended || recorded || pooled && field != "liquidity_bundle")
+        let pooled_refusal =
+            pooled && field != "liquidity_bundle" && !(pooled_bar && field == "algorithm_bundle");
+        if (!extended || recorded || pooled_refusal)
             && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none())
         {
             if pooled {

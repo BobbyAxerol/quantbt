@@ -63,6 +63,7 @@ class AccountModelRef(str, Enum):
     LINEAR_QUOTE_SETTLED_GROSS_CROSS = "linear_quote_settled_gross_cross"
     NATIVE_CURRENCY_CASH_SPOT = "native_currency_cash_spot"
     NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS = "native_currency_linear_isolated_gross"
+    NATIVE_CURRENCY_LINEAR_SHARED_GROSS_POOL = "native_currency_linear_shared_gross_pool"
 
 
 class MetricMask(IntFlag):

@@ -9,7 +9,11 @@ from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MC
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.bar1m import Bar1MFundingInputsV1
-from quantbt.core.carry import BAR1M_INTRAMINUTE_FUNDING_CAPABILITY, CarryEvent
+from quantbt.core.carry import (
+    BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
+    BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
+    CarryEvent,
+)
 from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills, reports
@@ -17,14 +21,16 @@ from tests.liquidity_q12109.test_public_depth import place
 
 from .test_oma_bar1m_active_maintenance import (
     C2, C3, END, ENTRY, MANDATE_AT, PRE_RECEIPT, RECEIPT, REDUCTION, SECOND,
-    active_request, derivative_bundle, endpoint, maintenance_inputs,
+    active_request, derivative_bundle, endpoint, maintenance_inputs, risk_points,
 )
 from .test_oma_bar1m_close_stream import facts
+from .test_oma_bar1m_multi_close import C4, MINUTE
 from .test_oma_joint_funding_risk import _clock, _clock_events, _rows
 from .test_oma_risk_actions import actual_health
 
 
 ENTITLEMENT, PAYMENT = 800, 801
+NEXT_ENTITLEMENT, NEXT_PAYMENT = 802, 803
 ENTITLEMENT_AT = C2 + 23 * SECOND
 PAYMENT_AT = MANDATE_AT
 SCHEMA = "test.bar1m.funding.v1"
@@ -247,3 +253,176 @@ def test_hidden_funding_feedback_does_not_change_prepublication_submission_capac
         found_denial = True
     else:
         pytest.fail("The declared event budget never allowed one staged order")
+
+
+def two_funded_minutes(*, first_receipt=PAYMENT_AT + 2):
+    inputs = market(payment_received=first_receipt)
+    active = inputs.active_maintenance
+    entitlement = active.funding.entitlement
+    payment = active.funding.payment
+    following = Bar1MFundingInputsV1(
+        entitlement=replace(entitlement, event_id=NEXT_ENTITLEMENT, source_sequence=2,
+                           economic_at=entitlement.economic_at + MINUTE, available_at=entitlement.available_at + MINUTE,
+                           received_at=entitlement.received_at + MINUTE),
+        payment=replace(payment, event_id=NEXT_PAYMENT, source_sequence=3,
+                        payload=(NEXT_ENTITLEMENT,), causes=(NEXT_ENTITLEMENT,), rate="0.01",
+                        economic_at=payment.economic_at + MINUTE, available_at=payment.available_at + MINUTE,
+                        received_at=C4 + 25),
+    )
+    previous = active.maintenance
+    second = replace(previous, event_id=previous.event_id + 1, source_sequence=1,
+                     economic_at=previous.economic_at + MINUTE, available_at=previous.available_at + MINUTE,
+                     received_at=previous.received_at + MINUTE,
+                     payload=(0, 0, REDUCTION + 1, REDUCTION + 1, REDUCTION + 1, 10, 82),
+                     causes=tuple(point + 1 for point in previous.causes[:2]) + (NEXT_PAYMENT,))
+    return replace(inputs, active_maintenance=replace(active, additional_funding=(following,),
+                                                     additional_checks=(second,)))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("first_receipt", (PAYMENT_AT + 2, C4 + 40), ids=("ordered", "overlapping-close"))
+def test_funding_tracks_actual_surviving_exposure_and_restores_second_minute(feedback, first_receipt):
+    inputs = two_funded_minutes(first_receipt=first_receipt)
+    probe_at = C4 + 26
+    base = request()
+    target = replace(base, financial=replace(base.financial, order_bundle=replace(
+        base.financial.order_bundle, decision_times=base.financial.order_bundle.decision_times + (probe_at,),
+    )))
+    plan = prepare_bar1m_close(target, inputs, feedback_policy=feedback)
+    assert BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY in plan.request.handshake.required_capabilities
+    actor = Actor()
+    expected = endpoint().simulate(financial_request=target, market_inputs=inputs, strategy=actor,
+                                   feedback_policy=feedback)
+    expected_views = actor.views
+    assert [
+        (row["entitlement_id"], row["lots"], row["paid"])
+        for row in _rows(expected, "carry.entitlements")
+    ] == [(ENTITLEMENT, 10, True), (NEXT_ENTITLEMENT, 6, True)]
+    assert [
+        (row["payment_id"], row["amount"])
+        for row in _rows(expected, "carry.funding_payments")
+    ] == [(PAYMENT, -2), (NEXT_PAYMENT, -6)]
+    nodes = _clock_events(expected)
+    assert _clock(nodes[PAYMENT]) == (PAYMENT_AT - 1, PAYMENT_AT, first_receipt)
+    assert _clock(nodes[NEXT_PAYMENT]) == (PAYMENT_AT + MINUTE - 1, PAYMENT_AT + MINUTE, C4 + 25)
+    trace = {row[0]: tuple(row[1:3]) for row in expected.native.carry_trace.reshape(-1, 9)}
+    assert trace[ENTITLEMENT] == trace[PAYMENT] == (C3, C3)
+    assert trace[NEXT_ENTITLEMENT] == trace[NEXT_PAYMENT] == (C4, C4)
+    if first_receipt > probe_at:
+        assert [row for row in expected_views if row[0] == probe_at] == [[probe_at, 0, 200]]
+        assert expected_views[-1] == [first_receipt, 6, 120]
+    else:
+        assert expected_views[-1] == [probe_at, 6, 120]
+    for cutoff in (PAYMENT_AT + MINUTE - 1, C4 + 19):
+        with Bar1MCloseStreamV1(plan, horizon=cutoff) as warm:
+            actor = Actor()
+            warm.drain(actor)
+            assert all(cash != 120 for _, _, cash in actor.views)
+            checkpoint = warm.checkpoint(caller_schema=SCHEMA, caller_state=actor.state())
+            warm.append(END, expected_generation=0)
+            warm.drain(actor)
+            assert facts(warm.result(finalize=True)) == facts(expected)
+            assert actor.views == expected_views
+        packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+        cold, caller = Bar1MCloseStreamV1.restore(plan, packet, expected_sha256=packet.fingerprint, caller_schema=SCHEMA)
+        with cold:
+            actor = Actor(json.loads(caller))
+            cold.append(END, expected_generation=0)
+            cold.drain(actor)
+            assert facts(cold.result(finalize=True)) == facts(expected)
+            assert actor.views == expected_views
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_unfunded_close_inherits_pending_prior_funding_publication(feedback):
+    prior_receipt = C4 + 40
+    inputs = two_funded_minutes(first_receipt=prior_receipt)
+    active = inputs.active_maintenance
+    original_quote, = active.executable_quotes
+    quote = original_quote.event
+    later_quote = replace(
+        original_quote, known_at=original_quote.known_at + MINUTE, source_record_id="bid-2-at-72",
+        event=replace(quote, event_id=quote.event_id + 1, source_id=quote.source_id + 1,
+                      liquidity_id=quote.liquidity_id + 1, economic_at=quote.economic_at + MINUTE,
+                      available_at=quote.available_at + MINUTE, received_at=quote.received_at + MINUTE,
+                      price_ticks=72, lots=2),
+    )
+    mandate, = active.additional_checks
+    mandate = replace(mandate, causes=mandate.causes[:-1] + (later_quote.event.event_id,),
+                      payload=mandate.payload[:-1] + (72,))
+    inputs = replace(inputs, active_maintenance=replace(
+        active, additional_funding=(), executable_quotes=(original_quote, later_quote),
+        additional_checks=(mandate,), point_risk=risk_points(first_mark="81", future_mark="70"),
+    ))
+    probe_at = C4 + 26
+    base = request()
+    target = replace(base, financial=replace(base.financial, order_bundle=replace(
+        base.financial.order_bundle, decision_times=base.financial.order_bundle.decision_times + (probe_at,),
+    )))
+    actor = Actor()
+    result = endpoint().simulate(financial_request=target, market_inputs=inputs, strategy=actor,
+                                 feedback_policy=feedback)
+    assert [row for row in actor.views if row[0] == probe_at] == [[probe_at, 0, 200]]
+    assert [(row["order_id"], row["fill_delta_lots"], row["received_at"]) for row in fills(result)] == [
+        (ENTRY, 10, prior_receipt), (REDUCTION, 4, prior_receipt), (REDUCTION + 1, 2, prior_receipt),
+    ]
+    assert actor.views[-1] == [prior_receipt, 4, 70]
+    plan = prepare_bar1m_close(target, inputs, feedback_policy=feedback)
+    assert BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY in plan.request.handshake.required_capabilities
+    second, = [row for row in plan.request.financial.order_bundle.liquidity_bundle.events
+               if row.available_at == C4]
+    clock = _clock_events(result)
+    assert _clock(clock[second.event_id]) == (C4, C4, second.received_at)
+    native_actions = [row for row in clock.values() if row["actor"] == "Exchange"
+                      and row["economic_at"] == C4 and row["source_id"] >= 1 << 63]
+    assert native_actions and all(row["received_at"] == prior_receipt for row in native_actions)
+
+
+def test_funding_rejects_a_second_pair_in_the_same_minute_before_execution():
+    inputs = two_funded_minutes()
+    active = inputs.active_maintenance
+    entitlement = active.funding.entitlement
+    payment = active.funding.payment
+    duplicate_minute = Bar1MFundingInputsV1(
+        entitlement=replace(entitlement, event_id=NEXT_ENTITLEMENT, source_sequence=2,
+                           economic_at=PAYMENT_AT + 1, available_at=PAYMENT_AT + 1, received_at=PAYMENT_AT + 2),
+        payment=replace(payment, event_id=NEXT_PAYMENT, source_sequence=3, payload=(NEXT_ENTITLEMENT,),
+                        causes=(NEXT_ENTITLEMENT,), economic_at=PAYMENT_AT + 3, available_at=PAYMENT_AT + 3,
+                        received_at=PAYMENT_AT + 4),
+    )
+    bad = replace(inputs, active_maintenance=replace(active, additional_funding=(duplicate_minute,)))
+    with pytest.raises(ContractError, match="BAR1M_FUNDING_CLOCK"):
+        prepare_bar1m_close(request(), bad, feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+def test_next_maintenance_cannot_cite_the_previous_minute_payment():
+    inputs = two_funded_minutes()
+    active = inputs.active_maintenance
+    check, = active.additional_checks
+    bad_check = replace(check, causes=check.causes[:-1] + (PAYMENT,))
+    bad = replace(inputs, active_maintenance=replace(active, additional_checks=(bad_check,)))
+    with pytest.raises(ContractError, match="BAR1M_RISK_CAUSAL_ORDER"):
+        prepare_bar1m_close(request(), bad, feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+def test_funding_source_slots_cannot_be_reused_across_minutes():
+    inputs = two_funded_minutes()
+    active = inputs.active_maintenance
+    next_pair, = active.additional_funding
+    reused = replace(next_pair, entitlement=replace(
+        next_pair.entitlement, source_sequence=active.funding.entitlement.source_sequence))
+    bad = replace(inputs, active_maintenance=replace(active, additional_funding=(reused,)))
+    with pytest.raises(ContractError, match="BAR1M_FUNDING_SOURCE"):
+        prepare_bar1m_close(request(), bad, feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+def test_native_funding_cannot_charge_another_minutes_entitlement():
+    plan = prepare_bar1m_close(request(), two_funded_minutes(), feedback_policy="SEQUENTIAL_FEEDBACK")
+    component = plan.request.financial
+    bundle = component.carry_bundle
+    events = tuple(replace(row, payload=(ENTITLEMENT,), causes=(ENTITLEMENT,)) if row.event_id == NEXT_PAYMENT else row
+                   for row in bundle.events)
+    lowered = replace(plan.request, financial=replace(component, carry_bundle=replace(bundle, events=events)))
+    with pytest.raises(ValueError, match="MODELED_BAR_FUNDING_SOURCE"):
+        with NativeFinancialStreamSessionV2(lowered, feedback_policy="SEQUENTIAL_FEEDBACK") as stream:
+            stream.state()

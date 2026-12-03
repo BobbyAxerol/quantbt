@@ -6,8 +6,11 @@ from decimal import Decimal
 from ..contracts._shared import content_digest
 from ..contracts.bar1m import Bar1MExecutableQuoteV1, MAX_BAR1M_EXTERNAL_ID
 from ..contracts.data import _check
+from ..contracts.point_risk import MINUTE_NS
 from ..core.carry import CarryBundle, CarryEvent
 from ..core.order_contingent import validate_modeled_bar_path_protection
+from ..core.order_maintenance import bind_bar1m_delayed_checks
+from .bar1m_cross_margin import validate_bar1m_cross_margin
 from .point_risk import _BoundPoint, _merge_carry, bind_point_observations, validate_isolated_point_policy
 
 
@@ -52,7 +55,7 @@ class PreparedBar1MRepeatedRiskV1(PreparedBar1MActiveRiskV1):
 
 @dataclass(frozen=True, slots=True)
 class PreparedBar1MFundedRiskV1(PreparedBar1MRepeatedRiskV1):
-    funding_sources: tuple[CarryEvent, CarryEvent]
+    funding_sources: tuple[CarryEvent, ...]
 
     def metadata(self, horizon):
         return dict(PreparedBar1MRepeatedRiskV1.metadata(self, horizon),
@@ -64,6 +67,8 @@ class PreparedBar1MFundedRiskV1(PreparedBar1MRepeatedRiskV1):
 
 def validate_active_maintenance_scope(component, inputs):
     orders = component.order_bundle
+    pool = getattr(inputs, "cross_margin_pool_id", None)
+    collateral_accounts = component.accounts[:1] if pool is None else component.accounts
     _check(len(component.instruments) == 1 and orders.instruments[0].kind == "position"
            and orders.instruments[0].instrument == 0 and orders.algorithm_bundle is not None
            and orders.profile.submit_latency_ns == 0 and orders.profile.report_mode == "incremental"
@@ -81,12 +86,15 @@ def validate_active_maintenance_scope(component, inputs):
            and 0 <= product.settlement < len(component.currencies)
            and 0 <= component.reporting_currency < len(component.currencies)
            and product.settlement != component.reporting_currency
-           and all(account == component.accounts[0] and currency == product.settlement
+           and all(account in collateral_accounts and currency == product.settlement
                    and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
                    for account, currency, amounts in component.opening_balances),
            "BAR1M_RISK_SCOPE", "financial_request",
            "expected a unit-multiplier linear instrument with free settlement cash and separate FX reporting")
-    validate_isolated_point_policy(component)
+    if pool is None:
+        validate_isolated_point_policy(component)
+    else:
+        validate_bar1m_cross_margin(component, inputs.active_maintenance)
     point_inputs = inputs.active_maintenance.point_risk
     _check(point_inputs.clock_origin_ns == inputs.clock_origin_ns
            and all(binding.requirement.instrument_id == inputs.instrument_id for binding in point_inputs.bindings)
@@ -94,7 +102,7 @@ def validate_active_maintenance_scope(component, inputs):
            "BAR1M_RISK_SCOPE", "point_risk", "point and trade instruments, origins and reporting FX must agree")
 
 
-def _bind_mandate(component, mandate, points, quote_events, funding):
+def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, detection):
     orders = component.order_bundle
     at = mandate.available_at
     bar = next((row for row in orders.liquidity_bundle.events if row.bar_open_at < at < row.economic_at), None)
@@ -128,8 +136,11 @@ def _bind_mandate(component, mandate, points, quote_events, funding):
             latest[point.event.kind] = point.event
     expected_causes = {event.event_id for event in latest.values()}
     expected_causes.update(event.event_id for event in quote_events)
-    if funding and bar.bar_open_at < funding.payment.available_at <= at:
-        expected_causes.add(funding.payment.event_id)
+    payment = funding_by_minute.get(bar.bar_open_at)
+    if payment is not None and payment.available_at <= at:
+        expected_causes.add(payment.event_id)
+    if detection is not None:
+        expected_causes.add(detection.event_id)
     _check(set(latest) == {"mark", "fx"}
            and set(mandate.causes) == expected_causes,
            "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
@@ -139,23 +150,39 @@ def _bind_mandate(component, mandate, points, quote_events, funding):
            "mark and FX used by the mandate must cover the native posting frontier at close")
 
 
+def _bind_funding(component, pairs):
+    if not pairs:
+        return (), {}
+    events = component.order_bundle.liquidity_bundle.events
+    first_open = events[0].bar_open_at
+    opens = {row.bar_open_at: row.economic_at for row in events}
+    by_minute = {}
+    sources = []
+    for pair in pairs:
+        entitlement, payment = pair.entitlement, pair.payment
+        open_at = first_open + (entitlement.economic_at - first_open) // MINUTE_NS * MINUTE_NS
+        close_at = opens.get(open_at)
+        _check(entitlement.payload[:2] == (component.accounts[0], 0)
+               and close_at is not None and open_at < entitlement.economic_at < payment.available_at < close_at
+               and payment.available_at <= component.as_of and open_at not in by_minute,
+               "BAR1M_FUNDING_CLOCK", "funding",
+               "bind at most one funding pair on the owned instrument strictly inside each execution minute")
+        by_minute[open_at] = payment
+        sources.extend((entitlement, payment))
+    _check(len({(event.source_id, event.source_sequence) for event in sources}) == len(sources),
+           "BAR1M_FUNDING_SOURCE", "funding", "funding source rows must have distinct identities")
+    return tuple(sources), by_minute
+
+
 def bind_active_maintenance(component, inputs):
     """Project checked maintenance frontiers using native source identities."""
     active = inputs.active_maintenance
     orders = component.order_bundle
     profile = orders.liquidity_bundle.profile
-    validate_modeled_bar_path_protection(orders, component.accounts,
+    validate_modeled_bar_path_protection(orders, component.accounts[:1],
                                         execution_end_at=profile.execution_end_at, active_maintenance=True)
     checks = active.checks
-    funding = getattr(active, "funding", None)
-    funding_events = ()
-    if funding is not None:
-        entitlement, payment = funding_events = (funding.entitlement, funding.payment)
-        _check(entitlement.payload[:2] == (component.accounts[0], 0)
-               and payment.available_at <= component.as_of
-               and any(row.bar_open_at < entitlement.economic_at < payment.available_at < row.economic_at
-                       for row in orders.liquidity_bundle.events),
-               "BAR1M_FUNDING_CLOCK", "funding", "funding must bind the owned instrument within one execution minute")
+    funding_events, funding_by_minute = _bind_funding(component, active.funding_pairs)
     quotes = {quote.event.event_id: quote.event for quote in active.executable_quotes}
     carry_sources = checks + funding_events
     _check(len(quotes) == len(active.executable_quotes)
@@ -164,6 +191,9 @@ def bind_active_maintenance(component, inputs):
            and len({row.event_id for row in carry_sources}) == len(carry_sources)
            and not quotes.keys() & {row.event_id for row in carry_sources},
            "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
+    delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at)
+    _check(not delayed or len(component.accounts) == 1, "BAR1M_RISK_DELAY", "maintenance",
+           "delayed maintenance requires isolated gross risk")
     witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
     _check(all(point.event.event_id <= MAX_BAR1M_EXTERNAL_ID and point.event.source_id <= MAX_BAR1M_EXTERNAL_ID
                for point in points), "BAR1M_RISK_IDENTITY", "point_risk", "point identity exceeds the native order namespace")
@@ -172,7 +202,8 @@ def bind_active_maintenance(component, inputs):
         quote_ids = quotes.keys() & set(mandate.causes)
         _check(len(quote_ids) <= 1 and not quote_ids & bound_quotes,
                "BAR1M_RISK_QUOTE", "executable_quotes", "a quote can fund at most one maintenance mandate")
-        _bind_mandate(component, mandate, points, tuple(quotes[quote_id] for quote_id in quote_ids), funding)
+        _bind_mandate(component, mandate, points, tuple(quotes[quote_id] for quote_id in quote_ids),
+                      funding_by_minute, delayed.get(mandate.event_id))
         bound_quotes.update(quote_ids)
     _check(bound_quotes == quotes.keys(), "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
            "each explicit quote must bind one maintenance mandate")

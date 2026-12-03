@@ -296,7 +296,8 @@ result's order/fill clocks and source fingerprints.
 | --- | --- |
 | Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
 | Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
-| Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), within its declared policy and funding scope. |
+| Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), including same-minute delayed action and scheduled funding. |
+| One linear market and one trading campaign with a collateral-only account | Same endpoint with an explicit [gross collateral pool](#modeled-bar1m-cross-gross-pool). |
 | Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
 | Finer risk inputs on a static native order tape | [Independent mark and FX point inputs](#independently-timed-marks-and-fx-for-native-orders) with executable opportunities on the tape. |
 
@@ -474,10 +475,18 @@ If the account has recovered, the check creates no order. The
 
 Use the same `Bar1MCloseStreamV1` for cumulative admission and checkpoint
 restore. The source plan is fixed, and partial results expose eligible
-source records through the receipt cutoff. The qualified scope covers
-one synthetic isolated linear position. Submit latency after a breach,
-cross and hedge margin, observed venue execution and paper/live authority
-require separate qualification.
+source records through the receipt cutoff. This profile covers one
+synthetic isolated linear position.
+
+For delayed action within a modeled minute, supply two native maintenance
+checks. The detection check uses its eligible mark, FX and any payment
+due at that cursor. The later arrival check cites the detection event ID
+and its own current inputs. Bind a quote observed after detection and
+eligible at arrival, or declare zero executable depth. A detection records
+whether the account breached. At arrival the native engine checks the
+current ledger again. Recovered headroom produces no IOC. The request
+requires `bar1m_delayed_maintenance_v1`. Arrival across a minute close
+has a separate acceptance gate.
 
 For a single authored funding pair, set `active_maintenance.funding`
 to `Bar1MFundingInputsV1`. It binds an entitlement and its payment
@@ -486,10 +495,33 @@ modeled cursor. A later or same-cursor maintenance check cites the
 payment in its causes and reads the cash after booking. The native ledger
 books at the sealed close and retains the funding source IDs. Client
 funding and dependent fill/order feedback use the later of the source
-receipt and the bar publication frontier. The request requires `bar1m_intraminute_funding_v1`. The native
-cash and carry audit cover this case. Funded episode attribution for
-this multi-currency modeled route remains unavailable.
+receipt and the bar publication frontier. The request requires
+`bar1m_intraminute_funding_v1`.
+
+Use `additional_funding` to append later pairs in chronological order,
+with one complete pair per execution minute. Each entitlement uses
+actual lots at its own cursor, including any earlier partial reductions.
+A pending funding receipt also holds dependent feedback from a later
+modeled close, including a minute with no funding pair. The extended
+schedule or cross-close receipt requires `bar1m_multi_minute_funding_v1`.
+The native cash and carry audit cover these payments. Multi-currency
+funded episode attribution remains unavailable.
 
 [Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
 [Installed A204 funding](upgrades/oma/convergence-a204-bar1m-funding-installed.json)
+
+## Modeled BAR1M cross gross pool
+
+Set `Bar1MCloseInputsV1.cross_margin_pool_id` on the active maintenance
+route to bind two declared gross accounts to one modeled collateral
+pool. The first account in the roster holds the linear trading campaign
+and its orders. The second contributes eligible settlement cash and
+cannot trade on this route. The native risk engine assesses the pool
+before an immediate maintenance IOC and books actual fills, fees and
+positions to the trading account. Audit output preserves both accounts.
+
+The qualified shape is one linear market, one campaign and one immediate
+maintenance check. Multi-market cross, physical hedge sides, and pooled
+funding or delayed maintenance have separate acceptance gates.
+[Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)

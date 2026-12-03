@@ -80204,3 +80204,85 @@ wheel. Receipt đặt ở `.maturin/convergence-acceptance/attempt-206-docs`,
 hash cleanup `107f038c970e7a8c483ba1915bc99ca88cd23ace7f12e5b258ca987b962976bf`,
 hash installed `1ddf62add1d77655b9e809d82086e12ba123d6471a37de9719a8783b16378357`.
 Các exit runtime và authority tiếp tục theo bảng A206.
+
+###### A206F · Funding nhiều phút trên ledger hiện có
+
+Nối một cặp entitlement/payment mỗi phút đã đăng ký với capability
+opt-in `bar1m_multi_minute_funding_v1`. Giữ đầu vào một cặp.
+Lượt kiểm có một partial IOC giữa hai entitlement, kỳ sau phải
+hạch toán đúng 6 lot còn lại. Giữ clock nguồn khi hai kỳ đến client
+lệch thứ tự, và warm/cold ở cả hai feedback mode. Kiểm từ chối
+cặp trùng phút, sai cause, native liên kết nhầm entitlement; ELF
+cũ phải từ chối capability mới. Dùng lại sổ A204 cho single pair.
+Funded episode attribution nhiều currency có exit reader riêng.
+
+Rust/offline một worker, 300 giây, 2 GiB RSS, tăng tối đa 224 MiB
+và giữ 24 MiB evidence. Dùng lại target/cache offline A043; chỉ
+dọn tmp/cache của lane sau rà PID/FD. Source một worker 90 giây,
+768 MiB RSS, 160 MiB scratch cho source q121 tách khỏi overlay
+cross, site/test caches. Giữ log, source byte seals, JUnit, wheel
+và ELF. Sàn 5 GiB và 10.000 inode cho mọi lượt.
+[A204 source và rollback](../docs/upgrades/oma/convergence-a204-bar1m-funding-source.json) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution)
+
+###### A206R · Cross gross mô phỏng và thanh lý có arrival riêng
+
+Cùng native agenda, scope cross gross là một thị trường linear, một
+campaign giao dịch và một thành viên chỉ cấp collateral. Mỗi account
+giữ cash/vị thế riêng. Kiểm mark 80, isolated hụt 8 nhưng pool dư 2
+theo settlement, nên không IOC. Mark 79 rồi IOC 4 lot tại 82 chỉ hạch
+toán account giao dịch, giữ collateral member và residual. Kiểm zero
+depth, collateral bị loại, cấm member gửi lệnh, hai feedback và restore.
+Physical hedge và coherent multi-instrument là hai exit tiếp theo.
+
+Scope delayed là một cặp detection/arrival trong cùng phút, account
+isolated. Detection giữ witness nếu breach, và arrival đọc lại ledger
+sau các event chen giữa, lấy quote của arrival. Oracle có recovered,
+zero-depth, partial/fee, restriction thiếu cause/quote và warm/cold
+quanh close. Kỳ sau giữ riêng cho arrival qua close và stale/mark
+profile rộng hơn. Mỗi opt-in dùng capability native riêng và kiểm ELF cũ.
+
+Budget chung cho một lượt native offline là một worker, 300 giây,
+2 GiB RSS, tăng 224 MiB và 24 MiB retained. Source một worker,
+100 giây, 768 MiB RSS và 96 MiB scratch. Core wheel/sdist tối đa
+192 MiB, 120 giây, 1 GiB RSS. Installed nối tiếp, 120 giây và
+96 MiB mỗi role, 768 MiB RSS. Chỉ dọn site, tmp, build staging và
+cache bên dưới lane được ghi, giữ lại target A043 cùng wheel/sdist,
+evidence, pin và log. Sàn 5 GiB/10.000 inode. Ghim exact tree,
+test roster và cleanup trước khi trình lại Gate E.
+[Guide §12.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#127-v11--bar1m-portfolio-coherent-marks-inverse-fx-và-stress-scenarios) ·
+[Q121 static maintenance latency](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_REPORT.md)
+
+Đối chiếu physical hedge với `PositionKeyV1`. Ledger modeled hiện ghim
+position theo account/instrument. Để giữ hai physical side trên cùng
+instrument, owner Q121/OMA phải chốt khóa side cho order, reserve,
+funding, risk, outcome và checkpoint, kèm migration đọc packet cũ.
+Dùng hai oracle độc lập cùng factor và basis breach của §12.7 trước
+khi xét profile venue theo mốc hiệu lực đã ghim. Scope cross gross
+một market ở A206R giữ đúng phần collateral pool đã nêu.
+[Native position key](../rust/crates/quantbt-engine/src/account/native_currency/types.rs)
+
+###### Exit source A206F/A206R
+
+ELF ghép đạt 1.066 ca Rust với 12 ignored. Public và native source
+đạt 169/169, gồm funding nhiều phút và receipt vượt close, delayed
+isolated trong cùng phút, gross pool hai account và các hồi quy
+lifecycle, cash, checkpoint và risk tĩnh Q121. Kỳ funding ghi −2
+và −6 trên 10 rồi 6 lot. Delayed kiểm cancel xen giữa, recovery,
+quote quá sớm, partial và zero depth. Gross pool giữ phần collateral
+của member và chỉ ghi partial IOC vào trading account. Hai feedback
+mode và warm/cold có các ca trực tiếp. ELF A204 đã qua đối chứng
+single-pair và từ chối multi-minute trước callback ở lượt A206F
+độc lập 114/114.
+
+Giữ lần source 13 fail do hai guard ingress và lượt smoke hai fail
+do fixture TP phút sau. Bản sau chỉ mở guard theo scoped profile
+và sửa fixture để đo đúng headroom tại nhánh còn giữ position.
+Lượt source kết thúc trong 73,83 giây. Cleanup native/source cuối
+và smoke thu 65.716.224 byte, 45 inode sau kiểm PID/FD. Biên nhận
+được giữ tại `.maturin/convergence-acceptance/attempt-206-risk-source-b`,
+`attempt-206-risk-native-b` và `attempt-206-risk-source-cross`.
+Wheel native ghim SHA-256
+`eb2f22ac6e5117a7bb661648bc382d56b1c735e1eed58041efb2e25ce0bcf8e7`.
+Tiếp tục core direct, sdist, rebuilt và kiểm installed.
+[Hướng dẫn dùng BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m)

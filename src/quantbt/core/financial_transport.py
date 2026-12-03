@@ -68,7 +68,7 @@ from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgo
                              required_capabilities as close_all_capabilities)
 from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
-                                BAR1M_REPEATED_CAPABILITY,
+                                BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY,
                                 required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
@@ -105,12 +105,14 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
     carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
+    carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
     risk.CROSS_MARGIN_CAPABILITY,
+    risk.BAR1M_CROSS_MARGIN_CAPABILITY,
     risk.TIERED_MAINTENANCE_CAPABILITY,
     carry.ORDER_QUOTA_CAPABILITY,
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
@@ -149,6 +151,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _CLOSE_ALL_CAPABILITY,
     _MAINTENANCE_CAPABILITY,
     BAR1M_REPEATED_CAPABILITY,
+    BAR1M_DELAYED_CAPABILITY,
     _MAINTENANCE_LATENCY_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,
@@ -315,15 +318,23 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         active_maintenance = liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY in modeled_path_caps
         if active_maintenance:
             required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
-            if financial.carry_bundle is not None and any(
-                    event.kind in carry.FUNDING_PAIR_KINDS for event in financial.carry_bundle.events):
+            carry_events = () if financial.carry_bundle is None else financial.carry_bundle.events
+            funding_events = tuple(event for event in carry_events if event.kind in carry.FUNDING_PAIR_KINDS)
+            if funding_events:
                 required.add(carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY)
+            if sum(event.kind == "funding_entitlement" for event in funding_events) > 1 or any(
+                    event.kind == "funding_payment" and type(event.received_at) is int and any(
+                        event.available_at < bar.bar_open_at and bar.economic_at < event.received_at
+                        for bar in orders.liquidity_bundle.events)
+                    for event in funding_events):
+                required.add(carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY)
         if modeled_path_caps and orders.algorithm_bundle is not None:
             lifecycle = active_maintenance or liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps
             if not lifecycle and liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
-            validate_modeled_bar_path_protection(orders, financial.accounts,
+            accounts = financial.accounts[:1] if risk.uses_bar1m_cross_margin(orders) else financial.accounts
+            validate_modeled_bar_path_protection(orders, accounts,
                                                 execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
                                                 active_maintenance=active_maintenance)
             required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)

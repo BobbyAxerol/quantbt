@@ -23,6 +23,7 @@ from ..core.order_maintenance import KIND as MAINTENANCE_KIND
 from ..metrics._financial_wfo_identity import request_identity
 from .bar1m_active_maintenance import (CONTRACT as ACTIVE_MAINTENANCE_CONTRACT, PreparedBar1MActiveRiskV1,
                                        bind_active_maintenance, validate_active_maintenance_scope)
+from .bar1m_cross_margin import bind_bar1m_cross_margin
 from .models import (AccountModelRef, BackendDecisionReason, BackendKind, DetailLevel, ExecutionPlan, MarketLayout,
                      NumericPolicy, OutputRequirements, PathMask, RunProfile, StrategyMode,
                      TraceRequirements, WorkloadClass)
@@ -105,11 +106,14 @@ class PreparedBar1MCloseV1:
         rows = tuple(row.payload for row in self.request.financial.carry_bundle.events
                      if row.kind == MAINTENANCE_KIND)
         orders, tasks, commands = ({payload[index] for payload in rows} for index in (2, 3, 4))
+        trader = dict(self.provenance).get("native_trading_account")
 
         def validate(batch):
             if any(command.order_id in orders or command.task_id in tasks or command.command_id in commands
                    for command in batch):
                 raise ValueError("BAR1M_RISK_IDENTITY: callback cannot use reserved maintenance identities")
+            if trader is not None and any(command.action == "place" and command.account != trader for command in batch):
+                raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: the collateral-only member cannot trade")
 
         return validate
 
@@ -144,14 +148,15 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
            "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
     active = getattr(inputs, "active_maintenance", None) is not None
+    pool = getattr(inputs, "cross_margin_pool_id", None)
     if active:
         inputs.__post_init__()
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
-           and len(component.accounts) == 1
+           and len(component.accounts) == (1 if pool is None else 2)
            and orders.instruments[0].kind == ("position" if active else "spot")
            and component.admission == "model_proposal" and component.retention == "audit",
-           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected one modeled account and the explicitly declared profile")
+           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected the account roster for the explicitly declared profile")
     _check(orders.liquidity_bundle is None and not orders.opportunities and not orders.recorded_reports,
            "BAR1M_MIXED_LIQUIDITY", "financial_request", "minute data is the sole execution observation source")
     instrument, = orders.instruments
@@ -257,6 +262,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     risk_evidence = None
     if active:
         lowered, risk_evidence = bind_active_maintenance(lowered, inputs)
+        if pool is not None:
+            lowered = bind_bar1m_cross_margin(lowered, pool)
     required = FinancialExecutionRequestV1(financial=lowered).handshake.required_capabilities
     handshake = replace(request.handshake, required_capabilities=tuple(set(required) | set(request.handshake.required_capabilities)))
     envelope = FinancialExecutionRequestV1(financial=lowered, handshake=handshake)
@@ -298,6 +305,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                           active_maintenance_evidence=content_digest(risk_evidence),
                           native_quote_currency=component.instruments[0].settlement,
                           ancillary_market_roles="QUALIFIED_MARK_FX_AND_INDEPENDENT_EXECUTABLE_QUOTE")
+        if pool is not None:
+            account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_SHARED_GROSS_POOL
+            provenance.update(scope="EXECUTION_LINEAR_SHARED_GROSS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
+                              native_margin_pool_id=pool, native_trading_account=component.accounts[0],
+                              native_collateral_only_account=component.accounts[1])
     plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,

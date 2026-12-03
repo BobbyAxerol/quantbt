@@ -391,6 +391,12 @@ pub enum ModeledBarProtectionActionV1 {
         source_event: u64,
         order_id: u64,
     },
+    /// Owner-generated latch for a delayed maintenance check. Append-only
+    /// so older durable packet discriminants stay unchanged.
+    MaintenanceDetection {
+        source_event: u64,
+        breached: bool,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]

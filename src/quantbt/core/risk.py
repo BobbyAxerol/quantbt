@@ -188,6 +188,7 @@ class RiskRequest:
 
 
 CROSS_MARGIN_CAPABILITY = "financial_cross_margin_gross_v1"
+BAR1M_CROSS_MARGIN_CAPABILITY = "bar1m_cross_margin_gross_v1"
 TIERED_MAINTENANCE_CAPABILITY = "financial_tiered_maintenance_v1"
 
 
@@ -232,17 +233,35 @@ def uses_cross_margin(request):
     return pooled
 
 
+def uses_bar1m_cross_margin(orders):
+    from .liquidity_execution import ModeledBarPathRiskProfileV1
+
+    return (orders is not None
+            and type(getattr(orders.liquidity_bundle, "profile", None)) is ModeledBarPathRiskProfileV1
+            and uses_cross_margin(orders.initial_risk))
+
+
 def required_cross_margin_capabilities(financial):
     orders = financial.order_bundle
     live = uses_cross_margin(None if orders is None else orders.initial_risk)
+    active_bar = live and uses_bar1m_cross_margin(orders)
     if live:
         from .order_risk_observations import OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
 
         recorded = type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
         if (not recorded and type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
-                or orders.package_bundle is not None or orders.algorithm_bundle is not None
+                or orders.package_bundle is not None or (orders.algorithm_bundle is not None and not active_bar)
                 or orders.recorded_reports and not recorded):
             raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
+    if active_bar:
+        profiles = orders.initial_risk.profiles
+        if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+                or len(financial.accounts) != 2 or tuple(profile.account for profile in profiles) != financial.accounts
+                or any(type(profile) is not CrossMarginRiskProfileV1 for profile in profiles)
+                or profiles[0].pool_id != profiles[1].pool_id or orders.algorithm_bundle is None
+                or financial.risk_request is None or financial.risk_request.profiles != profiles):
+            raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: expected one shared gross pool with two named accounts")
+        return (CROSS_MARGIN_CAPABILITY, BAR1M_CROSS_MARGIN_CAPABILITY)
     if orders is not None and orders.package_bundle is not None:
         if any(uses_cross_margin(row.request) for row in orders.package_bundle.risk_updates):
             raise ValueError("cross gross package risk needs an explicit pooled package authority")

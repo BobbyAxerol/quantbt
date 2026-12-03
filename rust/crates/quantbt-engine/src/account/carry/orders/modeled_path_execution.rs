@@ -16,6 +16,8 @@ const SCOPE: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_SCOPE");
 const COMMAND: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_COMMAND");
+const COLLATERAL_ONLY: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_COLLATERAL_ONLY_MEMBER_CANNOT_TRADE");
 
 /// Audit evidence joined to an existing report and committed native operation.
 /// Segment and distance describe the assumed path and carry no wall-clock unit.
@@ -126,6 +128,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     let suffix = fidelity.modeled_suffix_bounds();
     let lifecycle = fidelity.has_modeled_order_lifecycle();
     let active_maintenance = fidelity.has_modeled_maintenance();
+    let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
     let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
     const MINUTE: i128 = 60_000_000_000;
     let mut suffix_closes = std::collections::BTreeSet::new();
@@ -144,7 +147,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     };
     if request.admission != FinancialAdmissionV1::ModelProposal
         || request.retention != FinancialRetentionV1::Audit
-        || request.plan.accounts.len() != 1
+        || (!shared_pool && request.plan.accounts.len() != 1)
         || request.plan.currencies.len() != 2
         || request
             .plan
@@ -156,6 +159,12 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
         || !request.operations.is_empty()
         || !request.opening.reservations.is_empty()
         || !request.opening.transfer_claims.is_empty()
+        || shared_pool
+            && request
+                .opening
+                .balances
+                .keys()
+                .any(|(_, currency)| *currency != request.plan.instruments[0].settlement)
         || request.opening.balances.values().any(|balance| {
             balance.available < 0
                 || *balance
@@ -220,10 +229,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                         ..
                     }]
                 )
-                && matches!(risk.profiles.as_slice(), [profile]
-                    if profile.account == request.plan.accounts[0]
-                        && matches!(profile.method, crate::account::risk::RiskMethodV1::Gross)) => {
-            }
+                && modeled_maintenance_margin(request, risk) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
                 if active_maintenance => {}
             CarryActionV1::MarkObservation {
@@ -233,7 +239,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             | CarryActionV1::FxObservation { .. }
                 if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
-                if active_maintenance && in_execution(event.available_at) => {}
+                if active_maintenance && !shared_pool && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::Opportunity(quote))
                 if active_maintenance
                     && in_execution(event.available_at)
@@ -249,6 +255,12 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                             spec, binding.symbol, request.plan.accounts[0], end))
                 }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(command)) if shared_pool => {
+                validate_modeled_pool_command(request.plan.accounts[0], command)?;
+                if !modeled_command(command, lifecycle) {
+                    return Err(COMMAND);
+                }
+            }
             CarryActionV1::Order(OrderActionV1::Submit(command))
                 if modeled_command(command, lifecycle) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
@@ -303,6 +315,40 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     Ok(())
 }
 
+fn modeled_maintenance_margin(
+    request: &FinancialReplayRequestV1,
+    risk: &crate::account::risk::RiskRequestV1,
+) -> bool {
+    use crate::account::risk::RiskMethodV1::{CrossGross, Gross};
+
+    match (request.plan.accounts.as_slice(), risk.profiles.as_slice()) {
+        ([trader], [profile]) => profile.account == *trader && profile.method == Gross,
+        ([trader, collateral], [active, member]) => {
+            *trader != *collateral
+                && active.account == *trader
+                && member.account == *collateral
+                && matches!((&active.method, &member.method), (CrossGross(a), CrossGross(b)) if a == b)
+                && risk.scenarios.is_empty()
+                && risk.obligations.is_empty()
+                && risk.horizons.is_empty()
+                && risk.commitments.is_empty()
+                && risk.planner.is_none()
+                && risk.factor_bands.is_empty()
+        }
+        _ => false,
+    }
+}
+
+fn validate_modeled_pool_command(
+    trader: quantbt_domain::ids::AccountId,
+    command: &OrderCommandV1,
+) -> FinancialResult<()> {
+    if matches!(&command.kind, OrderCommandKindV1::Place(place) if place.account != trader) {
+        return Err(COLLATERAL_ONLY);
+    }
+    Ok(())
+}
+
 impl CarrySessionV1 {
     pub(super) fn modeled_bar_path_enabled(&self) -> bool {
         self.order_execution
@@ -320,6 +366,13 @@ impl CarrySessionV1 {
             && !commands.iter().all(|row| modeled_command(row, lifecycle))
         {
             return Err(COMMAND);
+        }
+        if self.modeled_maintenance_enabled()
+            && let [trader, _] = self.account.plan.accounts.as_slice()
+        {
+            for command in commands {
+                validate_modeled_pool_command(*trader, command)?;
+            }
         }
         Ok(())
     }

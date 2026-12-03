@@ -86,10 +86,16 @@ class Bar1MActiveMaintenanceInputsV1:
     executable_quotes: tuple[Bar1MExecutableQuoteV1, ...]
     additional_checks: tuple[CarryEvent, ...] = ()
     funding: Bar1MFundingInputsV1 | None = None
+    additional_funding: tuple[Bar1MFundingInputsV1, ...] = ()
 
     @property
     def checks(self) -> tuple[CarryEvent, ...]:
         return (self.maintenance, *getattr(self, "additional_checks", ()))
+
+    @property
+    def funding_pairs(self) -> tuple[Bar1MFundingInputsV1, ...]:
+        funding = getattr(self, "funding", None)
+        return () if funding is None else (funding, *getattr(self, "additional_funding", ()))
 
     def __post_init__(self):
         _check(type(self.point_risk) is PointRiskMarketInputsV1, "BAR1M_RISK_SCOPE", "point_risk",
@@ -108,11 +114,16 @@ class Bar1MActiveMaintenanceInputsV1:
                "BAR1M_RISK_QUOTE", "executable_quotes", "declare at most one modeled quote per mandate")
         for quote in self.executable_quotes:
             quote.__post_init__()
-        funding = getattr(self, "funding", None)
-        if funding is not None:
-            _check(type(funding) is Bar1MFundingInputsV1, "BAR1M_FUNDING_SOURCE", "funding",
-                   "expected one authored funding pair")
-            funding.__post_init__()
+        additional_funding = getattr(self, "additional_funding", ())
+        _check(type(additional_funding) is tuple and (not additional_funding or self.funding is not None),
+               "BAR1M_FUNDING_SOURCE", "additional_funding", "append authored pairs after the initial funding pair")
+        for pair in self.funding_pairs:
+            _check(type(pair) is Bar1MFundingInputsV1, "BAR1M_FUNDING_SOURCE", "funding",
+                   "expected authored funding pairs")
+            pair.__post_init__()
+        _check(all(left.payment.available_at < right.entitlement.available_at
+                   for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
+               "BAR1M_FUNDING_CLOCK", "funding", "funding pairs must be in chronological order")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -148,6 +159,7 @@ class Bar1MCloseInputsV1:
     modeled_arrival_policy: Literal["equal_thirds_v1"] | None = None
     modeled_lifecycle_policy: Literal["native_limit_lifecycle_v1"] | None = None
     active_maintenance: Bar1MActiveMaintenanceInputsV1 | None = None
+    cross_margin_pool_id: int | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -180,6 +192,11 @@ class Bar1MCloseInputsV1:
                    and self.execution_interval is not None, "BAR1M_RISK_SCOPE", "active_maintenance",
                    "active maintenance requires the declared path lifecycle and finite execution interval")
             active.__post_init__()
+        pool = getattr(self, "cross_margin_pool_id", None)
+        if pool is not None:
+            _integer(pool, "cross_margin_pool_id", maximum=(1 << 64) - 1)
+            _check(active is not None, "BAR1M_CROSS_MARGIN_SCOPE", "cross_margin_pool_id",
+                   "a shared gross pool requires the active native maintenance profile")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

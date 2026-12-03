@@ -9,6 +9,7 @@ KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
+BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 
 
@@ -16,7 +17,7 @@ def maintenance_check(*, event_id: int, source_id: int, source_sequence: int, at
                       account: int, symbol: int, order_id: int, task_id: int,
                       command_id: int, maximum_lots: int, limit_ticks: int,
                       causes: tuple[int, ...] = ()) -> CarryEvent:
-    """Authorize one IOC attempt at the declared committed-risk frontier."""
+    """Authorize an IOC at this frontier, or cite an earlier BAR1M detection."""
     row = CarryEvent(event_id, KIND, (account, symbol, order_id, task_id, command_id,
         maximum_lots, limit_ticks), at, at, source_id, source_sequence,
         received_at=at, causes=causes)
@@ -67,6 +68,36 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
         policy = ages[target] if target < len(ages) else None
         if policy is None or close - point.economic_at > min(point.payload[1], policy.maximum_age_ns):
             raise ValueError("BAR1M_RISK_PRICE_COVERAGE: source and native risk age must cover close")
+
+
+def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at):
+    """Resolve independent detection and arrival checks on one sealed minute."""
+    by_id = {row.event_id: row for row in checks}
+    quote_by_id = {row.event_id: row for row in quotes}
+    by_arrival = {}
+    detections = set()
+    minute_ns = 60_000_000_000
+    for arrival in checks:
+        linked = tuple(by_id[cause] for cause in arrival.causes if cause in by_id)
+        if not linked:
+            continue
+        if len(linked) != 1:
+            raise ValueError("BAR1M_RISK_DELAY: arrival must cite one detection")
+        (detection,) = linked
+        detection_minute = (detection.available_at - execution_open_at) // minute_ns
+        arrival_minute = (arrival.available_at - execution_open_at) // minute_ns
+        if (detection.event_id in detections or detection.payload[:2] != arrival.payload[:2]
+                or detection.available_at >= arrival.available_at or detection_minute != arrival_minute
+                or any(cause in quote_by_id for cause in detection.causes)):
+            raise ValueError("BAR1M_RISK_DELAY: require one earlier same-minute, quote-free detection on the arrival position")
+        if any(quote_by_id[cause].economic_at <= detection.available_at
+               for cause in arrival.causes if cause in quote_by_id):
+            raise ValueError("BAR1M_RISK_DELAY: executable quote must follow detection")
+        by_arrival[arrival.event_id] = detection
+        detections.add(detection.event_id)
+    if detections & by_arrival.keys():
+        raise ValueError("BAR1M_RISK_DELAY: delayed maintenance checks cannot chain")
+    return by_arrival
 
 
 def required_capabilities(request):
@@ -138,5 +169,13 @@ def required_capabilities(request):
     if active_bar and len(seen_events) > 1:
         if len(seen_events) > MAX_BAR1M_MAINTENANCE_CHECKS:
             raise ValueError("modeled BAR maintenance exceeds the mandate bound")
+        delayed = bind_bar1m_delayed_checks(
+            tuple(seen_events.values()), orders.opportunities,
+            execution_open_at=orders.liquidity_bundle.profile.execution_open_at,
+        )
+        if delayed:
+            if any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values()):
+                raise ValueError("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk")
+            return (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)
     return (CAPABILITY,)

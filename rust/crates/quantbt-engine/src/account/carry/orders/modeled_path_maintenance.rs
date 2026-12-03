@@ -88,6 +88,57 @@ impl CarrySessionV1 {
         Ok((event, authority))
     }
 
+    pub(super) fn modeled_maintenance_detection_id(&self, arrival: &CarryEventV1) -> Option<u64> {
+        arrival.causes.iter().copied().find(|id| {
+            self.economic.get(id).is_some_and(|row| {
+                matches!(
+                    row.action,
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                )
+            })
+        })
+    }
+
+    pub(super) fn modeled_maintenance_has_arrival(&self, detection: u64) -> bool {
+        self.economic.values().any(|row| {
+            matches!(
+                row.action,
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+            ) && self.modeled_maintenance_detection_id(row) == Some(detection)
+        })
+    }
+
+    pub(super) fn modeled_maintenance_breached(
+        &self,
+        agenda: u64,
+        detection: u64,
+    ) -> FinancialResult<bool> {
+        let mut witnessed = None;
+        for row in self.economic.values() {
+            if let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                agenda: owner,
+                action:
+                    ModeledBarProtectionActionV1::MaintenanceDetection {
+                        source_event,
+                        breached,
+                    },
+                failed: false,
+                ..
+            }) = &row.action
+                && *owner == agenda
+                && *source_event == detection
+                && self
+                    .clock
+                    .registered_dispatch_v1(row.event_id)
+                    .is_some_and(|(_, serial)| serial.is_some())
+                && witnessed.replace(*breached).is_some()
+            {
+                return Err(RISK);
+            }
+        }
+        witnessed.ok_or(RISK)
+    }
+
     pub(super) fn modeled_maintenance_quote(
         &self,
         source: &Source,
@@ -158,10 +209,32 @@ impl CarrySessionV1 {
         source_event: u64,
         phase: ModeledProtectionCommandPhase,
     ) -> FinancialResult<bool> {
-        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         let authority = authority.clone();
         if authority.symbol != phase.symbol {
             return Err(RISK);
+        }
+        if let Some(detection) = self.modeled_maintenance_detection_id(mandate)
+            && !self.modeled_maintenance_breached(phase.agenda, detection)?
+        {
+            return Ok(false);
+        }
+        if self.modeled_maintenance_has_arrival(source_event) {
+            let breached = self
+                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .is_some();
+            self.schedule_order_actions(
+                ActorV1::Exchange,
+                event.event_id,
+                vec![(
+                    phase.visit(ModeledBarProtectionActionV1::MaintenanceDetection {
+                        source_event,
+                        breached,
+                    }),
+                    phase.times,
+                )],
+            )?;
+            return Ok(true);
         }
         self.modeled_maintenance_quote(source, source_event)?;
         // Earlier modeled touches are already posted on the sealed ledger at
