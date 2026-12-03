@@ -81813,3 +81813,26 @@ module trong manifest sai, sau đó kiểm lại với tên đúng.
 Lượt Core `47159535945` trên `c63a6ac` đang chạy cả ba job
 ở bước Test. Các thay đổi fixture này thuộc commit tiếp nối.
 [Core run](https://github.com/BobbyAxerol/quantbt/actions/runs/47159535945)
+
+###### Gate E B8 · Chạy lại shard metadata Carry 16.7
+
+Shard 89 trên pin `31f4d46` có ba lỗi ở hai ca census và
+ca archive qua StudySink. Đã đối chiếu bản sửa `bfb73ee` với
+lỗi fixture alias thiếu binding generation. Chạy lại nguyên
+file với plugin roster V3 lane current trên source
+`72147ff`, CPython 3.12. Cả **25/25** ca đạt, gồm các kiểm
+tra tổng counter, dấu hiệu evidence chưa đủ, archive đọc
+nguội và refusal khi yêu cầu ledger hoàn chỉnh. Các ca dùng
+metadata tự dựng, chi phí lượt này không tính vào WFO R05.
+[Shard metadata](../tests/q12116/test_carry167_whole_metadata.py)
+
+Một worker, 90 giây, 1 GiB address space, tăng tối đa 16 MiB.
+Giữ log và 437 mục fixture đã niêm phong, thu 1.642.496 byte
+và 581 inode. JUnit SHA-256
+`4c3a9cd163c2450a6ac7d3106049bc23eaa5facd8e23b7354aeaaecc925b17de`
+và cleanup
+`87a99189afb900bb5370619f5a24b6218aff2923ec44441258f8bab2c3b2d2b8`
+trong `gate-e-c63a6ac/carry167-current-source-shard*`. Đây là
+bằng chứng local cho shard này. Còn đối chiếu log hosted
+cùng ứng viên theo E4. Owner Q121/WFO giữ phần benchmark R05
+và phase 16.7.
