@@ -62,7 +62,10 @@ def _audit_fixture(seed: int = 42) -> SimpleNamespace:
 
 
 def test_phase46a_capability_matrix_is_canonical_and_fingerprinted() -> None:
-    assert NATIVE_EVENT_CAPABILITY_MATRIX_VERSION == "full-contract-v2-0.4"
+    path = PROJECT_ROOT / "contracts" / "native_event_product_registry.json"
+    release_matrix = json.loads(path.read_text(encoding="utf-8"))["stable_capability_matrix"]
+    assert NATIVE_EVENT_CAPABILITY_MATRIX_VERSION == release_matrix["version"]
+    assert NATIVE_EVENT_CAPABILITY_MATRIX == release_matrix["capabilities"]
     assert NATIVE_EVENT_CAPABILITY_MATRIX["single_symbol"] is True
     assert NATIVE_EVENT_CAPABILITY_MATRIX["market"] is True
     assert NATIVE_EVENT_CAPABILITY_MATRIX["stop_limit"] is True

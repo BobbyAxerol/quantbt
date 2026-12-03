@@ -72,6 +72,7 @@ def test_workflow_builds_default_native_before_core_tests_and_pins_its_bytes():
     assert "--locked" in steps[build]["with"]["args"]
     assert "--features" not in steps[build]["with"]["args"]
     assert "tools.ci_native_identity" in steps[pin]["run"]
+    assert "--export-u09" in steps[pin]["run"]
 
 
 @pytest.mark.parametrize("filename,job,test_name,build_name", [
@@ -114,3 +115,41 @@ def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypa
     assert json.loads(output.read_text())["extension_sha256"] == sha256(payload).hexdigest()
     with pytest.raises(FileExistsError):
         tool.main()
+
+
+@pytest.mark.parametrize("stale_wrapper", [False, True])
+def test_identity_cli_exports_u09_only_for_exact_loaded_package(wheel, tmp_path, monkeypatch, stale_wrapper):
+    import json
+    import sys
+    from types import SimpleNamespace
+    from tools import ci_native_identity as tool
+
+    path, loaded, prefix, payload = wheel
+    wrapper = loaded.with_name("__init__.py")
+    source_bytes = b"from ._quantbt_native import *\n"
+    with zipfile.ZipFile(path, "a") as archive:
+        archive.writestr("_quantbt_native/__init__.py", source_bytes)
+    wrapper.write_bytes(b"stale package" if stale_wrapper else source_bytes)
+    env, output = tmp_path / "u09-env", tmp_path / "u09-identity.json"
+    monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(__file__=str(wrapper)))
+    monkeypatch.setitem(sys.modules, "_quantbt_native._quantbt_native", SimpleNamespace(__file__=str(loaded)))
+    monkeypatch.setattr(sys, "prefix", str(prefix))
+    monkeypatch.setattr(tool.metadata, "version", lambda name: NATIVE_VERSION)
+    monkeypatch.setattr(sys, "argv", ["ci_native_identity", "--wheel-dir", str(path.parent),
+        "--github-env", str(env), "--output", str(output), "--export-u09"])
+
+    if stale_wrapper:
+        with pytest.raises(ValueError, match="wrapper differs from workflow-built wheel"):
+            tool.main()
+        assert not env.exists() and not output.exists()
+        return
+
+    tool.main()
+    extension_sha256 = sha256(payload).hexdigest()
+    assert dict(line.split("=", 1) for line in env.read_text().splitlines()) == {
+        "QUANTBT_REPAIR_NATIVE_SHA256": extension_sha256,
+        "QUANTBT_U09_NATIVE_PACKAGE_ORIGIN": str(wrapper),
+        "QUANTBT_U09_NATIVE_EXTENSION_ORIGIN": str(loaded),
+        "QUANTBT_U09_NATIVE_EXTENSION_SHA256": extension_sha256,
+    }
+    assert json.loads(output.read_text())["package_sha256"] == sha256(source_bytes).hexdigest()

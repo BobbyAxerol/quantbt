@@ -39,13 +39,19 @@ def test_phase46f_core_metadata_and_release_notes_are_complete() -> None:
     native_version = registry["versions"]["native_package"]["version"]
     readme = (PROJECT_ROOT / project["readme"]).read_text(encoding="utf-8")
     pair = readme.split("Release pair declared by this source revision:", 1)[1].split("Optional features:", 1)[0]
-    declared_versions = dict(re.findall(r"^\| `(quantbt-(?:engine|native))` \| `([^`]+)` \|", pair, re.M))
+    pair_rows = re.findall(r"^\| `(quantbt-(?:engine|native))` \| `([^`]+)`( candidate)? \|", pair, re.M)
+    assert len(pair_rows) == 2
+    declared_versions = {name: version for name, version, _ in pair_rows}
     assert declared_versions == {"quantbt-engine": project["version"], "quantbt-native": native_version}
-    release_notes = sections[project["version"]]
-    assert f"### Core {project['version']} / Native {native_version}\n" in release_notes
+    is_candidate = not registry["versions"]["native_package"]["published"]
+    suffix = " candidate" if is_candidate else ""
+    assert all(label == suffix for _, _, label in pair_rows)
+    release_notes = sections["Unreleased" if is_candidate else project["version"]]
+    title = "Candidate Core" if is_candidate else "Core"
+    assert f"### {title} {project['version']} / Native {native_version}\n" in release_notes
     assert "Local qualification alone is not evidence of publication." in pair
     assert "## [1.1.1]" in changelog
-    assert "Historical1.1.2receipts retain their original scope" in release_notes
+    assert "Historical1.1.2receipts retain their original scope" in sections["1.2.0"]
     assert metadata["project"]["optional-dependencies"]["native"] == []
 
 

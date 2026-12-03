@@ -152,7 +152,9 @@ def test_phase78_public_docs_and_inventory_describe_the_same_narrow_route() -> N
     document = PUBLIC_PROMOTION_DOC.read_text(encoding="utf-8")
     assert "`score` only" in document
     assert "2,000 bars" in document
-    assert "Static command tapes" in document
+    assert "static V2 command tapes" in document
+    assert "Supported static Rust execution requires explicit\nselection." in document
+    assert "`EVENT_V3_RETIRED`" in document
     assert "A4 route promotion, not A5" in document
 
     inventory = json.loads(BASELINE_INVENTORY_PATH.read_text(encoding="utf-8"))

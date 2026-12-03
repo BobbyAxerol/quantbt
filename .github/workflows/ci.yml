@@ -97,7 +97,7 @@ jobs:
       - name: Install and pin workflow-built native for core parity tests
         run: |
           uv pip install --python .venv/bin/python --reinstall --no-deps native-smoke/quantbt_native-*.whl
-          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/ci-native-identity.json
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/ci-native-identity.json --export-u09
 
       - name: Test
         # Only the isolated fake-worker custody suite needs access to PID 1's

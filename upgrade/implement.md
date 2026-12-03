@@ -82111,3 +82111,76 @@ ca gồm P-EXEC, Packet A và liquidity. Giữ source lịch sử
 đúng từng nhóm và ghi owner, input hash, verdict và cleanup
 riêng. RI-12 giữ E4/E5 mở đến khi cổng local và sáu job
 hosted cùng đạt trên pin.
+
+###### Gate E B8 · Native đạt trên 4a86ba3 và khép nhóm Controller, Stage3
+
+Native `47171879308` đạt **3/3** CPython 3.11, 3.12 và
+3.13 trên đúng SHA/tree. Đã đối chiếu ba artifact với log,
+checkout, checksum, wheel RECORD và ELF. Artifact CPython
+3.12 `15759324893` chạy installed **51/51** phép kiểm RI
+gồm supplement 28, critical pairs 13, outcomes 8 và CLI 2.
+Mỗi nhóm dùng một worker, tối đa 120 giây và 1 GiB. Scratch
+160 MiB, giữ sàn 5 GiB/10.000 inode. Đã giữ 208 fixture và
+thu 31.842.304 byte, 1.212 inode. Cleanup ở
+`gate-e-4a86ba3/ri-e5-installed-bundle/cleanup.json` có SHA-256
+`ae5e7d294514d583cbece8d22c98fcad4ba5692d627fe2760378e79771c52387`.
+E5 còn chờ V11-01, Core, cổng archive đầy đủ và review bảy
+hàng Step 58.
+
+Controller chạy lại **23/23** trên CPython 3.12.13. Đã kiểm
+mã formatter trong cùng tiến trình pytest, 1.380 file
+từ Git `9541688` và ba đầu vào gốc. Một worker, 120 giây,
+1 GiB và 64 MiB. Lưu các fixture phát sinh và thu
+21.041.152 byte, 1.515 inode. Controller đạt **141/141**
+theo ID local. Cleanup SHA-256
+`7beb0087f4f859f0c6e8a744f041e0dfa462f0333eb3d320987fb79ee797f879`.
+
+Stage3 còn lại **8/8** chạy trên test bytes `4a86ba3` với
+nguồn lịch sử `b3c6d92`, 84 đầu vào đã kiểm hash và wheel
+U07 gốc. Lượt đầu bị guard chặn Numba cache khi import.
+Lượt sau tắt JIT cho các ca cold, giữ guard, log và JUnit
+lượt đầu, không gọi native và không chạy lại tài khoản.
+Mỗi lượt một worker, 60 giây và 64 MiB đĩa. Hai lượt dọn
+40.910.848 byte và 2.988 inode. Cleanup lượt đạt SHA-256
+`10fd31de9d8ab301ba660e5c3a1508de9864e29a876b82fb86c6c2aac0a0bd7c`.
+Stage3/U04–U07 đạt **52/52**. Chỉ mục xác minh
+`gate-e-4a86ba3/core-archive-local-revalidated-stage3.json`
+SHA-256
+`069a7ffb6a107c09f3fd4126af00d9b9d93fa5ff556317416da464ab866050c8`
+đạt **241/261**. Q121 tiếp tục 20 ca P-EXEC, Packet A và
+liquidity. RI-12 giữ gate mở khi Core đang chạy.
+
+###### Gate E B8 · Kiểm P-EXEC và sửa điều kiện chạy Core
+
+P-EXEC đạt **14/14** ca cold trên source gốc `9fdc13c` và
+test bytes đã đăng ký theo từng ID. Tất cả 899 pin source
+của entry và 26 đầu vào gốc đã được đối chiếu. Guard ghi
+0 lời gọi tài chính và giữ chi phí, lỗi và lượt debit gốc.
+Một worker, 90 giây, 1 GiB, 96 MiB và sàn
+5 GiB/10.000 inode. Thu 14.098.432 byte và 1.081 inode.
+Cleanup SHA-256
+`bd8fac8f52f4464f768fb312beca2227c3bef198c2f6f1b08d14eb56b6709a4f`.
+Có 13 ID mới và một ca đối chứng trùng bản proof cũ.
+Chỉ mục `gate-e-4a86ba3/core-archive-local-revalidated-pexec.json`
+đạt **254/261**, SHA-256
+`7c0a926df99b61c0fa2463faec16a11de37757d5f0ae49ca0d5746f7f9a77569`.
+
+Log CPython 3.13 của Core `c63a6ac` cho thấy 14 ca U09
+dừng vì thiếu môi trường xác minh package và ELF. Core lấy
+ba giá trị U09 từ chính wrapper và extension đã nạp, so
+byte với wheel workflow vừa build rồi mới xuất cho các ca.
+Đã kiểm trên artifact Native `15759324893`, và giữ phép
+thử từ chối wrapper đổi byte.
+
+Giữ phép kiểm thông báo funding thiếu symbol, capability
+matrix, candidate package metadata và giới hạn auto Rust.
+Bổ sung hai factory chronological vào kiểm kê current
+source, với authority riêng của Rust, Numba và Python
+reference. Snapshot V1.1 tiếp tục được so với Git lịch sử.
+Các ca tập trung đạt **23/23**. Một worker, 150 giây, 1 GiB,
+48 MiB và sàn 5 GiB/10.000 inode. Đã lưu fixture, log và
+receipt của lượt cài wheel xác minh U09. Thu 17.133.568
+byte và 174 inode. Cleanup SHA-256
+`bcd87a8cbb594855e862a7b059d100f4abb0a10a6d9eada9fa961b7c8719ab0c`.
+Các thay đổi Core local chờ chạy trên pin kế tiếp với đủ
+matrix và cổng archive.
