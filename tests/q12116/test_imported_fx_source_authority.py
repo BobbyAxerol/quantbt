@@ -11,7 +11,7 @@ from quantbt.core.fx_invalidation import CAPABILITY
 from quantbt.core.outcome_source import OutcomeInvalid
 
 from .test_imported_fx_opening_continuity import _foreign_fee, _opening_fx
-from .test_imported_product_preflight import CLOCKS, cases
+from .test_imported_product_preflight import CLOCKS, SUCCESSOR_FILL_OPERATION_ID, cases
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance
 from .test_physical_action_imported_receipts import _values
 from .test_physical_action_receipts import _run
@@ -50,7 +50,7 @@ def _money(result):
     group = result.closed_outcomes()['closed_action']
     assert _values(group) == [2, -27, 14, .5]
     fee, = (row for row in group['source']['fx_basis']['fixings']
-            if row['kind'] == 'CURRENT_FEE' and row['operation_id'] == 210)
+            if row['kind'] == 'CURRENT_FEE' and row['operation_id'] == SUCCESSOR_FILL_OPERATION_ID)
     assert (fee['fixing_at_ns'], fee['reporting_count'], fee['quote_event_id'], fee['quote_revision']) == (40, 2, 804, 7)
     balances = result.financial_audit_page('account.terminal_balances', 0)['rows']
     assert [row['available'] for row in balances] == [1269, 0, 1104, 0]

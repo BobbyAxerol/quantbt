@@ -12,7 +12,7 @@ from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.fx_invalidation import CAPABILITY as FX_INVALIDATION
 from quantbt.core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 
-from .test_imported_product_preflight import CLOCKS, cases
+from .test_imported_product_preflight import CLOCKS, SUCCESSOR_FILL_OPERATION_ID, cases
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance
 from .test_physical_action_imported_receipts import _values
 from .test_physical_action_receipts import _actions, _inputs, _run
@@ -154,7 +154,7 @@ def test_sealed_fx_invalidation_survives_import_and_only_original_source_can_rec
         group = result.closed_outcomes()['closed_action']
         assert _values(group) == [2, -27, 14, .5]
         fee, = (row for row in group['source']['fx_basis']['fixings']
-                if row['kind']=='CURRENT_FEE' and row['operation_id']==210)
+                if row['kind']=='CURRENT_FEE' and row['operation_id']==SUCCESSOR_FILL_OPERATION_ID)
         assert (fee['fixing_at_ns'], fee['reporting_count'], fee['quote_event_id']) == (40, 2, 767)
         cash = result.financial_audit_page('account.terminal_balances', 0)['rows']
         assert [row['available'] for row in cash] == [1269, 0, 1104, 0]
@@ -197,7 +197,7 @@ def test_opening_fx_through_durable_restore_and_later_native_observation(cross, 
     assert _values(group) == [2, -27, 14 if observe else 13, .5]
     assert next(row['value'] for row in group['metrics'] if row['metric_id'].endswith('.allocated_funding_cost')) == 14
     fixings = [row for row in group['source']['fx_basis']['fixings']
-               if row['kind'] == 'CURRENT_FEE' and row['operation_id'] == 210]
+               if row['kind'] == 'CURRENT_FEE' and row['operation_id'] == SUCCESSOR_FILL_OPERATION_ID]
     assert [(row['fixing_at_ns'], row['reporting_count'], row['quote_economic_at'], row['quote_revision'])
             for row in fixings] == [(40, 2, 39, 5) if observe else (40, 1, 27, 4)]
     assert result.closed_outcomes(start_ns=37, end_ns=55)['closed_action']['contract']['baseline_equity'] == 2364

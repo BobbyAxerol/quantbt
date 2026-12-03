@@ -20,6 +20,9 @@ from .test_physical_action_receipts import _actions, _inputs, _run
 from .test_physical_late_product_restatement import request_at
 
 
+SUCCESSOR_FILL_OPERATION_ID = 3200
+
+
 def cases(cross, *, instrument=1, overpaid=True):
     original, plan = request_at(35, cross=cross, overpaid=overpaid)
     prior = original.financial
@@ -32,13 +35,21 @@ def cases(cross, *, instrument=1, overpaid=True):
                     order_bundle=replace(orders, initial_risk=risk, instruments=symbols))
     original = replace(original, financial=prior)
     template, _ = _inputs(55, cross=cross, with_fees=True)
+    # The sealed predecessor already owns the template's client and fill identities.
+    order_id = 3000
     place = template.financial.order_bundle.scheduled_commands[0]
-    place = replace(place, command=replace(place.command, symbol=instrument),
-                    economic_at=38, available_at=38, received_at=38)
+    place = replace(place,
+        command=replace(place.command, command_id=order_id, order_id=order_id,
+                        task_id=order_id, symbol=instrument),
+        event_id=3100, source_id=3100, economic_at=38, available_at=38, received_at=38)
     report = template.financial.order_bundle.recorded_reports[0]
-    report = replace(report, economic_at=40, available_at=40, received_at=46, price_ticks=120,
-        operation=replace(report.operation, economic_at=40, available_at=40,
-                          payload=(0, instrument, -1), price='120', fees=((0, 1, 9010),)))
+    report = replace(report, event_id=3300, source_id=3300,
+        order_id=order_id, report_id=3400, fill_id=3400,
+        economic_at=40, available_at=40, received_at=46, price_ticks=120,
+        operation=replace(report.operation, operation_id=SUCCESSOR_FILL_OPERATION_ID,
+                          source_event_id=SUCCESSOR_FILL_OPERATION_ID, correlation_id=order_id,
+                          economic_at=40, available_at=40, payload=(0, instrument, -1),
+                          price='120', fees=((0, 1, 9010),)))
     cash = tuple((a,c,(count,0,0,0,0,0,0)) for a,c,count in (
         (0,0,1260 if overpaid else 1269),(0,1,0),(1,0,1104),(1,1,0)))
     fx = (prior.fx[0], FinancialPrice(1.,27,27,revision=4,maximum_age_ns=100))

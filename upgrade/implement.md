@@ -80658,3 +80658,13 @@ chỉ Core CI chọn. Metadata phát hành, dependency runtime và
 các cấu hình workflow khác giữ nguyên. `uv lock --check`
 offline đạt với 102 gói. Exit hosted của ca Parquet còn chờ
 workflow trên successor.
+
+Fixture kế tiếp của nhóm imported product/FX giờ dùng ID lệnh,
+fill, source và operation khác với packet tiền nhiệm đã niêm
+phong. Giữ các kỳ vọng fees, cash, funding, vòng đời và clock.
+Lượt gộp timeout trước JUnit được giữ nguyên. Ba shard hẹp
+đạt **13/13** trên A206, gồm restatement, FX cold restore và
+source authority/opening frontier. Không phát sinh scratch
+pytest mới ngoài site A206 đang dùng. Giữ log, hash và JUnit
+ở `recovery-imported-cleanup.json`. Các ca từ chối gắn
+detached history vẫn cần đối chiếu riêng.
