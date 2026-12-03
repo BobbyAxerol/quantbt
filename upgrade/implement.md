@@ -81289,3 +81289,19 @@ Trình đọc log Core cũng đã xử lý BOM đầu dòng. Lượt đọc lạ
 đối chiếu từng dòng exit code với roster của cả ba matrix
 cho hai run cũ, giữ bản đọc đầu thiếu một exit row CPython
 3.12 và giữ nguyên zip gốc.
+
+###### Gate E B8 · Stage 3 source clock và giới hạn request
+
+Thêm tape lịch tổng hợp có đủ các mốc trước expiry cho năm
+ca thuần kiểm source clock và recipe. Hai ca calendar vẫn
+kiểm future rows, hash của prefix và tính bất biến của
+quyết định. Hai ca override vẫn dùng đúng builder typed và
+guard gốc. Ca spot vẫn đối chiếu prefix policy khi đổi future
+rows. Bốn ca đối chiếu định nghĩa hoặc vốn trên thị trường
+đã ghim tiếp tục dùng Deribit/Binance gốc.
+
+Kiểm preflight roster V3 và chạy **12/12** ID từng lỗi ở
+Core `47112948357`, gồm bảy ca fixture đã portable trước
+đó. Giữ JUnit và hash source. Cleanup thu 20.480 byte và
+5 inode, với receipt SHA-256
+`e5f159f83bb5ae7cc17cc908d1ff7238e9f1e1d8b6ea4f4bc487320c9b9c658b`.

@@ -1,7 +1,8 @@
-"""Pure retained-data identity, route binding and horizon checks only."""
+"""Pure retained-data and synthetic identity, route binding and horizon checks."""
 from dataclasses import replace,FrozenInstanceError
 from decimal import Decimal
 from fractions import Fraction
+from hashlib import sha256
 
 import pytest
 
@@ -11,6 +12,7 @@ from tools.q121_runtime.stage3164_facts import CalendarMarket,DatedDefinition,NA
 from tools.q121_runtime.stage3164_calendar import make_calendar
 from tools.q121_runtime.stage3164_shared import make_shared
 from tools.q121_runtime.stage3164_checks import inspect
+from tests.tools.test_spot164_facts import market as synthetic_spot
 
 
 @pytest.fixture(scope='module')
@@ -30,6 +32,25 @@ def synthetic_calendar():
     series = tuple(
         (Bar(opened_at=HOUR, opening="100", closing=closing, source_row=0, row_hash=row_hash),)
         for closing, row_hash in (("101", "1" * 64), ("102", "2" * 64))
+    )
+    return CalendarMarket(definitions, series)
+
+
+@pytest.fixture(scope="module")
+def synthetic_calendar_request():
+    definitions = (
+        DatedDefinition(NAMES[0], listed_at=HOUR, expires_at=6 * HOUR),
+        DatedDefinition(NAMES[1], listed_at=HOUR, expires_at=8 * HOUR),
+    )
+    series = tuple(
+        tuple(
+            Bar(
+                opened_at=hour * HOUR, opening=price, closing=price, source_row=hour,
+                row_hash=sha256(f"{name}:{hour}".encode()).hexdigest(),
+            )
+            for hour in range(1, 6)
+        )
+        for name, price in zip(NAMES, ("101", "102"), strict=True)
     )
     return CalendarMarket(definitions, series)
 
@@ -64,7 +85,8 @@ def test_shared_net_capital_debt_and_no_standalone_curve(spot,scenario):
     assert p.new_strategy() is not p.new_strategy()
 
 
-def test_calendar_suffix_mutation_changes_custody_not_earlier_decision(dated):
+def test_calendar_suffix_mutation_changes_custody_not_earlier_decision(synthetic_calendar_request):
+    dated = synthetic_calendar_request
     first=make_calendar(dated);cutoff=first.decisions[0][0].cutoff
     series=[]
     for name in NAMES:
@@ -78,7 +100,8 @@ def test_calendar_suffix_mutation_changes_custody_not_earlier_decision(dated):
     assert changed.view(first.policy_setup.exit_at-MS)!=dated.view(first.policy_setup.exit_at-MS)
 
 
-def test_calendar_prefix_row_hash_is_part_of_decision(dated):
+def test_calendar_prefix_row_hash_is_part_of_decision(synthetic_calendar_request):
+    dated = synthetic_calendar_request
     p=make_calendar(dated);cutoff=p.decisions[0][0].cutoff
     series=[tuple(replace(b,row_hash='e'*64) if b.opened_at==cutoff//HOUR*HOUR-HOUR else b
         for b in dated.rows[name].values()) for name in NAMES]
@@ -113,8 +136,8 @@ def test_dated_units_and_clocks_not_silently_coerced(change):
 
 
 @pytest.mark.parametrize('family',['calendar','shared'])
-def test_undeclared_recipe_changes_fail_before_execution(dated,spot,family):
-    market=dated if family=='calendar' else spot
+def test_undeclared_recipe_changes_fail_before_execution(synthetic_calendar_request, family):
+    market = synthetic_calendar_request if family == 'calendar' else synthetic_spot()
     p=(make_calendar if family=='calendar' else make_shared)(market)
     with pytest.raises(ValueError,match='override'):
         inspect(market,replace(p,request=replace(p.request,as_of=p.request.as_of+1)))
@@ -122,7 +145,8 @@ def test_undeclared_recipe_changes_fail_before_execution(dated,spot,family):
         (make_calendar if family=='calendar' else make_shared)(market,'unregistered')
 
 
-def test_shared_future_rows_not_used_for_prefix_policy(spot):
+def test_shared_future_rows_not_used_for_prefix_policy():
+    spot = synthetic_spot()
     first=make_shared(spot);cutoff=START+MS
     changed=SpotMarket(tuple((name,tuple(replace(b,closing=str(Decimal(b.closing)+1),row_hash='d'*64)
         if b.opened_at>=START else b for b in rows.values())) for name,rows in spot.rows.items()),spot.pins)
