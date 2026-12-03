@@ -80951,3 +80951,29 @@ bất biến, thiếu bar và từ chối close tại expiry. Fixture tổng
 hợp không cấp quyền cho dữ liệu/clock thị trường. Chín ca còn
 lại của file giữ hai bộ Deribit/Binance đã ghim. Cleanup lượt
 cuối thu 20.480 byte và 5 inode.
+
+###### Gate E B8 · Lượt hội tụ tiếp theo trên 868ff3e
+
+Đã fast-forward đúng ref hội tụ từ `0e71b81` đến
+`868ff3e28426ccadebaf4b559fa5861ee6ff60c6`, tree
+`27cfb7c1388b52af836989494ab42e966964111d`. Hai workflow giữ
+roster, matrix 3.11–3.13 và điều kiện artifact. GitHub đã
+xác minh checkout ở cả sáu job trong snapshot đầu. Lượt này
+đối chiếu các sửa sau pin khởi chạy và vẫn phải đạt đủ
+hai workflow trên cùng pin mới được vào E4.
+[Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47131729114) ·
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47131737632)
+
+Đã ghim 30 tham chiếu selector thuộc 14 file test của
+ứng viên cho Step 58 vào `ri-e5-candidate-selectors.json`.
+Khi log rút gọn chưa chứng minh được trạng thái theo từng
+ca, dùng JUnit bổ sung trên artifact đúng pin. Hàng 01 cần
+đủ V11-01 ở hai chế độ readback. Hàng 12 và 29 cần hai run,
+biên nhận artifact và điều kiện bổ sung theo B8. Các mục
+CI và quyết định phát hành vẫn mở.
+
+Reactive terminal score source đạt **14/14**. Phép kiểm
+nhận cách Rustfmt trình bày lời gọi, kiểm đúng năm đối số
+và thứ tự interrupt → completion → finalize. Kiểm khoảng
+hủy dùng cú pháp Clippy đang có. Lượt này chỉ đọc source,
+giữ JUnit và thu 20.480 byte cùng 5 inode.

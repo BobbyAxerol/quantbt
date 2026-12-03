@@ -1,6 +1,7 @@
 """Cold contract/placement checks, not native execution or linked FFI proof."""
 import ast
 from pathlib import Path
+import re
 from types import SimpleNamespace
 
 import numpy as np
@@ -70,7 +71,7 @@ def test_completion_records_actual_reducer_calls_not_inferred_work_or_execution(
 
 def test_cancellation_is_bounded_and_checked_again_before_finalization():
     text = HELPER.read_text()
-    assert "(bar - next_bar) % REACTIVE_CANCEL_CHECK_INTERVAL_BARS == 0" in text
+    assert "if (bar - next_bar).is_multiple_of(REACTIVE_CANCEL_CHECK_INTERVAL_BARS)" in text
     assert text.count("self.check_interrupt(output)?") == 2
     assert text.index("self.check_interrupt(output)?") < text.index("reducer.observe(")
     assert text.rindex("self.check_interrupt(output)?") > text.index("observation.map_err")
@@ -91,9 +92,15 @@ def test_detached_gil_policy_is_preserved_for_metric_completion():
 def test_successful_scalar_routes_complete_calendar_before_finishing(method, next_method):
     text = NATIVE.read_text()
     block = text[text.index("    fn " + method + "("):text.index("    fn " + next_method + "(")]
-    assert block.count("self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;") == 1
-    assert block.index("self.check_interrupt(&mut output)?;") < block.index("self.complete_terminal_score_calendar(")
-    assert block.index("self.complete_terminal_score_calendar(") < block.index("self.finish_run_output(&mut output);")
+    calls = list(re.finditer(
+        r"self\.complete_terminal_score_calendar\(\s*py,\s*release_between_callbacks,"
+        r"\s*&mut output,\s*start_bar,\s*end_bar,?\s*\)\?;",
+        block,
+    ))
+    assert block.count("self.complete_terminal_score_calendar(") == 1
+    call, = calls
+    assert block.index("self.check_interrupt(&mut output)?;") < call.start()
+    assert call.end() < block.index("self.finish_run_output(&mut output);")
 
 
 def test_failed_batch_candidate_prefixes_are_not_completed():
