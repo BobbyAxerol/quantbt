@@ -80945,3 +80945,9 @@ Guard hiện hành vẫn từ chối dùng chứng minh đó sau khi
 metadata chuyển owner. Giữ kiểm FX copy, ba trạng thái NAV
 và `HELD`. Inventory và schema witness gốc giữ cổng riêng.
 Cleanup thu 61.440 byte và 12 inode.
+
+Stage 3 calendar đạt **7/7** selector kiểm unit, clock, tính
+bất biến, thiếu bar và từ chối close tại expiry. Fixture tổng
+hợp không cấp quyền cho dữ liệu/clock thị trường. Chín ca còn
+lại của file giữ hai bộ Deribit/Binance đã ghim. Cleanup lượt
+cuối thu 20.480 byte và 5 inode.

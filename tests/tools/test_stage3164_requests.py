@@ -21,6 +21,19 @@ def dated():return load_calendar(q.ROOT)
 def spot():return load_market(q.ROOT)
 
 
+@pytest.fixture(scope="module")
+def synthetic_calendar():
+    definitions = (
+        DatedDefinition(NAMES[0], listed_at=HOUR, expires_at=4 * HOUR),
+        DatedDefinition(NAMES[1], listed_at=HOUR, expires_at=6 * HOUR),
+    )
+    series = tuple(
+        (Bar(opened_at=HOUR, opening="100", closing=closing, source_row=0, row_hash=row_hash),)
+        for closing, row_hash in (("101", "1" * 64), ("102", "2" * 64))
+    )
+    return CalendarMarket(definitions, series)
+
+
 @pytest.mark.parametrize('scenario',['base','adverse'])
 def test_calendar_typed_actual_definitions_preexpiry_explicit_risk(dated,scenario):
     p=make_calendar(dated,scenario);out=inspect(dated,p)
@@ -73,23 +86,30 @@ def test_calendar_prefix_row_hash_is_part_of_decision(dated):
     assert changed.view(cutoff)!=dated.view(cutoff)
 
 
-def test_calendar_views_and_market_are_immutable(dated):
-    p=make_calendar(dated);view=p.decisions[0][0]
-    with pytest.raises(FrozenInstanceError):view.cutoff+=1
-    with pytest.raises(TypeError):view.rows[0][1]=0
-    with pytest.raises(TypeError):dated.rows[NAMES[0]][0]=None
+def test_calendar_views_and_market_are_immutable(synthetic_calendar):
+    view, _ = synthetic_calendar.view(2 * HOUR + MS)
+    with pytest.raises(FrozenInstanceError):
+        view.cutoff += 1
+    with pytest.raises(TypeError):
+        view.rows[0][1] = 0
+    with pytest.raises(TypeError):
+        synthetic_calendar.rows[NAMES[0]][HOUR] = None
 
 
-def test_calendar_missing_exact_row_not_backfilled(dated):
-    first=next(iter(dated.rows[NAMES[0]]))
-    with pytest.raises(ValueError,match='missing'):dated.bar(NAMES[0],first-1)
-    with pytest.raises(ValueError):dated.view(dated.definitions[0].expires_at+MS)
+def test_calendar_missing_exact_row_not_backfilled(synthetic_calendar):
+    assert synthetic_calendar.bar(NAMES[0], HOUR).closing == "101"
+    with pytest.raises(ValueError, match="missing"):
+        synthetic_calendar.bar(NAMES[0], 2 * HOUR)
+    with pytest.raises(ValueError, match="expiry"):
+        synthetic_calendar.view(synthetic_calendar.definitions[0].expires_at + MS)
 
 
 @pytest.mark.parametrize('change',[{'quantity':'1'},{'multiplier':'10'},{'name':'ETHUSDT'},
     {'expires_at':True},{'listed_at':-1}])
-def test_dated_units_and_clocks_not_silently_coerced(dated,change):
-    with pytest.raises(ValueError):replace(dated.definitions[0],**change)
+def test_dated_units_and_clocks_not_silently_coerced(change):
+    definition = DatedDefinition(NAMES[0], listed_at=HOUR, expires_at=2 * HOUR)
+    with pytest.raises(ValueError, match="exact linear ETH/USDC dated definition required"):
+        replace(definition, **change)
 
 
 @pytest.mark.parametrize('family',['calendar','shared'])
