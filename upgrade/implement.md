@@ -81180,3 +81180,9 @@ Cleanup thu 47.079.424 byte và 921 inode. Receipt
 Step 58 #29 còn đối chiếu manifest sáu job và các receipt
 pilot theo phạm vi áp dụng trước khi chốt phần kỹ thuật.
 [Hồ sơ A207](../docs/upgrades/convergence-a207-pre-ci-correctness-review.json)
+
+Đã đối chiếu lại hash và ghép kết quả local theo từng hàng
+vào `gate-e-31f4d46/ri-e5-candidate-local-evidence-index.json`,
+SHA-256 `efd644bb8625f0cc12189c3f48d0a4659edb7cf191ed91a4bef710b9c228c5d0`.
+52 ca installed, probe A207 và artifact Native có receipt
+riêng. E4/E5 chờ kết quả Core và bước kiểm artifact cùng pin.
