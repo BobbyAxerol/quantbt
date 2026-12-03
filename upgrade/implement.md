@@ -80785,3 +80785,27 @@ thiếu `sys.monitoring`, giữ ca kiểm refusal khởi chạy
 worker, còn các ca callback chạy trên phiên bản có API.
 Lượt CPython 3.12 đạt **26/26**. Giữ probe/JUnit theo hash,
 cleanup thu 122.880 byte và 30 inode. CPython 3.11 chờ CI.
+
+**Tạm dừng lượt local vì sàn đĩa.** Phase 77.2 ghi 15 PASS
+và một FAIL ở so sánh hai lượt Rust khác số worker. Đã tách
+phép so sánh Rust–Rust để kiểm toàn bộ báo cáo của cả hai
+lượt. Nhóm imported authority ghi 6 PASS và 4 FAIL. Đã sửa
+fixture ở hai cặp ca để kiểm riêng clock dispatch, authority
+vốn mở đầu và việc không xuất metric khi thiếu clock funding
+gốc. Cả hai sửa đổi chờ lượt kiểm lại.
+
+Các ca C05/QMS02 tiếp tục kiểm số liệu và quỹ đạo đã ghim,
+bổ sung kỳ vọng hợp đồng hiện hành. Helper dùng chung kiểm
+pin B8 và từ chối dùng chứng chỉ cũ cho nguồn hiện tại. Đã
+đối chiếu tĩnh 21 ca gọi helper. Còn 20 ca gọi trực tiếp
+kiểm định lịch sử cần giữ riêng chứng cứ của từng mốc.
+
+Lượt kiểm imported chưa khởi chạy. Biên nhận
+`disk-floor-and-phase77-first-cleanup.json` ghi rà 189 PID,
+dọn tám thư mục rỗng, thu 32.768 byte và 8 inode. Đã kiểm
+lại SHA-256 của log, JUnit và biên nhận Native. Đĩa còn
+4.987.912.192 byte. Để chạy lượt 128 MiB và giữ sàn 5 GiB
+cần thêm ít nhất 515.014.656 byte theo số đo đó. A043 vẫn
+là Cargo target dùng lại. Các site và gói offline đã ghim
+được giữ theo runbook. Core GitHub tiếp tục trong lúc chờ.
+[Core B8](https://github.com/BobbyAxerol/quantbt/actions/runs/47112948357)
