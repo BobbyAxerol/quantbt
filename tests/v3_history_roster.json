@@ -66,7 +66,7 @@
       "nodes": [
         "test_quarterly_roll_flatten_prices_and_each_one_way_fee[event_lifecycle_v3_next_open]"
       ],
-      "sha256": "158696a78d36064674087f2b0d8d5259a1008dcb872ff593bd6c7cd02f097f6b"
+      "sha256": "a625512b2e8b4aa3c2372c4f294f38f0491b1fc129ab82b463bc04e37b46806d"
     },
     "tests/meta_selection/test_execution_trial_output.py": {
       "group": "reactive_and_wfo",

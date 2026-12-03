@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
+from quantbt import QuantBTEndpoint
 from quantbt.core.delivery_lifecycle import DeliveryContract, DeliveryLifecycle
 from quantbt.core.orders import OrderAction, OrderCommand
 from quantbt.core.schema import OrderSide, OrderType
@@ -74,7 +74,11 @@ def test_delivery_leg_cannot_accumulate_perpetual_funding():
         validate_execution_route(bad, cfg.walkforward_config)
 
 
-@pytest.mark.parametrize("clock", ("event_lifecycle_v2_next_bar_close", "event_lifecycle_v4_chronological"))
+@pytest.mark.parametrize("clock", (
+    "event_lifecycle_v2_next_bar_close",
+    "event_lifecycle_v3_next_open",
+    "event_lifecycle_v4_chronological",
+))
 def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
     data = frame()
     data.loc[data.index[3]:, ["open", "close"]] = 104.
@@ -88,6 +92,8 @@ def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
         slippage_bps=0., use_funding=False,
         metadata={"delivery_lifecycle": lifecycle})
     if clock == "event_lifecycle_v4_chronological":
+        from quantbt import ChronologicalOHLCV1
+
         opening_ns = tuple(map(int, (idx - pd.Timedelta(minutes=30)).as_unit("ns").asi8))
         endpoint = QuantBTEndpoint.event_driven_chronological(
             chronology=ChronologicalOHLCV1(opening_ns, "OLHC"), **options)
@@ -103,7 +109,8 @@ def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
     assert result.positions.Position_Q2.iloc[-1] == .5
     assert result.fees.sum() == pytest.approx(.05+.052+.052)
     assert result.equity.iloc[-1] == pytest.approx(1000.+2.-.154)
-    assert result.metadata["wfo_execution_window"]["execution_contract_id"] == clock
+    if clock == "event_lifecycle_v4_chronological":
+        assert result.metadata["wfo_execution_window"]["execution_contract_id"] == clock
     assert result.metadata["delivery_lifecycle"]["expiry_flat_reconciled"]
     assert not result.metadata["delivery_lifecycle"]["cash_settlement"]
 

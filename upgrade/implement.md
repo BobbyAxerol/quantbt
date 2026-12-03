@@ -81011,3 +81011,19 @@ khớp tám blob nguồn với `9015f88`, rà 178 PID và xác minh
 lại 55 file giữ sau cleanup. Giữ cả hai file tạm compiler
 0 byte trong archive, cùng biên nhận lượt rà đầu dừng trước
 khi sửa. Thu thêm 8.650.752 byte và 1.262 inode.
+
+Native `47131737632` terminal FAIL cả ba matrix ở
+`Current Native Event suite`. Cả ba qua Rust, packaging,
+clean install, parity và P0 trước khi cổng roster từ chối
+hash file delivery thay đổi. Zip log SHA-256
+`124f0acf59fe43f68d793e0a9ad46b5942ee8d9294e4f2bea6666dad975558e4`.
+
+Đã khôi phục đúng biến thể quarterly roll V3 cho lane lịch
+sử và giữ cả biến thể V4 hiện hành. Roster vẫn có đúng 704
+ID, chỉ cập nhật hash của file đã rà. Plugin CI thực chạy
+**58/58** ca hiện hành, định tuyến đúng một ca V3 sang lịch
+sử. Lượt collect riêng xác nhận ID V3 còn được thu thập.
+Giữ log từ chối gốc, JUnit và biên nhận kiểm hash. Cleanup
+thu 20.480 byte và 5 inode. Dispatch tiếp theo phải dùng cả
+hai workflow trên cùng pin có sửa roster.
+[Native của 868ff3e](https://github.com/BobbyAxerol/quantbt/actions/runs/47131737632)
