@@ -1,17 +1,17 @@
 """Foundation wiring/default guards, not Rust execution or financial proof."""
 
 import ast
-import hashlib
-import json
 from pathlib import Path
 import re
-import tarfile
 
 import pytest
 
+from .financial_audit_source_inputs import (
+    FOUNDATION_SOURCE, committed_source, fixture_bytes, preimage, verified_preimages,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
-LANE = ROOT / ".maturin/q121-16-7/attempt-001/financial-audit-foundation-01"
 ENGINE = ROOT / "rust/crates/quantbt-engine/src/account/native_currency"
 FFI = ROOT / "rust/native_event/src/order_output"
 
@@ -20,19 +20,8 @@ def text(path):
     return path.read_text(encoding="utf-8")
 
 
-def original(name):
-    with tarfile.open(LANE / "pre-edit.tar.gz") as archive:
-        return archive.extractfile(name).read().decode("utf-8")
-
-
 def test_original_source_document_images_are_exact_and_not_native_results():
-    expected = json.loads((LANE / "pre-edit.json").read_bytes())
-    with tarfile.open(LANE / "pre-edit.tar.gz") as archive:
-        members = archive.getmembers()
-        assert len(members) == 7 and all(member.isfile() for member in members)
-        assert {member.name for member in members} == set(expected)
-        for member in members:
-            assert hashlib.sha256(archive.extractfile(member).read()).hexdigest() == expected[member.name]
+    assert len(verified_preimages("foundation")) == 7
 
 
 def test_explicit_snapshot_module_is_owned_by_existing_native_currency_account():
@@ -61,22 +50,28 @@ def test_snapshot_capture_is_confined_to_explicit_owner_and_test_only_fixtures()
         assert (f'#[cfg(test)]\n#[path = "{Path(name).name}"]\nmod {module};'
                 in text(ROOT / parent))
     fixture = "rust/native_event/src/financial_audit_account_test_fixture.rs"
-    for parent, module in (("financial_audit_account_tests.rs", "fixtures"),
-                           ("financial_audit_tests.rs", "fixture")):
-        assert (f'#[path = "{Path(fixture).name}"]\nmod {module};'
-                in text(ROOT / "rust/native_event/src" / parent))
-    allowed = {owner, fixture, *test_modules}
+    assert '#[cfg(test)]\nmod financial_audit_account_test_fixture;' in text(ROOT / "rust/native_event/src/lib.rs")
+    assert 'use crate::financial_audit_account_test_fixture::*;' in text(ROOT / "rust/native_event/src/financial_audit_account_tests.rs")
+    assert 'financial_audit_account_test_fixture as fixture' in text(ROOT / "rust/native_event/src/financial_audit_tests.rs")
+    revised = "rust/crates/quantbt-engine/src/account/native_currency/revised_audit.rs"
+    checkpoint = "rust/crates/quantbt-engine/src/account/native_currency/transaction/checkpoint.rs"
+    production = {owner: 1, revised: 1, checkpoint: 1}
+    allowed = {fixture, *test_modules, *production,
+               "rust/crates/quantbt-engine/tests/modeled_settlement_reprice/mod.rs",
+               "rust/crates/quantbt-engine/tests/pending_claim_revision/mod.rs"}
     calls = {}
     for path in (ROOT / "rust").rglob("*.rs"):
         count = len(re.findall(r"(?:\.|::)\s*capture_audit_snapshot\s*\(", text(path)))
         if count:
             calls[str(path.relative_to(ROOT))] = count
     assert set(calls) <= allowed, "unexpected account capture owner: " + str(set(calls) - allowed)
-    assert calls.get(owner) == 1
+    assert {name: calls.get(name) for name in production} == production
     source = text(ROOT / owner)
     assert "impl FinancialAuditPlanV1" in source
     assert re.search(r"\baccount\.capture_audit_snapshot\(self\.as_of,self\.budget,?\)",
                      re.sub(r"\s+", "", source))
+    assert "pub fn capture_revised_audit_snapshot_v1(" in text(ROOT / revised)
+    assert "pub(crate) fn validate_durable_checkpoint(&self)" in text(ROOT / checkpoint)
 
 
 def test_default_financial_adapt_omits_audit_and_public_accessors_are_methods():
@@ -99,25 +94,24 @@ def test_default_financial_adapt_omits_audit_and_public_accessors_are_methods():
 def test_public_capture_requires_opt_in_and_feedback_requires_a_terminal_owner():
     request = text(ROOT / "rust/native_event/src/financial_audit_request.rs")
     assert "if!request_v2(request)?{returnOk(None);}" in re.sub(r"\s+", "", request)
-    replay = text(ROOT / "rust/native_event/src/financial_replay.rs")
-    assert "let audit = crate::financial_audit_request::lower(request)?;" in replay
-    assert re.search(
-        r"if let Some\(plan\) = audit \{\s*"
-        r"run_financial_carry_with_final_observer_v1\(request, bundle, observations, "
-        r"\|session\| plan\.observe_session\(session\)\)\s*} else \{\s*"
-        r"\(run_budgeted_financial_carry_v1\(request, bundle, observations\), None\)",
-        replay,
-    )
-    assert "let captured = audit.and_then(|plan| match &executed {" in replay
-    feedback = text(ROOT / "rust/native_event/src/feedback_financial.rs")
-    assert "if !self.done && !self.failed { return None; }" in feedback
-    assert ("self.audit.map(|plan| (plan, self.audit_observation.get_or_init(|| "
-            "plan.observe_session(&self.session)).clone()))" in feedback)
+    replay = re.sub(r"\s+", "", text(ROOT / "rust/native_event/src/financial_replay.rs"))
+    assert "letmutaudit=crate::financial_audit_request::lower(request)?;" in replay
+    assert ("ifaudit.is_some()||recorded_order_risk{run_financial_carry_with_final_observer_v1("
+            "request,bundle,observations,|session|{"
+            "letcaptured=audit.map(|plan|plan.observe_session(session,false));" in replay)
+    assert "(run_budgeted_financial_carry_v1(request,bundle,observations),None,)" in replay
+    assert "letcaptured=audit.and_then(|plan|match&executed{" in replay
+    feedback = re.sub(r"\s+", "", text(ROOT / "rust/native_event/src/feedback_financial.rs"))
+    observation = feedback.split("fnaudit_observation(", 1)[1].split("fnstop_failed_callback(", 1)[0]
+    assert "if!self.done&&!self.failed{returnNone;}letrecorded_stream=" in observation
+    assert ("self.audit.map(|plan|{(plan,self.audit_observation"
+            ".get_or_init(||plan.observe_session(&self.session,recorded_stream)).clone(),)})" in observation)
 
 
 def test_default_package_adapt_initializes_no_membership_and_preserves_array_layout():
     name = "rust/native_event/src/order_output/packages.rs"
-    before, after = original(name), text(ROOT / name)
+    before = preimage("foundation", name).decode("utf-8")
+    after = committed_source(FOUNDATION_SOURCE, name).decode("utf-8")
     marker = "pub(super) fn adapt(rows: &[PackageExecutionOutputV1]) -> Self {"
     assert before.count(marker) == after.count(marker) == 1
     old = before.split(marker, 1)[1].split("\n}\n#[pymethods]", 1)[0]
@@ -126,7 +120,14 @@ def test_default_package_adapt_initializes_no_membership_and_preserves_array_lay
     new = new.replace("            audit_membership: None,\n", "", 1).rstrip()
     assert new == old.rstrip()
     layout = "fn array_schema(&self) -> Vec<ArraySchema> {"
-    assert before.split(layout, 1)[1].split("\n    #[getter]", 1)[0] == after.split(layout, 1)[1].split("\n    #[getter]", 1)[0]
+    live = text(ROOT / name)
+    assert live.count(marker) == 1
+    default_adapt, _ = live.split(marker, 1)[1].split("#[cfg(test)]\n    pub(super) fn adapt_with_audit_membership", 1)
+    assert default_adapt.count("audit_membership: None,") == 1
+    assert "PackageAuditMembershipV1::capture" not in default_adapt
+    old_layout = before.split(layout, 1)[1].split("\n    #[getter]", 1)[0]
+    for body in (after, live):
+        assert body.split(layout, 1)[1].split("\n    #[getter]", 1)[0] == old_layout
 
 
 def test_existing_execution_adapter_does_not_enable_membership_capture():
@@ -154,7 +155,8 @@ def test_authored_rust_witnesses_exist_but_this_source_test_does_not_execute_the
 
 
 def test_source_progress_destination_is_not_mutable_driver_state_during_fixtures():
-    tree = ast.parse((LANE / "entry.py").read_bytes())
+    source = fixture_bytes("foundation_entry.py.txt", "7bb1155773e35dc9ddc3f7a2772c65b1261b34804ec96ee69e7c042ff1f10258")
+    tree = ast.parse(source)
     progress = next(node for node in ast.walk(tree) if isinstance(node, ast.ClassDef) and node.name == "Progress")
     assert not any(isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
         and node.value.id == "D" and node.attr == "L" for node in ast.walk(progress))
