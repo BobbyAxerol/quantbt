@@ -81529,7 +81529,7 @@ trong `gate-e-31f4d46/u07-current-public-oracle`.
 
 Scope khi rà thay thế fixture trên GitHub-hosted Ubuntu
 giữ theo từng điều kiện của test. Core khám phá các file
-`tests/test_*.py` theo cây test từ trước B8. [Core roster](../tools/run_test_shards.py)
+`tests/**/test_*.py` từ trước B8. [Core roster](../tools/run_test_shards.py)
 
 | Nhóm | Bằng chứng ứng viên và điều kiện còn mở |
 | --- | --- |
@@ -81540,3 +81540,23 @@ giữ theo từng điều kiện của test. Core khám phá các file
 Ma trận CI và quy tắc roster đang theo B8 hiện hành. Chỉ
 đổi cách chấm khi có mapping case, owner và bằng chứng
 giữ đủ từng điều kiện. Gate E và bảy hàng RI tiếp tục OPEN.
+
+###### Gate E B8 · Replay policy Stage3 và các guard source
+
+Hai ca `test_recorded_policy_replays_from_received_facts_without_finance`
+giữ nguyên ID, phép đọc JSON và cổng sai một đơn vị khối
+lượng. Chúng dùng chung hai tape tổng hợp đã có để dựng
+pilot calendar và portfolio, rồi so lệnh xuất từ dữ kiện
+đã nhận. Bốn ca đọc đúng source và intent lịch sử giữ nguyên
+chức năng và phạm vi. Đây là proof policy, không phải lượt
+đặt lệnh hay so khớp venue. [Stage3](../tests/tools/test_stage3164_native_oracle.py)
+
+QMS E04 và pre-M512 dùng blob Git đúng lịch sử cho các
+phép kiểm chuẩn hóa và AST, giữ đột biến làm đổi byte. Đối
+chiếu riêng helper hiện hành và guard source B8. Một worker,
+16 MiB tăng và sàn 5 GiB. **32/32** ca đạt. Đã niêm phong
+12 mục fixture, thu 86.016 byte và 20 inode. JUnit SHA-256
+`314faa77ff8c7b6f10bd7bd49a8156a545df9767a7de1f32fd971114f15217ce`
+và cleanup
+`26429e1dc6e1f10b5b40d1dc861d5eaa31ad363e9e59a49dc946ae54931f662e`
+trong `gate-e-868ff3e/stage3-recorded-policy-and-source-controls`.

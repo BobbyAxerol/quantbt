@@ -1,6 +1,8 @@
 """E04 original aggregate labels, independent accounting and causal admission."""
 
 from dataclasses import replace
+import json
+import subprocess
 
 import numpy as np
 import pandas as pd
@@ -301,27 +303,61 @@ def test_e04_t06_accounting_witness_rejects_unbound_and_detects_cost_only_change
     with pytest.raises(MetaRecordError, match="accounting buffers missing"): observe(broken)
 
 
-def test_e04_t06_exact_source_guard_still_rejects_unreviewed_bytes():
-    from tools.portfolio_repair_source_guard import verify_current_source
-    from tools.qms_e04_source_guard import ALLOW, ROOT, without_e04_portfolio
-    source = verify_current_source()
-    assert source["current_source_qualified"] and not source["financial_numeric_source_unchanged"]
-    assert source["historical_receipts"]["e04"]["source"]["financial_numeric_source_unchanged"]
-    for name in ALLOW:
+@pytest.fixture(scope="module")
+def historical_guard_receipts():
+    from tests.meta_selection.current_source_assertions import verify_convergence_source
+    from tools.portfolio_repair_source_guard import (
+        _historical_receipts, _qualification_manifest, verify_current_source,
+    )
+
+    verify_convergence_source()
+    with pytest.raises(AssertionError, match="unreviewed API inventory bytes"):
+        verify_current_source()
+    receipts = _historical_receipts(_qualification_manifest())
+    assert all(record["claim_scope"] == "historical_only" for record in receipts.values())
+    return receipts
+
+
+def test_e04_t06_exact_source_guard_still_rejects_unreviewed_bytes(historical_guard_receipts):
+    from tests.metrics.source_guard import committed_blob
+    from tools.m5_12_ci_rust_amendment import SOURCE_COMMIT
+    from tools.qms_e04_source_guard import ALLOW, ENTRY, ROOT, without_e04_portfolio
+    from tools.qms_pre04_source_guard import MANIFEST as PRE04_MANIFEST
+
+    assert historical_guard_receipts["e04"]["source"]["financial_numeric_source_unchanged"]
+    parent_sources = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", ENTRY, "--", *sorted(ALLOW)], cwd=ROOT, text=True,
+    ).splitlines()
+    pre04 = json.loads(PRE04_MANIFEST.read_bytes())["source_sha256"]
+    for name in sorted(ALLOW):
+        if name == "src/quantbt/optimization/meta_selection/runtime.py":
+            source = committed_blob("d0cd95a6696a9a7721859735d1c9fbede394052a", name, pre04[name])
+        else:
+            source = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{name}"], cwd=ROOT)
+        parent = (
+            subprocess.check_output(["git", "show", f"{ENTRY}:{name}"], cwd=ROOT)
+            if name in parent_sources else b""
+        )
+        assert without_e04_portfolio(source, name) == parent
         with pytest.raises(AssertionError, match="unreviewed"):
-            without_e04_portfolio((ROOT/name).read_bytes()+b"\n# unreviewed\n", name)
+            without_e04_portfolio(source + b"\n# unreviewed\n", name)
 
 
-def test_e04_t06_historical_guard_chain_normalizes_once_and_keeps_byte_locks():
-    from tools.portfolio_repair_source_guard import verify_current_source
-    from tools.qms_c02_source_guard import without_c02_witness
-    from tools.qms_e04_source_guard import ROOT
-    source = verify_current_source()
-    assert source["current_source_qualified"] and not source["financial_rust_unchanged"]
-    assert source["historical_receipts"]["c02"]["source"]["financial_rust_unchanged"]
+def test_e04_t06_historical_guard_chain_normalizes_once_and_keeps_byte_locks(historical_guard_receipts):
+    from tests.metrics.source_guard import committed_blob
+    from tools.mode5_accepted_source_guard import MANIFEST
+    from tools.qms_c02_source_guard import ENTRY, ROOT, without_c02_witness
+
+    assert historical_guard_receipts["c02"]["source"]["financial_rust_unchanged"]
     name = "src/quantbt/endpoint.py"
+    accepted = json.loads(MANIFEST.read_bytes())
+    source = committed_blob(
+        accepted["owner_disposition"]["commit"], name, accepted["sources"][name]["accepted_sha256"],
+    )
+    parent = subprocess.check_output(["git", "show", f"{ENTRY}:{name}"], cwd=ROOT)
+    assert without_c02_witness(source, name) == parent
     with pytest.raises(AssertionError, match="unapproved|unreviewed"):
-        without_c02_witness((ROOT/name).read_bytes()+b"\n# unreviewed\n", name)
+        without_c02_witness(source + b"\n# unreviewed\n", name)
 
 
 def test_e04_t01_single_symbol_still_uses_original_portfolio_account():

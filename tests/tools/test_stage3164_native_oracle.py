@@ -7,10 +7,14 @@ import numpy as np
 import pytest
 
 from tools.q121_runtime import stage3164_native_guard as guard
+from tools.q121_runtime.stage3164_calendar import make_calendar
 from tools.q121_runtime.stage3164_native_inputs import sources_and_pilot,RecordedPolicy,reconcile_policy
 from tools.q121_runtime.stage3164_native_packet import ARRAYS,FIELDS,write_packet,read_packet,read_extra
 from tools.q121_runtime.stage3164_packet import hand_result
+from tools.q121_runtime.stage3164_shared import make_shared
 from tools.q121_runtime.stage3164_native_oracle import require_behavior,audit
+from tests.tools.test_spot164_facts import market as synthetic_spot_market
+from tests.tools.test_stage3164_requests import synthetic_calendar_request
 
 
 @pytest.mark.parametrize('family',['calendar_spread','portfolio'])
@@ -28,8 +32,11 @@ def context(at,ident,*,near=0,far=0,eth=50_000_000,btc=0,reserved=0,ccy=3):
 
 
 @pytest.mark.parametrize('family',['calendar_spread','portfolio'])
-def test_recorded_policy_replays_from_received_facts_without_finance(family):
-    _,pilot,_=sources_and_pilot(family,'base');r=RecordedPolicy(pilot);s=pilot.policy_setup
+def test_recorded_policy_replays_from_received_facts_without_finance(family, synthetic_calendar_request):
+    pilot = (make_calendar(synthetic_calendar_request) if family == 'calendar_spread'
+             else make_shared(synthetic_spot_market()))
+    r = RecordedPolicy(pilot)
+    s = pilot.policy_setup
     r.on_order_event(context(s.entry_at-1,1,ccy=len(pilot.request.currencies)))
     r.on_order_event(context(s.entry_at,2))
     if family=='calendar_spread':
