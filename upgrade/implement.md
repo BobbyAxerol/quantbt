@@ -80727,3 +80727,27 @@ kết quả trước assertion, giữ giới hạn số lần gọi và refusal
 đổi đích. **45/45** ca local đạt. Niêm phong 189 file tổng
 hợp của lượt source/FX, kiểm lại digest rồi thu hồi
 3.022.848 byte và 206 inode.
+
+Mode 5 base observer giữ các phép đo lượt gọi và lineage khi
+tắt lưu clock. Khi bật, fixture trên đúng blob hội tụ kiểm
+clock được lưu theo trial ở search, theo selected replay ở
+selected audit và không ghi ở local probe. **33/33** ca
+source-only đạt, không phát sinh optimizer hay chạy tài khoản.
+Cleanup thu 12.288 byte và 3 inode, giữ hash/JUnit.
+
+Native Gate `47118309886` attempt 1 trên `0e71b81` đạt đủ
+ba job CPython. Đã kiểm artifact `15730530767`,
+`15731610251`, `15726129725` theo thứ tự 3.11–3.13, gồm
+checkout, SHA-256, wheel RECORD, parity và ELF. Receipt
+`custody-native.yml-47118309886-attempt1.json` SHA-256
+`76a2c8d102c43e382eacc987e8f3b108e3ae5b61c94c3333a8add4abebd5179b`.
+Core dùng để chẩn đoán vẫn ở pin `05f4128`. Hai workflow
+chung pin và chứng nhận RI vẫn chờ.
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47118309886)
+
+Đối chiếu custody lịch sử xác thực 222 ID Controller/Stage3
+theo JUnit exact, source và artifact cũ; giữ các verdict FAIL
+trong XML gốc. Ledger đối chiếu SHA-256
+`726cd963094efa6719320864b80c31e24cc366ef70db5e84685717267394552c`
+trong lane. Các ID này vẫn thuộc hồ sơ lịch sử và các phép
+kiểm Core ứng viên vẫn dùng roster đầy đủ.

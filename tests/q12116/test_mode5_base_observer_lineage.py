@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_SOURCE = "src/quantbt/mode5/runtime.py"
-BASE_SHA256 = "603187936ca9e91c119e66f095a792655f37684a39d5ec6c0de9f8cbda771fdf"
+BASE_SHA256 = "32ce8dd0165edf23379738747cbb044c7054fe0c5eb51ddf8a0c86ef9cad344b"
 LINEAGE_SOURCE = "src/quantbt/optimization/wfo_work_lineage.py"
 LINEAGE_SHA256 = "7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136"
 GENERATIONS = ((103, 101), (211,), (307, 303, 305))
@@ -96,7 +96,7 @@ class BoundaryFailure(RuntimeError):
 
 class ObserverHarness:
     def __init__(self, *, owner_mode="active", mutation=None, fail_at=None,
-                 bypass_generation_owner=False):
+                 bypass_generation_owner=False, retain_ri_reset_clock=False):
         self.events, self.imports = [], []
         self.preparations, self.outputs, self.slices, self.scores = [], [], [], []
         self.owner_mode, self.fail_at = owner_mode, fail_at
@@ -131,10 +131,13 @@ class ObserverHarness:
         namespace = dict(replace=replace, perf_counter=iter((10., 12.5)).__next__,
             __package__="quantbt.mode5",
             __builtins__={**vars(builtins), "__import__": self.source_import})
-        self.runtime = NS(engine=self.engine, calibration=NS(windows=self.windows),
-            data=self.data, index=self.index, evaluation_seconds=7.25)
+        metadata = {"ri_reset_clock": {"search": {}, "selected_replay": None}} if retain_ri_reset_clock else {}
+        self.runtime = NS(engine=self.engine,
+            calibration=NS(windows=self.windows, retain_ri_reset_clock=retain_ri_reset_clock),
+            data=self.data, index=self.index, evaluation_seconds=7.25, metadata=metadata)
         self.invoke = MethodType(compile_definition(path, node, namespace), self.runtime)
         self.observations = tuple(object() for _ in self.windows)
+        self.clocks = tuple(object() for _ in self.windows)
 
     def bind_reference(self):
         if self.owner_mode != "no_reference":
@@ -188,7 +191,10 @@ class ObserverHarness:
         self.scores.append((data, tuple(tasks), scope))
         if self.fail_at == "score":
             raise self.failure
-        return [dict(mode5_observation=observation) for observation in self.observations]
+        return [
+            dict(mode5_observation=observation, mode5_ri_reset_clock=clock)
+            for observation, clock in zip(self.observations, self.clocks, strict=True)
+        ]
 
 
 def assert_forwarding(harness, result, stage, trial_id):
@@ -235,10 +241,19 @@ def assert_forwarding(harness, result, stage, trial_id):
 
 @pytest.mark.parametrize("stage,trial_id", STAGES)
 @pytest.mark.parametrize("owner_mode", ["active", "no_owner"])
-def test_pinned_base_caller_forwards_window_lineage_and_declared_scope(stage, trial_id, owner_mode):
-    harness = ObserverHarness(owner_mode=owner_mode)
+@pytest.mark.parametrize("retain_ri_reset_clock", [False, True])
+def test_pinned_base_caller_forwards_window_lineage_and_declared_scope(
+        stage, trial_id, owner_mode, retain_ri_reset_clock):
+    harness = ObserverHarness(owner_mode=owner_mode, retain_ri_reset_clock=retain_ri_reset_clock)
     result = harness.invoke(harness.params, harness.folds, trial_id, stage=stage)
     assert_forwarding(harness, result, stage, trial_id)
+    if not retain_ri_reset_clock:
+        assert harness.runtime.metadata == {}
+        return
+    assert harness.runtime.metadata["ri_reset_clock"] == {
+        "search": {str(trial_id): list(harness.clocks)} if stage == "mode5.search" else {},
+        "selected_replay": list(harness.clocks) if stage == "mode5.selected_audit" else None,
+    }
 
 
 @pytest.mark.parametrize("owner_mode", ["no_capture", "no_reference", "foreign_capture"])
