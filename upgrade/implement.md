@@ -80977,3 +80977,17 @@ nhận cách Rustfmt trình bày lời gọi, kiểm đúng năm đối số
 và thứ tự interrupt → completion → finalize. Kiểm khoảng
 hủy dùng cú pháp Clippy đang có. Lượt này chỉ đọc source,
 giữ JUnit và thu 20.480 byte cùng 5 inode.
+
+Q121-16.1 source và evidence join đạt **22/22** selector.
+Inventory 47 hàng dựng từ hai manifest Git, khớp nguyên
+11.653 byte SHA-256
+`5144dbbf4e0743c199caafb95c81700607558b94a23e1755bd2f380a930c8051`.
+Phép kiểm ghim nguồn B8 và giữ chứng chỉ lịch sử ở phạm vi
+cũ. Ba ca còn lại cần đúng projection 310 hàng.
+
+Cleanup Q121-16.1 có biên nhận lỗi riêng vì các test ngoài
+phạm vi đang được sửa khi đối chiếu diff trên toàn worktree.
+Lượt xác minh sau kiểm lại đủ năm input đã ghim, 22 kết quả
+JUnit và 21 mục trong archive trước khi đóng cleanup theo
+phạm vi của lượt kiểm. Scratch đã hết. Lượt đầu dừng trước
+khi ghi chênh lệch byte nên không dùng số thu hồi của lượt đó.

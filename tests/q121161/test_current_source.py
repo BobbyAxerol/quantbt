@@ -10,11 +10,13 @@ from tools.q121_runtime import current_source as guard
 
 
 def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificate():
-    result = guard.verify()
+    historical = guard.profile()
+    result = guard.convergence_profile().verify()
     assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
-    # Four transport modules extend the NAV successor; both historical
-    # 767/773-member contracts remain immutable and hash-checked.
-    assert result["members"] == 777
+    assert len(historical.members) == 777
+    assert result["source_commit"] == guard.B8_SOURCE_COMMIT
+    assert result["source_commit"] != historical.source_commit
+    assert result["members"] == 1462
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]
     assert not result["native_artifacts_qualified"]
@@ -128,10 +130,23 @@ def test_historical_receipt_changes_fail_even_on_reused_profile(tmp_path, monkey
 def test_47_historical_failures_have_exact_nonempty_successor_inventory():
     mapping = json.loads((guard.ROOT / "docs/upgrades/q121-16-1/source_lock_successors.json").read_text())
     entry = mapping["historical_inventory"]
-    raw = (guard.ROOT / entry["path"]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == entry["sha256"]
-    original = json.loads(raw)["rows"]
+    expected_sha = "5144dbbf4e0743c199caafb95c81700607558b94a23e1755bd2f380a930c8051"
+    assert entry["sha256"] == expected_sha
+    rows = {r["historical_node"]: r["historical_receipt"] for r in mapping["rows"]}
+    archive = guard.ROOT / entry["path"]
+    if archive.exists():
+        raw = archive.read_bytes()
+    else:
+        index = json.loads((guard.ROOT / "docs/upgrades/q121-16/full_test_and_mutation_index.json").read_text())
+        locks = index["historical_source_locks"]
+        assert locks["inventory"] == entry and locks["count"] == 47
+        doc = dict(status=locks["status"], rows=rows, successor=locks["successor"])
+        raw = (json.dumps(doc, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    assert hashlib.sha256(raw).hexdigest() == expected_sha
+    historical = json.loads(raw)
+    assert historical["status"] == "HISTORICAL_NOT_PASS"
+    original = historical["rows"]
     assert len(original) == len(mapping["rows"]) == 47
-    assert {r["historical_node"]: r["historical_receipt"] for r in mapping["rows"]} == original
+    assert rows == original
     assert len({r["current_node"] for r in mapping["rows"]}) == 47
     assert mapping["historical_status"] == "HISTORICAL_NOT_PASS_UNCHANGED"

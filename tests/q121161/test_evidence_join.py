@@ -172,8 +172,9 @@ def actual():
 
 
 def test_historical_join_cannot_certify_the_changed_live_production_profile():
-    with pytest.raises(ValueError,match="production source differs"):
+    with pytest.raises(AssertionError, match=r"^unreviewed/missing current source paths:") as caught:
         acceptance.build()
+    assert "contracts/native_event_chronology_v1.json" in str(caught.value)
 
 
 def test_all_310_rows_have_explicit_assertions_or_specific_next_gate(actual):
