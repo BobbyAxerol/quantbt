@@ -142,10 +142,7 @@ class ResultMetricAdapter:
         from ...core.results import BacktestResultV2
         from ...metrics.performance import _array_returns_for_stats
 
-        original_result = result
-        if isinstance(result, BacktestResultV2):
-            result = result.to_legacy()
-        if not isinstance(result, BacktestResult):
+        if not isinstance(result, (BacktestResult, BacktestResultV2)):
             raise MetaRecordError(
                 "META_METRIC_SUPPORT_MISSING: original financial result required"
             )
@@ -174,6 +171,13 @@ class ResultMetricAdapter:
             or not expected_index.is_unique
         ):
             raise MetaRecordError("invalid expected diagnostic index")
+        account_paths = []
+        if result.metadata.get("wfo_execution_window") is not None:
+            for name in ("fees", "funding", "margin"):
+                values = getattr(result, name, None)
+                if not isinstance(values, (pd.Series, pd.DataFrame)) or not values.index.equals(result.equity.index):
+                    raise MetaRecordError("META_DOMAIN_RESULT_UNBOUND: original execution costs/margin missing")
+                account_paths.append((name, values))
         start, end = utc(expected_index[0]), utc(expected_index[-1])
         if report is None:
             report = result.full_report(
@@ -228,18 +232,14 @@ class ResultMetricAdapter:
             witness.update(array.tobytes())
         if actual_config is not None and actual_config["mode"] == "portfolio":
             from .domains.portfolio_contract import update_account_witness
-            update_account_witness(witness, original_result)
+            update_account_witness(witness, result)
         if actual_config is not None and actual_config["mode"] in {"basket", "arbitrage"}:
             from .domains.package_contract import update_package_witness
-            update_package_witness(witness, original_result)
-        if result.metadata.get("wfo_execution_window") is not None:
-            for name in ("fees", "funding", "margin"):
-                values = getattr(original_result, name, None)
-                if not isinstance(values, (pd.Series, pd.DataFrame)) or not values.index.equals(result.equity.index):
-                    raise MetaRecordError("META_DOMAIN_RESULT_UNBOUND: original execution costs/margin missing")
-                array = np.ascontiguousarray(values.to_numpy(dtype=np.float64))
-                witness.update(digest({"execution_account_v1": name, "shape": array.shape}).encode())
-                witness.update(array.tobytes())
+            update_package_witness(witness, result)
+        for name, values in account_paths:
+            array = np.ascontiguousarray(values.to_numpy(dtype=np.float64))
+            witness.update(digest({"execution_account_v1": name, "shape": array.shape}).encode())
+            witness.update(array.tobytes())
         return MetricObservation(
             status,
             raw if np.isfinite(raw) else None,

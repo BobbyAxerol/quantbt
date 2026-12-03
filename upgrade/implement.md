@@ -80622,3 +80622,13 @@ Core báo 14 liên kết chưa portable trong unified plan. Đã
 trỏ chúng về các file tracked trong cùng checkout sau khi đối
 chiếu từng đích với bản ở worktree owner theo byte. Kiểm target
 và anchor trên unified plan, gói B8 và gói next act đều đạt.
+
+Hai sửa runtime Core giữ hợp đồng hiện hành. Observer WFO giữ
+kết quả có phí/funding thay vì chuyển trước sang biểu diễn legacy,
+và kiểm đủ ba path costs/margin trước khi đọc report. Guard BAR
+chỉ đọc profile của liquidity bundle đã nhận dạng để input sai
+kiểu về đúng lỗi của owner. Hồi quy hẹp đạt **32/32** trên
+source hiện tại và ELF A206, gồm quarterly WFO, ba ca thiếu
+path và hai ca BAR refusal. Bộ window rộng hơn giữ exit 124
+trước JUnit, chưa nhận PASS. Log/inputs/JUnit và biên nhận
+cleanup của lượt focused nằm trong lane `gate-e-05f4128`.
