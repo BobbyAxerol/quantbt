@@ -82077,3 +82077,37 @@ Ghép 23 ca Joint và tám ca đọc archive U07 đã kiểm thành
 Còn 230 ID phải nối proof hoặc tái hiện. Q121 giữ bằng
 chứng gốc và RI-12 kiểm cổng kết hợp trước khi chốt bảy
 hàng Step 58. Kết quả hiện tại chưa phải verdict Gate E.
+
+###### Gate E B8 · Đối chiếu 210 biên nhận local và chạy lại projection
+
+Đã xác minh **210/261** ca local trên roster của
+`4a86ba3`. Chỉ mục `gate-e-4a86ba3/core-archive-local-revalidated.json`
+SHA-256
+`9bb88ebe1061567c0e67cc141c17969418d2f1439d01e81fc74c9878aaaaf4b6`
+đối chiếu chính xác node, source Git, JUnit và custody
+từng ca. Trong số này có 31 ca đã ghép, 118 Controller,
+36 Stage3/U04–U07, 22 ca Q121 khác và ba ca projection.
+Mỗi proof có nguồn, log và các lần lỗi lịch sử riêng.
+
+Lượt U07/projection đầu có ba PASS U07 và ba lỗi setup
+projection do pytest lấy module từ locator khác. Giữ
+nguyên exit 1 và JUnit có các lỗi đó. Lượt kiểm interpreter
+kế tiếp cũng giữ log thiếu pytest. Lượt projection cuối
+dùng môi trường đang giữ, CPython 3.12.13, trỏ fixture đã
+collect vào đúng custody và xác minh hash của bản
+projection gốc trước và sau lượt chạy. **3/3** PASS,
+kiểm 310 hàng, không gọi native và không chạy tài chính.
+Mỗi lượt có một worker, 90 giây, 1 GiB và 16 MiB, giữ
+5 GiB/10.000 inode. Cleanup lượt đầu thu 4.096 byte và một
+inode, hai lượt sau không có scratch cần thu. Receipt
+cleanup của lượt đạt mang SHA-256
+`6c35bccb0053110a96c496888658033beb5cde5227a3896f2523643ea909e14b`.
+
+Q121 còn 51 ID cần lượt kiểm phù hợp với nguồn đã ghim.
+Controller có 23 ca cần biên nhận CPython 3.12.13 trong
+chính tiến trình pytest. Stage3/U04–U07 còn tám ca phải
+ghép source, packet hoặc wheel đã đăng ký. Q121 còn 20
+ca gồm P-EXEC, Packet A và liquidity. Giữ source lịch sử
+đúng từng nhóm và ghi owner, input hash, verdict và cleanup
+riêng. RI-12 giữ E4/E5 mở đến khi cổng local và sáu job
+hosted cùng đạt trên pin.
