@@ -80809,3 +80809,22 @@ cần thêm ít nhất 515.014.656 byte theo số đo đó. A043 vẫn
 là Cargo target dùng lại. Các site và gói offline đã ghim
 được giữ theo runbook. Core GitHub tiếp tục trong lúc chờ.
 [Core B8](https://github.com/BobbyAxerol/quantbt/actions/runs/47112948357)
+
+**Đã khôi phục ngân sách local.** Theo quyền cleanup Bobby cấp
+ngày 2026-12-03, gỡ hai checkout tạm sạch OMA 50 và 52. Mỗi
+commit cùng toàn bộ reflog của checkout nằm trên cả hai ref
+hội tụ. Kiểm 39 hash file từ receipt cũ khớp blob Git và
+142 file giữ nguyên sau khi gỡ. Rà 185 PID. Thu 483.753.984
+byte và 19.551 inode thực đo. Giữ attempt 1 theo điều kiện
+custody và attempt 53 cho hồ sơ review. Receipt mới ghi
+lệnh tái tạo chính xác từng checkout và hash
+`0d080c52b20356c13b07b3487bf092c4156b507ec04fa46f87b41c540be675f8`.
+
+Lượt CPython 3.12 dùng ELF A206, một worker và ngân sách 64
+MiB, giữ sàn 5 GiB. Imported authority đạt **10/10**, Phase
+77.2 đạt **16/16**. Lượt giữ test clock, phí và vốn mở đầu
+cùng các đối chiếu kế toán hiện có. Giữ riêng JUnit các lần
+lỗi cũ. Lượt kiểm thành công chạy 63,02 giây, RSS tối đa
+293.336 KiB. Cleanup thu 20.480 byte và 5 inode. Cuối lượt
+xác minh lại input, ELF, source diff và JUnit. Hai nhóm
+được ghi là local hồi quy, Gate E giữ mở.
