@@ -81089,3 +81089,33 @@ kiểm fit/apply theo cửa sổ trưởng thành, tính nhân quả khi đổi
 OHLCV/funding về sau và đối chứng accounting độc lập. JUnit và
 log giữ ở `gate-e-868ff3e/pre02-intrabar-causal.*`, cleanup tăng
 20.480 byte và 5 inode.
+
+###### Gate E B8 · Thu hồi checkout thử RI và xác nhận FAIL cũ
+
+Theo quyền cleanup của Bobby, gỡ bốn checkout local dùng thử
+ghép RI /141, /142, /143 và /145 bằng `git worktree remove`
+thường. Cả bốn sạch, không có file ngoài Git, và đã qua kiểm
+189 tiến trình. Mọi commit trong reflog vẫn truy cập được từ
+nhánh tương ứng. Bốn SHA/tree và lệnh dựng lại đều có trong
+receipt. Kiểm SHA-256 trước và sau cho 582 file, gồm wheel, log,
+JUnit, receipt lịch sử và bản readback mới. Lượt rà đầu dừng
+ở đường dẫn `admission.json` của /142. Lượt sau tìm trong thư
+mục lưu chung của hồ sơ và khớp hash gốc trước khi gỡ.
+
+Filesystem tăng **997.969.920 byte** và **39.600 inode**,
+còn **6.621.573.120 byte** tại thời điểm đo. Biên nhận
+`gate-e-31f4d46/ri-staged-worktrees-cleanup.json`, SHA-256
+`a77fa8a983fe828e6d2d85dbfb34141a4095c8e2feb6b5bb36f6828716dbfda7`.
+Giữ nhánh Git, dữ liệu, môi trường offline, A043 và các
+worktree chính Q121, RI, OMA cùng nhánh hội tụ.
+[Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Đã lưu zip log Core `47131729114` trên `868ff3e` với SHA-256
+`710e101c40a96c3b5d9c7af40ed3532dca379c8edcf1f52b8732f139c8431426`.
+Ba job 3.11–3.13 đều ghi lỗi preflight hash roster V3 ở cùng
+file execution-domain accounting. Mỗi job có 209 lượt từ
+chối trước khi thực thi test. Đây là một nguyên nhân chung
+của lần CI cũ. Core `47134613920` trên `31f4d46` đã vào bước
+`Test` ở cả ba job, với bản sửa giữ đủ 704 ID lịch sử.
+[Core cũ](https://github.com/BobbyAxerol/quantbt/actions/runs/47131729114) ·
+[Core đang chạy](https://github.com/BobbyAxerol/quantbt/actions/runs/47134613920)
