@@ -1,0 +1,290 @@
+//! Independent risk observations and executable IOC depth on the modeled BAR agenda.
+
+use super::{
+    depth_fills::{DepthDebit, DepthFillPolicy},
+    modeled_path_suffix::Source,
+    scheduling::ModeledProtectionCommandPhase,
+};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, liquidity_v1::BookLevelV1},
+    session::causal_clock::ActorV1,
+};
+
+const RISK: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_ACTIVE_MAINTENANCE_SOURCE");
+const EXPOSURE: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_MAINTENANCE_PENDING_EXPOSURE");
+
+impl CarrySessionV1 {
+    pub(super) fn modeled_maintenance_enabled(&self) -> bool {
+        self.order_execution
+            .as_ref()
+            .and_then(|order| order.liquidity.as_ref())
+            .is_some_and(|book| book.spec().fidelity.has_modeled_maintenance())
+    }
+
+    pub(in crate::account::carry) fn defer_modeled_risk_input(&self, event: &CarryEventV1) -> bool {
+        self.modeled_maintenance_enabled()
+            && self
+                .modeled_path_suffix_bounds()
+                .is_some_and(|(open, end)| (open..end).contains(&event.available_at))
+            && matches!(
+                event.action,
+                CarryActionV1::MarkObservation { .. }
+                    | CarryActionV1::FxObservation { .. }
+                    | CarryActionV1::Order(
+                        OrderActionV1::MaintenanceCheck(_) | OrderActionV1::Opportunity(_)
+                    )
+            )
+    }
+
+    pub(super) fn modeled_risk_input(
+        &self,
+        source: &Source,
+        id: u64,
+    ) -> FinancialResult<&CarryEventV1> {
+        let row = self.economic.get(&id).ok_or(RISK)?;
+        if !self.defer_modeled_risk_input(row)
+            || !(source.open_at..source.close_at).contains(&row.available_at)
+            || !self
+                .clock
+                .registered_dispatch_v1(id)
+                .is_some_and(|(_, serial)| serial.is_some())
+        {
+            return Err(RISK);
+        }
+        Ok(row)
+    }
+
+    pub(super) fn execute_modeled_risk_observation(
+        &mut self,
+        source: &Source,
+        source_event: u64,
+    ) -> FinancialResult<()> {
+        let point = self.modeled_risk_input(source, source_event)?.clone();
+        if !matches!(
+            point.action,
+            CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. }
+        ) {
+            return Err(RISK);
+        }
+        // Install the independent price at this cursor, retaining its exact
+        // source clocks and validity. Older trades used the earlier frame.
+        self.process_staged(&point, None)
+    }
+
+    fn modeled_maintenance_terms(
+        &self,
+        source: &Source,
+        source_event: u64,
+    ) -> FinancialResult<(&CarryEventV1, &OrderMaintenanceCheckV1)> {
+        let event = self.modeled_risk_input(source, source_event)?;
+        let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority)) = &event.action else {
+            return Err(RISK);
+        };
+        Ok((event, authority))
+    }
+
+    pub(super) fn modeled_maintenance_quote(
+        &self,
+        source: &Source,
+        source_event: u64,
+    ) -> FinancialResult<Option<(&CarryEventV1, &OrderOpportunityV1)>> {
+        let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        let mut quote = None;
+        for cause in &mandate.causes {
+            let row = self.economic.get(cause).ok_or(RISK)?;
+            let CarryActionV1::Order(OrderActionV1::Opportunity(opportunity)) = &row.action else {
+                continue;
+            };
+            let row = self.modeled_risk_input(source, *cause)?;
+            if quote.is_some()
+                || opportunity.symbol != authority.symbol
+                || opportunity.role != OrderLiquidityRoleV1::Taker
+                || row.received_at > mandate.available_at
+                || mandate
+                    .available_at
+                    .checked_sub(row.economic_at)
+                    .is_none_or(|age| !(0..=opportunity.maximum_age_ns).contains(&age))
+            {
+                return Err(RISK);
+            }
+            quote = Some((row, opportunity));
+        }
+        Ok(quote)
+    }
+
+    pub(super) fn validate_modeled_maintenance_action(
+        &self,
+        source: &Source,
+        action: &ModeledBarProtectionActionV1,
+    ) -> FinancialResult<()> {
+        use ModeledBarProtectionActionV1::{MaintenanceMatch, MaintenanceOrder};
+        let source_event = match action {
+            MaintenanceOrder { source_event, .. } | MaintenanceMatch { source_event, .. } => {
+                *source_event
+            }
+            _ => return Err(RISK),
+        };
+        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        self.modeled_maintenance_quote(source, source_event)?;
+        match action {
+            MaintenanceOrder { command, .. }
+                if command.command_id == authority.command_id
+                    && matches!(&command.kind, OrderCommandKindV1::Place(place)
+                        if place.order_id == authority.order_id && place.task_id == authority.task_id
+                            && place.account == authority.account && place.symbol == authority.symbol
+                            && place.revision_id == 0 && place.reduce_only && !place.post_only
+                            && place.tif == OrderTimeInForceV1::Ioc
+                            && matches!(place.demand, OrderDemandV1::Lots(lots) if (1..=authority.maximum_lots).contains(&lots))
+                            && place.style == (OrderStyleV1::Limit { price_ticks: authority.limit_ticks })) =>
+            {
+                Ok(())
+            }
+            MaintenanceMatch { order_id, .. } if *order_id == authority.order_id => Ok(()),
+            _ => Err(RISK),
+        }
+    }
+
+    /// Cancel only the admitted orders of this campaign, at an actual breach.
+    /// An unrelated or pending order retains the existing maintenance refusal.
+    pub(super) fn stage_modeled_maintenance_point(
+        &mut self,
+        event: &CarryEventV1,
+        source: &Source,
+        source_event: u64,
+        phase: ModeledProtectionCommandPhase,
+    ) -> FinancialResult<bool> {
+        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        let authority = authority.clone();
+        if authority.symbol != phase.symbol {
+            return Err(RISK);
+        }
+        self.modeled_maintenance_quote(source, source_event)?;
+        // Earlier modeled touches are already posted on the sealed ledger at
+        // close. Only the mark/FX visited by this cursor are installed, and
+        // the finite contract requires the cited observations to cover close.
+        let Some(place) = self.modeled_maintenance_proposal(&authority, source.close_at)? else {
+            return Ok(false);
+        };
+        let orders = self.order_execution.as_ref().ok_or(RISK)?;
+        let (&policy_id, owner) = orders.algorithms.iter().next().ok_or(RISK)?;
+        if orders.commands.contains_key(&authority.command_id)
+            || orders.aliases.resolve(authority.order_id as i64).is_some()
+            || orders
+                .orders
+                .iter()
+                .any(|(_, row)| row.place.task_id == authority.task_id)
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        let mut cancellations = Vec::new();
+        for (_, order) in orders.orders.iter() {
+            if order.place.account == authority.account
+                && order.place.symbol == authority.symbol
+                && (order.lifecycle.lifecycle().is_working()
+                    || order.lifecycle.pending_action().is_some())
+            {
+                if !owner.owns_order(order.place.order_id) {
+                    return Err(EXPOSURE);
+                }
+                if !order.lifecycle.lifecycle().is_working()
+                    || order.lifecycle.pending_action().is_some()
+                {
+                    return Err(EXPOSURE);
+                }
+                cancellations.push((order.sequence, order.place.order_id));
+            }
+        }
+        cancellations.sort_unstable();
+        for (_, order_id) in cancellations {
+            self.terminate_order(event, order_id, "MODELED_BAR_MAINTENANCE_CANCEL")?;
+        }
+        self.reconcile_modeled_protection_reports(event)?;
+        self.order_execution
+            .as_mut()
+            .and_then(|orders| orders.algorithms.get_mut(&policy_id))
+            .ok_or(RISK)?
+            .stop_for_modeled_maintenance(event.available_at)?;
+
+        let command = OrderCommandV1 {
+            command_id: authority.command_id,
+            kind: OrderCommandKindV1::Place(place),
+        };
+        let orders = self.order_execution.as_ref().ok_or(RISK)?;
+        let prepared =
+            orders.prepare_submissions(std::slice::from_ref(&command), event.available_at)?;
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            event.event_id,
+            vec![
+                (
+                    phase.visit(ModeledBarProtectionActionV1::MaintenanceOrder {
+                        source_event,
+                        command,
+                    }),
+                    phase.times,
+                ),
+                (
+                    phase.visit(ModeledBarProtectionActionV1::MaintenanceMatch {
+                        source_event,
+                        order_id: authority.order_id,
+                    }),
+                    phase.times,
+                ),
+                (
+                    phase.visit(ModeledBarProtectionActionV1::Continue),
+                    phase.times,
+                ),
+            ],
+        )?;
+        self.order_execution
+            .as_mut()
+            .ok_or(RISK)?
+            .commit_submissions(prepared)?;
+        Ok(true)
+    }
+
+    pub(super) fn match_modeled_maintenance_point(
+        &mut self,
+        event: &CarryEventV1,
+        source: &Source,
+        source_event: u64,
+        order_id: u64,
+    ) -> FinancialResult<()> {
+        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        if authority.order_id != order_id {
+            return Err(RISK);
+        }
+        let (handle, order) = self.order_snapshot(order_id)?;
+        if !order.lifecycle.lifecycle().is_working() {
+            return Ok(());
+        }
+        let quote = self.modeled_maintenance_quote(source, source_event)?;
+        let level = quote.and_then(|(_, quote)| {
+            let price_eligible = if order.place.side == 1 {
+                quote.price_ticks <= authority.limit_ticks
+            } else {
+                quote.price_ticks >= authority.limit_ticks
+            };
+            (quote.side == order.place.side && price_eligible).then_some(BookLevelV1 {
+                side: -quote.side,
+                price_ticks: quote.price_ticks,
+                lots: quote.lots,
+            })
+        });
+        self.fill_depth_order_with_remainder(
+            event,
+            handle,
+            order,
+            level.as_slice(),
+            OrderLiquidityRoleV1::Taker,
+            DepthFillPolicy {
+                debit: DepthDebit::None,
+                cancel_remainder: None,
+            },
+        )?;
+        Ok(())
+    }
+}

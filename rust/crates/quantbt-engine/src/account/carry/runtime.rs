@@ -583,6 +583,9 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         delivery: OrderFeedbackDeliveryV1,
     ) -> FinancialResult<()> {
+        if self.defer_modeled_risk_input(event) {
+            return Ok(());
+        }
         if self.fx_invalidation_enabled
             && matches!(
                 event.action,
@@ -604,7 +607,7 @@ impl CarrySessionV1 {
         };
         self.process_staged(event, state)
     }
-    fn process_staged(
+    pub(in crate::account::carry) fn process_staged(
         &mut self,
         event: &CarryEventV1,
         mut state: Option<CarryStateV1>,

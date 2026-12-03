@@ -383,6 +383,14 @@ pub enum ModeledBarProtectionActionV1 {
         price_ticks: i64,
         birth: Option<u64>,
     },
+    MaintenanceOrder {
+        source_event: u64,
+        command: OrderCommandV1,
+    },
+    MaintenanceMatch {
+        source_event: u64,
+        order_id: u64,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -404,6 +412,12 @@ pub enum ModeledBarPathSuffixStepV1 {
         segment: u8,
         distance_ticks: u64,
         price_ticks: i64,
+    },
+    RiskObservation {
+        source_event: u64,
+    },
+    Maintenance {
+        source_event: u64,
     },
 }
 

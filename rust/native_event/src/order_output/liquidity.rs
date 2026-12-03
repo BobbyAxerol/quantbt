@@ -49,6 +49,9 @@ impl LiquidityExecutionCore {
                 LiquidityFidelityV1::ModeledBarPathLifecycleV1 { .. } => {
                     "modeled_bar_path_lifecycle_v1"
                 }
+                LiquidityFidelityV1::ModeledBarPathRiskV1 { .. } => {
+                    crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE
+                }
             },
             maximum_levels: output.spec.maximum_levels,
             maximum_age_ns: output.spec.maximum_age_ns,
@@ -59,6 +62,10 @@ impl LiquidityExecutionCore {
                     execution_end_at,
                 }
                 | LiquidityFidelityV1::ModeledBarPathLifecycleV1 {
+                    execution_open_at,
+                    execution_end_at,
+                }
+                | LiquidityFidelityV1::ModeledBarPathRiskV1 {
                     execution_open_at,
                     execution_end_at,
                 } => Some((execution_open_at, execution_end_at)),

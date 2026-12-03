@@ -10,6 +10,7 @@ use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, liquidity_v1::*},
 };
+use quantbt_domain::ids::InstrumentId;
 
 const SCOPE: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_SCOPE");
@@ -33,6 +34,17 @@ pub struct ModeledBarPathFillV1 {
     pub price_ticks: i64,
     pub modeled_arrival_at: Option<i64>,
     pub protection: Option<ModeledProtectionFillV1>,
+    pub maintenance: Option<ModeledMaintenanceFillV1>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledMaintenanceFillV1 {
+    pub mandate_event_id: u64,
+    pub quote_event_id: u64,
+    pub quote_source_id: u64,
+    pub quote_source_sequence: u64,
+    pub quote_available_at: i64,
+    pub quote_received_at: i64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -113,6 +125,8 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     };
     let suffix = fidelity.modeled_suffix_bounds();
     let lifecycle = fidelity.has_modeled_order_lifecycle();
+    let active_maintenance = fidelity.has_modeled_maintenance();
+    let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
     const MINUTE: i128 = 60_000_000_000;
     let mut suffix_closes = std::collections::BTreeSet::new();
     if let Some((open, end)) = suffix {
@@ -121,6 +135,13 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             return Err(SCOPE);
         }
     }
+    let instruments_allowed = if active_maintenance {
+        matches!(request.plan.instruments.as_slice(), [instrument]
+            if instrument.product == FinancialProductV1::Linear && instrument.accepts_price(1.0)
+                && !instrument.accepts_price(0.0))
+    } else {
+        request.plan.instruments.is_empty()
+    };
     if request.admission != FinancialAdmissionV1::ModelProposal
         || request.retention != FinancialRetentionV1::Audit
         || request.plan.accounts.len() != 1
@@ -130,9 +151,9 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             .currencies
             .iter()
             .any(|currency| currency.principal_limit != 0)
-        || !request.plan.instruments.is_empty()
-        || !request.operations.is_empty()
+        || !instruments_allowed
         || !request.opening.positions.is_empty()
+        || !request.operations.is_empty()
         || !request.opening.reservations.is_empty()
         || !request.opening.transfer_claims.is_empty()
         || request.opening.balances.values().any(|balance| {
@@ -169,7 +190,8 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 profile,
                 instruments,
                 risk: None,
-            }) if profile.feedback_latency_ns > 0
+            }) if !active_maintenance
+                && profile.feedback_latency_ns > 0
                 && matches!(
                     instruments.as_slice(),
                     [OrderInstrumentBindingV1 {
@@ -177,6 +199,40 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                         ..
                     }]
                 ) => {}
+            CarryActionV1::Order(OrderActionV1::Configure {
+                profile,
+                instruments,
+                risk: Some(risk),
+            }) if active_maintenance
+                && profile.feedback_latency_ns > 0
+                && profile.submit_latency_ns == 0
+                && matches!(
+                    instruments.as_slice(),
+                    [OrderInstrumentBindingV1 {
+                        kind: OrderInstrumentKindV1::Position {
+                            instrument: InstrumentId(0)
+                        },
+                        ..
+                    }]
+                )
+                && matches!(risk.profiles.as_slice(), [profile]
+                    if profile.account == request.plan.accounts[0]
+                        && matches!(profile.method, crate::account::risk::RiskMethodV1::Gross)) => {
+            }
+            CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
+                if active_maintenance => {}
+            CarryActionV1::MarkObservation {
+                instrument: InstrumentId(0),
+                ..
+            }
+            | CarryActionV1::FxObservation { .. }
+                if active_maintenance && in_execution(event.available_at) => {}
+            CarryActionV1::Order(OrderActionV1::Opportunity(quote))
+                if active_maintenance
+                    && in_execution(event.available_at)
+                    && quote.symbol == binding.symbol => {}
+            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
                 if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
@@ -367,7 +423,15 @@ impl CarrySessionV1 {
         }) {
             let report = &pending.report;
             let cause = self.economic.get(&pending.cause).ok_or_else(invalid)?;
-            let [source_id] = cause.causes.as_slice() else {
+            let source_owner = match &cause.action {
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    agenda,
+                    action: ModeledBarProtectionActionV1::MaintenanceMatch { .. },
+                    ..
+                }) => self.economic.get(agenda).ok_or_else(invalid)?,
+                _ => cause,
+            };
+            let [source_id] = source_owner.causes.as_slice() else {
                 return Err(invalid());
             };
             let source = self.economic.get(source_id).ok_or_else(invalid)?;
@@ -394,6 +458,7 @@ impl CarrySessionV1 {
                 .find(|row| row.id.0 == report.revision_id)
                 .ok_or_else(invalid)?;
             let mut protection = None;
+            let mut maintenance = None;
             let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
                 CarryActionV1::Order(
                     OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, step, .. }
@@ -425,8 +490,45 @@ impl CarrySessionV1 {
                         let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
                         (*segment, *distance_ticks, *price_ticks, at)
                     }
-                    ModeledBarPathSuffixStepV1::Admit { .. } => return Err(invalid()),
+                    _ => return Err(invalid()),
                 },
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    symbol,
+                    cursor,
+                    action:
+                        action @ ModeledBarProtectionActionV1::MaintenanceMatch {
+                            source_event,
+                            order_id,
+                        },
+                    ..
+                }) => {
+                    let bar_source = self.modeled_suffix_source(source_owner, *symbol)?;
+                    self.validate_modeled_maintenance_action(&bar_source, action)?;
+                    let (quote_event, quote) = self
+                        .modeled_maintenance_quote(&bar_source, *source_event)?
+                        .ok_or_else(invalid)?;
+                    if *order_id != report.order_id
+                        || quote.side != order.place.side
+                        || report.fill_delta_lots > quote.lots
+                        || report.revision_id != 0
+                    {
+                        return Err(invalid());
+                    }
+                    maintenance = Some(ModeledMaintenanceFillV1 {
+                        mandate_event_id: *source_event,
+                        quote_event_id: quote_event.event_id,
+                        quote_source_id: quote_event.source_id,
+                        quote_source_sequence: quote_event.source_sequence,
+                        quote_available_at: quote_event.available_at,
+                        quote_received_at: quote_event.received_at,
+                    });
+                    (
+                        cursor.segment,
+                        cursor.distance_ticks,
+                        quote.price_ticks,
+                        None,
+                    )
+                }
                 CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
                     action: ModeledBarProtectionActionV1::ChildTouch { .. },
                     ..
@@ -470,7 +572,12 @@ impl CarrySessionV1 {
                 || operation.causation_id != Some(cause.event_id)
                 || operation.correlation_id != report.order_id
                 || operation.economic_at != source.available_at
-                || !matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
+                || !(matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
+                    || self.modeled_maintenance_enabled()
+                        && matches!(
+                            operation.kind,
+                            FinancialOperationKindV1::PositionFill { .. }
+                        ))
                 || report.symbol != Some(bar.symbol)
                 || report.economic_at != source.available_at
                 || report.revision_id != revision.id.0
@@ -492,6 +599,7 @@ impl CarrySessionV1 {
                 price_ticks,
                 modeled_arrival_at,
                 protection,
+                maintenance,
             });
         }
         Ok(Some(rows))

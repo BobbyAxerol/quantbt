@@ -367,7 +367,8 @@ class OrderExecutionBundle:
     def __post_init__(self) -> None:
         from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
-        from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
+        from .liquidity_execution import (LiquidityExecutionBundle, ModeledBarPathRiskProfileV1,
+                                          SyntheticDepthStpBundleV1)
         from .order_recorded import (OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1,
                                      OrderExecutionRecordedReport)
         from .order_risk_observations import risk_observation_capability
@@ -412,7 +413,7 @@ class OrderExecutionBundle:
         if self.liquidity_bundle is not None:
             if not isinstance(self.liquidity_bundle, LiquidityExecutionBundle):
                 raise TypeError("liquidity_bundle must be a LiquidityExecutionBundle")
-            if self.opportunities:
+            if self.opportunities and type(self.liquidity_bundle.profile) is not ModeledBarPathRiskProfileV1:
                 raise ValueError("liquidity_bundle cannot mix with legacy opportunities")
             if type(self.liquidity_bundle) is SyntheticDepthStpBundleV1 and self.package_bundle is not None:
                 from .package_execution import _ATOMIC_POLICIES

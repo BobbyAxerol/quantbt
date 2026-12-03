@@ -17,9 +17,9 @@ from .order_execution import (
 
 __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
-    "ModeledBarPathLifecycleProfileV1", "LiquidityExecutionEvent", "ModeledBarPathEventV1",
+    "ModeledBarPathLifecycleProfileV1", "ModeledBarPathRiskProfileV1", "LiquidityExecutionEvent", "ModeledBarPathEventV1",
     "LiquidityExecutionBundle", "MODELED_BAR_PATH_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_LIFECYCLE_CAPABILITY",
-    "MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY",
+    "MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY",
 ]
 
 MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
@@ -27,8 +27,10 @@ MODELED_BAR_PATH_SUFFIX_CAPABILITY = "modeled_bar_path_suffix_v1"
 MODELED_BAR_PATH_PROTECTION_CAPABILITY = "modeled_bar_path_protection_v1"
 MODELED_BAR_PATH_LIFECYCLE_CAPABILITY = "modeled_bar_path_lifecycle_v1"
 MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY = "modeled_bar_path_lifecycle_protection_v1"
+MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY = "modeled_bar_path_active_maintenance_v1"
 _MODELED_PATH_FIDELITIES = (
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
 )
 _MINUTE_NS = 60_000_000_000
 
@@ -65,7 +67,8 @@ class LiquidityExecutionProfile:
     revision: int
     model_id: int
     fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional",
-                      "modeled_bar_path_v1", "modeled_bar_path_suffix_v1", "modeled_bar_path_lifecycle_v1"]
+                      "modeled_bar_path_v1", "modeled_bar_path_suffix_v1", "modeled_bar_path_lifecycle_v1",
+                      "modeled_bar_path_active_maintenance_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -114,9 +117,19 @@ class ModeledBarPathLifecycleProfileV1(ModeledBarPathSuffixProfileV1):
     fidelity: Literal["modeled_bar_path_lifecycle_v1"] = field(default=MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, init=False)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathRiskProfileV1(ModeledBarPathLifecycleProfileV1):
+    """Opt-in isolated linear lifecycle with independent native risk events."""
+
+    fidelity: Literal["modeled_bar_path_active_maintenance_v1"] = field(
+        default=MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, init=False,
+    )
+
+
 _MODELED_PATH_PROFILE_TYPES = {
     MODELED_BAR_PATH_SUFFIX_CAPABILITY: ModeledBarPathSuffixProfileV1,
     MODELED_BAR_PATH_LIFECYCLE_CAPABILITY: ModeledBarPathLifecycleProfileV1,
+    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY: ModeledBarPathRiskProfileV1,
 }
 
 
@@ -245,7 +258,7 @@ class LiquidityExecutionBundle:
     explicitly declared bar profile and participation cap.
     """
 
-    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1
+    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1 | ModeledBarPathRiskProfileV1
     events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 

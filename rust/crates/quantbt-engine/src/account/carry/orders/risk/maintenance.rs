@@ -22,6 +22,7 @@ impl CarrySessionV1 {
         &self,
         authority: &OrderMaintenanceCheckV1,
         at: i64,
+        inspect_working: bool,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
         if self.mode != FinancialAdmissionV1::ModelProposal || !self.live_order_risk_v2() {
             return invalid("maintenance IOC requires live modeled gross order risk");
@@ -66,7 +67,7 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
         });
-        if existing {
+        if existing && !inspect_working {
             return Ok(None);
         }
         let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
@@ -159,7 +160,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         authority: &OrderMaintenanceCheckV1,
     ) -> FinancialResult<()> {
-        let Some(place) = self.maintenance_place(authority, event.available_at)? else {
+        let Some(place) = self.maintenance_place(authority, event.available_at, false)? else {
             return Ok(());
         };
         let orders = self
@@ -203,7 +204,7 @@ impl CarrySessionV1 {
         let Some(authority) = self.maintenance_source(event, command.command_id) else {
             return Ok(None);
         };
-        let actual = self.maintenance_place(authority, event.available_at)?;
+        let actual = self.maintenance_place(authority, event.available_at, false)?;
         Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
     }
 
@@ -212,6 +213,20 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         command_id: u64,
     ) -> Option<&OrderMaintenanceCheckV1> {
+        if let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+            action: ModeledBarProtectionActionV1::MaintenanceOrder { source_event, .. },
+            ..
+        }) = &event.action
+        {
+            return match &self.economic.get(source_event)?.action {
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
+                    if authority.command_id == command_id =>
+                {
+                    Some(authority)
+                }
+                _ => None,
+            };
+        }
         event
             .causes
             .iter()
@@ -223,5 +238,13 @@ impl CarrySessionV1 {
                 }
                 _ => None,
             })
+    }
+
+    pub(in crate::account::carry::orders) fn modeled_maintenance_proposal(
+        &self,
+        authority: &OrderMaintenanceCheckV1,
+        at: i64,
+    ) -> FinancialResult<Option<OrderPlaceV1>> {
+        self.maintenance_place(authority, at, true)
     }
 }

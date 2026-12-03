@@ -79709,3 +79709,84 @@ và oracle partial liquidation, phí/cash và warm/cold trên agenda chung.
 CI và release chưa chạy.
 [Biên nhận A200 installed](../docs/upgrades/oma/convergence-a200-point-risk-composition-installed.json) ·
 [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#a200--qualified-point-risk-and-bar1m-lifecycle-composition)
+
+##### A201 · Active maintenance phái sinh trên agenda BAR1M
+
+Goal là đóng debt active derivative BAR1M ở A200. Public route là
+`event_driven(input_mode="strategy", backend="rust", profile="audit",
+accounting_backend="native_currency_v1")` với `market_inputs` opt-in.
+Chỉ qualify một synthetic isolated linear, live V2 gross risk,
+typed mark/FX, quote/depth độc lập và một mandate xác định.
+Nền hội tụ `42e13880f893088b670ed6c46f2c1ed7e2571b61`, tree
+`cb3318144bba38dbd92d2897757071ecbb1c73c0`. Đã đối chiếu handoff
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56`, đều là ancestor.
+Q121 sở hữu causal agenda, maintenance, order authority, fill,
+cash, fees và checkpoint. OMA sở hữu source binding, plan, giả
+định cursor và oracle. Endpoint giữ handshake và feedback.
+RI/APF đọc canonical facts qua cutoff.
+
+Exit yêu cầu provenance nguồn và clock, explicit causal order của
+trade, amend/cancel, protection, mark/FX và quote/maintenance.
+Mark/trade divergence, stale/future mark và depth bằng 0 phải
+giữ kết quả đúng. Kiểm partial IOC với literal cash/fee/residual,
+cả hai feedback, warm/cold tại hai phía của action/receipt, và
+roster ảnh hưởng của A200, RI/APF/recorded V6. Ghi debt theo
+scope, owner, hậu quả, phép thử mở lại và receipt lỗi hoặc thiếu.
+Claim chỉ theo profile/cursor đã kiểm. CI và release có gate riêng.
+[Guide §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide §10.9](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#109-v12--independent-resolution-axes-not-a-universal-minute-loop) ·
+[Guide §12.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#126-v11--bar1m-liquidation-headroom-interval-breach-và-gap-execution) ·
+[Q121 handoff](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md) ·
+[RI handoff](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Budget offline một worker. Native 300 giây, 2 GiB RSS, 224 MiB
+tăng thêm và 24 MiB bằng chứng, giữ dependency/target hiện hành.
+Source 180 giây/lượt, 768 MiB RSS, 64 MiB scratch. Đóng gói
+core 120 giây, 1 GiB RSS, 192 MiB tăng thêm. Hai site installed
+chạy nối tiếp 150 giây mỗi vai trò, 768 MiB RSS và 128 MiB
+scratch một lần. Dự phòng 5 GiB và 10.000 inode. Inventory A201
+là đúng các lane native temp/cache, source site/temp/cache,
+core staging/sdist và installed site/cache/fixture temp. Kiểm PID/FD
+trước dọn, giữ wheel/sdist, ELF, XML/log, fixture và failure receipt.
+
+Binding đầu tiên dùng equal-thirds và active maintenance capability
+`modeled_bar_path_active_maintenance_v1`. Một long isolated linear
+được mở bởi bracket native trên BAR. Tại cùng cursor, touch đã đủ
+điều kiện đi trước, sau đó mark/FX đã khả dụng, sau đó mandate.
+IOC chỉ dùng quote/depth đã ghim hoặc depth bằng 0 do caller khai
+báo. Quyền quote không cấp thêm volume cho trade path. Trong tình
+trạng breach, xử lý child còn làm việc trước IOC, ghi bút toán ở
+bar close và giữ receipt tới publication. Mandate dùng raw clock
+trong audit, 0 submit latency và fixed grid. Unsynced pending
+exposure, funding intraminute và wider profiles cần gate riêng.
+
+Smoke đầu giữ biên nhận FAIL. Native có fill mở 10 lot, TP đã
+admit và GTC thường đã hủy, rồi dừng trước IOC tại publication.
+Risk snapshot tại raw cursor đứng trước bút toán C3 đã commit.
+Sửa riêng binding này dùng snapshot native tại C3 với duy nhất
+các observation đã đi qua cursor, giữ raw clock của mandate/quote,
+và yêu cầu mark/FX của mandate còn hiệu lực tại C3. Native ledger
+giữ nguyên chronological cutoff.
+
+Đã ngừng lượt compile trung gian sau khi rà logic IOC. Arrival
+của mandate đã có native match queued ở cùng cursor, kể cả depth 0,
+nên để match đó kiểm depth và ghi IOC remainder. Sau risk stop,
+virtual protection/pending trở về 0. Giữ lịch sử bracket và position
+residual của ledger. Các giới hạn resource ở trên áp dụng cho từng
+lượt đã nhận, với một runtime worker tại một thời điểm.
+
+##### Exit source A201 · Active BAR1M maintenance
+
+Rust 1.066 đạt, 12 ignored, source 578/578, smoke A201 19/19.
+Bảy kiểm local về registry, architecture và docs link đạt.
+Oracle OHLC ghi entry 10@100, mark 65, FX 2, quote 4@66,
+phí 2 mỗi fill, IOC giữ 6 lot, cash 160 và realized −136.
+Depth 0 giữ 10 lot và cash 298. Mark 81 không thanh lý
+dù trade low 60. Hai feedback giữ các clock nguồn, cùng cash
+và fill qua warm/cold trước commit và trước receipt. Khôi phục
+không ghi lại prefix. Smoke sửa lần cuối phân biệt no liquidity
+với partial IOC theo đúng reason hiện có. Giữ các lượt lỗi và
+lượt dừng, cleanup quan sát 131.190.784 byte, 96 inode.
+Cổng tiếp theo là exact installed trên hai vai trò core.
+[Biên nhận A201 source](../docs/upgrades/oma/convergence-a201-active-bar-maintenance-source.json)

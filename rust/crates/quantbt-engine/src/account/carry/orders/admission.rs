@@ -59,13 +59,19 @@ impl CarrySessionV1 {
         let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
             "admitted command lost order",
         ))?;
-        // A native maintenance IOC on the quote-opportunity route can attempt
-        // its actual slice when the whole-close cash bound cannot fit. The
-        // matcher previews this slice's risk, fees and spendability before commit.
+        let modeled_maintenance_order = matches!(
+            &event.action,
+            CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                action: ModeledBarProtectionActionV1::MaintenanceOrder { .. },
+                ..
+            })
+        );
+        // Maintenance can attempt the executable slice when the whole-close
+        // cash bound cannot fit. Actual risk and fees are checked at matching.
         let maintenance_quote_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
             if place.reduce_only && place.tif == OrderTimeInForceV1::Ioc)
             && old.reservation_id.is_none()
-            && state.liquidity.is_none()
+            && (state.liquidity.is_none() || modeled_maintenance_order)
             && self.maintenance_source(event, command.command_id).is_some();
         let mut next = old.clone();
         let resolution = CommandResolutionV1 {
@@ -278,17 +284,21 @@ impl CarrySessionV1 {
                     ));
                 }
             }
-            // IOC/FOK with no currently eligible opportunity terminate at the
-            // arrival frontier; they do not wait for a future favorable quote.
-            if actions.iter().all(|(action, _)| {
-                !matches!(
-                    action,
-                    OrderActionV1::Match { .. } | OrderActionV1::LiquidityMatch { .. }
+            // The modeled maintenance visit already has its immediate match
+            // queued at this cursor, including when the explicit depth is zero.
+            // Other IOC/FOK with no eligible opportunity terminate at arrival.
+            if !modeled_maintenance_order
+                && actions.iter().all(|(action, _)| {
+                    !matches!(
+                        action,
+                        OrderActionV1::Match { .. } | OrderActionV1::LiquidityMatch { .. }
+                    )
+                })
+                && matches!(
+                    next.place.tif,
+                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
                 )
-            }) && matches!(
-                next.place.tif,
-                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
-            ) {
+            {
                 return self.terminate_order(event, id, "NO_IMMEDIATE_LIQUIDITY");
             }
             self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;

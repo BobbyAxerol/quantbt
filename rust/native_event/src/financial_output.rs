@@ -595,6 +595,16 @@ impl FinancialReplayOutputCore {
                 }
                 row.set_item("protection", proof)?;
             }
+            if let Some(maintenance) = fill.maintenance {
+                let proof = PyDict::new(py);
+                proof.set_item("mandate_event_id", maintenance.mandate_event_id)?;
+                proof.set_item("quote_event_id", maintenance.quote_event_id)?;
+                proof.set_item("quote_source_id", maintenance.quote_source_id)?;
+                proof.set_item("quote_source_sequence", maintenance.quote_source_sequence)?;
+                proof.set_item("quote_available_at", maintenance.quote_available_at)?;
+                proof.set_item("quote_received_at", maintenance.quote_received_at)?;
+                row.set_item("maintenance", proof)?;
+            }
             rows.append(row)?;
         }
         let result = PyDict::new(py);

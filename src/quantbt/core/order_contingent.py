@@ -95,8 +95,8 @@ def required_capabilities(request) -> tuple[str, ...]:
     return tuple(sorted(required))
 
 
-def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at):
-    """Admit the declared native cash-spot protection shape before session setup."""
+def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, active_maintenance=False):
+    """Admit the declared native protection shape before session setup."""
     from ._order_algorithm_compatibility import validate_algorithm_combinations
     from .order_algorithms import ExecutionAlgorithmBundle, ExecutionAlgorithmTask
 
@@ -120,8 +120,8 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at):
                             "a stop-limit and one share-based profit target")
     if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
             or len(orders.instruments) != 1 or type(orders.instruments[0]) is not OrderExecutionInstrument
-            or orders.instruments[0].kind != "spot"):
-        raise ContractError(code, field, "protection requires one cash-spot account and instrument")
+            or orders.instruments[0].kind != ("position" if active_maintenance else "spot")):
+        raise ContractError(code, field, "protection requires one account and the selected position or cash-spot instrument")
     template = task.template
     if (type(template) is not OrderExecutionCommand or template.account != accounts[0]
             or template.symbol != orders.instruments[0].symbol or template.side != 1 or template.action != "place"
@@ -136,10 +136,12 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at):
 
 
 def validate_modeled_bar_path_protection_feedback(orders, feedback_policy):
-    from .liquidity_execution import ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1
+    from .liquidity_execution import (ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1,
+                                      ModeledBarPathSuffixProfileV1)
 
     if (orders is not None and orders.algorithm_bundle is not None and orders.liquidity_bundle is not None
-            and type(orders.liquidity_bundle.profile) in (ModeledBarPathSuffixProfileV1, ModeledBarPathLifecycleProfileV1)
+            and type(orders.liquidity_bundle.profile) in (ModeledBarPathSuffixProfileV1, ModeledBarPathLifecycleProfileV1,
+                                                         ModeledBarPathRiskProfileV1)
             and (type(feedback_policy) is not str or feedback_policy not in FEEDBACK_POLICIES)):
         raise ContractError("BAR1M_FEEDBACK_POLICY", "feedback_policy",
                             "native protection requires explicit sequential or sealed feedback")

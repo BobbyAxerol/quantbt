@@ -1,4 +1,4 @@
-"""Inputs for a modeled, explicitly requested cash-spot minute close."""
+"""Inputs for an explicitly requested modeled minute close."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -6,9 +6,59 @@ from typing import Literal
 from ._shared import require_identifier
 from .bundle import QualifiedMiniBundle, _instant
 from .data import DataIntervalV1, _check, _integer
+from .point_risk import PointRiskMarketInputsV1
+from ..core.carry import CarryEvent
+from ..core.order_execution import OrderExecutionOpportunity
+from ..core.order_maintenance import validate_maintenance_check
 
 
 MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
+MAX_BAR1M_EXTERNAL_ID = (1 << 56) - 1
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MExecutableQuoteV1:
+    """One declared synthetic execution quote on the native order grid."""
+
+    event: OrderExecutionOpportunity
+    known_at: int
+    source_record_id: str
+
+    def __post_init__(self):
+        event = self.event
+        _check(type(event) is OrderExecutionOpportunity, "BAR1M_RISK_QUOTE", "event",
+               "expected an exact native order opportunity")
+        event.__post_init__()
+        require_identifier(self.source_record_id, "source_record_id")
+        _check(type(self.known_at) is int and event.economic_at <= self.known_at <= event.available_at,
+               "BAR1M_RISK_QUOTE_CLOCK", "known_at", "native known time must lie between economic time and availability")
+        _check(0 < event.event_id <= MAX_BAR1M_EXTERNAL_ID and 0 < event.source_id <= MAX_BAR1M_EXTERNAL_ID
+               and event.role == "taker" and event.microstep == 0,
+               "BAR1M_RISK_QUOTE", "event", "expected a taker quote with external identity at the source frontier")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MActiveMaintenanceInputsV1:
+    """Bind one maintenance mandate to independent qualified mark, FX and depth.
+
+    An empty executable quote tuple explicitly declares zero covered depth.
+    The modeled trade path has its own liquidity and does not fund maintenance.
+    """
+
+    point_risk: PointRiskMarketInputsV1
+    maintenance: CarryEvent
+    executable_quotes: tuple[Bar1MExecutableQuoteV1, ...]
+
+    def __post_init__(self):
+        _check(type(self.point_risk) is PointRiskMarketInputsV1, "BAR1M_RISK_SCOPE", "point_risk",
+               "expected qualified point mark and scope-appropriate FX inputs")
+        self.point_risk.__post_init__()
+        validate_maintenance_check(self.maintenance)
+        _check(type(self.executable_quotes) is tuple and len(self.executable_quotes) <= 1
+               and all(type(quote) is Bar1MExecutableQuoteV1 for quote in self.executable_quotes),
+               "BAR1M_RISK_QUOTE", "executable_quotes", "declare one modeled quote or explicit zero covered depth")
+        for quote in self.executable_quotes:
+            quote.__post_init__()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -17,14 +67,15 @@ class Bar1MCloseInputsV1:
 
     The clock origin maps UTC nanoseconds to the existing financial request's
     clocks by subtraction. Receipt assumptions are explicit for synthetic data.
-    This capability uses one cash-spot instrument and one parent close.
+    The default profile uses one cash-spot instrument and one parent close.
     The default uses the next trade minute. An explicit execution interval
     declares consecutive trade minutes beginning at the parent close.
     An explicit modeled path selects the private order of OHLC price touches.
     An explicit arrival policy binds in-minute orders to the eligible suffix
     of that path. The three segment durations describe the simulation model.
     The optional lifecycle policy admits ordinary GTC amend and cancel on
-    that suffix. Account, latency and size limits stay in their native owners.
+    that suffix. Active maintenance explicitly selects the isolated linear
+    profile. Account, latency and size limits stay in their native owners.
     """
 
     parent_source: QualifiedMiniBundle
@@ -42,6 +93,7 @@ class Bar1MCloseInputsV1:
     modeled_path: Literal["OHLC", "OLHC"] | None = None
     modeled_arrival_policy: Literal["equal_thirds_v1"] | None = None
     modeled_lifecycle_policy: Literal["native_limit_lifecycle_v1"] | None = None
+    active_maintenance: Bar1MActiveMaintenanceInputsV1 | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -68,10 +120,16 @@ class Bar1MCloseInputsV1:
                    and arrival_policy == "equal_thirds_v1" and self.modeled_path in ("OHLC", "OLHC"),
                    "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
                    "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
+        active = getattr(self, "active_maintenance", None)
+        if active is not None:
+            _check(type(active) is Bar1MActiveMaintenanceInputsV1 and lifecycle_policy is not None
+                   and self.execution_interval is not None, "BAR1M_RISK_SCOPE", "active_maintenance",
+                   "active maintenance requires the declared path lifecycle and finite execution interval")
+            active.__post_init__()
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",
-               "cash spot requires distinct base and quote assets")
+               "execution requires distinct base and quote assets")
         _instant(self.clock_origin_ns, "clock_origin_ns")
         _check(self.clock_origin_ns <= self.parent_interval.start_ns, "INVALID_TIMESTAMP", "clock_origin_ns",
                "clock origin must be at or before the parent opening")
@@ -81,4 +139,4 @@ class Bar1MCloseInputsV1:
             _instant(self.parent_receipt_ns, "parent_receipt_ns")
 
 
-__all__ = ["Bar1MCloseInputsV1"]
+__all__ = ["Bar1MCloseInputsV1", "Bar1MActiveMaintenanceInputsV1", "Bar1MExecutableQuoteV1"]

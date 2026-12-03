@@ -74,6 +74,7 @@ struct StepOrder {
     cursor: BarPathCursor,
     arrival_step: bool,
     priority_at: i64,
+    point_phase: u8,
     priority: u64,
 }
 
@@ -156,13 +157,26 @@ impl CarrySessionV1 {
             .values()
             .next()
             .filter(|_| order.modeled_path_protection_enabled());
+        let maintenance: Vec<_> = if self.modeled_maintenance_enabled() {
+            self.economic
+                .values()
+                .filter_map(|row| match &row.action {
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) => Some(check),
+                    _ => None,
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
         let private_commands: BTreeSet<_> = if protected.is_some() {
             self.economic
                 .values()
                 .filter_map(|event| match &event.action {
                     CarryActionV1::Order(
                         OrderActionV1::ModeledBarProtectionVisitV1 {
-                            action: ModeledBarProtectionActionV1::Command(command),
+                            action:
+                                ModeledBarProtectionActionV1::Command(command)
+                                | ModeledBarProtectionActionV1::MaintenanceOrder { command, .. },
                             ..
                         }
                         | OrderActionV1::CommandArrival(command),
@@ -195,12 +209,20 @@ impl CarrySessionV1 {
             let public_orders = order
                 .orders
                 .iter()
-                .filter(|(_, row)| !order_ids.contains(&row.place.order_id))
+                .filter(|(_, row)| {
+                    !order_ids.contains(&row.place.order_id)
+                        && !maintenance
+                            .iter()
+                            .any(|check| check.order_id == row.place.order_id)
+                })
                 .count();
             let public_commands = order
                 .commands
                 .keys()
-                .filter(|id| !command_ids.contains(id))
+                .filter(|id| {
+                    !command_ids.contains(id)
+                        && !maintenance.iter().any(|check| check.command_id == **id)
+                })
                 .count();
             let new_orders = if self.modeled_path_lifecycle_enabled() {
                 commands
@@ -215,12 +237,13 @@ impl CarrySessionV1 {
             } else {
                 requested
             };
+            let reserved_actions = spec.maximum_actions.saturating_add(maintenance.len());
             if public_orders
-                .saturating_add(spec.maximum_actions)
+                .saturating_add(reserved_actions)
                 .saturating_add(new_orders)
                 > order.profile.maximum_orders
                 || public_commands
-                    .saturating_add(spec.maximum_actions)
+                    .saturating_add(reserved_actions)
                     .saturating_add(requested)
                     > order
                         .profile
@@ -286,9 +309,22 @@ impl CarrySessionV1 {
         // Up to two trigger visits per minute. Each policy action has a
         // command, continuation, receipt, and at most one expiry or fill
         // visit with its receipt. All bounds depend on the declared policy.
-        let protection_slots = protected.map_or(0, |owner| {
-            8usize.saturating_add(owner.spec().maximum_actions.saturating_mul(6))
-        });
+        let protection_slots = protected
+            .map_or(0, |owner| {
+                8usize.saturating_add(owner.spec().maximum_actions.saturating_mul(6))
+            })
+            .saturating_add(if self.modeled_maintenance_enabled() {
+                let observations = self
+                    .economic
+                    .values()
+                    .filter(|row| self.defer_modeled_risk_input(row))
+                    .count();
+                observations
+                    .saturating_mul(2)
+                    .saturating_add(maintenance.len().saturating_mul(16))
+            } else {
+                0
+            });
         let private_total = steps_per_close
             .saturating_mul(2)
             .saturating_add(protection_slots)
@@ -466,6 +502,7 @@ impl CarrySessionV1 {
                         cursor: touch.cursor,
                         arrival_step: false,
                         priority_at: i64::MIN,
+                        point_phase: 0,
                         priority: if lifecycle {
                             order.sequence
                         } else {
@@ -497,6 +534,7 @@ impl CarrySessionV1 {
                     cursor: bound.start,
                     arrival_step: true,
                     priority_at: at,
+                    point_phase: 2,
                     priority: arrival_event,
                 },
                 Admit { arrival_event },
@@ -530,6 +568,7 @@ impl CarrySessionV1 {
                         cursor: touch.cursor,
                         arrival_step: false,
                         priority_at: retained_rank.map_or(at, |_| i64::MIN),
+                        point_phase: 0,
                         priority: retained_rank.unwrap_or(arrival_event),
                     },
                     if lifecycle {
@@ -543,6 +582,41 @@ impl CarrySessionV1 {
                             price_ticks: touch.price_ticks,
                         }
                     },
+                ));
+            }
+        }
+        if self.modeled_maintenance_enabled() {
+            for row in self.economic.values().filter(|row| {
+                (source.open_at..source.close_at).contains(&row.available_at)
+                    && self.defer_modeled_risk_input(row)
+            }) {
+                let (point_phase, step) = match row.action {
+                    CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. } => {
+                        (
+                            0,
+                            ModeledBarPathSuffixStepV1::RiskObservation {
+                                source_event: row.event_id,
+                            },
+                        )
+                    }
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => (
+                        1,
+                        ModeledBarPathSuffixStepV1::Maintenance {
+                            source_event: row.event_id,
+                        },
+                    ),
+                    _ => continue,
+                };
+                self.modeled_risk_input(&source, row.event_id)?;
+                steps.push((
+                    StepOrder {
+                        cursor: source.arrival_boundary(row.available_at)?.start,
+                        arrival_step: true,
+                        priority_at: row.available_at,
+                        point_phase,
+                        priority: row.event_id,
+                    },
+                    step,
                 ));
             }
         }
@@ -626,6 +700,8 @@ impl CarrySessionV1 {
             ModeledBarPathSuffixStepV1::RevisionTouch { .. } => {
                 self.execute_lifecycle_touch(event, symbol, &source, step)
             }
+            ModeledBarPathSuffixStepV1::RiskObservation { .. }
+            | ModeledBarPathSuffixStepV1::Maintenance { .. } => Err(SUFFIX_SOURCE),
         }
     }
 

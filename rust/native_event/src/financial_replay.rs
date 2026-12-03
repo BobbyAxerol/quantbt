@@ -7,10 +7,7 @@ use quantbt_engine::account::carry::{
 use quantbt_engine::account::native_currency::{
     FinancialObservationPlan, run_budgeted_financial_replay_v1,
 };
-use quantbt_engine::orders::{
-    execution_v1::{OrderActionV1, WorkingOrderHandoffV1},
-    liquidity_v1::LiquidityFidelityV1,
-};
+use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 
 pub(crate) struct LoweredFinancialRequestV1 {
     pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
@@ -87,7 +84,7 @@ pub(crate) fn has_modeled_bar_lifecycle(carry: Option<&CarryBundleV1>) -> bool {
     carry.is_some_and(|bundle| {
         bundle.events.iter().any(|event| {
             matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
-                if matches!(spec.fidelity, LiquidityFidelityV1::ModeledBarPathLifecycleV1 { .. }))
+                if spec.fidelity.has_modeled_order_lifecycle())
         })
     })
 }

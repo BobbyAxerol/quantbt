@@ -11,9 +11,10 @@ from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
-    MODELED_BAR_PATH_PROTECTION_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
-    ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
+    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+    MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
+    MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
+    ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..optimization.work_capture import _safe_note
@@ -85,11 +86,13 @@ def _validate_plan(prepared):
     if type(prepared) is not PreparedBar1MCloseV1 or type(prepared.request) is not FinancialExecutionRequestV1:
         raise TypeError("BAR1M continuation requires an exact prepared close plan")
     component = prepared.request.financial
-    if (type(component) is not FinancialAuditedReplayRequestV2 or type(component.carry_bundle) is not CarryBundle
-            or component.carry_bundle.events):
-        raise ValueError("BAR1M continuation requires an audited component and an explicit empty CarryBundle")
     plan = prepared.plan
     provenance = dict(prepared.provenance)
+    active_maintenance = provenance.get("native_active_maintenance")
+    if (type(component) is not FinancialAuditedReplayRequestV2 or type(component.carry_bundle) is not CarryBundle
+            or (active_maintenance is None and component.carry_bundle.events)):
+        raise ValueError("BAR1M continuation requires an audited component and an explicit empty CarryBundle")
+    capabilities = prepared.request.handshake.required_capabilities
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
     path = provenance.get("intraminute_path")
@@ -103,11 +106,22 @@ def _validate_plan(prepared):
     if lifecycle_policy is not None:
         if (type(lifecycle_policy) is not str or lifecycle_policy != MODELED_BAR_PATH_LIFECYCLE_POLICY
                 or expected_fidelity != MODELED_BAR_PATH_SUFFIX_CAPABILITY
-                or MODELED_BAR_PATH_LIFECYCLE_CAPABILITY not in prepared.request.handshake.required_capabilities):
+                or (active_maintenance is None and MODELED_BAR_PATH_LIFECYCLE_CAPABILITY not in capabilities)):
             raise ValueError("BAR1M continuation lifecycle policy mismatch")
         expected_fidelity = MODELED_BAR_PATH_LIFECYCLE_CAPABILITY
         expected_profile = ModeledBarPathLifecycleProfileV1
-    if (plan.contract_id != CONTRACT or plan != replace(plan, plan_fingerprint="").with_fingerprint()
+    if active_maintenance is not None:
+        if (prepared.active_risk_evidence is None
+                or provenance.get("active_maintenance_evidence") != content_digest(prepared.active_risk_evidence)
+                or active_maintenance != MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
+                or lifecycle_policy is None or active_maintenance not in capabilities
+                or "financial_stream_committed_risk_report_v1" not in capabilities
+                or component.risk_request is None or orders is None or orders.algorithm_bundle is None):
+            raise ValueError("BAR1M continuation active maintenance policy mismatch")
+        expected_fidelity = MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
+        expected_profile = ModeledBarPathRiskProfileV1
+    contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
+    if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
             or plan.capability_fingerprint != binding.transport_identity
             or plan.projection_fingerprint != content_digest(provenance)
@@ -121,11 +135,11 @@ def _validate_plan(prepared):
     combined = provenance.get("native_lifecycle_protection")
     expected_combined = (MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY
                          if protection is not None and lifecycle_policy is not None else None)
-    capabilities = prepared.request.handshake.required_capabilities
     if combined != expected_combined or (combined is not None and combined not in capabilities):
         raise ValueError("BAR1M continuation lifecycle protection policy mismatch")
     if orders.algorithm_bundle is not None or protection is not None:
-        if (expected_fidelity not in (MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY)
+        if (expected_fidelity not in (MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+                                      MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY)
                 or orders.algorithm_bundle is None
                 or protection != MODELED_BAR_PATH_PROTECTION_CAPABILITY
                 or protection not in capabilities):
@@ -150,7 +164,16 @@ def _at(prepared, horizon):
     cut_liquidity = replace(liquidity, events=tuple(event for event in liquidity.events if event.available_at <= horizon))
     cut_orders = replace(orders, liquidity_bundle=cut_liquidity,
                          decision_times=tuple(clock for clock in orders.decision_times if clock <= horizon))
-    return replace(prepared.request, financial=replace(component, as_of=horizon, order_bundle=cut_orders))
+    changes = {}
+    if liquidity.profile.fidelity == MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY:
+        cut_orders = replace(cut_orders, opportunities=tuple(
+            row for row in orders.opportunities if row.available_at <= horizon))
+        carry = component.carry_bundle
+        risk = component.risk_request
+        changes.update(carry_bundle=replace(carry, events=tuple(
+            row for row in carry.events if row.available_at <= horizon)),
+            risk_request=replace(risk, frame=replace(risk.frame, as_of=horizon)))
+    return replace(prepared.request, financial=replace(component, as_of=horizon, order_bundle=cut_orders, **changes))
 
 
 class Bar1MCloseStreamV1:
@@ -204,9 +227,10 @@ class Bar1MCloseStreamV1:
 
     def result(self, *, finalize=False):
         result = self._owner.result(finalize=finalize)
+        horizon = None if self._prepared.active_risk_evidence is None else self.state()["horizon"]
         return replace(result, metadata=MappingProxyType({
             **result.metadata,
-            **self._prepared.metadata(),
+            **self._prepared.metadata(horizon=horizon),
             "information_snapshot_fingerprint": self._prepared.information.fingerprint,
         }))
 

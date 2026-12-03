@@ -18,11 +18,11 @@ def maintenance_check(*, event_id: int, source_id: int, source_sequence: int, at
     row = CarryEvent(event_id, KIND, (account, symbol, order_id, task_id, command_id,
         maximum_lots, limit_ticks), at, at, source_id, source_sequence,
         received_at=at, causes=causes)
-    _validate_event(row)
+    validate_maintenance_check(row)
     return row
 
 
-def _validate_event(row):
+def validate_maintenance_check(row):
     if type(row) is not CarryEvent or row.kind != KIND or type(row.payload) is not tuple or len(row.payload) != 7:
         raise ValueError("maintenance IOC expects an exact carry event with seven payload integers")
     account, symbol, order, task, command, lots, price = row.payload
@@ -49,7 +49,27 @@ def _validate_event(row):
         raise ValueError("maintenance authority carries no economic postings or revisions")
 
 
+def _validate_modeled_point_authority(carry, orders, mandate, instrument, settlement):
+    start = orders.liquidity_bundle.profile.execution_open_at
+    minute = 60_000_000_000
+    opening = start + ((mandate.available_at - start) // minute) * minute
+    close = opening + minute
+    frame = orders.initial_risk.frame
+    for kind, target, ages in (("mark", instrument, frame.marks), ("fx", settlement, frame.fx)):
+        point = max((row for row in carry.events if row.kind == kind
+                     and len(row.payload) == 2 and row.payload[0] == target
+                     and opening <= row.economic_at <= row.available_at <= mandate.available_at),
+                    key=lambda row: (row.available_at, row.event_id), default=None)
+        if point is None or point.event_id not in mandate.causes:
+            raise ValueError("BAR1M_RISK_CAUSAL_ORDER: mandate must cite each latest available mark and FX")
+        policy = ages[target] if target < len(ages) else None
+        if policy is None or close - point.economic_at > min(point.payload[1], policy.maximum_age_ns):
+            raise ValueError("BAR1M_RISK_PRICE_COVERAGE: source and native risk age must cover close")
+
+
 def required_capabilities(request):
+    from .liquidity_execution import ModeledBarPathRiskProfileV1
+
     carry = request.carry_bundle
     events = (tuple(row for row in carry.events if getattr(row, "kind", None) == KIND)
               if type(carry) is CarryBundle and type(carry.events) is tuple else ())
@@ -61,14 +81,17 @@ def required_capabilities(request):
         if responses:
             raise ValueError("maintenance business response requires a declared maintenance IOC mandate")
         return ()
+    active_bar = type(getattr(getattr(orders, "liquidity_bundle", None), "profile", None)) is ModeledBarPathRiskProfileV1
     if (type(orders) is not OrderExecutionBundle or orders.initial_risk is None
             or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
             or request.admission != "model_proposal" or request.product_bundle is not None
             or orders.recorded_reports or orders.package_bundle is not None
-            or orders.algorithm_bundle is not None
-            or orders.decision_times
+            or (not active_bar and (orders.algorithm_bundle is not None or orders.decision_times))
             or orders.profile.report_mode != "incremental"):
         raise ValueError("maintenance IOC requires static modeled incremental orders with live V2 gross risk")
+    if active_bar and (len(events) != 1 or orders.algorithm_bundle is None or orders.profile.submit_latency_ns != 0
+                       or orders.business_response_plan is not None):
+        raise ValueError("active BAR maintenance requires one immediate mandate with native protection")
     occupied_orders = {row.command.order_id for row in orders.scheduled_commands}
     occupied_tasks = {row.command.task_id for row in orders.scheduled_commands if row.command.action == "place"}
     occupied_commands = {row.command.command_id for row in orders.scheduled_commands}
@@ -77,7 +100,7 @@ def required_capabilities(request):
     seen_events = {}
     occupied_frontiers = set()
     for event in events:
-        _validate_event(event)
+        validate_maintenance_check(event)
         prior = seen_events.get(event.event_id)
         if prior is not None:
             if prior != event:
@@ -92,6 +115,9 @@ def required_capabilities(request):
                 or request.instruments[binding.instrument].product != "linear" or profile is None
                 or event.available_at < orders.started_at):
             raise ValueError("maintenance IOC must bind an owned linear position and gross risk")
+        if active_bar:
+            _validate_modeled_point_authority(carry, orders, event, binding.instrument,
+                                              request.instruments[binding.instrument].settlement)
         group = (True,profile.pool_id) if type(profile) is CrossMarginRiskProfileV1 else (False,account)
         key = group, event.available_at
         if key in occupied_frontiers or order in occupied_orders or task in occupied_tasks or command in occupied_commands:

@@ -89,11 +89,11 @@ class FinancialOrderContext:
 
 
 def _feedback_execution(request, module, strategy, callback, component, command_validator, work,
-                        information_view=None, feedback_policy=None, *, static_stream=False):
-    if static_stream:
+                        information_view=None, feedback_policy=None, *, committed_stream=False):
+    if committed_stream:
         from .financial_stream_adapter import NativeFinancialStreamSessionV2
 
-        construct = NativeFinancialStreamSessionV2
+        construct = functools.partial(NativeFinancialStreamSessionV2, feedback_policy=feedback_policy)
     else:
         factory = getattr(module, "NativeFeedbackSessionCore", None)
         if factory is None or not hasattr(factory, "from_financial_request"):
@@ -112,11 +112,11 @@ def _feedback_execution(request, module, strategy, callback, component, command_
             last_result = value
         return value
     session = call("construct", construct, request)
-    owner = session._open() if static_stream else session
+    owner = session._open() if committed_stream else session
     calls, original = 0, None
     try:
         while (observation := call("advance", owner.advance_orders)) is not None:
-            if static_stream:
+            if callback is None:
                 # Resolve stream frontiers without scheduling any user work.
                 call("submit", owner.submit_orders, ())
                 continue
@@ -140,7 +140,7 @@ def _feedback_execution(request, module, strategy, callback, component, command_
                 raise
             calls += 1
             call("submit", owner.submit_orders, commands)
-        if static_stream:
+        if committed_stream:
             if work is None:
                 owner.finalize_financial_stream_v2()
             else:
@@ -229,14 +229,14 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     calls = 0
     from ..optimization.financial_work_capture import financial_execution_work
 
+    committed_risk = (type(request) is FinancialExecutionRequestV1
+                      and "financial_stream_committed_risk_report_v1" in request.handshake.required_capabilities)
     if input_mode == "orders":
-        committed_risk = (type(request) is FinancialExecutionRequestV1
-                          and "financial_stream_committed_risk_report_v1" in request.handshake.required_capabilities)
         if committed_risk:
             module = native_financial_module(request)
             with financial_execution_work(request, module, "static") as work:
                 native, calls = _feedback_execution(request, module, strategy, callback, component,
-                    command_validator, work, static_stream=True)
+                    command_validator, work, committed_stream=True)
         else:
             native = run_financial_replay(request)
     else:
@@ -244,8 +244,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         with financial_execution_work(request, module, "feedback") as work:
             native, calls = _feedback_execution(request, module, strategy, callback,
                 component, command_validator, work,
-                **({"information_view": information_view} if information_view is not None else {}),
-                **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
+                information_view=information_view, feedback_policy=feedback_policy, committed_stream=committed_risk)
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
     from ..core.liquidity_execution import SyntheticDepthStpBundleV1

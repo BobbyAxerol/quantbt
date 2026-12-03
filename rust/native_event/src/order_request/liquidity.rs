@@ -12,7 +12,9 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
         "observed_l2" => LiquidityFidelityV1::ObservedL2,
         "bar_conditional" => LiquidityFidelityV1::BarConditional,
         "modeled_bar_path_v1" => LiquidityFidelityV1::ModeledBarPathV1,
-        "modeled_bar_path_suffix_v1" | "modeled_bar_path_lifecycle_v1" => {
+        "modeled_bar_path_suffix_v1"
+        | "modeled_bar_path_lifecycle_v1"
+        | crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE => {
             let execution_open_at = signed(row, "execution_open_at")?;
             let execution_end_at = signed(row, "execution_end_at")?;
             let lifecycle = fidelity_name == "modeled_bar_path_lifecycle_v1";
@@ -26,7 +28,12 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
                     "modeled bar path suffix whole-minute execution interval"
                 }));
             }
-            if lifecycle {
+            if fidelity_name == crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE {
+                LiquidityFidelityV1::ModeledBarPathRiskV1 {
+                    execution_open_at,
+                    execution_end_at,
+                }
+            } else if lifecycle {
                 LiquidityFidelityV1::ModeledBarPathLifecycleV1 {
                     execution_open_at,
                     execution_end_at,

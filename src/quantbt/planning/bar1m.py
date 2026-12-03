@@ -1,4 +1,4 @@
-"""Lower bounded BAR1M cash-spot observations to the existing native owner."""
+"""Lower bounded BAR1M observations to the existing native owner."""
 
 from dataclasses import dataclass, replace
 from decimal import Decimal, localcontext
@@ -13,12 +13,15 @@ from ..contracts.minute_resolution import resolve_minute_data
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
+    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
     LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionProfile, ModeledBarPathEventV1,
-    ModeledBarPathLifecycleProfileV1, ModeledBarPathSuffixProfileV1,
+    ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1, ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..metrics._financial_wfo_identity import request_identity
+from .bar1m_active_maintenance import (CONTRACT as ACTIVE_MAINTENANCE_CONTRACT, PreparedBar1MActiveRiskV1,
+                                       bind_active_maintenance, validate_active_maintenance_scope)
 from .models import (AccountModelRef, BackendDecisionReason, BackendKind, DetailLevel, ExecutionPlan, MarketLayout,
                      NumericPolicy, OutputRequirements, PathMask, RunProfile, StrategyMode,
                      TraceRequirements, WorkloadClass)
@@ -39,11 +42,13 @@ def _layer(manifest, row, inputs, *, allow_legacy_assets):
     assets = (layer.base_asset_id, layer.quote_asset_id)
     _check(row.observation == "synthetic" and layer.observation == "synthetic",
            "UNSUPPORTED_BAR1M_SOURCE", "observation", "BAR1M close requires a declared synthetic bar source")
-    _check(layer.unit == "quote_per_base;volume=base" and layer.settlement_asset_id is None,
-           "BAR1M_UNIT_MISMATCH", "unit", "expected cash-spot quote/base price and base-unit volume")
+    active = getattr(inputs, "active_maintenance", None) is not None
+    settlement = inputs.quote_asset_id if active else None
+    _check(layer.unit == "quote_per_base;volume=base" and layer.settlement_asset_id == settlement,
+           "BAR1M_UNIT_MISMATCH", "unit", "expected quote/base price and base-unit volume on the declared settlement basis")
     _check(assets == (inputs.base_asset_id, inputs.quote_asset_id)
            or (allow_legacy_assets and assets == (None, None)),
-           "MARKET_ASSET_MISMATCH", "layer", "bars must match the declared synthetic cash-spot basis")
+           "MARKET_ASSET_MISMATCH", "layer", "bars must match the declared synthetic execution basis")
     return layer
 
 
@@ -88,11 +93,16 @@ class PreparedBar1MCloseV1:
     information: InformationViewV1
     plan: ExecutionPlan
     # Immutable projection facts retained on the resulting public execution.
-    provenance: tuple[tuple[str, str | int], ...]
+    provenance: tuple[tuple[str, str | int | None], ...]
     feedback_policy: str
+    active_risk_evidence: PreparedBar1MActiveRiskV1 | None = None
 
-    def metadata(self):
-        return {"execution_plan": self.plan.to_dict(), "bar1m_close_v1": dict(self.provenance)}
+    def metadata(self, *, horizon=None):
+        metadata = {"execution_plan": self.plan.to_dict(), "bar1m_close_v1": dict(self.provenance)}
+        if self.active_risk_evidence is not None:
+            cutoff = self.request.financial.as_of if horizon is None else horizon
+            metadata[ACTIVE_MAINTENANCE_CONTRACT] = self.active_risk_evidence.metadata(cutoff)
+        return metadata
 
 
 def prepare_bar1m_close(request, inputs, *, feedback_policy):
@@ -117,34 +127,41 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
            and lifecycle_policy == MODELED_BAR_PATH_LIFECYCLE_POLICY and suffix),
            "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
            "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
+    active = getattr(inputs, "active_maintenance", None) is not None
+    if active:
+        inputs.__post_init__()
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == 1
-           and orders.instruments[0].kind == "spot" and len(component.accounts) == 1
+           and len(component.accounts) == 1
+           and orders.instruments[0].kind == ("position" if active else "spot")
            and component.admission == "model_proposal" and component.retention == "audit",
-           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected one modeled cash-spot account and audit retention")
+           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected one modeled account and the explicitly declared profile")
     _check(orders.liquidity_bundle is None and not orders.opportunities and not orders.recorded_reports,
            "BAR1M_MIXED_LIQUIDITY", "financial_request", "minute data is the sole execution observation source")
     instrument, = orders.instruments
-    _check(len(component.currencies) == 2 and {instrument.base, instrument.quote} == {0, 1}
-           and component.reporting_currency == instrument.quote and component.risk_request is None
-           and component.product_bundle is None and component.observation_plan is None
-           and not component.instruments and not component.opening_positions
-           and not component.operations and not component.opening_reservations and not component.opening_transfer_claims
-           and (component.carry_bundle is None or not component.carry_bundle.events)
-           and orders.initial_risk is None and orders.risk_observation_plan is None
-           and orders.package_bundle is None and orders.business_response_plan is None,
-           "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
+    if active:
+        validate_active_maintenance_scope(component, inputs)
+    else:
+        _check(len(component.currencies) == 2 and {instrument.base, instrument.quote} == {0, 1}
+               and component.reporting_currency == instrument.quote and component.risk_request is None
+               and component.product_bundle is None and component.observation_plan is None
+               and not component.instruments and not component.opening_positions
+               and not component.operations and not component.opening_reservations and not component.opening_transfer_claims
+               and (component.carry_bundle is None or not component.carry_bundle.events)
+               and orders.initial_risk is None and orders.risk_observation_plan is None
+               and orders.package_bundle is None and orders.business_response_plan is None,
+               "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "margin, product and package profiles require separate qualification")
+        available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
+        _check(all(account == component.accounts[0] and currency in available_assets
+                   and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
+                   for account, currency, amounts in component.opening_balances),
+               "UNSUPPORTED_BAR1M_SCOPE", "opening_balances", "cash spot requires available opening balances without holds or debts")
     protection = orders.algorithm_bundle is not None
     _check(not protection or suffix, "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", "financial.order_bundle.algorithm_bundle",
            "native protection requires equal_thirds_v1 on an explicit modeled path")
-    available_assets = (instrument.base, instrument.quote) if path is not None else (instrument.quote,)
-    _check(all(account == component.accounts[0] and currency in available_assets
-               and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
-               for account, currency, amounts in component.opening_balances),
-           "UNSUPPORTED_BAR1M_SCOPE", "opening_balances", "cash spot requires available opening balances without holds or debts")
     if path is not None:
         _check(all(currency.principal_limit == 0 for currency in component.currencies),
-               "UNSUPPORTED_BAR1M_SCOPE", "currencies", "modeled cash-spot path forbids borrowing")
+               "UNSUPPORTED_BAR1M_SCOPE", "currencies", "modeled paths forbid borrowing")
         _check(not orders.fee_profiles, "UNSUPPORTED_BAR1M_SCOPE", "fee_profiles",
                "modeled paths use the instrument's static fee terms")
         _check(inputs.market_receipt_delay_ns > 0 and orders.profile.feedback_latency_ns > 0,
@@ -157,7 +174,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         known_at_ns=parent_end)
     parent = resolution.parent_signal
     signal_manifest, _, _ = _verified(inputs.parent_source)
-    parent_basis = _layer(signal_manifest, parent, inputs, allow_legacy_assets=True)
+    parent_basis = _layer(signal_manifest, parent, inputs, allow_legacy_assets=not active)
     prefix = ()
     if not suffix:
         prior_manifest, _, _ = _verified(inputs.parent_minutes)
@@ -191,8 +208,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     _check(not orders.scheduled_commands and not orders.definition_events,
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "the close cell uses the existing strategy and a fixed instrument grid")
 
-    parent_basis_ref = content_digest((signal_manifest.dataset_id, inputs.base_asset_id, inputs.quote_asset_id,
-                                       str(parent_basis.price_scale)))
+    basis = (signal_manifest.dataset_id, inputs.base_asset_id, inputs.quote_asset_id, str(parent_basis.price_scale))
+    parent_basis_ref = content_digest((*basis, parent_basis.settlement_asset_id) if active else basis)
     parent_identity = content_digest((parent_basis_ref, parent.to_dict(), origin, received))
     key = InformationKeyV1(inputs.instrument_id, "bar_close", "close", "parent_signal", "quote_per_base",
         signal_manifest.dataset_id, parent_basis_ref, parent.effective_to_ns-parent.event_ns-1, actors=("client",))
@@ -209,7 +226,10 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     profile_args = dict(revision=1, model_id=1, maximum_age_ns=MINUTE_NS,
                         participation_ppm=inputs.participation_ppm)
     if suffix:
-        profile_type = ModeledBarPathSuffixProfileV1 if lifecycle_policy is None else ModeledBarPathLifecycleProfileV1
+        if active:
+            profile_type = ModeledBarPathRiskProfileV1
+        else:
+            profile_type = ModeledBarPathSuffixProfileV1 if lifecycle_policy is None else ModeledBarPathLifecycleProfileV1
         profile = profile_type(execution_open_at=execution.start_ns-origin, execution_end_at=execution.end_ns-origin,
                                **profile_args)
     else:
@@ -218,10 +238,14 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     liquidity = LiquidityExecutionBundle(profile=profile, events=events)
     lowered = replace(component, order_bundle=replace(orders, liquidity_bundle=liquidity,
         decision_times=tuple(sorted(set(orders.decision_times) | {parent_clock}))))
+    risk_evidence = None
+    if active:
+        lowered, risk_evidence = bind_active_maintenance(lowered, inputs)
     required = FinancialExecutionRequestV1(financial=lowered).handshake.required_capabilities
     handshake = replace(request.handshake, required_capabilities=tuple(set(required) | set(request.handshake.required_capabilities)))
     envelope = FinancialExecutionRequestV1(financial=lowered, handshake=handshake)
-    provenance = dict(resolution=CONTRACT, scope="EXECUTION_AND_RISK_CASH_SPOT_CLOSE", backend="rust",
+    contract = MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY if active else CONTRACT
+    provenance = dict(resolution=contract, scope="EXECUTION_AND_RISK_CASH_SPOT_CLOSE", backend="rust",
         parent_source=resolution.parent_source_sha256, parent_minute_source=resolution.minute_source_sha256,
         execution_minute_source=market_identity, parent_receipt_utc_ns=received,
         parent_close_utc_ns=parent.event_ns, execution_close_utc_ns=execution.end_ns,
@@ -250,11 +274,19 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     elif explicit_interval is not None:
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")
-    plan = ExecutionPlan(CONTRACT, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
+    account_model = AccountModelRef.NATIVE_CURRENCY_CASH_SPOT
+    if active:
+        account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS
+        provenance.update(scope="EXECUTION_LINEAR_ISOLATED_GROSS_MODELED_PATH_ACTIVE_MAINTENANCE",
+                          native_active_maintenance=MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
+                          active_maintenance_evidence=content_digest(risk_evidence),
+                          native_quote_currency=component.instruments[0].settlement,
+                          ancillary_market_roles="QUALIFIED_MARK_FX_AND_INDEPENDENT_EXECUTABLE_QUOTE")
+    plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,
                            active_order_detail=DetailLevel.FULL, materialize_pandas=False),
         TraceRequirements(enabled=True, schema="financial_native_audit_v1"), NumericPolicy(), MarketLayout.ALIGNED_OHLCV,
-        AccountModelRef.NATIVE_CURRENCY_CASH_SPOT, handshake.fingerprint,
+        account_model, handshake.fingerprint,
         request_identity(lowered), content_digest(provenance)).with_fingerprint()
-    return PreparedBar1MCloseV1(envelope, view, plan, tuple(provenance.items()), feedback_policy)
+    return PreparedBar1MCloseV1(envelope, view, plan, tuple(provenance.items()), feedback_policy, risk_evidence)

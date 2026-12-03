@@ -68,6 +68,11 @@ def _check_scope(component):
            and not (orders.algorithm_bundle or orders.package_bundle or orders.recorded_reports or orders.decision_times
                     or orders.liquidity_bundle or orders.definition_events or orders.business_response_plan),
            "POINT_RISK_SCOPE", "financial_request", "expected static ordinary linear orders with explicit opportunity input")
+    validate_isolated_point_policy(component)
+
+
+def validate_isolated_point_policy(component):
+    orders = component.order_bundle
     initial = orders.initial_risk
     _check(type(orders.risk_observation_plan) is OrderRiskObservationPlanV2 and initial is not None
            and len(initial.profiles) == 1 and type(initial.profiles[0]) is RiskProfile
@@ -134,7 +139,8 @@ def _lower_points(inputs, component, manifest, rows):
 def _merge_carry(component, points):
     carry = component.carry_bundle if component.carry_bundle is not None else CarryBundle(())
     orders = component.order_bundle
-    siblings = (*carry.events, *orders.scheduled_commands, *orders.opportunities)
+    liquidity = () if orders.liquidity_bundle is None else orders.liquidity_bundle.events
+    siblings = (*carry.events, *orders.scheduled_commands, *orders.opportunities, *liquidity)
     existing_events = {row.event_id for row in siblings}
     existing_events.update(identifier for row in component.operations for identifier in (row.operation_id, row.source_event_id))
     existing_sources = {row.source_id for row in siblings}
@@ -160,6 +166,13 @@ def _merge_carry(component, points):
     return replace(carry, events=tuple(sorted(carry.events + due, key=lambda event: event.available_at)))
 
 
+def bind_point_observations(inputs, component):
+    """Return the original qualified input witness and stable native point rows."""
+    source = inputs.source
+    manifest, rows, _, witness = _verified_content(source.manifest_bytes, source.rows_bytes, source.request)
+    return witness, manifest.rows_sha256, _lower_points(inputs, component, manifest, rows)
+
+
 def prepare_point_risk(request, inputs):
     """Bind one qualified point source to a static native financial execution."""
     if type(inputs) is not PointRiskMarketInputsV1 or type(request) is not FinancialExecutionRequestV1:
@@ -168,9 +181,7 @@ def prepare_point_risk(request, inputs):
     request.validate_components()
     component = request.financial
     _check_scope(component)
-    source = inputs.source
-    manifest, rows, _, witness = _verified_content(source.manifest_bytes, source.rows_bytes, source.request)
-    points = _lower_points(inputs, component, manifest, rows)
+    witness, rows_sha256, points = bind_point_observations(inputs, component)
     lowered = replace(component, carry_bundle=_merge_carry(component, points))
     required = FinancialExecutionRequestV1(financial=lowered).handshake.required_capabilities
     handshake = replace(request.handshake, required_capabilities=tuple(sorted({
@@ -181,7 +192,7 @@ def prepare_point_risk(request, inputs):
     profile, = component.order_bundle.initial_risk.profiles
     provenance = tuple(dict(schema="quantbt.point_risk.v1", scope="STATIC_MODELED_LINEAR_ISOLATED_POINT_RISK",
         source_fingerprint=content_digest(witness), source_manifest_sha256=witness.manifest_sha256,
-        source_rows_sha256=manifest.rows_sha256, risk_start_utc_ns=inputs.risk_interval.start_ns,
+        source_rows_sha256=rows_sha256, risk_start_utc_ns=inputs.risk_interval.start_ns,
         risk_end_utc_ns=inputs.risk_interval.end_ns, clock_origin_ns=inputs.clock_origin_ns,
         clock_model="INDEPENDENT_MINUTE_MARKS_AND_POINT_FX", native_as_of=component.as_of,
         native_symbol=component.order_bundle.instruments[0].symbol, reporting_currency=component.reporting_currency,

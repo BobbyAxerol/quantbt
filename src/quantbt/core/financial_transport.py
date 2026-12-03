@@ -102,6 +102,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
@@ -308,13 +309,17 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             required.add(liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY)
         modeled_path_caps = liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle)
         required.update(modeled_path_caps)
+        active_maintenance = liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY in modeled_path_caps
+        if active_maintenance:
+            required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
         if modeled_path_caps and orders.algorithm_bundle is not None:
-            lifecycle = liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps
+            lifecycle = active_maintenance or liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY in modeled_path_caps
             if not lifecycle and liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
             validate_modeled_bar_path_protection(orders, financial.accounts,
-                                                execution_end_at=orders.liquidity_bundle.profile.execution_end_at)
+                                                execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
+                                                active_maintenance=active_maintenance)
             required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)
             if lifecycle:
                 required.add(liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY)
@@ -501,7 +506,8 @@ def _guard_untyped_modeled_bar_path(value: FinancialReplayRequest) -> None:
     orders = value.order_bundle
     if orders is None or orders.liquidity_bundle is None:
         return
-    if orders.liquidity_bundle.profile.fidelity == liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY:
+    if orders.liquidity_bundle.profile.fidelity in (liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+                                                   liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY):
         raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
                             "modeled BAR path lifecycle requires a typed financial envelope")
     if orders.algorithm_bundle is not None and liquidity_execution.modeled_bar_path_capabilities(orders.liquidity_bundle):

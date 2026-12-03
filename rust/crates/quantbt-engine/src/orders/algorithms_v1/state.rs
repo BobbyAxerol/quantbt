@@ -433,6 +433,16 @@ impl AlgorithmStateV1 {
         }
     }
 
+    pub(crate) fn stop_for_modeled_maintenance(&mut self, at: i64) -> FinancialResult<()> {
+        self.advance(at)?;
+        self.stop(
+            "MODELED_BAR_MAINTENANCE",
+            AlgorithmCancelCauseV1::ProtectionCorrection,
+            at,
+        );
+        self.refresh_projection()
+    }
+
     pub(super) fn refresh_projection(&mut self) -> FinancialResult<()> {
         let (filled, lots, committed) = self.entry_totals()?;
         let (exit_lots, exit_committed) = self.exit_totals()?;
@@ -490,7 +500,12 @@ impl AlgorithmStateV1 {
         } else {
             (AlgorithmStatusV1::Running, None)
         };
-        let virtual_lots = if self.protection.activated { open } else { 0 };
+        let virtual_lots =
+            if self.protection.activated && self.stopped != Some("MODELED_BAR_MAINTENANCE") {
+                open
+            } else {
+                0
+            };
         let stop_committed = self
             .children
             .iter()

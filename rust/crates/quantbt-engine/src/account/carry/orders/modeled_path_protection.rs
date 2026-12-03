@@ -178,7 +178,11 @@ impl CarrySessionV1 {
                         hit.cursor < *at
                             || (hit.cursor == *at
                                 && match action {
-                                    Plain(ModeledBarPathSuffixStepV1::Admit { .. }) => true,
+                                    Plain(
+                                        ModeledBarPathSuffixStepV1::Admit { .. }
+                                        | ModeledBarPathSuffixStepV1::RiskObservation { .. }
+                                        | ModeledBarPathSuffixStepV1::Maintenance { .. },
+                                    ) => true,
                                     Plain(
                                         ModeledBarPathSuffixStepV1::Touch { order_id, .. }
                                         | ModeledBarPathSuffixStepV1::RevisionTouch {
@@ -362,6 +366,7 @@ impl CarrySessionV1 {
     pub(super) fn validate_modeled_protection_history(&self) -> FinancialResult<()> {
         use ModeledBarProtectionActionV1::*;
         let mut cursors = Vec::new();
+        let mut risk_visits = std::collections::BTreeSet::new();
         for row in self.economic.values() {
             let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
                 symbol,
@@ -400,6 +405,27 @@ impl CarrySessionV1 {
                     {
                         return Err(SCOPE);
                     }
+                    if let ModeledBarPathSuffixStepV1::RiskObservation { source_event }
+                    | ModeledBarPathSuffixStepV1::Maintenance { source_event } = step
+                    {
+                        let raw = self.modeled_risk_input(&source, *source_event)?;
+                        if source.arrival_boundary(raw.available_at)?.start != *cursor
+                            || !risk_visits.insert((*source_event, 0))
+                            || !matches!(
+                                (step, &raw.action),
+                                (
+                                    ModeledBarPathSuffixStepV1::Maintenance { .. },
+                                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                                ) | (
+                                    ModeledBarPathSuffixStepV1::RiskObservation { .. },
+                                    CarryActionV1::MarkObservation { .. }
+                                        | CarryActionV1::FxObservation { .. }
+                                )
+                            )
+                        {
+                            return Err(SCOPE);
+                        }
+                    }
                 }
                 Observe { price_ticks } => {
                     if row.causes.as_slice() != [source.event_id]
@@ -411,6 +437,27 @@ impl CarrySessionV1 {
                 ChildTouch { order_id, .. } => {
                     let (_, order) = self.order_snapshot(*order_id)?;
                     self.verify_modeled_protection_touch(row, &order)?;
+                }
+                MaintenanceOrder { source_event, .. } | MaintenanceMatch { source_event, .. } => {
+                    let [cause] = row.causes.as_slice() else {
+                        return Err(SCOPE);
+                    };
+                    let parent = self.economic.get(cause).ok_or(SCOPE)?;
+                    let stage = if matches!(action, MaintenanceOrder { .. }) {
+                        1
+                    } else {
+                        2
+                    };
+                    if !risk_visits.insert((*source_event, stage))
+                        || !matches!(&parent.action, CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                            agenda: old, next: index, cursor: at,
+                            action: Plain(ModeledBarPathSuffixStepV1::Maintenance { source_event: raw }),
+                            failed: false, ..
+                        }) if old == agenda && index == next && at == cursor && raw == source_event)
+                    {
+                        return Err(SCOPE);
+                    }
+                    self.validate_modeled_maintenance_action(&source, action)?;
                 }
                 Command(_) | Continue => {
                     let [cause] = row.causes.as_slice() else {
@@ -490,7 +537,29 @@ impl CarrySessionV1 {
                 {
                     return Err(SCOPE);
                 }
-                self.execute_modeled_path_suffix_step(event, symbol, step)?;
+                match *step {
+                    ModeledBarPathSuffixStepV1::RiskObservation { source_event } => {
+                        self.execute_modeled_risk_observation(&source, source_event)?;
+                    }
+                    ModeledBarPathSuffixStepV1::Maintenance { source_event } => {
+                        let phase = ModeledProtectionCommandPhase {
+                            symbol,
+                            agenda,
+                            next,
+                            cursor,
+                            times: event_times(event),
+                        };
+                        if self.stage_modeled_maintenance_point(
+                            event,
+                            &source,
+                            source_event,
+                            phase,
+                        )? {
+                            return Ok(());
+                        }
+                    }
+                    _ => self.execute_modeled_path_suffix_step(event, symbol, step)?,
+                }
             }
             Observe { price_ticks } => {
                 if source.geometry.ticks_at(cursor) != Some(*price_ticks) {
@@ -506,6 +575,22 @@ impl CarrySessionV1 {
                     .on_modeled_path_price(*price_ticks, source.close_at)?;
             }
             Command(command) => return self.order_command_arrival(event, command),
+            MaintenanceOrder { command, .. } => {
+                self.validate_modeled_maintenance_action(&source, action)?;
+                return self.order_command_arrival(event, command);
+            }
+            MaintenanceMatch {
+                source_event,
+                order_id,
+            } => {
+                self.validate_modeled_maintenance_action(&source, action)?;
+                return self.match_modeled_maintenance_point(
+                    event,
+                    &source,
+                    *source_event,
+                    *order_id,
+                );
+            }
             Continue => {
                 return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));
             }

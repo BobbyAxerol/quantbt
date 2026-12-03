@@ -399,3 +399,34 @@ identity and ID ranges stable across horizons. The native checkpoint
 preserves committed risk state and pending receipts.
 
 [Installed A200 scope and artifact evidence](upgrades/oma/convergence-a200-point-risk-composition-installed.json)
+
+## Modeled BAR1M active maintenance
+
+Set `Bar1MCloseInputsV1.active_maintenance` with a
+`Bar1MActiveMaintenanceInputsV1` sidecar to simulate an isolated linear
+position using the same Rust strategy endpoint. The sidecar supplies
+qualified mark and settlement FX points, one in-minute native
+`maintenance_check` mandate, and an independent
+`Bar1MExecutableQuoteV1` with synthetic price, depth and source clocks.
+An empty quote tuple declares zero executable depth. Use the equal-thirds
+path and lifecycle policy with one native `ActualFillBracket`. The
+profile starts flat with settlement cash, uses a fixed grid and submits
+the mandate without additional order latency.
+
+The native agenda applies already eligible touches before point updates
+at the same modeled cursor, then evaluates the declared maintenance
+mandate. On breach it cancels accepted protection before the IOC.
+Outstanding unrelated or pending exposure fails closed at the feedback
+frontier. The IOC can use only the declared quote depth. Any unfilled
+position and liabilities stay in the native account. The modeled
+ledger posts at bar close and delivers the ordered receipts at the
+configured publication frontier. Source observations retain their own
+economic, availability and receipt clocks. The native fill audit
+identifies the mandate and the independent quote for each maintenance fill.
+
+Use the same `Bar1MCloseStreamV1` for cumulative admission and checkpoint
+restore. The source plan is fixed, and partial results expose eligible
+source records through the receipt cutoff. The qualified scope covers
+one synthetic isolated linear position and one mandate. Intraminute
+funding, cross and hedge margin, observed venue execution and paper/live
+authority require separate qualification.

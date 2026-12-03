@@ -2,7 +2,7 @@
 use super::invalid;
 use crate::{
     account::{
-        carry::{CarryActionV1, CarryBundleV1},
+        carry::{CarryActionV1, CarryBundleV1, CarryEventV1},
         native_currency::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialReplayRequestV1,
             FinancialResult,
@@ -32,11 +32,23 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     if request.admission != FinancialAdmissionV1::ModelProposal {
         return invalid("maintenance IOC requires modeled admission");
     }
+    let modeled_bounds = bundle.events.iter().find_map(|row| match &row.action {
+        CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+            if spec.fidelity.has_modeled_maintenance() =>
+        {
+            spec.fidelity.modeled_suffix_bounds()
+        }
+        _ => None,
+    });
+    if modeled_bounds.is_some() && checks.len() != 1 {
+        return invalid("modeled BAR maintenance requires one explicit mandate");
+    }
     let mut config = None;
     let mut source_v2 = false;
     let mut order_ids = BTreeSet::new();
     let mut command_ids = BTreeSet::new();
     let mut task_ids = BTreeSet::new();
+    let mut bracket = None;
     let mut business_plan = None;
     let mut business_events = BTreeMap::new();
     for event in &bundle.events {
@@ -80,6 +92,17 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                     }
                 }
             }
+            CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
+                if modeled_bounds.is_some() =>
+            {
+                let [spec] = specs.as_slice() else {
+                    return invalid("modeled BAR maintenance requires one bracket");
+                };
+                if bracket.replace(spec).is_some() {
+                    return invalid("modeled BAR maintenance requires one bracket");
+                }
+            }
+            CarryActionV1::Order(OrderActionV1::Decision { .. }) if modeled_bounds.is_some() => {}
             CarryActionV1::Order(
                 OrderActionV1::ConfigureAlgorithms(_)
                 | OrderActionV1::ConfigureCloseAll(_)
@@ -154,6 +177,28 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         {
             return invalid("maintenance IOC must have distinct IDs and risk-group frontiers");
         }
+        if let Some((open, end)) = modeled_bounds {
+            if business_plan.is_some()
+                || profile.submit_latency_ns != 0
+                || !matches!(owner.method, RiskMethodV1::Gross)
+            {
+                return invalid("modeled BAR maintenance requires immediate isolated gross policy");
+            }
+            let spec = bracket.ok_or(FinancialErrorV1::InvalidInput(
+                "modeled BAR maintenance requires one bracket",
+            ))?;
+            let overlaps = |base: u64, id: u64| {
+                id.checked_sub(base)
+                    .is_some_and(|step| step <= spec.maximum_actions as u64)
+            };
+            if overlaps(spec.template.order_id, check.order_id)
+                || overlaps(spec.command_id_base, check.command_id)
+                || spec.template.task_id == check.task_id
+            {
+                return invalid("modeled BAR maintenance overlaps bracket identity");
+            }
+            validate_modeled_authority(event, check, bundle, open, end, request)?;
+        }
         checks_by_command.insert(check.command_id, (*event, *check));
     }
     if let Some(plan) = business_plan {
@@ -188,6 +233,101 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
         }
+    }
+    Ok(())
+}
+
+fn validate_modeled_authority(
+    event: &CarryEventV1,
+    check: &OrderMaintenanceCheckV1,
+    bundle: &CarryBundleV1,
+    open: i64,
+    end: i64,
+    request: &FinancialReplayRequestV1,
+) -> FinancialResult<()> {
+    const MINUTE: i64 = 60_000_000_000;
+    let at = event.available_at;
+    if !(open..end).contains(&at) {
+        return invalid("modeled BAR mandate is outside the execution interval");
+    }
+    let elapsed = i128::from(at) - i128::from(open);
+    let minute_open = at - (elapsed % i128::from(MINUTE)) as i64;
+    let close = minute_open
+        .checked_add(MINUTE)
+        .ok_or(FinancialErrorV1::Overflow)?;
+    let settled = request
+        .plan
+        .instruments
+        .first()
+        .ok_or(FinancialErrorV1::InvalidInput(
+            "modeled BAR maintenance requires a native position",
+        ))?
+        .settlement;
+    let mut marks = 0;
+    let mut fx = 0;
+    let mut quotes = 0;
+    for source in bundle
+        .events
+        .iter()
+        .filter(|row| event.causes.contains(&row.event_id))
+    {
+        match &source.action {
+            CarryActionV1::MarkObservation {
+                instrument,
+                maximum_age_ns,
+                ..
+            } if instrument.0 == 0
+                && source.economic_at >= minute_open
+                && source.available_at <= at
+                && i128::from(close) - i128::from(source.economic_at)
+                    <= i128::from(*maximum_age_ns) =>
+            {
+                marks += 1
+            }
+            CarryActionV1::FxObservation {
+                asset,
+                maximum_age_ns,
+                ..
+            } if *asset == settled
+                && source.economic_at >= minute_open
+                && source.available_at <= at
+                && i128::from(close) - i128::from(source.economic_at)
+                    <= i128::from(*maximum_age_ns) =>
+            {
+                fx += 1
+            }
+            CarryActionV1::Order(OrderActionV1::Opportunity(quote))
+                if quote.symbol == check.symbol
+                    && quote.role == OrderLiquidityRoleV1::Taker
+                    && source.economic_at >= minute_open
+                    && source.received_at <= at
+                    && i128::from(at) - i128::from(source.economic_at)
+                        <= i128::from(quote.maximum_age_ns) =>
+            {
+                quotes += 1
+            }
+            CarryActionV1::Order(
+                OrderActionV1::Configure { .. }
+                | OrderActionV1::ConfigureRiskObservationsV2(_)
+                | OrderActionV1::ConfigureLiquidity(_),
+            ) => {}
+            _ => return invalid("invalid modeled BAR maintenance cause"),
+        }
+    }
+    let opportunities = bundle
+        .events
+        .iter()
+        .filter(|row| {
+            matches!(
+                &row.action,
+                CarryActionV1::Order(OrderActionV1::Opportunity(_))
+            )
+        })
+        .count();
+    if marks != 1 || fx != 1 || quotes > 1 || quotes != opportunities {
+        return invalid(
+            "modeled BAR maintenance requires distinct qualified mark, FX and optional quote causes",
+        );
     }
     Ok(())
 }
