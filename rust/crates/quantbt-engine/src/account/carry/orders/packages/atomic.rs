@@ -6,6 +6,7 @@
 //! Per-leg admission remains mandatory; joint-only collateral offsets and
 //! temporary unfunded legs are deliberately not supported by this profile.
 use super::*;
+use crate::orders::execution_v1::effective_rules::RuleFrontierV1;
 use quantbt_domain::ids::OrderHandle;
 
 #[path = "atomic_helpers.rs"]
@@ -107,7 +108,7 @@ impl CarrySessionV1 {
             };
             selected
         };
-        if let Err(error) = self.atomic_contract(state, units) {
+        if let Err(error) = self.atomic_contract(state, units, None) {
             let reason = failure_reason(&error);
             state.failed = true;
             state.stopped = true;
@@ -296,7 +297,11 @@ impl CarrySessionV1 {
         {
             return invalid("ATOMIC_PACKAGE_NOT_PENDING_OR_ELIGIBLE");
         }
-        let currency = self.atomic_contract(state, units)?;
+        let fee_frontier = RuleFrontierV1 {
+            effective_at: event.economic_at,
+            available_at: event.available_at,
+        };
+        let currency = self.atomic_contract(state, units, Some(fee_frontier))?;
         let before_risk = self.atomic_risk_snapshot(event.available_at)?;
         let quote = match (state.spec.policy, quote_id) {
             (

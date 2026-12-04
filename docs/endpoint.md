@@ -2456,8 +2456,9 @@ modeled local commit of three independent fixed-lot spot trades forming a
 directed cycle. The native owner reserves all three legs from the available
 wallet before any fill. It commits the quantity, fee and depth changes together
 and exposes the actual postings in each currency. A precommit rejection leaves
-the prior balances and depth in place. The provider must advertise
-`order_package_atomic_multi_currency_v1` before the account opens. This policy
+the prior balances and depth in place. Fees on a participating quote currency
+must be fixed across volume tiers at the package's execution frontier. The
+provider must advertise `order_package_atomic_multi_currency_v1` before the account opens. This policy
 has a local simulation scope. The existing RFQ and modeled spread policies
 retain their single-settlement quote contract.
 

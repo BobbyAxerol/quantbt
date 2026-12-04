@@ -1,5 +1,6 @@
 use super::*;
 use crate::account::risk::{RiskRequestV1, RiskSnapshotV1, assess_risk_v1};
+use crate::orders::execution_v1::effective_rules::RuleFrontierV1;
 use crate::orders::liquidity_v1::LiquidityFidelityV1;
 use quantbt_domain::ids::OrderHandle;
 
@@ -48,6 +49,7 @@ impl CarrySessionV1 {
         &self,
         state: &PackageStateV1,
         units: i64,
+        fee_frontier: Option<RuleFrontierV1>,
     ) -> FinancialResult<Option<CurrencyId>> {
         if !state.spec.policy.uses_atomic_execution()
             || units <= 0
@@ -107,6 +109,17 @@ impl CarrySessionV1 {
                 .get(&place.symbol)
                 .ok_or(FinancialErrorV1::UnknownInstrument)?;
             if multi_currency {
+                let quote_currency = self.order_quote_currency(binding)?;
+                if let Some(frontier) = fee_frontier
+                    && orders
+                        .fee_rules
+                        .get(&(state.spec.account, quote_currency))
+                        .is_some_and(|(rules, _)| rules.fees_vary_by_volume(frontier))
+                {
+                    // A tier change after an earlier fill can increase a later child's debit
+                    // beyond the amount reserved from the starting wallet.
+                    return invalid("ATOMIC_MULTICURRENCY_VOLUME_FEES_UNSUPPORTED");
+                }
                 let (spent, received) = match (binding.kind, place.side) {
                     (OrderInstrumentKindV1::Spot { base, quote }, -1) => (base, quote),
                     (OrderInstrumentKindV1::Spot { base, quote }, 1) => (quote, base),
@@ -594,7 +607,7 @@ impl CarrySessionV1 {
         {
             return invalid("ATOMIC_QUOTE_CONTRACT");
         }
-        self.atomic_contract(state, 1)?;
+        self.atomic_contract(state, 1, None)?;
         for ((node, &ratio), &price) in state
             .spec
             .nodes

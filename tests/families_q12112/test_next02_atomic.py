@@ -13,6 +13,7 @@ from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_replay import native_financial_module
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import OrderExecutionFee, OrderExecutionScheduledCommand
+from quantbt.core.order_execution_rules import OrderExecutionFeeProfile, OrderExecutionFeeSchedule, OrderExecutionFeeTier
 from quantbt.core.package_execution import (
     PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY, SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY, PackagePlan, PackageTrade,
 )
@@ -93,6 +94,47 @@ def test_one_quantum_prefund_shortfall_cannot_use_simultaneous_leg_receipts(b_op
     trace = result.native.order_execution.packages
     assert "ATOMIC_CHILD_ADMISSION_REJECTED" in trace.trace_reasons
     assert not rows(trace, "package_flags")[0]["quantity_complete"]
+
+
+@pytest.mark.parametrize("fee_tier_at", (0, 8), ids=("active-tier", "future-tier"))
+def test_shared_quote_volume_tier_cannot_fund_a_later_atomic_child(fee_tier_at):
+    # A10 -> B20 -> C5 -> A5. The first two symbols share B quote-volume.
+    # Opening B20 covers the second principal exactly. The first fill crosses
+    # the B20 tier and would let the second pay a B1 fee from new proceeds.
+    # Pin the SELL execution domain so the ordinary variable-price fee guard
+    # does not reject a counterexample that uses a single executable price.
+    bindings = (replace(spot(0, 0, 1, quantity_quantum="1"), upper_price_ticks=2),
+                spot(1, 2, 1, quantity_quantum="1"),
+                spot(2, 0, 2, quantity_quantum="1"))
+    legs = ((0, -1, 10, 2), (1, 1, 5, 4), (2, 1, 5, 1))
+    nodes = tuple(PackageTrade(node_id=symbol + 1, not_before=5,
+                               command=command(symbol, symbol, side, lots, price=ticks))
+                  for symbol, side, lots, ticks in legs)
+    plan = PackagePlan(package_id=1, account=0, profile_revision=1, starts_at=2, deadline_at=20,
+                       policy=SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY, nodes=nodes)
+    tape = tuple(opportunity(symbol, symbol, side, 4, ticks, lots)
+                 for symbol, side, lots, ticks in legs)
+    opening = ((0, 0, _wallet(10_000)), (0, 1, _wallet(2_000)), (0, 2, _wallet(500)))
+    value = request((plan,), bindings, tape, opening_balances=opening, as_of=10)
+    base_tier = OrderExecutionFeeTier(minimum_committed_count=0, taker_fees=())
+    higher_tier = OrderExecutionFeeTier(minimum_committed_count=2_000, taker_fees=(_fee(1, "0.2"),))
+    schedules = (OrderExecutionFeeSchedule(revision=1, effective_at=0, available_at=0, tiers=(base_tier,)),)
+    if fee_tier_at:
+        schedules += (OrderExecutionFeeSchedule(revision=2, effective_at=fee_tier_at, available_at=fee_tier_at,
+                                                tiers=(base_tier, higher_tier)),)
+    else:
+        schedules = (replace(schedules[0], tiers=(base_tier, higher_tier)),)
+    fee_profile = OrderExecutionFeeProfile(account=0, currency=1, opening_volume_count=0, schedules=schedules)
+    result = run(replace(value, order_bundle=replace(value.order_bundle, fee_profiles=(fee_profile,))),
+                 family="triangular")
+    trace = result.native.order_execution.packages
+    if fee_tier_at:
+        assert _fill_times(result) == [5, 5, 5]
+        assert balances(result) == {(0, 0): _wallet(9_500), (0, 1): _wallet(2_000), (0, 2): _wallet(500)}
+    else:
+        assert _fill_times(result) == []
+        assert balances(result) == {(account, asset): wallet for account, asset, wallet in opening}
+        assert "ATOMIC_MULTICURRENCY_VOLUME_FEES_UNSUPPORTED" in trace.trace_reasons
 
 
 def test_third_depth_shortfall_rolls_back_staged_fees_and_depth_only():
