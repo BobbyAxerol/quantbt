@@ -48,7 +48,7 @@ impl CarrySessionV1 {
         &self,
         state: &PackageStateV1,
         units: i64,
-    ) -> FinancialResult<CurrencyId> {
+    ) -> FinancialResult<Option<CurrencyId>> {
         if !state.spec.policy.uses_atomic_execution()
             || units <= 0
             || state.matched_units < 0
@@ -63,8 +63,24 @@ impl CarrySessionV1 {
             return invalid("ATOMIC_UNSUPPORTED_SCOPE_OR_UNITS");
         }
         let orders = self.atomic_orders()?;
+        let multi_currency = state.spec.policy == PackagePolicyV1::SimAccountAtomicMultiCurrency;
+        if multi_currency
+            && (state.spec.nodes.len() != 3
+                || state.spec.net_limit_count.is_some()
+                || state.spec.net_currency.is_some()
+                || state.spec.fees_included
+                || state.parent_control.is_some()
+                || !matches!(
+                    state.spec.recovery_policy,
+                    PackageRecoveryV1::Abandon | PackageRecoveryV1::Retry
+                ))
+        {
+            return invalid("ATOMIC_MULTICURRENCY_SCOPE");
+        }
         let mut currency = state.spec.net_currency;
         let mut symbols = BTreeSet::new();
+        let mut spent_assets = BTreeSet::new();
+        let mut received_assets = BTreeSet::new();
         for node in &state.spec.nodes {
             let PackageLegActionV1::Trade(command) = &node.action else {
                 return invalid("ATOMIC_FINANCIAL_LEG_UNSUPPORTED");
@@ -90,13 +106,36 @@ impl CarrySessionV1 {
                 .bindings
                 .get(&place.symbol)
                 .ok_or(FinancialErrorV1::UnknownInstrument)?;
-            let settlement = self.order_quote_currency(binding)?;
-            if currency.is_some_and(|known| known != settlement) {
-                return invalid("ATOMIC_CROSS_SETTLEMENT_FX_UNSUPPORTED");
+            if multi_currency {
+                let (spent, received) = match (binding.kind, place.side) {
+                    (OrderInstrumentKindV1::Spot { base, quote }, -1) => (base, quote),
+                    (OrderInstrumentKindV1::Spot { base, quote }, 1) => (quote, base),
+                    _ => return invalid("ATOMIC_MULTICURRENCY_SPOT_CYCLE_REQUIRED"),
+                };
+                if place.reduce_only
+                    || !spent_assets.insert(spent)
+                    || !received_assets.insert(received)
+                {
+                    return invalid("ATOMIC_MULTICURRENCY_SPOT_CYCLE_REQUIRED");
+                }
+            } else {
+                let settlement = self.order_quote_currency(binding)?;
+                if currency.is_some_and(|known| known != settlement) {
+                    return invalid("ATOMIC_CROSS_SETTLEMENT_FX_UNSUPPORTED");
+                }
+                currency = Some(settlement);
             }
-            currency = Some(settlement);
         }
-        currency.ok_or(FinancialErrorV1::InvalidInput("ATOMIC_EMPTY_PACKAGE"))
+        if multi_currency {
+            if spent_assets != received_assets {
+                return invalid("ATOMIC_MULTICURRENCY_SPOT_CYCLE_REQUIRED");
+            }
+            Ok(None)
+        } else {
+            currency
+                .map(Some)
+                .ok_or(FinancialErrorV1::InvalidInput("ATOMIC_EMPTY_PACKAGE"))
+        }
     }
 
     pub(super) fn atomic_commands(

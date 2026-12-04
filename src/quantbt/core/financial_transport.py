@@ -108,6 +108,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
+    package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,

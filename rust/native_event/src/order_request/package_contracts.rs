@@ -1,12 +1,7 @@
 use super::*;
 
 pub(super) fn atomic(policy: PackagePolicyV1) -> bool {
-    matches!(
-        policy,
-        PackagePolicyV1::SimAccountAtomic
-            | PackagePolicyV1::ModeledNativeSpread
-            | PackagePolicyV1::ModeledRfq
-    )
+    policy.uses_atomic_execution()
 }
 
 pub(super) fn hedge_binding(spec: &PackageSpecV1, hedge: &PackageHedgeV1) -> PyResult<()> {

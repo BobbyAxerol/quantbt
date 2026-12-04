@@ -2429,6 +2429,38 @@ Other specs excluded from generic legacy package execution:
 | `TriangularArbSpec` | needs sequenced path execution, latency, partial-fill propagation, and path PnL |
 | `OptionsVolArbSpec` | `specialized_route`: use the [Options Endpoint](#options-endpoint) with `OptionPackageIntent`, not generic package execution |
 
+### Native spot package migration
+
+For `TriangularArbSpec` workflows, bind the three directed spot trades and
+their currencies, instruments and account using `FamilyExecutionSpec` with
+`family="triangular"`. Supply the typed package request through the existing
+facade.
+
+```python
+endpoint = QuantBTEndpoint.arbitrage(
+    "triangular", family_spec, backend="rust", accounting_backend="native_currency_v1"
+)
+result = endpoint.simulate(financial_request=financial_request)
+```
+
+Use `PackagePlan(policy="sequential", ...)` and `PackageResource` to size each
+dependent trade from the prior leg's available net proceeds. An explicit
+`CarryBundle` and package borrow and repay nodes model financed `stat_arb_pair`
+and `triangular` spot packages in one native account. Borrowing draws the
+specified currency on the package clock and uses that currency's principal
+limit, effective terms and collateral rules. Closing trades and repaying their
+loans are separate actions.
+
+Select `PackagePlan(policy="sim_account_atomic_multi_currency", ...)` for a
+modeled local commit of three independent fixed-lot spot trades forming a
+directed cycle. The native owner reserves all three legs from the available
+wallet before any fill. It commits the quantity, fee and depth changes together
+and exposes the actual postings in each currency. A precommit rejection leaves
+the prior balances and depth in place. The provider must advertise
+`order_package_atomic_multi_currency_v1` before the account opens. This policy
+has a local simulation scope. The existing RFQ and modeled spread policies
+retain their single-settlement quote contract.
+
 You can inspect the live matrix from Python:
 
 ```python

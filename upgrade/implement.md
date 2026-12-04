@@ -82717,3 +82717,27 @@ inode, giữ witness JSON và JUnit. Receipt
 `ea2793e93b8f75151538486b8e062e05da01199cb26f97bc3a5cb7cf70fe24b5`.
 Exit NEXT-05 vẫn cần đối chiếu hai role installed và
 resource/restore trên ứng viên cuối.
+
+##### NEXT-02 · Package native qua lượt chẩn đoán
+
+#69 chạy cả pair hai spot và triangle ba chân.
+Ledger sau trả nợ giữ Q987,57 và NAV A1.006,81 theo
+hai oracle độc lập. #70 có native policy opt-in
+`sim_account_atomic_multi_currency`. Engine giữ vốn
+cho cả ba chân trước fill đầu, rồi commit hoặc hoàn
+cả ledger và depth qua owner đang có. Đường migration
+và giới hạn được ghi ở [SDK arbitrage](../docs/endpoint.md).
+
+Lượt đầu phát hiện commit từ workspace giao dịch đổi
+owner của stream. Đã dùng quy tắc chuyển giao chung
+của STP để giữ owner đang sống và vẫn tiến generation.
+Lượt sau đạt **83/83** cho hai file mới, các route
+triangle/atomic/financial hiện có và ordinary quota.
+Đã kiểm real ELF v1.2.1 từ chối thiếu capability
+atomic trước khi mở session. Giữ phiếu lỗi đầu và
+JUnit lượt chạy lại. Wheel chẩn đoán CP312 SHA-256
+`765a1bce477b174ad2a6ca5f2ff501cc4651756b54375f81efd0b817dd469ee9`.
+Cleanup receipt
+`a90150b8564d88e47130552ee340ed2e6a4470332dc6fc15686a7d0d0642858f`.
+Exit installed direct/rebuilt tiếp tục trên candidate
+ghép cùng NEXT-03/04.

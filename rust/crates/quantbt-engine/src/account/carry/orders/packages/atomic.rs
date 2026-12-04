@@ -6,6 +6,7 @@
 //! Per-leg admission remains mandatory; joint-only collateral offsets and
 //! temporary unfunded legs are deliberately not supported by this profile.
 use super::*;
+use quantbt_domain::ids::OrderHandle;
 
 #[path = "atomic_helpers.rs"]
 mod helpers;
@@ -78,7 +79,10 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let orders = self.atomic_orders()?;
-        let (quote_id, units) = if state.spec.policy == PackagePolicyV1::SimAccountAtomic {
+        let (quote_id, units) = if matches!(
+            state.spec.policy,
+            PackagePolicyV1::SimAccountAtomic | PackagePolicyV1::SimAccountAtomicMultiCurrency
+        ) {
             (None, remaining)
         } else {
             let mut selected = None;
@@ -212,7 +216,7 @@ impl CarrySessionV1 {
                     false,
                     Some("PARENT_SUPERSEDED"),
                 )?;
-                *self = workspace;
+                self.install_order_transaction(workspace);
                 return Ok(());
             }
         } else if state.parent_control.is_some() {
@@ -254,7 +258,7 @@ impl CarrySessionV1 {
             self.order_execution = Some(orders);
             return Ok(());
         }
-        *self = workspace;
+        self.install_order_transaction(workspace);
         if state.fault_stage == Some(8) {
             // This is after promotion: committed facts must never roll back.
             self.poisoned = true;
@@ -295,7 +299,10 @@ impl CarrySessionV1 {
         let currency = self.atomic_contract(state, units)?;
         let before_risk = self.atomic_risk_snapshot(event.available_at)?;
         let quote = match (state.spec.policy, quote_id) {
-            (PackagePolicyV1::SimAccountAtomic, None) => None,
+            (
+                PackagePolicyV1::SimAccountAtomic | PackagePolicyV1::SimAccountAtomicMultiCurrency,
+                None,
+            ) => None,
             (PackagePolicyV1::ModeledNativeSpread | PackagePolicyV1::ModeledRfq, Some(id)) => {
                 let source = self
                     .atomic_orders()?
@@ -363,6 +370,15 @@ impl CarrySessionV1 {
                 .liquidity
                 .take()
         });
+        let prefunded = currency.is_none();
+        if prefunded {
+            // Reserve every child from the starting wallet in this workspace.
+            // No child's receipt can finance another child's admission.
+            for command in &commands {
+                self.atomic_admit_child(event, command)?;
+                fault(state, 3)?;
+            }
+        }
         for (index, command) in commands.iter().enumerate() {
             let OrderCommandKindV1::Place(place) = &command.kind else {
                 unreachable!()
@@ -394,14 +410,13 @@ impl CarrySessionV1 {
                         },
                     );
             }
-            let mut arrival = event.clone();
-            arrival.action = CarryActionV1::Order(OrderActionV1::CommandArrival(command.clone()));
-            self.order_command_arrival(&arrival, command)?;
-            let (handle, order) = self.order_snapshot(place.order_id)?;
-            if !order.lifecycle.lifecycle().is_working() {
-                return invalid("ATOMIC_CHILD_ADMISSION_REJECTED");
-            }
-            fault(state, 3)?;
+            let (handle, order) = if prefunded {
+                self.order_snapshot(place.order_id)?
+            } else {
+                let child = self.atomic_admit_child(event, command)?;
+                fault(state, 3)?;
+                child
+            };
             self.atomic_fill_child(event, handle, order, quote.is_some())?;
             fault(state, 4)?;
             let (_, filled) = self.order_snapshot(place.order_id)?;
@@ -426,19 +441,25 @@ impl CarrySessionV1 {
             self.order_execution.as_mut().expect("orders").liquidity = public;
         }
         fault(state, 5)?;
-        let net =
-            self.atomic_signed_net(first_report, &commands, currency, state.spec.fees_included)?;
-        if state
-            .spec
-            .net_limit_count
-            .is_some_and(|limit| net > i128::from(limit) * i128::from(units))
-        {
-            return invalid("ATOMIC_SIGNED_NET_LIMIT");
-        }
-        if let Some(quote) = &quote
-            && net != i128::from(quote.net_price_count) * i128::from(units)
-        {
-            return invalid("ATOMIC_QUOTE_ALLOCATION_NET_MISMATCH");
+        if let Some(currency) = currency {
+            let net = self.atomic_signed_net(
+                first_report,
+                &commands,
+                currency,
+                state.spec.fees_included,
+            )?;
+            if state
+                .spec
+                .net_limit_count
+                .is_some_and(|limit| net > i128::from(limit) * i128::from(units))
+            {
+                return invalid("ATOMIC_SIGNED_NET_LIMIT");
+            }
+            if let Some(quote) = &quote
+                && net != i128::from(quote.net_price_count) * i128::from(units)
+            {
+                return invalid("ATOMIC_QUOTE_ALLOCATION_NET_MISMATCH");
+            }
         }
         fault(state, 6)?;
         self.order_execution
@@ -480,6 +501,24 @@ impl CarrySessionV1 {
         }
         self.finish_package_atomic(event, state.spec.package_id, units, true, None)?;
         Ok(())
+    }
+
+    fn atomic_admit_child(
+        &mut self,
+        event: &CarryEventV1,
+        command: &OrderCommandV1,
+    ) -> FinancialResult<(OrderHandle, NativeOrderV1)> {
+        let OrderCommandKindV1::Place(place) = &command.kind else {
+            return invalid("ATOMIC_REQUIRES_PLACE_TEMPLATE");
+        };
+        let mut arrival = event.clone();
+        arrival.action = CarryActionV1::Order(OrderActionV1::CommandArrival(command.clone()));
+        self.order_command_arrival(&arrival, command)?;
+        let (handle, order) = self.order_snapshot(place.order_id)?;
+        if !order.lifecycle.lifecycle().is_working() {
+            return invalid("ATOMIC_CHILD_ADMISSION_REJECTED");
+        }
+        Ok((handle, order))
     }
 
     pub(in crate::account::carry::orders) fn package_atomic_feedback(
@@ -559,7 +598,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         let mut workspace = self.checkpoint()?;
         workspace.atomic_store_quote(event, quote)?;
-        *self = workspace;
+        self.install_order_transaction(workspace);
         Ok(())
     }
 }
