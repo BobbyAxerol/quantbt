@@ -228,6 +228,7 @@ def _installed_native_script(core_version: str, native_version: str) -> str:
             probe_native_event_rust_extension,
             resolve_native_event_backend,
         )
+        from quantbt.core.event_contracts import get_event_clock_contract
         from quantbt.core.product_contracts import native_runtime_product_descriptor
 
         def installed_path(module):
@@ -321,48 +322,54 @@ def _installed_native_script(core_version: str, native_version: str) -> str:
         static_bars = 10_000
         static_index = pd.date_range("2025-01-01", periods=static_bars, freq="1h", tz="UTC")
         static_close = 100.0 + 0.01 * np.arange(static_bars, dtype=np.float64)
+        static_close[2], static_close[4] = 101.0, 103.0
+        static_open = np.r_[static_close[0], static_close[:-1]]
         static_frame = pd.DataFrame({
-            "open": np.r_[static_close[0], static_close[:-1]],
-            "high": static_close + 1.0,
-            "low": static_close - 1.0,
+            "open": static_open,
+            "high": np.maximum(static_open, static_close) + 1.0,
+            "low": np.minimum(static_open, static_close) - 1.0,
             "close": static_close,
             "volume": 1_000.0,
         }, index=static_index)
-        static_result = QuantBTEndpoint.event_driven(
-            input_mode="orders",
-            profile="optimize",
-            backend="auto",
-            execution_contract="event_lifecycle_v3_next_open",
-            initial_capital=10_000.0,
-            leverage=5.0,
-            fee_rate=0.0002,
-            use_funding=False,
-        ).simulate(
-            data=static_frame,
-            order_commands=[OrderCommand(
-                timestamp=static_index[1], symbol="BTC", side=OrderSide.BUY,
-                order_type=OrderType.MARKET, qty=0.5, order_id="installed-static",
-            )],
-            symbols=["BTC"],
+        static_contract = "event_lifecycle_v2_next_bar_close"
+
+        def static_endpoint(backend, execution_contract=static_contract):
+            return QuantBTEndpoint.event_driven(
+                input_mode="orders",
+                profile="optimize",
+                backend=backend,
+                execution_contract=execution_contract,
+                initial_capital=10_000.0,
+                leverage=5.0,
+                fee_rate=0.0002,
+                slippage_bps=0.0,
+                use_funding=False,
+            )
+
+        retired_clock = get_event_clock_contract("event_lifecycle_v3_next_open")
+        try:
+            static_endpoint("rust", execution_contract=retired_clock)
+        except ValueError as error:
+            assert str(error).startswith("EVENT_V3_RETIRED:")
+            assert "event_driven_chronological" in str(error)
+        else:
+            raise AssertionError("the installed endpoint accepted a retired V3 clock")
+
+        static_commands = (
+            OrderCommand(
+                timestamp=static_index[2], symbol="BTC", side=OrderSide.BUY,
+                order_type=OrderType.MARKET, qty=0.5, order_id="installed-static-buy",
+            ),
+            OrderCommand(
+                timestamp=static_index[4], symbol="BTC", side=OrderSide.SELL,
+                order_type=OrderType.MARKET, qty=0.5, order_id="installed-static-sell",
+                reduce_only=True,
+            ),
         )
+        static_inputs = dict(data=static_frame, order_commands=static_commands, symbols=["BTC"])
+        static_result = static_endpoint("auto").simulate(**static_inputs)
         assert static_result.metadata["execution_plan_v1"]["backend"] == "python"
-        static_rust_result = QuantBTEndpoint.event_driven(
-            input_mode="orders",
-            profile="optimize",
-            backend="rust",
-            execution_contract="event_lifecycle_v3_next_open",
-            initial_capital=10_000.0,
-            leverage=5.0,
-            fee_rate=0.0002,
-            use_funding=False,
-        ).simulate(
-            data=static_frame,
-            order_commands=[OrderCommand(
-                timestamp=static_index[1], symbol="BTC", side=OrderSide.BUY,
-                order_type=OrderType.MARKET, qty=0.5, order_id="installed-static",
-            )],
-            symbols=["BTC"],
-        )
+        static_rust_result = static_endpoint("rust").simulate(**static_inputs)
         assert static_rust_result.metadata["execution_plan_v1"]["backend"] == "rust"
         assert static_rust_result.metadata["rust_audit_replay"] is False
         assert static_rust_result.metadata["native_static_abi_requested"] == "0.5"
@@ -377,6 +384,12 @@ def _installed_native_script(core_version: str, native_version: str) -> str:
             float(static_rust_result.equity.iloc[-1])
             - float(static_result.equity.iloc[-1])
         ) <= 1e-12
+        # Static commands carry their effective timestamps. V2 fills at those
+        # rows' closes, 101 and 103, for 1.00 gross and 0.0204 in one-way fees.
+        expected_equity = 10_000.9796
+        for result in (static_result, static_rust_result):
+            assert result.metadata["execution_contract_id"] == static_contract
+            np.testing.assert_allclose(result.equity.iloc[-1], expected_equity, rtol=0.0, atol=1e-10)
 
         ir_bars = 2_000
         ir_index = pd.date_range("2025-02-01", periods=ir_bars, freq="1h", tz="UTC")
@@ -528,6 +541,9 @@ def _installed_native_script(core_version: str, native_version: str) -> str:
             "explicit_disable_fails_closed": explicit_disable_fails_closed,
             "static_backend": static_result.metadata["execution_plan_v1"]["backend"],
             "static_explicit_rust_backend": static_rust_result.metadata["execution_plan_v1"]["backend"],
+            "static_execution_contract": static_rust_result.metadata["execution_contract_id"],
+            "static_final_equity": float(static_rust_result.equity.iloc[-1]),
+            "retired_v3_typed_clock_refused": True,
             "ir_batch_boundary_calls": int(batch.metadata["boundary_calls"]),
             "ir_fold_boundary_calls": int(fold_result.metadata["boundary_calls"]),
             "target_final_equity": float(target_audit.final_equity),

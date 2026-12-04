@@ -41,6 +41,28 @@ RI readers and diagnostics are available for the inputs, cutoffs and
 artifact formats described in their receipts. [V4 and BAR1M](../ohlcv_execution.md) ·
 [Release scope by track](convergence-gate-e-5903c73.md#phạm-vi-bàn-giao-trước-release)
 
+The release gate covers the normal supported workflows through the
+existing endpoints. For an ordered next-open backtest, select V4 with
+explicit clocks and a price path. For a supported higher-interval
+strategy with minute data, opt into BAR1M to resolve modeled limit and
+conditional execution against the finer price path. Keep the declared
+path and liquidity assumptions with the result. The release notes carry
+these choices and the profile limits alongside the installation pair.
+
+## Promotion review
+
+| Claim | Required evidence and owner |
+| --- | --- |
+| Installed core/native package and qualified public execution | Release maintainer reviews the checkout and package identity, the ordinary PR/push matrix, the final tag certificate and the public consumer matrix. Q121 reviews the exact funding and symbol-binding controls for #68. |
+| Opt-in OMA profiles | OMA and Q121 review the named modeled profile receipts and their public boundaries. Wider BAR1M, physical hedge and venue/paper/live authority remain claim-specific. |
+| RI readers and diagnostics | RI-01/12 and Q121 review the exact included corpus, tuple and applicability of Step 58 #01/#11/#12/#29. The seven technical CI results belong to their recorded checkout. The 29 final RI signoffs and actual research and production claims stay tracked in the RI register. |
+
+[RI guide §13.3](../../upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion) ·
+[OMA release checklist](../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#194-release-candidate-checklist) ·
+[Release sequence](../testpypi_release_checklist.md#production-sequence)
+
+## Follow-up from the published tag
+
 After publication, start a follow-up upgrade branch from the released
 tag for the remaining profiles and authority checks. Carry forward the
 exact issue clauses, acceptance fixtures, owner and exit test for each

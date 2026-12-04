@@ -33,9 +33,10 @@ def test_phase54b2_static_benchmark_records_auto_policy_but_times_explicit_rust(
     benchmark = _load_benchmark_module()
     frame = benchmark._frame(512)
     observation = benchmark._assert_static_parity(
-        frame, benchmark._static_commands(frame.index), execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
+        frame, benchmark._static_commands(frame.index),
     )
 
+    assert observation["execution_contract_id"] == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     assert observation["auto_backend"] == "python"
     assert observation["auto_reason"] == "public_score_performance_not_stable_enough_for_auto"
     assert observation["explicit_rust_backend"] == "rust"
@@ -51,9 +52,10 @@ def test_phase54b2_ir_benchmark_separates_auto_score_from_explicit_rust_audit() 
     phase = np.arange(len(frame), dtype=np.float64)
     signal = np.where(phase % 120 < 40, 1.0, np.where(phase % 120 < 80, 2.0, 0.0))
     observation = benchmark._assert_ir_parity(
-        frame, signal, np.vstack((signal, signal)), execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
+        frame, signal, np.vstack((signal, signal)),
     )
 
+    assert observation["execution_contract_id"] == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     assert observation["audit_auto_backend"] == "python"
     assert observation["audit_auto_reason"] == "workload_shape_not_certified"
     assert observation["batch_auto_backend"] == "rust"

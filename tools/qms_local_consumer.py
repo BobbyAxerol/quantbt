@@ -14,6 +14,7 @@ def consume(*, core_version=None, native_version=None, witness_transport=False):
     import pandas as pd
     import quantbt
     from quantbt import QuantBTEndpoint, ExecutionConfig, OrderSide, StrategyContextRequirements
+    from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     from quantbt.optimization.meta_selection.config import MetaHistoryContext
     from quantbt.optimization.meta_selection.common import wire
     from quantbt.optimization.meta_selection.history import MetaHistory
@@ -92,7 +93,8 @@ def consume(*, core_version=None, native_version=None, witness_transport=False):
             fee_rate=.0004, use_funding=True, funding_rate=data.funding_rate,
             native_backend="rust", reactive_kernel_mode="single_pass",
             reactive_runtime="numeric_every_bar_v1", report_level="minimal",
-            execution_contract="event_lifecycle_v3_next_open", execution=ExecutionConfig(slippage_bps=1.))
+            execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
+            execution=ExecutionConfig(slippage_bps=1.))
         cfg = replace(config, meta_selection=None if mode is None else dict(mode=mode,
             native_batch_policy="require", min_matured_origins=1, label_observer=True))
         runtime = endpoint.prepare_reactive_walk_forward(data=data, strategy_factory=Factory(),
@@ -102,6 +104,11 @@ def consume(*, core_version=None, native_version=None, witness_transport=False):
             kwargs = {} if mode is None else {"meta_history": MetaHistoryContext(
                 MetaHistory(), "installed-W3", "BTC-linear", "1D", "local-closure")}
             result = runtime.backtest(param_ranges={"direction": [-1., 1.]}, **kwargs)
+            assert result.fold_results
+            for fold in result.fold_results:
+                clock = fold.result.metadata["event_clock_contract"]
+                assert clock["contract_id"] == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
+                assert clock["command_activation_phase"] == "next_bar_close"
             assert runtime._adapter is None and runtime._meta_boundary is None
             return result
         finally:
@@ -147,7 +154,9 @@ def consume(*, core_version=None, native_version=None, witness_transport=False):
         assert not multiprocessing.active_children()
         process_proof = dict(original_pool_account_witness_exact=True, native_tokens=True,
                             closed_children=True, market_ipc_bytes_per_task=0)
+    clock = active.fold_results[0].result.metadata["event_clock_contract"]
     return wire(dict(installed_origin=str(Path(quantbt.__file__).resolve()),
+        execution_contract_id=clock["contract_id"], command_activation_phase=clock["command_activation_phase"],
         core_version=actual_core, native_version=actual_native, python=sys.version,
         native_extension_origin=str(binaries[0]),
         native_extension_sha256=sha256(binaries[0].read_bytes()).hexdigest(),

@@ -82367,3 +82367,42 @@ SHA-256 `a80c38e6f7cc3dbde7f3c1154baf10b0d886241927bff5bbc6dce3909088e7ef`.
 Cổng hosted và release candidate vẫn đang xử lý.
 [Phạm vi dùng ngay và debt theo issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
 [Trình tự public](../docs/testpypi_release_checklist.md#production-sequence)
+
+###### Gate F2 · Kiểm các lệnh chứng nhận release trên cặp đã cài
+
+PR hội tụ #73 mở vào `dev`. Commit định tuyến `f66ad18`
+kích hoạt Core, Native Event API 0.4, QMS và Native Platform.
+Các công cụ chạy thật của Stage B, Phase 78 và QMS W3 còn
+request V3. Dùng V2 cho fixture so sánh close của các cổng này,
+giữ tách biệt với V4 cho backtest có thứ tự giá mở cửa. Chứng cứ
+V3 lịch sử và policy tự chọn backend giữ theo đúng các artifact đã
+ghi nhận. [PR #73](https://github.com/BobbyAxerol/quantbt/pull/73)
+
+Đã kiểm đúng cặp CPython 3.12 của artifact B8 `15763011990`,
+ELF SHA-256 `9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd`.
+Hai nhóm pytest đạt **27/27** và **41/41**. Probe cài thật
+kiểm V3 bị từ chối, static V2 cho equity `10000.9796`
+trên Python auto và Rust explicit, IR batch/fold một điểm
+qua native, cùng đối chứng package và portfolio. W3 dùng
+fixture 180 nến, khớp off/shadow/active và đối chiếu worker
+transport qua ledger, phí, funding, margin và zero market IPC.
+Phase 54B.2 chạy 10.000/2.000 nến, 64 scenario và năm lần
+đo. Phase 78 đạt parity trên route hiện hành trong lượt diagnostic.
+Điều kiện source sạch và cổng Phase 78 đầy đủ thuộc lượt
+release chạy trên SHA cuối. Kết quả R05 vẫn theo sổ riêng.
+
+Một lượt local tuần tự, tối đa 105 giây mỗi probe, 1.536 MiB
+address space, đỉnh RSS khoảng 421 MiB, 192 MiB đĩa và
+sàn 5 GiB/10.000 inode. Đã giữ các lượt lỗi preflight chọn
+wrapper thay vì ELF, oracle timestamp của tape và cách gọi
+CLI. Thu hồi 35.131.392 byte và 1.086 inode sau khi probe
+dừng. Log, hash, artifact gốc và receipt cleanup giữ ở
+`release-follow-up/portable-release-verification`. Cleanup SHA-256
+`fc5306fcc89c17b22ebb1d3b67e6acbda2c525c154c8db12b4a1860059c7322e`.
+
+F2 chờ kết quả CI trên SHA mới và review theo scope promotion.
+Danh sách issue giữ #68 là ứng viên đóng khi qua default branch
+và giữ #69–#72 theo từng hạng mục. Sau khi public consumer đạt,
+bàn giao phần còn mở trên nhánh mới xuất phát từ release tag.
+[Review theo claim và issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Điều kiện Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
