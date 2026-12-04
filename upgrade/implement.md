@@ -82842,3 +82842,59 @@ RI-10 production giữ trạng thái trong sổ tương ứng.
   trả kết quả trên candidate chung.
 
 [Gói năm NEXT đã duyệt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+<a id="next-01-05-local-qualification"></a>
+##### NEXT-01–05 · Nghiệm thu local trên ứng viên hội tụ
+
+Ứng viên `6d295d499ed414e9689c8b316d092648d5f091f7`,
+tree `25fa52b21498c53ddbd0074d80b7109f9a03f9e2`, đã
+push fast-forward đến nhánh được duyệt. [PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+tham chiếu #69–#72 và giữ các issue ở trạng thái mở.
+
+| Artifact CPython 3.12 local | SHA-256 |
+| --- | --- |
+| Core 1.2.1, direct wheel và sdist-built wheel | `319741edb1180a1ca4974ddbd2378016411c532b8533fce028da5b1631e5c5ec` |
+| Core 1.2.1, sdist | `a0d4a664e04efd53bf9a27d9d8498ce46dc0b7eb46c80008ce84930fa0b8b17e` |
+| Native 0.4.4, wheel Linux x86-64 | `df8254fc79cbfd289ff356131788a318c4dd09170540c88422e8dc4b24e40d4c` |
+| ELF nạp ở cả hai bản cài | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Hai môi trường cài độc lập ghim import origin, member
+digest, cùng descriptor native và cùng roster. Mỗi
+vai trò đạt đủ **455/455** ca. Hai lỗi collection
+ban đầu của direct được giữ riêng. Lượt lại chỉ thêm
+thư mục fixture package vào đường dẫn pytest. Kiểm
+origin tiếp tục áp dụng cho core và ELF.
+
+| Phase | Exit local và giới hạn |
+| --- | --- |
+| NEXT-01 | 24 ca trên workflow, archive và exact source ở lượt cuối, cùng hai cổng Rust formatting/Clippy. Kiểm lại 268 kết quả Core archive theo manifest, JUnit và custody gốc. [Biên nhận Core chạy hiện hành](https://github.com/BobbyAxerol/quantbt/actions/runs/47385643777) |
+| NEXT-02 | 85 ca package mỗi vai trò, gồm borrow/quota/repay #69, fixed-lot prefunded #70, fee/depth/precommit, carry và restore. Lỗi bậc phí được từ chối trước khi tạo hold. Native công khai tiền nhiệm từ chối capability mới. |
+| NEXT-03 | 219 ca mỗi vai trò. Bao phủ receipt rehedge, V4 coherent chronology, COR-12, terminal publication, delayed isolated, coherent cross hai market, partial/funding theo profile và warm/detached restore. Actual predecessor trả typed refusal cho cả hai capability BAR1M mới. |
+| NEXT-04 | 45 ca RI/APF mỗi vai trò và chạy lại năm refusal trong tiến trình chưa nạp native. Ghim 1.462 source members và kiểm #72 read-only, money/FX, membership, provider lifecycle, late receipts và archive/CLI. Đối chiếu 216 requirement và 64 dòng V1.2 theo matrix đã ghim. 29 signoff chính thức giữ `OPEN`. Bảy hàng kỹ thuật 01/11/12/19/27/28/29 chờ đính kết quả CI đúng tuple. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| NEXT-05 | 106 ca WFO/tài nguyên mỗi vai trò. Hai witness Mode 4 giống từng byte, với hai fold, bốn đề xuất, năm native batch và năm lần qua FFI, 11 rows, 1.264 scored bars, zero fallback và cache đã release. R04 còn thiếu so sánh toàn study. R05 giữ `INCONCLUSIVE_BENCHMARK`. R06/R07 giữ kết luận theo workload đã chạy. |
+
+Cổng Rust engine có 1.067 ca đạt và 12 ca được cấu hình
+ignore. Wheel native public 0.4.4 tiền nhiệm được kiểm
+bằng đúng ELF `9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd`.
+Receipt archive local SHA-256
+`d4afec5064a778c7594fb1857814d03cc0056bc2519cc5b76d062b603f1d466c`.
+Mode 4 witness SHA-256
+`2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+
+Local dùng một worker. Native build 91,36 giây và
+1.543.200 KiB peak RSS. Bản sdist-built chạy roster
+trong 161,76 giây và 359.152 KiB peak RSS, dưới
+budget 300 giây/1 GiB mỗi vai trò. Cleanup của ứng viên
+thu hồi 169.480.192 byte và 7.729 inode, kiểm 576 hash
+artifact/log/fixture và giữ Rust target đang dùng.
+Receipt SHA-256
+`5555d577e5be4ab9bab524f8f9ab31a526a3c0df38bbf8340822e4729aff6a63`.
+
+Lịch chạy trên đúng pin gồm [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47385643777),
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47385650824),
+[Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47385656627)
+và [TestPyPI validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47385662898).
+Kết luận qualification chờ đủ CI và kiểm lại custody
+của artifact hosted. Commit tài liệu biên nhận nằm sau
+pin đã thử ở trên. NEXT-06 giữ gate chứng nhận,
+merge và phát hành.
