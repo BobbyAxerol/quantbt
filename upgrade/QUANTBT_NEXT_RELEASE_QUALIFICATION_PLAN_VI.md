@@ -426,7 +426,7 @@ Ngân sách local mỗi role NEXT-02/03/04 là một worker, tối đa 300 giây
 <a id="next-01-05-goal-approval"></a>
 ## 10. Gói duyệt một lần · NEXT-01 đến NEXT-05
 
-**Chờ duyệt toàn gói.** Goal đề xuất `quantbt-next-01-05-qualification`. Hoàn tất cả năm phase của ứng viên `1.3.0` theo scope freeze NEXT-00 `f56e310c2885b4630cc9cedfe6bc8e0ccff3ec48`. Exit cuối là báo cáo trên đúng SHA/tree/core/native đủ điều kiện trình NEXT-06. Phê duyệt gói cấp quyền triển khai, kiểm thử, xử lý gap kỹ thuật và commit trong phạm vi từng hàng. [Scope freeze](#next-00-frozen-scope) · [Unified plan](implement.md#next-01-05-bundle)
+**Đã duyệt toàn gói.** Goal `quantbt-next-01-05-qualification` đang thực hiện theo §10 đã ghim tại `e21e5a7`. Hoàn tất cả năm phase của ứng viên `1.3.0` theo scope freeze NEXT-00 `f56e310c2885b4630cc9cedfe6bc8e0ccff3ec48`. Exit cuối là báo cáo trên đúng SHA/tree/core/native đủ điều kiện trình NEXT-06. Phê duyệt một lần bao phủ triển khai, xử lý gap, nghiệm thu, cleanup, commit từng phase và CI xác minh trong phạm vi bên dưới. [Scope freeze](#next-00-frozen-scope) · [Unified plan](implement.md#next-01-05-bundle)
 
 | Phase và owner | Phạm vi tự xử lý | Exit bắt buộc |
 | --- | --- | --- |
@@ -449,6 +449,6 @@ NEXT-06 giữ quyết định hội tụ cuối, chứng nhận release, đổi 
 
 Goal hoàn tất khi NEXT-01–05 đạt exit bắt buộc trên artifact tương ứng và có bản đối chiếu delta trên SHA/tree ứng viên chung. Nộp source/core/native hashes, test roster và kết quả thực, CI run/job, cleanup, issue disposition, 29 signoff theo claim và điểm còn nợ có owner. Scope bắt buộc chưa đạt được ghi blocker và phép thử còn thiếu. Trình gói riêng cho NEXT-06 với candidate và phạm vi chứng nhận.
 
-### 10.3 Nội dung để duyệt và bật Goal
+### 10.3 Nội dung đã duyệt để bật Goal
 
 > Tôi duyệt một lần toàn bộ NEXT-01 đến NEXT-05 theo §10 của guide và unified `upgrade/implement.md`. Goal `quantbt-next-01-05-qualification`. Tự triển khai, xử lý gap trong NEXT-00, nghiệm thu từng phase, gắn bằng chứng CI, cleanup và commit. Được push fast-forward nhánh ứng viên, mở draft PR vào dev và chạy lại CI xác minh đúng scope. Tái dùng ba reviewer khi có việc độc lập. Hoàn tất cả năm phase rồi trình exact SHA/tree, artifact, nợ còn lại và gói duyệt NEXT-06 riêng.
