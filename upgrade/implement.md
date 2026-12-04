@@ -82546,3 +82546,58 @@ address space, 16 MiB scratch và sàn 10.000 inode.
 Cleanup thu 8.192 byte, giữ hash của các biên nhận
 release, SHA-256
 `66aafdf3e9aef2a59e2e53825db03052a530dc6cc3292467117bbb120a4591b3`.
+
+<a id="post-v121-next-release"></a>
+### QuantBT sau v1.2.1 · Nghiệm thu phiên bản kế tiếp
+
+Ngày 04-12-2026 UTC. Trạng thái `PLAN_REVIEW_READY` trên
+`feat/quantbt-post-v1.2.1-qualification`. Goal là mở rộng
+execution, account/risk và readback qua SDK trên phạm vi đã
+được duyệt, rồi nghiệm thu cùng một cặp core/native và phát
+hành đúng capability. Mốc public là `v1.2.1` tại
+`4794f92f9f052ef90bd081f0375400c1f752bf73`. Đề xuất
+`1.3.0` nếu nhận các capability opt-in mới. Bản sửa hẹp
+có thể đi `1.2.2` theo quyết định maintainer.
+[Guide chi tiết và source pins](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#release-envelope)
+
+| Hướng | Scope giữ từ v1.2.1 và debt phải disposition |
+| --- | --- |
+| Q121 · 16 phase | 16.1–16.6 đã có nghiệm thu scoped. Giữ 16.7 P0–P3, 16.8 W01–W06, ACC, R04–R07, 19 follow-up và 12 RC theo guide. #69 hai funded spot legs, #70 public triangle atomic, #71A rebase và #71B joint path, #72 chốt diagnostics/optimizer. #68 là regression của PR #74. [Q121](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-q121) · [Issue exits](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-issues) |
+| RI · 12 track | 29 signoff mở và bảy B8 technical PASS scoped. Chốt từng claim V11-01/31, Original INT-02/V11-16/ALC-05, signed cash/FX/membership/archive và 64 dispositions V1.2. RI-10 production `PLAN_ONLY`, RI-F 0 lượt xem. [RI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ri) |
+| OMA · 12 track | C1.1–C1.3, COR-12, A206/A207 giữ phạm vi đã qua. Bốn increment là delay qua phút, coherent cross nhiều market, physical hedge và funding/FX rộng hơn. Duy trì V4 và BAR1M opt-in. Ghi đủ 32 COR/SDK và 23 ID theo 10 nhóm owner. [OMA](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-oma) |
+| CI và SDK | Đưa fix `4018dc5` vào tuyến `dev`, sửa roster Nightly/TestPyPI, exact pair QMS, migration và capability của profile đã nghiệm thu. Tách archived V3 khỏi current tests. [Cổng CI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ci) |
+
+| Gói | Owner và exit gate |
+| --- | --- |
+| NEXT-00 · scope freeze | Maintainer và owner ba hướng ghim source/core/native, guides, profile, issue clauses, fixtures/oracles và budgets. Chốt từng claim và dependency có thể thực thi. |
+| NEXT-01 · CI | Release maintainer kiểm workflow/roster/artifact. PR chứa fix, current/archive selectors và consumer xác nhận đúng cặp. |
+| NEXT-02 · packages | Q121/OMA kiểm solved path #69 và #70 qua public installed, cash/debt/fee/reserve và atomic failure/restore theo policy. |
+| NEXT-03 · lifecycle và risk | Q121/OMA và RI consumer kiểm #71, delay qua close, coherent risk, fee/cash và checkpoint. Physical hedge và multi-currency dùng gate của từng profile. |
+| NEXT-04 · RI/APF | RI, portfolio/data và Q121 chốt #72, source authority và readback theo 29 signoff cùng CI áp dụng. Đi song song phần read-only khi producer đã ghim. |
+| NEXT-05 · WFO/resource | Q121/WFO và RI/OMA giữ mode/schedule/outputs/work, exact installed và resource bounds. R05 giữ `INCONCLUSIVE_BENCHMARK` đến khi đủ same-work. |
+| NEXT-06 · hội tụ | Release maintainer và reviewer ghim exact SHA/tree, artifacts, all affected CI, capability matrix, PR/issue closure, rollback và scope quyết định publish riêng. |
+
+Mỗi gói ghi requirement → public route → source/symbol →
+owner → clock/capability → evidence → exit test → gap.
+Lưu disposition của debt theo từng claim và ba trục
+conformance, observed và calibration. Mục deferred có
+owner, điều kiện đóng và đường tiếp nối. Báo cáo mỗi gói
+sau khi chạy, kèm phần đạt, failure, debt, cleanup và
+quyết định kế tiếp. [Thứ tự, budget và cách ghi debt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-execution) · [Quy tắc nghiệm thu](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-debt-reporting) · [Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Đợt này hoàn thành audit nguồn và kế hoạch. Hành động để
+review là gói NEXT-00, gồm phạm vi #69–#72 và thứ tự tích
+hợp cho cặp phát hành mới. Runtime, CI và phát hành theo
+gate riêng của guide.
+
+Kiểm tra tài liệu đạt liên kết và anchor mới, đủ 16/12/12
+phase/track, 19/19 follow-up và 12/12 RC Q121, 29/29 RI
+signoff, 32/32 COR/SDK và 23/23 ID authority OMA. Đã đối
+chiếu census 714 ID và ba hash guide với sổ nguồn. Một
+worker có ngân sách 90 giây, 512 MiB address space và
+32 MiB đĩa tăng thêm. Cleanup thu hồi thực 12.288 byte
+và hai inode. Receipt SHA-256
+`d5b687d162cb89cbef2f437efeeffd1613865fa01f58ab5c2d415a167c29f647`
+giữ hash guide, logs của cả các lượt kiểm lỗi và source
+trước khi ghi dòng biên nhận này. Đợt lập kế hoạch có
+zero runtime run, build và CI.
