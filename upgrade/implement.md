@@ -82779,3 +82779,32 @@ byte và 11 inode. Receipt SHA-256
 `447c61a15c6359934c855ff962f4dfb15f4a00d0abbcac3b3f3670e1c82caba6`.
 Source cuối có thêm sửa label codec cho native error.
 Exit chờ build và hai role installed đúng source cuối.
+
+##### NEXT-04 · APF Diagnostics và RI readback
+
+#72 dùng Diagnostics đọc-only trên exact cohort.
+Oracle cho correlation có dấu, MI theo nats và
+covariance PSD giữ đúng trọng số cùng contributions.
+So parity SDK/memory/archive/CLI với cutoff cố định.
+Đã nối cùng các phép kiểm #69/#70 và BAR1M receipt
+đến muộn vào consumer thật. Cash/FX và membership
+giữ signed facts trong profile có đủ authority, trả
+typed refusal hoặc giá trị thiếu cho scope ngoài claim.
+
+Scope chẩn đoán đạt đủ 25 ca RI/APF, gồm ba #72,
+ba producer-readback, 11 Quick native cash, sáu FX
+và hai stage/cutoff. Lượt chọn rộng có một test
+historical thiếu artifact khi chưa áp roster, giữ fail
+riêng. Cổng current với đúng roster đạt 34 và
+deselected đúng node archive. Giữ 268 ID archive và
+hai preimage của node lịch sử trong file APF-13.
+Source guard ghim đủ 42 file product delta từ B8
+đến `9d80f9c` và giữ baseline archive.
+Receipt cleanup source
+`abd0f3ee209c0f7814021421708e2e6a99cd775b671a589316512669d4f5ad0b`,
+guard
+`7cf6ba33ea9a8001fa06efcd1f161bdb218cb34c6ceb3c26e606b6bfb3bf898e`.
+Hai role installed và cổng CI sẽ ghép vào signoff
+kỹ thuật áp dụng. 29 signoff chính thức, RI-F và
+RI-10 production giữ trạng thái trong sổ tương ứng.
+[#72 và cổng RI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-frozen-scope)

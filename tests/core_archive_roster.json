@@ -5,13 +5,14 @@
       "group": "stage3-u04-u07",
       "legacy_source_sha256": {
         "test_prior_exact_native_and_public_artifacts_are_retained": [
-          "4c2bd2d27919092fb82fac663def7e67deea62a2d456bb7be662fce496aaf8bc"
+          "4c2bd2d27919092fb82fac663def7e67deea62a2d456bb7be662fce496aaf8bc",
+          "4a94e75d4c63d3f85a3dfd5f851a08bef64cfc85a5bd60be66b4045281bcb9aa"
         ]
       },
       "nodes": [
         "test_prior_exact_native_and_public_artifacts_are_retained"
       ],
-      "sha256": "4a94e75d4c63d3f85a3dfd5f851a08bef64cfc85a5bd60be66b4045281bcb9aa"
+      "sha256": "db588a940836ab9ef831d14f65e2f40ceacfb5848c65b1115ea4980fc10152d1"
     },
     "tests/final_q121164/test_full_trace.py": {
       "group": "stage3-u04-u07",

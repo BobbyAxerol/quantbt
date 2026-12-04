@@ -26,6 +26,53 @@ B8_SOURCE_CHANGES = frozenset({
 })
 
 
+CURRENT_SOURCE_COMMIT = "9d80f9cbe8636d2a9ab62ba944da0e687498d526"
+NEXT_RELEASE_SOURCE_CHANGES = frozenset({
+    "rust/crates/quantbt-engine/src/account/carry/orders/control.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_execution.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_maintenance.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_helpers.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/stp.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/package_output.rs",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+    "rust/crates/quantbt-engine/src/orders/liquidity_v1/types.rs",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/types.rs",
+    "rust/native_event/src/carry_request.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "rust/native_event/src/order_output/liquidity.rs",
+    "rust/native_event/src/order_output/packages.rs",
+    "rust/native_event/src/order_request/guards.rs",
+    "rust/native_event/src/order_request/liquidity.rs",
+    "rust/native_event/src/order_request/mod.rs",
+    "rust/native_event/src/order_request/package_contracts.rs",
+    "rust/native_event/src/order_request/packages.rs",
+    "rust/native_event/src/order_request/risk_observations.rs",
+    "src/quantbt/backends/bar1m_stream_adapter.py",
+    "src/quantbt/contracts/bar1m.py",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/core/liquidity_execution.py",
+    "src/quantbt/core/order_business.py",
+    "src/quantbt/core/order_contingent.py",
+    "src/quantbt/core/order_execution.py",
+    "src/quantbt/core/order_maintenance.py",
+    "src/quantbt/core/package_execution.py",
+    "src/quantbt/core/risk.py",
+    "src/quantbt/planning/bar1m.py",
+    "src/quantbt/planning/bar1m_active_maintenance.py",
+    "src/quantbt/planning/bar1m_cross_margin.py",
+    "src/quantbt/planning/point_risk.py",
+})
+
+
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -137,14 +184,15 @@ def profile() -> SourceProfile:
 
 @lru_cache(maxsize=1)
 def convergence_profile() -> SourceProfile:
-    """Bind Gate E source checks to the approved convergence tuple and repairs."""
+    """Bind exact source checks through Gate E and the approved package/risk successor."""
     from tools.portfolio_repair_source_guard import _committed_source_hashes
 
     historical = profile()
     for ancestor, descendant in (
         (historical.source_commit, B8_APPROVAL_COMMIT),
         (B8_APPROVAL_COMMIT, B8_SOURCE_COMMIT),
-        (B8_SOURCE_COMMIT, "HEAD"),
+        (B8_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
+        (CURRENT_SOURCE_COMMIT, "HEAD"),
     ):
         subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
     approved = _committed_source_hashes(B8_APPROVAL_COMMIT, SCOPES)
@@ -152,7 +200,11 @@ def convergence_profile() -> SourceProfile:
     delta = {name for name in approved.keys() | successor.keys() if approved.get(name) != successor.get(name)}
     if delta != B8_SOURCE_CHANGES:
         raise AssertionError(f"unreviewed/missing Gate E source changes: {sorted(delta ^ B8_SOURCE_CHANGES)}")
-    return replace(historical, source_commit=B8_SOURCE_COMMIT, members=MappingProxyType(successor))
+    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
+    delta = {name for name in successor.keys() | current.keys() if successor.get(name) != current.get(name)}
+    if delta != NEXT_RELEASE_SOURCE_CHANGES:
+        raise AssertionError(f"unreviewed/missing NEXT-02/03 source changes: {sorted(delta ^ NEXT_RELEASE_SOURCE_CHANGES)}")
+    return replace(historical, source_commit=CURRENT_SOURCE_COMMIT, members=MappingProxyType(current))
 
 
 def assert_reviewed_member(name: str, expected_legacy: str | None = None) -> bytes:

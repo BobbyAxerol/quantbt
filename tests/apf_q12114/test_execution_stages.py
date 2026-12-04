@@ -24,13 +24,13 @@ def stage_source(anchor, rows, **changes):
     return dict(schema=STAGE_SCHEMA, anchor=anchor, bindings=match | changes, watermark_ns=35, facts=rows)
 
 
-def review(directory, expected, observed, *, as_known=24, ready=35):
+def review(directory, expected, observed, *, as_known=24, ready=35, end=35):
     sources = []
     for side, data in (("expected", expected), ("observed", observed)):
         record = Record.of(data)
         path = directory / (side + ".json")
         path.write_text(record.payload)
-        witness = bind_regime_evidence_source(record.identity, role="development", start_ns=0, end_ns=35, ready_ns=ready)
+        witness = bind_regime_evidence_source(record.identity, role="development", start_ns=0, end_ns=end, ready_ns=ready)
         sources.append(Source(side, str(path), record.identity, path.stat().st_size, witness))
     access = AccessPolicy("sealed-stage", ("development",), tuple(s.witness.manifest_id for s in sources), ready, "diagnostic")
     catalog = EvidenceCatalog(sources, access)
