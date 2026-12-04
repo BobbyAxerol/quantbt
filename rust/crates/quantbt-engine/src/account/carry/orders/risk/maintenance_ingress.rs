@@ -66,6 +66,9 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         })
         .transpose()?
         .unwrap_or_default();
+    if shared_pool && !delayed.is_empty() {
+        return invalid("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk");
+    }
     let mut config = None;
     let mut source_v2 = false;
     let mut order_ids = BTreeSet::new();
@@ -498,4 +501,107 @@ fn validate_modeled_authority(
         }
     }
     Ok(liquidity_id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        super::test_support::{A, fixture},
+        *,
+    };
+    use crate::{
+        account::{carry::CARRY_SCHEMA_V1, native_currency::FinancialRetentionV1},
+        orders::liquidity_v1::{LiquidityFidelityV1, LiquiditySpecV1},
+    };
+    use quantbt_domain::ids::AccountId;
+    use std::sync::Arc;
+
+    #[test]
+    fn coherent_pool_refuses_same_minute_delayed_maintenance_links() {
+        let (session, _) = fixture(100, 0);
+        let mut plan = session.account.plan.clone();
+        let shared = Arc::make_mut(&mut plan);
+        shared.accounts.push(AccountId(1));
+        shared.instruments.push(shared.instruments[0].clone());
+        let mut opening = session.account.state().clone();
+        opening.positions.clear();
+        let mut valuation = session.frame.clone();
+        valuation.as_of = 2 * MINUTE;
+        let request = FinancialReplayRequestV1 {
+            version: 1,
+            plan,
+            opening,
+            operations: vec![],
+            admission: FinancialAdmissionV1::ModelProposal,
+            retention: FinancialRetentionV1::Audit,
+            valuation,
+        };
+        let event = |event_id, at, causes, action| CarryEventV1 {
+            event_id,
+            source_id: event_id,
+            source_sequence: 0,
+            economic_at: at,
+            available_at: at,
+            received_at: at,
+            microstep: 0,
+            revision: 0,
+            causes,
+            fees: vec![],
+            action: CarryActionV1::Order(action),
+        };
+        let check = |id, at, causes| {
+            event(
+                id,
+                at,
+                causes,
+                OrderActionV1::MaintenanceCheck(OrderMaintenanceCheckV1 {
+                    account: A,
+                    symbol: 0,
+                    order_id: id,
+                    task_id: id,
+                    command_id: id,
+                    maximum_lots: 1,
+                    limit_ticks: 100,
+                }),
+            )
+        };
+        let mut bundle = CarryBundleV1 {
+            version: CARRY_SCHEMA_V1,
+            events: vec![
+                event(
+                    1,
+                    0,
+                    vec![],
+                    OrderActionV1::ConfigureLiquidity(LiquiditySpecV1 {
+                        revision: 1,
+                        model_id: 1,
+                        fidelity: LiquidityFidelityV1::ModeledBarPathCrossMarketV1 {
+                            execution_open_at: 0,
+                            execution_end_at: 2 * MINUTE,
+                            primary_symbol: 0,
+                            hedge_symbol: 1,
+                        },
+                        maximum_levels: 1,
+                        maximum_age_ns: MINUTE,
+                        participation_ppm: Some(1_000_000),
+                    }),
+                ),
+                check(2, MINUTE + 20, vec![]),
+                check(3, MINUTE + 30, vec![2]),
+            ],
+            maximum_events: 16,
+            max_events_per_timestamp: 16,
+            max_microstep: 16,
+        };
+        assert_eq!(
+            validate_maintenance_ingress(&request, &bundle),
+            invalid("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk")
+        );
+        // Two independent checks can reach the next ingress gate.
+        bundle.events[2].causes.clear();
+        assert_eq!(
+            validate_maintenance_ingress(&request, &bundle),
+            invalid("maintenance IOC requires a declared order risk owner")
+        );
+    }
 }

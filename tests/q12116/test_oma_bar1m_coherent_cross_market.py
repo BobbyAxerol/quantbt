@@ -86,14 +86,14 @@ def _points(instrument, marks, *, offset=20, reverse_layers=False):
             for need, (target, identity) in zip(source.request.requirements, binding_terms, strict=True)))
 
 
-def _mandate(identity, at, causes, *, event_id):
-    return maintenance_check(event_id=event_id, at=at, account=0, symbol=0,
+def _mandate(identity, at, causes, *, event_id, account):
+    return maintenance_check(event_id=event_id, at=at, account=account, symbol=0,
         order_id=identity, task_id=identity, command_id=identity, source_id=10_000 + event_id,
         source_sequence=0, maximum_lots=10, limit_ticks=95, causes=tuple(causes))
 
 
 def coherent_cross_case(*, mode="basis", depth=4, quote_side=-1, path="OHLC", reverse=False,
-                        missing_mark=False, stale_mark=False):
+                        missing_mark=False, stale_mark=False, trading_account=0):
     if mode == "common":
         left = right = ("100", "110", "90", "100")
     else:
@@ -118,14 +118,16 @@ def coherent_cross_case(*, mode="basis", depth=4, quote_side=-1, path="OHLC", re
                                                              source_record_id="joint-executable-95"),)
     checks = []
     if mode.startswith("staggered"):
-        checks.append(_mandate(EARLY, C3 + 22 * SECOND, (MARK_ID + 1, FX_ID + 1, HEDGE_MARK), event_id=900))
+        checks.append(_mandate(EARLY, C3 + 22 * SECOND, (MARK_ID + 1, FX_ID + 1, HEDGE_MARK),
+                               event_id=900, account=trading_account))
     if mode != "staggered-healthy":
         for index in range(1, minutes):
             causes = (MARK_ID + index, FX_ID + index, HEDGE_MARK + index)
             if quote is not None:
                 causes += (quote.event_id,)
             checks.append(_mandate(REDUCTION + index - 1, C2 + index * MINUTE + 30 * SECOND,
-                                  causes[::-1] if reverse else causes, event_id=900 + index))
+                                  causes[::-1] if reverse else causes,
+                                  event_id=900 + index, account=trading_account))
     active = replace(market.active_maintenance,
         point_risk=_points(market.instrument_id, left, reverse_layers=reverse), executable_quotes=quotes,
         maintenance=checks[0], additional_checks=tuple(checks[1:]))
@@ -138,19 +140,21 @@ def coherent_cross_case(*, mode="basis", depth=4, quote_side=-1, path="OHLC", re
     policy = replace(task.policy, stop=LevelSpecV1("distance_ticks", 98), stop_limit=LevelSpecV1("distance_ticks", 99),
                      take_profits=tuple(replace(tp, trigger=LevelSpecV1("distance_ticks", 70),
                          limit=LevelSpecV1("distance_ticks", 75)) for tp in task.policy.take_profits))
-    task = replace(task, policy=policy, deadline_at=horizon + 10)
+    task = replace(task, policy=policy, deadline_at=horizon + 10,
+                   template=replace(task.template, account=trading_account))
     risk = orders.initial_risk
     primary_mark = replace(risk.frame.marks[0], maximum_age_ns=horizon + MINUTE)
     marks = (primary_mark, replace(primary_mark, maximum_age_ns=2 * SECOND) if stale_mark else primary_mark)
     fx = tuple(replace(price, maximum_age_ns=horizon + MINUTE) for price in component.fx)
-    trader = replace(risk.profiles[0], margin=MarginParameters(.05, .01), maximum_age_ns=horizon + MINUTE)
+    trader = replace(risk.profiles[0], account=trading_account,
+                     margin=MarginParameters(.05, .01), maximum_age_ns=horizon + MINUTE)
     risk = replace(risk, profiles=(trader, replace(trader, account=1)), frame=replace(risk.frame, marks=marks, fx=fx))
-    entry = _command(HEDGE_ORDER, C2 - 5, 0, -1, 10, 100)
+    entry = _command(HEDGE_ORDER, C2 - 5, trading_account, -1, 10, 100)
     entry = replace(entry, command=replace(entry.command, symbol=1))
     orders = replace(orders, instruments=(primary, hedge), scheduled_commands=(entry,), initial_risk=risk,
         decision_times=(C3 + 19, close + 19), algorithm_bundle=replace(orders.algorithm_bundle, tasks=(task,)))
-    balances = ((0, 1, (200, 0, 0, 0, 0, 0, 0)), (1, 1, (10, 0, 0, 0, 0, 0, 0)))
-    request = FinancialExecutionRequestV1(financial=replace(component, accounts=(0, 1), as_of=horizon,
+    balances = ((trading_account, 1, (200, 0, 0, 0, 0, 0, 0)), (1, 1, (10, 0, 0, 0, 0, 0, 0)))
+    request = FinancialExecutionRequestV1(financial=replace(component, accounts=(trading_account, 1), as_of=horizon,
         opening_balances=balances[::-1] if reverse else balances, order_bundle=orders,
         instruments=(component.instruments[0], component.instruments[0]), marks=marks, fx=fx,
         risk_request=replace(risk, frame=replace(risk.frame, as_of=horizon))))
@@ -158,13 +162,15 @@ def coherent_cross_case(*, mode="basis", depth=4, quote_side=-1, path="OHLC", re
 
 
 class CrossActor:
-    def __init__(self, views=None):
+    def __init__(self, views=None, *, trading_account=0):
         self.views = [] if views is None else views
+        self.trading_account = trading_account
 
     def on_order_event(self, context):
-        cash = sum(context.known_balance_count(0, 1, bucket) or 0 for bucket in range(3))
-        self.views.append([context.received_at, context.known_position_count(0, 0) or 0,
-                           context.known_position_count(0, 1) or 0, cash, context.known_balance_count(1, 1, 0)])
+        trader = self.trading_account
+        cash = sum(context.known_balance_count(trader, 1, bucket) or 0 for bucket in range(3))
+        self.views.append([context.received_at, context.known_position_count(trader, 0) or 0,
+                           context.known_position_count(trader, 1) or 0, cash, context.known_balance_count(1, 1, 0)])
 
 
 def _execute(request, market, feedback):
@@ -174,13 +180,15 @@ def _execute(request, market, feedback):
     return result, actor
 
 
-def _pool_oracle(result, *, cash, lots, realized, nav, mm, headroom):
+def _pool_oracle(result, *, cash, lots, realized, nav, mm, headroom, trading_account=0):
     assert [(row["account"], row["available"], row["reserved"]) for row in _rows(result, "account.terminal_balances")
-            if row["currency"] == 1] == [(0, cash, 0), (1, 10, 0)]
+            if row["currency"] == 1] == sorted([(trading_account, cash, 0), (1, 10, 0)])
     assert [(row["account"], row["instrument"], row["lots"], row["realized_native_count"])
-            for row in _rows(result, "account.terminal_positions")] == [(0, 0, lots, realized), (0, 1, -10, 0)]
+            for row in _rows(result, "account.terminal_positions")] == [
+                (trading_account, 0, lots, realized), (trading_account, 1, -10, 0),
+            ]
     pool, = result.native.risk_summary()["actual"]["margin_pools"]
-    assert pool["physical_accounts"] == [0, 1]
+    assert pool["physical_accounts"] == [trading_account, 1]
     assert result.nav == pytest.approx(2 * nav)
     assert pool["maintenance_margin"] == pytest.approx(2 * mm)
     assert pool["eligible_collateral"] - pool["maintenance_margin"] == pytest.approx(2 * headroom)
@@ -274,17 +282,19 @@ def detached_cross_market_reader():
     record = json.load(sys.stdin)
     assert str(Path(quantbt.__file__).resolve()) == record["core"]
     assert str(Path(native.__file__).resolve()) == record["native"]
-    request, market = coherent_cross_case(mode="staggered")
+    trading_account = record["trading_account"]
+    request, market = coherent_cross_case(mode="staggered", trading_account=trading_account)
     prepared = prepare_bar1m_close(request, market, feedback_policy=record["feedback"])
     checkpoint = Bar1MCloseCheckpointV1.from_manifest(record["manifest"], base64.b64decode(record["packet"]))
     restored, state = Bar1MCloseStreamV1.restore(prepared, checkpoint, expected_sha256=record["seal"],
                                                 caller_schema=CALLER)
     with restored:
-        actor = CrossActor(json.loads(state))
+        actor = CrossActor(json.loads(state), trading_account=trading_account)
         restored.append(request.financial.as_of, expected_generation=0)
         restored.drain(actor)
         result = restored.result(finalize=True)
-        _pool_oracle(result, cash=174, lots=6, realized=-20, nav=24, mm=16.4, headroom=7.6)
+        _pool_oracle(result, cash=174, lots=6, realized=-20, nav=24, mm=16.4, headroom=7.6,
+                     trading_account=trading_account)
         assert len(fills(result)) == 3
         assert actor.views[-1][1:] == [6, -10, 174, 10]
 
@@ -294,12 +304,22 @@ def test_joint_cross_market_packet_recovers_in_detached_process(feedback):
     import quantbt
     from _quantbt_native import _quantbt_native as native
 
-    prepared = prepare_bar1m_close(*coherent_cross_case(mode="staggered"), feedback_policy=feedback)
+    trading_account = 9
+    request, market = coherent_cross_case(mode="staggered", trading_account=trading_account)
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
     with Bar1MCloseStreamV1(prepared, horizon=C3) as owner:
-        actor = CrossActor()
+        actor = CrossActor(trading_account=trading_account)
         owner.drain(actor)
         checkpoint = owner.checkpoint(caller_schema=CALLER, caller_state=json.dumps(actor.views).encode())
+        owner.append(request.financial.as_of, expected_generation=0)
+        owner.drain(actor)
+        result = owner.result(finalize=True)
+        _pool_oracle(result, cash=174, lots=6, realized=-20, nav=24, mm=16.4, headroom=7.6,
+                     trading_account=trading_account)
+        assert len(fills(result)) == 3
+        assert actor.views[-1][1:] == [6, -10, 174, 10]
     record = dict(manifest=checkpoint.manifest(), seal=checkpoint.fingerprint, feedback=feedback,
+                  trading_account=trading_account,
                   packet=base64.b64encode(checkpoint.packet).decode("ascii"),
                   core=str(Path(quantbt.__file__).resolve()), native=str(Path(native.__file__).resolve()))
     admitted_paths = [str(Path(record[field]).parents[1]) for field in ("core", "native")]
