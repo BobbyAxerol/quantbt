@@ -82702,3 +82702,18 @@ address space, 32 MiB đĩa mới. Cleanup thu 344.064
 byte và 84 inode. Receipt
 `ec0cb85a1899f9091a3327ea33af00c1423229699ff843abb6530f8f3a781d4d`.
 Chờ run GitHub-hosted đúng pin để đóng NEXT-01.
+
+##### NEXT-05 · Kiểm bước đầu kết quả Mode 4 thật
+
+Case Mode 4 per-fold causal chạy 366 bar và hai đề xuất
+mỗi fold, hai fold. Giữ bốn dòng trial, 366 dòng tiền,
+ask/tell, equity, vị thế, phí và funding. Render từ
+result thật và đọc lại sau khi xóa bảng materialized
+trong bộ nhớ, với các điểm gọi strategy/search bị chặn.
+Lượt đầu cùng ba mode coarse đạt 4/4 trên source
+snapshot và wheel CPython 3.12 chẩn đoán, 14,76 giây,
+346.500 KiB peak RSS. Cleanup thu 106.496 byte và 12
+inode, giữ witness JSON và JUnit. Receipt
+`ea2793e93b8f75151538486b8e062e05da01199cb26f97bc3a5cb7cf70fe24b5`.
+Exit NEXT-05 vẫn cần đối chiếu hai role installed và
+resource/restore trên ứng viên cuối.
