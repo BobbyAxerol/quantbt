@@ -82956,3 +82956,17 @@ và [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47390
 đang chạy hồi quy. Sau khi đạt, đính biên nhận vào
 bảy hàng kỹ thuật RI và trình NEXT-06 trên đúng pin.
 [Dự thảo gói NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+##### NEXT-03 · Đồng bộ phép kiểm allowlist của Core
+
+Core CPython 3.13 trên `dc1315f` chạy đủ 211 shard.
+Roster Core archive xác minh đủ 268 ID. Shard 188
+trả đúng một lỗi current ở phép kiểm allowlist source
+actions. Bảng kỳ vọng được cập nhật thêm
+`ModeledBarMaintenanceDetectionV1`, kiểu detection
+được khai báo qua profile delayed isolated. Phép kiểm
+giữ so tập chính xác và cả hai guard namespace.
+Reviewer Q121 đối chiếu log và route lowering.
+Hash core, Rust, ABI và roster archive khớp pin trước.
+Lượt local shard 188 đạt 194 ca và 34 subtest.
+[Lượt Core gốc](https://github.com/BobbyAxerol/quantbt/actions/runs/47390564219)

@@ -456,7 +456,7 @@ Goal hoàn tất khi NEXT-01–05 đạt exit bắt buộc trên artifact tươn
 <a id="next-06-review-packet"></a>
 ## 11. NEXT-06 · Dự thảo gói duyệt chứng nhận và phát hành
 
-Gói riêng này được trình sau khi đủ exit của §10. Ứng viên nghiệm thu hiện tại là `dc1315f9d1aeef48e334e8dbe5d4bc80ae23351a`, tree `4efa384013228f9e96df9af18577e89e97d1af5d`. Draft PR #75 vào `dev` giữ cùng tree và tham chiếu #69–#72. Biên nhận CI hiện hành và artifact được ghi trong unified plan. [Ứng viên đã ghim](implement.md#next-01-05-candidate-after-qms) · [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+Gói riêng này được trình sau khi đủ exit của §10. Dùng SHA/tree ứng viên đã ghim trong mục nghiệm thu mới nhất của unified plan, đối chiếu với draft PR #75 vào `dev` và biên nhận CI/artifact cùng tuple. PR tham chiếu #69–#72. [Nhật ký ứng viên](implement.md#next-01-05-candidate-after-qms) · [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
 
 | Thứ tự | Phạm vi đề xuất và exit |
 | --- | --- |
