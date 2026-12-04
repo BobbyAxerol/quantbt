@@ -82441,3 +82441,35 @@ artifact gốc. Receipt cleanup SHA-256
 `87c8a1c271e4713ff557f7826ab69e4368a41df94dfdecaf115f4b19a9490f9d`.
 CI còn phải chạy wheel và sdist cho QMS và M5-12 trên matrix.
 Các thay đổi chỉ ở harness, workflow, test và tài liệu.
+
+###### Gate F3 · Tag chính thức và môi trường Python nhúng của Rust test
+
+PR #73 vào `dev` tại `a28900a`, PR #74 vào `main` tại
+`4794f92f9f052ef90bd081f0375400c1f752bf73`. Hai merge
+giữ tree `4fcc68aa86838de0e9801976cdc498c4c33816b7`
+và lịch sử ba handoff. Cả hai ma trận PR đạt Core 3/3,
+Native 3/3, QMS 6/6 và Platform 15/15. Core `push` của
+`dev` cũng đạt 3/3. Log mỗi job kiểm đủ 209 shard, roster
+268 và wheel/sdist. #68 đã đóng trên default branch.
+[PR dev](https://github.com/BobbyAxerol/quantbt/pull/73) ·
+[PR main](https://github.com/BobbyAxerol/quantbt/pull/74) ·
+[CI push dev](https://github.com/BobbyAxerol/quantbt/actions/runs/47265446229)
+
+Tag `v1.2.1` ghim đúng main. Lượt tag `47276201077`
+đạt audit dependency và dừng ở Rust test của ba CPython.
+Python nhúng thiếu NumPy/pandas vì workflow chạy Cargo
+ngoài môi trường đã sync. Raw CPython 3.12 SHA-256
+`845091a4e1f1134b253e8e10751424620091e42417e52996131eb8ebd6b13c7a`.
+Áp cùng `PYO3_PYTHON`, purelib và lệnh Cargo locked
+đã đạt của Native Event Gate. Một worker, 60 giây,
+512 MiB address space, 32 MiB đĩa và sàn 5 GiB/10.000
+inode. **16/16** ca contract và phép đối chiếu lệnh đạt.
+Cleanup thu 348.160 byte, SHA-256
+`670311224eb9c91dfb4c60f2480895ebd07ec90d927d7e5a65d4813bef8e3a6e`.
+[Lượt tag lỗi](https://github.com/BobbyAxerol/quantbt/actions/runs/47276201077)
+
+Integration owner ghim commit workflow riêng, dispatch với
+input `v1.2.1` và đối chiếu checkout cùng tree của tag.
+Release owner kiểm lại ba cặp artifact, audit dependency,
+regression release và roster trước cổng upload. Giữ tag
+immutable. Bản sửa workflow vào sổ bàn giao sau public.
