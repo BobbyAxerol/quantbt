@@ -133,6 +133,8 @@ def test_secondary_lanes_use_exact_current_roster(workflow, job, test_name, prof
     assert f"tools/run_test_shards.py --profile {profile}" in run
     assert "--v3-test-lane current" in run
     assert ("--core-archive-current" in run) is core_archive
+    assert steps[test_name]["shell"] == "bash" and "| tee " in run
+    assert "regression.log" in run
     if core_archive:
         validation = "Validate installed core artifacts with the workflow-built native"
         assert steps[validation]["if"] == "inputs.validate_only"

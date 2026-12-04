@@ -71,10 +71,12 @@ jobs:
           git log -1 --format='%H %T' > native-nightly-evidence/checkout.txt
 
       - name: Run deterministic native corpus and RSS smoke
+        shell: bash
         env:
           QUANTBT_NATIVE_BACKEND: rust
         run: |
-          .venv/bin/python tools/run_test_shards.py --profile native --keep-going --v3-test-lane current
+          .venv/bin/python tools/run_test_shards.py --profile native --keep-going --v3-test-lane current \
+            | tee native-nightly-evidence/regression.log
           .venv/bin/python benchmarks/run_phase45b_native_event_score_rss.py \
             --rows 1000 --repeats 25 --json-out /tmp/phase54a-rss.json
           .venv/bin/python -c "import json; p=json.load(open('/tmp/phase54a-rss.json')); assert p['parity']; assert p['score_faster_than_audit']; assert p['score_rss_not_higher_than_audit']"
@@ -93,6 +95,7 @@ jobs:
           cp /tmp/phase54a-rss.json native-nightly-evidence/rss.json
 
       - name: Upload nightly evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: native-nightly-e0-e5-e6

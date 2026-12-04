@@ -82741,3 +82741,21 @@ Cleanup receipt
 `a90150b8564d88e47130552ee340ed2e6a4470332dc6fc15686a7d0d0642858f`.
 Exit installed direct/rebuilt tiếp tục trên candidate
 ghép cùng NEXT-03/04.
+
+##### NEXT-01 · Receipt Nightly và nhật ký RC
+
+Native Nightly [47376053760](https://github.com/BobbyAxerol/quantbt/actions/runs/47376053760)
+đạt trên `d2c19ae`, checkout và tree khớp artifact đã
+tải. Cả parity, score latency và RSS smoke đều đạt.
+Manifest SHA-256
+`fc9285b4d847eaab11e379d1d7458d3df620ec0ef946376e9fbe4c0f8d5c6683`.
+HTTPS grant thiếu workflow scope, push SSH fast-forward
+đã đạt. API lấy raw log trả 404 sau khi đã nhận đủ
+artifact và job metadata. Hai lane ghi thêm regression
+log vào artifact để chứng minh số shard trực tiếp.
+
+RC lượt đầu `47376060457` đã dừng sau khi thấy lỗi tạo
+trùng thư mục evidence QMS. `2e4d068` giao việc tạo thư
+mục cho verifier hiện có. Lượt thay thế
+[47376780645](https://github.com/BobbyAxerol/quantbt/actions/runs/47376780645)
+dùng validate-only và giữ scope upload artifact CI.

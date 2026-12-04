@@ -85,11 +85,14 @@ jobs:
           git log -1 --format='%H %T' > .maturin/testpypi-native/checkout.txt
 
       - name: Run regression
+        shell: bash
         env:
           JE_ARROW_MALLOC_CONF: background_thread:false
           Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/testpypi-chronology/owner
           Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/testpypi-chronology/public
-        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
+        run: |
+          .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current \
+            | tee .maturin/testpypi-native/regression.log
 
       - name: P3 source, registry, and public API gates
         run: |
@@ -266,6 +269,7 @@ jobs:
           path: |
             .maturin/testpypi-native/identity.json
             .maturin/testpypi-native/checkout.txt
+            .maturin/testpypi-native/regression.log
             .maturin/testpypi-consumers/
           include-hidden-files: true
           if-no-files-found: ignore
