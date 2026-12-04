@@ -77,6 +77,10 @@ def test_workflow_builds_default_native_before_core_tests_and_pins_its_bytes():
     assert "if" not in test
     assert "GITHUB_EVENT_NAME" not in test["run"]
     assert "--v3-test-lane current --core-archive-current" in test["run"]
+    assert test["shell"] == "bash"
+    evidence = steps[names.index("Retain Core regression evidence")]
+    assert evidence["with"]["path"] in test["run"]
+    assert evidence["if"] == "always()"
 
 
 @pytest.mark.parametrize("filename,job,test_name,build_name", [
@@ -136,6 +140,7 @@ def test_secondary_lanes_use_exact_current_roster(workflow, job, test_name, prof
     assert steps[test_name]["shell"] == "bash" and "| tee " in run
     assert "regression.log" in run
     if core_archive:
+        assert steps["Checkout release candidate"]["with"]["fetch-depth"] == 0
         validation = "Validate installed core artifacts with the workflow-built native"
         assert steps[validation]["if"] == "inputs.validate_only"
         assert "tools.qms_installed_consumers" in steps[validation]["run"]
