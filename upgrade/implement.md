@@ -82339,3 +82339,31 @@ giữ `PLAN_ONLY`, RI-F giữ 0 lượt xem và 0 outcome được đọc.
 Q121 R05 và 16.7–16.8 giữ phần còn mở theo sổ. OMA giữ BAR1M
 opt-in theo profile, venue/paper/live theo biên nhận riêng.
 Release owner nhận báo cáo và giữ quyết định release riêng.
+
+###### Gate F · PR hội tụ và phát hành theo phạm vi đã nghiệm thu
+
+Bobby duyệt sửa đường CI PR/push, mở PR hội tụ và tiếp tục qua
+merge/phát hành theo đúng scope và cổng của từng owner. Base PR
+là `dev`, head là nhánh hội tụ. Q121 `95d4679`, RI `3000958`
+và OMA `26aaa56` vẫn ghim trong lịch sử. Đợt này giao integration
+owner phần workflow, test routing và hồ sơ release. Phần giao
+của ba hướng là roster execution, ABI và provenance artifact.
+Giữ đủ 268 ID archive local, đúng lịch sử tổ tiên và các cổng
+ngoài phạm vi đã ghi. [Bàn giao Gate E](../docs/upgrades/convergence-gate-e-5903c73.md)
+
+| Bước | Chủ trì và cổng thoát |
+| --- | --- |
+| F1 · PR/push | Integration owner bật roster trên Core tự động, giữ current V3 routing và kiểm đủ matrix. PR vào `dev` liên kết #68–#72. Đối chiếu checkout và stamp roster trong log, giữ biên nhận local trên SHA ứng viên. |
+| F2 · Release candidate | Release owner và Q121/OMA đối chiếu công cụ chứng nhận với endpoint hiện hành, native origin, chronology và artifact. Giữ regression release đầy đủ. Chốt các owner signoff thực sự áp dụng và những claim chuyển tiếp theo guide. |
+| F3 · Merge và publish | Dùng merge giữ lịch sử. Đối chiếu PR vào `dev` và promotion vào `main`. Certify tag trên đúng tip `main`, đưa native lên trước core và kiểm public consumers sau khi cả hai package có mặt. |
+| F4 · Bàn giao sau public | Ghim release tag và kết quả cài public. Mở nhánh nâng cấp tiếp từ tag, giữ từng issue, owner, oracle và exit test cho các phần chưa phủ. |
+
+F1 local đạt 36 ca contract. Dry-run giữ 209 shard Core, 217
+shard full release và cả 45 file trong roster archive. Native
+release giữ thêm 57 file native trên full profile. Một worker,
+120 giây mỗi lệnh, 64 MiB scratch, sàn 5 GiB/10.000 inode.
+Đã giữ fixture, JUnit và SHA, thu 569.344 byte. Receipt cleanup
+SHA-256 `a80c38e6f7cc3dbde7f3c1154baf10b0d886241927bff5bbc6dce3909088e7ef`.
+Cổng hosted và release candidate vẫn đang xử lý.
+[Phạm vi dùng ngay và debt theo issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Trình tự public](../docs/testpypi_release_checklist.md#production-sequence)

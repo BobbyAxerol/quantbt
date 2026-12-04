@@ -73,6 +73,10 @@ def test_workflow_builds_default_native_before_core_tests_and_pins_its_bytes():
     assert "--features" not in steps[build]["with"]["args"]
     assert "tools.ci_native_identity" in steps[pin]["run"]
     assert "--export-u09" in steps[pin]["run"]
+    test = steps[names.index("Test")]
+    assert "if" not in test
+    assert "GITHUB_EVENT_NAME" not in test["run"]
+    assert "--v3-test-lane current --core-archive-current" in test["run"]
 
 
 @pytest.mark.parametrize("filename,job,test_name,build_name", [
@@ -91,10 +95,20 @@ def test_release_regression_keeps_fresh_native_and_host_custody_contract(filenam
     assert "--reinstall --no-deps" in steps[pin]["run"]
     assert "tools.ci_native_identity" in steps[pin]["run"]
     assert '--github-env "$GITHUB_ENV"' in steps[pin]["run"]
-    assert "--sudo-host-tests" in steps[names.index(test_name)]["run"]
-    assert "--keep-going" in steps[names.index(test_name)]["run"]
+    assert "--export-u09" in steps[pin]["run"]
+    test = steps[names.index(test_name)]
+    assert "--sudo-host-tests" in test["run"]
+    assert "--keep-going" in test["run"]
+    assert "--v3-test-lane current --core-archive-current" in test["run"]
+    assert test["env"]["JE_ARROW_MALLOC_CONF"] == "background_thread:false"
+    assert test["env"]["Q121_CHRONOLOGY_CAPTURE_DIR"].endswith("/owner")
+    assert test["env"]["Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR"].endswith("/public")
+    assert any("--group apf-parquet-tests" in step.get("run", "") for step in steps)
     if filename == "native-release.yml":
-        assert steps[pin]["if"] == steps[names.index(test_name)]["if"]
+        assert steps[pin]["if"] == test["if"]
+        assert "--profile release " in test["run"]
+    else:
+        assert "--profile ci-core " in test["run"]
 
 
 def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypatch):

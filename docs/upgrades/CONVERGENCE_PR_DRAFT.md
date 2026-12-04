@@ -1,6 +1,6 @@
 # Converge Q121 Economics/APF, RI V1.2 and OMA for QuantBT 1.2.1
 
-**Gate E approval pending for the modeled scope.** A206 qualifies
+**Gate E passed on `5903c73` for the modeled scope.** A206 qualifies
 multi-minute funding, same-minute delayed maintenance on isolated
 linear, and a single-market gross pool. A207 adds an installed
 correctness review and repairs quote binding for one-way short
@@ -8,7 +8,8 @@ maintenance. Full BAR1M, physical hedge and release certification
 retain their acceptance gates. Demo/live evidence follows the venue
 claims it supports.
 [A206 scope](oma/oma-12-report.md#a206--recommended-bar1m-routes-and-composed-maintenance) ·
-[A207 exact pre-CI review](convergence-a207-pre-ci-correctness-review.json)
+[A207 exact pre-CI review](convergence-a207-pre-ci-correctness-review.json) ·
+[Gate E report and residuals](convergence-gate-e-5903c73.md)
 
 PR base `dev`, head `integration/q121-ri-oma-convergence`. A207's
 read-only GitHub check on 3 December 2026 found five open issues
@@ -28,6 +29,26 @@ one release-candidate branch. The native owner retains admission,
 reservation, matching, fills, fees, cash, debt, funding and checkpoint
 authority. RI/APF read committed facts at the declared cutoff. OMA adds
 opt-in market and policy contracts through the same SDK and ledger.
+
+## What users can run in 1.2.1
+
+Once the core and native companion are public and the consumer matrix
+passes, users can install the pair and use the qualified execution,
+funding, ledger and APF routes through the existing SDK. The V4
+chronological route is available for declared next-open execution.
+Supported BAR1M profiles use explicit minute input and opt-in policy.
+RI readers and diagnostics are available for the inputs, cutoffs and
+artifact formats described in their receipts. [V4 and BAR1M](../ohlcv_execution.md) ·
+[Release scope by track](convergence-gate-e-5903c73.md#phạm-vi-bàn-giao-trước-release)
+
+After publication, start a follow-up upgrade branch from the released
+tag for the remaining profiles and authority checks. Carry forward the
+exact issue clauses, acceptance fixtures, owner and exit test for each
+item. Q121 retains 16.7–16.8 and R05, OMA retains the wider BAR1M and
+venue claims, and RI retains its owner register and production gates.
+[Q121 handoff](q121-16/Q121_CONVERGENCE_HANDOFF.md) ·
+[OMA ledger](oma/oma-12-report.md) ·
+[RI signoff register](ri/CONVERGENCE_SIGNOFF_GATES.md)
 
 ## Type
 
@@ -87,7 +108,7 @@ Their 6 and 8 A202 cases supply regression coverage.
 | Upgrade | Capabilities ready under local qualification | Debt and owner |
 | --- | --- | --- |
 | Q121 · Economics/APF, 16 phases | Native execution and account lifecycle, strict funding bindings, shared package currency flow, recorded V6 expiry/correction and rollback, named APF/reporting and Mode 4 evidence. | 16.7–16.8 and global ACC-09/12 remain open by clause. R04 historical shadow is `UNKNOWN`, R05 remains `INCONCLUSIVE_BENCHMARK`, and R06/R07 full-result and resource claims retain their gates. Q121, WFO/performance and venue/data own the corresponding exits. |
-| RI · Regime Intelligence, 12 tracks | Opt-in causal tapes and cutoff/vintage readers, catalog, dossier, archive and membership checks, synthetic native cash/FX and APF/WFO readback. V11-01 had 9/9 per A198 role. A201 reran the affected RI/APF/V6 subset. | 29 release signoffs remain open. Seven bind CI when applicable (#01/11/12/19/27/28/29). Original A01/A04/A06 and Regime Lab, signed actual cash/FX, and real membership/archive retain claim-specific authority. RI-10 production is `PLAN_ONLY`. RI-F has zero holdout looks. RI-01/12, Q121 and custodians own the handoff. |
+| RI · Regime Intelligence, 12 tracks | Opt-in causal tapes and cutoff/vintage readers, catalog, dossier, archive and membership checks, synthetic native cash/FX and APF/WFO readback. B8 qualified 60 installed cases, and seven Step 58 technical checks are `PASS_SCOPED`. | The 29 owner release signoffs remain open. Original A01/A04/A06 and Regime Lab, signed actual cash/FX, and real membership/archive retain claim-specific authority. RI-10 production is `PLAN_ONLY`. RI-F has zero holdout looks. RI-01/12, Q121 and custodians own the handoff. |
 | OMA · Institutional simulation, 12 tracks | Dated OKX/Binance policy fixtures, native lifecycle and cash-spot C1.1/COR-12, amend/cancel with ActualFillBracket, modeled partial IOC, both feedback modes and restore. A206 covers multiple funding minutes, one isolated same-minute delayed action and one shared gross collateral pool. A204R/A205 retain the synthetic Nautilus IOC comparison. | BAR1M stays opt-in. Cross-minute arrival, coherent multi-market cross, physical hedge sides and multi-currency funded attribution retain their own oracles. The release registry has 23 evidence IDs plus three group exits. Owners OMA, Q121, RI/APF and the relevant data/venue owners. |
 
 [Q121 handoff](q121-16/Q121_CONVERGENCE_HANDOFF.md) ·

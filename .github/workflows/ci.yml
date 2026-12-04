@@ -108,12 +108,7 @@ jobs:
           JE_ARROW_MALLOC_CONF: background_thread:false
           Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
           Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
-        run: |
-          archive_gate=()
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            archive_gate+=(--core-archive-current)
-          fi
-          .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current "${archive_gate[@]}"
+        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
 
       - name: Retain bounded chronology fixture captures
         if: always()

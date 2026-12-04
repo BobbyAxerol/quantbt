@@ -123,8 +123,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.max_files_per_shard <= 0:
         parser.error("--max-files-per-shard must be > 0")
     if args.core_archive_current:
-        if args.profile != "ci-core" or args.v3_test_lane != "current":
-            parser.error("--core-archive-current requires the ci-core profile and current V3 lane")
+        if args.profile not in {"ci-core", "release"} or args.v3_test_lane != "current":
+            parser.error("--core-archive-current requires the ci-core or release profile and current V3 lane")
         with TemporaryDirectory(prefix="quantbt-core-archive-") as directory:
             return _run_shards(args, archive_dir=Path(directory))
     return _run_shards(args)
