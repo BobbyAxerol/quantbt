@@ -452,3 +452,17 @@ Goal hoàn tất khi NEXT-01–05 đạt exit bắt buộc trên artifact tươn
 ### 10.3 Nội dung đã duyệt để bật Goal
 
 > Tôi duyệt một lần toàn bộ NEXT-01 đến NEXT-05 theo §10 của guide và unified `upgrade/implement.md`. Goal `quantbt-next-01-05-qualification`. Tự triển khai, xử lý gap trong NEXT-00, nghiệm thu từng phase, gắn bằng chứng CI, cleanup và commit. Được push fast-forward nhánh ứng viên, mở draft PR vào dev và chạy lại CI xác minh đúng scope. Tái dùng ba reviewer khi có việc độc lập. Hoàn tất cả năm phase rồi trình exact SHA/tree, artifact, nợ còn lại và gói duyệt NEXT-06 riêng.
+
+<a id="next-06-review-packet"></a>
+## 11. NEXT-06 · Dự thảo gói duyệt chứng nhận và phát hành
+
+Gói riêng này được trình sau khi đủ exit của §10. Ứng viên nghiệm thu hiện tại là `dc1315f9d1aeef48e334e8dbe5d4bc80ae23351a`, tree `4efa384013228f9e96df9af18577e89e97d1af5d`. Draft PR #75 vào `dev` giữ cùng tree và tham chiếu #69–#72. Biên nhận CI hiện hành và artifact được ghi trong unified plan. [Ứng viên đã ghim](implement.md#next-01-05-candidate-after-qms) · [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+
+| Thứ tự | Phạm vi đề xuất và exit |
+| --- | --- |
+| 1 · Chốt claim và issue | Release owner và reviewer độc lập đọc exact receipts và chốt #69 spot borrow/repay, #70 sequential và fixed-lot atomic prefunded, #71 receipt rehedge và coherent V4/BAR1M theo profile đã chạy. Xác nhận #72 với MPT risk read-only. Nếu issue yêu cầu portfolio optimizer, giữ issue mở và ghi rõ phần Diagnostics có thể dùng. Đối chiếu các signoff cần áp dụng cho từng claim với sổ RI, OMA và Q121. [Issue exits](#next-00-issue-exits) · [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| 2 · Chuẩn bị cặp phát hành | Đề xuất core `1.3.0` và native `0.4.5`. Xác minh cặp version còn trống và khớp capability/ABI. Đồng bộ version, registry, lock, generated contracts và release notes theo cặp đã duyệt. Ghim SHA/tree mới cho artifact phát hành. Chạy các cổng chịu ảnh hưởng bởi metadata trên cặp mới, kể cả installed wheel/sdist, Native Release Certification, public-consumer contract, platform và rollback về cặp `1.2.1/0.4.4`. [Runbook đóng gói](../docs/release_packaging.md#release-preparation-checklist) |
+| 3 · Merge và xuất bản theo gate | Sau review và các check bắt buộc, hội tụ qua PR được bảo vệ vào `dev` rồi `main`. Xác minh exact tip và staged certificate trước tag final. Theo runbook PyPI, publish native, kiểm wheel theo interpreter trên index, rồi publish core qua GitHub Release và cổng môi trường được bảo vệ. TestPyPI public là lựa chọn riêng có RC metadata và tag ở `dev`. [Trình tự phát hành](../docs/testpypi_release_checklist.md#production-sequence) |
+| 4 · Nghiệm thu từ index và bàn giao | Cài mới public pair, kiểm PyPI resolver, import, ELF, capability, QMS và các route đã cam kết. Lưu các report public consumer, release manifest, hash artifact và rollback receipt. Đóng issue theo disposition đã chốt và dẫn PR/biên nhận tương ứng. Cleanup theo runbook. [Public consumer và rollback](../docs/testpypi_release_checklist.md) |
+
+Giữ phạm vi theo bảng §9.2–9.3. Full BAR1M, pooled delay/funding rộng hơn, physical hedge, venue/paper/live và R05 whole-study/same-work giữ trong sổ nợ theo từng claim. RI-10 production giữ `PLAN_ONLY` và RI-F giữ zero looks. Release notes nêu các profile V4 và BAR1M opt-in đã kiểm, cùng typed refusal và hướng dẫn rollback tương ứng.

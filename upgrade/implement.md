@@ -82955,3 +82955,4 @@ source parity và ELF. Manifest SHA-256
 và [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47390583278)
 đang chạy hồi quy. Sau khi đạt, đính biên nhận vào
 bảy hàng kỹ thuật RI và trình NEXT-06 trên đúng pin.
+[Dự thảo gói NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
