@@ -82473,3 +82473,76 @@ input `v1.2.1` và đối chiếu checkout cùng tree của tag.
 Release owner kiểm lại ba cặp artifact, audit dependency,
 regression release và roster trước cổng upload. Giữ tag
 immutable. Bản sửa workflow vào sổ bàn giao sau public.
+
+###### Exit Gate F3 · QuantBT v1.2.1 public và đạt consumer proof
+
+`v1.2.1` ghim `4794f92f9f052ef90bd081f0375400c1f752bf73`
+và tree `4fcc68aa86838de0e9801976cdc498c4c33816b7`.
+`pull_request` và `push` Core đạt trên ba CPython ở
+các ref đã ghi. Mỗi job đạt 209 shard và cùng dấu roster
+268 ID, gồm kiểm D1 và ràng buộc symbol của #68. Native
+Release Certification `47277313390` dùng workflow
+`b9909e2cda053617b0f2d1f83280894fb4d991f1` và
+checkout tag đã ghim. Đạt 4/4 job, 217 shard release,
+ba certificate installed, Phase 78, Phase 54B.2/B.3
+và audit dependency. Receipt SHA-256
+`8994f9b2cbe791d7bd394237c2093bb88c6dae59a2de6ec6646da61b64e1f608`.
+[Chứng nhận tag](https://github.com/BobbyAxerol/quantbt/actions/runs/47277313390) ·
+[Core push main](https://github.com/BobbyAxerol/quantbt/actions/runs/47276050654)
+
+PyPI đã có ba wheel manylinux x86-64 của
+`quantbt-native==0.4.4` và wheel/sdist của
+`quantbt-engine==1.2.1`. Đã khớp SHA-256 của cả năm
+file với artifact upload. Receipt native
+`5fca372a8d6e136fd185a8d24ddb77ac60403f001c7dd19aec01be03c4040056`.
+Receipt core
+`bc0dfb747a2c07dee9d646545fddaf88f09d282c45a583d4a2125dc303c50cfc`.
+Public Consumer Proof đạt **6/6** trên Ubuntu 22.04/24.04,
+CPython 3.11–3.13. Sáu ELF thực cài khớp wheel PyPI
+và từng report đạt QMS W3 cùng đối chứng route.
+Receipt consumer SHA-256
+`e789271a3ab031c81b1b48875944b23ee3872e616442189569e07672484fb046`.
+[Release v1.2.1](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.2.1) ·
+[Core trên PyPI](https://pypi.org/project/quantbt-engine/1.2.1/) ·
+[Native trên PyPI](https://pypi.org/project/quantbt-native/0.4.4/) ·
+[Consumer proof](https://github.com/BobbyAxerol/quantbt/actions/runs/47314351901)
+
+Các luồng đã nghiệm thu dùng qua SDK hiện có cho
+matching, phí, cash, debt, funding, checkpoint/restore và
+APF theo hợp đồng công bố. Dùng V4 khi backtest cần
+next-open có thứ tự, dùng BAR1M opt-in cho profile đủ
+dữ liệu phút và cần mô phỏng limit hoặc lệnh điều kiện.
+RI reader và diagnostics có thể dùng opt-in ở phạm vi
+input, cutoff và artifact đã ghi. [Phạm vi release](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Hướng dẫn V4 và BAR1M](../docs/ohlcv_execution.md)
+
+###### Gate F4 · Bàn giao nhánh nâng cấp sau v1.2.1
+
+Nhánh `feat/quantbt-post-v1.2.1-qualification` bắt đầu
+từ tag public. Copy làm việc ở
+`upgrade/local/post-v1.2.1-qualification` trong workspace.
+Commit `4018dc5` mang bản sửa CI Python nhúng đã chạy
+trên tag. Goal kế tiếp là mở rộng từng hợp đồng đã đăng
+ký và đạt exit tương ứng trên cặp artifact mới, giữ
+16 phase Q121, 12 track RI và 12 track OMA. Scope phase
+cụ thể lấy từ guide và các owner dưới đây.
+
+| Hướng | Debt, owner và exit kế tiếp |
+| --- | --- |
+| Q121 | Q121 execution/package/risk tiếp tục 16.7–16.8 và ACC-09/12 theo từng clause. #69 cần ledger cho hai chân spot tài trợ. #70 cần chốt route legacy và oracle atomic ba chân. #71 cần ca rebase gốc cùng đối chứng joint path và breach thật. #72 tiếp tục phần tối ưu MPT sau khi chốt yêu cầu ngoài Diagnostics đã có. R05 giữ `INCONCLUSIVE_BENCHMARK` đến khi WFO/performance owner ghim phép đo cùng công việc. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) · [Sổ issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md#issue-closure-checklist) |
+| RI | RI-01/12, Q121 và custodian tiếp tục 29 signoff theo claim, ghép với bảy kết quả kỹ thuật Step 58 đã đạt. Original, signed cash/FX, membership và archive thực cần đúng source, clock và quyền. RI-10 giữ `PLAN_ONLY`. RI-F giữ zero looks đến gate của guide. [Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) · [Sổ signoff](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| OMA | OMA/Q121 và owner venue/data tiếp tục độ trễ qua ranh giới phút, coherent cross nhiều market, physical hedge, funded attribution nhiều tiền tệ và đối chiếu venue/paper/live. Sổ 23 ID và các exit nhóm giữ provenance riêng. Exit có ca correctness, warm/cold restore và đối chiếu ledger của chính profile. BAR1M giữ opt-in trên các profile đã công bố. [Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) · [Sổ OMA](../docs/upgrades/oma/oma-12-report.md) |
+| CI tiếp nối | Release maintainer đưa bản sửa Native Release đã kiểm vào tuyến CI kế tiếp thông qua PR. Rà roster V3 của Native Nightly và TestPyPI nếu mở lại các lane đó. Ghim SHA/tree và chạy cổng chịu ảnh hưởng trên đúng ref. [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md) |
+
+#68 đóng qua PR #74. #69–#72 được xác nhận còn mở
+sau khi publish. Mọi debt ghi ID, route/profile, owner,
+đầu vào, oracle và exit riêng trước khi triển khai. Mỗi
+phase ghim test roster, budget và cleanup, giữ bằng
+chứng gốc của release và giới hạn claim đang áp dụng.
+
+Worktree dự toán 260 MB và giữ sàn 5 GiB. Kiểm liên
+kết tài liệu đạt với một worker, 60 giây, 512 MiB
+address space, 16 MiB scratch và sàn 10.000 inode.
+Cleanup thu 8.192 byte, giữ hash của các biên nhận
+release, SHA-256
+`66aafdf3e9aef2a59e2e53825db03052a530dc6cc3292467117bbb120a4591b3`.
