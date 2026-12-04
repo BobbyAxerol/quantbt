@@ -238,8 +238,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 event,
                 check,
                 bundle,
-                open,
-                end,
+                open..end,
                 request,
                 delayed.get(&event.event_id).copied(),
                 joint.is_some(),
@@ -375,16 +374,16 @@ fn validate_modeled_authority(
     event: &CarryEventV1,
     check: &OrderMaintenanceCheckV1,
     bundle: &CarryBundleV1,
-    open: i64,
-    end: i64,
+    execution_window: std::ops::Range<i64>,
     request: &FinancialReplayRequestV1,
     detection: Option<&CarryEventV1>,
     joint: bool,
 ) -> FinancialResult<Option<u64>> {
     let at = event.available_at;
-    if !(open..end).contains(&at) {
+    if !execution_window.contains(&at) {
         return invalid("modeled BAR mandate is outside the execution interval");
     }
+    let open = execution_window.start;
     let elapsed = i128::from(at) - i128::from(open);
     let minute_open = at - (elapsed % i128::from(MINUTE)) as i64;
     if at == minute_open {
