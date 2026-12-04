@@ -82970,3 +82970,36 @@ Reviewer Q121 đối chiếu log và route lowering.
 Hash core, Rust, ABI và roster archive khớp pin trước.
 Lượt local shard 188 đạt 194 ca và 34 subtest.
 [Lượt Core gốc](https://github.com/BobbyAxerol/quantbt/actions/runs/47390564219)
+
+<a id="next-01-05-candidate-after-allowlist"></a>
+##### NEXT-01–05 · Ứng viên sau khi sửa allowlist
+
+Pin `c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`,
+tree `644660a09ec48e6de928f4acc19c581ead33832d`.
+[PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+vào `dev` đã cập nhật theo SHA này. Hai role CPython
+3.12 chạy lại đạt **455/455** mỗi role và có cùng
+witness Mode 4 `2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+Phép thử thêm kiểm năm refusal RI trên mỗi role,
+ba capability guard trên ELF tiền nhiệm, 1.067 ca
+Rust engine, và 268 biên nhận Core archive. Cổng Rust
+giữ 12 ca ignore theo roster. Archive receipt
+`11bb45715d4ae9897f6b7e95fd80d7ac13b052f958b77365da6b3ef3b69cd64c`.
+
+| Artifact local CPython 3.12 | SHA-256 |
+| --- | --- |
+| Core wheel direct và sdist-built | `ac7ae3dc0ede6340b2f8f3be955b6a37201028df878c29ed43d4308cc4927fce` |
+| Core sdist | `5c08da658294157f95dbaf224d8c8b35766314b46d9be7ce20cf14abea2f0265` |
+| Native wheel | `2a7c34b3d68b81cdb5ede6de47e768b590e0970d18ba3d86edfc0e7449d46505` |
+| ELF | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Cleanup thu hồi 169.476.096 byte và 7.729 inode.
+Đã kiểm lại 567 hash artifact, log và fixture.
+Receipt `347ff99c1b5b29be55172d271b0e04320c53556801cb573362c0d2171ce3db5b`.
+
+CI trên pin này gồm [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47403592186),
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47403597257),
+[Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47403604608),
+[RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47403610516)
+và [QMS PR](https://github.com/BobbyAxerol/quantbt/actions/runs/47403599976).
+Exit còn chờ biên nhận hosted trên đúng tuple.
