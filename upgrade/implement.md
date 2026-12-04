@@ -82809,3 +82809,36 @@ Hai role installed và cổng CI sẽ ghép vào signoff
 kỹ thuật áp dụng. 29 signoff chính thức, RI-F và
 RI-10 production giữ trạng thái trong sổ tương ứng.
 [#72 và cổng RI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-frozen-scope)
+
+##### NEXT-01–05 · Rà độc lập trước khi ghim ứng viên chung
+
+- NEXT-02 tái hiện ba fill trên ELF trước sửa khi fill
+  đầu đẩy volume qua bậc và ví đầu kỳ thiếu B1 cho
+  phí chân kế. Giới hạn profile prefunded chặn biểu
+  phí thay đổi theo volume đang có hiệu lực trước
+  khi giữ tiền. Đối chứng biểu phí tương lai tiếp tục
+  khớp đủ. Giữ hai lần thử gốc, gồm lần fixture còn
+  bị guard SELL theo dải giá từ chối. Cleanup
+  `0f03e67125c73b42fe7391822d817dc51d6c895ac221c04b8bd7ee45ffda5fa0`.
+- NEXT-03 giữ thứ tự vai trò tài khoản trong plan và
+  sắp xếp tập account IDs trong receipt khi công bố.
+  Fixture warm/detached dùng trader 9 và donor 1 trên
+  hai feedback modes. Native từ chối delayed checks
+  ở shared pool theo cùng cổng SDK. Ca Rust bao phủ
+  cặp liên kết và cặp độc lập đã đạt.
+- NEXT-05 witness giữ release flag, worker, số batch,
+  rows, scored bars, FFI calls, fallback và toàn bộ
+  trial records/ask-tell digests của 2×2 đề xuất.
+  Đã kiểm cold readback một lượt chẩn đoán và giữ
+  witness. Cleanup
+  `e5aef7e4bab61633e12d8fdcf351d2c19e056342fa8adaed17cfb8ccfd785b09`.
+- NEXT-01 giữ lịch sử đầy đủ trong RC checkout để
+  kiểm ancestor và blob của cổng current-source. Lượt
+  dispatch ở `9dc89e4` đã gửi yêu cầu hủy khi
+  preflight phát hiện rustfmt. Sửa định dạng và gộp
+  cửa sổ maintenance thành range nửa mở để đạt Clippy.
+  Cổng current-source cập nhật 44 file delta đã review
+  đến `15b8071`. Hai role installed và CI còn phải
+  trả kết quả trên candidate chung.
+
+[Gói năm NEXT đã duyệt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)

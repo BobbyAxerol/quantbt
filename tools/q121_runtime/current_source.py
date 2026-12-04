@@ -26,11 +26,12 @@ B8_SOURCE_CHANGES = frozenset({
 })
 
 
-CURRENT_SOURCE_COMMIT = "9d80f9cbe8636d2a9ab62ba944da0e687498d526"
+CURRENT_SOURCE_COMMIT = "15b8071f8eef2bb88a554e971f52e7050491db6f"
 NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "rust/crates/quantbt-engine/src/account/carry/orders/control.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_execution.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_maintenance.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs",
@@ -42,6 +43,7 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/stp.rs",
     "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/effective_rules.rs",
     "rust/crates/quantbt-engine/src/orders/execution_v1/package_output.rs",
     "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
     "rust/crates/quantbt-engine/src/orders/liquidity_v1/types.rs",
