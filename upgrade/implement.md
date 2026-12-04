@@ -82643,3 +82643,34 @@ whitespace đạt. Một worker kiểm local trong 2,69 giây,
 inode, giữ hash metadata, guide và log. Receipt
 SHA-256 `aa7f2d6d31cd17bd61f8d6738669e96bd59bc5892a6a1583c5b69effacff4fe6`.
 Đợt này có zero runtime runs, builds và CI.
+
+<a id="next-01-05-bundle"></a>
+#### NEXT-01–05 · Gói duyệt một lần cho ứng viên 1.3.0
+
+Ngày 04-12-2026 UTC. Trạng thái `AWAITING_BUNDLE_APPROVAL`.
+Goal đề xuất `quantbt-next-01-05-qualification`, baseline
+scope freeze `f56e310c2885b4630cc9cedfe6bc8e0ccff3ec48`.
+Một approval bao phủ NEXT-01 CI, NEXT-02 package #69/#70,
+NEXT-03 chronology/risk #71 và BAR1M đã ghim, NEXT-04
+RI/APF #72, NEXT-05 WFO và tài nguyên.
+[Phạm vi, owner và exit từng phase](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+Sau duyệt, thực thi theo dependency đã khóa. Tự sửa và
+chạy lại gap kỹ thuật trong scope, giữ chứng cứ lỗi gốc,
+cleanup và commit từng phase. Tái dùng ba reviewer khi
+độc lập. Gói đề xuất bao gồm push fast-forward duy nhất
+`origin/integration/quantbt-next-01-05`, draft PR vào
+`dev` và CI xác minh ứng viên GitHub-hosted trên pin
+đã ghi. Kênh RC chỉ kiểm thử và dry-run build.
+[Quyền tự chạy và ngân sách](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#101-quyền-tự-chạy-sau-khi-duyệt)
+
+Exit là đủ bằng chứng và trạng thái cho cả năm phase,
+exact SHA/tree/core/native, CI, cleanup, issue và
+debt/signoff còn mở theo claim. Gate NEXT-06 cho chứng
+nhận và release trình riêng trên đúng ứng viên.
+[Prompt duyệt và bật Goal](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#103-nội-dung-để-duyệt-và-bật-goal)
+
+Đã kiểm liên kết, anchor, đủ năm phase và ranh giới
+quyền CI/release. Cleanup thu hồi 4.096 byte và một
+inode. Receipt SHA-256
+`25cd5ca27f8d8034745dcba4909e585003bbf544dedddf4bb253512d9fb225b4`.
