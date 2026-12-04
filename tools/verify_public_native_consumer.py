@@ -60,8 +60,14 @@ def requires_qms_proof(core_version: str, native_version: str) -> bool:
     if (core_version, native_version) in {("1.1.2", "0.4.3"), ("1.2.0", "0.4.3")}:
         return True
     # The release version gate accepts final versions and release candidates.
-    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:rc\d+)?", core_version)
-    return match is not None and tuple(map(int, match.groups())) >= (1, 2, 1)
+    release = r"(\d+)\.(\d+)\.(\d+)(?:rc\d+)?"
+    core = re.fullmatch(release, core_version)
+    native = re.fullmatch(release, native_version)
+    return (
+        core is not None and native is not None
+        and tuple(map(int, core.groups())) >= (1, 2, 1)
+        and tuple(map(int, native.groups())) >= (0, 4, 4)
+    )
 
 
 def consumer_pyproject() -> str:

@@ -82898,3 +82898,19 @@ Kết luận qualification chờ đủ CI và kiểm lại custody
 của artifact hosted. Commit tài liệu biên nhận nằm sau
 pin đã thử ở trên. NEXT-06 giữ gate chứng nhận,
 merge và phát hành.
+
+##### NEXT-01 · Sửa cổng QMS của PR hội tụ
+
+[QMS PR run 47386858997](https://github.com/BobbyAxerol/quantbt/actions/runs/47386858997)
+phát hiện tám lỗi assertion ở cổng release trên cả
+sáu job. JUnit CPython 3.12 và lượt local giữ lỗi gốc.
+CLI áp nhầm policy QMS successor lên cặp
+`1.2.1/0.4.3`. Các test workflow còn gọi khối shell
+đã được chuyển sang CLI dùng chung. Bản sửa giới hạn
+policy successor vào cặp core từ 1.2.1 và native từ
+0.4.4, giữ hai cặp lịch sử và quyền yêu cầu QMS tường
+minh. Các phép kiểm chạy đường CLI hiện hành, khóa
+cách workflow truyền đúng metadata cặp và thêm đối
+chứng RC. 317 ca preflight đạt. Source Python core,
+Rust và ABI giữ đúng blobs đã nghiệm thu. Candidate
+sau sửa qua lại hai role installed và CI xác minh.
