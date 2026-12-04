@@ -70,6 +70,7 @@ DEFAULT_OUTPUT = ROOT / "benchmarks" / "native_event" / "results" / "phase78_pub
 MANIFEST_PATH = "benchmarks/native_event/results/phase78_public_promotion.json"
 STATIC_WORKLOAD = "event_static_tape_v2_v3"
 IR_WORKLOAD = "native_strategy_ir_v1"
+CURRENT_EXECUTION_CONTRACT = "event_lifecycle_v2_next_bar_close"
 RSS_PLATEAU_LIMIT_MB = 4.0
 SPEED_PROMOTION_RATIO = 0.98
 AUTO_PROMOTION_WORKLOADS = frozenset({IR_WORKLOAD})
@@ -211,7 +212,7 @@ def _static_endpoint(*, backend: str, profile: str = "audit") -> QuantBTEndpoint
         input_mode="orders",
         profile=profile,
         backend=backend,
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract=CURRENT_EXECUTION_CONTRACT,
         initial_capital=20_000.0,
         leverage=5.0,
         fee_rate=0.0002,
@@ -229,7 +230,7 @@ def _ir_backend(*, backend: str, report_level: str = "audit") -> NativeEventBack
             use_funding=False,
             report_level=report_level,
             native_backend=backend,
-            execution_contract="event_lifecycle_v3_next_open",
+            execution_contract=CURRENT_EXECUTION_CONTRACT,
         )
     )
 
@@ -424,13 +425,19 @@ def run(
         static_frame[["open", "high", "low", "close", "volume"]].to_numpy(dtype=np.float64),
     )
     static_intent_hash = sha256(
-        "|".join(f"{item.timestamp.value}:{item.side.value}:{item.qty}:{item.order_id}" for item in static_commands).encode()
+        "|".join((
+            CURRENT_EXECUTION_CONTRACT,
+            *(f"{item.timestamp.value}:{item.side.value}:{item.qty}:{item.order_id}" for item in static_commands),
+        )).encode()
     ).hexdigest()
     ir_data_hash = typed_array_sha256(
         ir_frame.index.asi8,
         ir_frame[["open", "high", "low", "close", "volume"]].to_numpy(dtype=np.float64),
     )
-    ir_intent_hash = typed_array_sha256(signal)
+    ir_intent_hash = canonical_json_sha256({
+        "execution_contract_id": CURRENT_EXECUTION_CONTRACT,
+        "signal_sha256": typed_array_sha256(signal),
+    })
     initial_rss = _current_rss_mb()
     static_identity = _public_measurement_identity(
         warmup_procedure="Phase 78 paired Python/Rust public audit routes after one warm-up; current RSS sampled before and after repeated calls",
@@ -444,6 +451,7 @@ def run(
     )
     static_parity = {
         "passed": True,
+        "execution_contract_id": CURRENT_EXECUTION_CONTRACT,
         "canonical_trace_fingerprint": static_rust.metadata["canonical_trace_fingerprint"],
         "auto_backend": static_auto_score.metadata["execution_plan_v1"]["backend"],
         "auto_reason": static_auto_score.metadata["native_event_promotion_v1"]["reason"],
@@ -452,6 +460,7 @@ def run(
     }
     ir_parity = {
         "passed": True,
+        "execution_contract_id": CURRENT_EXECUTION_CONTRACT,
         "canonical_trace_fingerprint": ir_rust.metadata["canonical_trace_fingerprint"],
         "auto_backend": ir_auto_score_plan.backend.value,
         "auto_reason": ir_auto_score_plan.promotion_reason,
@@ -628,7 +637,7 @@ def _markdown(payload: Mapping[str, Any]) -> str:
         "",
         "This is route-scoped current-candidate evidence, not a blanket Rust claim.",
         "",
-        "| Workload | Rust median | Python median | Rust RSS delta | Admission routing snapshot | Trace parity |",
+        "| Workload | Rust median | Python median | Rust RSS delta | Current routing | Trace parity |",
         "| --- | ---: | ---: | ---: | --- | --- |",
     ]
     for workload_id, evidence in payload["routes"].items():
@@ -643,7 +652,7 @@ def _markdown(payload: Mapping[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "This artifact is the immutable pre-enable admission snapshot. Its routing column records the resolver before the registry rule was enabled, avoiding a self-referential benchmark identity. The current Phase 78 policy promotes only Native Strategy IR score at 2,000+ bars. Static command tapes remain Python-auto because their public score advantage did not remain stable across the longer paired sample. Python callbacks, reactive strategies, generic WFO, portfolio/package, intrabar, and options retain their declared policies.",
+            f"This run measures the current `{CURRENT_EXECUTION_CONTRACT}` clock. The checked admission artifact retains the pre-enable resolver and registry identity. The current Phase 78 policy promotes only Native Strategy IR score at 2,000+ bars. Static command tapes remain Python-auto. Python callbacks, reactive strategies, generic WFO, portfolio/package, intrabar, and options retain their declared policies.",
             "",
             "A4 evidence is not A5 engine-deletion approval. The Python oracle, rollback controls, and the historical NEXT-03 mirror-retirement record remain required until a stable shadow release has been observed and separately approved.",
             "",

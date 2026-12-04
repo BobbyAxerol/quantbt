@@ -1,0 +1,174 @@
+{
+  "status": "PASS_SCOPED_A090_SIGNED_NATIVE_CENTS_AND_RI_CAMPAIGN_COHORT_BOTH_ROLES",
+  "checkout": "6dd5f8118e343870bef87125e89400eb883aca13",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-139/entry.json",
+    "sha256": "53463b851e6ac930c4f4faa784f66c287ae4391bb06ef61cbe7650d8c80f378f",
+    "bytes": 116604
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-139/run/execution-receipt.json",
+    "sha256": "9f33922b042c7a0b0a00f6f8a4df1fe85f1cac48eec537aceb764e7cc270d8e4",
+    "bytes": 8530
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-139/run/cleanup-receipt.json",
+    "sha256": "b8635d496b845d261795b9a1df960f8ce94e08160e938b5b74624276f69c0f9f",
+    "bytes": 467
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 20480,
+    "actual_free_inodes_delta": 5,
+    "execution_status": "PASS_SCOPED_A090_SIGNED_NATIVE_CENTS_AND_RI_CAMPAIGN_COHORT_BOTH_ROLES",
+    "global_retained_bytes": 549359616,
+    "processes_reviewed": 174,
+    "protected_hash_count": 635,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-139/scratch",
+    "retained_bytes": 274432,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 23.46450576512143,
+  "peak_observed_tree_rss_bytes": 206733312,
+  "command_terminals": {
+    "direct-producer": {
+      "path": ".maturin/convergence-acceptance/attempt-139/run/commands/direct-producer/receipt.json",
+      "sha256": "57147cd3db10b19db583962c8ba4ed346ccb6c89b4daebbedac985b13571ff9b",
+      "bytes": 495
+    },
+    "direct-reader": {
+      "path": ".maturin/convergence-acceptance/attempt-139/run/commands/direct-reader/receipt.json",
+      "sha256": "6b98992e719c226f56ce4801e49787c6eb4e4a0344f14f1f107bcb2afd4be295",
+      "bytes": 496
+    },
+    "rebuilt-producer": {
+      "path": ".maturin/convergence-acceptance/attempt-139/run/commands/rebuilt-producer/receipt.json",
+      "sha256": "7fa24e348b3f9ec2a232495be026f857f10d53f6430417876e1c15a316bb0e50",
+      "bytes": 497
+    },
+    "rebuilt-reader": {
+      "path": ".maturin/convergence-acceptance/attempt-139/run/commands/rebuilt-reader/receipt.json",
+      "sha256": "60c7d3ea827b02da664872956e3b0e9f28083c1aeb514fadb001b6620b988a3d",
+      "bytes": 498
+    }
+  },
+  "schema": "quantbt.convergence.a139-signed-native-pnl-and-ri-cohort.v1",
+  "results": {
+    "direct-producer": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/direct-producer.xml",
+        "sha256": "2eab8ba2298ecbf56e588ca92e47ae0cd60575ca4648089f7f738ef36741a137",
+        "bytes": 541
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/direct-producer-identity.json",
+        "sha256": "0790bad67bbd44368aab1a4cfd44d120935ada5dfc8033d65249c529cfbcb6db",
+        "bytes": 2194
+      },
+      "case_ids": [
+        "tests.q12116.test_ledger_signed_pnl_native::test_closed_episode_net_matches_native_available_cents[full]",
+        "tests.q12116.test_ledger_signed_pnl_native::test_closed_episode_net_matches_native_available_cents[carry-in]"
+      ],
+      "native_batch_calls": [
+        {
+          "account": 0,
+          "native_entry": "run_financial_account_v1",
+          "opening_available_cents": 1600,
+          "operation_count": 6
+        },
+        {
+          "account": 0,
+          "native_entry": "run_financial_account_v1",
+          "opening_available_cents": 1600,
+          "operation_count": 6
+        }
+      ]
+    },
+    "direct-reader": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/direct-reader.xml",
+        "sha256": "dc81042d4851212dc1f33549e088c28f8029f4a23ccb175ea115cb2cc968e62e",
+        "bytes": 400
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/direct-reader-identity.json",
+        "sha256": "50315056618090d09c87531e98cb4d3a67b5afdaf9be8d2472966ffab462f30b",
+        "bytes": 1434
+      },
+      "case_ids": [
+        "tests.diagnostics.test_regime_conditional_risk::test_campaign_cohorts_reuse_authoritative_net_and_retain_unfinished"
+      ],
+      "native_batch_calls": []
+    },
+    "rebuilt-producer": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/rebuilt-producer.xml",
+        "sha256": "1dde8f5b4ff7c40007d7d7421a2db3512a64fff73d7c6f3786b1e82c47cbc732",
+        "bytes": 541
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/rebuilt-producer-identity.json",
+        "sha256": "a1b0ba2eabc3076b4e7647aefbc6543b0b9b2da25dfa462736a905aff73c1bce",
+        "bytes": 2201
+      },
+      "case_ids": [
+        "tests.q12116.test_ledger_signed_pnl_native::test_closed_episode_net_matches_native_available_cents[full]",
+        "tests.q12116.test_ledger_signed_pnl_native::test_closed_episode_net_matches_native_available_cents[carry-in]"
+      ],
+      "native_batch_calls": [
+        {
+          "account": 0,
+          "native_entry": "run_financial_account_v1",
+          "opening_available_cents": 1600,
+          "operation_count": 6
+        },
+        {
+          "account": 0,
+          "native_entry": "run_financial_account_v1",
+          "opening_available_cents": 1600,
+          "operation_count": 6
+        }
+      ]
+    },
+    "rebuilt-reader": {
+      "xunit": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/rebuilt-reader.xml",
+        "sha256": "8542140d5f20bcfa643a3d7e91da53511baa8ab3e74d3c4c38bd190502a19f81",
+        "bytes": 400
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-139/run/rebuilt-reader-identity.json",
+        "sha256": "afb0e72b3c612b21e56fab3a34b5b07d6601269afff9fef811ea02f518f7eb93",
+        "bytes": 1439
+      },
+      "case_ids": [
+        "tests.diagnostics.test_regime_conditional_risk::test_campaign_cohorts_reuse_authoritative_net_and_retain_unfinished"
+      ],
+      "native_batch_calls": []
+    }
+  },
+  "scope": {
+    "signoffs": [
+      4,
+      19
+    ],
+    "numerical_producer": {
+      "currency_quantum": "0.01",
+      "opening_counts": 1600,
+      "ending_counts": 1601,
+      "closed_outcome_net": "0.01",
+      "native_batches_total": 4
+    },
+    "relation": "distinct registered producer and reader fixtures",
+    "reader": "separate canonical campaign cohort with completeness and membership guards",
+    "remaining": [
+      "same-account signed RI/APF archive",
+      "verified custody grant, institution/currency/FX and actual membership",
+      "RI owner resolution"
+    ],
+    "observed_venue_claim": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "quantbt.convergence.q121-r05-readback.v1",
+  "status": "INCONCLUSIVE_BENCHMARK",
+  "admission": {
+    "path": ".maturin/convergence-acceptance/attempt-126/admission.json",
+    "sha256": "a5fb5e86919e031e609eb02b080f91b910a2ff6268a24de03d16546e7823c72f",
+    "bytes": 109791
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-126/execution.json",
+    "sha256": "805f51d73979abbf671cfbb25b8bf631b5d6a0ac2d21d5ed54a90799f4765a88",
+    "bytes": 767
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-126/cleanup.json",
+    "sha256": "41412730ffb2eb09fb54cd72539c155a853cb6f22d957626cca0277ca9988677",
+    "bytes": 352
+  },
+  "historical_reduction_scope": {
+    "comparison_work_qualified": false,
+    "elapsed_seconds": 0.394394313916564,
+    "final_protocol_files": 18,
+    "final_protocol_joins": 84,
+    "generic_reducer_work_qualified_counterexample": {
+      "account_starts=62": true,
+      "account_starts=None": true,
+      "fills=9": "HOLD_UNEXPLAINED_FINANCIAL_OR_WORK_DIFFERENCE",
+      "fills=None": false,
+      "scored_bars=23077": true
+    },
+    "new_financial_calls": 0,
+    "new_optimizer_calls": 0,
+    "prepared_fallback_rows_per_sample": 60,
+    "protected_hash_count": 364,
+    "reduction_gate": "INCONCLUSIVE",
+    "rows": {
+      "historical_final": 84,
+      "legacy_n04": 84,
+      "segmented": 84
+    },
+    "status": "VERIFIED_R05_INCONCLUSIVE",
+    "whole_study_actual_account_starts": null,
+    "whole_work_counter_status": "UNAVAILABLE"
+  },
+  "prior_comparator_intake": {
+    "path": "docs/upgrades/q121-16/convergence-r05-comparator-admission.json",
+    "sha256": "f18f8d975a707384cf5293d64258d85383120c5757846346ec44e75903c83470",
+    "bytes": 5285
+  },
+  "legacy_narrow_authority": {
+    "path": "docs/upgrades/q121-16/MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md",
+    "sha256": "1bf7f48439c4dcd3533dd09f7005d8d941c5a94ab2cf3e033058d266fdffa528",
+    "bytes": 11831
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+    "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+    "bytes": 569485,
+    "lines": [
+      4572,
+      4582,
+      5940,
+      6357
+    ]
+  },
+  "interpretation": "All three 84-sample historical sets lack whole-study comparable work. Final protocol and ordered 84 rows were verified. Older two cold samples have scoped successful-start/final-account evidence, not complete scalar scoring or coverage of failed and partial attempts.",
+  "generic_guard": "AST-isolated reducer probe checks the qualification flag with a stub for matched_summary. Its acceptance of unequal/missing starts or scores is insufficient for a prospective instrumented Mode 1 benchmark. Exact historical Mode 1 results were inconclusive.",
+  "performance_gate": "OPEN_PENDING_ACTUAL_WORK_OR_GUIDE_PERMITTED_SIGNED_DISPOSITION",
+  "next": "Use matched Mode 1 schedule and strict typed work qualification on an approved capture-capable comparator, or obtain an individually evidenced signed scope disposition under the guide. Historical numbers and status remain independent.",
+  "hosted_ci_runs": 0
+}

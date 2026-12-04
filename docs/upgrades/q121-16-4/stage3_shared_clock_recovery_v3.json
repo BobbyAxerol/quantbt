@@ -1,0 +1,16 @@
+{
+  "schema": "quantbt.q121164.shared_clock_recovery.v3",
+  "status": "OWNER_APPROVED_SCOPE_BUDGET_CUSTODY_REQUALIFICATION_NO_NEW_FINANCE",
+  "prior_authority_sha256": "6b2139f08413c46e759ba10a4e357813d2462f00b4adb90e323546512d0d2e5d",
+  "prior_cold_command": "reconcile-cancel-02",
+  "reconciliation_command": "reconcile-cancel-03",
+  "new_financial_sessions": 0,
+  "maximum_cumulative_stage3_sessions": 10,
+  "maximum_total_seconds": 600,
+  "protected_pins": {
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/cleanup-01/receipt.json": "e4a9e1079aa7f4c1627cce8888c0985b4705ec8c56c79fbf49da6f2c19268bdc",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/cleanup-02/receipt.json": "0978f930777d60f2e12d10fe9f7da7f5ead6c4198c8340a4d35a31b0e469dd82",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/cleanup-03/receipt.json": "79b779540ab960da5038c589f866ae0b32bd8c44628766dcf3333f80c02b9ed9",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-02/receipt.json": "7c59b63da5f8ef74a27db0957d4bb8e08831c192f75be5336d49a9d65f413815"
+  }
+}

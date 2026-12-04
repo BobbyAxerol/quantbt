@@ -1,0 +1,739 @@
+{
+  "admission_sha256": "e8497ede997030189c83e92b0125d36378672b1d08f01c759448f39bbf1b0165",
+  "architecture": "PASS",
+  "base_commit": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+  "baseline": {
+    "core": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+    "elf": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+    "rows": {
+      "False/14/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              95,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 6.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "False/15/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              95,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 6.0,
+        "refusal": "unrestored order/carry authority at action history boundary; use full-state durable restore"
+      },
+      "True/14/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              95,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 6.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/15/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              95,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 6.0,
+        "refusal": "unrestored order/carry authority at action history boundary; use full-state durable restore"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "38447df11e990d64014321b12ca760b1fbbbd0e6627dd2656305489fa115a49d",
+    "direct_wheel": 763,
+    "focused": 38,
+    "new": 6
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396",
+    "host_processes": 169,
+    "native_wheel_sha256": "ccd553cf5bd7ab336bc9b62e1e177a01f6a47fd66ebb737893a9260638b42f80",
+    "observed_reclaimed_bytes": 312221696,
+    "preserved_hashes": 655,
+    "scratch": "/tmp/quantbt-modeled-action-native-cnu7_3k6",
+    "scratch_bytes": 309415936,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "f7bcadd824d9d3bf068348196d090f2de53ea54938c58be44213ac35a43ff537",
+      "cases": {
+        "known_fixing": {
+          "cutoff": 15,
+          "packet": "b38b5e310d8be7b4c2ca06714e90aeda6a8695e6e7a718028fbd510f86bd1f3f",
+          "registered": false
+        },
+        "registered_before_fixing": {
+          "cutoff": 14,
+          "packet": "88d748005bc13ff0c3beb7401db1784de8dd44840ab289bd0b123d5dc58fcbbc",
+          "registered": true
+        }
+      },
+      "core_sha256": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396",
+      "native_elf_sha256": "9a4e6238701417b25b1ce9b952314e044691b430b6ffb4d6ca1845fdfa12b1b3",
+      "pid": 18
+    },
+    "compatibility": {
+      "archive": "c95d2078a872a015099815d839d8b28efad4f3ce60f76d482fe01bc00ae68fe9",
+      "cases": {
+        "learned": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              3,
+              25,
+              25,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              26,
+              26,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              27,
+              27,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        },
+        "registered": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              8,
+              25,
+              25,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              26,
+              26,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              27,
+              27,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 1
+        }
+      },
+      "core_sha256": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396",
+      "native_elf_sha256": "9a4e6238701417b25b1ce9b952314e044691b430b6ffb4d6ca1845fdfa12b1b3",
+      "pid": 20
+    },
+    "restore": {
+      "archive": "f7bcadd824d9d3bf068348196d090f2de53ea54938c58be44213ac35a43ff537",
+      "cases": {
+        "known_fixing": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                111,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                95,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              5,
+              0,
+              0
+            ],
+            "2003": [
+              5,
+              0,
+              0
+            ]
+          },
+          "clock": [
+            [
+              2002,
+              2002,
+              0,
+              16,
+              17,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2003,
+              2003,
+              0,
+              16,
+              17,
+              21,
+              0,
+              "Exchange"
+            ],
+            [
+              2004,
+              2004,
+              0,
+              22,
+              22,
+              26,
+              0,
+              "Exchange"
+            ],
+            [
+              2005,
+              2005,
+              0,
+              23,
+              23,
+              27,
+              0,
+              "Exchange"
+            ],
+            [
+              2052,
+              2052,
+              0,
+              28,
+              28,
+              31,
+              0,
+              "Exchange"
+            ],
+            [
+              2053,
+              2053,
+              0,
+              29,
+              29,
+              32,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 4.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -5.0,
+            "avg_pnl": 3.0,
+            "avg_profit": 11.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 3.0,
+            "largest_loss": -5.0,
+            "largest_win": 11.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.6458333333333334e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 3.0,
+            "net_pnl": 6.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 2.2,
+            "profit_factor": 2.2,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        },
+        "registered_before_fixing": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                111,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                95,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              5,
+              0,
+              0
+            ],
+            "2003": [
+              5,
+              0,
+              0
+            ]
+          },
+          "clock": [
+            [
+              2001,
+              2001,
+              0,
+              15,
+              15,
+              15,
+              0,
+              "Exchange"
+            ],
+            [
+              2002,
+              2002,
+              0,
+              16,
+              17,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2003,
+              2003,
+              0,
+              16,
+              17,
+              21,
+              0,
+              "Exchange"
+            ],
+            [
+              2004,
+              2004,
+              0,
+              22,
+              22,
+              26,
+              0,
+              "Exchange"
+            ],
+            [
+              2005,
+              2005,
+              0,
+              23,
+              23,
+              27,
+              0,
+              "Exchange"
+            ],
+            [
+              2052,
+              2052,
+              0,
+              28,
+              28,
+              31,
+              0,
+              "Exchange"
+            ],
+            [
+              2053,
+              2053,
+              0,
+              29,
+              29,
+              32,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 4.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -5.0,
+            "avg_pnl": 3.0,
+            "avg_profit": 11.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 3.0,
+            "largest_loss": -5.0,
+            "largest_win": 11.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.6458333333333334e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 3.0,
+            "net_pnl": 6.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 2.2,
+            "profit_factor": 2.2,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        }
+      },
+      "core_sha256": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396",
+      "native_elf_sha256": "9a4e6238701417b25b1ce9b952314e044691b430b6ffb4d6ca1845fdfa12b1b3",
+      "pid": 19
+    }
+  },
+  "cold_restore_count": 2,
+  "core": {
+    "artifacts": {
+      "sdist": "f51fe7a9cc753da954f5c4acc3d48f4a0cc7608f1ff2296525ff50d0d18684ac",
+      "sdist-wheel": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396",
+      "wheel": "ca50620055f09ad5a211efc6d241157de9282a03aaef4ee92a1220cc87a52396"
+    },
+    "build_manifest_sha256": "52a55e2b025caf4fc82da7a98d3ce4b2f5b5b11bb4c920e4986431ebfef6f9ac",
+    "reused": false
+  },
+  "diagnostics": {
+    "fixture-field-oracle/baseline-scratch.json": "7a852e8d6412ef8c97f8a2331056ba100aaffaaf5d223e86c11c180e66a1a101",
+    "fixture-field-oracle/baseline.log": "a5c3bf62f6b54ed814da43d6487bc8c03f1269963ea94ea4b5285cd2898dc26e",
+    "tuple-owner-roster/native87-source.json": "ccec1f5b09968eb6bbb6961a600769fdbdfa063bdcc3fe1254ea68666eb6c795",
+    "tuple-owner-roster/native87-source.log": "c24fc94b16e62876be45bf532e365b2a299e6944d32567aef152419e87510705",
+    "tuple-owner-roster/native87-source.scratch.json": "898e08138a362058a9617c3928a1412a1e882e185f17a07651767e91a63c49bb",
+    "tuple-owner-roster/native87-source.xml": "6f73a50b79c49d88e920fdff447627d5a9cb219259399556bd057402ae4fc60f",
+    "unpriceable-at-expiry/baseline-scratch.json": "503491623e5f980690dfb2f8fda68b6f6d546b1933f6cbf0fb7971767482b71c",
+    "unpriceable-at-expiry/baseline.log": "24521f0f4601a264b23239998847954c2e94c80b3213574846d7a4fbbd9318bf"
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "b6c85433c53859d7a2846d95cef69d484b72578931ef7e1953bba9a9a34a1db2",
+    "smoke_seconds": 6.5516017456538975
+  },
+  "native": {
+    "build_receipt_sha256": "7e8be7490c9c7f3421792c080d4087b88f8e5c52a3578f1cc84e834b9107ae5a",
+    "elf_sha256": "9a4e6238701417b25b1ce9b952314e044691b430b6ffb4d6ca1845fdfa12b1b3",
+    "wheel_sha256": "ccd553cf5bd7ab336bc9b62e1e177a01f6a47fd66ebb737893a9260638b42f80"
+  },
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "a27f607d423441f989c582f9f30aa2dea92249f07fa4b812f980108b54f02966",
+    "passed": 1096
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-modeled-action-native-cnu7_3k6",
+    "/tmp/quantbt-wheel-join-kip12ck5",
+    "/tmp/quantbt-modeled-fx-core-5v6uzi0_",
+    "/tmp/quantbt-cumulative-handoff-vwlrqw3_",
+    "/tmp/quantbt-live-product-cold-5iptp24l",
+    "/tmp/quantbt-modeled-action-rust-a05lg5yu",
+    "/tmp/quantbt-live-product-baseline-_9wnsjhm",
+    "/tmp/quantbt-live-product-baseline-tfeou8c4",
+    "/tmp/quantbt-live-product-baseline-n4p8qpg7",
+    "/tmp/quantbt-live-product-tests-dzd66ahi",
+    "/tmp/quantbt-live-product-tests-d_layn38"
+  ],
+  "status": "SCOPED_NATIVE_LIVE_PRODUCT_PASS",
+  "whole_requested_program_complete": false
+}

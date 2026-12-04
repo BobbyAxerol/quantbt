@@ -1,0 +1,66 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 3,
+    "native_books": 13,
+    "physical_original_fills": 80,
+    "retained_inherited_fills": 24
+  },
+  "advances": [
+    "R2",
+    "R2B",
+    "R3",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "d692c9cf11345e696137262dfefbd8bb742aa0a7880b4e23d35e91cf816976e4",
+    "core_sdist_rebuilt_wheel": "d672e7a629e639ec4aaef681cf7f1b28c2e665a2b189502699b6cc99e2ecd1a4",
+    "core_wheel": "d672e7a629e639ec4aaef681cf7f1b28c2e665a2b189502699b6cc99e2ecd1a4",
+    "native_elf": "b5bb57a0ab36889e2ce3fce5c88652a02384cad3c175bd43f518655c7811e10d",
+    "native_wheel": "1ff3161f146cc98bfab0cb503a28d36232351aebfa39c08617b575e72b704f86"
+  },
+  "ci_release_push_calls": 0,
+  "closed_reporting_native_counts_by_account": {
+    "7": 3160,
+    "8": -4760
+  },
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "focused_source_passed": 85,
+  "full_inherited_custody_passed": false,
+  "inherited_authority_without_replay": true,
+  "last_physical_fill_time": 30,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 46694400,
+  "ohlc_paths": "declared",
+  "original_package_fx_refusal_repaired_on_unchanged_book": true,
+  "original_rust_boundaries_missing": true,
+  "readback_sha256": {
+    "sdist-wheel": "be60f58a312a6edb64c7df2e0a1c64a54b4e47054896538c3508a02918313997",
+    "source": "be60f58a312a6edb64c7df2e0a1c64a54b4e47054896538c3508a02918313997",
+    "wheel": "be60f58a312a6edb64c7df2e0a1c64a54b4e47054896538c3508a02918313997"
+  },
+  "removed_scratch_logical_bytes": 37132680,
+  "reporting_fee_count": 1800,
+  "retained_failed_commands": [
+    "source-package-fx-focused-01"
+  ],
+  "reused_native_engine_ignored": 12,
+  "reused_native_engine_passed": 1035,
+  "route": "event_driven/orders/rust/audit/native_currency_v1/FinancialActionPlanV3/observed_action_fx",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3200,
+  "terminal_client_report_time": 33,
+  "terminal_custody_sha256": "5ba3bb1fc175edeba1efb9485d71d3b3c62a26831b9847f5eaa2fac977c1b42c",
+  "total_reporting_net_count": -1600,
+  "whole_requested_program_complete": false,
+  "win_rate": 0.5
+}

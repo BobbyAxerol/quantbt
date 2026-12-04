@@ -1,0 +1,92 @@
+{
+  "schema": "quantbt.q121164.static_tail.v1",
+  "status": "PROSPECTIVE_SAME_REMAINING_COLLECTION_BUDGET",
+  "previous_receipts": [
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-01/collection.json",
+      "sha256": "86f2eb2fcf531a6308e1e5d65f42b2543298f1bada38daa9d2c86c906c3a0d5f"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-02/collection.json",
+      "sha256": "a4b839beaf6940ad1053c11b6656fb84dba71d83c3ffe21e95395681981a0652"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-03/collection.json",
+      "sha256": "212577ead4b6648954bb4234611caadd88eb12e4502a4b86ef1ea3a4debc0dd1"
+    }
+  ],
+  "reason": "Source-only feasibility for pre-April cash-settled option windows and third actual calendar overlap; fixed dates/strike before prices, no economic outcome selection. New campaign dates require explicit financial admission.",
+  "objects": [
+    {
+      "id": "call-jan-definition",
+      "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-30JAN26-2500-C",
+      "maximum_bytes": 65536,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "call-jan-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-30JAN26-2500-C&start_timestamp=1769068800000&end_timestamp=1769846400000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "hedge-jan-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-PERPETUAL&start_timestamp=1769068800000&end_timestamp=1769846400000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "hedge-jan-funding",
+      "url": "https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name=ETH_USDC-PERPETUAL&start_timestamp=1769068800000&end_timestamp=1769846400000",
+      "maximum_bytes": 524288,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "call-feb-definition",
+      "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-27FEB26-2500-C",
+      "maximum_bytes": 65536,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "call-feb-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-27FEB26-2500-C&start_timestamp=1771488000000&end_timestamp=1772265600000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "hedge-feb-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-PERPETUAL&start_timestamp=1771488000000&end_timestamp=1772265600000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "hedge-feb-funding",
+      "url": "https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name=ETH_USDC-PERPETUAL&start_timestamp=1771488000000&end_timestamp=1772265600000",
+      "maximum_bytes": 524288,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "near-oct-overlap-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-30OCT26&start_timestamp=1792742400000&end_timestamp=1793433600000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "far-oct-overlap-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-25DEC26&start_timestamp=1792742400000&end_timestamp=1793433600000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "SOURCE_FEASIBILITY_ONLY_NOT_FINANCIAL_ADMISSION"
+    },
+    {
+      "id": "perpetual-funding-convention-search",
+      "url": "https://support.deribit.com/api/v2/help_center/articles/search.json?query=linear%20perpetual%20funding&per_page=10&locale=en-us",
+      "maximum_bytes": 524288,
+      "purpose": "ACTUAL_HOURLY_FUNDING_UNITS_NOT_INFERRED_FROM_INTEREST_8H"
+    }
+  ],
+  "finance_optimizer_builds": 0,
+  "maximum_rss_bytes": 2147483648,
+  "minimum_disk_reserve_bytes": 5368709120,
+  "retained_lane_bytes": 67108864,
+  "cleanup": "retain raw/source/failed and passing receipts;inactive scratch only"
+}

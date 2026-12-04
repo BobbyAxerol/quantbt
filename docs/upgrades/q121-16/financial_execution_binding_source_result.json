@@ -1,0 +1,48 @@
+{
+  "actual_public_execution_qualified": false,
+  "ci_release": false,
+  "cold_claim": "RETROSPECTIVE_HEADER_VALIDATION_NOT_ORIGINAL_EXECUTION_BINDING",
+  "cold_result": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-binding-source-01/cold.json",
+  "cold_sha256": "1275e619574a70be30434ee4ffbce8cc7fa9eb92ef368c6037822a31faced3bd",
+  "gates": {
+    "architecture": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-binding-source-01/commands/architecture/receipt.json",
+      "sha256": "234676f51abe3aba24e5e47601bff91f8b4a303de278b8ad5bf91d8c701c32c6"
+    },
+    "cold": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-binding-source-01/commands/cold/receipt.json",
+      "sha256": "f3e6e3630f7f912b79d9e5a0ba2cf6c427e3a262477fba3636cf5b65a022144e"
+    },
+    "pure": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-binding-source-01/commands/pure/receipt.json",
+      "sha256": "cdf0e94b810db68fc82fc1a19ce7407d0430ab78a8632e176dbb8338359056d4"
+    }
+  },
+  "legacy_not_applicable": 2,
+  "native_builds": 0,
+  "native_imports": 0,
+  "new_financial_invocations": 0,
+  "official_financial_report_qualified": false,
+  "optimizer_proposals": 0,
+  "partial_unavailable": 1,
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-binding-source-01/publication/final-custody.json",
+  "saved_header_controls": 12,
+  "schema": "quantbt.q121167.financial_execution_binding.result.v1",
+  "source_baseline": "01e491f",
+  "source_files": {
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_order_adapter.py": "b9bcfa0b91c2b1e030635f08f5796c06dd8d45007d9f3ee7916e873ab8f5fe4e",
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_replay_adapter.py": "c6813d267c7fa8e8ed6f95b480c53e56f55dfe38f69e82bc883ab0646fc11132",
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_execution_binding.py": "1e2ac50faf58549dfdd1da317f3fc2a08464863973bcf75adc5cefe338d9829e",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/test_financial_execution_binding.py": "c444eb9a40583620c186ae14f0e6047b713d300207c83944be33791f944d56a9"
+  },
+  "source_module_cases": {
+    "tests/q12116/test_financial_audit_feature_roots.py": 507,
+    "tests/q12116/test_financial_execution_binding.py": 320,
+    "tests/q12116/test_financial_outcome_pages.py": 168,
+    "tests/q12116/test_financial_position_episodes.py": 198
+  },
+  "source_nodes": 1193,
+  "status": "PASS_FINANCIAL_EXECUTION_BINDING_SOURCE_NOT_RUNTIME_OR_OUTCOMES",
+  "structural_header_controls": 9,
+  "whole_phase_complete": false
+}

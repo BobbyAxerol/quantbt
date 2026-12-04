@@ -1,0 +1,130 @@
+{
+  "application": {
+    "FS-A01": "historical existence and work census",
+    "FS-A02": "historical descriptive different-work cost",
+    "R05": "INCONCLUSIVE_MISSING_SAME_WORK_COMPARATOR_COUNTERS",
+    "current_runtime_mode4_pair_observed": false,
+    "new_financial_executions": 0,
+    "new_optimizer_proposals": 0,
+    "whole_work_verdict": "INCONCLUSIVE"
+  },
+  "current_dependency_comparison": {
+    "rust": {
+      "different_bytes_on_current": 259,
+      "historical_members": 463,
+      "missing_paths": 0
+    },
+    "src/quantbt": {
+      "different_bytes_on_current": 119,
+      "historical_members": 640,
+      "known_changed_owners": [
+        "src/quantbt/endpoint.py",
+        "src/quantbt/walkforward.py",
+        "src/quantbt/optimization/legacy_work_ledger.py",
+        "src/quantbt/optimization/meta_selection/config.py",
+        "src/quantbt/optimization/meta_selection/runtime.py",
+        "src/quantbt/optimization/meta_selection/witness.py"
+      ],
+      "missing_paths": 0
+    }
+  },
+  "evidence": {
+    "active_raw_ledger": {
+      "bytes": 8381,
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/mature-meta-cost-pair-runtime-01/arms/active/output/ledger.json",
+      "sha256": "e38d2af80f23ccd9c573513cbbad8009e08b126cdea794c6076d47a8754a44c7"
+    },
+    "clause_join": {
+      "custody": {
+        "bytes": 532,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-acceptance-join-01/closure/custody.json",
+        "sha256": "dad806b074be13618dc735e12fa715e967178a9b185c3c3caf3405d34952b058"
+      },
+      "index": {
+        "bytes": 439559,
+        "path": "docs/upgrades/q121-16/final_acceptance_join_result.json",
+        "sha256": "94abb6bf75eaa165cd1d09a351c48a208fef893c331099c01422a65e878aed7d"
+      },
+      "validation": {
+        "bytes": 374,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-acceptance-join-01/closure/final-validation.json",
+        "sha256": "ab6390e3a038ef112ec5ec589995b45d6a4403887191c621a5b509d2c95e4349"
+      }
+    },
+    "cold_reduction": {
+      "custody": {
+        "bytes": 536,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/generation-rejection-ledger-runtime-01/closure/custody.json",
+        "sha256": "8fb1db600c2547d627c8f71928deb6cffdbc12a9508409fef834fea805f98cd4"
+      },
+      "index": {
+        "bytes": 47372,
+        "path": "docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json",
+        "sha256": "c92978572c188d5bc0062ede634e91f7f23e0b8f19c017a8249bcf279cf6e7bd"
+      },
+      "validation": {
+        "bytes": 374,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/generation-rejection-ledger-runtime-01/closure/final-validation.json",
+        "sha256": "a070aab22a777d839a353bc4fcdae596a1229c1098415432d218bb2e5985c59b"
+      }
+    },
+    "historical_artifacts": {
+      "core": {
+        "bytes": 2048095,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/public-intrabar-work-runtime-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e76871171ad00510ed04c19a380940bc0af83bba130d39ea8f4b19f122bd094a"
+      },
+      "native": {
+        "bytes": 2975153,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+        "sha256": "d8f8c07a5393602cd45a7e644aedc67264738b176b8a3b129ae9ce0c6416d50c"
+      }
+    },
+    "off_raw_ledger": {
+      "bytes": 7125,
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/mature-meta-cost-pair-runtime-01/arms/off/output/ledger.json",
+      "sha256": "70167151731d67cb889070ec971e1d9b610e1d277fbcea36a8bb3b58bbb1b04c"
+    },
+    "runtime": {
+      "custody": {
+        "bytes": 536,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/mature-meta-cost-pair-runtime-01/closure/custody.json",
+        "sha256": "79309f9592b592500a7ce934db12a5fb0c16aba6596e68a05390a9261311136f"
+      },
+      "index": {
+        "bytes": 194520,
+        "path": "docs/upgrades/q121-16/mature_meta_cost_pair_runtime_result.json",
+        "sha256": "f17093fa9dd35d299bad3cabaf12e51d4cfa0b26bf12b4b3202f14234583fd2a"
+      },
+      "validation": {
+        "bytes": 374,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/mature-meta-cost-pair-runtime-01/closure/final-validation.json",
+        "sha256": "e02459aebede1a5e10ac45434ffacc7ae0f5dd2c97ae5137cf43f3fdc3511343"
+      }
+    },
+    "source_manifest": {
+      "bytes": 278130,
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/mature-meta-cost-pair-runtime-01/source-manifest.json",
+      "sha256": "a771a87be8b5e1b2aa2bdeff24e272f27aa04f5ce4ccafb27e99b32276861ae3"
+    }
+  },
+  "historical_work": {
+    "active_observer_tasks": 462,
+    "actual_proposals": 7168,
+    "attempts_per_fold": 128,
+    "descriptive_active_off_ratio": 1.1472434584036637,
+    "folds_per_arm": 28,
+    "instrumented_public_seconds": {
+      "active": 366.7304737579543,
+      "off": 319.6622923160903
+    },
+    "old_cold_core": "8eeb1d3f",
+    "original_command_statuses": {
+      "active": "PASS",
+      "off": "FAIL_RETAINED"
+    }
+  },
+  "runtime_checked_for_applicability": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.q121_historical_mode4_pair_applicability.v1",
+  "status": "PASS_SCOPED_HISTORICAL_STUDY_EXISTENCE_AND_DESCRIPTIVE_COST"
+}

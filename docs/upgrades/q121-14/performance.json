@@ -1,0 +1,220 @@
+{
+  "cells": [
+    {
+      "evaluation_rows": 256,
+      "financial_replays": 0,
+      "limitations": [
+        "New synthetic research workload, not WFO/Rust/version speedup.",
+        "Fresh includes immutable source admission and full service request, not interpreter cold start.",
+        "Prepared retains source validation; cache eviction may require recomputation.",
+        "Canonical JSON encoding is inside service request; to_json only reads immutable bytes.",
+        "cProfile timings are instrumented self-time, not unprofiled component latency.",
+        "2048-row scaling benchmark is not an additional economic study."
+      ],
+      "profiled_python_self_seconds": {
+        "quantbt/diagnostics/apf/allocation_groups.py": 0.0008400710000000001,
+        "quantbt/diagnostics/apf/baseline.py": 7.157600000000001e-05,
+        "quantbt/diagnostics/apf/contracts.py": 0.015543559,
+        "quantbt/diagnostics/apf/contribution.py": 0.009758672,
+        "quantbt/diagnostics/apf/dependence.py": 0.272029963,
+        "quantbt/diagnostics/apf/inference.py": 0.29265567400000003,
+        "quantbt/diagnostics/apf/models.py": 0.022647764,
+        "quantbt/diagnostics/apf/normalization.py": 0.030557365,
+        "quantbt/diagnostics/apf/normalization_boundaries.py": 0.0025880400000000002,
+        "quantbt/diagnostics/apf/normalization_inputs.py": 0.005172965000000001,
+        "quantbt/diagnostics/apf/planner.py": 0.0073341380000000005,
+        "quantbt/diagnostics/apf/recipes.py": 0.000151914,
+        "quantbt/diagnostics/apf/research.py": 0.038993143,
+        "quantbt/diagnostics/apf/research_inputs.py": 0.09388502600000002,
+        "quantbt/diagnostics/apf/research_metrics.py": 0.014124936000000001,
+        "quantbt/diagnostics/apf/results.py": 0.006563547,
+        "quantbt/diagnostics/apf/safe_io.py": 2.2856e-05,
+        "quantbt/diagnostics/apf/service.py": 0.021967692000000004,
+        "quantbt/diagnostics/apf/sources.py": 0.0005379050000000001,
+        "quantbt/metrics/reporting/account.py": 0.011389449000000001,
+        "quantbt/metrics/reporting/drawdown.py": 1.6689747280000002,
+        "quantbt/metrics/reporting/flow_units.py": 0.007781704,
+        "quantbt/metrics/reporting/inputs.py": 0.0032011260000000008,
+        "quantbt/metrics/reporting/results.py": 0.002267136,
+        "quantbt/metrics/reporting/snapshots.py": 0.005150191,
+        "quantbt/mode5/statistics/contracts.py": 0.22895072600000002,
+        "quantbt/mode5/statistics/tails.py": 1.003406763
+      },
+      "repeats": 5,
+      "result_bytes": 2586854,
+      "result_id": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+      "retained_cache_bytes": 4044977,
+      "rows": 384,
+      "runs": 3,
+      "schema": "quantbt.q12114.public_cost.v1",
+      "threads": 1,
+      "timings": {
+        "fresh": {
+          "p50_seconds": 5.477762186026666,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 6.207978288992308,
+          "raw_seconds": [
+            5.637063001981005,
+            6.207978288992308,
+            5.477762186026666,
+            5.181407288007904,
+            5.232723805005662
+          ]
+        },
+        "json_readback": {
+          "p50_seconds": 5.229958333075047e-07,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 7.651979103684425e-06,
+          "raw_seconds": [
+            7.651979103684425e-06,
+            1.5660189092159271e-06,
+            3.839959390461445e-07,
+            5.229958333075047e-07,
+            4.7404319047927856e-07
+          ]
+        },
+        "prepared": {
+          "p50_seconds": 0.30510677897837013,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 0.4262586199911311,
+          "raw_seconds": [
+            0.30510677897837013,
+            0.30673849704908207,
+            0.4262586199911311,
+            0.29612065496621653,
+            0.29056089505320415
+          ]
+        },
+        "to_dict": {
+          "p50_seconds": 0.04019076598342508,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 0.040827477001585066,
+          "raw_seconds": [
+            0.03954417700879276,
+            0.040827477001585066,
+            0.04019076598342508,
+            0.04062762000830844,
+            0.039637869980651885
+          ]
+        }
+      },
+      "train_rows": 128,
+      "work": {
+        "analysis_cache_hits": 5,
+        "analysis_runs": 1,
+        "cache_evictions": 0,
+        "cache_hits": 15,
+        "financial_replays": 0,
+        "normalizations": 3
+      }
+    },
+    {
+      "evaluation_rows": 1920,
+      "financial_replays": 0,
+      "limitations": [
+        "New synthetic research workload, not WFO/Rust/version speedup.",
+        "Fresh includes immutable source admission and full service request, not interpreter cold start.",
+        "Prepared retains source validation; cache eviction may require recomputation.",
+        "Canonical JSON encoding is inside service request; to_json only reads immutable bytes.",
+        "cProfile timings are instrumented self-time, not unprofiled component latency.",
+        "2048-row scaling benchmark is not an additional economic study."
+      ],
+      "profiled_python_self_seconds": {
+        "quantbt/diagnostics/apf/allocation_groups.py": 0.000751233,
+        "quantbt/diagnostics/apf/baseline.py": 8.9494e-05,
+        "quantbt/diagnostics/apf/contracts.py": 0.050320908000000004,
+        "quantbt/diagnostics/apf/contribution.py": 0.031216950000000004,
+        "quantbt/diagnostics/apf/dependence.py": 1.6235414110000008,
+        "quantbt/diagnostics/apf/inference.py": 0.5393669480000001,
+        "quantbt/diagnostics/apf/models.py": 0.039253023,
+        "quantbt/diagnostics/apf/normalization.py": 0.15264647500000003,
+        "quantbt/diagnostics/apf/normalization_boundaries.py": 0.012442345,
+        "quantbt/diagnostics/apf/normalization_inputs.py": 0.028277846000000002,
+        "quantbt/diagnostics/apf/planner.py": 0.101293914,
+        "quantbt/diagnostics/apf/recipes.py": 0.000148779,
+        "quantbt/diagnostics/apf/research.py": 0.18844464800000002,
+        "quantbt/diagnostics/apf/research_inputs.py": 0.6466640060000001,
+        "quantbt/diagnostics/apf/research_metrics.py": 0.38426377000000006,
+        "quantbt/diagnostics/apf/results.py": 0.032384285,
+        "quantbt/diagnostics/apf/safe_io.py": 3.4531000000000005e-05,
+        "quantbt/diagnostics/apf/service.py": 0.17467995700000002,
+        "quantbt/diagnostics/apf/sources.py": 0.001991979,
+        "quantbt/metrics/reporting/account.py": 0.035459104000000005,
+        "quantbt/metrics/reporting/drawdown.py": 9.089005553999998,
+        "quantbt/metrics/reporting/flow_units.py": 0.035297275,
+        "quantbt/metrics/reporting/inputs.py": 0.002903574,
+        "quantbt/metrics/reporting/results.py": 0.0018617850000000001,
+        "quantbt/metrics/reporting/snapshots.py": 0.004482122000000001,
+        "quantbt/mode5/statistics/contracts.py": 0.20864368400000002,
+        "quantbt/mode5/statistics/tails.py": 3.585431212
+      },
+      "repeats": 5,
+      "result_bytes": 14816525,
+      "result_id": "15000bda40dd753f5b143e825f2e3419056db057bd6306af324f84fbfbd595e9",
+      "retained_cache_bytes": 14816525,
+      "rows": 2048,
+      "runs": 3,
+      "schema": "quantbt.q12114.public_cost.v1",
+      "threads": 1,
+      "timings": {
+        "fresh": {
+          "p50_seconds": 28.185894161986653,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 28.5814872449846,
+          "raw_seconds": [
+            28.185894161986653,
+            26.70276247500442,
+            28.43017885601148,
+            28.5814872449846,
+            27.888288387970533
+          ]
+        },
+        "json_readback": {
+          "p50_seconds": 3.770110197365284e-07,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 6.984977517277002e-06,
+          "raw_seconds": [
+            6.984977517277002e-06,
+            1.9979779608547688e-06,
+            3.25031578540802e-07,
+            2.100132405757904e-07,
+            3.770110197365284e-07
+          ]
+        },
+        "prepared": {
+          "p50_seconds": 26.92731902503874,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 27.182661015016492,
+          "raw_seconds": [
+            26.89289368398022,
+            26.92731902503874,
+            26.478446376975626,
+            26.980326060962398,
+            27.182661015016492
+          ]
+        },
+        "to_dict": {
+          "p50_seconds": 0.23044521501287818,
+          "p95_definition": "nearest-rank five repeats, descriptive maximum not precise tail inference",
+          "p95_seconds": 0.2662836649687961,
+          "raw_seconds": [
+            0.21418556198477745,
+            0.23044521501287818,
+            0.2260644490015693,
+            0.23294486396480352,
+            0.2662836649687961
+          ]
+        }
+      },
+      "train_rows": 128,
+      "work": {
+        "analysis_runs": 6,
+        "cache_evictions": 23,
+        "cache_hits": 0,
+        "financial_replays": 0,
+        "normalizations": 18
+      }
+    }
+  ],
+  "schema": "quantbt.q12114.performance.v1"
+}

@@ -1,0 +1,816 @@
+{
+  "architecture": "PASS",
+  "base_commit": "cb51755009ac39b70e3fbd42917e0ac19ad6de38",
+  "baseline": {
+    "exact_core": "d8ed94205987cbaeefad99fbf03599183cd04abe507e0238e9ccf445fe8f9980",
+    "exact_elf": "26d183acb01350d190830af00ebba54a7cd9813c39b33aadcd7b344893a4f64a",
+    "rows": {
+      "False": {
+        "cash": [
+          [
+            0,
+            1,
+            29,
+            49,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            56,
+            0,
+            0,
+            0
+          ]
+        ],
+        "default_client_amend": [
+          [
+            15,
+            "Amended"
+          ]
+        ],
+        "default_fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ],
+          [
+            103,
+            0,
+            11,
+            -1,
+            "50"
+          ],
+          [
+            103,
+            0,
+            18,
+            -1,
+            "53"
+          ]
+        ],
+        "refusal": "outcome must be one of ('place_accepted', 'place_rejected', 'cancel_accepted', 'cancel_rejected')"
+      },
+      "True": {
+        "cash": [
+          [
+            0,
+            1,
+            29,
+            49,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            56,
+            0,
+            0,
+            0
+          ]
+        ],
+        "default_client_amend": [
+          [
+            15,
+            "Amended"
+          ]
+        ],
+        "default_fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ],
+          [
+            103,
+            0,
+            11,
+            -1,
+            "50"
+          ],
+          [
+            103,
+            0,
+            18,
+            -1,
+            "53"
+          ]
+        ],
+        "refusal": "outcome must be one of ('place_accepted', 'place_rejected', 'cancel_accepted', 'cancel_rejected')"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "c8f9290bef00f86370c4f810c8f31789a1fe15d3a27d126b7f328b4103b66e73",
+      "passed": 472
+    },
+    "focused-final": {
+      "junit_sha256": "43a9c528f456f1718122d0d531818068743839ca2bddcfb7baa15912dfcb854b",
+      "passed": 148
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "7b3bda32ce58ad00f2587566dc728d949cd1183c1ae63bb9cbe4d1a6388c428f",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324",
+      "native_elf_sha256": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+      "pid": 14,
+      "rows": {
+        "isolated-pending-amendment-checkpoint.bin.gz": {
+          "archive": "21cc2990000bf7e7965b9d101d8c8ba707287081c616590b8b8266651bbc7c72",
+          "content": "e4f51e9ed86872e0bad215fe8238380c3ccc70cc3eddd36082243b8913a1d67b"
+        },
+        "isolated-pending-amendment-inputs.bin.gz": {
+          "archive": "39989ec1d6c72a40d58dd16dff5c993a7d073778fc394f92e662f0d90e819cb7",
+          "content": "b288376f5af3989b85fbad4298e926f66654e523a0f80dfe3d19bfa53eab7f8a"
+        },
+        "pooled-below-filled-amendment-checkpoint.bin.gz": {
+          "archive": "119c005d4bd29a575192d21596ea56bd7a3a7c1bfe9a5130273031573bb7bc1e",
+          "content": "17a82c90c1dc6a4ea32ed2861c44e3d276aec3caee01a77cba0031a56a5088c5"
+        },
+        "pooled-below-filled-amendment-inputs.bin.gz": {
+          "archive": "e6aa4a9d3c4dce3f82304529795cb8be44d6f299b9ce1ad9cf2c4250d1404c68",
+          "content": "5b5eebfc148145f777ff251214cdd1408af7df8df09eaa796e6b21c0778ad78a"
+        },
+        "pooled-repriced-fill-before-receipt-checkpoint.bin.gz": {
+          "archive": "de2156341839966b348b86f6e90ddba6f7b08d14b19457608d7ad417a2709d62",
+          "content": "d134ff20a1ef59fc75806d926d1c604ced6093142b0c9ab6e33bf67c501e3a6a"
+        },
+        "pooled-repriced-fill-before-receipt-inputs.bin.gz": {
+          "archive": "d6338f6a85cfb4b275d5a115b76dbedf474134ae6f7302d69d4eaba1866cfc90",
+          "content": "f97e737876e9733714fd71b50c5a61e48f7a913d5d5fe92618f7b1f24f6c32e5"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324",
+      "native_elf_sha256": "26d183acb01350d190830af00ebba54a7cd9813c39b33aadcd7b344893a4f64a",
+      "pid": 22,
+      "rows": {
+        "predecessor": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324",
+      "native_elf_sha256": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+      "pid": 18,
+      "rows": {
+        "historical_depth_packets": [
+          {
+            "at": 2,
+            "case": "change",
+            "outcome": "RESTORED",
+            "sha256": "18b1d85b4e4c6aa053a4dfbd772a44b2bbbe3b1b3b72d0f981c31f6abdeee3ca",
+            "suffix_fills": 1,
+            "trades": [
+              [
+                10,
+                100,
+                1
+              ]
+            ]
+          },
+          {
+            "at": 4,
+            "case": "change",
+            "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+            "sha256": "3db3a636a21bfcb440236f7888f5c856af3b30f56f2ebb30eb2df1932281c700",
+            "suffix_fills": 0,
+            "trades": [
+              [
+                10,
+                100,
+                1
+              ]
+            ]
+          },
+          {
+            "at": 5,
+            "case": "change",
+            "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+            "sha256": "f6c27015efaeb563ac5e6524ce1de98e0dd3184b592d8fed0adf5b4d710a6443",
+            "suffix_fills": 0,
+            "trades": [
+              [
+                10,
+                100,
+                1
+              ],
+              [
+                11,
+                100,
+                1
+              ]
+            ]
+          },
+          {
+            "at": 7,
+            "case": "change",
+            "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+            "sha256": "d4c222a2cee8d45933332484dc9484731726ba3a24d996146e9620dd09341945",
+            "suffix_fills": 0,
+            "trades": [
+              [
+                10,
+                100,
+                1
+              ],
+              [
+                11,
+                100,
+                1
+              ],
+              [
+                12,
+                105,
+                1
+              ]
+            ]
+          },
+          {
+            "at": 7,
+            "case": "alias",
+            "outcome": "RESTORED",
+            "sha256": "98f7fd8ea6201509c89502c612058670057a39da076861706a92b828fcc68215",
+            "suffix_fills": 0,
+            "trades": [
+              [
+                10,
+                100,
+                1
+              ],
+              [
+                11,
+                100,
+                1
+              ],
+              [
+                12,
+                105,
+                1
+              ]
+            ]
+          }
+        ],
+        "isolated-pending-amendment": {
+          "cash": [
+            [
+              0,
+              1,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 14,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "generation": 0,
+          "positions": [
+            [
+              0,
+              1,
+              -148
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 1,
+          "timely_reports": [
+            [
+              17,
+              103,
+              "Filled"
+            ],
+            [
+              21,
+              103,
+              "Filled"
+            ],
+            [
+              22,
+              103,
+              "Amended"
+            ]
+          ]
+        },
+        "pooled-below-filled-amendment": {
+          "cash": [
+            [
+              0,
+              1,
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 14,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              17,
+              -1,
+              "51"
+            ]
+          ],
+          "generation": 0,
+          "positions": [
+            [
+              0,
+              1,
+              -150
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 1,
+          "timely_reports": [
+            [
+              17,
+              103,
+              "Filled"
+            ],
+            [
+              20,
+              103,
+              "Filled"
+            ],
+            [
+              22,
+              103,
+              "Rejected"
+            ]
+          ]
+        },
+        "pooled-repriced-fill-before-receipt": {
+          "cash": [
+            [
+              0,
+              1,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 19,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "generation": 1,
+          "positions": [
+            [
+              0,
+              1,
+              -148
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 0,
+          "timely_reports": [
+            [
+              21,
+              103,
+              "Filled"
+            ],
+            [
+              22,
+              103,
+              "Amended"
+            ]
+          ]
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "8c9e477ecf831c9d6aee8c19d5e8bcc6515dcca814816f0e969edb378785a4a8",
+            "content": "db4cbe29be21ab18bb16e9ad90c0f23d5d8055b0a9ce4a4a3bb7dc70313d9366"
+          },
+          "inputs": {
+            "archive": "df04214df0510bc9fdc8552de5e43a30e7e0f5b835f037b62bba698617994e10",
+            "content": "52c6b42663f82b8b3e60a4c4896c098a3b3e4683d4e7f34ed0083a9def206c8e"
+          },
+          "suffix_fills": 0
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "5fc03ce4f41dc0c6116f511a3076e126357a6bf5cb1a1855fff0de03cf57040d",
+      "sdist-wheel": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324",
+      "wheel": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324"
+    },
+    "build_manifest_sha256": "4e7e93a52b60af251a1e3b783b3c011b412e9f6252eb7a16603da1bad6ee549d"
+  },
+  "depth_profile_readback": {
+    "cases": 20,
+    "historical_packets": [
+      {
+        "at": 2,
+        "case": "change",
+        "outcome": "RESTORED",
+        "sha256": "18b1d85b4e4c6aa053a4dfbd772a44b2bbbe3b1b3b72d0f981c31f6abdeee3ca",
+        "suffix_fills": 1,
+        "trades": [
+          [
+            10,
+            100,
+            1
+          ]
+        ]
+      },
+      {
+        "at": 4,
+        "case": "change",
+        "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+        "sha256": "3db3a636a21bfcb440236f7888f5c856af3b30f56f2ebb30eb2df1932281c700",
+        "suffix_fills": 0,
+        "trades": [
+          [
+            10,
+            100,
+            1
+          ]
+        ]
+      },
+      {
+        "at": 5,
+        "case": "change",
+        "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+        "sha256": "f6c27015efaeb563ac5e6524ce1de98e0dd3184b592d8fed0adf5b4d710a6443",
+        "suffix_fills": 0,
+        "trades": [
+          [
+            10,
+            100,
+            1
+          ],
+          [
+            11,
+            100,
+            1
+          ]
+        ]
+      },
+      {
+        "at": 7,
+        "case": "change",
+        "outcome": "REFUSED_STALE_OR_INVALID_FILL",
+        "sha256": "d4c222a2cee8d45933332484dc9484731726ba3a24d996146e9620dd09341945",
+        "suffix_fills": 0,
+        "trades": [
+          [
+            10,
+            100,
+            1
+          ],
+          [
+            11,
+            100,
+            1
+          ],
+          [
+            12,
+            105,
+            1
+          ]
+        ]
+      },
+      {
+        "at": 7,
+        "case": "alias",
+        "outcome": "RESTORED",
+        "sha256": "98f7fd8ea6201509c89502c612058670057a39da076861706a92b828fcc68215",
+        "suffix_fills": 0,
+        "trades": [
+          [
+            10,
+            100,
+            1
+          ],
+          [
+            11,
+            100,
+            1
+          ],
+          [
+            12,
+            105,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/modeled-amend-business-ack-132",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "baa284ce66b8c19a261ed1841cf0324380665abebc0a7f7ceff0364982ef4394",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 7.130239631049335
+  },
+  "native": {
+    "build_receipt_sha256": "8f39dcabed1f7801ba17a17f5fb3f31ad5f247f47ecdab5e78b32ae2722ee64d",
+    "elf_sha256": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+    "wheel_sha256": "158a6650d480fea4ff9c49f6aed56f42d309b3e1c045c019ed0592224c035def"
+  },
+  "native_ffi_built_and_tested": true,
+  "rust_engine": {
+    "fresh_engine_run": true,
+    "ignored": 12,
+    "log_sha256": "274d28c65504f5462e763f2963e6ca4384c7750cc7eb588e7717e90e5addb2b5",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_MODELED_AMEND_BUSINESS_ACK_PASS",
+  "whole_requested_program_complete": false
+}

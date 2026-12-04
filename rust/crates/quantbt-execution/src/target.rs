@@ -8,6 +8,7 @@
 
 use std::sync::Arc;
 
+use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::{
     AuditRetentionV1, MetricContractV2, MetricFinishInputV2, NativeAuditOutputV1,
     NativeCompactOutputV1, NativeEventOutputV1, NativeExecutionOutputV1, NativeFillOutputV1,
@@ -466,7 +467,20 @@ impl DirectTargetRequestV1 {
     }
 
     pub fn execute(&self) -> Result<DirectTargetExecutionResultV1, String> {
-        execute_direct_target(self)
+        execute_direct_target(self, None)
+    }
+
+    /// Execute with a fresh, caller-owned invocation-work probe.
+    pub fn execute_observed(
+        &self,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<DirectTargetExecutionResultV1, String> {
+        let mut run = probe
+            .begin(ExecutionWorkRouteV1::DirectTarget, self.fingerprint())
+            .map_err(str::to_owned)?;
+        let result = execute_direct_target(self, Some(run.probe()));
+        run.finish(result.is_ok());
+        result
     }
 
     fn requirements(&self) -> OutputRequirementsV1 {
@@ -664,7 +678,23 @@ impl SharedPortfolioTargetRequestV1 {
     }
 
     pub fn execute(&self) -> Result<SharedPortfolioExecutionResultV1, String> {
-        execute_shared_portfolio_target(self)
+        execute_shared_portfolio_target(self, None)
+    }
+
+    /// Execute with a fresh, caller-owned invocation-work probe.
+    pub fn execute_observed(
+        &self,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<SharedPortfolioExecutionResultV1, String> {
+        let mut run = probe
+            .begin(
+                ExecutionWorkRouteV1::SharedPortfolioTarget,
+                self.fingerprint(),
+            )
+            .map_err(str::to_owned)?;
+        let result = execute_shared_portfolio_target(self, Some(run.probe()));
+        run.finish(result.is_ok());
+        result
     }
 
     fn compute_fingerprint(&self) -> [u8; 32] {
@@ -770,9 +800,25 @@ fn record_public_position_transitions(previous: &mut [f64], current: &[f64], cou
     }
 }
 
+fn observe_target_bar(
+    reducer: &mut OnlineMetricReducerV2,
+    work: &mut Option<&mut ExecutionWorkProbeV1>,
+    bar: usize,
+    timestamp_ns: i64,
+    equity: f64,
+    gross_exposure: f64,
+) -> Result<(), String> {
+    reducer.observe(timestamp_ns, equity, gross_exposure)?;
+    if let Some(probe) = work.as_deref_mut() {
+        probe.complete_scoring_bar(bar, bar == 0);
+    }
+    Ok(())
+}
+
 #[allow(clippy::too_many_lines)]
 fn execute_direct_target(
     request: &DirectTargetRequestV1,
+    mut work: Option<&mut ExecutionWorkProbeV1>,
 ) -> Result<DirectTargetExecutionResultV1, String> {
     let requirements = request.requirements();
     requirements.validate()?;
@@ -791,6 +837,9 @@ fn execute_direct_target(
 
     let mut equity = account.initial_capital;
     let mut current_positions = vec![0.0; n_symbols];
+    if let Some(probe) = work.as_deref_mut() {
+        probe.record_account_start();
+    }
     let metric_contract =
         MetricContractV2::default().with_zero_base_return_policy(request.metric_zero_base_policy);
     let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, equity)?;
@@ -830,10 +879,23 @@ fn execute_direct_target(
     let mut report_trade_count = n_symbols as u64;
 
     // Bar zero is always a frozen account snapshot under close_target_v2.
+    if let Some(probe) = work.as_deref_mut() {
+        probe.enter_scoring_bar(0);
+    }
     record_path(&mut paths, equity, &current_positions, 0.0, 0.0, 0.0, 0.0);
-    metric_reducer.observe(market.timestamps_ns[market_start], equity, 0.0)?;
+    observe_target_bar(
+        &mut metric_reducer,
+        &mut work,
+        0,
+        market.timestamps_ns[market_start],
+        equity,
+        0.0,
+    )?;
 
     for bar in 1..n_bars {
+        if let Some(probe) = work.as_deref_mut() {
+            probe.enter_scoring_bar(bar);
+        }
         let mut fee_bar = 0.0;
         let mut turnover_bar = 0.0;
         let mut funding_bar = 0.0;
@@ -846,7 +908,14 @@ fn execute_direct_target(
                 &mut report_trade_count,
             );
             record_path(&mut paths, 0.0, &current_positions, 0.0, 0.0, 0.0, 0.0);
-            metric_reducer.observe(market.timestamps_ns[source_bar], 0.0, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                0.0,
+                0.0,
+            )?;
             continue;
         }
 
@@ -907,7 +976,14 @@ fn execute_direct_target(
                 funding_bar,
                 0.0,
             );
-            metric_reducer.observe(market.timestamps_ns[source_bar], equity, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                equity,
+                0.0,
+            )?;
             continue;
         }
 
@@ -963,7 +1039,14 @@ fn execute_direct_target(
             // Numba retains funding charged at this bar even when the
             // subsequent close-margin check liquidates the account.
             score.total_funding += funding_bar;
-            metric_reducer.observe(market.timestamps_ns[source_bar], equity, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                equity,
+                0.0,
+            )?;
             continue;
         }
 
@@ -1073,6 +1156,9 @@ fn execute_direct_target(
                 continue;
             }
 
+            if let Some(probe) = work.as_deref_mut() {
+                probe.record_commands(1);
+            }
             command_count = command_count.saturating_add(1);
             target_audit.decision_count = target_audit.decision_count.saturating_add(1);
             let mut rejection_code =
@@ -1128,6 +1214,9 @@ fn execute_direct_target(
                 } else {
                     equity -= fee_cost + slippage_cost;
                     current_positions[symbol] = target_units;
+                    if let Some(probe) = work.as_deref_mut() {
+                        probe.record_fills(1);
+                    }
                     fee_bar += fee_cost;
                     target_audit.record_cost(bar, symbol, n_symbols, 0, fee_cost);
                     target_audit.record_cost(bar, symbol, n_symbols, 1, slippage_cost);
@@ -1246,7 +1335,14 @@ fn execute_direct_target(
             score.total_fee += fee_bar;
             score.total_turnover += turnover_bar;
             score.total_funding += funding_bar;
-            metric_reducer.observe(market.timestamps_ns[source_bar], equity, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                equity,
+                0.0,
+            )?;
             continue;
         }
 
@@ -1284,7 +1380,14 @@ fn execute_direct_target(
             contract_sizes,
             equity,
         );
-        metric_reducer.observe(market.timestamps_ns[source_bar], equity, gross_exposure)?;
+        observe_target_bar(
+            &mut metric_reducer,
+            &mut work,
+            bar,
+            market.timestamps_ns[source_bar],
+            equity,
+            gross_exposure,
+        )?;
     }
 
     score.final_equity = equity;
@@ -1709,6 +1812,7 @@ fn append_shared_rejection(
 #[allow(clippy::too_many_lines, clippy::too_many_arguments)]
 fn execute_shared_portfolio_target(
     request: &SharedPortfolioTargetRequestV1,
+    mut work: Option<&mut ExecutionWorkProbeV1>,
 ) -> Result<SharedPortfolioExecutionResultV1, String> {
     let direct = request.inner();
     let requirements = direct.requirements();
@@ -1726,6 +1830,9 @@ fn execute_shared_portfolio_target(
 
     validate_market_slice(market, market_start, n_bars, n_symbols)?;
     let mut state = SharedPortfolioStateV1::new(account.initial_capital, n_symbols);
+    if let Some(probe) = work.as_deref_mut() {
+        probe.record_account_start();
+    }
     let metric_contract = MetricContractV2::default();
     let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, state.equity)?;
     let mut score = NativeScoreOutputV1 {
@@ -1755,6 +1862,9 @@ fn execute_shared_portfolio_target(
     let mut liquidation_reason = TARGET_LIQ_NONE;
     let mut command_count = 0_usize;
 
+    if let Some(probe) = work.as_deref_mut() {
+        probe.enter_scoring_bar(0);
+    }
     record_path(
         &mut paths,
         state.equity,
@@ -1764,16 +1874,33 @@ fn execute_shared_portfolio_target(
         0.0,
         0.0,
     );
-    metric_reducer.observe(market.timestamps_ns[market_start], state.equity, 0.0)?;
+    observe_target_bar(
+        &mut metric_reducer,
+        &mut work,
+        0,
+        market.timestamps_ns[market_start],
+        state.equity,
+        0.0,
+    )?;
 
     for bar in 1..n_bars {
+        if let Some(probe) = work.as_deref_mut() {
+            probe.enter_scoring_bar(bar);
+        }
         let source_bar = market_start + bar;
         let mut fee_bar = 0.0;
         let mut turnover_bar = 0.0;
         let mut funding_bar = 0.0;
         if liquidated {
             record_path(&mut paths, 0.0, &state.positions, 0.0, 0.0, 0.0, 0.0);
-            metric_reducer.observe(market.timestamps_ns[source_bar], 0.0, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                0.0,
+                0.0,
+            )?;
             continue;
         }
 
@@ -1813,7 +1940,14 @@ fn execute_shared_portfolio_target(
                 funding_bar,
                 0.0,
             );
-            metric_reducer.observe(market.timestamps_ns[source_bar], 0.0, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                0.0,
+                0.0,
+            )?;
             continue;
         }
 
@@ -1845,7 +1979,14 @@ fn execute_shared_portfolio_target(
                 0.0,
             );
             score.total_funding += funding_bar;
-            metric_reducer.observe(market.timestamps_ns[source_bar], 0.0, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                0.0,
+                0.0,
+            )?;
             continue;
         }
 
@@ -1907,6 +2048,13 @@ fn execute_shared_portfolio_target(
             }
         }
 
+        if let Some(probe) = work.as_deref_mut() {
+            for candidate in &candidates {
+                if (candidate.target_units - state.positions[candidate.symbol]).abs() >= 1.0e-12 {
+                    probe.record_commands(1);
+                }
+            }
+        }
         let mut outcome_codes = vec![TARGET_REJECT_NONE; n_symbols];
         let mut adjusted = vec![false; n_symbols];
         let mut committed = Vec::<(SharedPortfolioFillV1, usize)>::new();
@@ -2201,6 +2349,11 @@ fn execute_shared_portfolio_target(
             }
         }
 
+        // Every live policy commit precedes fallible audit publication. Atomic
+        // previews enter this list only after replacing the live account.
+        if let Some(probe) = work.as_deref_mut() {
+            probe.record_fills(committed.len() as u64);
+        }
         for (fill, phase) in committed {
             append_shared_fill(
                 fill,
@@ -2288,7 +2441,14 @@ fn execute_shared_portfolio_target(
             score.total_fee += fee_bar;
             score.total_turnover += turnover_bar;
             score.total_funding += funding_bar;
-            metric_reducer.observe(market.timestamps_ns[source_bar], 0.0, 0.0)?;
+            observe_target_bar(
+                &mut metric_reducer,
+                &mut work,
+                bar,
+                market.timestamps_ns[source_bar],
+                0.0,
+                0.0,
+            )?;
             continue;
         }
         record_path(
@@ -2310,7 +2470,10 @@ fn execute_shared_portfolio_target(
         score.total_funding += funding_bar;
         score.max_initial_margin = score.max_initial_margin.max(close_initial_margin);
         score.max_maintenance_margin = score.max_maintenance_margin.max(close_maintenance);
-        metric_reducer.observe(
+        observe_target_bar(
+            &mut metric_reducer,
+            &mut work,
+            bar,
             market.timestamps_ns[source_bar],
             state.equity,
             gross_exposure(
@@ -2722,6 +2885,10 @@ fn direct_target_contract_bundle_hash(request: &DirectTargetRequestV1) -> u128 {
 }
 
 #[cfg(test)]
+#[path = "target_work_tests.rs"]
+mod work_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::{AccountModelV1, ExecutionContractV1, InstrumentTableV1};
@@ -2736,7 +2903,7 @@ mod tests {
     ];
 
     #[allow(clippy::too_many_arguments)]
-    fn request(
+    pub(super) fn request(
         closes: &[f64],
         n_symbols: usize,
         targets: &[f64],
@@ -2788,7 +2955,7 @@ mod tests {
         .unwrap()
     }
 
-    fn shared(
+    pub(super) fn shared(
         inner: DirectTargetRequestV1,
         admission_policy: PortfolioAdmissionPolicyV1,
     ) -> SharedPortfolioTargetRequestV1 {

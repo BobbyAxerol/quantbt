@@ -1,0 +1,1821 @@
+{
+  "acceptance_gates": {
+    "formal_acceptance": "OPEN",
+    "release": "SEPARATE_MAINTAINER_DECISION",
+    "scope": "approved exact /122 and RI pin"
+  },
+  "artifacts": {
+    "core_sdist": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+    },
+    "cores": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+      }
+    },
+    "native": {
+      "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+      "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+      "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "checklist": [
+    {
+      "current_scoped_attachments": [
+        "exact_artifacts"
+      ],
+      "groups": [],
+      "inherited_scope": "Frozen issue export book and candidate artifacts checked. Full profile versions retain their own authority.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Source, wheel and issue identity",
+      "row": 1,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "inherited_scope": "Named synthetic profiles and typed fences are linked. Several exact account and product scopes lack owner facts.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Account, product, order and profile coverage",
+      "row": 2,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "rust_engine",
+        "frozen_linear"
+      ],
+      "groups": [],
+      "inherited_scope": "Arithmetic, resource conservation and planted lost-hold/double-fee mutations for the named native fixtures.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Economic and native-unit invariants",
+      "row": 3,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "RES-03",
+        "MAR-07"
+      ],
+      "groups": [
+        2
+      ],
+      "inherited_scope": "Potential-credit reservation and dated margin tier boundaries require owner input.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Admission, resources and eligibility",
+      "row": 4,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        2,
+        3
+      ],
+      "inherited_scope": "Modeled trigger and cancellation order, remaining quantities and same-owner restore. Exact exclusivity still needs authority.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Trigger, effective cancellation, partials and hard caps",
+      "row": 5,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "RES-03",
+        "MAR-07",
+        "rust_engine"
+      ],
+      "groups": [
+        2,
+        6
+      ],
+      "inherited_scope": "Named modeled risk and accounting controls. Open special settlement, tiers and dated funding or credit limits.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Risk, PM, borrow, isolated and liquidation",
+      "row": 6,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        2,
+        7
+      ],
+      "inherited_scope": "Qualified synthetic depth and eligibility with declared clocks. Missing dated market profile and full minute producer.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Matching, market roles, fee, depth and timing",
+      "row": 7,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        4,
+        5
+      ],
+      "inherited_scope": "Modeled sequencing, preview refusal and physical postings tested. Exact firm-quote finality and actual matched Original replay remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Multi-leg risk, intermediate resources and atomicity",
+      "row": 8,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        1,
+        3
+      ],
+      "inherited_scope": "Only separately admitted synthetic controls. D0/DG-E0/DG-R0 and exact native slot authority remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Dynamic Grid Original and registered contrasts",
+      "row": 9,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "role_roster"
+      ],
+      "groups": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "inherited_scope": "Installed reader, compatible archive, causal guards and fixed WFO controls. Signed cash scope and wider full E2E gates remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Affected installed routes, WFO and RI/APF",
+      "row": 10,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "frozen_linear"
+      ],
+      "groups": [
+        2,
+        9
+      ],
+      "inherited_scope": "Literal QuantBT-side fixture and oracle sealed. Comparator and independent reviewer are due.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Nautilus differential and venue fixtures",
+      "row": 11,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "locked_restore"
+      ],
+      "groups": [
+        8
+      ],
+      "inherited_scope": "Retained Mode 4 cold cost, bounded installed fixed reactive parity and soak. Representative workload, measured service envelope and fine-route cost remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Matched performance, resource, reset and resume",
+      "row": 12,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        7
+      ],
+      "inherited_scope": "Qualified minute inputs, scoped native model and fixed-fact valuation. Full path producer and V2 projection open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "BAR1M roles, clocks, next-open and routes",
+      "row": 13,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        7
+      ],
+      "inherited_scope": "Named late/unavailable data and qualified-path controls. Full-route suffix and ambiguity scope still requires the producer.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Completed-minute leakage and ambiguity",
+      "row": 14,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [],
+      "inherited_scope": "Fixed-fact and scoped coherent native mark snapshots. A VALUATION_ONLY pass does not admit execution/risk routes.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "MTM, MDD, flows and valuation-only",
+      "row": 15,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        7,
+        8
+      ],
+      "inherited_scope": "Named static metric and minute controls. Full fine route, end-to-end cutoffs and measured WFO interactions still require producer and workload.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Fine metrics through charts, retention, resume and WFO",
+      "row": 16,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "exact_artifacts",
+        "locked_restore"
+      ],
+      "groups": [
+        10
+      ],
+      "inherited_scope": "Scoped artifact and rollback verified. Final signature, joint promotion and independent review remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Final SHA, release matrix, migration, rollback and review",
+      "row": 17,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [],
+      "inherited_scope": "Release, version, merge and publish are excluded from this goal.",
+      "inherited_status": "SEPARATE_MAINTAINER_DECISION",
+      "item": "Maintainer release decision",
+      "row": 18,
+      "section": "19.4"
+    },
+    {
+      "current_scoped_attachments": [
+        "source_binding"
+      ],
+      "groups": [],
+      "inherited_scope": "Exact checkout, ownership and conflicts are recorded. CI policy applies at the separate release decision.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Checkout rules, contracts and conflict receipts",
+      "row": 1,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [
+        "exact_artifacts",
+        "role_roster"
+      ],
+      "groups": [],
+      "inherited_scope": "Scoped factory signature/import/call and archive comparisons on named artifact roles.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Installed public before/after and defaults",
+      "row": 2,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [],
+      "inherited_scope": "Existing old calls measured on named routes and tested explicit opt-in/failure controls.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Endpoint stability and opt-in minute/native work",
+      "row": 3,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [],
+      "inherited_scope": "Measured zero implicit fine prep/replay on named bounded workloads and archive reads. Full representative qualification retains its separate gate.",
+      "inherited_status": "SCOPED_VERIFIED",
+      "item": "Mode 1/4/5 and RI/APF default-off economics",
+      "row": 4,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        7
+      ],
+      "inherited_scope": "Declared compatibility and qualified input controls. V2 joint route and full dependency coverage remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Explicit fine plan independent of retention/backend",
+      "row": 5,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [
+        "locked_restore"
+      ],
+      "groups": [
+        3,
+        7,
+        10
+      ],
+      "inherited_scope": "Native modeled STP/FOK, order clocks and selected cold restores. Missing full feedback projection and owner-authorized cross-route profile.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Sequential vs sealed feedback and committed checkpoints",
+      "row": 6,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [
+        "MAR-07",
+        "RES-03"
+      ],
+      "groups": [
+        2,
+        6
+      ],
+      "inherited_scope": "Modeled same-instrument transition and scoped risk arithmetic. Exact tiers and settlement authority remain open.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Policy transitions, risk and special settlement",
+      "row": 7,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [],
+      "groups": [
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "inherited_scope": "Comprehensive dispositions and exact named tests. Open authority rows and unqualified routes continue to block full acceptance.",
+      "inherited_status": "GATES_OPEN",
+      "item": "32 COR/SDK dispositions and affected inherited regressions",
+      "row": 8,
+      "section": "19.5"
+    },
+    {
+      "current_scoped_attachments": [
+        "locked_restore"
+      ],
+      "groups": [
+        10
+      ],
+      "inherited_scope": "Examples, compatibility and exact scoped rollback verified. Independent candidate signoff and later release/version decision retain their gates.",
+      "inherited_status": "GATES_OPEN",
+      "item": "Compatibility, migration, examples, version decision and rollback",
+      "row": 9,
+      "section": "19.5"
+    }
+  ],
+  "cleanup": {
+    "available_after": {
+      "bytes": 10706640896,
+      "inodes": 5562695
+    },
+    "available_before": {
+      "bytes": 10139365376,
+      "inodes": 5560587
+    },
+    "observed_free_bytes_delta": 567275520,
+    "observed_free_inodes_delta": 2108,
+    "protected_hashes": 466,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/cleanup.json",
+      "sha256": "be4ba303b818d8d3b47d0b4ead7028f00a3df4404fdf9717627656254455e7c0"
+    }
+  },
+  "correction_receipts": [
+    {
+      "path": "docs/upgrades/oma/oma-12-maintenance-boundary-correction.json",
+      "sha256": "9d594640b546afd1d66195b2c5e7eb89870e792f9135ab3c0cf696fa9b773f2a"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-quota-projected-debt-correction.json",
+      "sha256": "17fff4be18914268f64f1cd72fb3c624b7fa07d90ca8536a845b0ceefb1d2bde"
+    }
+  ],
+  "current_scope_counts": {
+    "AUTHORITY_OPEN": 23,
+    "SCOPED_RUNTIME_WITNESS": 161,
+    "STATIC_COMPATIBILITY_WITNESS": 4
+  },
+  "evidence": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/admission.json": "bba416fece733b56f1d9450d4bbbfeb6a3eff051b6f6f4991c12d3641a6658f4",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/cleanup.json": "be4ba303b818d8d3b47d0b4ead7028f00a3df4404fdf9717627656254455e7c0",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/cleanup.py": "1615b88e8abd524d4b4309094e9f2895c1549f3c31003d659404522056f6d15f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/comparator-side-admission.json": "2e8fb429a78697c67fcd26cb4639559bc04e1f20c0fe914790e88ae6797590e6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/direct-result.json": "f3e2febe89c00d6f7010dfdd8b2363d6ba9530ad8c94bf34de45b20b422dd739",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/linear-roundtrip.py": "02516e5e36439a590c86ae37636dd957406f2758b9255dcc41a2312e648e75dc",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/native-engine.log": "c66bfbf298e3a37a804055f27be4a7126e453608192c6cfe6b1cbd71ebb24fd4",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/rebuilt-result.json": "249a33a04a8d7509c92b082cf5886b35d83700e4e338151ab0bfb9e99aff7ced",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-control-retry.log": "7e933ad6e065d54aa48dc4ec5aaeca9bdd043fdc5f67cc1488d55cc48047d480",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-control-run.log": "3e74daf738de5c71985215659ef1cb3d7ad175c4164f911d8da6b9a596e95505",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls-admission.json": "f3f76fbad4acdf5472e0e9d258e068ba807658f16b39b749fc3f713a2b84d927",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls-first.py": "bee01b3d846a23b2d541fafdcc946477e03a4ac626687045160c98c023d33f2a",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls-retry-admission.json": "645e0e54746ef192bbbebe5b3f42c3c5f5bddca68ad48e96102b01aa797f6104",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls-retry.json": "2bd3fca57450f4f67cbe5274c19de98c857132e4075e678d4570478e48394a28",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls.json": "3e9959f1435d0be458df9b10d9067def77da7bcbffaddb268bb0ea7b3332f2a4",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls.py": "4e980a503bed109413ed9eb206660a71fbeb7c482ae1bd0d6c48ca5dce872861",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/review-index.py": "fef97eeec95c3711685fa552dfb354fb7916d0ac7037d476a624eb855e60f3b6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/source-result.json": "346886b80f8f6498a2b24616befc2722f92dfef8434dc50f07df8519f7b0b4ec",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape-direct.log": "9a5c6197ae4e0618b1ef36e5dbf614a6b2ad0cbbf9459717842f036451c1b14d",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape-rebuilt.log": "177d5f0422830c811d31a13c0cefa6737b8dc94c538aa57648a238f2982d109c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape-runner.py": "4c11ab805a3434f10f32f86931afebfb40142249bd688e01f579459f42059441",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape-source.log": "a1858ac8cc204f1460ec18e0de6abfd41accc483062a91c7b12b280ac8ed48f2",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape.json": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d"
+  },
+  "frozen_quantbt_linear": {
+    "comparator_status": "OWNER_ADMISSION_OPEN",
+    "expected_cash": "999.964",
+    "required_comparator": "Nautilus 1.230.0",
+    "roles": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/direct-result.json",
+        "sha256": "f3e2febe89c00d6f7010dfdd8b2363d6ba9530ad8c94bf34de45b20b422dd739"
+      },
+      "rebuilt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/rebuilt-result.json",
+        "sha256": "249a33a04a8d7509c92b082cf5886b35d83700e4e338151ab0bfb9e99aff7ced"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/source-result.json",
+        "sha256": "346886b80f8f6498a2b24616befc2722f92dfef8434dc50f07df8519f7b0b4ec"
+      }
+    },
+    "tape": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape.json",
+      "sha256": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d"
+    }
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "independent_review": {
+    "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+    "gate": "REQUIRES_AUTHORIZED_INDEPENDENT_REVIEWER",
+    "receipt": null,
+    "reviewer": null
+  },
+  "old_owner_register": {
+    "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+    "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+  },
+  "owner_groups": [
+    {
+      "closing_test": "Bind baseline to its original clock and report first divergent intent, admission, reserve, order, fill, slot, fee and equity.",
+      "group": 1,
+      "inherited_status": "BLOCKED_ORIGINAL_PACKET",
+      "owner": "Alpha/data owner and OMA",
+      "required_input": "Exact strategy and config hash, calendar and data snapshot/range/grant, account opening money/positions/holds, costs and original trace or approved bounded read/run."
+    },
+    {
+      "available": "Dated public tables, exact modeled MAR-07 and RES-03 on corrected artifacts. Authenticated effective account facts remain due.",
+      "closing_test": "Run POL-01 through POL-08 and VAL-03 with native count and literal account checks on OKX and the separately authorized Binance tuple.",
+      "group": 2,
+      "inherited_status": "BLOCKED_DATED_PROFILE_AND_RAW_AUTHORITY",
+      "owner": "Venue/data with OMA policy and Q121 financial owner",
+      "required_input": "Credential-free dated product/account/position profile, effective and observed/known clocks, unit/tick/lot/fee and applicable margin schedule, registration/resize/eligibility and calibrated trade receipts."
+    },
+    {
+      "closing_test": "Observe group resize or refusal under simultaneous activation, cancel-pending, late fill and restore with exact group budget.",
+      "group": 3,
+      "inherited_status": "BLOCKED_EXCLUSIVE_NATIVE_SLOT_AUTHORITY",
+      "owner": "Venue producer with Q121 and OMA",
+      "required_input": "Authorized concurrent trigger, group admission, rule vintage, effective cancel, late-fill and terminal group receipt chain."
+    },
+    {
+      "closing_test": "PAK-06/08 with 6:3 fill of 10:5 target, quote denial, residual, per-leg fees and cash finality on exact route.",
+      "group": 4,
+      "inherited_status": "BLOCKED_FIRM_QUOTE_SETTLEMENT_AUTHORITY",
+      "owner": "Q121, venue and OMA",
+      "required_input": "Firm quote and validity, leg mapping, authorized account/size with actual fills, signed bills/fees, recognition and settlement receipts."
+    },
+    {
+      "closing_test": "Match continuous actual shared replay with separately funded mixture, verify no midboarding, membership, coverage and signed RI readback.",
+      "group": 5,
+      "inherited_status": "BLOCKED_SAME_CAPITAL_ORIGINAL_REPLAY",
+      "owner": "RI, alpha/data, Q121 and APF",
+      "required_input": "Group 1 packet plus a matched cohort, cutoff/horizon/fees, opening capital and source-role policy, same-capital replay permission, displaced/denied/expired membership."
+    },
+    {
+      "closing_test": "Check due, arrival, actual proceed, fee/cash posting, duplicate/revision, partial/stall, residual debt and restore on the admitted channel.",
+      "group": 6,
+      "inherited_status": "BLOCKED_SPECIAL_SETTLEMENT_PRODUCER_AND_AUTHORITY",
+      "owner": "Q121, venue/data and OMA",
+      "required_input": "Registered product/profile, exact eligible channel, takes/liquidation/repayment/FX or bills and revisions, timing/known facts, residual liability chain."
+    },
+    {
+      "closing_test": "Bind END and EX1 applicable rows; measure joint minute batches, missing marks, future suffix, default-off, prepared cache and sealed resume.",
+      "group": 7,
+      "inherited_status": "BLOCKED_FULL_LOWER_BAR_PRODUCER",
+      "owner": "Endpoint/Q121 and data with OMA and RI",
+      "required_input": "Named exact producer and public route, calendar, trade/mark/index/FX/liability and known/availability roles, source/licensing, feedback and state lifetime, explicit workload and candidate receipt."
+    },
+    {
+      "closing_test": "Same admitted workload, population and output at phase-appropriate cold/prepared and end-to-end budgets, with RSS and counters.",
+      "group": 8,
+      "inherited_status": "BLOCKED_REPRESENTATIVE_WORKLOAD_ENVELOPE",
+      "owner": "Endpoint/WFO with RI and OMA",
+      "required_input": "Owner-bound representative workload, methods/modes and prepared/fresh schedule, data and retention, gates for representative opt-in, seeds, metric/telemetry and runtime caps; separate authority as needed for any enlarged replay or optimizer."
+    },
+    {
+      "available": "Frozen tape and exact current QuantBT-side results. Comparator wheel/RECORD/ELF, license disposition and reviewer authorization remain due.",
+      "closing_test": "Feed the same in-budget validated synthetic tape to both named matching owners and retain statuses, physical fill, receipt clock, fee/position/wallet and first difference. Establish rules actually common prospectively.",
+      "group": 9,
+      "inherited_status": "BLOCKED_EXACT_COMPARATOR_AND_REVIEW",
+      "owner": "Comparator/license custodian, Q121 and independent reviewer",
+      "required_input": "Exact upstream source or released source identity, original third-party wheel bytes and SHA, ELF/RECORD and toolchain/dependencies, license review and explicit OMA differential permission, independent reviewer."
+    },
+    {
+      "available": "Exact /122 restore and native evidence, separate RI /141 receipt for early policy delta. Exact-candidate and signed cash approvals remain due.",
+      "closing_test": "Verify local patch adoption/compatibility, admitted signed native currency membership and dated cutoff and exact reader failure modes, preserve ABI, checkpoint and rollback. Seal independent disposition.",
+      "group": 10,
+      "inherited_status": "BLOCKED_OWNER_ADOPTION_NATIVE_CASH_AND_REVIEW",
+      "owner": "Q121, RI/APF, OMA and independent reviewer",
+      "required_input": "Q121 adoption decision for exact local ingress guard, RI/APF authority and typed native cash reader scope with signed registered membership/cutoff, independent reviewer scoped to the composed candidate. Any successor needs exact approval."
+    }
+  ],
+  "peer_preview": {
+    "adopted": false,
+    "affected_textual_preview": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/borrow_quota.rs": {
+        "hashes": {
+          "base": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe",
+          "joint": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe",
+          "oma": "22e62de9a841f34bf830bf433741285347758fa7b4d1ec3d3706c26712b61700"
+        },
+        "preview_sha256": "22e62de9a841f34bf830bf433741285347758fa7b4d1ec3d3706c26712b61700",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs": {
+        "hashes": {
+          "base": "a1b1b726b1c623fe355877125e3ee4ba9e57722abd3d131374629ea3586b0996",
+          "joint": "a1b1b726b1c623fe355877125e3ee4ba9e57722abd3d131374629ea3586b0996",
+          "oma": "50a2cd304abd73b0fbbf87d7eff20593eb8c12f8277ddb06582e1673bf5e07b7"
+        },
+        "preview_sha256": "50a2cd304abd73b0fbbf87d7eff20593eb8c12f8277ddb06582e1673bf5e07b7",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": {
+        "hashes": {
+          "base": "035895480ced8bd416050426a449b444ad3809c29d992f8cc67567687c1b5e31",
+          "joint": "75e85a99d0346d426d3bcefe43da34490c051ae1df8facda3ee95d18067679a4",
+          "oma": "ad92800162f2de131bd0e8fe3c6a4758833d5f2692c488783102a895588398bb"
+        },
+        "preview_sha256": "26eeccb8bf6daf2aaa8ff5d3b3ceb0ad0e7bb12ee5c2241a2d78049a56291f0a",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/risk/tiered.rs": {
+        "hashes": {
+          "base": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e",
+          "joint": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e",
+          "oma": "cd4ee22076e62f45526641dc3e74fa96e3b6319da394b5533c1896f0ed942fc5"
+        },
+        "preview_sha256": "cd4ee22076e62f45526641dc3e74fa96e3b6319da394b5533c1896f0ed942fc5",
+        "status": "TEXT_MERGES"
+      },
+      "tests/carry_q12105/test_venue_order_quota.py": {
+        "hashes": {
+          "base": "365f43c3454666a7aa07e8dbbadd3c04d56a0a356ba0cd5388b7a60c80b0464d",
+          "joint": "365f43c3454666a7aa07e8dbbadd3c04d56a0a356ba0cd5388b7a60c80b0464d",
+          "oma": "07c5561d706a1ceaf37ebc6cfbbf949f23811430663d2bb786939a2967d75ae2"
+        },
+        "preview_sha256": "07c5561d706a1ceaf37ebc6cfbbf949f23811430663d2bb786939a2967d75ae2",
+        "status": "TEXT_MERGES"
+      },
+      "tests/risk_q12107/test_venue_maintenance.py": {
+        "hashes": {
+          "base": "ad535ba6be1b474c6235165f5a29c9498c376532da3c799d168ab13e17a9687c",
+          "joint": "ad535ba6be1b474c6235165f5a29c9498c376532da3c799d168ab13e17a9687c",
+          "oma": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8"
+        },
+        "preview_sha256": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8",
+        "status": "TEXT_MERGES"
+      }
+    },
+    "exact_runtime_claim": "Approved OMA /122 scope only. /141 joint uses prior OMA input.",
+    "ours": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "peer_integration": "6faeda1293a18c3b68cd81f36578c738e633bc14",
+    "peer_receipt": "327e41cf20ebd821def84b9be580e1fc40ba6173",
+    "peer_receipt_sha256": "8c2db2767802598d27fd768c0d8963849101803b79158b228dda0fa65071fe43",
+    "q121_changed_path_intersection": [
+      "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs"
+    ],
+    "status": "READ_ONLY_REVIEW"
+  },
+  "phase_dependencies": [
+    {
+      "phase": "OMA-09",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-09-closeout.json",
+        "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+      },
+      "status": "LOCAL_HANDOFF_READY_EXACT_AND_CROSS_TRACK_GATES_OPEN"
+    },
+    {
+      "phase": "OMA-10",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-10-closeout.json",
+        "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+      },
+      "status": "LOCAL_HANDOFF_READY_EXACT_CHANNEL_GATES_OPEN"
+    },
+    {
+      "phase": "OMA-11",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-11-closeout.json",
+        "sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7"
+      },
+      "status": "LOCAL_HANDOFF_READY_FULL_PRODUCER_AND_CROSS_OWNER_GATES_OPEN"
+    },
+    {
+      "phase": "Operational",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-09-12-resource-terminal.json",
+        "sha256": "a8f6fd919b000c787919ef93380af2dc64f7f72d0034a1e29ca09ba504725ccd"
+      },
+      "status": "PASS_OPERATIONAL_CLEANUP_LOCAL_EXIT"
+    }
+  ],
+  "previous_review": {
+    "path": "docs/upgrades/oma/oma-12-candidate-review.json",
+    "sha256": "b2ce15afa03e85d2b078fd573f657b1bd8769d9dc63c33a38d38e5800f6b31dd"
+  },
+  "requirement_register": {
+    "path": "docs/upgrades/oma/oma-12-acceptance-register.json",
+    "sha256": "9cb37169692499a84de3aa5fe03315f4604c75ddf0cae0468134e7f597433804"
+  },
+  "requirement_rows": {
+    "OMA:ALG-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-05": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:ALG-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-08 and Q121 parent/lifecycle owner"
+    },
+    "OMA:CLK-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:CLK-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/Q121 event owner and OMA"
+    },
+    "OMA:COR-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_signed_headroom_and_typed_venue_scope_guard"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-09": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-10": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-11": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-12": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-13": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]"
+      ],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-14": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-15": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:COR-16": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger/clock and portfolio owner for the affected profile"
+    },
+    "OMA:DAT-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier"
+      ],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:DAT-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier"
+      ],
+      "owner": "Qualified market-data and preparation owners"
+    },
+    "OMA:ECOA-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]"
+      ],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+      ],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-07": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:ECOA-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-11, Endpoint and RI/APF reader owners"
+    },
+    "OMA:END-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:END-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, native execution and admitted downstream reader"
+    },
+    "OMA:EX1-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:EX1-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Q121 execution owner and OMA"
+    },
+    "OMA:INT-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]",
+        "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill"
+      ],
+      "owner": "OMA-03/04/07 and Q121 native account"
+    },
+    "OMA:INT-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-04/06/07 and Q121 trigger/admission"
+    },
+    "OMA:INT-03": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06/08/09 and native group channel owner"
+    },
+    "OMA:INT-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06/08/09/10 and Q121 order lifecycle"
+    },
+    "OMA:INT-05": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate"
+      ],
+      "owner": "OMA-03/05/09 and Q121 PM/venue authority"
+    },
+    "OMA:INT-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-05/07/09 and Q121 package/account"
+    },
+    "OMA:INT-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_two_sell_orders_allocate_against_pre_fill_position[5-8-150]"
+      ],
+      "owner": "OMA-04/07/09 and Q121 native book"
+    },
+    "OMA:INT-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03/05/09/10 and Q121 risk recovery"
+    },
+    "OMA:INT-09": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom"
+      ],
+      "owner": "OMA-02/03/04 and dated account authority"
+    },
+    "OMA:INT-10": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06/07/11 and full BAR1M producer"
+    },
+    "OMA:INT-11": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-02/11/12 and Endpoint/WFO/RI"
+    },
+    "OMA:INT-12": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01/11/12, Q121, RI/APF and independent reviewer"
+    },
+    "OMA:LIQ-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-06": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-07": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_joint_scenario_retains_basis_loss_when_its_coherent_price_shock_is_neutral",
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label"
+      ],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:LIQ-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier"
+      ],
+      "owner": "OMA-10 and Q121 risk/settlement owner"
+    },
+    "OMA:MAR-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_four_funded_25000_orders_consume_the_20000_margin_capacity_once"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_opposing_orders_at_one_way_limit_do_not_hold_two_sides_as_actual_positions"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-03": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_inverse_gross_initial_margin_and_unrealized_loss_use_coin_units"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-07": {
+      "current_modeled_nodes": [
+        "tests/risk_q12107/test_venue_maintenance.py::test_all_published_tier_boundaries_against_a_decimal_oracle[binance]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_all_published_tier_boundaries_against_a_decimal_oracle[okx]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_binance_applies_the_selected_deduction[29999999-1199.99996]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_binance_applies_the_selected_deduction[30000000-1200.0]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_binance_applies_the_selected_deduction[30000001-1200.00005]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_close_price_steps_select_the_correct_side_of_a_discontinuous_cap[2.9999999999999996-.004]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_close_price_steps_select_the_correct_side_of_a_discontinuous_cap[3.0-.004]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_close_price_steps_select_the_correct_side_of_a_discontinuous_cap[3.0000000000000004-.05]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_declared_lot_units_guard_precedes_position_valuation",
+        "tests/risk_q12107/test_venue_maintenance.py::test_full_manifest_policy_selects_same_tier_and_cost_moves_actual_shortfall",
+        "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[5000000-250]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_guide_mar07_literal_boundary_and_deduction[7000000-450]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_okx_counts_use_the_contract_lattice[100000-2400.0]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_okx_counts_use_the_contract_lattice[100001-3000.03]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_okx_counts_use_the_contract_lattice[99999-2399.976]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_override_selects_a_new_schedule_and_retains_parent",
+        "tests/risk_q12107/test_venue_maintenance.py::test_top_binance_cap_on_the_decimal_lattice_and_one_price_step_above[-1]",
+        "tests/risk_q12107/test_venue_maintenance.py::test_top_binance_cap_on_the_decimal_lattice_and_one_price_step_above[1]"
+      ],
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MAR-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_native_rejects_concurrent_reduce_only_when_full_completion_would_reverse[5-8]",
+        "tests/q12116/test_oma_ordinary_margin.py::test_reduce_only_after_first_fill_cannot_sell_more_than_remaining_physical_lots[5-8]",
+        "tests/q12116/test_oma_ordinary_margin.py::test_two_sell_orders_allocate_against_pre_fill_position[5-8-150]"
+      ],
+      "owner": "OMA-04 and Q121 ordinary margin owner"
+    },
+    "OMA:MET-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MET-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint/WFO, metric owner and RI"
+    },
+    "OMA:MTX-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:MTX-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-07 and Q121 matching owner"
+    },
+    "OMA:PAK-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-06": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PAK-08": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-09 and Q121 package/settlement owner"
+    },
+    "OMA:PMR-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-02": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_joint_scenario_retains_basis_loss_when_its_coherent_price_shock_is_neutral",
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-04": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-05": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate",
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_adverse_envelope_includes_loss_on_partial_completion_not_just_all_done"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_executed_partial_and_remaining_completion_subsets_are_separate",
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:PMR-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_adverse_component_envelope_preserves_an_unfundable_joint_branch_and_the_actual_wallet",
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_eight_packets_enumerate_all_256_independent_subsets"
+      ],
+      "owner": "OMA-05 and Q121 portfolio risk owner"
+    },
+    "OMA:POL-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-02": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock",
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-03": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_counterfactual_consent_and_actual_authority_are_separate",
+        "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_order_lowering_requires_rebinding_after_account_policy_expires"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-05": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_zero_and_missing_minimum_are_distinct_in_the_declared_currency"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_signed_headroom_and_typed_venue_scope_guard"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:POL-08": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_binance_conditional_service_has_distinct_policy_scope",
+        "tests/q12116/test_oma_venue_policy.py::test_public_native_attached_order_preserves_account_effective_policy"
+      ],
+      "owner": "OMA-02, Q121 policy and venue/data owners"
+    },
+    "OMA:R1M-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_coherent_minute_spot_and_perpetual_use_one_fixed_fact_owner[False]"
+      ],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]"
+      ],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:R1M-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Native ledger, risk and valuation owners"
+    },
+    "OMA:RES-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-03": {
+      "current_modeled_nodes": [
+        "tests/carry_q12105/test_venue_order_quota.py::test_checkpoint_keeps_remaining_quota_and_does_not_replay_the_prior_fill",
+        "tests/carry_q12105/test_venue_order_quota.py::test_hold_until_effective_cancel_then_reuse_without_debt",
+        "tests/carry_q12105/test_venue_order_quota.py::test_native_rejects_currency_quantum_mismatch",
+        "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[False]",
+        "tests/carry_q12105/test_venue_order_quota.py::test_partial_draw_and_its_working_remainder_share_one_quota_check[True]",
+        "tests/carry_q12105/test_venue_order_quota.py::test_partial_exhausts_owned_reserve_then_draw_is_atomic_with_fill_and_interest_starts_at_draw",
+        "tests/carry_q12105/test_venue_order_quota.py::test_snapshot_pins_public_ceiling_and_override_scope_and_clocks"
+      ],
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom"
+      ],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-06": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:RES-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-03 and Q121 account/resource owner"
+    },
+    "OMA:SDK-01": {
+      "disposition": "STATIC_COMPATIBILITY_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-02": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-09": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-10": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-11": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-12": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-13": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-14": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-15": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SDK-16": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners"
+    },
+    "OMA:SRC-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-02": {
+      "disposition": "STATIC_COMPATIBILITY_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-03": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_four_funded_25000_orders_consume_the_20000_margin_capacity_once"
+      ],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel[0-cancel-effective-14-650]"
+      ],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-06": {
+      "disposition": "STATIC_COMPATIBILITY_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-07": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:SRC-08": {
+      "disposition": "STATIC_COMPATIBILITY_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-01, source and packaging owners"
+    },
+    "OMA:TRG-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-02": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_public_native_attached_order_preserves_account_effective_policy"
+      ],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-03": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_binance_conditional_service_has_distinct_policy_scope"
+      ],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier"
+      ],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:TRG-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA-06 and Q121 trigger/receipt owner"
+    },
+    "OMA:VAL-01": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-02": {
+      "disposition": "AUTHORITY_OPEN",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-03": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]"
+      ],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-04": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-05": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-06": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_physical_risk_identity_changes_with_owned_currency_mark_fx_and_policy"
+      ],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-07": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    },
+    "OMA:VAL-08": {
+      "disposition": "SCOPED_RUNTIME_WITNESS",
+      "inherited_node_example_matches": [],
+      "owner": "OMA and exact independent reviewer"
+    }
+  },
+  "roles": {
+    "passing": {
+      "direct": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 669
+      },
+      "sdist": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 669
+      },
+      "source": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 669
+      }
+    },
+    "xml": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/direct-joined.xml",
+        "sha256": "f68846d2607667e8e73486dcf74752742e5c5f66812101453c97326e44f2bed6"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/sdist-joined.xml",
+        "sha256": "83a8465f6881950f73a19d7d91fbb5231ea39dc42154f0c6a3f5dd5850fa0a15"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-joined.xml",
+        "sha256": "68f2d224b77665aedc6b6a2012112681b6c48a7d8bc08bf1bca2504d54906c78"
+      }
+    }
+  },
+  "rollback": {
+    "direct": {
+      "earlier_oma": 3,
+      "live_margin_after_fee": 4,
+      "q121_112_refusals": 3,
+      "q121_122": 4
+    },
+    "sdist": {
+      "earlier_oma": 3,
+      "live_margin_after_fee": 4,
+      "q121_112_refusals": 3,
+      "q121_122": 4
+    }
+  },
+  "rust_engine": {
+    "failed": 0,
+    "filtered_out": 0,
+    "ignored": 12,
+    "log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/native-engine.log",
+      "sha256": "c66bfbf298e3a37a804055f27be4a7126e453608192c6cfe6b1cbd71ebb24fd4"
+    },
+    "measured": 0,
+    "passed": 1204,
+    "separately_executed_retained_controls": {
+      "cases": 12,
+      "current_raw_payloads": 300,
+      "first": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls.json",
+        "sha256": "3e9959f1435d0be458df9b10d9067def77da7bcbffaddb268bb0ea7b3332f2a4"
+      },
+      "first_timeouts": [
+        "admission-guards-recovery",
+        "budget"
+      ],
+      "historical_financial_oracle": {
+        "path": "../../../.maturin/q121-16-8/attempt-002/ohlc-input-continuation-30/closure/final-validation.json",
+        "sha256": "fc071bd9443dbad4cca5a80d4688804895ab2ee990487ce255a3ae568866a560"
+      },
+      "ran_and_matched": 12,
+      "retry": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-54/retained-controls-retry.json",
+        "sha256": "2bd3fca57450f4f67cbe5274c19de98c857132e4075e678d4570478e48394a28"
+      }
+    }
+  },
+  "schema": "quantbt.oma.current-review-inputs.v1",
+  "source": {
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "pins": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "review_packet_predecessor": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1",
+    "worktree": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/scratch/candidate"
+  },
+  "status": "EXACT_REVIEW_INPUTS_BOUND_MANDATORY_ACCEPTANCE_OPEN"
+}

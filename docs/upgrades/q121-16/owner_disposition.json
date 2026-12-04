@@ -1,0 +1,67 @@
+{
+  "schema": "quantbt.q12116.owner_disposition.v1",
+  "recorded_at_utc": "2026-11-07T15:45:54Z",
+  "approval_source": "Explicit owner message in the current conversation; this agent-recorded receipt is not a cryptographic owner signature.",
+  "reviewed_local_handoff_commit": "c4bf39417eebd44b7706a3553ab68f21256bb3de",
+  "status": "OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION",
+  "pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "accepted_scope": "Local candidate qualification within the tested scope, with host cleanup complete; not whole-guide acceptance.",
+  "coverage": {
+    "guide_records": 310,
+    "direct_named_current_witness_records": 157,
+    "phase_or_suite_bound_records": 153,
+    "all_records_pass_claim": false,
+    "phase_or_suite_bound_records_are_runtime_failures": false
+  },
+  "q12115_benchmarks": {
+    "warm_comparisons": 34,
+    "pass": 7,
+    "inconclusive": 27,
+    "disposition": "UNCHANGED_NO_RETROSPECTIVE_PERFORMANCE_WAIVER"
+  },
+  "remaining_scope": {
+    "broader_observed_and_calibration_claims": "REVIEW_REQUIRED_NOT_PROMOTED",
+    "whole_guide_acceptance": "NOT_GRANTED",
+    "remote_six_cell_qualification": "NOT_RUN",
+    "public_artifact_consumer_proof": "NOT_RUN"
+  },
+  "authorization": {
+    "record_scoped_local_acceptance": true,
+    "ci_dispatch": false,
+    "push": false,
+    "merge": false,
+    "tags": false,
+    "publication": false,
+    "production_activation": false,
+    "new_capability_promotion": false
+  },
+  "historical_evidence": [
+    {
+      "path": "docs/upgrades/q121-16/terminal_receipt.json",
+      "sha256": "17b71409355f3f7ad86eb00d0843a77374d79cd53a2441aad52d5479c97d99ba"
+    },
+    {
+      "path": "docs/upgrades/q121-16/release_candidate_report.json",
+      "sha256": "72fa38b71b30ded8d1d005334f06837a94920002455806e00d420bc0786d7c5c"
+    },
+    {
+      "path": "docs/upgrades/q121-16/release_capability_matrix.json",
+      "sha256": "7df197406dbfe1c099aa8f9dc96e8a95fc0d9ebadfad4b2bdce23a419c81de6d"
+    },
+    {
+      "path": "docs/upgrades/q121-16/final_coverage_overlay.json",
+      "sha256": "c4cb6cc1822e5a74c0175526ff643b27eb1e1b40d98d15aca959fd8cf1514693"
+    },
+    {
+      "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+      "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+    }
+  ],
+  "preservation_policy": "Historical receipts, failures, skips, source pins and artifact qualification remain unchanged; this additive receipt does not retroactively change their status.",
+  "current_change_scope": "Approval metadata and current human documentation only; no financial source, artifact, benchmark, estimator, accounting or runtime change.",
+  "verification_scope": "Validate JSON, historical evidence hashes and current documentation links; no runtime suite, rebuild or repeat protected-file scan.",
+  "cleanup": "NOT_REQUIRED_NO_BUILD_TEST_SCRATCH_OR_CONSUMER_CREATED"
+}

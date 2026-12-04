@@ -1,0 +1,409 @@
+{
+  "E": {
+    "authorized": false,
+    "guard": {
+      "bytes": 1278,
+      "path": ".github/actions/verify-ci-dispatch-checkout/action.yml",
+      "sha256": "df47f90edd255103106b0a6355d90ad3ce9916aa89153568518f90b43ee9e361"
+    },
+    "local_checkout_cases": [
+      {
+        "case": "matching exact commit, event and tree",
+        "event": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "exit": 0,
+        "expected_commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "expected_tree": "7579923ab4037cf60a5c42720bab1506fc50fee6",
+        "stderr": ""
+      },
+      {
+        "case": "short approved commit",
+        "event": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "exit": 1,
+        "expected_commit": "afc59e3",
+        "expected_tree": "7579923ab4037cf60a5c42720bab1506fc50fee6",
+        "stderr": "Certification requires full lowercase commit and tree SHAs.\n"
+      },
+      {
+        "case": "wrong approved commit",
+        "event": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "exit": 1,
+        "expected_commit": "0000000000000000000000000000000000000000",
+        "expected_tree": "7579923ab4037cf60a5c42720bab1506fc50fee6",
+        "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n"
+      },
+      {
+        "case": "wrong event SHA",
+        "event": "0000000000000000000000000000000000000000",
+        "exit": 1,
+        "expected_commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "expected_tree": "7579923ab4037cf60a5c42720bab1506fc50fee6",
+        "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n"
+      },
+      {
+        "case": "wrong approved tree",
+        "event": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "exit": 1,
+        "expected_commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+        "expected_tree": "0000000000000000000000000000000000000000",
+        "stderr": "The checked-out tree differs from the approved tree.\n"
+      }
+    ],
+    "pending_RI_result_receipts": {
+      "RI:SIGNOFF-01": {
+        "attach": "Checkout SHA/tree, package source parity and installed native/core consumer logs.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-11": {
+        "attach": "Native/Rust/ABI and clean-consumer artifacts; attach only executed restore/performance cases.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-12": {
+        "attach": "Both approved workflow runs, six job/CPython receipts and artifact review for exact SHA/tree.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-19": {
+        "attach": "Canonical producer, typed consumer/case roster and clean installed artifact receipt.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-27": {
+        "attach": "Provider test jobs/raw roster, archive, and exact checkout/artifact hashes.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-28": {
+        "attach": "Exact package/smoke and the slice/dossier cases actually included, with artifact hashes.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      },
+      "RI:SIGNOFF-29": {
+        "attach": "Both workflows and six jobs, per-job archive/hash and final review, rollback and release-dossier references.",
+        "status": "PENDING_EXACT_RUN_WHERE_APPLICABLE"
+      }
+    },
+    "release_authorized": false,
+    "remote": {
+      "name": "origin",
+      "ref": "integration/q121-ri-oma-convergence",
+      "repo": "BobbyAxerol/quantbt"
+    },
+    "required_result_attachments": [
+      "run_id",
+      "run_attempt",
+      "job",
+      "python",
+      "checkout.txt",
+      "staged verification",
+      "core / native artifact inventory",
+      "identity receipt"
+    ],
+    "retainer": {
+      "bytes": 3663,
+      "path": ".github/actions/retain-ci-gate-evidence/action.yml",
+      "sha256": "d0b2a372096d5207f43308e9cafd4517aa46563a8b10123b72cb9568bbd40ef7"
+    },
+    "run_count": 0,
+    "workflows": [
+      {
+        "capture": {
+          "artifact-name": "quantbt-ci-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}",
+          "core-dir": "dist",
+          "expected-commit": "${{ inputs.expected_commit }}",
+          "expected-tree": "${{ inputs.expected_tree }}",
+          "native-dir": "native-smoke",
+          "native-identity": ".maturin/ci-native-identity.json",
+          "staged-native": "separate",
+          "staged-verification": ".maturin/ci-staged-verification.json"
+        },
+        "job": "package",
+        "name": "CI",
+        "python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "step_names": [
+          "Checkout",
+          "Verify exact dispatch checkout before setup",
+          "Verify clean source before setup",
+          "Set up Python",
+          "Set up Rust",
+          "Set up uv",
+          "Install dependencies",
+          "P3 source, registry, and public API gates",
+          "Build isolated QMS test fixtures and installed candidate",
+          "Build local native companion for dependency smoke",
+          "Install and pin workflow-built native for core parity tests",
+          "Test",
+          "Retain bounded chronology fixture captures",
+          "Build package",
+          "Verify source-to-wheel module parity",
+          "Validate distribution metadata",
+          "Check repository visibility and release artifacts",
+          "Clean wheel install smoke",
+          "Clean sdist install smoke",
+          "Pool Alpha import compatibility smoke",
+          "Retain exact CI gate artifacts"
+        ],
+        "workflow": {
+          "bytes": 7099,
+          "path": ".github/workflows/ci.yml",
+          "sha256": "835b75e56a96f9cd60e805e667532435a5d2568a472a870263924d0ad10896af"
+        }
+      },
+      {
+        "capture": {
+          "artifact-name": "quantbt-native-event-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}",
+          "core-dir": "dist/core",
+          "expected-commit": "${{ inputs.expected_commit }}",
+          "expected-tree": "${{ inputs.expected_tree }}",
+          "native-dir": "dist/native",
+          "native-identity": ".maturin/native-gate-identity.json",
+          "staged-native": "included",
+          "staged-verification": ".maturin/native-gate-staged-verification.json"
+        },
+        "job": "native-event-api-04",
+        "name": "Native Event API 0.4 Gate",
+        "python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "step_names": [
+          "Checkout",
+          "Verify exact dispatch checkout before setup",
+          "Verify clean source before setup",
+          "Set up Python",
+          "Set up Rust",
+          "Set up uv",
+          "Install core test environment",
+          "P3 source, registry, and public API gates",
+          "Rust format, lint, and tests",
+          "Build core wheel from this ref",
+          "Build native wheel",
+          "Clean combined core and native wheel install smoke",
+          "Verify staged core/native pair and source parity",
+          "Install native wheel into core test environment",
+          "Verify installed native wheel identity for certification",
+          "P0 ledger, numeric, trace, and transaction contracts",
+          "Current Native Event suite",
+          "API 0.4 full-contract closure tests",
+          "Prepared score RSS and parity gate",
+          "Rust RSS benchmark smoke",
+          "Retain exact Native Event Gate artifacts"
+        ],
+        "workflow": {
+          "bytes": 8610,
+          "path": ".github/workflows/native.yml",
+          "sha256": "3fad9b80a973c8442b1b39b09d2241588d960b63c98d26a5d0a1f030eac0471a"
+        }
+      }
+    ]
+  },
+  "approval_target": {
+    "expected_commit": null,
+    "expected_tree": null,
+    "reason": "Assign after all applicable A-to-D evidence and owner dispositions are committed."
+  },
+  "artifacts": {
+    "core_artifacts": {
+      ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+      ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1.tar.gz": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+      ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+    },
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "native_wheel_path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "package_sources_verified_in_checkout_and_each_archive": 843
+  },
+  "audit_input": [
+    {
+      "bytes": 690,
+      "path": ".maturin/convergence-acceptance/attempt-172/ADMISSION.md",
+      "sha256": "eec873c3ef5891dadc9dc420c2f38a3b1a3113547d8bac3118d590ce7fa72da1"
+    },
+    {
+      "bytes": 13202,
+      "path": ".maturin/convergence-acceptance/attempt-172/review.py",
+      "sha256": "ca8db05087ffd67d77f9d523bea7ac9598b5902e92c39cb6a7b55cfaf579535a"
+    }
+  ],
+  "audit_outputs": [
+    {
+      "bytes": 50,
+      "path": ".maturin/convergence-acceptance/attempt-172/readback.stdout",
+      "sha256": "bcd1e14d98261dc79bd6fee0b8fa920ff8f675b551b6fc19e6f25f0765565a46"
+    },
+    {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-172/readback.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 39,
+      "path": ".maturin/convergence-acceptance/attempt-172/readback.time",
+      "sha256": "6235b3f81859986edf15452975923536ae811c9cfced224d451920d605885f66"
+    }
+  ],
+  "cleanup": {
+    "after": {
+      "bytes": 5530681344,
+      "inodes": 5477658
+    },
+    "before": {
+      "bytes": 5530685440,
+      "inodes": 5477658
+    },
+    "deleted": [],
+    "scratch_inventory": []
+  },
+  "reviewed_checkpoint": {
+    "commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+    "tree": "7579923ab4037cf60a5c42720bab1506fc50fee6"
+  },
+  "reviews": {
+    "A": {
+      "rows": {
+        "oma": 188,
+        "q121": 310,
+        "q121_fields": 734,
+        "requirements": 714,
+        "ri": 216
+      },
+      "status": "REGISTER_AUDIT_PASS_CASE_AND_AUTHORITY_EXITS_TRACKED"
+    },
+    "B_OMA": {
+      "added_a170": "Bounded modeled parent-reserve proof in both installed roles.",
+      "applied_review": "27 guide rows, 32 COR/SDK rows, affected selection in the 156-row register, explicit V4 and V2/default-off, named feedback/fixed-fact and restore witnesses, and package/source/ELF checks",
+      "independence": "Orchestrator checked saved A167/A149B evidence and this ledger, independently of their worker and OMA ledger author.",
+      "stage": "Repository/internal technical review, before hosted approval",
+      "status": "SCOPED_MODELED_TECHNICAL_REVIEW_PASS_ON_THIS_TUPLE",
+      "withheld": "Keep modeled scope B4. Preserve 23 authority IDs and 10 groups. No claim expansion, and rebind to the actual final SHA/tree."
+    },
+    "B_Q121": {
+      "a170_oracles": [
+        "0.30 common feasible lattice and 0.40 refusal in pure helper",
+        "30 pending and 30 unreleased after 40 fills, reserve 3000, terminal 90/10"
+      ],
+      "outstanding_condition": "ACC-01/09/12 disposition for applicable clause, authority axes and resource/workload scope. R05 remains inconclusive under B4.",
+      "status": "NAMED_A151_CLAUSE_DELTA_PASS_PHASE_EXITS_OPEN"
+    },
+    "B_RI": {
+      "affected_a151_each_installed_role_pass": 4,
+      "external_conditions": [
+        "INT-02, four per-source decisions",
+        "V11-16 and ALC-05 Original claims on their applicable owner scope",
+        "Signed production cash/FX, membership and archive authority where claimed"
+      ],
+      "historical_unchanged_route_scope_each_role": 497,
+      "ri_10_production": "PLAN_ONLY",
+      "source_only_current_pass": 130,
+      "status": "SCOPED_ROSTER_AND_READBACK_PASS_AUTHORITY_OPEN"
+    },
+    "C": {
+      "baseline": "7971248f9b51259b64c7194e426b317d212a4781",
+      "paths": [
+        "AGENTS.md",
+        ".github",
+        "src",
+        "rust",
+        "tools",
+        "tests",
+        "examples",
+        "contracts",
+        "pyproject.toml",
+        "MANIFEST.in",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "uv.lock",
+        "rust-toolchain.toml"
+      ],
+      "status": "TECHNICAL_INPUTS_UNCHANGED_SINCE_B6"
+    },
+    "D": {
+      "retained_rollback_lineages": [
+        "A160B",
+        "A161",
+        "A162C"
+      ],
+      "reviewed_runtime": {
+        "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+        "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+      },
+      "status": "LOCAL_ARTIFACT_AND_NAMED_RESTORE_EVIDENCE_BOUND_FINAL_AUTHORITY_OPEN"
+    }
+  },
+  "schema": "quantbt.convergence.a172.pre-ci-dossier.v1",
+  "source_authority": {
+    "accepted": 0,
+    "original_payload_reads": 0,
+    "required": 4,
+    "ri_f_looks": 0,
+    "rows": [
+      "A01",
+      "A04",
+      "A06",
+      "Regime Lab"
+    ],
+    "status": "PENDING_AUTHORITY"
+  },
+  "source_references_rechecked": {
+    "docs/upgrades/convergence-a158-owner-scope-dispositions.json": 13,
+    "docs/upgrades/convergence-a159-offline-checkout-guard.json": 5,
+    "docs/upgrades/convergence-a169-candidate-input-audit.json": 26,
+    "docs/upgrades/oma/convergence-b6-final-scope-review.json": 72,
+    "docs/upgrades/q121-16/convergence-a170-lattice-parent-reserve-a151.json": 41,
+    "docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json": 48,
+    "docs/upgrades/ri/convergence-a171-rerun-partition.json": 26,
+    "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json": 36,
+    "docs/upgrades/ri/convergence-int02-source-intake.json": 10
+  },
+  "sources": [
+    {
+      "bytes": 16218,
+      "path": "docs/upgrades/convergence-a169-candidate-input-audit.json",
+      "sha256": "ddc026b8985cd5dfeb4a9e8a6d3eec9ae04bc343de34ee80d7edf274aefb8593"
+    },
+    {
+      "bytes": 19115,
+      "path": "docs/upgrades/q121-16/convergence-a170-lattice-parent-reserve-a151.json",
+      "sha256": "b82c3ff50bc3476fbf9a43e671468695da3d2e7f42b780ee91004b9089786500"
+    },
+    {
+      "bytes": 15768,
+      "path": "docs/upgrades/ri/convergence-a171-rerun-partition.json",
+      "sha256": "7b66cf92661255fe78878d6d87bd46bc525051c68c02652ee328439804801cdc"
+    },
+    {
+      "bytes": 240863,
+      "path": "docs/upgrades/oma/convergence-b6-final-scope-review.json",
+      "sha256": "e269f22ffc194dea01479eef042fde79235d249b70326d52b75f6c3af9630fd3"
+    },
+    {
+      "bytes": 80459,
+      "path": "docs/upgrades/q121-16/convergence-b6-q121-issue-clause-join.json",
+      "sha256": "86096e38a1b48aa9defb7055427df242ae6462aff2a21cca61cf350d4fa421ec"
+    },
+    {
+      "bytes": 45386,
+      "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+      "sha256": "65e1a792abd5cd520f3160a2a9d25d0ae7cc3e10f31388210bf7d60836be4d5b"
+    },
+    {
+      "bytes": 10102,
+      "path": "docs/upgrades/ri/convergence-int02-source-intake.json",
+      "sha256": "1b2bed6563625a2f10859ba4b5e4537fac1229b45ab71b4b25f685f3c2474902"
+    },
+    {
+      "bytes": 7828,
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3"
+    },
+    {
+      "bytes": 5258,
+      "path": "docs/upgrades/convergence-a159-offline-checkout-guard.json",
+      "sha256": "33f4632acb1b6e0405d3e0658e009f575bce3af983054de6176bd1baa2c7e475"
+    }
+  ],
+  "status": "DRAFT_LOCAL_EVIDENCE_BOUND_OWNER_GATES_OPEN"
+}

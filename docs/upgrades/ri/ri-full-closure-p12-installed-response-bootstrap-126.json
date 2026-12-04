@@ -1,0 +1,171 @@
+{
+  "candidate": "7e2e66f539c3f7347c9e209d9ef442d6a6c1ab28",
+  "cleanup": {
+    "host_available_bytes_at_exit": 13745774592,
+    "observed_tmpfs_reclaimed_bytes": 115556352,
+    "scratch_roots_remaining": 0,
+    "stages": {
+      "reader": [
+        {
+          "receipt_sha256": "976c28665330b033944de6b5d74fc2b25cb7bf946c9fe47e4211f569ced73987",
+          "tmpfs_reclaimed_bytes": 9773056
+        },
+        {
+          "receipt_sha256": "c3492fe7891a8f51e7de5931597caa9149fdc69233f44d964e8f1dcb70b91025",
+          "tmpfs_reclaimed_bytes": 20860928
+        },
+        {
+          "receipt_sha256": "8e0f882eeae54432e7897098d8ab2a7682587f3be20fc685976ca4b2c35f068d",
+          "tmpfs_reclaimed_bytes": 20860928
+        }
+      ],
+      "sdist": [
+        {
+          "receipt_sha256": "6445dd4d361335471532b3910a5f2fab4d3c8dbf1e4f04e8d9d44fdbf86e083b",
+          "tmpfs_reclaimed_bytes": 13049856
+        }
+      ],
+      "static": [
+        {
+          "receipt_sha256": "b188ceecb6d3294ce54739eeeb669749dc158873b736f0b91418094e3d5cfe15",
+          "tmpfs_reclaimed_bytes": 4931584
+        }
+      ],
+      "wheels": [
+        {
+          "receipt_sha256": "0ee1d396ceb33796d6e84a279039b9dba20282fb5609af2499a608ec80d0e1ae",
+          "tmpfs_reclaimed_bytes": 23957504
+        },
+        {
+          "receipt_sha256": "529ba8488be4708d86bc471ae9135d9f3952f58e3999ef9d86d69e3e9faa47da",
+          "tmpfs_reclaimed_bytes": 22122496
+        }
+      ]
+    }
+  },
+  "distributions": {
+    "direct": {
+      "bytes": 2592755,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "9298ef7e2d52597d2b7194c1d4f20678bce99a04174984df380723229ffe3b93"
+    },
+    "rebuilt": {
+      "bytes": 2592755,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "9298ef7e2d52597d2b7194c1d4f20678bce99a04174984df380723229ffe3b93"
+    },
+    "sdist": {
+      "bytes": 2181901,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "9d2bf97c1b9db21185ed9e4a4cfc3aa8d1282da1f42585f37d761168c3fba7fa"
+    }
+  },
+  "fixture_files": 49,
+  "historical_source_profile_open": true,
+  "holdout_looks": 0,
+  "inherited_cases": 276,
+  "native": {
+    "elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/native67/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c"
+  },
+  "new_financial_executions": 0,
+  "new_response_cases": [
+    "tests.diagnostics.test_regime_response_study::test_response_bootstrap_gathers_every_draw_in_bounded_batches"
+  ],
+  "pack_sha256": "a5c8c822ace716d7699b82f2efd21a13931b4bbbe5fc23e3c122a7cba3e264b3",
+  "parents": [
+    "753bb61200eb67c7bdbc6668c355184b1eaed652",
+    "2a0127c670fdefb3f9d52e305b582c120c21aefa"
+  ],
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/native67/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json": "5c0721927401a9f1be82173d9ee9165cb6d0d9ce252d3642ca4e48d30cd32407",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.json": "c00c0e311a1ce3350dfb7bed67da5a920aebb9829fd2e4be2baa107bf3cced7a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json": "64d46bcd5ec8f3eb7147aad169025dda6be5026b08aad0ac353be29a2c865138",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-126-cumulative-forward.json": "a6a92b62b6945001f5431818d21789bc3d7c846e8a06fc156bd5f7552a9018c6",
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/decisions/response_study.py": "d788d6c7104a70efce89d17cb8dc4a658f2e6b218447ed1c2ce32dbc3bacb7d5",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_response_study.py": "ff6d662bf00f2b081391dfe7563696bd84ccc2fb6499c6ebf7dde291c226f594",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-220-static-cumulative-126/retained-control/synchronization.json": "1a1c77db25cad94478e174c9d5d436b40995ea912a7f66d6d12a4c5cc1a35da3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-222-wheels-cumulative-126/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "1af851fd73983d2faa93beb269c41efdbcdd7f39c5c48e86d0c363f3bd48a0b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-222-wheels-cumulative-126/retained-control/direct.json": "49fe199d1f818dc87a59de9b8738844eb0c914da3ff27aea23c6c8097ffff8fb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-223-reader-cumulative-126/retained-control/restore.json": "ab9ff8e985a3cc6bb22e1115b7faaabb6c6574e4c17e62f71a0c9e10cd328bcc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-223-reader-cumulative-126/retained-control/source.json": "6b3d087895a7e16c785caeecd331536034238ac5809f4fc6c5338f2dbf4e0c2d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/admission.json": "47a42f7f73612c63c79e5934d1bb0385ac965178968bcc56457044d4cba229da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/journal.jsonl": "5948de40a68d25f5fcaf4d2da9afe370444b13d67fe1697a4ba607934302cd21",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/retained-control/candidate-parent-relative.pack": "a5c8c822ace716d7699b82f2efd21a13931b4bbbe5fc23e3c122a7cba3e264b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/retained-control/candidate_pack.json": "3d13a394a1c97cf51e4b0d2f0007548732db2c6426cc2af42ff91c781c6b3794",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/retained-control/retire-composition.json": "b188ceecb6d3294ce54739eeeb669749dc158873b736f0b91418094e3d5cfe15",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/retained-control/synchronization.json": "1519a51a4d402267b435f548daa1b217123e27468c6fc15c0781e3257af67550",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-225-static-response-bootstrap-126/verified.json": "85803ddc31f27857fd63b7f0fb2c3fd802d1404fbd315592356d07003421469c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/admission.json": "94004f8a77243d98fe10796954ff183195944c4f969057cb8f36e30256f0da2d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/artifacts/quantbt_engine-1.2.1.tar.gz": "9d2bf97c1b9db21185ed9e4a4cfc3aa8d1282da1f42585f37d761168c3fba7fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/journal.jsonl": "c12740aa3ca649c7a87d1c50aa39b37dcfce715b8f5edd6a387cd9434254ab17",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/retained-control/retire-package.json": "6445dd4d361335471532b3910a5f2fab4d3c8dbf1e4f04e8d9d44fdbf86e083b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-226-sdist-response-bootstrap-126/retained-control/sdist.json": "f6dd166c10c213002730ef35d99230e71f8078a85957c0c6ae13ed0db360b5ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/admission.json": "68f77d69f823ce3aa3e2f52e6a6fbd3cc139a58c9820724f8736b01c7ade227a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "9298ef7e2d52597d2b7194c1d4f20678bce99a04174984df380723229ffe3b93",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "9298ef7e2d52597d2b7194c1d4f20678bce99a04174984df380723229ffe3b93",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/journal.jsonl": "106fb96fe07538231dacccb6c827018f5232a8aec085b6de3cf01b326820809f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/retained-control/direct.json": "bfa7c4af8755223acf53abcf5fed1ac528ad4df2cffe4d437afdc8f722d435b8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/retained-control/rebuilt.json": "b749472c70dbf328772bbc8d0f65f5536645daacdc995858095806f294c63353",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/retained-control/retire-direct.json": "0ee1d396ceb33796d6e84a279039b9dba20282fb5609af2499a608ec80d0e1ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-227-wheels-response-bootstrap-126/retained-control/retire-rebuilt.json": "529ba8488be4708d86bc471ae9135d9f3952f58e3999ef9d86d69e3e9faa47da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/admission.json": "e1242c5bb8f36db1d0bb7a8ef1a7525f0fae3c642c3787f6fd072f6833e8b345",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/journal.jsonl": "370f17d606901b72b85fcedd760ef67eb548314c28ca966b3b8817d758f8a083",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/cleanup-direct.json": "c3492fe7891a8f51e7de5931597caa9149fdc69233f44d964e8f1dcb70b91025",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/cleanup-rebuilt.json": "8e0f882eeae54432e7897098d8ab2a7682587f3be20fc685976ca4b2c35f068d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/cleanup-source.json": "976c28665330b033944de6b5d74fc2b25cb7bf946c9fe47e4211f569ced73987",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/cleanup-terminal.json": "084dcc6a8c9470d3a4c2bde584eccbca1cd557c980c90b12a97203150ac2916f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/direct.json": "288b4fceb86052b0321f089c2063c7a3a5bb6f228ed6d62149c62ba56fff5b36",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/readers-direct.xml": "14386c8f7400d266a7b908344dff57a6f99d31cd6a8477ac196cafe34bd618b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/readers-rebuilt.xml": "e1fef080fd5b2d4345af317bd94c4d209b2c7f1c376178aa3337e64e2d1d1d0d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/readers-source.xml": "fd9632d3bf10446746f202e527f4ed5bec51500be956a86bc440db8bf40761ad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/rebuilt.json": "5551931fd69602301dd35f14c1ec342e8462047d8a96be3bfbf8913d56b24e93",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/restore.json": "a6fa66cc52b04a7bcd319a780d8a3623a529c76c7c56b3f59f4b6da655971582",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-228-reader-response-bootstrap-126/retained-control/source.json": "e2ae85c11265d877b52ea9efe1d26cea56d74f073d703953ce3bc4da478d6574",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/attempt-225-static-response-bootstrap-126.outer.log": "04b0ea98db3245c59f1fd230d12a475d78d0c5947cddb2b5bf2df1ac1ead4225",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/attempt-226-sdist-response-bootstrap-126.outer.log": "b6585e99cbcb1fb47cdeaa4a9425702207733b13f8c88a6ca7e81bbeb75058ec",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/attempt-227-wheels-response-bootstrap-126.outer.log": "99c2f5ded003d90e5248427f311d1f8df2f0b29109447a78b4e74902d5ba7e84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/attempt-228-reader-response-bootstrap-126.outer.log": "7098bd583780afa4de9325291b55a8105fd93fbd8f49be85f420c8fbd0715cce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/execute.sh": "49843ee9bc1555102f9e3788e1197edb347387200f7cafa90fdc3c53f323fc3a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/preflight-first.log": "4e904d58e87cdf7d912ec02812c41ecc35e2b9b398267db5960e04e85337ed3b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/prepare-preimage-producer-key.py": "e8eab65a52496d2fbf7ff3bf7fabc4546f91122bb905f297db86c61f90ae1589",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/prepare.py": "04baf78f347768dda95a197a475d9cfbf090b17bd1021663a825c2fd500da308",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/verification-admission.md": "e80834117606dd2d44717e7bf89d8b00f3038e18092baaf765cb01287f046a97",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-response-bootstrap-126/verify.py": "59f645ace41e08c9ea779c12382c80c4a8939758582b07ff1229b556d03e40be"
+  },
+  "preserved_report_sha256": {
+    "near": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+    "ordinary": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1"
+  },
+  "prior_expiry_authority_gate": true,
+  "prior_installed_candidate": "a2b2a2265b1d29b6a61c13e5b85679588048f4f9",
+  "prior_native_pairings": 22,
+  "producer": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+  "producer_at_exit": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+  "reader_cases_per_role": 277,
+  "response_bootstrap_gather_bytes": 2097152,
+  "response_source_commit": "2a0127c670fdefb3f9d52e305b582c120c21aefa",
+  "roles": {
+    "direct": {
+      "cases": 277,
+      "junit_sha256": "14386c8f7400d266a7b908344dff57a6f99d31cd6a8477ac196cafe34bd618b2",
+      "native_imports": 0
+    },
+    "rebuilt": {
+      "cases": 277,
+      "junit_sha256": "e1fef080fd5b2d4345af317bd94c4d209b2c7f1c376178aa3337e64e2d1d1d0d",
+      "native_imports": 0
+    },
+    "source": {
+      "cases": 277,
+      "junit_sha256": "fd9632d3bf10446746f202e527f4ed5bec51500be956a86bc440db8bf40761ad",
+      "native_imports": 0
+    }
+  },
+  "source_change": "src/quantbt/diagnostics/decisions/response_study.py",
+  "status": "SCOPED_RESPONSE_BOOTSTRAP_INSTALLED_PASS",
+  "tree": "534dfb03e568786a9634f029a1af33a5bfe6b02a",
+  "verifier_output_sha256": "aaabce76a4e7111cf6d7e733534f8ef15b0337cf1257270ae2a1870ef65fae61"
+}

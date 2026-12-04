@@ -1,0 +1,441 @@
+{
+  "schema": "quantbt.ri.goal_phase_02_axes.v1",
+  "phase": 2,
+  "completed_steps": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T15:11:47.659132+00:00",
+    "approval": "owner-approved ten phases, phase 2 steps 6–10 after phase 1 exit",
+    "ri": "37c6af0be1c2299472c1193bcded5f460e0a0a82",
+    "primary_candidate": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/live_v2.rs",
+      " M rust/native_event/src/feedback_financial.rs",
+      " M rust/native_event/src/feedback_financial/stream.rs",
+      " M rust/native_event/src/financial_output.rs",
+      " M rust/native_event/src/financial_replay.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_transport.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/COMMITTED_STREAM_RISK_ADMISSION.md",
+      "?? docs/upgrades/q121-16/COMMITTED_STREAM_RISK_REPORT.md",
+      "?? docs/upgrades/q121-16/committed_stream_risk_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "90eb4e948f44f4b9cea93f365e37b5769b4afc724ad43321fd7e31b95f99f015",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json",
+    "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json",
+    "shared": [
+      "Q121 account opening/microstep contract; unchanged terminal owner",
+      "unified-plan hunks disjoint",
+      "pending Q121 committed risk changes outside the read-side window join"
+    ],
+    "owner": {
+      "RI": "two axis report and state confirmation provider",
+      "Q121": "opening marks, account and original event clock"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-03/goal-axes-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "isolated Git export/index and object staging",
+      "test/cache and immutable archive fixture copies",
+      "offline core wheel/sdist staging and two fresh installed core targets"
+    ],
+    "expected": {
+      "new_financial_runs": 0,
+      "optimizer_runs": 0,
+      "install_targets": 2
+    },
+    "budget": {
+      "peak_bytes": 335544320,
+      "scratch_bytes": 268435456,
+      "retained_bytes": 67108864,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "reserve_bytes": 5368709120,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "bytes": 5847445504,
+      "inodes": 5570692
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json": "8c51233141487929373bd850fa358170b390b459fadb327459cd11fac9ca50ba",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/producer/core-artifacts.json": "13ad38de24ea01d544c8b4278d636ecba0d55429ec3e5ddfa6bdc161f7bc3189",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/producer-v3/core-artifacts.json": "d5d95f27018cdd512c316e4f5cdc7c8d0bf74fff4380471577959cb27e9c49b8",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/final-validation.json": "472f3b3e183da51df4bfb7c7619fc82b72656dbe7119f702f33c60da66177323",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/closure/final-validation.json": "e57d24b8a4ed351a88d2b38a85068df2f8691d2f503688b66bbad82d2b278eba",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/publication-delta.json": "7235026a878f4323d9fad8549904d8eb21ce4205cd5fab825a0c602151d2eace",
+      "docs/upgrades/ri/ri-apf-multi-size.json": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/logs/qualify-source.log": "5d6a7e6c308b8e1362dbd6a0ffe99a05f3629dfc74cbb6d5ec15afa6e0fc84cd",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/logs/qualify-source-v2.log": "4bdfccd963ced5c3c186ee451fa095ee9f50825484f2b1ab7c83453c18576c4e",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/custody.json": "341abf28a0c3e01a1ed4ab24d1de384ce30cbda49716f0a4d8ee08e5a4784dc8",
+      "docs/upgrades/ri/ri-goal-p01-charts.json": "0ac2e57f94c2f880f4f98cea16d8429507453a4f8a45e510f1a408f89555a299",
+      "docs/upgrades/ri/ri-03-quick-report.json": "c436176f68c8050211f4dc678f2e676746a3d4ce6be4fc13dbac267a3664706b",
+      "docs/upgrades/ri/ri-02-quick-report.json": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca"
+    }
+  },
+  "verification": {
+    "sync": {
+      "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "ri": "37c6af0be1c2299472c1193bcded5f460e0a0a82",
+      "candidate_commit": "0ef4b4047391ea44490ca8f25b7af745139be876",
+      "candidate_tree": "631055b349e7249a141730b71fd747e21bad5007",
+      "overlay_files": [
+        "src/quantbt/diagnostics/regime_axis.py",
+        "src/quantbt/diagnostics/regime_joint_context.py",
+        "src/quantbt/diagnostics/apf/service.py",
+        "src/quantbt/diagnostics/__init__.py",
+        "tests/diagnostics/test_regime_joint_context.py"
+      ]
+    },
+    "targets": {
+      "source": {
+        "tests": 80,
+        "report_sha256": "74fc79c9c283fe7bbdc01452b57e327dd3487124515e00f75cc29b0e896a0a7a",
+        "junit_sha256": "5798432a8e617cc915a39513ed9710b4df6fb44f54b8fbd9aebe2263c13c6b3c",
+        "periods": 24,
+        "cells": [
+          {
+            "labels": [
+              "EFFICIENT",
+              "AFTER"
+            ],
+            "periods": 8,
+            "status": "SUPPORTED"
+          },
+          {
+            "labels": [
+              "EFFICIENT",
+              "DURING"
+            ],
+            "periods": 3,
+            "status": "BELOW_MIN_SUPPORT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "BEFORE"
+            ],
+            "periods": 8,
+            "status": "UNKNOWN_COMPONENT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "DURING"
+            ],
+            "periods": 5,
+            "status": "UNKNOWN_COMPONENT"
+          }
+        ],
+        "new_accounts": 0,
+        "normalizations": 0,
+        "checkpoint_resume_equality": true,
+        "archived_tape_equality": true,
+        "prior_single_axis_files_byte_exact": 4
+      },
+      "wheel": {
+        "tests": 80,
+        "report_sha256": "74fc79c9c283fe7bbdc01452b57e327dd3487124515e00f75cc29b0e896a0a7a",
+        "junit_sha256": "f47a9661de1836e09c9590cf44d43b6015c73f82761a048511f789f05398a429",
+        "periods": 24,
+        "cells": [
+          {
+            "labels": [
+              "EFFICIENT",
+              "AFTER"
+            ],
+            "periods": 8,
+            "status": "SUPPORTED"
+          },
+          {
+            "labels": [
+              "EFFICIENT",
+              "DURING"
+            ],
+            "periods": 3,
+            "status": "BELOW_MIN_SUPPORT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "BEFORE"
+            ],
+            "periods": 8,
+            "status": "UNKNOWN_COMPONENT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "DURING"
+            ],
+            "periods": 5,
+            "status": "UNKNOWN_COMPONENT"
+          }
+        ],
+        "new_accounts": 0,
+        "normalizations": 0,
+        "checkpoint_resume_equality": true,
+        "archived_tape_equality": true,
+        "prior_single_axis_files_byte_exact": 4
+      },
+      "sdist-wheel": {
+        "tests": 80,
+        "report_sha256": "74fc79c9c283fe7bbdc01452b57e327dd3487124515e00f75cc29b0e896a0a7a",
+        "junit_sha256": "ccf85198946ae4c14bda6b29b978077ed9d770768af7642b1970cb316e4eebe7",
+        "periods": 24,
+        "cells": [
+          {
+            "labels": [
+              "EFFICIENT",
+              "AFTER"
+            ],
+            "periods": 8,
+            "status": "SUPPORTED"
+          },
+          {
+            "labels": [
+              "EFFICIENT",
+              "DURING"
+            ],
+            "periods": 3,
+            "status": "BELOW_MIN_SUPPORT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "BEFORE"
+            ],
+            "periods": 8,
+            "status": "UNKNOWN_COMPONENT"
+          },
+          {
+            "labels": [
+              "UNKNOWN",
+              "DURING"
+            ],
+            "periods": 5,
+            "status": "UNKNOWN_COMPONENT"
+          }
+        ],
+        "new_accounts": 0,
+        "normalizations": 0,
+        "checkpoint_resume_equality": true,
+        "archived_tape_equality": true,
+        "prior_single_axis_files_byte_exact": 4
+      }
+    },
+    "package_members": 791,
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/goal-axes-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "b13105f2cffea3e3650ff88b46987589bdef47b215069bf46a19bef5b7fd2804",
+        "bytes": 2441039
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/goal-axes-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "04bd1151a1731e91b64e95ca0fadda791b3fcd814b85b3eb100efb01ddc55346",
+        "bytes": 2055840
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-03/goal-axes-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "b13105f2cffea3e3650ff88b46987589bdef47b215069bf46a19bef5b7fd2804",
+        "bytes": 2441039
+      }
+    },
+    "q121": {
+      "terminal_sha256": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "missing": 15988,
+      "changed": 3
+    },
+    "logs": [
+      {
+        "event": "END",
+        "key": "sync",
+        "utc": "2026-11-28T15:12:02.053401+00:00",
+        "exit_code": 0,
+        "sha256": "adde49aff5ce292af3ac633e411898d973abdc401c09ef0f4664fc8d97999eac"
+      },
+      {
+        "event": "END",
+        "key": "qualify-source",
+        "utc": "2026-11-28T15:12:12.705900+00:00",
+        "exit_code": 0,
+        "sha256": "f3af1730d9acd1954b518e705eefa7d1069fd08a726643dd4abb7ddfe88dfe73"
+      },
+      {
+        "event": "END",
+        "key": "overlay",
+        "utc": "2026-11-28T15:12:50.369111+00:00",
+        "exit_code": 0,
+        "sha256": "6ec3f8c56a7c59327f78d8c92ecc8c6379c7bf0572b578e16735678efc7f0b04"
+      },
+      {
+        "event": "END",
+        "key": "pack",
+        "utc": "2026-11-28T15:12:50.971474+00:00",
+        "exit_code": 0,
+        "sha256": "408618b59b88477bd15b1680caaffe61c458a999475fd33075efbd10cbc1822e"
+      },
+      {
+        "event": "END",
+        "key": "build",
+        "utc": "2026-11-28T15:12:58.499231+00:00",
+        "exit_code": 0,
+        "sha256": "5eeb595f8de5ea5d8398a3719e18d00df471ac9bc50a580314c1be5868ede0c8"
+      },
+      {
+        "event": "END",
+        "key": "qualify-source-v2",
+        "utc": "2026-11-28T15:13:09.114069+00:00",
+        "exit_code": 0,
+        "sha256": "4295721137358e1d3442c9e8cb33a721322562089b3dd8c0d1230f2c3ed93f21"
+      },
+      {
+        "event": "END",
+        "key": "install-wheel",
+        "utc": "2026-11-28T15:13:09.486387+00:00",
+        "exit_code": 0,
+        "sha256": "eb6ade89e5e19233bf7746c46e318ba4eb17c6408c91b4a8ce1ddf2ede4eb385"
+      },
+      {
+        "event": "END",
+        "key": "qualify-wheel",
+        "utc": "2026-11-28T15:13:21.064334+00:00",
+        "exit_code": 0,
+        "sha256": "8cc404ffe5e717c0787c1804926fe9f2c6764617e3af2317f5fc2e103d744c79"
+      },
+      {
+        "event": "END",
+        "key": "install-sdist-wheel",
+        "utc": "2026-11-28T15:13:21.461943+00:00",
+        "exit_code": 0,
+        "sha256": "67a0dfe05bb89dacf60a113188fe6217f05d7b23a0bf38f05cacc5bc3e971d7b"
+      },
+      {
+        "event": "END",
+        "key": "qualify-sdist-wheel",
+        "utc": "2026-11-28T15:13:33.123449+00:00",
+        "exit_code": 0,
+        "sha256": "a114d1c6cde494dffb7b84c0c7d8ccd12cc71109c925aa6b870fffa981b47ab4"
+      },
+      {
+        "event": "END",
+        "key": "prior-quick-source",
+        "utc": "2026-11-28T15:14:05.829995+00:00",
+        "exit_code": 0,
+        "sha256": "6c718b0e2cede1912859405bbe7ccef5227cff9e806bfcd766c393233ffb075c"
+      },
+      {
+        "event": "END",
+        "key": "prior-quick-wheel",
+        "utc": "2026-11-28T15:14:09.373656+00:00",
+        "exit_code": 0,
+        "sha256": "0c0bcdaf54b63dbedc57ca02ceb5fa2bf44674116da55598e30f40de9be3614e"
+      },
+      {
+        "event": "END",
+        "key": "prior-quick-sdist-wheel",
+        "utc": "2026-11-28T15:14:12.909257+00:00",
+        "exit_code": 0,
+        "sha256": "6c7d7ad633a90a95211fc6bd3ff4cbb918ef53fe2d37531c2f3a852fcafddecd"
+      }
+    ],
+    "prior_single_axis": {
+      "ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1"
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T15:14:39.643290+00:00",
+    "before": {
+      "bytes": 5733990400,
+      "inodes": 5563743
+    },
+    "after": {
+      "bytes": 5834919936,
+      "inodes": 5570662
+    },
+    "observed_free_bytes": 100929536,
+    "allocated_scratch_bytes": 100925440,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 110,
+    "reviewed_process_entries": 172,
+    "retained_bytes": 9236897
+  },
+  "custody_sha256": "8bfdce89ee5eb0a5ccf7ceaa74dc6349f360cca6636ad94fd02f2bb75e1d08db",
+  "candidate_pack": {
+    "sha256": "e0c0467dffa5001687ff3a4f16c412b0e263fa02f431eea89a4e530a6bfd5bc5",
+    "bytes": 1395108,
+    "candidate_commit": "0ef4b4047391ea44490ca8f25b7af745139be876",
+    "candidate_tree": "631055b349e7249a141730b71fd747e21bad5007",
+    "exact_parents": [
+      "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "37c6af0be1c2299472c1193bcded5f460e0a0a82"
+    ]
+  },
+  "remaining_scope": [
+    "Soft labels",
+    "Broader provider and WFO profiles",
+    "Higher-dimensional joint products"
+  ],
+  "actions": {
+    "current_approval_required": false,
+    "next_phase_approved": true
+  }
+}

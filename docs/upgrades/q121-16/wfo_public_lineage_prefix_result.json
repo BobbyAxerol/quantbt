@@ -1,0 +1,476 @@
+{
+  "cleanup_receipts": [
+    {
+      "after": {
+        "free_bytes": 9615581184,
+        "free_inodes": 6148224,
+        "ram_available_bytes": 7767924736,
+        "retained_bytes": 11685888,
+        "scratch_bytes": 6963200
+      },
+      "before": {
+        "free_bytes": 9616158720,
+        "free_inodes": 6148198,
+        "ram_available_bytes": 7770341376,
+        "retained_bytes": 11681792,
+        "scratch_bytes": 7073792
+      },
+      "host_pids_checked": 164,
+      "observed_free_delta_bytes": -577536,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 28672,
+          "files": 7,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-01/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.3267657170072198
+    },
+    {
+      "after": {
+        "free_bytes": 9621299200,
+        "free_inodes": 6148269,
+        "ram_available_bytes": 7761285120,
+        "retained_bytes": 12148736,
+        "scratch_bytes": 778240
+      },
+      "before": {
+        "free_bytes": 9615118336,
+        "free_inodes": 6148220,
+        "ram_available_bytes": 7761072128,
+        "retained_bytes": 12144640,
+        "scratch_bytes": 6963200
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 6180864,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 5988352,
+          "files": 2,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/scratch/import",
+          "symlinks": {}
+        },
+        {
+          "allocated_file_bytes": 53248,
+          "files": 13,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.2828595049213618
+    },
+    {
+      "after": {
+        "free_bytes": 9620836352,
+        "free_inodes": 6148265,
+        "ram_available_bytes": 7759204352,
+        "retained_bytes": 12611584,
+        "scratch_bytes": 774144
+      },
+      "before": {
+        "free_bytes": 9620836352,
+        "free_inodes": 6148265,
+        "ram_available_bytes": 7761227776,
+        "retained_bytes": 12607488,
+        "scratch_bytes": 778240
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 0,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 0,
+          "files": 0,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-03/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.2219707481563091
+    },
+    {
+      "after": {
+        "free_bytes": 9620553728,
+        "free_inodes": 6148305,
+        "ram_available_bytes": 7760728064,
+        "retained_bytes": 13074432,
+        "scratch_bytes": 589824
+      },
+      "before": {
+        "free_bytes": 9620373504,
+        "free_inodes": 6148261,
+        "ram_available_bytes": 7759327232,
+        "retained_bytes": 13070336,
+        "scratch_bytes": 774144
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 180224,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 53248,
+          "files": 13,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-04/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.4502858340274543
+    },
+    {
+      "after": {
+        "free_bytes": 9620090880,
+        "free_inodes": 6148301,
+        "ram_available_bytes": 7759679488,
+        "retained_bytes": 13537280,
+        "scratch_bytes": 585728
+      },
+      "before": {
+        "free_bytes": 9620090880,
+        "free_inodes": 6148301,
+        "ram_available_bytes": 7760068608,
+        "retained_bytes": 13533184,
+        "scratch_bytes": 589824
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 0,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 0,
+          "files": 0,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-05/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.2081754389218986
+    },
+    {
+      "after": {
+        "free_bytes": 9619808256,
+        "free_inodes": 6148341,
+        "ram_available_bytes": 7759155200,
+        "retained_bytes": 14000128,
+        "scratch_bytes": 401408
+      },
+      "before": {
+        "free_bytes": 9619628032,
+        "free_inodes": 6148297,
+        "ram_available_bytes": 7759790080,
+        "retained_bytes": 13996032,
+        "scratch_bytes": 585728
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 180224,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 53248,
+          "files": 13,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.264610504033044
+    },
+    {
+      "after": {
+        "free_bytes": 9619525632,
+        "free_inodes": 6148381,
+        "ram_available_bytes": 7758729216,
+        "retained_bytes": 14462976,
+        "scratch_bytes": 217088
+      },
+      "before": {
+        "free_bytes": 9619345408,
+        "free_inodes": 6148337,
+        "ram_available_bytes": 7759228928,
+        "retained_bytes": 14458880,
+        "scratch_bytes": 401408
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 180224,
+      "protected_files": 3292,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 53248,
+          "files": 13,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.2062848859932274
+    },
+    {
+      "after": {
+        "free_bytes": 9619181568,
+        "free_inodes": 6148421,
+        "ram_available_bytes": 7780741120,
+        "retained_bytes": 14979072,
+        "scratch_bytes": 32768
+      },
+      "before": {
+        "free_bytes": 9619009536,
+        "free_inodes": 6148377,
+        "ram_available_bytes": 7759335424,
+        "retained_bytes": 14974976,
+        "scratch_bytes": 217088
+      },
+      "host_pids_checked": 161,
+      "observed_free_delta_bytes": 172032,
+      "protected_files": 3631,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 53248,
+          "files": 13,
+          "path": ".maturin/q121-16-7/attempt-001/financial-lineage-public-08/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.2843557230662555
+    }
+  ],
+  "cleanup_seconds": 10.24530835612677,
+  "commands_seconds": 59.457496497780085,
+  "current_node_ids": [
+    "tests/q12116/test_lineage_public_controls.py::test_authenticated_fixture_builds_only_typed_inputs_and_exact_calendar",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[None]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[cash]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[interest]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[claims]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[nav]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[status]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[fills]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[commands]",
+    "tests/q12116/test_lineage_public_controls.py::test_independent_money_and_work_negative_controls[bars]",
+    "tests/q12116/test_lineage_public_controls.py::test_daily_score_oracle_uses_opening_and_keeps_flat_days",
+    "tests/q12116/test_lineage_public_controls.py::test_harness_keeps_original_observation_error_and_restores_hooks[False-False]",
+    "tests/q12116/test_lineage_public_controls.py::test_harness_keeps_original_observation_error_and_restores_hooks[True-False]",
+    "tests/q12116/test_lineage_public_controls.py::test_harness_keeps_original_observation_error_and_restores_hooks[True-True]",
+    "tests/q12116/test_lineage_public_controls.py::test_invocation_budget_is_durable_and_stops_before_second_delegate",
+    "tests/q12116/test_lineage_public_controls.py::test_snapshot_custody_keeps_successful_prefix_and_does_not_mask_original[False]",
+    "tests/q12116/test_lineage_public_controls.py::test_snapshot_custody_keeps_successful_prefix_and_does_not_mask_original[True]",
+    "tests/q12116/test_lineage_public_controls.py::test_alias_config_projection_has_valid_declared_budget_without_mutating_caller",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_admitted_request_calendar_is_independent_of_output[public-fixed-windows0]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_admitted_request_calendar_is_independent_of_output[exact-alias-windows1]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[window]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[gap]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[reverse]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[duplicate]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[tail]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[retention]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[scale]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[operation_clock]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_unauthorized_inputs_before_execution[opening]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_outside_roster_ordinals[0]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_outside_roster_ordinals[-1]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_outside_roster_ordinals[8]",
+    "tests/q12116/test_lineage_public_controls.py::test_request_guard_rejects_outside_roster_ordinals[True]",
+    "tests/q12116/test_lineage_public_controls.py::test_amount_oracle_does_not_accept_arbitrary_post_opening_midnights[grid0]",
+    "tests/q12116/test_lineage_public_controls.py::test_amount_oracle_does_not_accept_arbitrary_post_opening_midnights[grid1]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[None-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[None-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[fold-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[fold-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[cutoff-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[cutoff-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[samples-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[samples-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[generation-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[generation-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[generation_fold-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[generation_fold-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[window-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[window-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[alias-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[alias-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_invocation-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_invocation-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_span-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_span-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_request-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[packet_request-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_invocation-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_invocation-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_span-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_span-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_request-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[manifest_request-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[bridge_span-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[bridge_span-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[duplicate_path-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[duplicate_path-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[missing_packet-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[missing_packet-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[wrong_request-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[wrong_request-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[roster-public-fixed]",
+    "tests/q12116/test_lineage_public_controls.py::test_exact_roster_and_packet_joins_reject_forged_complete_summary[roster-exact-alias]",
+    "tests/q12116/test_lineage_public_controls.py::test_capture_retains_request_before_dispatch_and_packet_before_fail_stop[None]",
+    "tests/q12116/test_lineage_public_controls.py::test_capture_retains_request_before_dispatch_and_packet_before_fail_stop[request]",
+    "tests/q12116/test_lineage_public_controls.py::test_capture_retains_request_before_dispatch_and_packet_before_fail_stop[validation]",
+    "tests/q12116/test_lineage_public_attachment.py::test_exact_source_window_labels_use_economic_parts_not_presentation_index[False]",
+    "tests/q12116/test_lineage_public_attachment.py::test_exact_source_window_labels_use_economic_parts_not_presentation_index[True]",
+    "tests/q12116/test_lineage_public_attachment.py::test_real_open_snapshot_overrides_only_attached_scope",
+    "tests/q12116/test_lineage_public_attachment.py::test_prior_keyword_merge_reproduces_duplicate_scope",
+    "tests/q12116/test_lineage_public_attachment.py::test_legacy_without_lineage_keeps_audit_and_release[False-False]",
+    "tests/q12116/test_lineage_public_attachment.py::test_legacy_without_lineage_keeps_audit_and_release[False-True]",
+    "tests/q12116/test_lineage_public_attachment.py::test_legacy_without_lineage_keeps_audit_and_release[True-False]",
+    "tests/q12116/test_lineage_public_attachment.py::test_legacy_without_lineage_keeps_audit_and_release[True-True]",
+    "tests/q12116/test_lineage_public_recovery.py::test_metadata_delta_authenticates_complete_module_not_only_target_function[None]",
+    "tests/q12116/test_lineage_public_recovery.py::test_metadata_delta_authenticates_complete_module_not_only_target_function[wrong_scope]",
+    "tests/q12116/test_lineage_public_recovery.py::test_metadata_delta_authenticates_complete_module_not_only_target_function[other_statement]",
+    "tests/q12116/test_lineage_public_recovery.py::test_metadata_delta_authenticates_complete_module_not_only_target_function[other_function]",
+    "tests/q12116/test_lineage_public_recovery.py::test_metadata_delta_authenticates_complete_module_not_only_target_function[old_expression]",
+    "tests/q12116/test_lineage_public_recovery.py::test_closed_five_account_prefix_is_not_full_seven_account_claim[None]",
+    "tests/q12116/test_lineage_public_recovery.py::test_closed_five_account_prefix_is_not_full_seven_account_claim[missing_generation]",
+    "tests/q12116/test_lineage_public_recovery.py::test_closed_five_account_prefix_is_not_full_seven_account_claim[wrong_parent]",
+    "tests/q12116/test_lineage_public_recovery.py::test_closed_five_account_prefix_is_not_full_seven_account_claim[extra_account]",
+    "tests/q12116/test_lineage_public_recovery.py::test_empty_real_snapshot_restoration_rejects_unknown_derived_fields",
+    "tests/q12116/test_lineage_public_recovery.py::test_pinned_values_method_does_not_eager_import_reporting_facade",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[None]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[parent_run]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[parent_request]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[parent_span]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[generation]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[packet]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[duplicate_path]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[request]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[source_clock]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[bridge]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[physical]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[incomplete]",
+    "tests/q12116/test_lineage_public_replays.py::test_selected_replay_rejects_wrong_parent_source_and_physical_joins[counts]"
+  ],
+  "current_tests": 108,
+  "evidence_sha256": {
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-01/cleanup/receipt.json": "59719b9d13f55d27def46f78174a46ff0588306b92d4b5c6d9b8d62c9fa2304b",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-01/commands/pure/receipt.json": "40a7b49b8ef2e37c51013bab938dca1c01a0337e3e57f990a89fa6ded8b298e3",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-01/seal.json": "8b6fdd83643e0cb5f35dc4cbe8b43a3432817e76ccfd3cdbcacf99bc379fccf0",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/accounts/001-packet-reference.json": "4a01d0b6cbfff5037c3a48f61eb638645f60293c7e12cebe4546d99e074a98ba",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/accounts/002-packet-reference.json": "c9c2589fa245eb92e06915e6c9a0ae26112b7e12a580c6ca9543aa32d4920946",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/accounts/003-packet-reference.json": "465489ce69a50077056c47340144b087c02bfbbbc366a7a16a5be9edb89b3251",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/accounts/004-packet-reference.json": "0edcf7b38fd51b1eb3a4842ea8a3da58d2c245bb0ae4d6f10a6ffbef2ed44731",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/accounts/005-packet-reference.json": "65a71b55b355aa6d77d12efdac04754d049e901b46807868d67d097e346efe40",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/capture_status.json": "ff395f21fc935443e359fc741c4e61f866bb1124b67e77245d6272585232af3b",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/failure.json": "bff23c1ead33c5217bc535a94aed9abbcd16e900ddb05292e914ecb61811a9e9",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/lineage.json": "169cb971a7adafc4719c27144bfe6ed91da34618e52879e81a1d70f617b9c294",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/research-manifest.json": "6fd70d10398d1a48c4394d6b6ffe11cf35854b1009a7cc1fd923a8865722155a",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/source.json": "d15288cd4ed5ea1ad4e57b6f69047f7d398bcde4b4161124ea9ac2b2109f26a3",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cases/public-fixed/work.json": "a96820cabef2bdb44238ed71cd4bf0abda38741e5a9ebf5e09c5012126bb62b3",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/cleanup/receipt.json": "45b8d88800ba9c818d3fd0b01284825e65969c0e49d2a696035ae243e9c0a0b5",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/architecture/receipt.json": "68075834265478ebd3341974c7f63b079ebd04f73e33e026d816cac6e7e30158",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/control-public-fixed/receipt.json": "1c025c2b4fd526f7a99ff8e34c70a19ba028f918b86d8b0aee72e8f5cfbddf6c",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/pure/receipt.json": "93d1a1a07cb3f0bef8081efe3d349fcb1fae53a4a49e0c0fcffab1374250be20",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/stage/receipt.json": "ca35661927ee2d7455c885b600d7b0baa912fff04d30970d546302b730a0ca8a",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/surface/receipt.json": "220cc2269593f50a6a4b59aeddd179dcb290a897039cc80ccecc190750bd48da",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/seal.json": "58fb0a29adbb9888dd5baf0b309affca1e824c8a5c02885f652480185259ddea",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-03/cleanup/receipt.json": "273fec67d4579edfb337a17361cda112b2ad729fb7ad4bd28857783cef574f38",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-03/commands/pure/receipt.json": "a1f610796178930cd9e119eb4b0a6c90f5bd4723771727971ae683187dd1db07",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-03/seal.json": "39bbeb9d5ab73055d73939bac8b367f681387a2b27cd1691e6ee78d1c8693337",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-04/cleanup/receipt.json": "04f50eeaa9f07d871053c121336fdf52c0a7cc087ccf897fe6d3d7d7daa50f94",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-04/commands/pure/receipt.json": "b9e1f8c03d770cbfa155e89de6124ec3440961db801f20ddcb6046e4266f9500",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-04/seal.json": "cf9e8fa1a9002a505eb6135ffd8cfacf0614e2087e271d274b526ab7d2c9d006",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-05/cleanup/receipt.json": "96373f2428b0bfb457d228cc354abea47bf797f283acba3df7a920330bac9743",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-05/commands/pure/receipt.json": "9d46d4c0048ed5c7bbc6cec6ee544cdbb27faceb0e5a7eb66061db78b6972447",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-05/seal.json": "dfdc314ab6c826db48e38c7572ad8c74a4dd80fecf182ca3f2c0317c91dccdff",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/cleanup/receipt.json": "3b924d8089320d6bc3390f08373d40c84e6f73a945ca03795ddbe052ffb3989d",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/commands/architecture/receipt.json": "e7b2532f703ab2496dd26c3065425c87ab2ff029682b2391d36c3641c350ac48",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/commands/cold-prefix/receipt.json": "feb1bd5a849ee345519642001df9045e38ce69172ef6ceba7a1171e979b60fa5",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/commands/pure/receipt.json": "8191847eb7fed774f9722ef6f661c85c141835dfb31c735d2f2ff9b99c1dc0fd",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/seal.json": "f8d5dc28065a85bee02cd477117764bbaebf3efc4ab79dc573c452b8c910705c",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/cleanup/receipt.json": "19cdbc4c02f5b09d91728561cf1b2bf56800cffb3b24031c6e9ad0dd2b5112bc",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/commands/architecture/receipt.json": "ca6b04eb562eea442cb7233f2411ce3376d64bcc3c0ffa7618e6431f92fe0f07",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/commands/cold-prefix/receipt.json": "8e9d2f3121781a407b9b5965aea738241c0ac9d5fda63c1be2b1c9ac95d53638",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/commands/pure/receipt.json": "eec3154af8fac8346084eabf5b07fa508081e4952a5181f068b90357be80ed5b",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/seal.json": "2ba1544e7ccd9dadeeec36e04f751a58b79408fd24e51cf9afd5020b7a9b3a22",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-08/cleanup/receipt.json": "80395c65be3a7a3371f154c0ca20bf7cd0bb3e65022a74da1a8fe28b6e5e1b9e",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-08/commands/architecture/receipt.json": "f28caccf86f7a9a3f961d560664b3ca59ac185504e4cd73e4b139cbf369af950",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-08/commands/pure/receipt.json": "139fc4c8428911a982f80d9c6bc069d814f68bfd4c81f1c98152b240e20f781e",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-08/seal.json": "74c677f99773a0a40316cdacb432a4c7153c6ade8ff716b14fbac2c87f4b4bce"
+  },
+  "final_rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+  "financial_invocations": 5,
+  "fresh_public_return": "REQUIRES_CURRENT_CARRY_STUDY",
+  "limitations": [
+    "not_full_phase_16_7",
+    "not_full_WFO_or_whole_counter_certificate",
+    "not_current_installed_core",
+    "no_financial_or_economic_superiority_claim",
+    "Mode1_Carry_legacy_soak_and16_8_remain_required"
+  ],
+  "optimizer_proposals": 0,
+  "original_deployment_span_clock": "UNQUALIFIED_PRESENTATION_INDEX_JAN1_NOT_ACTUAL_FEB1",
+  "original_public_control": "FAIL_RETAINED_POST_FINANCE_ATTACHMENT",
+  "original_reserved_slots": 7,
+  "peak_rss_bytes": 282247168,
+  "peak_scratch_bytes": 7073792,
+  "remaining_unrun_invocations": 4,
+  "retained_failures": [
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-02/commands/control-public-fixed/receipt.json",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-03/commands/pure/receipt.json",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-04/commands/pure/receipt.json",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-05/commands/pure/receipt.json",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-06/commands/cold-prefix/receipt.json",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-public-07/commands/cold-prefix/receipt.json"
+  ],
+  "schema": "quantbt.q121167.public_lineage_source_and_prefix.v1",
+  "source_fixes": [
+    "public_attachment_duplicate_scope",
+    "continuous_account_label_uses_economic_policy_parts"
+  ],
+  "source_sha256": {
+    "src/quantbt/backends/financial_wfo_runtime.py": "97729000a71e54815bf6dec5ae77c663715a0af1007f26326f235d494dc4d922",
+    "tests/q12116/test_lineage_public_attachment.py": "3583009d878e9ef3a3d489ddbd990bab19710ee412818a03f74cc595479e27b3",
+    "tests/q12116/test_lineage_public_controls.py": "d3f063c2d7e21ec51d0fe6127aafd4f1b42e3f9a3cf635b51d9af0a3b8188296",
+    "tests/q12116/test_lineage_public_recovery.py": "5f35d03b4703d3694d4108747e9b243b365183db8ed07db5d83d51954db678a2",
+    "tests/q12116/test_lineage_public_replays.py": "4ea3882282ce0d88c3b4ab8e0e821ff287efe6d144259a185b0f15d37ba3dc6d",
+    "tools/q121_runtime/lineage167_public_capture.py": "4d68e0e12cfc0f0b4ef50d6c8cc1a58b0408d0580b2ff99b6bb377e2cfe8941e",
+    "tools/q121_runtime/lineage167_public_inputs.py": "cf868e0eb085b611fd455f692df06ab5714639fb7fbcee1a4ee1719554480179",
+    "tools/q121_runtime/lineage167_public_lane.py": "b6631d052103e0b65bf094d74bdd4d67558d8a793dc7cab01599d26111b082fa",
+    "tools/q121_runtime/lineage167_public_oracle.py": "e83f55950f2bcaac00c3caf34e2d7ea67f787dc092aa291c27c8d7d2d058a3a8",
+    "tools/q121_runtime/lineage167_public_recovery.py": "6313f16ff36aac29271b4480114ab63fb9246c5bbb27ec3f019d85916237a61a",
+    "tools/q121_runtime/lineage167_public_run.py": "cfd24b79714c2451f5b2e2e06f69502c818fb65940336bf66e6e202220b13182",
+    "tools/q121_runtime/lineage167_public_worker.py": "7cccd0cdd94dd86a22644812f3132c769dedc44aee1e76ef12fe50f40ccb535b"
+  },
+  "status": "SOURCE_FIXES_QUALIFIED_FIVE_FINANCIAL_ACCOUNTS_RETAINED_PUBLIC_CLOCK_PREFIX_HELD",
+  "test_groups": {
+    "tests/q12116/test_lineage_public_attachment.py": 8,
+    "tests/q12116/test_lineage_public_controls.py": 76,
+    "tests/q12116/test_lineage_public_recovery.py": 11,
+    "tests/q12116/test_lineage_public_replays.py": 13
+  }
+}

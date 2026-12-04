@@ -216,7 +216,12 @@ def build_canonical_execution_trace(
     liquidation = _frame(metadata.get("liquidation_attribution_v1"))
 
     command_details = _command_details(command_report)
-    lifecycle_by_bar = _group_rows(lifecycle_report, "bar")
+    ledger_offset = (
+        int(metadata.get("prepared_market_bar_offset", 0))
+        if metadata.get("ledger_bar_coordinate", metadata.get("bar_coordinate")) == "absolute_prepared_market"
+        else 0
+    )
+    lifecycle_by_bar = _group_rows(lifecycle_report, "bar", offset=ledger_offset)
     phase_by_bar = _group_rows(phase_report, "bar")
     fills_by_bar: dict[int, list[object]] = {}
     for fill in tuple(getattr(result, "fills", ()) or ()):
@@ -294,11 +299,17 @@ def build_canonical_execution_trace(
             sequence += 1
 
         for source in liquidation_by_bar.get(bar, ()):
+            if source.get('status') == 'PENDING_ACTUAL_REDUCTIONS':
+                # Progress remains in the audit/chronology sidecars. It is not
+                # a cash allocation or a settled liquidation event.
+                continue
             rows.append(
                 dict(
                     run_id=run_id, bar=bar, timestamp_ns=timestamp_ns, phase="LIQUIDATION",
-                    sequence=sequence, event_kind="LIQUIDATION_ALLOCATION",
-                    equity_before=float(source.get("liquidation_cost", 0.0)),
+                    sequence=sequence, event_kind=("LIQUIDATION_SETTLEMENT"
+                        if source.get('attribution_kind')=='executed_closeout_with_separate_insolvency_writeoff'
+                        else "LIQUIDATION_ALLOCATION"),
+                    equity_before=float(source.get('equity_after_fills', source.get("liquidation_cost", 0.0))),
                     equity_after=float(source.get("residual_equity", 0.0)),
                     reason_code=_text(source.get("reason_code")),
                 )
@@ -354,25 +365,29 @@ def compare_canonical_traces(left: pd.DataFrame, right: pd.DataFrame) -> dict[st
 
     _validate_trace_frame(left)
     _validate_trace_frame(right)
-    limit = min(len(left), len(right))
-    for index in range(limit):
-        lhs = left.iloc[index]
-        rhs = right.iloc[index]
-        for field in TRACE_FIELDS:
-            if _normalized_value_bytes(field, lhs[field]) != _normalized_value_bytes(field, rhs[field]):
+    left_rows = left.loc[:, TRACE_FIELDS].itertuples(index=False, name=None)
+    right_rows = right.loc[:, TRACE_FIELDS].itertuples(index=False, name=None)
+    digest = sha256(TRACE_SCHEMA_VERSION.encode("ascii"))
+    for index, (lhs, rhs) in enumerate(zip(left_rows, right_rows)):
+        for field, left_value, right_value in zip(TRACE_FIELDS, lhs, rhs, strict=True):
+            encoded = _normalized_value_bytes(field, left_value)
+            if encoded != _normalized_value_bytes(field, right_value):
+                row = left.iloc[index]
                 return {
                     "passed": False,
                     "row": index,
-                    "bar": int(lhs["bar"]),
-                    "phase": str(lhs["phase"]),
-                    "event_kind": str(lhs["event_kind"]),
+                    "bar": int(row["bar"]),
+                    "phase": str(row["phase"]),
+                    "event_kind": str(row["event_kind"]),
                     "field": field,
-                    "left": lhs[field],
-                    "right": rhs[field],
+                    "left": row[field],
+                    "right": right.iloc[index][field],
                 }
+            digest.update(encoded)
     if len(left) != len(right):
-        return {"passed": False, "row": limit, "field": "row_count", "left": len(left), "right": len(right)}
-    return {"passed": True, "row_count": len(left), "fingerprint": canonical_trace_fingerprint(left)}
+        return {"passed": False, "row": min(len(left), len(right)), "field": "row_count",
+                "left": len(left), "right": len(right)}
+    return {"passed": True, "row_count": len(left), "fingerprint": digest.hexdigest()}
 
 
 def _row(**values) -> dict[str, object]:
@@ -418,12 +433,12 @@ def _frame(value) -> pd.DataFrame:
     return value if isinstance(value, pd.DataFrame) else pd.DataFrame()
 
 
-def _group_rows(frame: pd.DataFrame, field: str) -> dict[int, list[dict[str, object]]]:
+def _group_rows(frame: pd.DataFrame, field: str, *, offset: int = 0) -> dict[int, list[dict[str, object]]]:
     if frame.empty or field not in frame:
         return {}
     grouped: dict[int, list[dict[str, object]]] = {}
     for record in frame.to_dict("records"):
-        grouped.setdefault(int(record[field]), []).append(record)
+        grouped.setdefault(int(record[field]) - offset, []).append(record)
     return grouped
 
 

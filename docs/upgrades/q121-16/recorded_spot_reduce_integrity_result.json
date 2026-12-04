@@ -1,0 +1,51 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "0ae8e83a6601ce6319a82d368403760cf51d41c4aef12a3f6f4e11abfa458aaf",
+  "cold": {
+    "candidate_static_books": 6,
+    "financial_replays": 0,
+    "original_checkpoint_books": 2,
+    "original_static_books": 2,
+    "refused_bad_checkpoints": 3,
+    "restored_valid_checkpoints": 3,
+    "status": "PASS"
+  },
+  "exact_artifacts": {
+    "native-wheel": "a4aed5c63f56ea3de7a71cb1fbd751dc3834c21a8cc97da3bbc674ad4e9bd7a0",
+    "sdist": "29f025cba817c82f6b596be530526bf22d57bff601899b7ad6b23434fb45c814",
+    "sdist-wheel": "3f262227032da026f61f8b8d6df33c0947965d42a47dd6912549197b0f1eee57",
+    "wheel": "3f262227032da026f61f8b8d6df33c0947965d42a47dd6912549197b0f1eee57"
+  },
+  "final_validation_parent_sha256": "4b1a33db04eccfe4d329cc00dab544fd7857214715c85a42355e48c04e079e9c",
+  "general_status": "OPEN",
+  "local_storage_reclaim_sha256": "c36bbafb450c14f296126de06b008a2a312439944c118d2831787e5854b2ddfa",
+  "native_maintained_per_target": 126,
+  "rust_ignored": 12,
+  "rust_passed": 1035,
+  "scope": "funded originals on native recorded spot reduce-only orders and audited QBTFC002 checkpoints",
+  "software_gate_receipts": {
+    "build-core-integrity-01": "d8e9599925ebeadb5e00e95ebb0ee0ab8b588a2c22ee768a9128f4454f8045ad",
+    "build-native-recorded-spot-01": "bd81a7c5022f8433b23b7a43b7f463a4a0d939ade0168966b458d32d39f94d93",
+    "maintained-sdist-wheel-01": "40befb9b22ba6733bb3b2c9537c655c480db490563410d0202bed884ac0298de",
+    "maintained-source-01": "fc8f4f7080cbc4d3caccfc85f4c238f00112f304c2881ca62f82e4a23a8d9506",
+    "maintained-wheel-01": "87f160ba25871c13297a54e4a46ce7ccbb3423c725949dbd9c740769feb9fe49",
+    "native-recorded-integrity-regression-01": "13b668a57828db1b9411e3aaad9708b0b94f17e06fc0e4e55760381537b09ba7",
+    "public-recorded-spot-clean-01": "b2819ca770187137ded78ba59338c35bf5470b9b7efbbf15bdf0e23df102ad3b",
+    "public-recorded-spot-conflict-01": "64040da7d1e0f390880b171c4c306cca7e02eff80a4ed6df697fde782f9fef9f",
+    "public-recorded-spot-smoke-01": "391f7d1473f26111069a89bd471eba4ce74daea9d73b15bbc10c6b61ce023729",
+    "public-spot-checkpoint-clean-old-01": "f8c26ad7907d5addbe004e21f368ffc77d624efa9441c890b7027da97ba9ce63",
+    "public-spot-checkpoint-clean-sdist-wheel-01": "ba018d31b37b7107c61c02e63742fe636075cf631e08e0842aa59115168d076f",
+    "public-spot-checkpoint-clean-source-01": "8397d1be509660ac3228e50fef0db045eda4f1f5d21fd85141caeb775ddb8b9e",
+    "public-spot-checkpoint-clean-wheel-01": "6db0866d0bd75a933a9e5c468a1fad2f01a68f751d5c50955c7ad6bc9431c9cc",
+    "public-spot-checkpoint-conflict-old-01": "3b88874cb4b759f6d17575faca1ca589cf8d08429a3576531c49c3f9d19c6ba8",
+    "public-spot-checkpoint-conflict-sdist-wheel-01": "c1eaeef51a69eb32a22ef1e863516738a842b79a9d720530066b710ddac0e9f2",
+    "public-spot-checkpoint-conflict-source-01": "db28e295a69049d9f1abd646c46600085ebc41fa1c221a7b800dbc741a8f91ee",
+    "public-spot-checkpoint-conflict-wheel-01": "3931eeac0d03086f3fa76869edcbe6c135cc05035c6aa69ada8a5e9acd4dbb54",
+    "strict-recorded-integrity-sdist-wheel-01": "7f27a52cdc4656bf1be42c5e866eed316dd349b0e6db6904b813b2738e411535",
+    "strict-recorded-integrity-source-01": "043d0664b70800e817ff6cffa6cb2f7e14cc861abfb44c92208853f092f8bbbd",
+    "strict-recorded-integrity-wheel-01": "188cde06342dc1f4d6dce17b4a42f4d5c8c4191dd0cd85c0713f8fc3a0c135c0"
+  },
+  "status": "SCOPED_NATIVE_RECORDED_SPOT_REDUCE_ONLY_INTEGRITY_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

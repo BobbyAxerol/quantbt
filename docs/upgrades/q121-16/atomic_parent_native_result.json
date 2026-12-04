@@ -1,0 +1,31 @@
+{
+  "ci_release": false,
+  "lane": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-native-01",
+  "proofs": {
+    "binary-engine-s1.json": "1a1207491cda89ef538d691d620fab826ffffcd909e9b15ba6bca5cdcad6adfd",
+    "binary-engine.json": "9d86ed63c3014aa440a1912833d2776b7854ee8ed751af91b04b00c8f0bab0be",
+    "binary-ffi.json": "65e13f63ef84f1b7a47fa97a73ee0693a463b67c2d6099597e13f5f848bd8958",
+    "entry-s3.json": "68f5ec4a454bd3091136e63f8895a71de1b10a475742272ac16aa3866b86bca7",
+    "entry-s4.json": "b053d1bda9e4f96a9f8a69fafc4181a1803d1cc67106ae41b6616f7d21869c7e",
+    "entry.json": "40004115b2fe3071376766111ab850b96c27b092481eb2548a1713afa3bca86e",
+    "qualification.json": "fb70f22934219e5277e2f4c0e6bd796a78514b9d737f6975c0a914a370ed4cc9",
+    "surface.json": "36a4d188d3cfd8f74c9e255271dda71a5d5302cc8de6989a1d5b57fc7c701b89",
+    "unit-gates.json": "ad45b30acc48accb4e71831bf66b1ae26316a65f7fe2e80abaf1dc688783ae27",
+    "units-engine.json": "2704daa9086a1ab8330d66b19075628aa4a78b037408be3c8513f9dd078c3f07",
+    "units-ffi.json": "95b86deb38cbdadbe3570ec09c3922284325d49bc8ac236c0c7130d9108338c9",
+    "wheel-cold-recovery.json": "25db4f7cc1792c72d83e8ee1930da814d2912d5a601a653fc986f58da42b9aef",
+    "wheel-seal.json": "75a24e3920876f92fa249d2c132a5eac2c8bfba830133d4178d6895e553802c6"
+  },
+  "public_financial_controls": 0,
+  "report_sha256": "0c3896db3d7ab5b49fc7bda2f9f64889193a5c64dc31a93218d12378f3b6b329",
+  "required_final_validation": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-native-01/final-validation.json",
+  "required_terminal_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-native-01/final-custody.json",
+  "schema": "quantbt.q121168.atomic_parent_native_result.v1",
+  "status": "PASS_NATIVE_UNITS_WHEEL_METADATA_SUBJECT_TO_TERMINAL_CUSTODY",
+  "units": {
+    "engine": 896,
+    "ffi": 339
+  },
+  "wheel_sha256": "d8f8c07a5393602cd45a7e644aedc67264738b176b8a3b129ae9ce0c6416d50c",
+  "whole_phase_complete": false
+}

@@ -1,0 +1,136 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "checkpoints": {
+    "predecessor-group": {
+      "client_clocks": [
+        29,
+        34
+      ],
+      "inherited": 2,
+      "packet": {
+        "client_clocks": [
+          3,
+          12,
+          13
+        ],
+        "raw_sha256": "179c5162415e2d9f95e01ce3dc0e480c6efab5333b8fd65ab48753495d115dd7",
+        "stored_sha256": "f41144a3b626a24fb1ef5424fcc02aa1e330822f98d65ef8e3b15e67661b4ce1"
+      },
+      "physical_suffix": 1
+    },
+    "single-19": {
+      "client_clocks": [
+        29,
+        34
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "single-20": {
+      "client_clocks": [
+        29,
+        34
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2363392,
+    "observed_delta": 2367488,
+    "reproducible_cache_bytes": 4096,
+    "verified_hashes_twice": 1475
+  },
+  "cleanup_sha256": "bf604c5b3afbbc30a8398777b8e75115abd775d1dd351e3e7c4eae9d6d74ab19",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-single-spot-reduction-113/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "b7d432ff67139d2030694cbb1e93dc90a0b0e90dd4c265513c6379870b6ddebf"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-single-spot-reduction-113/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "c53c177e101c9e624eedbcee3c79e237168f3c44dc623c78cd0a1c9822ad065c"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-single-spot-reduction-113/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "c53c177e101c9e624eedbcee3c79e237168f3c44dc623c78cd0a1c9822ad065c"
+    }
+  },
+  "core_manifest_sha256": "a9b57397e6fb89d97ac2cb5e330355127b204d91414d13758fd282aed4e525ee",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "c45f5e399d0e75b34f7a2b512b7092a72c61bb59ed49a6a95bde9b1a5ff11c90",
+    "passed": 14
+  },
+  "full_inherited_custody_passed": false,
+  "initial_rust_failure": {
+    "evidence_inventory_sha256": "7f1e4633d407484ee5ba9bdbae749800e93dc1f13c8d5d3c41233228089ad64c",
+    "failed": 1,
+    "log_sha256": "f9ce46d75875f98efaaf6e974d71f020543aa71b51729316b8ccf2d1fd7249d7",
+    "reason": "checkpoint diagnostic labels out of sort order",
+    "unqualified_native_manifest_sha256": "62c5dfebce56831d739ac6fabc6b0421b4841e7bb96ac4cc6d51c0eca206f5cc"
+  },
+  "mixed_pair": {
+    "append": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "42afb574ad220637396e7a7eed29e0ab86312275dfb51c77836aa5acc76e6932",
+    "wheel_sha256": "3b9bedc9a49af44ae7fdd83b9d116710f3578c99ab27ae9c01f7f1c6c5424dea"
+  },
+  "native_manifest_sha256": "a23038e230282f5198a2ab3182e238c9a4836a1f08f364b299c777bd42e7d5d8",
+  "open_scope": [
+    "multi-order groups, shared package and algorithm authority and general dependent product claims",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_red": {
+    "failed": 7,
+    "junit_sha256": "c1901939f160fb3827cae0096a87f4740f4b8d792c5a0d90cae83a957b3a5deb"
+  },
+  "predecessor_regression_count": 432,
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "fee4511a234856a8156da75a63e82fff0ed5117cc7a2cabcd0f7f83d9eff6591",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "0660540a3a465cf6d7e72b7d04b9259c0e7fb00820a708efc3733518564f8f13",
+  "status": "SCOPED_RECORDED_SINGLE_SPOT_REDUCTION_PASS",
+  "supported_scope": [
+    "public Rust single corrected fill on an admitted working spot reduce-only sell",
+    "incremental and cumulative reports including an older quantity correction with a witnessed downstream total",
+    "complete maker and taker reserve priced on the corrected book and funded by owned net liquid base",
+    "atomic actual correction and replacement hold with one report and later actual fill after fresh restore"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "e9b5d1d3c4d8bc3cd27e6a559e207e59c4e54cdd69e97206b41f86c0ed90c545",
+      "passed": 446
+    },
+    "qualified-source": {
+      "junit_sha256": "782d64049780e4c50b152295393d35c12b5b9e1464a58fc3a562fae4abd24bf9",
+      "passed": 446
+    },
+    "sdist-wheel": {
+      "junit_sha256": "8798c7e880eae055450e9becf38053f7e555bdfc2f707c969d388288177c1d62",
+      "passed": 446
+    }
+  },
+  "whole_requested_program_complete": false
+}

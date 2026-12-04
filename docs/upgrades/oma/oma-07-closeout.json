@@ -1,0 +1,642 @@
+{
+  "book_data_requirements_delta": [
+    {
+      "close_with": "Run exact scope book/receipt and FOK atomic sequence including halt, reopen, unknown and timeout.",
+      "id": "OMA-07/venue/exact-market-eligibility",
+      "owner": "OMA and Q121 venue producer",
+      "requires": "authorized symbol/profile revision, status/rate and acknowledgement identities, book/cancel chronology, STP operation policy",
+      "status": "PROFILE_INCOMPLETE"
+    },
+    {
+      "close_with": "Compare qualified native and reference captures for strict observed queue, impact and gateway latency.",
+      "id": "OMA-07/market/priority-calibration",
+      "owner": "Q121 market data and OMA qualification",
+      "requires": "authorized causal queue/execution and gate for format, source order and availability",
+      "status": "BLOCKED_DATA"
+    },
+    {
+      "close_with": "Run EX1/END native controls end to end and verify F1 limitations and causal receipts.",
+      "id": "OMA-07/minute/full-producer",
+      "owner": "Q121 endpoint, OMA clock and data owners",
+      "requires": "approved complete producer, price-role manifest, order/callback clocks and certified feedback",
+      "status": "BLOCKED_SOURCE/DATA"
+    }
+  ],
+  "candidate": {
+    "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "build_manifest": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/producer/core-artifacts.json",
+      "sha256": "a8f1f4f74d33c19a6783d8576bb662b8dc481479e8be4f2b4b0fdcb0d552d9f0"
+    },
+    "cores": {
+      "sdist": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "548385f96afad02e230d5ff7243a71b78f1e72ab84f04aa773e7677bfb003e5c"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "d1517543483ceca4194c897f05254f47cde6b574a862b9721c25b2b5f8c0ddb7"
+      },
+      "wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "d1517543483ceca4194c897f05254f47cde6b574a862b9721c25b2b5f8c0ddb7"
+      }
+    },
+    "native": {
+      "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+    },
+    "predecessor": {
+      "elf_sha256": "e058212185864d43f1e42cf568d494f7acaf1076ea5b93f3d367de7cac95a8b4",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-7/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "27f12cc6bd7a52197691810af4bfcbd167c7677f28c908323c938972350a5986"
+    },
+    "source_sha": "9f09c4ac1d31f62ff9bb6b85ebb9d5a352dcfde5"
+  },
+  "cleanup": {
+    "receipts": {
+      "attempt-1": {
+        "available_after": {
+          "bytes": 14691291136,
+          "inodes": 5640037
+        },
+        "available_before": {
+          "bytes": 14662737920,
+          "inodes": 5640014
+        },
+        "host_pids_checked": 168,
+        "observed_free_bytes_delta": 28553216,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 658,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-1/cleanup.json",
+          "sha256": "3e82c3b9c647b22b42db2c0b8ee5a26d0ba5ae09cbc81b1438d4c117ca15a564"
+        },
+        "retained_allocated_bytes": 225280,
+        "scratch_absent": true
+      },
+      "attempt-10": {
+        "available_after": {
+          "bytes": 14574178304,
+          "inodes": 5639202
+        },
+        "available_before": {
+          "bytes": 14545494016,
+          "inodes": 5639178
+        },
+        "host_pids_checked": 179,
+        "observed_free_bytes_delta": 28684288,
+        "observed_free_inodes_delta": 24,
+        "protected_files": 674,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-10/cleanup.json",
+          "sha256": "bc225b0255f8047a2ddbea2e03cb35bb9d72e50755377c67a8e932c388e17679"
+        },
+        "retained_allocated_bytes": 532480,
+        "scratch_absent": true
+      },
+      "attempt-11": {
+        "available_after": {
+          "bytes": 14563971072,
+          "inodes": 5639113
+        },
+        "available_before": {
+          "bytes": 14271188992,
+          "inodes": 5638634
+        },
+        "host_pids_checked": 179,
+        "observed_free_bytes_delta": 292782080,
+        "observed_free_inodes_delta": 479,
+        "protected_files": 664,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/cleanup.json",
+          "sha256": "140c6bbc26c07decfd9e180c55a03a701343eaa3fa773fb5e4a5a90925637b1c"
+        },
+        "retained_allocated_bytes": 7405568,
+        "scratch_absent": true
+      },
+      "attempt-12": {
+        "available_after": {
+          "bytes": 14559301632,
+          "inodes": 5639068
+        },
+        "available_before": {
+          "bytes": 14502006784,
+          "inodes": 5639030
+        },
+        "host_pids_checked": 172,
+        "observed_free_bytes_delta": 57294848,
+        "observed_free_inodes_delta": 38,
+        "protected_files": 679,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-12/cleanup.json",
+          "sha256": "427efab068d05fd4263fd10ffa2a2274c202f3b68d316a5f92364e26233d5cbb"
+        },
+        "retained_allocated_bytes": 479232,
+        "scratch_absent": true
+      },
+      "attempt-13": {
+        "available_after": {
+          "bytes": 14543429632,
+          "inodes": 5638877
+        },
+        "available_before": {
+          "bytes": 14258413568,
+          "inodes": 5628473
+        },
+        "host_pids_checked": 179,
+        "observed_free_bytes_delta": 285016064,
+        "observed_free_inodes_delta": 10404,
+        "protected_files": 2725,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/cleanup.json",
+          "sha256": "136567be9e591bb415e791401c65f2077643289dbacf111c2d8ff711c8e91e03"
+        },
+        "retained_allocated_bytes": 9289728,
+        "scratch_absent": true
+      },
+      "attempt-2": {
+        "available_after": {
+          "bytes": 14690209792,
+          "inodes": 5640016
+        },
+        "available_before": {
+          "bytes": 14661656576,
+          "inodes": 5639993
+        },
+        "host_pids_checked": 169,
+        "observed_free_bytes_delta": 28553216,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 658,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-2/cleanup.json",
+          "sha256": "e6fd4e4ddaf9be04347306d6f24d33838c4d3e727882bc8b70359354ecc4eeb1"
+        },
+        "retained_allocated_bytes": 208896,
+        "scratch_absent": true
+      },
+      "attempt-3": {
+        "available_after": {
+          "bytes": 14674935808,
+          "inodes": 5639836
+        },
+        "available_before": {
+          "bytes": 14646382592,
+          "inodes": 5639813
+        },
+        "host_pids_checked": 187,
+        "observed_free_bytes_delta": 28553216,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 659,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-3/cleanup.json",
+          "sha256": "d512f8ba6f28dea3fb4cb767f952221cc412ec46cddff2f574a264b30e7333bb"
+        },
+        "retained_allocated_bytes": 221184,
+        "scratch_absent": true
+      },
+      "attempt-4": {
+        "available_after": {
+          "bytes": 14661201920,
+          "inodes": 5639783
+        },
+        "available_before": {
+          "bytes": 14632648704,
+          "inodes": 5639760
+        },
+        "host_pids_checked": 168,
+        "observed_free_bytes_delta": 28553216,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 660,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-4/cleanup.json",
+          "sha256": "cc0b346b571af717a03adc25a1ea92ae30baedd3047afe167d47fc2f50c6a4b3"
+        },
+        "retained_allocated_bytes": 225280,
+        "scratch_absent": true
+      },
+      "attempt-5": {
+        "available_after": {
+          "bytes": 14638383104,
+          "inodes": 5639638
+        },
+        "available_before": {
+          "bytes": 14345957376,
+          "inodes": 5639159
+        },
+        "host_pids_checked": 174,
+        "observed_free_bytes_delta": 292425728,
+        "observed_free_inodes_delta": 479,
+        "protected_files": 660,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-5/cleanup.json",
+          "sha256": "ef416398fdf51815316f7d9961d37d6694acd6b05df22fc753edc7211e4267ff"
+        },
+        "retained_allocated_bytes": 7380992,
+        "scratch_absent": true
+      },
+      "attempt-6": {
+        "available_after": {
+          "bytes": 14637391872,
+          "inodes": 5639621
+        },
+        "available_before": {
+          "bytes": 14608760832,
+          "inodes": 5639597
+        },
+        "host_pids_checked": 174,
+        "observed_free_bytes_delta": 28631040,
+        "observed_free_inodes_delta": 24,
+        "protected_files": 669,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-6/cleanup.json",
+          "sha256": "4268c2e778282621ea1d39775c2e6aabf3208dec8913c822bcf0d365782592a8"
+        },
+        "retained_allocated_bytes": 446464,
+        "scratch_absent": true
+      },
+      "attempt-7": {
+        "available_after": {
+          "bytes": 14618320896,
+          "inodes": 5639592
+        },
+        "available_before": {
+          "bytes": 14326005760,
+          "inodes": 5639113
+        },
+        "host_pids_checked": 172,
+        "observed_free_bytes_delta": 292315136,
+        "observed_free_inodes_delta": 479,
+        "protected_files": 660,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-7/cleanup.json",
+          "sha256": "c4da730a45a7cb8f6b14cdb680885edf515cab1155037b1e7e1fdf2d28154f1c"
+        },
+        "retained_allocated_bytes": 7376896,
+        "scratch_absent": true
+      },
+      "attempt-8": {
+        "available_after": {
+          "bytes": 14617468928,
+          "inodes": 5639567
+        },
+        "available_before": {
+          "bytes": 14560329728,
+          "inodes": 5639529
+        },
+        "host_pids_checked": 172,
+        "observed_free_bytes_delta": 57139200,
+        "observed_free_inodes_delta": 38,
+        "protected_files": 674,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-8/cleanup.json",
+          "sha256": "821ad1cffd28107d658b5898875fddbd3919645e5751b8df451760586b7d91f9"
+        },
+        "retained_allocated_bytes": 417792,
+        "scratch_absent": true
+      },
+      "attempt-9": {
+        "available_after": {
+          "bytes": 14585499648,
+          "inodes": 5639317
+        },
+        "available_before": {
+          "bytes": 14292799488,
+          "inodes": 5638838
+        },
+        "host_pids_checked": 169,
+        "observed_free_bytes_delta": 292700160,
+        "observed_free_inodes_delta": 479,
+        "protected_files": 664,
+        "receipt": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-9/cleanup.json",
+          "sha256": "81a4a055045c436c44616c257df34e69f54e12feb5da72a470b6dd068d887ab8"
+        },
+        "retained_allocated_bytes": 7393280,
+        "scratch_absent": true
+      }
+    },
+    "remaining_scratch_roots": 0,
+    "retained_allocated_bytes": 43364352,
+    "verified_lanes": 13
+  },
+  "covered": {
+    "OMA-07/W1": {
+      "requirements": "MTX-01/02/03/07",
+      "witness_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_limit_six_walks_only_five_eligible_lots_and_accounts_for_working_remainder[gtc-1-PartiallyFilled]",
+        "tests/q12116/test_oma_matching_constraints.py::test_limit_six_walks_only_five_eligible_lots_and_accounts_for_working_remainder[ioc-0-Terminal]",
+        "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[fok-False-FOK_INSUFFICIENT_ELIGIBLE_QUANTITY]",
+        "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[gtc-True-POST_ONLY_WOULD_TAKE]",
+        "tests/q12116/test_depth_definition_epoch.py::test_depth_needs_new_epoch_after_price_grid_activation[fits-old-grid-synthetic]",
+        "tests/q12116/test_depth_definition_epoch.py::test_depth_needs_new_epoch_after_price_grid_activation[fits-old-grid-observed_l2]",
+        "tests/q12116/test_depth_definition_epoch.py::test_depth_needs_new_epoch_after_price_grid_activation[needs-off-grid-tail-synthetic]",
+        "tests/q12116/test_depth_definition_epoch.py::test_depth_needs_new_epoch_after_price_grid_activation[needs-off-grid-tail-observed_l2]"
+      ]
+    },
+    "OMA-07/W2": {
+      "requirements": "MTX-04/05",
+      "witness_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_l1_shape_does_not_supply_a_fifth_observed_price_level[1]",
+        "tests/q12116/test_oma_matching_constraints.py::test_l1_shape_does_not_supply_a_fifth_observed_price_level[5]",
+        "tests/liquidity_q12109/test_public_depth.py::test_unchanged_new_snapshot_never_refills_shared_consumption",
+        "tests/liquidity_q12109/test_public_overlay_property.py::test_absolute_delta_snapshot_randomized_shared_budget_matches_integer_oracle[731]",
+        "tests/liquidity_q12109/test_public_overlay_property.py::test_absolute_delta_snapshot_randomized_shared_budget_matches_integer_oracle[1729]",
+        "tests/liquidity_q12109/test_public_overlay_property.py::test_absolute_delta_snapshot_randomized_shared_budget_matches_integer_oracle[9001]"
+      ]
+    },
+    "OMA-07/W3": {
+      "requirements": "MTX-06 and EX1-04",
+      "witness_nodes": [
+        "tests/liquidity_q12109/test_public_depth.py::test_actual_per_level_fees_are_separate_and_never_spread_double_charge[incremental]",
+        "tests/liquidity_q12109/test_public_depth.py::test_actual_per_level_fees_are_separate_and_never_spread_double_charge[cumulative]",
+        "tests/liquidity_q12109/test_public_depth.py::test_effective_cancel_before_print_prevents_fill_but_pending_cancel_does_not",
+        "tests/q12116/test_oma_market_state.py::test_rejected_amend_after_partial_keeps_working_revision_queue_and_cash"
+      ]
+    },
+    "OMA-07/W4": {
+      "requirements": "MTX-07/08",
+      "witness_nodes": [
+        "tests/q12116/test_oma_market_state.py::test_halt_blocks_new_orders_and_stale_market_without_releasing_existing_hold",
+        "tests/q12116/test_oma_market_state.py::test_synthetic_halt_survives_cold_restore_until_explicit_new_epoch",
+        "tests/q12116/test_oma_market_state.py::test_halt_received_after_reopen_cannot_roll_back_the_client_book_epoch",
+        "tests/q12116/test_oma_market_state.py::test_declared_rate_limit_is_counted_at_effective_clock_and_delivered_only_at_receipt"
+      ]
+    },
+    "OMA-07/W5": {
+      "requirements": "source/artifact parity and bounded historical observed scope",
+      "witness_nodes": [
+        "tests/liquidity_q12109/test_public_depth.py::test_fok_multilevel_real_prices_retention_and_shared_account[score]",
+        "tests/liquidity_q12109/test_public_depth.py::test_fok_multilevel_real_prices_retention_and_shared_account[compact]",
+        "tests/liquidity_q12109/test_public_depth.py::test_fok_multilevel_real_prices_retention_and_shared_account[audit]",
+        "tests/liquidity_q12109/test_public_depth.py::test_received_source_only_view_future_mutation_and_delayed_book_receipt"
+      ]
+    },
+    "OMA-07/W6": {
+      "requirements": "EX1 applicable and COR-09/10/11",
+      "witness_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]",
+        "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]"
+      ]
+    },
+    "OMA-07/W7": {
+      "requirements": "COR-05/06",
+      "witness_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-ioc-expected0-2-STP_CANCEL_TAKER]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-gtc-expected1-2-STP_CANCEL_TAKER]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-fok-expected2-2-STP_CANCEL_TAKER]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_both-ioc-expected3-0-STP_CANCEL_BOTH]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_both-fok-expected4-2-STP_CANCEL_BOTH_FOK_UNSUPPORTED]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_maker-ioc-expected5-0-STP_CANCEL_MAKER]",
+        "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_maker-fok-expected6-0-STP_CANCEL_MAKER]",
+        "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills",
+        "tests/q12116/test_oma_matching_constraints.py::test_grouped_fok_consumption_and_effective_cancel_survive_cold_restore",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_quote_fok_affordable_residual_leaves_money_and_depth_for_next_order[depth-shortage-quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_quote_fok_affordable_residual_leaves_money_and_depth_for_next_order[depth-shortage-quote_fee_inclusive-1]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_quote_fok_affordable_residual_leaves_money_and_depth_for_next_order[order-lot-cap-quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_quote_fok_affordable_residual_leaves_money_and_depth_for_next_order[order-lot-cap-quote_fee_inclusive-1]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[unspendable-dust-quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[unspendable-dust-quote_fee_inclusive-1]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[full-budget-quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[full-budget-quote_fee_inclusive-1]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[ioc-partial-quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_fok_keeps_economic_dust_and_ioc_keeps_partial_fill[ioc-partial-quote_fee_inclusive-1]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_pending_quote_fok_restores_depth_with_single_suffix_consumption[quote_notional-0]",
+        "tests/q12116/test_depth_quote_fok_residual.py::test_pending_quote_fok_restores_depth_with_single_suffix_consumption[quote_fee_inclusive-1]"
+      ]
+    }
+  },
+  "guide": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "liquidity_and_priority_traces": {
+    "literal_book": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-literal-book-source.json",
+      "sha256": "f29480eb14782a386f5a5557dcf794092f3dcf4c4ab606f69ed257cdf9fb3765"
+    },
+    "market_priority_and_path": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-market-state-source.json",
+      "sha256": "e18a997ce3558d634e9a11f8e4326b1eefadd22746b5ce3c910816ac7bff4137"
+    },
+    "phase_capacity": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-minute-depth-source.json",
+      "sha256": "8f935ed0959a9d657fa0d7f1cbea426bf822d32cfd8a4bdcaa2684d1eeda61af"
+    },
+    "stp_atomicity": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-stp-transaction-source.json",
+      "sha256": "5393daacbfe3ec57026ca0a0274d5aa6bf8832194ac1b5289309881d68f721bd"
+    }
+  },
+  "matcher_policy_matrix": {
+    "base": {
+      "profile": "physical-account STP, finite displayed depth, lot and quote FOK, revisions, holds and fees",
+      "status": "PASS_SCOPED"
+    },
+    "market_state": {
+      "profile": "declared synthetic status, explicit higher reset and modeled timely/late response",
+      "status": "PASS_SCOPED"
+    },
+    "minute_paths": {
+      "profile": "declared ordered synthetic paths, shared capacity and suffix; F1 fidelity",
+      "status": "PASS_SCOPED"
+    },
+    "observed_binance": {
+      "profile": "single Binance Spot ETHUSDT displayed taker-book slice, original artifact and data only",
+      "source": {
+        "path": "docs/upgrades/q121-09/phase-report.json",
+        "sha256": "d6b9a78f88791d949a5b0c1537fc057d63e419453772729566a378ea6e43fc41"
+      },
+      "status": "INHERITED_EXACT_HISTORICAL_SCOPE",
+      "verified_inputs": {
+        "depth_boundaries": {
+          "path": ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+          "sha256": "0541be11cf056a0a2228f1da8cb25c722899907cb4a582a7f0bb0649443a5723"
+        },
+        "ordinary": {
+          "path": ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json",
+          "sha256": "8f09576782e5110980a3dbc80ed991992e0338a1202919482b43d91a744fc487"
+        },
+        "qualification": {
+          "path": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+          "sha256": "e5e82c56c85292d66b0e47fdcebce29a1ee4b19ae66594a7bc3286df5a1979f7"
+        }
+      }
+    },
+    "synthetic_stp": {
+      "profile": "declared synthetic depth, explicit group map, lot sizing, fixed fees; no venue priority claim",
+      "status": "PASS_SCOPED"
+    }
+  },
+  "next": "OMA-08 entry and execution under the same approved goal",
+  "parallel": {
+    "Q121": {
+      "head": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+      "sealed_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "working_order_evidence": {
+        "path": "docs/upgrades/q121-16/imported_working_order_handoff_result.json",
+        "sha256": "ce9a19a5bfd9f09222dd074a24461d552399a2fe0d704d206ed4d922384bb68f"
+      }
+    },
+    "RI": {
+      "head": "3c28080c42a2252373aa587db0bec1c5a9693198",
+      "installed_122_evidence": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json",
+        "sha256": "85305e17fa20fb8c95e0c09d67bf27422d1fd977c1c5253fdbc29f832a774774"
+      }
+    },
+    "usage": "Read-only impact checkpoints. OMA qualification is bound to /112 with its exact local delta."
+  },
+  "performance": {
+    "descriptive_only": true,
+    "matched_default_output_and_work": true,
+    "roles": {
+      "direct": {
+        "current": {
+          "native_prepared_available": false,
+          "ordinary_medians_ns": {
+            "new_request": 2990696.5,
+            "same_immutable_request": 2656854.5
+          },
+          "receipt": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/direct-current-benchmark.json",
+            "sha256": "b9d28c1cf1abfb249fc8741a68ed43b59d2960598ddbb5f1d2115b904f5ed50e"
+          },
+          "rss_bytes": 196845568
+        },
+        "previous": {
+          "native_prepared_available": false,
+          "ordinary_medians_ns": {
+            "new_request": 3011667.0,
+            "same_immutable_request": 2751055.0
+          },
+          "receipt": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/direct-previous-benchmark.json",
+            "sha256": "931e172d7b0e4154acd771bfc104ed990dd96092d5cd24d0e63469c9a61d7d95"
+          },
+          "rss_bytes": 196149248
+        }
+      },
+      "rebuilt": {
+        "current": {
+          "native_prepared_available": false,
+          "ordinary_medians_ns": {
+            "new_request": 3120589.5,
+            "same_immutable_request": 2596024.5
+          },
+          "receipt": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/rebuilt-current-benchmark.json",
+            "sha256": "fde00ccc50ba3e33311d73c49552ee6196b68c61f7dd4b886fa990cfea7c9e4a"
+          },
+          "rss_bytes": 196358144
+        },
+        "previous": {
+          "native_prepared_available": false,
+          "ordinary_medians_ns": {
+            "new_request": 3077021.0,
+            "same_immutable_request": 2698928.0
+          },
+          "receipt": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/rebuilt-previous-benchmark.json",
+            "sha256": "dd7e36c40c402b6fbb9e19e340079d29d864649ecf97d5a5422ade0d278bce2c"
+          },
+          "rss_bytes": 196046848
+        }
+      }
+    }
+  },
+  "rollback": "Use the prior STP candidate on its original contracts. Raw/typed explicit halt or rate input fails before matching on that predecessor.",
+  "rostering": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/admission.json",
+      "sha256": "135c2d8de5e5fc07c036e9dab343952382856569dc05059a4845bedf7076e4d9"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/journal.jsonl",
+      "sha256": "15ac923cc3121afc16cbb35d9cd680e304bc8ffcd74f40890211a853485f7d1c"
+    },
+    "pin": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-12/nodes.json",
+      "sha256": "1510fae6e2b5c63021506a51d0610fd7b1b0278c30ed4c53035df07041f682ff"
+    },
+    "unique": 492
+  },
+  "schema": "quantbt.oma.matching.closeout.v1",
+  "scope": "Public finance static/callback and stream on declared depth, exact literal controls and preserved inherited scopes",
+  "status": "COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE",
+  "test_roles": {
+    "direct": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 492
+      },
+      "origins": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/direct-origins.json",
+        "sha256": "add753f47fadf8b94fa8baa3196dc4d1afd6f34bef9cd98b7bcae8210413d480"
+      },
+      "predecessor": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        },
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/direct-predecessor.xml",
+          "sha256": "1b1c925acd0e4cdd47c92b5589d420ad9cd85066fe92732bd9329bba4245776f"
+        }
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/direct.xml",
+        "sha256": "8b915b9e24e8f0d9ce5099926ee53c539fdca28d38edc8918787177909478a15"
+      }
+    },
+    "rebuilt": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 492
+      },
+      "origins": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/rebuilt-origins.json",
+        "sha256": "cb5998bee3a131d9102f15fc70448986f825221a3e3c59fd8916175857caa026"
+      },
+      "predecessor": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        },
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/rebuilt-predecessor.xml",
+          "sha256": "b91d7010f9f124c30eca2076d02a4b1ef91b94ac222424dfb6795fe97270503d"
+        }
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/rebuilt.xml",
+        "sha256": "cfde9a6752786da35c6106c8afefbca92dc4f248e6f3b8534735edbedbca32e5"
+      }
+    },
+    "source": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 492
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-13/source.xml",
+        "sha256": "b0da91ded2ff1448ef0fcd1851232aeda6a92b63c2b2ca12d3221c56f84f9a06"
+      }
+    }
+  }
+}

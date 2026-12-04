@@ -1,0 +1,78 @@
+{
+  "affected_requirements": [
+    "R2",
+    "R2B",
+    "R4",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "4609e42119fdf8550c5acbe4b330c7d0426261616f5486bbd4add1195c920bd2",
+  "closed_action_aggregate": {
+    "count": 2,
+    "fees": 14,
+    "net_pnl": -9,
+    "win_rate": 0.5
+  },
+  "closed_action_pnl_counts": [
+    90,
+    -99
+  ],
+  "current_core_sdist_sha256": "1b06b9dc2942e422472392efba9f6104df94c1934fdcf7c3bd49ed36901ffc39",
+  "current_core_wheel_sha256": "e500c3f23cd98c551debd7c5b30b32a4f2558110fcdb2ac134807bfdb39c5928",
+  "fee_reporting_counts": [
+    4,
+    2,
+    6
+  ],
+  "historical_quote_event_id": 603,
+  "junit_sha256": {
+    "direct-wheel": "1cf8cfa949d0df066ab6015e7bdaa5888b20abee444d262915ab6ca3b94daa48",
+    "sdist-wheel": "28175c78b12437b7e30730fec65dd651813bdd22c2335e72668af74ba99c76d2",
+    "source-regression": "9a909f14c8d06171d9cf59a6055caa0055e3d2f0a44d8e243673c858f44270ff"
+  },
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "previous_core_wheel_sha256": "acc3290b064d3326b4357db5a4b77c4b148c53b7a1d1f86e9e6253c4e90eaddb",
+  "qualified_test_counts": {
+    "direct-wheel": 4,
+    "sdist-wheel": 4,
+    "source-regression": 40
+  },
+  "restored": {
+    "core_wheel_sha256": "e500c3f23cd98c551debd7c5b30b32a4f2558110fcdb2ac134807bfdb39c5928",
+    "native_binary_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "publisher_pid": 1386438,
+    "rows": {
+      "cross": {
+        "delivered": [
+          29,
+          31,
+          33
+        ],
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "origin_segment": "ef590bffd0bbbe5d9d5be592cb8190d4b8d47232bfc1fc6f6d0a22164722d334",
+        "packet": "05fce0a4ba1f92c7bea101be8b0223b9c5ed417e622470ffcc8c16a57ea56d4d",
+        "prefix": "fd800e28d41d68d0c8144a6294c9d84bcb031b2773e7d5964f02037958a453c8"
+      },
+      "isolated": {
+        "delivered": [
+          29,
+          31,
+          33
+        ],
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "origin_segment": "f0ba18b3a67d34d19fe6d990d998be94f4016e9f42f0af71a3b15a114cf6a7bb",
+        "packet": "e4d5425faf66707a9314fe2e65de84f7de5de302f9918950a8a8c0cdb691d547",
+        "prefix": "7ef073a2d1c0036024e132acc8912b050e076a14c29b9ac7686a680b3fda3f50"
+      }
+    },
+    "scratch_absent": true
+  },
+  "scope_baseline_reporting_count": 598,
+  "status": "SCOPED_IMPORTED_V6_FX_FIXING_LINEAGE_PASS",
+  "whole_requested_program_complete": false
+}

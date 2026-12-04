@@ -1,0 +1,207 @@
+{
+  "admitted_shape_verdicts_after": {
+    "dict": {
+      "1": "PASS",
+      "100": "PASS",
+      "16": "PASS",
+      "300": "PASS",
+      "450": "PASS",
+      "500": "PASS",
+      "600": "PASS",
+      "700": "PASS",
+      "800": "PASS",
+      "900": "PASS",
+      "980": "PASS",
+      "988": "PASS",
+      "989": "PASS",
+      "990": "PASS",
+      "991": "PASS",
+      "992": "PASS",
+      "993": "PASS",
+      "994": "PASS",
+      "995": "PASS",
+      "996": "PASS",
+      "997": "PASS",
+      "998": "PASS",
+      "999": "PASS"
+    },
+    "list": {
+      "1": "PASS",
+      "100": "PASS",
+      "16": "PASS",
+      "300": "PASS",
+      "450": "PASS",
+      "500": "PASS",
+      "600": "PASS",
+      "700": "PASS",
+      "800": "PASS",
+      "900": "PASS",
+      "980": "PASS",
+      "988": "PASS",
+      "989": "PASS",
+      "990": "PASS",
+      "991": "PASS",
+      "992": "PASS",
+      "993": "PASS",
+      "994": "PASS",
+      "995": "PASS",
+      "996": "PASS",
+      "997": "PASS",
+      "998": "PASS",
+      "999": "PASS"
+    }
+  },
+  "admitted_shape_verdicts_before": {
+    "dict": {
+      "1": "PASS",
+      "100": "PASS",
+      "16": "PASS",
+      "300": "PASS",
+      "450": "PASS",
+      "500": "PASS",
+      "600": "PASS",
+      "700": "PASS",
+      "800": "PASS",
+      "900": "PASS",
+      "980": "PASS",
+      "988": "PASS",
+      "989": "PASS",
+      "990": "PASS",
+      "991": "PASS",
+      "992": "PASS",
+      "993": "PASS",
+      "994": "PASS",
+      "995": "PASS",
+      "996": "PASS",
+      "997": "READ_RECURSION",
+      "998": "READ_RECURSION",
+      "999": "READ_RECURSION"
+    },
+    "list": {
+      "1": "PASS",
+      "100": "PASS",
+      "16": "PASS",
+      "300": "PASS",
+      "450": "PASS",
+      "500": "PASS",
+      "600": "PASS",
+      "700": "PASS",
+      "800": "PASS",
+      "900": "PASS",
+      "980": "PASS",
+      "988": "PASS",
+      "989": "PASS",
+      "990": "PASS",
+      "991": "PASS",
+      "992": "PASS",
+      "993": "PASS",
+      "994": "PASS",
+      "995": "PASS",
+      "996": "PASS",
+      "997": "READ_RECURSION",
+      "998": "READ_RECURSION",
+      "999": "READ_RECURSION"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 12578627584,
+      "inodes": 5614658
+    },
+    "before": {
+      "bytes": 12575526912,
+      "inodes": 5614204
+    },
+    "host_processes": 181,
+    "observed_reclaimed_bytes": 3100672,
+    "scratch_left": 0,
+    "status": "PASS_EXACT_CATALOG_SCRATCH_CLEANUP",
+    "verification_reads": 23
+  },
+  "heads": {
+    "oma": "e91b131260cde48a2b4124228a429f6dc38734fd",
+    "q121": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+    "ri_source_checkpoint": "e12567ccb797c7cc41d0ff262218dddb7ad64b54"
+  },
+  "originals_read": 0,
+  "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+  "retained": {
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-139/verified.json": "e3aaf2fafe175961e25177bbc77b4108ef45e91874bb870a5a474a9c3d0dd5e4",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-139/verify.log": "8343b3294958341df778eabaaca10e2035ea6a60c4facc39c4ff2ff7dc39c112",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/admission.md": "f27cdd87443588d4c039cbf399fdc579d776fc15a3bb95c216d720d15c35117b",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/candidate-probe.json": "15fd6033d2590441c8524739526891b7cc3f62dd881854d133a9712f7b4bd7b4",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/candidate-probe.log": "e46578682ae674445802b52a99833f809505b22d600e90e57ea80b5f40fb0b71",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/cleanup.json": "60b0b7989d2ab9cda13d37e00f7128eabb6f66f17fc69a1c883bab08e621766b",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/cleanup.log": "9b42e2181c65558cf2d52c842a2ed2a457239d8ebffc77fee69fc68d2e0c1a7d",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/green.log": "4199bf30eabce91c76b9e0391fb9e3c1d8f146ddc987cb5d07dea42b382de6e7",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/green.xml": "5a5c09a043b99c5ebae9a37df7e6d06668c67bada7bf5bff48156514c316cece",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/ordinary.json": "e1a1019a4b4eee57d5bea35d4b6f55566bbda985c0c07fa5e18fa127da1faf53",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/ordinary.log": "ea7bae078193ec1dd6bf61cf4915e81e3d1b24ecb0cb1250e23ad7de06a7f0f2",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/preimages.json": "109c48ae8a8a294cb7d0ca5f4a3c57336175a82a45a14041b1190b6aa9155f96",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/red.log": "399dbb448b2da020830b0e4d91720da751e982c24eed03652638979ece6732f4",
+    "upgrade/private/ri/RI-12/full-closure-p09/catalog-deep-snapshot-fix-139/red.xml": "7ddb39666b3f4c93bb94defcc5ef16d592338787f5947d8c70d094301cfe732c"
+  },
+  "ri_f_looks": 0,
+  "shallow_read": {
+    "exact_output": true,
+    "input_sha256": "eb12bf9c41c1a97a6fbce9c90ca66ec6028d9e14475ee692c3c90faaaf638942",
+    "median_seconds": {
+      "after": 0.13401488563977182,
+      "before": 0.13345968909561634
+    },
+    "output_sha256": "eb12bf9c41c1a97a6fbce9c90ca66ec6028d9e14475ee692c3c90faaaf638942",
+    "raw_bytes": 1048564,
+    "rows": 36157,
+    "timing_seconds": {
+      "after": [
+        0.134400503244251,
+        0.04509954573586583,
+        0.1298785717226565,
+        0.13494328875094652,
+        0.1304378299973905,
+        0.13362926803529263,
+        0.1384817799553275,
+        0.1372945187613368
+      ],
+      "before": [
+        0.14193504210561514,
+        0.13011360308155417,
+        0.1348767620511353,
+        0.04908238723874092,
+        0.13204261614009738,
+        0.1358805550262332,
+        0.04252892779186368,
+        0.1597463833168149
+      ]
+    }
+  },
+  "sources": {
+    "src/quantbt/mode5/dossier/evidence.py": "6a70c2606cb20f117d9b2cf22ddf7e94222cc3730dda6968bcd8bacc94748e5b",
+    "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+    "tests/mode5/test_dossier_governance.py": "74327b6b22d928af8e00ca943f560ca5bfcbb88b59d559928a84a98f9247c612"
+  },
+  "status": "SCOPED_EVIDENCE_CATALOG_DEEP_COPY_SOURCE_PASS",
+  "steps": [
+    41,
+    45
+  ],
+  "technical_debt": [
+    "installed deep snapshot reader",
+    "whole matched public workloads",
+    "downstream serializer depth"
+  ],
+  "tests": {
+    "green": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 152
+    },
+    "red": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    }
+  }
+}

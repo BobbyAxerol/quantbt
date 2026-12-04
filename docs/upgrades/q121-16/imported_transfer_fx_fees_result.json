@@ -1,0 +1,105 @@
+{
+  "affected_requirements": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "f18817e89e00983baff459f5b70229b84aeb3b4bd98104ec5d06cac43607e04c",
+  "closed_action_aggregate": {
+    "count": 2,
+    "fees": 18,
+    "net_pnl": 580,
+    "win_rate": 1.0
+  },
+  "closed_action_pnl": [
+    269,
+    311
+  ],
+  "current_core_sdist_sha256": "c0d4d62b3a1a65688fb905951de3e1de0f2be6f902405391535897207ac3b687",
+  "current_core_wheel_sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+  "junit_sha256": {
+    "direct-wheel": "a07f037f928a68b6b139e437acae2b5791c26eb8ecf64a26add967dd6b78cd18",
+    "sdist-wheel": "393c11ddb1a787dfc5dc505ff83c53d632c627b736260926ef9bb50b2404f00e",
+    "source-02": "6b362ec597ecefc5f4e4f63de7157a86e429e22e39ff691b426c7d7529145370"
+  },
+  "native_transfer": {
+    "original": 30,
+    "returned": 20,
+    "settled": 10
+  },
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "qualified_tests": {
+    "direct-wheel": 2,
+    "sdist-wheel": 2,
+    "source-02": 30
+  },
+  "reporting_action_capital": [
+    -30,
+    30
+  ],
+  "reporting_transfer_fees": [
+    2,
+    6,
+    3
+  ],
+  "restored": {
+    "core_wheel_sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+    "native_binary_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "publisher_pid": 1399671,
+    "rows": {
+      "cross": {
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "packet": {
+          "compressed_sha256": "70f1f8df5249f87980499610f57ed1b2f1b350d0a2de24e2461a1eeea24f0bf1",
+          "sha256": "c18f404c028121d175f468ced3e8346274c33f313cb8bc40161cd7fd94fc5960"
+        },
+        "pending_return_receipt": 36,
+        "prefix": {
+          "compressed_sha256": "238514c075c32e0c118ead1deaf746f761966677be2829408694d9789f4be430",
+          "sha256": "93aaa755e5419f23fc5136fe839ce7cedc24c8d5334670d9c60c2d8c6eb529c2"
+        },
+        "receipts": [
+          36,
+          40,
+          41
+        ]
+      },
+      "isolated": {
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "packet": {
+          "compressed_sha256": "2830b888e6b9720458c39add00429fdcddddeede4380af45177a035d79819057",
+          "sha256": "35a91f77ca4dccabf723013328e707cf4c812a7b990165a7e9b9454c3511150b"
+        },
+        "pending_return_receipt": 36,
+        "prefix": {
+          "compressed_sha256": "2cd9f0b491e0e31814bff0bbe87759561375a65646d4e5f1897ab27944dc1eac",
+          "sha256": "9705f599492357c83baac3fa7120de017aed8909aecb60394f0d7a1fb6c2447e"
+        },
+        "receipts": [
+          36,
+          40,
+          41
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "scope_opening_available_count": 908,
+  "status": "SCOPED_IMPORTED_V6_TRANSFER_FX_FEES_PASS",
+  "terminal_available": [
+    539,
+    0,
+    641,
+    0
+  ],
+  "whole_requested_program_complete": false
+}

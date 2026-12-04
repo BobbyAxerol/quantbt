@@ -1,0 +1,39 @@
+{
+  "schema": "quantbt.q121163.test_execution_plan.v1",
+  "phase": "Q121-16.3",
+  "entry_commit": "e4d4584b827bd53619a8f767dc0fc2f721b72d37",
+  "semantic_freeze": "OWNER_APPROVED_ACCOUNT_DAILY_SCORER_EXACT_FLOW_2026_11_08",
+  "authorization": "OWNER_APPROVED_LOCAL_ONLY",
+  "pair": {"core": "1.2.1", "native": "0.4.4"},
+  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "native-import-v5", "pytest", "numba", "hypothesis", "matplotlib", "download-staging"],
+  "external_scratch": [],
+  "limits": {
+    "numeric_threads": 1,
+    "concurrent_build_or_test_owners": 1,
+    "initial_financial_workers": 1,
+    "maximum_financial_workers_after_admission": 1,
+    "owned_rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296,
+    "retained_bytes": 134217728,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "forecast_peak_incremental_bytes": 4294967296,
+    "per_command_timeout_seconds": 900
+  },
+  "conditional_study_resource_amendment": "docs/upgrades/q121-16-3/study_resource_amendment.json",
+  "study": {
+    "recipe_and_data_admission": "NOT_YET_SEALED",
+    "attempts_per_fold_minimum": 128,
+    "mode5_formal_attempts_minimum": 256,
+    "matured_origins_before_fit_minimum": 12,
+    "paired_valid_evaluation_origins_minimum": 12,
+    "evaluation_elapsed_days_minimum": 365,
+    "activity_support": "MEASURE_ACTUAL_DO_NOT_INFER_FROM_CALENDAR",
+    "optimizer_execution": "NOT_STARTED"
+  },
+  "native_build": "OWNER_APPROVED_COMMITTED_RISK_OBSERVATIONS_NON_PROFILING_CANDIDATE005_AFTER_SOURCE_FREEZE_AND_ADMISSION",
+  "network": "BOUNDED_PUBLIC_HISTORICAL_PACK_ONLY_AFTER_SOURCE_LIST_FREEZE",
+  "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED",
+  "future_subphases": "NOT_AUTHORIZED"
+}

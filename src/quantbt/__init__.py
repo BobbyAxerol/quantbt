@@ -49,10 +49,41 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    "LiquidationCloseoutV1": (".core.liquidation_closeout", "LiquidationCloseoutV1"),
+    "LiquidationCloseoutV2": (".core.capacity_closeout", "LiquidationCloseoutV2"),
+    "StrategyCapitalV1": (".core.strategy_margin_plan", "StrategyCapitalV1"),
+    "StrategyMarginPlanV1": (".core.strategy_margin_plan", "StrategyMarginPlanV1"),
+    "StrategyMarginResultV1": (".core.strategy_margin_result", "StrategyMarginResultV1"),
+    "ConditionalProtectionWarning": (".core.ohlcv_sequence_notice", "ConditionalProtectionWarning"),
+    "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
+    "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
+    "FinancialActionPlanV2": (".core.financial_action_plan", "FinancialActionPlanV2"),
+    "FinancialActionPlanV3": (".core.financial_action_plan", "FinancialActionPlanV3"),
+    "FinancialActionPlanV4": (".core.financial_action_plan", "FinancialActionPlanV4"),
+    "FinancialActionPlanV5": (".core.financial_action_plan", "FinancialActionPlanV5"),
+    "FinancialActionPlanV6": (".core.financial_action_plan", "FinancialActionPlanV6"),
+    "FinancialActionScopeV1": (".core.financial_action_plan", "FinancialActionScopeV1"),
+    "FinancialActionFxPolicyV1": (".core.financial_fx_fixing", "FinancialActionFxPolicyV1"),
+    "NautilusCandleExecutionV1": (".core.nautilus_candle", "NautilusCandleExecutionV1"),
+    "NautilusCandleExecutionV2": (".core.nautilus_liquidity", "NautilusCandleExecutionV2"),
+    "NautilusVertexLiquidityV1": (".core.nautilus_liquidity", "NautilusVertexLiquidityV1"),
+    "ChronologicalOHLCV1": (".core.event_chronology_contract", "ChronologicalOHLCV1"),
+    "CloseIngressOHLCV1": (".core.close_ingress", "CloseIngressOHLCV1"),
+    "migrate_legacy_order_commands": (".core.close_ingress", "migrate_legacy_order_commands"),
+    **{name: (".contracts", name) for name in (
+        "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
+        "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
+        "RevisionWindowV1", "ProfileRefV1", "ProfileRevisionV1", "ProductUnitsV1", "InstrumentDefinitionV1",
+        "InstrumentCatalogV1", "BoundaryHandshakeV1", "ChartFieldContractV1",
+        "DataIntervalV1", "OpeningStateV1", "DataLayerV1", "DataRequirementV1",
+        "DataCapabilityManifestV1", "DataCapabilityRequestV1", "preflight_data_capabilities",
+        "read_mini_bundle", "DecimalQuantumV1", "common_lot_step")},
     **{name: (".diagnostics", name) for name in (
         "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
         "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis",
-        "DiagnosticBudget",
+        "DiagnosticBudget", "QuantBTDiagnostics", "APF", "APFPlan", "APFResult", "EvidenceBudget",
+        "EvidenceBundle", "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
+        "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
     )},
     "ReportingRequest": (".metrics.reporting.request", "ReportingRequest"),
     "ReportingContractV1": (".metrics.report_contracts", "ReportingContractV1"),
@@ -249,6 +280,7 @@ from .core.research_audit import (
 from .core.execution_contract import (
     EXECUTION_CONTRACT_REGISTRY,
     AmbiguityPolicy,
+    EntryMarginPolicy,
     ExecutionContract,
     FillPhase,
     FundingPhase,
@@ -549,6 +581,7 @@ from .core.arbitrage import (
     round_down_to_step,
 )
 from .core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
+from .core.quantity_request import quantize_requested_quantity_v2
 from .core.schema import (
     AccountConfig,
     AssetType,
@@ -716,12 +749,23 @@ from .metrics import (
 )
 
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 __author__  = "quantbt"
 
 __all__ = [
+    "ChronologicalOHLCV1", "CloseIngressOHLCV1", "migrate_legacy_order_commands",
+    "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
+    "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
+    "RevisionWindowV1", "ProfileRefV1", "ProfileRevisionV1", "ProductUnitsV1", "InstrumentDefinitionV1",
+    "InstrumentCatalogV1", "BoundaryHandshakeV1", "ChartFieldContractV1", "DataIntervalV1",
+    "OpeningStateV1", "DataLayerV1", "DataRequirementV1", "DataCapabilityManifestV1",
+    "DataCapabilityRequestV1", "preflight_data_capabilities", "read_mini_bundle",
+    "DecimalQuantumV1", "common_lot_step",
     "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
     "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget",
+    "QuantBTDiagnostics", "APF", "APFPlan", "APFResult", "EvidenceBudget", "EvidenceBundle",
+    "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
+    "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
     "ReportingRequest", "ReportingContractV1", "ReportingCoverageV1", "ReportingCache",
     # engines
     "BacktestEngine",
@@ -1044,6 +1088,7 @@ __all__ = [
     "DcaGridSpec",
     "EXECUTION_CONTRACT_REGISTRY",
     "ExecutionConfig",
+    "EntryMarginPolicy",
     "ExecutionContract",
     "FeeModel",
     "Fill",
@@ -1158,6 +1203,7 @@ __all__ = [
     "normalize_rebalance_policy",
     "portfolio_capability_matrix",
     "quantize_signed_quantity",
+    "quantize_requested_quantity_v2",
     "quantize_order_value",
     "compile_instrument_table",
     "InstrumentRejectCode",

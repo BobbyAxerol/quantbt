@@ -1,0 +1,50 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "add9ffb9c1c4bda98fa029c4826736c4d42624dd005fd643981875aaad7b4fd7",
+  "cold": {
+    "actual_receipts": [
+      [
+        29
+      ],
+      [
+        31,
+        33
+      ]
+    ],
+    "distinct_process_runs": 18,
+    "prior_actual_books": 6,
+    "rerun_financial_operations": 0,
+    "status": "PASS",
+    "terminal_restored_books": 6
+  },
+  "exact_artifacts": {
+    "native-wheel": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "sdist": "8767b8a53cb7d6db6667d7b1d2e37cde3eb0de191caa43e4ece7c853feb9795c",
+    "sdist-wheel": "cd8335288751c42e91a3d1098e5e1a8be161c74e0dc306bebe26ebb7ba98b346",
+    "wheel": "cd8335288751c42e91a3d1098e5e1a8be161c74e0dc306bebe26ebb7ba98b346"
+  },
+  "final_validation_parent_sha256": "e815eac85f36b5acc2759114da52248f76ce98e1a44ebd9b172c7ae90c1603cd",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 145,
+  "rust_ignored": 12,
+  "rust_reused_passed": 1035,
+  "scope": "audited native recorded V6 imported actions, exact predecessor sidecar, actual FX and receipt-only continuation",
+  "software_gate_receipts": {
+    "build-core-imported-root-01": "2c16f0f5c15bf10acad24e5e295cbeb50293d52eec766024abb83a314cec5025",
+    "maintained-sdist-wheel-01": "4fc88907f82cee4a987f65ed56122815607b511a5cd43626026cdcf9ae261fe0",
+    "maintained-source-01": "cbf9d0afb094c5ef5d26c794a32bc36492f37de0a38787a166dba19d5f897cf5",
+    "maintained-wheel-01": "87eeee881c74c439c051ece4d26e5ec40c480f6c85acab476ceb69fa32dbca11",
+    "public-fresh-imported-root-sdist-wheel-01": "3bd9a30f39544e5a69516adb8ad751fc3959f487a38c3f785f95637335fe11db",
+    "public-fresh-imported-root-source-01": "25ea7671f6581070ed776f85170e18e542359f8216876c35fcce5badbcc12fcf",
+    "public-fresh-imported-root-wheel-01": "cd68482bbfac0d2026ddcc1bc615cef0f0da209396d8977367da61d87c7e9b6b",
+    "public-imported-action-root-cross-01": "6fe3992c1adbd274e530d9f3e8da68f5911e441b846484a70a9cd57e8fde1db0",
+    "public-imported-action-root-isolated-01": "4c730a35d47ecb52da6e57de894dffbb0264989b6261bff6c6712a47184c86de",
+    "public-imported-root-smoke-01": "25d699c21040bd6e69cd9ce7ddbdfe420e765bbf0d120f61c7b62a728e02d0e9",
+    "strict-recorded-integrity-sdist-wheel-01": "3b73dc299d897af17595bdd43da4b679b9d15bb687efc69172bdc43bd948e691",
+    "strict-recorded-integrity-source-01": "9803cc10ef25f53e37d12f420f4274f36e87e4b426cffbe0ab3dd9000ca8104b",
+    "strict-recorded-integrity-wheel-01": "1c1c922072280a22da311fb3f8400ef2404ff16f074794f667a005b7f5d8cdb3"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_ROOT_RESTORE_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

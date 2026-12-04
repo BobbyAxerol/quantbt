@@ -1,0 +1,212 @@
+{
+  "schema": "quantbt.convergence.q121-a127-materiality-audit.v1",
+  "status": "PASS_SCOPED_A127_A12117_MATERIALITY_AND_ENDPOINT_REVISION_BOTH_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-127/entry.json",
+    "sha256": "8bde68bac04420c33ca9c2249c2d0d9a33ed4fb2a504146be0be7cbc3f5ca0ee",
+    "bytes": 9224
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-127/run/execution-receipt.json",
+    "sha256": "48f861ee67fc1f4c0b72fec54eb72afc9a16d061d503501c56b011acca61c4a6",
+    "bytes": 8565
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-127/run/cleanup-receipt.json",
+    "sha256": "62f9845844693e6a408cfb01d3f4364533cece2e54d062fc84ea7b8545958b0c",
+    "bytes": 470
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 12288,
+    "actual_free_inodes_delta": 3,
+    "execution_status": "PASS_SCOPED_A127_A12117_MATERIALITY_AND_ENDPOINT_REVISION_BOTH_A090_ROLES",
+    "global_retained_bytes": 543789056,
+    "processes_reviewed": 174,
+    "protected_hash_count": 57,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-127/scratch",
+    "retained_bytes": 1052672,
+    "status": "PASS_CUSTODY"
+  },
+  "prev_field_receipt": {
+    "path": "docs/upgrades/q121-16/convergence-a118-a124-field-attachments.json",
+    "sha256": "b16285de28c632ba354a75128f31b8dc76def795cf473d1c737630c8c57a1b2c",
+    "bytes": 18363
+  },
+  "source_pointer": "/rows/222/fields/2",
+  "role_receipts": {
+    "direct": {
+      "compound": {
+        "changed_components": [
+          "endpoint_weights"
+        ],
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/__init__.py",
+        "elf_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "fit_attempts": 0,
+        "interval_crossing_claimed": false,
+        "materiality": 5e-05,
+        "registered_status": "REGISTERED_CHOICES_MATCH_NOT_CONFIRMATORY",
+        "revised_status": "EXPLORATORY_POST_OUTCOME_REVISION",
+        "same_canonical_sha256": "7071d244af60fb574d7b54a9cd7a023e5fecedbe6706bf97317d95e70627a608",
+        "status": "PASS_NEW_PUBLIC_FIXED_THRESHOLD_ENDPOINT_REVISION",
+        "work": {
+          "analysis_runs": 2,
+          "cache_evictions": 0,
+          "cache_hits": 2,
+          "financial_replays": 0,
+          "normalizations": 2
+        }
+      },
+      "historical_literal_helper_cases": 8,
+      "historical_public_cases": 1,
+      "junit_sha256": "f44e990be67828aca6ff65d0825b1426edbb4fc4641da42d81dce531ff604a0f",
+      "log_sha256": "db84fbe475751225a641ab4263867733c5116910917e04bcbce5dd01cbd8b57e",
+      "new_public_compound_cases": 1,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-127/run/direct/pytest.xml",
+        "sha256": "f44e990be67828aca6ff65d0825b1426edbb4fc4641da42d81dce531ff604a0f",
+        "bytes": 2420
+      },
+      "selected_ids": [
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds0-0.01-0.001-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds1-0.01-0.001-NO_MATERIAL_GAIN_WITHIN_SCOPE-INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds2-0.01-0.001-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds3-0.02-0.002-MATERIAL_GAIN_WITHIN_SCREEN_SCOPE-PRIMARY_AND_RISK_NONINFERIORITY_BOUNDS_PASS]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds4-0.021-0.002-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds5-0.02-0.0021-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds6-0.01-0.001-DETRIMENTAL_UNDER_TESTED_POLICY-PRIMARY_INTERVAL_BELOW_NEGATIVE_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds7-0.01-0.001-NO_MATERIAL_GAIN_WITHIN_SCOPE-INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND]",
+        "tests.apf_q12114.test_registration::test_materiality_and_allocation_changes_retain_registered_rule[change0]"
+      ],
+      "compound_raw": {
+        "compound-result.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/compound-result.json",
+          "sha256": "5e2c32c83cb61a3fe7f31fdaf6007bf31ebdbcd2f90455a4f0936b91fdb77408",
+          "bytes": 954
+        },
+        "registered-private.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/registered-private.json",
+          "sha256": "0d76a82f74c845587551d653141b356321111ca156a5c2256492095b09eafdcc",
+          "bytes": 215683
+        },
+        "registered-public.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/registered-public.json",
+          "sha256": "313bdf99b2b71e56153e356eab218c69993c84bd63509d29080cdf10a1acfce3",
+          "bytes": 5583
+        },
+        "registered-report.md": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/registered-report.md",
+          "sha256": "fd48a482df09f58338287e0a0ea73c2eff44e7233b13822bb92a2bd59a7994df",
+          "bytes": 4704
+        },
+        "revised-private.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/revised-private.json",
+          "sha256": "2ee8453c1f81ccdc6f8758728dd46f9a0eb3f7263dde660096476ac1173e8ca4",
+          "bytes": 215693
+        },
+        "revised-public.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/revised-public.json",
+          "sha256": "6837c8ac4a8661981a787debc7caabbd72b2777f61c2e115b4c051c21ca9d5cc",
+          "bytes": 5593
+        },
+        "revised-report.md": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/direct/revised-report.md",
+          "sha256": "2873296febe9e7fb1fe582158cbcdd06f077d19b2586d9329ae0cad52fc4b08b",
+          "bytes": 4708
+        }
+      }
+    },
+    "rebuilt": {
+      "compound": {
+        "changed_components": [
+          "endpoint_weights"
+        ],
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/__init__.py",
+        "elf_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "fit_attempts": 0,
+        "interval_crossing_claimed": false,
+        "materiality": 5e-05,
+        "registered_status": "REGISTERED_CHOICES_MATCH_NOT_CONFIRMATORY",
+        "revised_status": "EXPLORATORY_POST_OUTCOME_REVISION",
+        "same_canonical_sha256": "7071d244af60fb574d7b54a9cd7a023e5fecedbe6706bf97317d95e70627a608",
+        "status": "PASS_NEW_PUBLIC_FIXED_THRESHOLD_ENDPOINT_REVISION",
+        "work": {
+          "analysis_runs": 2,
+          "cache_evictions": 0,
+          "cache_hits": 2,
+          "financial_replays": 0,
+          "normalizations": 2
+        }
+      },
+      "historical_literal_helper_cases": 8,
+      "historical_public_cases": 1,
+      "junit_sha256": "ba3fb84c026bff152ed5ed85d01d104b9836a6fd90469f77b501b63af8c24637",
+      "log_sha256": "9324d7f9c3371c89ada765dc1a020c1a71c806c73430afb70866285c94b13b80",
+      "new_public_compound_cases": 1,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/pytest.xml",
+        "sha256": "ba3fb84c026bff152ed5ed85d01d104b9836a6fd90469f77b501b63af8c24637",
+        "bytes": 2420
+      },
+      "selected_ids": [
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds0-0.01-0.001-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds1-0.01-0.001-NO_MATERIAL_GAIN_WITHIN_SCOPE-INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds2-0.01-0.001-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds3-0.02-0.002-MATERIAL_GAIN_WITHIN_SCREEN_SCOPE-PRIMARY_AND_RISK_NONINFERIORITY_BOUNDS_PASS]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds4-0.021-0.002-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds5-0.02-0.0021-INCONCLUSIVE-PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds6-0.01-0.001-DETRIMENTAL_UNDER_TESTED_POLICY-PRIMARY_INTERVAL_BELOW_NEGATIVE_MATERIALITY]",
+        "tests.apf_q12114.test_endpoint_weights::test_literal_interval_crossing_and_materiality_gate_survive_endpoint_audit[mean_bounds7-0.01-0.001-NO_MATERIAL_GAIN_WITHIN_SCOPE-INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND]",
+        "tests.apf_q12114.test_registration::test_materiality_and_allocation_changes_retain_registered_rule[change0]"
+      ],
+      "compound_raw": {
+        "compound-result.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/compound-result.json",
+          "sha256": "8f9100483db4a0d5f08cae426ee2124c8aa7260425fae90fc8140d47fc93bab6",
+          "bytes": 956
+        },
+        "registered-private.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/registered-private.json",
+          "sha256": "0d76a82f74c845587551d653141b356321111ca156a5c2256492095b09eafdcc",
+          "bytes": 215683
+        },
+        "registered-public.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/registered-public.json",
+          "sha256": "313bdf99b2b71e56153e356eab218c69993c84bd63509d29080cdf10a1acfce3",
+          "bytes": 5583
+        },
+        "registered-report.md": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/registered-report.md",
+          "sha256": "fd48a482df09f58338287e0a0ea73c2eff44e7233b13822bb92a2bd59a7994df",
+          "bytes": 4704
+        },
+        "revised-private.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/revised-private.json",
+          "sha256": "2ee8453c1f81ccdc6f8758728dd46f9a0eb3f7263dde660096476ac1173e8ca4",
+          "bytes": 215693
+        },
+        "revised-public.json": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/revised-public.json",
+          "sha256": "6837c8ac4a8661981a787debc7caabbd72b2777f61c2e115b4c051c21ca9d5cc",
+          "bytes": 5593
+        },
+        "revised-report.md": {
+          "path": ".maturin/convergence-acceptance/attempt-127/run/rebuilt/revised-report.md",
+          "sha256": "2873296febe9e7fb1fe582158cbcdd06f077d19b2586d9329ae0cad52fc4b08b",
+          "bytes": 4708
+        }
+      }
+    }
+  },
+  "observed_elapsed_s": 10.9161222348921,
+  "observed_peak_tree_rss_bytes": 200753152,
+  "scope": {
+    "public_original_threshold_change": "0.00005 to 0.0001, exploratory revision",
+    "new_public_compound": "Both weights on the same fixed non-null mandate 0.00005. Numeric APF dossier/canonical parity and registered versus exploratory audit statuses.",
+    "independent_helpers": "Eight specified literal interval and verdict controls; no new statistical fit.",
+    "limitation": "Current public compound is on a plan without contribution. The eight independent helpers exercise literal CI/threshold crossing. This receipt does not claim a public contribution CI crossing or CLI parity for the new control."
+  },
+  "hosted_ci_runs": 0
+}

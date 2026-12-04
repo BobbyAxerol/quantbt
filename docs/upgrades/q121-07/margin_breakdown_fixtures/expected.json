@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12107.hand_expected.v1",
+  "classification": "PUBLIC_SYNTHETIC_FIXED_STATE_NOT_MARKET_EVIDENCE",
+  "cases": [
+    {"id": "joint-opposites", "test": "test_joint_opposites_cancel_common_path_but_not_independent_basis_shock", "units": "risk currency", "base_nav": 1000, "common_path_nav": 1000, "common_path_loss": 0, "basis_shock_nav": 980, "basis_shock_loss": 20, "initial_margin": 32, "maintenance_margin": 21},
+    {"id": "joint-price-fx-collateral", "test": "test_one_joint_mark_fx_and_collateral_shock_not_sum_of_standalone_losses", "units": "risk currency", "base_nav": 200, "base_collateral": 160, "shock_nav": 135, "shock_collateral": 45, "nav_loss": 65, "collateral_loss": 115, "risk_loss": 115, "initial_margin": 138, "maintenance_margin": 115},
+    {"id": "custody-debt", "test": "test_assets_count_once_receivable_excluded_and_debt_unhaircut", "units": "risk currency", "nav": 75, "collateral_locked_ineligible": -35, "collateral_locked_eligible": -20, "liabilities_weight": 1},
+    {"id": "actual-pending", "test": "test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks", "factor_unit": "risk currency per price unit", "actual_delta": 2, "projected_delta": 1, "actual_initial_margin": 43, "actual_maintenance_margin": 21, "projected_initial_margin": 20, "projected_maintenance_margin": 10, "pending_is_actual": false},
+    {"id": "residual-time", "test": "golden_partial_hedge_integral_is_27_not_projected_zero", "units": "BASE*second", "economic_seconds": [10, 16, 22, 28], "actual_residual": [3, 1, 0.5, 0], "absolute_integral": 27, "seconds_above_point_one": 18},
+    {"id": "fee-only-action", "test": "test_fee_only_rebate_is_not_an_executable_hedge_action", "expected_disposition": "RejectedOperation", "actual_cash_change_counts": 0},
+    {"id": "foreign-reservation", "test": "test_financial_authority_rejects_foreign_reservation_even_for_zero_cash_fill", "expected_error": "InvalidReservation", "accepted_operations": 0, "foreign_reserved_count_retained": 1000}
+  ],
+  "actual_evidence": "Final-source JUnit and public-snapshot.json are separate; these expected values do not themselves certify implementation"
+}

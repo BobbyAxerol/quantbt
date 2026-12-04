@@ -1,0 +1,275 @@
+{
+  "charged_command_seconds": 423.92991371196695,
+  "cleanup": {
+    "after_free_bytes": 12553814016,
+    "before_free_bytes": 12550291456,
+    "busy_owners": [],
+    "host_pids_checked": 165,
+    "mismatches": [],
+    "native_calls": 0,
+    "observed_free_delta_bytes": 3522560,
+    "protected_files": 5021,
+    "protected_pins_sha256": "565759c24e7daf84e6612247f5458c81af4d120e938a5c93237041844e06f673",
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01",
+      ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02"
+    ],
+    "resources": {
+      "available_ram_bytes": 6942191616,
+      "free_bytes": 12553814016,
+      "free_inodes": 6204520,
+      "phase_nonraw_allocated_bytes": 14856192,
+      "raw_bytes": 192135168,
+      "retained_bytes": 2596864,
+      "scratch_bytes": 0
+    },
+    "reviewed_internal_symlinks": [
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_join_mask_fee_status_and_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_join_mask_fee_status_and_10"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_money_grid_and_fee_inputscurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_money_grid_and_fee_inputs0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_exact_zero_fee_controls_pcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_exact_zero_fee_controls_p0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_counters_are_preserved_becurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_counters_are_preserved_be6"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_actual_ledger_continuity_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_actual_ledger_continuity_4"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_failure_packet_survives_acurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_failure_packet_survives_a0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_absent_or_truncated_lecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_absent_or_truncated_le8"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_lossless_bigint_null_arbicurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_lossless_bigint_null_arbi0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_getter_failure_preserves_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_getter_failure_preserves_0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_publication_failure_does_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_publication_failure_does_0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_fill_or_rejected_packecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_fill_or_rejected_packe1"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_capture_cap_failure_retaicurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_capture_cap_failure_retai3"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_exclusive_publication_nevcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_exclusive_publication_nev0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_content_hashes_reject_corcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_content_hashes_reject_cor3"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_independent_cold_cash_bascurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_independent_cold_cash_bas0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_manifest_requires_externacurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_manifest_requires_externa0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_result_exception_packecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_no_result_exception_packe0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_schema_change_is_saved_becurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_schema_change_is_saved_be0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_synthetic_object_cannot_bcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-01/pytest/test_synthetic_object_cannot_b0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_join_mask_fee_status_and_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_join_mask_fee_status_and_10"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_money_grid_and_fee_inputscurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_money_grid_and_fee_inputs0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_exact_zero_fee_controls_pcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_exact_zero_fee_controls_p0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_counters_are_preserved_becurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_counters_are_preserved_be6"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_actual_ledger_continuity_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_actual_ledger_continuity_4"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_failure_packet_survives_acurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_failure_packet_survives_a0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_absent_or_truncated_lecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_absent_or_truncated_le8"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_lossless_bigint_null_arbicurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_lossless_bigint_null_arbi0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_getter_failure_preserves_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_getter_failure_preserves_0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_publication_failure_does_current",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_publication_failure_does_0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_fill_or_rejected_packecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_fill_or_rejected_packe1"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_capture_cap_failure_retaicurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_capture_cap_failure_retai3"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_exclusive_publication_nevcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_exclusive_publication_nev0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_content_hashes_reject_corcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_content_hashes_reject_cor3"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_independent_cold_cash_bascurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_independent_cold_cash_bas0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_manifest_requires_externacurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_manifest_requires_externa0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_result_exception_packecurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_no_result_exception_packe0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_schema_change_is_saved_becurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_schema_change_is_saved_be0"
+      },
+      {
+        "path": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_synthetic_object_cannot_bcurrent",
+        "target": ".maturin/q121-16-5/attempt-001/scratch/limited-adapter-02/pytest/test_synthetic_object_cannot_b0"
+      }
+    ],
+    "schema": "quantbt.q121165.limited_cold_cleanup.v1",
+    "source_or_artifact_removal": false,
+    "status": "PASS"
+  },
+  "control_request_seals": [
+    {
+      "case_id": "K01",
+      "path": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/K01.json",
+      "request_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694",
+      "sha256": "fa14ed4448536707e03b13bc90157ff98afdd53a2e7302fe9c1258bb34c63048"
+    },
+    {
+      "case_id": "K02",
+      "path": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/K02.json",
+      "request_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02",
+      "sha256": "779c910acf4559e9776ba02c28393a54bd30c7178de7dd998121f3c2384cd838"
+    }
+  ],
+  "cumulative_decompression_upper_debit_bytes": 1798934685,
+  "current_pins": 5004,
+  "delegates_closed": [
+    "01a1cc0a-41e3-7a81-a60a-3a010240f3f1",
+    "01a1cc0e-051f-7460-8f22-b05b251c891a"
+  ],
+  "entry_sha256": "2306a6936dfac7f372bde1eb46d6cb813e912346a964cb3a411d2228f3360106",
+  "financial_calls": 0,
+  "holds": [
+    "SOURCE_PREPARATION_TIMEOUT",
+    "FX_INVALIDATION_UNREPRESENTABLE_CASES_REFUSED",
+    "HOLD_OUTPUT_BOUND",
+    "EXACT_WHEEL_EXECUTION_APPROVAL_REQUIRED"
+  ],
+  "maximum_command_budget_seconds": 600,
+  "maximum_sampled_owned_rss_bytes": 252567552,
+  "measured_decompression_status": "UNKNOWN_INTERRUPTED_NO_FREE_RETRY",
+  "metadata_cleanup_allowance_seconds": 60,
+  "native_execution_authorized": false,
+  "native_imports": 0,
+  "normalized_expansion_measured_bytes": null,
+  "normalized_expansion_upper_debit_bytes": 33554432,
+  "phase_status": "OPEN_NOT_16_6",
+  "production_core_or_rust_accounting_changed": false,
+  "receipts": [
+    {
+      "elapsed_seconds": 62.19764302310068,
+      "failure": null,
+      "log_sha256": "3af03bff572e4af9c4720428331ff300ac86244e613d9c2c621c944defd66551",
+      "name": "tests",
+      "native_calls": 0,
+      "peak_sampled_owned_rss_bytes": 249810944,
+      "returncode": 1,
+      "status": "FAIL_RETAINED"
+    },
+    {
+      "elapsed_seconds": 59.95449032494798,
+      "failure": null,
+      "log_sha256": "e9f6ca3bc5c9a26348d46405a66b3f8bdfdabc6cec17a49bba8b61afb47b9d59",
+      "name": "tests",
+      "native_calls": 0,
+      "peak_sampled_owned_rss_bytes": 250343424,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "elapsed_seconds": 301.7777803639183,
+      "failure": "RuntimeError('COLD_RSS_OR_TIME_CAP')",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "prepare",
+      "native_calls": 0,
+      "peak_sampled_owned_rss_bytes": 252567552,
+      "returncode": -9,
+      "status": "FAIL_RETAINED"
+    }
+  ],
+  "registered_source_cases": 6,
+  "resources_at_closeout": {
+    "available_ram_bytes": 6909169664,
+    "free_bytes": 12553191424,
+    "free_inodes": 6204495,
+    "phase_nonraw_allocated_bytes": 14868480,
+    "raw_bytes": 192135168,
+    "retained_bytes": 2609152,
+    "scratch_bytes": 0
+  },
+  "schema": "quantbt.q121165.limited_adapter_result.v1",
+  "source_case_seals": 0,
+  "source_count_crc_admission": "NOT_CERTIFIED_BY_THIS_COMMAND",
+  "status": "PURE_PASS_SOURCE_PREPARATION_TIMEOUT_RETAINED",
+  "strict_source_admissions": "0/6_UNCHANGED",
+  "tests": {
+    "bad_reports": [],
+    "cases": 91,
+    "junit": ".maturin/q121-16-5/attempt-001/limited-adapter-02/tests/junit.xml",
+    "named_tests": 56
+  }
+}

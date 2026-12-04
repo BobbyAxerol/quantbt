@@ -162,6 +162,15 @@ class ReactiveWfoCandidateBatchSchedulerV1:
     def _score_chunk(self, markers: Sequence[object]) -> list[dict[str, float]]:
         if not markers:
             return []
+        from ..optimization.work_capture import current_capture
+        capture = current_capture()
+        if capture is not None and capture._reactive_work is not None:
+            from .reactive_wfo_batch_work import collect_batch
+
+            return collect_batch(self, markers, lambda work: self._score_chunk_original(markers, work_capture=work))
+        return self._score_chunk_original(markers)
+
+    def _score_chunk_original(self, markers, *, work_capture=None):
         first = markers[0].task
         if any(
             (int(marker.task.fold_id), str(marker.task.stage), int(marker.task.start_bar), int(marker.task.end_bar))
@@ -209,6 +218,7 @@ class ReactiveWfoCandidateBatchSchedulerV1:
                 strategy,
                 start_bar=int(first.start_bar),
                 end_bar=int(first.end_bar),
+                **({} if work_capture is None else {"work_capture": work_capture}),
             )
         except BaseException as exc:
             message = str(exc)
@@ -233,7 +243,9 @@ class ReactiveWfoCandidateBatchSchedulerV1:
             if int(error_code) == 0:
                 rows.append(_score_row_from_payload(output))
                 if self._metric_witness is not None:
-                    packet = self._metric_witness.reduce(marker, output, runner)
+                    from .reactive_wfo_metric_work import reduce_batch_metric
+
+                    packet = reduce_batch_metric(self._metric_witness, marker, output, runner, work_capture, local_id)
                     self._witnesses[key] = packet
                 continue
             failure = {

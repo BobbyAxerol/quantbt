@@ -1,0 +1,520 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cleanup": {
+    "available_after": {
+      "bytes": 13256040448,
+      "inodes": 5618338
+    },
+    "available_before": {
+      "bytes": 13114421248,
+      "inodes": 5614761
+    },
+    "host_pids_checked": 173,
+    "observed_free_bytes_delta": 141619200,
+    "observed_free_inodes_delta": 3577,
+    "protected_files": 35,
+    "retained_allocated_bytes": 364544,
+    "scratch_absent": true
+  },
+  "expected": "Original fill 3 lots at encoded 9999 and retained report revision 1. Old order has 4 working with 400 quote counts held before rule availability at 20 s. Rule effective at 15 s, available 20 s, definition received 22 s; cancellation occurs at 20 s with receipt 22 s. New tick multiple 5 and minimum 5 lots at same symbol. Reject 9999 and demand 3 on new rule, accept and fill 5 at 10000. History retains original 3 lots, cut cash 99,700 before next fill and final 99,200 quote and 8 base counts. Canonical price/quantity rebase guards must refuse, before-causal prefix unchanged.",
+  "guide": [
+    "OMA:POL-04",
+    "OMA-12/W2",
+    "OMA-12/W7"
+  ],
+  "inputs": {
+    "artifacts_sha256": {
+      "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+      "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+      "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72",
+      "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+    },
+    "fixture_sha256": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/effective_rules.rs": "1dcb38b1d24ebb36ead55d11d88ede0a026f00b0462fab71a074a499a45c73f3",
+      "rust/crates/quantbt-engine/src/orders/execution_v1/effective_rules.rs": "602581188fae8ccd64de8e64ae9ee7886b9ebc67fc4430ed81abfe9d6c4afe51",
+      "tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208",
+      "tests/q12116/test_literal_metadata_domains.py": "0c1ed38dfa2cf5525cbbeb7b36b3d0f629fa1251bc8057901d03fbeb3cfdf044"
+    }
+  },
+  "negative_controls": {
+    "before_rule_availability": 19,
+    "canonical_rebases_refused_at": 30,
+    "future_rule_tick_minimum_and_encoding_mutations_keep_prefix": true
+  },
+  "observed": {
+    "cancellation": [
+      10,
+      0,
+      null,
+      1,
+      [
+        20,
+        20,
+        22
+      ]
+    ],
+    "environment": "offline, exact core and native artifacts",
+    "frontiers": {
+      "10": {
+        "balances": {
+          "0:0": [
+            99300,
+            400,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1
+        ],
+        "order_10": [
+          3,
+          4,
+          0,
+          "PartiallyFilled"
+        ]
+      },
+      "15": {
+        "balances": {
+          "0:0": [
+            99300,
+            400,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1
+        ],
+        "order_10": [
+          3,
+          4,
+          0,
+          "PartiallyFilled"
+        ]
+      },
+      "19": {
+        "balances": {
+          "0:0": [
+            99300,
+            400,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1
+        ],
+        "order_10": [
+          3,
+          4,
+          0,
+          "PartiallyFilled"
+        ]
+      },
+      "20": {
+        "balances": {
+          "0:0": [
+            99700,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1,
+          2
+        ],
+        "order_10": [
+          3,
+          0,
+          4,
+          "Terminal"
+        ]
+      },
+      "22": {
+        "balances": {
+          "0:0": [
+            99700,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1,
+          2
+        ],
+        "order_10": [
+          3,
+          0,
+          4,
+          "Terminal"
+        ]
+      },
+      "23": {
+        "balances": {
+          "0:0": [
+            99200,
+            500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1,
+          2
+        ],
+        "order_10": [
+          3,
+          0,
+          4,
+          "Terminal"
+        ]
+      },
+      "30": {
+        "balances": {
+          "0:0": [
+            99200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "0:1": [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1,
+          2
+        ],
+        "order_10": [
+          3,
+          0,
+          4,
+          "Terminal"
+        ]
+      },
+      "9": {
+        "balances": {
+          "0:0": [
+            99300,
+            700,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "definitions": [
+          1
+        ],
+        "order_10": [
+          0,
+          7,
+          0,
+          "Working"
+        ]
+      }
+    },
+    "invalid": {
+      "canonical_price": [
+        "ValueError",
+        "InvalidInput(\"definition must retain canonical price/quantity encoding; declare a positive tradable tick multiple\"); failed_operation=Some(50)"
+      ],
+      "canonical_quantity": [
+        "ValueError",
+        "InvalidInput(\"definition must retain canonical price/quantity encoding; declare a positive tradable tick multiple\"); failed_operation=Some(50)"
+      ]
+    },
+    "new_fill": [
+      40,
+      5,
+      10000,
+      2,
+      [
+        24,
+        24,
+        26
+      ]
+    ],
+    "old_fill": [
+      10,
+      3,
+      9999,
+      1,
+      [
+        10,
+        10,
+        12
+      ]
+    ],
+    "rejections": [
+      [
+        30,
+        2,
+        "PRICE_TICK_GRID"
+      ],
+      [
+        31,
+        2,
+        "QUANTITY_MINIMUM"
+      ]
+    ],
+    "roles": {
+      "direct": 289,
+      "rebuilt": 289,
+      "source": 289
+    },
+    "snapshot_hash": "b96a18af6ec5702abd14fbfb42d3fa35f46bc43cdf2d9786fdb75a1d43fba386",
+    "status": "PASS"
+  },
+  "owner": "OMA policy, Q121 order-definition owner and dated venue/data owner",
+  "proof": {
+    "bytes": 4348,
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/verified.json",
+    "sha256": "40df9831d246abddb9fad46ba59080c81bfe20c24e6606e5f271313980d551c6"
+  },
+  "public_route": "QuantBTEndpoint.event_driven(input_mode='orders', backend='rust', profile='audit', accounting_backend='native_currency_v1').simulate",
+  "remaining": "Date and admit each real venue's working-order policy. This accepted profile uses the existing synthetic CancelAll transition.",
+  "resources": {
+    "commands_wall_seconds": 25.2,
+    "peak_rss_bytes": 212852736,
+    "peak_scratch_bytes": 141615104,
+    "scratch_limit": 402653184,
+    "wall_per_role_seconds": 120,
+    "workers": 1
+  },
+  "retained": {
+    "admission.json": {
+      "bytes": 7168,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/admission.json",
+      "sha256": "d9ef9f115d8d0311d5d6f35e9196d6621f5177d3082e0ebf1c7d68444066d22f"
+    },
+    "cleanup.json": {
+      "bytes": 6917,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/cleanup.json",
+      "sha256": "d05e8c04e7f298ae79fb27ecf344bf97d7670ed5f4d35947efd9a68d06d0fa68"
+    },
+    "cleanup.py": {
+      "bytes": 3163,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/cleanup.py",
+      "sha256": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7"
+    },
+    "direct-install.log": {
+      "bytes": 461,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/direct-install.log",
+      "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+    },
+    "direct-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/direct-install.time",
+      "sha256": "066a506513d38edda94aa270025b27f71ec42ec7ddfea09dc787e509882a3ce2"
+    },
+    "direct.json": {
+      "bytes": 89161,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/direct.json",
+      "sha256": "c5f021580779099f783df97da43780e14019ead0621b7d69a59589915a8b37e1"
+    },
+    "journal.jsonl": {
+      "bytes": 5610,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/journal.jsonl",
+      "sha256": "2b7a652393f7f8e3b8b875d94ceac7bca17d088cbd0687b82c5b582ef4ce3cc1"
+    },
+    "pol04-direct.log": {
+      "bytes": 56,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-direct.log",
+      "sha256": "90aed04ebad27caa9b1f1afa28e4a174a0bcbde1fde551cd8c20ac496c6900d6"
+    },
+    "pol04-direct.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-direct.time",
+      "sha256": "adab4eadf3b3355573067ae53338fccc8e5097ddf61f69904d36aae1ae28e654"
+    },
+    "pol04-rebuilt.log": {
+      "bytes": 57,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-rebuilt.log",
+      "sha256": "d00d45e569889d6a9a82b20bb3c347ce896240c5a808c05e68f3c020bc703bda"
+    },
+    "pol04-rebuilt.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-rebuilt.time",
+      "sha256": "2fb594976a20def5e7bbaa4d1c583039f3cc5f9ae6b3cfc9d1c7c6cf1769d599"
+    },
+    "pol04-source.log": {
+      "bytes": 56,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-source.log",
+      "sha256": "145b0ccf202ea73be17823521b030312584a3a7f173c101be3cb9cccda7f91bb"
+    },
+    "pol04-source.time": {
+      "bytes": 12,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/pol04-source.time",
+      "sha256": "4779450520376f968e2949d980277aef139e81c4f89d47478bc2ee5fa6d7eb30"
+    },
+    "probe.py": {
+      "bytes": 5979,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/probe.py",
+      "sha256": "f99bf67bc727c71ac3fa1ba1e3a30ae7533ca9039a807e80225c8c494737d47d"
+    },
+    "rebuilt-install.log": {
+      "bytes": 468,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/rebuilt-install.log",
+      "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+    },
+    "rebuilt-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/rebuilt-install.time",
+      "sha256": "1e7d44a95f2cc4dd7c46083b595854e3745ab6392064957f37648f9e112870df"
+    },
+    "rebuilt.json": {
+      "bytes": 89162,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/rebuilt.json",
+      "sha256": "0541e4d8079c6af3194a6146c4b2602da3d9afd7577f7646f76ddc4d337e058a"
+    },
+    "run.py": {
+      "bytes": 3914,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/run.py",
+      "sha256": "e2952ffff86e2cdbcd637b896b3f6bc7107ca17b319547b953b33a826da1a6ee"
+    },
+    "source-install.log": {
+      "bytes": 251,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/source-install.log",
+      "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+    },
+    "source-install.time": {
+      "bytes": 11,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/source-install.time",
+      "sha256": "0d429cbded0e35c459b1b9ee3831e008fdea8faf605da40de0038f5e9503564c"
+    },
+    "source.json": {
+      "bytes": 89161,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/source.json",
+      "sha256": "f93a5c5dc26c305cdfeea702cf55a4a22eb75fedb23f9756ec25f2a889eed4ba"
+    },
+    "verified.json": {
+      "bytes": 4348,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/verified.json",
+      "sha256": "40df9831d246abddb9fad46ba59080c81bfe20c24e6606e5f271313980d551c6"
+    },
+    "verify.py": {
+      "bytes": 4012,
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/verify.py",
+      "sha256": "1075c3435e0d0690bd5bc01aca66707db99e802d86786bf0ea2d5bb8e4eb6357"
+    }
+  },
+  "roles": {
+    "direct": {
+      "capture": {
+        "bytes": 89161,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/direct.json",
+        "sha256": "c5f021580779099f783df97da43780e14019ead0621b7d69a59589915a8b37e1"
+      },
+      "observed_snapshots": 8,
+      "origin_count": 289
+    },
+    "rebuilt": {
+      "capture": {
+        "bytes": 89162,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/rebuilt.json",
+        "sha256": "0541e4d8079c6af3194a6146c4b2602da3d9afd7577f7646f76ddc4d337e058a"
+      },
+      "observed_snapshots": 8,
+      "origin_count": 289
+    },
+    "source": {
+      "capture": {
+        "bytes": 89161,
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-44/source.json",
+        "sha256": "f93a5c5dc26c305cdfeea702cf55a4a22eb75fedb23f9756ec25f2a889eed4ba"
+      },
+      "observed_snapshots": 8,
+      "origin_count": 289
+    }
+  },
+  "schema": "quantbt.oma.phase12.pol04-working-gtc-rule-receipt.v1",
+  "scope": "OMA:POL-04 existing native modeled cancel-all definition. One GTC partially fills 3 of 7 lots before its same instrument revision. This verifies the existing no-reinterpretation guard and the modeled current grid; account-effective venue authority remains separate.",
+  "status": "PASS_SCOPED_MODELED_NATIVE_RULE_TRANSITION",
+  "utc": "2026-12-01T05:52:21.798958+00:00"
+}

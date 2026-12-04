@@ -51,17 +51,22 @@ def test_m5t_040_slow_sink_backpressure_and_success_after_durable_flush(tmp_path
     assert observed == [2, 2, 1]
     assert result["marker"]["source_writer"]["queue_capacity_chunks"] == 1
     assert result["marker"]["source_writer"]["queue_high_watermark_chunks"] == 1
+    assert result["marker"]["schema"] == "quantbt.mode5.diagnostic_audit.v2"
+    assert result["durability"] == "POSIX_LOCAL_PENDING_V2" and not result["pending"]
 
 
 def test_m5t_040_cancelled_and_crashed_artifacts_are_partial_not_success(tmp_path):
     owner = DiagnosticAudit(tmp_path / "cancel", chunk_rows=1)
     owner.append_trials([trial(0), trial(1, "CANCELLED")])
-    assert owner.close(expected_trial_ids=["0", "1", "2"], expected_rows={"trial_ledger": 3},
-        cancelled=True, reason="requested", missing_range={"first_trial": 2})["status"] == "PARTIAL_CANCELLED"
+    cancelled = owner.close(expected_trial_ids=["0", "1", "2"], expected_rows={"trial_ledger": 3},
+        cancelled=True, reason="requested", missing_range={"first_trial": 2})
+    assert cancelled["status"] == "PARTIAL_CANCELLED"
+    assert cancelled["durability"] == "POSIX_LOCAL_PENDING_V2" and not cancelled["pending"]
     interrupted = DiagnosticAudit(tmp_path / "interrupted", chunk_rows=1)
     interrupted.append_trials([trial(0)])
     recovered = recover(interrupted.directory)
     assert recovered["status"] == "PARTIAL_INTERRUPTED" and len(recovered["rows"]["trial_ledger"]) == 1
+    assert recovered["pending"] and recovered["durability"] == "NOT_CERTIFIED"
 
 
 def test_m5t_040_export_error_and_chunk_budget_never_emit_completion(tmp_path):
@@ -142,6 +147,29 @@ def test_m5t_040_fsync_failure_has_no_success_marker(tmp_path, monkeypatch):
     monkeypatch.setattr(storage.os, "fsync", fail)
     with pytest.raises(ResearchAuditWriteError, match="fsync"):
         owner.append_trials([trial(0)])
+    assert recover(owner.directory)["status"] == "PARTIAL_INTERRUPTED"
+
+
+def test_m5t_040_completion_directory_fsync_failure_cannot_recover_complete(tmp_path, monkeypatch):
+    import os
+    import stat
+    from quantbt.optimization.continuation import storage
+
+    owner = DiagnosticAudit(tmp_path / "late-fsync", chunk_rows=1)
+    owner.append_trials([trial(0, "PRUNED")])
+    fsync = storage.os.fsync
+    failure = OSError("synthetic completion directory fsync failure after rename")
+
+    def fail_directory(fd):
+        if stat.S_ISDIR(os.fstat(fd).st_mode):
+            raise failure
+        return fsync(fd)
+
+    monkeypatch.setattr(storage.os, "fsync", fail_directory)
+    with pytest.raises(OSError) as raised:
+        owner.close(expected_trial_ids=["0"], expected_rows={"trial_ledger": 1})
+    assert raised.value is failure
+    assert (owner.directory / "completion.json").exists()
     assert recover(owner.directory)["status"] == "PARTIAL_INTERRUPTED"
 
 

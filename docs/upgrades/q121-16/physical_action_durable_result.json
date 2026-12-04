@@ -1,0 +1,170 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "general correction/funding/product composition",
+    "arbitrary earlier-end action reconstruction",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "financial_action_receipt_frontier_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "04b7025ed515b1869648ec576f886706d5dcb86767b116b4d2983435fae741a2",
+  "cold": {
+    "candidate_books": 30,
+    "financial_owners": 0,
+    "fresh_restores": 24,
+    "incumbent_books": 8,
+    "inherited_fill_observations": 90,
+    "physical_original_fills": 54,
+    "replayed_fills": 0
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "sdist": "528806e072cabe4a9605b5878a95d23e489e19d07418f632fbe2cf55a37eeca5",
+    "sdist-wheel": "e88ba8e89652de39920b006a21eaf4b966ffec8c5a73f93d9537f5754fbac02d",
+    "wheel": "e88ba8e89652de39920b006a21eaf4b966ffec8c5a73f93d9537f5754fbac02d"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 37,
+  "observed_free_delta_bytes": 66674688,
+  "outcomes": {
+    "cross-0": {
+      "finalized": false,
+      "inherited": 0,
+      "physical": 3,
+      "receipts": [],
+      "timings": null
+    },
+    "cross-1": {
+      "finalized": false,
+      "inherited": 3,
+      "physical": 0,
+      "receipts": [
+        7,
+        7,
+        8
+      ],
+      "timings": null
+    },
+    "cross-2": {
+      "finalized": false,
+      "inherited": 3,
+      "physical": 3,
+      "receipts": [
+        11,
+        11,
+        18,
+        21,
+        22
+      ],
+      "timings": null
+    },
+    "cross-3": {
+      "finalized": true,
+      "inherited": 6,
+      "physical": 0,
+      "receipts": [
+        31,
+        32
+      ],
+      "timings": [
+        32,
+        31
+      ]
+    },
+    "cross-early": {
+      "finalized": true,
+      "inherited": 3,
+      "physical": 3,
+      "receipts": [
+        11,
+        11,
+        18,
+        21,
+        22
+      ],
+      "timings": [
+        null,
+        null
+      ]
+    },
+    "isolated-0": {
+      "finalized": false,
+      "inherited": 0,
+      "physical": 3,
+      "receipts": [],
+      "timings": null
+    },
+    "isolated-1": {
+      "finalized": false,
+      "inherited": 3,
+      "physical": 0,
+      "receipts": [
+        7,
+        7,
+        8
+      ],
+      "timings": null
+    },
+    "isolated-2": {
+      "finalized": false,
+      "inherited": 3,
+      "physical": 3,
+      "receipts": [
+        11,
+        11,
+        18,
+        21,
+        22
+      ],
+      "timings": null
+    },
+    "isolated-3": {
+      "finalized": true,
+      "inherited": 6,
+      "physical": 0,
+      "receipts": [
+        31,
+        32
+      ],
+      "timings": [
+        32,
+        31
+      ]
+    },
+    "isolated-early": {
+      "finalized": true,
+      "inherited": 3,
+      "physical": 3,
+      "receipts": [
+        11,
+        11,
+        18,
+        21,
+        22
+      ],
+      "timings": [
+        null,
+        null
+      ]
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 37380464,
+  "retained_harness_stops": [
+    "installed-action-durable-source-smoke-01",
+    "installed-action-durable-source-smoke-02"
+  ],
+  "retired_core_extraction_logical_bytes": 16971034,
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "unchanged_native_regression": {
+    "ignored": 12,
+    "passed": 1035,
+    "producer_commit": "66b7ee5"
+  },
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

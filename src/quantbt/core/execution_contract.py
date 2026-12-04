@@ -72,6 +72,11 @@ class AmbiguityPolicy(str, Enum):
     LOWER_TIMEFRAME_REQUIRED = "lower_timeframe_required"
 
 
+class EntryMarginPolicy(str, Enum):
+    LEGACY_PRE_FEE_V1 = "legacy_pre_fee_v1"
+    POST_ENTRY_FEE_V1 = "post_entry_fee_v1"
+
+
 @dataclass(frozen=True)
 class ExecutionContract:
     engine_id: str
@@ -87,10 +92,33 @@ class ExecutionContract:
     close_on_last_bar: bool = True
     ambiguity_policy: AmbiguityPolicy = AmbiguityPolicy.FLAG_AND_CONSERVATIVE
     strict_data: bool = True
+    entry_margin_policy: EntryMarginPolicy = EntryMarginPolicy.LEGACY_PRE_FEE_V1
 
     def __post_init__(self) -> None:
         if not self.engine_id:
             raise ValueError("engine_id is required")
+        policy = EntryMarginPolicy(self.entry_margin_policy)
+        object.__setattr__(self, "entry_margin_policy", policy)
+        if policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 and self.engine_id not in {
+            "intrabar_bracket_v1", "intrabar_bracket_chronological_v1"
+        }:
+            raise ValueError("entry_margin_policy=post_entry_fee_v1 requires engine_id=intrabar_bracket_v1")
+        if self.engine_id == "intrabar_bracket_chronological_v1":
+            object.__setattr__(self, "same_bar_policy", IntrabarSameBarPolicy(self.same_bar_policy))
+            if self.same_bar_policy not in {IntrabarSameBarPolicy.OHLC_PATH, IntrabarSameBarPolicy.OLHC_PATH}:
+                raise ValueError("chronological intrabar requires an explicit OHLC/OLHC path")
+            if policy is not EntryMarginPolicy.POST_ENTRY_FEE_V1:
+                raise ValueError("chronological intrabar requires post_entry_fee_v1")
+            required = {"signal_phase": SignalPhase.BAR_CLOSE, "entry_fill_phase": FillPhase.NEXT_OPEN,
+                "market_fill_policy": MarketFillPolicy.NEXT_OPEN, "funding_phase": FundingPhase.POSITION_AT_EVENT,
+                "stop_gap_policy": StopGapPolicy.OPEN_WORSE_THAN_TRIGGER,
+                "liquidation_priority": LiquidationPriority.LIQUIDATION_FIRST_AT_GAP,
+                "trailing_update_phase": TrailingUpdatePhase.NEXT_BAR}
+            for name, expected in required.items():
+                if getattr(self, name) != expected:
+                    raise ValueError("chronological intrabar requires " + name + "=" + expected.value)
+                object.__setattr__(self, name, expected)
+            object.__setattr__(self, "take_profit_gap_policy", TakeProfitGapPolicy(self.take_profit_gap_policy))
 
     @classmethod
     def close_target(cls) -> "ExecutionContract":
@@ -121,6 +149,7 @@ class ExecutionContract:
         trailing_update_phase: TrailingUpdatePhase = TrailingUpdatePhase.NEXT_BAR,
         take_profit_gap_policy: TakeProfitGapPolicy = TakeProfitGapPolicy.LIMIT_PRICE_CONSERVATIVE,
         close_on_last_bar: bool = True,
+        entry_margin_policy: EntryMarginPolicy = EntryMarginPolicy.LEGACY_PRE_FEE_V1,
     ) -> "ExecutionContract":
         return cls(
             engine_id="intrabar_bracket_v1",
@@ -131,6 +160,28 @@ class ExecutionContract:
             trailing_update_phase=trailing_update_phase,
             take_profit_gap_policy=take_profit_gap_policy,
             close_on_last_bar=close_on_last_bar,
+            entry_margin_policy=entry_margin_policy,
+        )
+
+    @classmethod
+    def intrabar_bracket_chronological(
+        cls,
+        *,
+        same_bar_policy: IntrabarSameBarPolicy,
+        close_on_last_bar: bool = True,
+        take_profit_gap_policy: TakeProfitGapPolicy = TakeProfitGapPolicy.LIMIT_PRICE_CONSERVATIVE,
+    ) -> "ExecutionContract":
+        """Modeled path order with maintenance before protection at a tie."""
+        return cls(
+            engine_id="intrabar_bracket_chronological_v1",
+            signal_phase=SignalPhase.BAR_CLOSE,
+            entry_fill_phase=FillPhase.NEXT_OPEN,
+            market_fill_policy=MarketFillPolicy.NEXT_OPEN,
+            same_bar_policy=same_bar_policy,
+            trailing_update_phase=TrailingUpdatePhase.NEXT_BAR,
+            take_profit_gap_policy=take_profit_gap_policy,
+            close_on_last_bar=close_on_last_bar,
+            entry_margin_policy=EntryMarginPolicy.POST_ENTRY_FEE_V1,
         )
 
     @classmethod
@@ -191,6 +242,8 @@ class ExecutionContract:
 
     def to_metadata(self) -> Dict:
         payload = asdict(self)
+        if self.entry_margin_policy is EntryMarginPolicy.LEGACY_PRE_FEE_V1:
+            payload.pop("entry_margin_policy")
         for key, value in list(payload.items()):
             if isinstance(value, Enum):
                 payload[key] = value.value
@@ -217,6 +270,7 @@ class ExecutionContract:
             close_on_last_bar=bool(payload.get("close_on_last_bar", True)),
             ambiguity_policy=AmbiguityPolicy(payload.get("ambiguity_policy", AmbiguityPolicy.FLAG_AND_CONSERVATIVE.value)),
             strict_data=bool(payload.get("strict_data", True)),
+            entry_margin_policy=EntryMarginPolicy(payload.get("entry_margin_policy", EntryMarginPolicy.LEGACY_PRE_FEE_V1.value)),
         )
 
 

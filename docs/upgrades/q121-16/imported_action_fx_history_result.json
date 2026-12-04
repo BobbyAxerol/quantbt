@@ -1,0 +1,75 @@
+{
+  "broader_open": [
+    "general imported carry migration",
+    "multiple strategies and packages",
+    "configured native risk",
+    "external acknowledgements"
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "9b33808cc6f5756f957e3c55111ab4c35729bde756cef187b2a1c1a803098539",
+  "cold": {
+    "blackbox_fresh_restores": 3,
+    "financial_owner_starts": 0,
+    "original_books": 29,
+    "physical_suffix_fills": 3,
+    "total_inherited_fills": 6
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "ff281560a7daf2a11d8536bf1b782b84c34eddb7713fdbe28f3ac43239897774",
+    "sdist": "57c577d93aea443450d03d7cb1da25bb4eb003214fd2f6c061a807a576013f36",
+    "sdist-wheel": "995f8e9dcf5baff7e631826b70917b5f5d99c505786309ad8b1f2cf80bff4b51",
+    "wheel": "995f8e9dcf5baff7e631826b70917b5f5d99c505786309ad8b1f2cf80bff4b51"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 1,
+  "observed_free_delta_bytes": 66498560,
+  "oracle": {
+    "28": {
+      "funds": {
+        "economic_funding_count": -6,
+        "foreign_cash": 0,
+        "paid_claim": 5,
+        "reporting_cash": 1260
+      },
+      "outcome": {
+        "fx_basis": {
+          "fee_count": 5,
+          "foreign_capital_count": 0,
+          "funding_count": -14,
+          "opening_foreign_count": 200
+        },
+        "net": null,
+        "status": "open",
+        "terminal_at": null
+      }
+    },
+    "29": {
+      "funds": {
+        "economic_funding_count": -6,
+        "foreign_cash": 0,
+        "paid_claim": 5,
+        "reporting_cash": 1260
+      },
+      "outcome": {
+        "fx_basis": {
+          "fee_count": 5,
+          "foreign_capital_count": 0,
+          "funding_count": -14,
+          "opening_foreign_count": 200
+        },
+        "net": 60,
+        "status": "closed",
+        "terminal_at": 29
+      }
+    }
+  },
+  "removed_scratch_logical_bytes": 37300792,
+  "retired_core_extraction_logical_bytes": 16931186,
+  "scratch_cleanup_complete": true,
+  "source_native_rust_unchanged": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

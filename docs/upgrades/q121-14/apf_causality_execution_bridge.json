@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+    "test_borrow_requires_collateral_as_well_as_source_quota",
+    "test_clone_splits_do_not_create_regularized_covariance_or_budget_benefit",
+    "test_later_native_nav_cannot_be_backdated_with_an_unrelated_request",
+    "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+    "test_same_pool_new_future_values_cannot_change_prefix_fit_or_weights"
+  ],
+  "financial_execution_policy": "SEPARATE_ACCOUNTING_INTENTS_AND_FRESH_REACTIVE_POLICY",
+  "request_binding": "EXPLICIT_CAPTURED_ENDPOINT_REQUEST_RESULT_WITNESS",
+  "rights": "SEPARATELY_AVAILABLE_TRAIN_PREFIX; EXACT_CUTOFF_AND_BOTH_BRIDGE_IDENTITIES",
+  "schema": "quantbt.q12114.causality.v1",
+  "source_corrections": "EXPLICIT_RECONCILED_DEPENDENCY_VINTAGES_NO_SILENT_RESTATEMENT",
+  "status": "PASS_WITHIN_SCOPE"
+}

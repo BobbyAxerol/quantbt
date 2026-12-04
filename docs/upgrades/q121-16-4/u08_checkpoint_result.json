@@ -1,0 +1,61 @@
+{
+  "schema": "quantbt.q121164.u08_checkpoint_result.v1",
+  "status": "PASS_BOUNDED_COLD_CHECKPOINT_CANONICAL_CHAIN",
+  "phase_status": "OPEN_NOT_FULL_GUIDE_PASS",
+  "convention": "requested_checkpoint_projection_v1",
+  "entry_sha256": "4285c5c963df61013ceacca204492c1765edd6b273430808038c7c05ab8198e1",
+  "evidence_root": ".maturin/q121-16-4/attempt-001/u08-checkpoints-01",
+  "tests": {
+    "passed": 221, "failed": 0, "errors": 0, "skipped": 0,
+    "passing_subtests_separate": 34,
+    "historical_failed_first_run": {"passed": 188, "failed": 5},
+    "source_pins": 67,
+    "final_receipt": "commands/tests-03/receipt.json",
+    "junit": "commands/tests-03/junit.xml"
+  },
+  "cold_proof": {
+    "receipt": "commands/saved-02/receipt.json",
+    "readback": "commands/saved-02/readback.json",
+    "successive_readbacks_identical": true,
+    "packets": [
+      {
+        "key": "calendar_spread-adverse-family", "currency": "USDC",
+        "raw_snapshots": 55, "checkpoints": 4, "qualified_intervals": 3,
+        "source_rows": [[0], [26], [50], [53, 54]],
+        "invalid_event_indices": [27], "invalid_selected_indices": [],
+        "nonselected_events": 50, "recorded_terminal_nav": 20096.731681100002,
+        "canonical_total_return_ratio": 0.004836584055000204,
+        "panel_id": "b3d850393562fc94d45f60497af9f4337ceaf054ff30fb10a6182aecc4015e0d"
+      },
+      {
+        "key": "portfolio-adverse-generic", "currency": "USDT",
+        "raw_snapshots": 406, "checkpoints": 4, "qualified_intervals": 3,
+        "source_rows": [[0], [21], [399], [404, 405]],
+        "invalid_event_indices": [], "invalid_selected_indices": [],
+        "nonselected_events": 401, "recorded_terminal_nav": 19565.40392921,
+        "canonical_total_return_ratio": -0.021729803539500048,
+        "panel_id": "67fc7b06c745520692c52f400cfaabd02c32f0641acd5961b305727ec12c3548"
+      }
+    ]
+  },
+  "resources": {
+    "new_commands": 5, "new_command_seconds": 5.834943449939601,
+    "prior_c1_command_seconds": 6.428007778828032,
+    "combined_qualification_seconds": 12.262951228767633,
+    "maximum_child_rss_kib": 55396,
+    "cleanup_receipt": "cleanup-02.json",
+    "failed_cleanup_retained": "cleanup-fail-01.json",
+    "scratch_remaining": false, "host_pids_checked": 165,
+    "historical_phase_files_preserved": 2847, "baseline_source_pins": 2260,
+    "old_economic_intents": 57, "new_economic_intents": 0
+  },
+  "claims_not_made": [
+    "all-event valuation validity", "daily or adequate performance sampling",
+    "genuine corrected-vintage economics", "paired dependence or contribution",
+    "causal ML or WFO", "installed consumer or final artifact qualification",
+    "new native accounting or matching", "closed trade or action metrics",
+    "full phase or guide acceptance"
+  ],
+  "remaining_separate": ["U01-U07 native", "U09 runtime", "full U10", "D01", "D02", "U11"],
+  "next_recommended": "Prepare U04-U07 request manifests and pure gates; native execution requires separate admission."
+}

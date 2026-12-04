@@ -1,0 +1,211 @@
+{
+  "admission": {
+    "approval": "oma-02-05-foundation",
+    "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "free_bytes": 15153664000,
+    "free_inodes": 5645636,
+    "incremental_disk_bytes": 268435456,
+    "input_sha256": {
+      "docs/upgrades/oma/oma-02-closeout.json": "7756d3d00a637b6cf70e4b4936f587b02b5ea49f45965b7929253238679fa11c",
+      "docs/upgrades/oma/oma-03-report.md": "69944417fa17b52f74785f940832de868ca5cca9ebeed1763b8e22960853fd51",
+      "src/quantbt/backends/financial_replay_adapter.py": "1a3f6118de87ff0286beb35f20574a3cae7c0ea4a0f0939f81489d17c916e500",
+      "src/quantbt/core/financial_resource_views.py": "3f0b2e6845bf7cb142ebd95a4d236e17f1c05d0fe0f29480e864582cd8e4ce92",
+      "tests/accounting_q12104/fixtures/debt_fx.json": "e533a91f5ec9e17059d476ccc714f97858bb70f1401f655929842ada466e5b84",
+      "tests/accounting_q12104/fixtures/linear_replay.json": "e83fe0ea0940c9004e8a47709130827a79f34777a66ad4cba790e5d92c7ec80f",
+      "tests/accounting_q12104/fixtures/scoped_capital.json": "0dc456a978612df4b99f7bd89b085889e47c09943298b6491de2bed71fc5d4bb",
+      "tests/accounting_q12104/fixtures/spot_reservations.json": "6d34ff31ffc515775fcbebe055cbfc3d227102e0c1861003581f7e23bd9f85cb",
+      "tests/accounting_q12104/test_native_generated_reconciliation.py": "6bde9f11773677bf620d62a5ca5cfdf14abfbf34b58c7a02de09b15b96919b93",
+      "tests/accounting_q12104/test_native_hardening.py": "1aee4f9c6f6d424fd7b81124491600c022b52abfda7fc678770b754d8f8b9e17",
+      "tests/accounting_q12104/test_oma_resource_snapshot.py": "617e04720e16be030b9a8e33931bce12a6594e86c85244ad16b1814d65eda077",
+      "tests/accounting_q12104/test_public_observation_history.py": "9a457925207b7a5ae2aefbb21bb3627cfc5127b13e377b00e8b7ebb217529564",
+      "tests/carry_q12105/fixtures/debt_sparse.json": "18df60057808cbc6db3e5cf3fccd6a238343e2393530b7e9695ae5b65bfe7897",
+      "tests/carry_q12105/fixtures/funding.json": "9d3ccc1fbc8bbc00845045e2826a99130fd02d69df40dfa0f46c918dc89c90a2",
+      "tests/carry_q12105/fixtures/pending_operations.json": "7c81b5028ab6ca05d72c7b734de02568173912a6be6281de8db65c9d47a147dd",
+      "tests/carry_q12105/fixtures/yield_forms.json": "eaad8cf6cf21c67f2b275b064d91741574378281a445f9c00a8c738c64fac8cc",
+      "tests/carry_q12105/test_native_carry.py": "4d0b3c1c4f1050d86c6283a44eeb44a9950762c12191fcfd1a1021ef50bba7e8",
+      "tests/metrics/test_acc01_ledger_overflow.py": "905a6b0313ee69a62b87c37c849bcac8d1324a918ce1f2e60ef4b031a157086b",
+      "tests/q12116/test_financial_funded_order_history.py": "4a35b0f00aa3f0de7a8b088e63debd8efd6bc23ba2f61433c3e20b10468917ea",
+      "tests/q12116/test_financial_outcome_scope_boundary.py": "b22d09dfe1ce70c0802c08f35b029eb0719270451c05aed1166cf1112adb32e1",
+      "tests/q12116/test_ledger_signed_pnl_native.py": "9acc0ed1fc98e44bc5da09094d332ef5454a6e4875b4d3c095eed27425be673b",
+      "tests/q12116/test_recorded_spot_reduction_group.py": "5f34ce10dc8d969d72704a28331de62b08d1bf28161e542c9517e01b039586af",
+      "tests/test_phase59_linear_accounting_fill_replay.py": "8e45a8b61b66c79318ab09123c23914e05160450021f6ed7a10b78be5d451c4c",
+      "upgrade/implement.md": "2952f4bc6b66405b8b03c1e7b6558a5634e29cf318ff19b7e297d078b0c01b3f"
+    },
+    "limits": "Repo-authored synthetic account fixtures and /112 offline deps/artifacts",
+    "native": {
+      "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+    },
+    "oma_head": "7e72f14f658381994fe69b1a9070836a8e2c7384",
+    "phase_budget_wall_seconds": 14400,
+    "prior_attempt": {
+      "cleanup_sha256": "94abd07e4ab3d4c5572a4e1413c1e1c66a74472e4126670e381676de2efafb6d",
+      "diagnosis": "Inherited tests import same-directory helper by top-level name. Pin helper and expose only its test directory in fresh offline consumer."
+    },
+    "prior_failure": "Position-increasing parent requires explicit risk profile; fixture receives a bounded gross model with same scope and marks.",
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 100663296,
+    "roster_files": [
+      "tests/accounting_q12104/test_oma_resource_snapshot.py",
+      "tests/accounting_q12104/test_public_observation_history.py",
+      "tests/accounting_q12104/test_native_hardening.py",
+      "tests/accounting_q12104/test_native_generated_reconciliation.py",
+      "tests/carry_q12105/test_native_carry.py",
+      "tests/test_phase59_linear_accounting_fill_replay.py",
+      "tests/metrics/test_acc01_ledger_overflow.py",
+      "tests/q12116/test_ledger_signed_pnl_native.py",
+      "tests/q12116/test_financial_funded_order_history.py",
+      "tests/q12116/test_financial_outcome_scope_boundary.py",
+      "tests/q12116/test_recorded_spot_reduction_group.py"
+    ],
+    "rss_bytes": 2147483648,
+    "scope": "OMA-03 retained resource snapshot source slice and scoped existing Q121-04/05 and /112 regressions",
+    "scratch": [
+      "scratch/site",
+      "scratch/tmp",
+      "scratch/pytest",
+      "scratch/cache"
+    ],
+    "siblings": {
+      "Q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+      "RI": "6f18f1aa3656f650e1b3735026f8418baf756161"
+    },
+    "source_lane_wall_seconds": 600,
+    "utc": "2026-11-30T19:23:13.209153+00:00",
+    "worker_count": 1
+  },
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15150993408,
+      "inodes": 5645297
+    },
+    "available_before": {
+      "bytes": 15122378752,
+      "inodes": 5645272
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 176,
+    "observed_free_bytes_delta": 28614656,
+    "observed_free_inodes_delta": 25,
+    "protected_files": 37,
+    "retained_allocated_bytes": 143360,
+    "scope": {
+      "cache": {
+        "allocated_bytes": 98304,
+        "entries": 6
+      },
+      "pytest": {
+        "allocated_bytes": 0,
+        "entries": 0
+      },
+      "site": {
+        "allocated_bytes": 28495872,
+        "entries": 14
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "7e72f14f658381994fe69b1a9070836a8e2c7384",
+      "status": "M src/quantbt/backends/financial_replay_adapter.py\n M upgrade/implement.md\n?? docs/upgrades/oma/oma-03-report.md\n?? src/quantbt/core/financial_resource_views.py\n?? tests/accounting_q12104/test_oma_resource_snapshot.py"
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T19:24:14.657147+00:00"
+  },
+  "lane": "upgrade/local/oma-02-05-goal/oma-03/attempt-1",
+  "new_nodes": [
+    "tests/accounting_q12104/test_oma_resource_snapshot.py::test_cash_hold_and_release_are_nav_neutral_and_scoped_to_the_owner",
+    "tests/accounting_q12104/test_oma_resource_snapshot.py::test_borrow_principal_accrual_and_payment_keep_exact_currency_lineage",
+    "tests/accounting_q12104/test_oma_resource_snapshot.py::test_unavailable_mark_negative_equity_and_absent_history_are_separate"
+  ],
+  "oracles": {
+    "borrow_and_interest": {
+      "interest": [
+        0,
+        5,
+        0
+      ],
+      "nav": [
+        1000,
+        1000,
+        990,
+        990
+      ],
+      "principal": [
+        100,
+        100,
+        100
+      ]
+    },
+    "negative_equity": -200,
+    "reserve": {
+      "available": [
+        20000,
+        15000,
+        15000,
+        20000
+      ],
+      "nav": 20000,
+      "reserved": [
+        0,
+        5000,
+        5000,
+        0
+      ]
+    },
+    "separate_account": {
+      "available": 5000,
+      "id": 51,
+      "locked": 1000,
+      "nav": 6000
+    },
+    "stale_mark_value": null
+  },
+  "retained_sha256": {
+    "admission.json": "3447597cd3e5a5439f0f131c41d0f0d52fd4e5a0aea46072480897e3fa3bc42a",
+    "cleanup.json": "b9bd9f4acc780b63f7c643e84494bcc21d36de1d1d0b58be4d8bd0cba5c45460",
+    "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+    "collect.log": "d6b494338567d0c5f2d0f553ea1d77cf32205ca85f7e6d3f7cd1c5a4a24d0a8a",
+    "collect.time": "083be07876f3b5b4aa93d3ef09604dc45b05a50578070fe6dda3fdf932c88ab9",
+    "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "install.time": "14e660c679881d59463dcbc448b35cf52c9e6f5a0d7745803f187a3e11e6720c",
+    "journal.jsonl": "f9f04e45d0f1f32e66e4a879a69cc8bb7e67ff6f02641fead688d41f98cbe1af",
+    "nodes.json": "517318662cb3d9acc7d39927fe761643bf95667ae76a616c0d174fef101aa6f6",
+    "source.log": "c1f4e596fdf1f40f36102d5bd75abbad2452e5d95fb4ede8a1365b10be89ba56",
+    "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+    "source.time": "c2def910004093dea00f4bb3923b397a1e43a82d6737073059dacb760c16d7cd",
+    "source.xml": "9ae6aa105777e902e22c980c743252480b8a32842752cd22d41c4235c6f847cd"
+  },
+  "schema": "quantbt.oma.resource-snapshot-source.v1",
+  "siblings_at_review": {
+    "Q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "RI": "6f18f1aa3656f650e1b3735026f8418baf756161"
+  },
+  "source_metrics": {
+    "collect": {
+      "exit_code": 0,
+      "rss_bytes": 215789568,
+      "scratch_bytes": 28528640,
+      "wall_seconds": 7.54
+    },
+    "install": {
+      "exit_code": 0,
+      "rss_bytes": 55083008,
+      "scratch_bytes": 28512256,
+      "wall_seconds": 1.67
+    },
+    "source": {
+      "exit_code": 0,
+      "rss_bytes": 321445888,
+      "scratch_bytes": 28610560,
+      "wall_seconds": 19.51
+    }
+  },
+  "status": "PASS_SOURCE_SNAPSHOT_SCOPE_PHASE_OPEN",
+  "tests": 163
+}

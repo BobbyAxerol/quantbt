@@ -1,0 +1,244 @@
+{
+  "schema": "quantbt.convergence.oma-c11-source-input.v1",
+  "status": "PASS_SCOPED_C11_BYTE_QUALIFIED_PARENT_AND_SEPARATE_C3_SOURCE",
+  "checkout": "dce6c12d6b8b17b7c4824cb5c64ec7c0e70cb55a",
+  "fixture_registration": {
+    "path": ".maturin/convergence-acceptance/attempt-125/fixtures/registration.json",
+    "sha256": "39a6f5eed3a7d3dee83177c4440fbd0295a4d8e0da0f3a3ff5de74f7c36bbe9c",
+    "bytes": 5624
+  },
+  "initial": {
+    "evidence": {
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-125/entry.json",
+        "sha256": "286d49272f5f87bc427be0a19e683eeace27f67d71b8ea793af4bfbeed2c542c",
+        "bytes": 8755
+      },
+      "source_witness": {
+        "path": ".maturin/convergence-acceptance/attempt-125/run/source-witness.json",
+        "sha256": "91364da0be5eada11501ba3232ff20a5705dde4d9a9b8d28a4e5729c7f740bca",
+        "bytes": 4045
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-125/run/execution-receipt.json",
+        "sha256": "0e0912084a9a759fc33ad9187344d7b7a85b810a1adb27d643901926ef6e33ad",
+        "bytes": 1858
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-125/run/cleanup-receipt.json",
+        "sha256": "31090f57517badb6108cd5e31df1034fd916c6a7b6cad8d59c8649b07b88a5cd",
+        "bytes": 409
+      },
+      "command": {
+        "path": ".maturin/convergence-acceptance/attempt-125/run/commands/source/receipt.json",
+        "sha256": "e424412f7454f69b5d892218777305bc52f2b6381ac162be17ff756cf47dc542",
+        "bytes": 498
+      }
+    },
+    "status": "FAIL_RETAINED",
+    "cleanup_observed": {
+      "actual_free_bytes_delta": 16384,
+      "actual_free_inodes_delta": 4,
+      "execution_status": "FAIL_RETAINED",
+      "global_retained_bytes": 542654464,
+      "processes_reviewed": 176,
+      "protected_hash_count": 44,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-125/scratch",
+      "retained_bytes": 135168,
+      "status": "PASS_CUSTODY"
+    },
+    "first_divergence": "Harness shadowed the entry digest with the literal-oracle mapping. Both source payloads independently matched after removal of this wrong field."
+  },
+  "successor": {
+    "evidence": {
+      "entry": {
+        "path": ".maturin/convergence-acceptance/attempt-125b/entry.json",
+        "sha256": "f8a8fc15db66d612058244527a704ce57997bf386b86e7c9a27d71abaa769f5c",
+        "bytes": 9186
+      },
+      "source_witness": {
+        "path": ".maturin/convergence-acceptance/attempt-125b/run/source-witness.json",
+        "sha256": "9e3ed7d95b7049cdd4da1d4b5e81ef841d5927d6accaa7b0f223df2f742de2e7",
+        "bytes": 3934
+      },
+      "execution": {
+        "path": ".maturin/convergence-acceptance/attempt-125b/run/execution-receipt.json",
+        "sha256": "89b69a76671b0ff32e3beb5e1d14f073e79cfc02bb10b5acd58411884acb4c9f",
+        "bytes": 1403
+      },
+      "cleanup": {
+        "path": ".maturin/convergence-acceptance/attempt-125b/run/cleanup-receipt.json",
+        "sha256": "cc4821b2adc3893eda7ff37cd0bf82131d18c552d214356c4e8f3b5731772a28",
+        "bytes": 456
+      },
+      "command": {
+        "path": ".maturin/convergence-acceptance/attempt-125b/run/commands/source/receipt.json",
+        "sha256": "4c2a3cdc477e62f3122580064a7139d76e674752080588324c3cc5e97b350b77",
+        "bytes": 497
+      }
+    },
+    "elapsed_seconds": 1.9281244948506355,
+    "cleanup_observed": {
+      "actual_free_bytes_delta": 16384,
+      "actual_free_inodes_delta": 4,
+      "execution_status": "PASS_SCOPED_C11_BYTE_QUALIFIED_PARENT_AND_SEPARATE_C3_SOURCE",
+      "global_retained_bytes": 542728192,
+      "processes_reviewed": 173,
+      "protected_hash_count": 46,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-125b/scratch",
+      "retained_bytes": 65536,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "source_witness": {
+    "account_calls": 0,
+    "entry_sha256": "f8a8fc15db66d612058244527a704ce57997bf386b86e7c9a27d71abaa769f5c",
+    "late": {
+      "economic_ns": 1793510280000000000,
+      "knowledge_and_availability_ns": 1793510280000000005
+    },
+    "legacy_control": {
+      "composite_source": "d805c00722ecccc8216a605bd0fe209a8cec78a2e0ea5375327cdfb14439e0d9",
+      "full_trade_ids": [
+        "trade-0",
+        "trade-1",
+        "trade-2"
+      ],
+      "legacy_wider_parent_refusal": {
+        "code": "PARENT_SIGNAL_SCOPE",
+        "field": "signal_role"
+      },
+      "original_source": "85a40a734ece3567a9a0409102cc90d9c58e9294f768559f9d5bf2a22329fea8",
+      "prefix_ids": [
+        "trade-0",
+        "trade-1"
+      ]
+    },
+    "native_calls": 0,
+    "new_suffixes": {
+      "positive": {
+        "asset_context": [
+          "ETH",
+          "SYNTH_QUOTE",
+          null
+        ],
+        "available_ns": 1793510280000000000,
+        "economic_ns": 1793510280000000000,
+        "known_ns": 1793510280000000000,
+        "price_ticks": 101,
+        "rows_sha256": "2a07863b84f7c13b348864258700235480145d0c8300fa3395888300f4af89b5",
+        "source": "5bf67aab32f40ea71483b90ba9797baca16746ed4bf0acec434a58674ec2674a",
+        "trade_id": "trade-2",
+        "volume_lots": 3
+      },
+      "zero": {
+        "asset_context": [
+          "ETH",
+          "SYNTH_QUOTE",
+          null
+        ],
+        "available_ns": 1793510280000000000,
+        "economic_ns": 1793510280000000000,
+        "known_ns": 1793510280000000000,
+        "price_ticks": 101,
+        "rows_sha256": "4e557cf9151ca8ad1209eb674e14b533bcf64ad82f1d5c7cb414954aad07f925",
+        "source": "1ff43616c48ff0b7038ca89319ca2b65207f0275a80646779e2ee9e76599e1a2",
+        "trade_id": "trade-2",
+        "volume_lots": 0
+      }
+    },
+    "old_prefixes": {
+      "baseline": {
+        "aux_roles": {
+          "conversion": [
+            "READY",
+            "READY"
+          ],
+          "index_price": [
+            "READY",
+            "READY"
+          ],
+          "mark_price": [
+            "UNAVAILABLE",
+            "READY"
+          ],
+          "principal": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fingerprint": "1164a9d36be781b857d6f16bfee6e4a4285e60bd2cb07f7baaab69332eee6b90",
+        "market_ids": [
+          "trade-0",
+          "trade-1"
+        ],
+        "parent_clock": 1793510220000000000,
+        "parent_record": "signal-0",
+        "signal_close": "110",
+        "source_receipt_ns": null
+      },
+      "zero-volume": {
+        "aux_roles": {
+          "conversion": [
+            "READY",
+            "READY"
+          ],
+          "index_price": [
+            "READY",
+            "READY"
+          ],
+          "mark_price": [
+            "UNAVAILABLE",
+            "READY"
+          ],
+          "principal": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fingerprint": "9b2720f3c77abd25e0f0afb468d818fcb55078072ace5faf30f978dcedad7c94",
+        "market_ids": [
+          "trade-0",
+          "trade-1"
+        ],
+        "parent_clock": 1793510220000000000,
+        "parent_record": "signal-0",
+        "signal_close": "110",
+        "source_receipt_ns": null
+      }
+    },
+    "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/src/quantbt/contracts/minute_resolution.py",
+    "refusals": {
+      "late_at_close": {
+        "code": "MINUTE_UNAVAILABLE",
+        "field": "known_at_ns"
+      },
+      "missing": {
+        "code": "MINUTE_COVERAGE_GAP",
+        "field": "parent"
+      },
+      "widened_parent": {
+        "code": "PARENT_SIGNAL_SCOPE",
+        "field": "signal_role"
+      },
+      "wrong_asset": {
+        "code": "MARKET_ASSET_MISMATCH",
+        "field": "layers[ETH/ohlcv/trade_price].quote_asset_id"
+      },
+      "wrong_clock": {
+        "code": "CLOCK_ROLE_MISMATCH",
+        "field": "layers[ETH/ohlcv/trade_price].clock_role"
+      },
+      "wrong_role": {
+        "code": "MINUTE_ROLE_NOT_REQUESTED",
+        "field": "role"
+      }
+    },
+    "status": "PASS_SCOPED_C11_BYTE_QUALIFIED_PARENT_AND_SEPARATE_C3_SOURCE",
+    "strategy_callbacks": 0
+  },
+  "next_gate": "Acknowledgements of endpoint/Q121, RI data and OMA before editing the shared producer, execution plan and checkpoint/feedback contract. Next test exercises the actual public route and native account.",
+  "producer_executed": false,
+  "installed_role_parity_run": false,
+  "hosted_ci_runs": 0
+}

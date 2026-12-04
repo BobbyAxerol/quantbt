@@ -1,0 +1,1213 @@
+{
+  "schema": "quantbt.ri.goal_phase_01_charts.v1",
+  "phase": 1,
+  "completed_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T15:03:48.660421+00:00",
+    "approval": "active owner-approved 10-phase 50-step RI local goal",
+    "ri": "a51fe3fe419b87c2d5cfbbe3414fa9a33f63ad56",
+    "primary_candidate": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/live_v2.rs",
+      " M rust/native_event/src/feedback_financial.rs",
+      " M rust/native_event/src/feedback_financial/stream.rs",
+      " M rust/native_event/src/financial_output.rs",
+      " M rust/native_event/src/financial_replay.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_transport.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/COMMITTED_STREAM_RISK_ADMISSION.md",
+      "?? docs/upgrades/q121-16/COMMITTED_STREAM_RISK_REPORT.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "90eb4e948f44f4b9cea93f365e37b5769b4afc724ad43321fd7e31b95f99f015",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json",
+    "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json",
+    "shared": [
+      "unified plan disjoint committed hunks",
+      "common renderer unchanged",
+      "Q121 pending committed FX and risk transports kept outside this isolated read-side phase"
+    ],
+    "owner": {
+      "RI": "sealed dossier reader and chart projections",
+      "Q121": "existing common renderer, economics and custody"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-002/scratch"
+    ],
+    "scratch_inventory": [
+      "isolated Git object/index scratch and compact integrated export",
+      "build intermediates and temporary sdist extraction",
+      "one fresh installed core target per run",
+      "bounded test and Matplotlib cache folders"
+    ],
+    "expected": {
+      "studies": 0,
+      "independent_reads": 0,
+      "new_financial_runs": 0,
+      "install_targets": 2
+    },
+    "budget": {
+      "peak_bytes": 335544320,
+      "scratch_bytes": 268435456,
+      "retained_bytes": 67108864,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "reserve_bytes": 5368709120,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "bytes": 5773180928,
+      "inodes": 5572623
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json": "8c51233141487929373bd850fa358170b390b459fadb327459cd11fac9ca50ba",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/producer/core-artifacts.json": "13ad38de24ea01d544c8b4278d636ecba0d55429ec3e5ddfa6bdc161f7bc3189",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/producer-v3/core-artifacts.json": "d5d95f27018cdd512c316e4f5cdc7c8d0bf74fff4380471577959cb27e9c49b8",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/final-validation.json": "472f3b3e183da51df4bfb7c7619fc82b72656dbe7119f702f33c60da66177323",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/closure/final-validation.json": "e57d24b8a4ed351a88d2b38a85068df2f8691d2f503688b66bbad82d2b278eba",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/publication-delta.json": "7235026a878f4323d9fad8549904d8eb21ce4205cd5fab825a0c602151d2eace",
+      "docs/upgrades/ri/ri-apf-multi-size.json": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/dossier/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/wheel/cli/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+      "upgrade/private/ri/RI-12/research-package-05/attempt-001/retained-control/wheel/cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/logs/qualify-source.log": "5d6a7e6c308b8e1362dbd6a0ffe99a05f3629dfc74cbb6d5ec15afa6e0fc84cd",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/logs/qualify-source-v2.log": "4bdfccd963ced5c3c186ee451fa095ee9f50825484f2b1ab7c83453c18576c4e",
+      "upgrade/private/ri/RI-11/goal-charts-01/attempt-001/custody.json": "341abf28a0c3e01a1ed4ab24d1de384ce30cbda49716f0a4d8ee08e5a4784dc8"
+    },
+    "source_checkpoint_forecast_bytes": 33554432,
+    "successor_of": "upgrade/private/ri/RI-11/goal-charts-01/attempt-001",
+    "first_attempt_disposition": "missing fixture tree, then incorrect expected single-page filename"
+  },
+  "verification": {
+    "sync": {
+      "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "ri": "a51fe3fe419b87c2d5cfbbe3414fa9a33f63ad56",
+      "candidate_commit": "b58ea3f02eff3ade39676234dd8c492b77c76cef",
+      "candidate_tree": "bd8d9fcb317bbbf142ffad3ae511283e7d851213",
+      "overlay_files": [
+        "src/quantbt/diagnostics/apf/exports.py",
+        "src/quantbt/diagnostics/quick_dossier.py",
+        "src/quantbt/diagnostics/apf/regime_dossier.py",
+        "src/quantbt/diagnostics/apf/research_dossier.py",
+        "src/quantbt/viz/domain_ri_apf.py",
+        "src/quantbt/viz/domain_ri_research.py",
+        "tests/apf_q12114/test_regime_dossier.py",
+        "tests/apf_q12114/test_research_dossier.py"
+      ]
+    },
+    "targets": {
+      "source": {
+        "tests": 65,
+        "wall_seconds": 28.05,
+        "rss_kib": 303448,
+        "proof_sha256": "042e61f0fad1d6628104f0e755b23c86178fe58d72f7b8c81a003948f9e98960",
+        "proof": {
+          "apf": {
+            "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+            "before": {
+              "dossier/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "dossier/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "dossier/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "dossier/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+              "cli/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "cli/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "cli/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "cli/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+            },
+            "chart": {
+              "B": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 3,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "B",
+                "table_id": "7907fb6248654f8cf56fc759de967597df484cd7c1a342320daf0df110ab34da",
+                "vintage": "AS_KNOWN"
+              },
+              "UNKNOWN": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 1,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "UNKNOWN",
+                "table_id": "f8f6d95f03ce8c873f5bf45c628c7dd8570b6f1627fbcdf50e75881b98c66d62",
+                "vintage": "AS_KNOWN"
+              }
+            }
+          },
+          "research": {
+            "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+            "before": {
+              "dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+              "cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae"
+            },
+            "chart": {
+              "metadata": {
+                "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+                "mechanism_id": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+                "table_id": "1848afcf17193005f7aa5d61ae3117efb7a97eb9c07fcf322b431075824aaaa4",
+                "table_ref": "/sections/mechanism/components/REALIZED_EXPOSURE_TIME",
+                "axis_id": "trend_efficiency",
+                "cutoff_ns": "10800000000000"
+              },
+              "labels": [
+                "CHOP_LIKE",
+                "EFFICIENT"
+              ],
+              "values": [
+                1800000000000.0,
+                1800000000000.0
+              ],
+              "coverage": [
+                [
+                  "CHOP_LIKE",
+                  "3600000000000/3600000000000 ns observed; 0 ns unobserved"
+                ],
+                [
+                  "EFFICIENT",
+                  "7200000000000/7200000000000 ns observed; 0 ns unobserved"
+                ]
+              ]
+            }
+          },
+          "figures": {
+            "APF-B.png": {
+              "bytes": 101605,
+              "sha256": "affb8ae219943857dd6736c1eda52c593600343b146b84ba06c7467f595d4b9c"
+            },
+            "APF-UNKNOWN.png": {
+              "bytes": 109849,
+              "sha256": "e858d6c85b5c28a0f915962f8a5234322f4005edae1cf7e0b4ccbac0bf92d30a"
+            },
+            "Research.page-001.png": {
+              "bytes": 82327,
+              "sha256": "9a09ed0523ae6e3b596d131774ffe6e06453db56267506c2601d2a7555ebf354"
+            },
+            "Research.page-002.png": {
+              "bytes": 79297,
+              "sha256": "96edcb6012da9eb5222c5dd02af57005ae976838ecc7e2fe57b2f233b2718a0a"
+            }
+          },
+          "financial_replays": 0,
+          "fits": 0,
+          "optimizer_calls": 0,
+          "normalizations_during_render": 0
+        }
+      },
+      "wheel": {
+        "tests": 65,
+        "wall_seconds": 25.58,
+        "rss_kib": 303896,
+        "proof_sha256": "042e61f0fad1d6628104f0e755b23c86178fe58d72f7b8c81a003948f9e98960",
+        "proof": {
+          "apf": {
+            "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+            "before": {
+              "dossier/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "dossier/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "dossier/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "dossier/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+              "cli/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "cli/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "cli/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "cli/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+            },
+            "chart": {
+              "B": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 3,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "B",
+                "table_id": "7907fb6248654f8cf56fc759de967597df484cd7c1a342320daf0df110ab34da",
+                "vintage": "AS_KNOWN"
+              },
+              "UNKNOWN": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 1,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "UNKNOWN",
+                "table_id": "f8f6d95f03ce8c873f5bf45c628c7dd8570b6f1627fbcdf50e75881b98c66d62",
+                "vintage": "AS_KNOWN"
+              }
+            }
+          },
+          "research": {
+            "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+            "before": {
+              "dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+              "cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae"
+            },
+            "chart": {
+              "metadata": {
+                "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+                "mechanism_id": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+                "table_id": "1848afcf17193005f7aa5d61ae3117efb7a97eb9c07fcf322b431075824aaaa4",
+                "table_ref": "/sections/mechanism/components/REALIZED_EXPOSURE_TIME",
+                "axis_id": "trend_efficiency",
+                "cutoff_ns": "10800000000000"
+              },
+              "labels": [
+                "CHOP_LIKE",
+                "EFFICIENT"
+              ],
+              "values": [
+                1800000000000.0,
+                1800000000000.0
+              ],
+              "coverage": [
+                [
+                  "CHOP_LIKE",
+                  "3600000000000/3600000000000 ns observed; 0 ns unobserved"
+                ],
+                [
+                  "EFFICIENT",
+                  "7200000000000/7200000000000 ns observed; 0 ns unobserved"
+                ]
+              ]
+            }
+          },
+          "figures": {
+            "APF-B.png": {
+              "bytes": 101605,
+              "sha256": "affb8ae219943857dd6736c1eda52c593600343b146b84ba06c7467f595d4b9c"
+            },
+            "APF-UNKNOWN.png": {
+              "bytes": 109849,
+              "sha256": "e858d6c85b5c28a0f915962f8a5234322f4005edae1cf7e0b4ccbac0bf92d30a"
+            },
+            "Research.page-001.png": {
+              "bytes": 82327,
+              "sha256": "9a09ed0523ae6e3b596d131774ffe6e06453db56267506c2601d2a7555ebf354"
+            },
+            "Research.page-002.png": {
+              "bytes": 79297,
+              "sha256": "96edcb6012da9eb5222c5dd02af57005ae976838ecc7e2fe57b2f233b2718a0a"
+            }
+          },
+          "financial_replays": 0,
+          "fits": 0,
+          "optimizer_calls": 0,
+          "normalizations_during_render": 0
+        }
+      },
+      "sdist-wheel": {
+        "tests": 65,
+        "wall_seconds": 26.73,
+        "rss_kib": 296084,
+        "proof_sha256": "042e61f0fad1d6628104f0e755b23c86178fe58d72f7b8c81a003948f9e98960",
+        "proof": {
+          "apf": {
+            "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+            "before": {
+              "dossier/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "dossier/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "dossier/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "dossier/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+              "cli/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+              "cli/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+              "cli/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+              "cli/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+            },
+            "chart": {
+              "B": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.39165441386443584
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    }
+                  ],
+                  [
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": -0.9801283442358261
+                    },
+                    {
+                      "n": 3,
+                      "reason": null,
+                      "status": "VALID",
+                      "unit": "ratio",
+                      "value": 0.5663891206576893
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 3,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "B",
+                "table_id": "7907fb6248654f8cf56fc759de967597df484cd7c1a342320daf0df110ab34da",
+                "vintage": "AS_KNOWN"
+              },
+              "UNKNOWN": {
+                "axis": "example-axis",
+                "cells": [
+                  [
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    }
+                  ],
+                  [
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": 1,
+                      "reason": "BELOW_MIN_PAIR",
+                      "status": "INSUFFICIENT",
+                      "unit": "ratio",
+                      "value": null
+                    },
+                    {
+                      "n": null,
+                      "reason": null,
+                      "status": "SELF_NOT_RETAINED",
+                      "value": null
+                    }
+                  ]
+                ],
+                "comparison_id": "2dadc8025b096258286678a3a57c22fd4205e45b55d9701920c6fa75e084b8be",
+                "dossier_id": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+                "evaluation": [
+                  0,
+                  691200000000000
+                ],
+                "log_excluded": 0,
+                "log_observations": 1,
+                "role_scope": [
+                  "IS"
+                ],
+                "runs": [
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  },
+                  {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                ],
+                "stage_scope": [
+                  "research"
+                ],
+                "state": "UNKNOWN",
+                "table_id": "f8f6d95f03ce8c873f5bf45c628c7dd8570b6f1627fbcdf50e75881b98c66d62",
+                "vintage": "AS_KNOWN"
+              }
+            }
+          },
+          "research": {
+            "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+            "before": {
+              "dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+              "cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+              "cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+              "cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+              "cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae"
+            },
+            "chart": {
+              "metadata": {
+                "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+                "mechanism_id": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+                "table_id": "1848afcf17193005f7aa5d61ae3117efb7a97eb9c07fcf322b431075824aaaa4",
+                "table_ref": "/sections/mechanism/components/REALIZED_EXPOSURE_TIME",
+                "axis_id": "trend_efficiency",
+                "cutoff_ns": "10800000000000"
+              },
+              "labels": [
+                "CHOP_LIKE",
+                "EFFICIENT"
+              ],
+              "values": [
+                1800000000000.0,
+                1800000000000.0
+              ],
+              "coverage": [
+                [
+                  "CHOP_LIKE",
+                  "3600000000000/3600000000000 ns observed; 0 ns unobserved"
+                ],
+                [
+                  "EFFICIENT",
+                  "7200000000000/7200000000000 ns observed; 0 ns unobserved"
+                ]
+              ]
+            }
+          },
+          "figures": {
+            "APF-B.png": {
+              "bytes": 101605,
+              "sha256": "affb8ae219943857dd6736c1eda52c593600343b146b84ba06c7467f595d4b9c"
+            },
+            "APF-UNKNOWN.png": {
+              "bytes": 109849,
+              "sha256": "e858d6c85b5c28a0f915962f8a5234322f4005edae1cf7e0b4ccbac0bf92d30a"
+            },
+            "Research.page-001.png": {
+              "bytes": 82327,
+              "sha256": "9a09ed0523ae6e3b596d131774ffe6e06453db56267506c2601d2a7555ebf354"
+            },
+            "Research.page-002.png": {
+              "bytes": 79297,
+              "sha256": "96edcb6012da9eb5222c5dd02af57005ae976838ecc7e2fe57b2f233b2718a0a"
+            }
+          },
+          "financial_replays": 0,
+          "fits": 0,
+          "optimizer_calls": 0,
+          "normalizations_during_render": 0
+        }
+      }
+    },
+    "package_members": 789,
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/goal-charts-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "80038b04322ddde194992f56344cd385ce67def9dcbe0acd742b86e67373ba0f",
+        "bytes": 2434292
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/goal-charts-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "764689e798ffa7a5459693d5c9ea792de5207415bc40f18e4211e770b241fd31",
+        "bytes": 2051074
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/goal-charts-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "80038b04322ddde194992f56344cd385ce67def9dcbe0acd742b86e67373ba0f",
+        "bytes": 2434292
+      }
+    },
+    "q121": {
+      "primary": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "terminal_sha256": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "missing": 15988,
+      "changed": 3
+    },
+    "dispositions": {
+      "local_phase": "COMPLETE",
+      "broader_chart_catalogue": "OPEN",
+      "real_alpha": "OPEN",
+      "current_phase_decision_needed": false,
+      "next_phase_already_approved": true
+    },
+    "logs": [
+      {
+        "event": "END",
+        "key": "sync",
+        "utc": "2026-11-28T15:04:12.196041+00:00",
+        "exit_code": 0,
+        "sha256": "2c63a94ddf01be08e0c8f5afe1d84e6c4e8d9749ff573faad0bca6fc9a103c69"
+      },
+      {
+        "event": "END",
+        "key": "overlay",
+        "utc": "2026-11-28T15:04:12.535766+00:00",
+        "exit_code": 0,
+        "sha256": "005c142f10847bc6ea40dcc0d4974b7b79cdf921bbaf569a43467d138d7e649c"
+      },
+      {
+        "event": "END",
+        "key": "pack",
+        "utc": "2026-11-28T15:04:13.176078+00:00",
+        "exit_code": 0,
+        "sha256": "ae6b2d257641303334f4f1f7aec2d74ff580428548b1a387737c9e638a637fdd"
+      },
+      {
+        "event": "END",
+        "key": "build",
+        "utc": "2026-11-28T15:04:20.410659+00:00",
+        "exit_code": 0,
+        "sha256": "899cd48ef27cb22a0fb8466cde063486a571e3e1d11213277d5b34d454d1c91e"
+      },
+      {
+        "event": "END",
+        "key": "qualify-source",
+        "utc": "2026-11-28T15:04:48.524227+00:00",
+        "exit_code": 0,
+        "sha256": "76556c2e1f6b792f2670e986f109744339c2947ea93d8909ddfd278ab4eaa93c"
+      },
+      {
+        "event": "END",
+        "key": "cold-source",
+        "utc": "2026-11-28T15:05:02.373339+00:00",
+        "exit_code": 0,
+        "sha256": "d22a1a86b4f61a4760a92b2dca2163760453d4a429baec0dee6d152239ed1134"
+      },
+      {
+        "event": "END",
+        "key": "install-wheel",
+        "utc": "2026-11-28T15:05:02.875811+00:00",
+        "exit_code": 0,
+        "sha256": "e00e80c9c122646097ffd9c807a600701d6900f0c1d14ac5e78e5394cafc5444"
+      },
+      {
+        "event": "END",
+        "key": "qualify-wheel",
+        "utc": "2026-11-28T15:05:28.642966+00:00",
+        "exit_code": 0,
+        "sha256": "7185c8757328efc67e83140c8bee7ab741481d03dab6a8c48559fe3216fd044f"
+      },
+      {
+        "event": "END",
+        "key": "cold-wheel",
+        "utc": "2026-11-28T15:05:41.983167+00:00",
+        "exit_code": 0,
+        "sha256": "a5d370f09bfc3a5f7c51cf9a5bf9666d973bec04acc67456c4cd367e29c60a87"
+      },
+      {
+        "event": "END",
+        "key": "install-sdist-wheel",
+        "utc": "2026-11-28T15:05:42.377501+00:00",
+        "exit_code": 0,
+        "sha256": "61f245a41b0250cd1ae92b7c1397ad41173d74550523a519b56e5e43a923eb9b"
+      },
+      {
+        "event": "END",
+        "key": "qualify-sdist-wheel",
+        "utc": "2026-11-28T15:06:09.284182+00:00",
+        "exit_code": 0,
+        "sha256": "7358a229707cda503a4fc8f0bc2661b1af23f5e411d97fdc0e5ed67b2068dc48"
+      },
+      {
+        "event": "END",
+        "key": "cold-sdist-wheel",
+        "utc": "2026-11-28T15:06:22.871102+00:00",
+        "exit_code": 0,
+        "sha256": "abd0e37b6103247a345845b4cdabb55dc181fbc03cec471d247eae034e1fd2e9"
+      }
+    ]
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T15:06:39.584268+00:00",
+    "before": {
+      "bytes": 5642678272,
+      "inodes": 5563284
+    },
+    "after": {
+      "bytes": 5760966656,
+      "inodes": 5572583
+    },
+    "observed_free_bytes": 118288384,
+    "allocated_scratch_bytes": 118284288,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 119,
+    "reviewed_process_entries": 176,
+    "retained_bytes": 10338338
+  },
+  "custody_sha256": "6e466e1a72284da493ca4162f455b7a3bd7fafa0f515ff85839aab475ecdcb32",
+  "candidate_pack": {
+    "sha256": "9c21c80c140541ee4c86115a8575f21d4f8038dc2d7e1186835477f04185376d",
+    "bytes": 1401556,
+    "candidate_commit": "b58ea3f02eff3ade39676234dd8c492b77c76cef",
+    "candidate_tree": "bd8d9fcb317bbbf142ffad3ae511283e7d851213",
+    "exact_parents": [
+      "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "a51fe3fe419b87c2d5cfbbe3414fa9a33f63ad56"
+    ]
+  },
+  "previous_attempt": {
+    "dispositions": [
+      "fixture tree missing",
+      "pagination assertion required all pages"
+    ],
+    "cleanup_sha256": "341abf28a0c3e01a1ed4ab24d1de384ce30cbda49716f0a4d8ee08e5a4784dc8",
+    "remaining_scratch_bytes": 0
+  },
+  "actions": {
+    "current_approval_required": false,
+    "next_phase_approved": true
+  }
+}

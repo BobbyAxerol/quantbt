@@ -1,0 +1,17 @@
+{
+  "case_nodes": [
+    "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+    "test_borrow_requires_collateral_as_well_as_source_quota",
+    "test_clone_splits_do_not_create_regularized_covariance_or_budget_benefit",
+    "test_later_native_nav_cannot_be_backdated_with_an_unrelated_request",
+    "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+    "test_same_pool_new_future_values_cannot_change_prefix_fit_or_weights"
+  ],
+  "classification": "GENERIC_MODELED_PUBLIC_NOT_OBSERVED_VENUE",
+  "native_artifact_sha256": "a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024",
+  "receipt": {
+    "path": ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json",
+    "sha256": "8eb0721e5bdc5988ce2bd76d421a10642c51413ae74cf036a1e37c7e0557c739"
+  },
+  "schema": "quantbt.q12114.execution_cases.v1"
+}

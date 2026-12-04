@@ -1,0 +1,22 @@
+{
+  "schema": "quantbt.synthetic_arithmetic_expectations.v1",
+  "pack_id": "ADP-CORE",
+  "status": "SYNTHETIC_CONSUMER_SUBSET_NOT_FULL_CHAIN_CERTIFICATION",
+  "market_column_instrument_ids": ["inst-z", "inst-a"],
+  "opening_state_mode": "START_FLAT_BY_DESIGN",
+  "arithmetic_only": {
+    "fill_base_qty": "2",
+    "fill_price_quote_per_base": "10",
+    "gross_quote_qty": "20",
+    "fee_rate_per_fill_notional_decimal": "0.001",
+    "fee_quote_qty": "0.020",
+    "quote_outflow_qty": "20.020",
+    "fx_report_per_quote": "1.25",
+    "report_outflow_qty": "25.0250",
+    "debt_base_qty": "3",
+    "pending_claim_base_qty": "0.5",
+    "explicit_borrow_capacity_base_qty": "0"
+  },
+  "opaque_profile_handles": ["fee-v1", "lifecycle-v1", "risk-v1", "borrow-v1"],
+  "limits": ["No venue data", "No account postings or matching", "No profile registry certification", "No restored state or queue-priority claim"]
+}

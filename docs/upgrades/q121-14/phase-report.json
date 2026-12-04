@@ -1,0 +1,36 @@
+{
+  "evidence_axes": {
+    "contract_conformance": "PASS_WITHIN_DECLARED_PUBLIC_SYNTHETIC_SCOPE",
+    "empirical_calibration": "EIGHT_SEED_BOUNDED_NULL_CONTROLS_NOT_UNIVERSAL_ERROR_RATE_OR_MARKET_CALIBRATION",
+    "execution": "ACTUAL_GENERIC_NATIVE_PILOTS_NOT_VENUE_PARITY",
+    "installed_release": "Q12116_NOT_RUN_NOT_AUTHORIZED",
+    "observed_data_integration": "NOT_RUN_NO_OBSERVED_ARCHIVE_ADMITTED"
+  },
+  "known_scope_limits": [
+    "No universal solver/allocator or continuous MI claim.",
+    "No venue observed-record transport or full policy parity from accounting facts.",
+    "Initial-unit projection rejects dynamic definition events; explicit revised producer evidence required.",
+    "31 historical MET source locks remain non-PASS pending final-release source reconciliation."
+  ],
+  "phase_id": "Q121-14",
+  "release": "NOT_AUTHORIZED",
+  "source": "76978615bac1d6051a0d88fa6c69a4aab89bd3a05551172cbfac2252142826bf",
+  "source_authority": "RAW_RUST_ACCOUNT_CORE_ENDPOINT_WFO_METRICS_UNCHANGED_FROM_9800FEA",
+  "status": "LOCAL_SCOPED_PASS",
+  "tests": {
+    "failures": 0,
+    "functional_passed": 1192,
+    "historical_met_source_lock_nonpass": 31,
+    "native_resource_regressions_passed": 37,
+    "q12114_passed": 69,
+    "skips": 0
+  },
+  "work_packages": {
+    "W01": "LOCAL_SCOPED_QUALIFIED",
+    "W02": "LOCAL_SCOPED_QUALIFIED",
+    "W03": "LOCAL_SCOPED_QUALIFIED",
+    "W04": "LOCAL_SCOPED_QUALIFIED",
+    "W05": "LOCAL_SCOPED_QUALIFIED",
+    "W06": "LOCAL_SCOPED_QUALIFIED"
+  }
+}

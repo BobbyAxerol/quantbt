@@ -1,0 +1,57 @@
+{
+  "attempt": "A184",
+  "status": "SOURCE_PASS_WITH_A090",
+  "entry_commit": "8f3cdbe6357263ae5113c63823a4951fd560134a",
+  "entry_tree": "703681bc4aec5b21cee28f8f283885870dce2327",
+  "source_overlay_sha256": {
+    "src/quantbt/contracts/bar1m.py": "33577148449cf5ea07a3dfbb88d843bb5ec8aadc77587d21d9f8c41e1e5e3376",
+    "src/quantbt/planning/bar1m.py": "eaf05763e9000c099011b8472b0fbb7383ea1a6f1a51104804353c40ae9cc9f8",
+    "tests/q12116/test_oma_bar1m_multi_close.py": "236964c4e45a3cb9e936695537bc86a63e236dc46cf2f7452fa4f7a73d676e44"
+  },
+  "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "raw_root": ".maturin/convergence-acceptance/attempt-184",
+  "sha256": {
+    "entry.json": "1702db83cfe98b5c61217766bb3c29e55c86cf163f79f08b597ea88800d72e77",
+    "source_runner.py": "0b3601f552400ed9b065a57d1853fb364d1bb2130b55fcf5f39c0fc81379599d",
+    "pytest.xml": "2d803e8dc2aaa883da124033490693188acd61d5cef7bc6b1ad37c78e10097fb",
+    "pytest.log": "ecdf3de5b2f6141d16e9dc51f32ba029e796175889186e53ce8c98e160a99e1b",
+    "pytest.time": "7ed9d883bace87edd982a4a51f492e9e36c9f4a83ef3c3833dd6b483641192be",
+    "install.log": "d83aa9089191669f41dc672c46eebe8078ccc58bee412a8f5d1b03787bc3a1c2",
+    "cleanup.json": "3476b533b1bdfff118596dcee45e5e8454da73725256f8262d26ecf12697c995"
+  },
+  "execution": {
+    "workers": 1,
+    "elapsed_limit_seconds": 180,
+    "peak_rss_limit_bytes": 805306368,
+    "scratch_limit_bytes": 67108864,
+    "evidence_limit_bytes": 1048576,
+    "reserve_bytes": 5368709120,
+    "reserve_inodes": 10000,
+    "pytest_wall_seconds": 15.49,
+    "peak_rss_kib": 205968,
+    "passed": 292,
+    "new_cases": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verified": [
+    "Two modeled consecutive trade closes for one spot instrument, both feedback policies",
+    "Two competing GTC orders share caps 3 and 4 with fills 3/1/3 and one lot reserved",
+    "Warm and packet restoration before the first receipt, with unchanged prefix and exact suffix",
+    "Future close mutation changes only the published suffix; stable parent information digest",
+    "Six pre-native refusals and preservation of the default single-close request/provenance"
+  ],
+  "prelaunch": "The first shell invocation used a missing relative interpreter and exited before creating the lane. The runtime invocation used the repository interpreter.",
+  "cleanup": {
+    "reviewed_processes": 176,
+    "retained_pins_rehashed": 11,
+    "removed_observed_free_bytes": 32206848,
+    "removed_observed_free_inodes": 21
+  },
+  "remaining": [
+    "Both installed core roles and detached C1.2 restore",
+    "Full BAR1M path, ambiguity, risk and remaining profile gates",
+    "Hosted CI on a separately approved exact candidate"
+  ]
+}

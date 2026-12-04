@@ -31,6 +31,8 @@ PYTHONPATH=/root/bobby/pool_alpha python3 quantbt/examples/single_order_event.py
 | `shared_presearch_researcher.py` | Same additive diagnostics API | Typed attempt/account evidence, participation/attribution, recipe cards and private/public exports; synthetic, no strategy execution |
 | `shared_decision_reporting.py` | `quantbt.diagnostics.ResearchDecisionReport` | Fold masks, R/Q, decision trace and permitted exports from synthetic original records; no optimizer, account replay or model fit |
 | `completed_research_reporting.py` | `endpoint.research_report(...)` / `ResearchDecisionReport.from_result(...)` | Same cold reader on synthetic completed metadata; public output and explicit permissions, no engine or account |
+| `apf_consumers.py` | `QuantBTDiagnostics.prepare_returns(...)` | Notebook bundles and folder-backed application handler through the same canonical service; [inputs, disclosure and qualification](../docs/diagnostics/APF_CONSUMERS.md), no server or account |
+| `regime_intelligence_quick.py` | `QuantBTDiagnostics.quick_dossier(...)` | Synthetic completed account, causal tape, Python and CLI dossier export; [Quick usage](../docs/diagnostics/RI_QUICK_DOSSIER.md) |
 | `optimization_exact_continuation.py` | additive owned sampler session | Four-recipe safe JSON checkpoint and exact fresh-process continuation; toy objective, no automatic WFO resume |
 | `nautilus_validation.py` | `QuantBTEndpoint.nautilus_validation(...)` | Signal validation through NautilusTrader |
 | `nautilus_explicit_orders.py` | `BacktestEngineV2(backend="nautilus", orders=...)` | Explicit order replay and native-vs-Nautilus parity |

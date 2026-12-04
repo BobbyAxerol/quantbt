@@ -1,0 +1,470 @@
+{
+  "artifacts": {
+    "path": "docs/upgrades/q121-16/installed_artifact_receipts.json",
+    "sha256": "4c104521a9b62bcf234d0fdd5540b75b2d181c1b25d55dc09b5ab5c272e24e6f"
+  },
+  "consumers": {
+    "sdist": {
+      "environment": {
+        "backend": "Agg",
+        "executable": "/root/bobby/pool_alpha/.venv/bin/python",
+        "font": {
+          "path": "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+          "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+        },
+        "matplotlib": "3.10.9",
+        "platform": "Linux-5.15.0-46-generic-x86_64-with-glibc2.35",
+        "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+        "sys_path": [
+          "/tmp/quantbt-q12116-attempt-001/consumer-sdist-final/site",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages"
+        ],
+        "threads": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-probe-final/receipt.json",
+        "sha256": "fda31b1bbad763446822ba64d3a99c05af21c3dff672fe05ff05dcda05f76c22"
+      },
+      "limitations": [
+        "Synthetic fixtures only; no observed-market, calibration, profitability or release certificate.",
+        "Parent separately qualifies exact wheel/sdist origins and artifact members.",
+        "Local interpreter/platform only; no remote matrix or human visual review.",
+        "Rendering/export timings are overhead observations, not a speedup or performance gate.",
+        "Work and failed outputs are retained; parent owns guarded execution and cleanup."
+      ],
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-proof-final.json",
+        "sha256": "71ed67ec251daeb6f7b1a8dbd3e960f1ff974a35a0e7c17b3113603af43bc192"
+      },
+      "resources": {
+        "files": 171,
+        "peak_rss_bytes": 685240320,
+        "retained_bytes": 10672052,
+        "retained_limit_bytes": 67108864,
+        "timing_scope": "single descriptive execution; render_export_ns includes real result API exports, not parity inspection",
+        "wall_ns": 116587926493
+      },
+      "sections": [
+        "account",
+        "apf",
+        "financial",
+        "mode5"
+      ]
+    },
+    "wheel": {
+      "environment": {
+        "backend": "Agg",
+        "executable": "/root/bobby/pool_alpha/.venv/bin/python",
+        "font": {
+          "path": "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+          "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+        },
+        "matplotlib": "3.10.9",
+        "platform": "Linux-5.15.0-46-generic-x86_64-with-glibc2.35",
+        "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+        "sys_path": [
+          "/tmp/quantbt-q12116-attempt-001/consumer-wheel-final/site",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages"
+        ],
+        "threads": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-probe-final/receipt.json",
+        "sha256": "3aaa9549648999af3a2c125f091f161b17946cd110dd9161316eae8d09a51d7e"
+      },
+      "limitations": [
+        "Synthetic fixtures only; no observed-market, calibration, profitability or release certificate.",
+        "Parent separately qualifies exact wheel/sdist origins and artifact members.",
+        "Local interpreter/platform only; no remote matrix or human visual review.",
+        "Rendering/export timings are overhead observations, not a speedup or performance gate.",
+        "Work and failed outputs are retained; parent owns guarded execution and cleanup."
+      ],
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-proof-final.json",
+        "sha256": "c50bbdb4859217afdc693ff699a29483b7d1c0eef0bbcd76e1ca49a29a6b0c0b"
+      },
+      "resources": {
+        "files": 171,
+        "peak_rss_bytes": 660856832,
+        "retained_bytes": 10672046,
+        "retained_limit_bytes": 67108864,
+        "timing_scope": "single descriptive execution; render_export_ns includes real result API exports, not parity inspection",
+        "wall_ns": 112537198171
+      },
+      "sections": [
+        "account",
+        "apf",
+        "financial",
+        "mode5"
+      ]
+    }
+  },
+  "earlier_representative_png_review": [
+    "financed_carry-light.page-001.png",
+    "apf-dark.png"
+  ],
+  "financial_replay_by_plotting": false,
+  "manually_reviewed_final_pngs": [
+    "account-dark.png",
+    "mode5-report-light.page-001.png"
+  ],
+  "new_private_alpha_runs": 0,
+  "notebook_scope": "Notebook-service display/export, not standalone private notebook execution",
+  "optimizer_study_reruns": 0,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12116.documentation_examples.v1",
+  "status": "PASS_BOUNDED_INSTALLED_PUBLIC_EXAMPLES",
+  "supplemental_families": {
+    "sdist": {
+      "families": [
+        {
+          "actual_fills": 4,
+          "expected_nav": 991.8,
+          "facade_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5",
+          "family": "basis",
+          "nav": 991.8,
+          "same_request_generic_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 992.0,
+          "facade_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c",
+          "family": "funding",
+          "nav": 992.0,
+          "same_request_generic_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 988.0,
+          "facade_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66",
+          "family": "spot_perp_cash_carry",
+          "nav": 988.0,
+          "same_request_generic_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 1007.0,
+          "facade_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce",
+          "family": "calendar_spread",
+          "nav": 1007.0,
+          "same_request_generic_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 149.2,
+          "facade_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7",
+          "family": "index_basket",
+          "nav": 149.2,
+          "same_request_generic_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7"
+        },
+        {
+          "actual_fills": 5,
+          "expected_nav": 1045.846,
+          "facade_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2",
+          "family": "receipt_debt_hedge",
+          "nav": 1045.846,
+          "same_request_generic_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 999.8,
+          "facade_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4",
+          "family": "european_options_hedge",
+          "nav": 999.8,
+          "same_request_generic_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4"
+        },
+        {
+          "actual_fills": 3,
+          "expected_nav": 97.0299,
+          "facade_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec",
+          "family": "triangular",
+          "nav": 97.0299,
+          "same_request_generic_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 1199.96,
+          "facade_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a",
+          "family": "cross_exchange",
+          "nav": 1199.96,
+          "same_request_generic_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a"
+        },
+        {
+          "decisions": [
+            [
+              6,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              12,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              20,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              35,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ]
+          ],
+          "expected_nav": 997,
+          "family": "stat_arb_pair",
+          "financial_sha256": "93cca6a06fe57a3e2ea64242b9bfa0ded04f4e1e6b5f4e26f8b073fe1ca84a69",
+          "nav": 997.0,
+          "position_lots": [
+            3,
+            -6
+          ]
+        }
+      ],
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-families/receipt.json",
+        "sha256": "db808f7d501b2ab1f3a9b67a6ebb6bec7c1880614e091105f98679461c722964"
+      },
+      "module_origins_checked": 218,
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-families.json",
+        "sha256": "5fc5d2ca0a0813470ac24bfaa56ec0fc3ae6d924198a807f17c9594fababd21b"
+      }
+    },
+    "wheel": {
+      "families": [
+        {
+          "actual_fills": 4,
+          "expected_nav": 991.8,
+          "facade_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5",
+          "family": "basis",
+          "nav": 991.8,
+          "same_request_generic_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 992.0,
+          "facade_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c",
+          "family": "funding",
+          "nav": 992.0,
+          "same_request_generic_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 988.0,
+          "facade_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66",
+          "family": "spot_perp_cash_carry",
+          "nav": 988.0,
+          "same_request_generic_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 1007.0,
+          "facade_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce",
+          "family": "calendar_spread",
+          "nav": 1007.0,
+          "same_request_generic_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 149.2,
+          "facade_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7",
+          "family": "index_basket",
+          "nav": 149.2,
+          "same_request_generic_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7"
+        },
+        {
+          "actual_fills": 5,
+          "expected_nav": 1045.846,
+          "facade_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2",
+          "family": "receipt_debt_hedge",
+          "nav": 1045.846,
+          "same_request_generic_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 999.8,
+          "facade_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4",
+          "family": "european_options_hedge",
+          "nav": 999.8,
+          "same_request_generic_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4"
+        },
+        {
+          "actual_fills": 3,
+          "expected_nav": 97.0299,
+          "facade_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec",
+          "family": "triangular",
+          "nav": 97.0299,
+          "same_request_generic_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 1199.96,
+          "facade_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a",
+          "family": "cross_exchange",
+          "nav": 1199.96,
+          "same_request_generic_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a"
+        },
+        {
+          "decisions": [
+            [
+              6,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              12,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              20,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              35,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ]
+          ],
+          "expected_nav": 997,
+          "family": "stat_arb_pair",
+          "financial_sha256": "93cca6a06fe57a3e2ea64242b9bfa0ded04f4e1e6b5f4e26f8b073fe1ca84a69",
+          "nav": 997.0,
+          "position_lots": [
+            3,
+            -6
+          ]
+        }
+      ],
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-families/receipt.json",
+        "sha256": "2543208a0144a0793e7b3163c236592eeb3c0d489de01328dd2e3ea9aa34f3ab"
+      },
+      "module_origins_checked": 218,
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-families.json",
+        "sha256": "3933b6981eb2b950de8be5b4840a90457d1fde9330de8a13641b18b5357990c6"
+      }
+    }
+  },
+  "visual_scope": "Both themes PNG/SVG/PDF; canonical artist/table values and nonblank images; representative human review only"
+}

@@ -228,7 +228,10 @@ def test_release_manifest_binds_product_contract_and_supply_chain_evidence(tmp_p
     assert manifest["supply_chain_evidence"]["unsafe_code_policy"] == "forbid"
     assert manifest["supply_chain_evidence"]["build_provenance"]["native_profile"] == "release"
     assert manifest["sbom_evidence"] == {
-        "path": str(sbom.resolve()),
+        "path": (
+            str(sbom.resolve().relative_to(ROOT))
+            if sbom.resolve().is_relative_to(ROOT) else str(sbom.resolve())
+        ),
         "sha256": hashlib.sha256(sbom.read_bytes()).hexdigest(),
         "bom_format": "CycloneDX",
         "spec_version": "1.5",

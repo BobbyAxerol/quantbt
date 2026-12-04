@@ -605,8 +605,10 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
     Returns an ordered dict of all key metrics.
     Suitable for programmatic use; viz/tearsheet renders it.
     """
+    from .reporting.completed_outcomes import completed_outcome_metrics
+
     positions = result.positions[[f"Position_{sym}" for sym in result.symbols]].to_numpy(dtype=np.float64)
-    return compute_performance_metrics(
+    report = compute_performance_metrics(
         timestamps=result.equity.index,
         equity=result.equity.to_numpy(dtype=np.float64),
         returns=result.returns.to_numpy(dtype=np.float64),
@@ -616,3 +618,14 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
         liquidated=bool(result.liquidated),
         trading_days=trading_days,
     )
+    report["closed_outcomes_v1"] = completed_outcome_metrics(result)
+    from ..core.ohlcv_sequence_notice import assumptions_from_result
+    assumptions = assumptions_from_result(result)
+    if assumptions is not None:
+        report["ohlcv_execution_assumptions_v1"] = assumptions
+    from collections.abc import Mapping
+    metadata=getattr(result,'metadata',None)
+    protection=metadata.get('conditional_protection_assumptions_v1') if isinstance(metadata,Mapping) else None
+    if isinstance(protection,Mapping) and protection.get('schema')=='quantbt.static-dca.protection-assumptions.v1':
+        report['conditional_protection_assumptions_v1']=dict(protection)
+    return report

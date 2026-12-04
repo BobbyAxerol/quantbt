@@ -1,0 +1,892 @@
+{
+  "all_five_audit_money_oracles_pass": true,
+  "architecture": "PASS",
+  "cases": {
+    "continuous-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 1547
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 8
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 8
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 3111
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "continuous-audit",
+      "daily_samples": 851,
+      "execution_capture_seconds": 56.74303250107914,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": null,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "fbebd4f1a90962fbc534383421301aa607b93cc5a6493610a837feff51c6825a",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 851,
+        "fees_quote_count": 752190975,
+        "funding_quote_count": 33332864063,
+        "maximum_daily_nav_abs_error": 3.637978807091713e-12,
+        "original_fills": 8,
+        "realized_perp_quote_count": -140690210000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "0",
+        "terminal_nav": 20329.59911088,
+        "terminal_perp_lots": 0,
+        "terminal_spot_count": 0
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 1.0,
+        "funding_lookback": 30
+      },
+      "raw_sharpe": 6.697478206016326,
+      "request": {
+        "carry_events": 29786,
+        "closing_at_ns": 1714521600000000000,
+        "daily_endpoints": 851,
+        "decision_times": 851,
+        "opening_at_ns": 1640995200000000000,
+        "opportunities": 3404,
+        "request_contract": "18a218ff494294516389b99ec29ab0822450412186bd9989f0619e629f7a33fb",
+        "retention": "audit"
+      },
+      "retention": "audit",
+      "scope": "continuous",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 20329.59911088
+    },
+    "high-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 1970
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 20
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 20
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 3943
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "high-audit",
+      "daily_samples": 730,
+      "execution_capture_seconds": 50.936263954034075,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "042ba75cc1ee8eaa2ced48f8cd5dd60fb50c4e0ad46f9907cb58709e1b410ca7",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 730,
+        "fees_quote_count": 2389466668,
+        "funding_quote_count": 305764195964,
+        "maximum_daily_nav_abs_error": 7.275957614183426e-12,
+        "original_fills": 20,
+        "realized_perp_quote_count": -986253566000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "0",
+        "terminal_nav": 23045.62929296,
+        "terminal_perp_lots": 0,
+        "terminal_spot_count": 0
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 2.0,
+        "funding_lookback": 60
+      },
+      "raw_sharpe": 8.179884806610872,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "4bf5f9d94d3406626a9637044b4553cc17ec5267fc39c8f4e61b22821eb11379",
+        "retention": "audit"
+      },
+      "retention": "audit",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 23045.62929296
+    },
+    "high-score": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 1970
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 20
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 20
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 3943
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "high-score",
+      "daily_samples": 730,
+      "execution_capture_seconds": 50.73494606697932,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "ac5b9b531ae0cc96a2777b3fc06f0cb962738fd0abded2230e2dd7c4fea17f50",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "status": "SCORE_AUDIT_PAIR_PENDING"
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 2.0,
+        "funding_lookback": 60
+      },
+      "raw_sharpe": 8.179884806610872,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "retention": "score"
+      },
+      "retention": "score",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 23045.62929296
+    },
+    "late-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 1356
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 6
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 6
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2717
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "late-audit",
+      "daily_samples": 730,
+      "execution_capture_seconds": 50.99828643607907,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 27,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "ba396f0c0b8f69f6384d79b61232c82eb7ad9ccb01061af28dad5a91c928b67a",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 730,
+        "fees_quote_count": 469922360,
+        "funding_quote_count": 30831226531,
+        "maximum_daily_nav_abs_error": 3.637978807091713e-12,
+        "original_fills": 6,
+        "realized_perp_quote_count": 12306972000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "1786.62",
+        "terminal_nav": 20301.60300171,
+        "terminal_perp_lots": -1118,
+        "terminal_spot_count": 111800000
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 1.0,
+        "funding_lookback": 30
+      },
+      "raw_sharpe": 6.868236707772928,
+      "request": {
+        "carry_events": 25548,
+        "closing_at_ns": 1711929600000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1648857600000000000,
+        "opportunities": 2920,
+        "request_contract": "5380fb9aa944e47b03e3cdcc306acaec5d37a09de219edd30468c6c388985e43",
+        "retention": "audit"
+      },
+      "retention": "audit",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 20301.60300171
+    },
+    "low-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2946
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 54
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 54
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5895
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "low-audit",
+      "daily_samples": 730,
+      "execution_capture_seconds": 52.86122241709381,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "2bb312b3000f155de07357b084830ddda32b3a547d39d5da3a3d179e3eed1c72",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 730,
+        "fees_quote_count": 5391306857,
+        "funding_quote_count": 411562165094,
+        "maximum_daily_nav_abs_error": 1.0913936421275139e-11,
+        "original_fills": 54,
+        "realized_perp_quote_count": -1343474737000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "3293.72",
+        "terminal_nav": 24071.724652369998,
+        "terminal_perp_lots": -606,
+        "terminal_spot_count": 60600000
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 0.0,
+        "funding_lookback": 3
+      },
+      "raw_sharpe": 9.16220583192879,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "4bf5f9d94d3406626a9637044b4553cc17ec5267fc39c8f4e61b22821eb11379",
+        "retention": "audit"
+      },
+      "retention": "audit",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 24071.724652369998
+    },
+    "low-score": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2946
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 54
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 54
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5895
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "low-score",
+      "daily_samples": 730,
+      "execution_capture_seconds": 51.87563325604424,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "e98b6d9abf912eafe01732c992a35b5fe9d3022e8551ac1910e6fe0fed5ce538",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "status": "SCORE_AUDIT_PAIR_PENDING"
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 0.0,
+        "funding_lookback": 3
+      },
+      "raw_sharpe": 9.16220583192879,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "retention": "score"
+      },
+      "retention": "score",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 24071.724652369998
+    },
+    "mid-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2585
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 22
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 22
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5173
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "mid-audit",
+      "daily_samples": 730,
+      "execution_capture_seconds": 51.56551600783132,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "433d69af1356374d68f58ca5d01b107aa7665517148b66870cb71e0031384b7f",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 730,
+        "fees_quote_count": 2861532559,
+        "funding_quote_count": 380590719095,
+        "maximum_daily_nav_abs_error": 7.275957614183426e-12,
+        "original_fills": 22,
+        "realized_perp_quote_count": -1376970410000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "3584.53",
+        "terminal_nav": 23789.231095360003,
+        "terminal_perp_lots": -558,
+        "terminal_spot_count": 55800000
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 1.0,
+        "funding_lookback": 30
+      },
+      "raw_sharpe": 8.809551246827725,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "4bf5f9d94d3406626a9637044b4553cc17ec5267fc39c8f4e61b22821eb11379",
+        "retention": "audit"
+      },
+      "retention": "audit",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 23789.231095360003
+    },
+    "mid-score": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2585
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 22
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 22
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5173
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "case": "mid-score",
+      "daily_samples": 730,
+      "execution_capture_seconds": 50.949511501938105,
+      "finance_before_checks_preserved": true,
+      "financial_invocations": 1,
+      "fold": 0,
+      "full_study_qualified": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_invocations": 1,
+      "native_packet": [
+        {
+          "manifest_sha256": "8bc07a3a61915c6ea3799bb2c311d66594c7828c971f0fc6c988bbe4682a315c",
+          "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/accounts/001"
+        }
+      ],
+      "optimizer_proposals": 0,
+      "oracle": {
+        "status": "SCORE_AUDIT_PAIR_PENDING"
+      },
+      "original_wfo_methodology_unchanged": true,
+      "params": {
+        "entry_bps": 1.0,
+        "funding_lookback": 30
+      },
+      "raw_sharpe": 8.809551246827725,
+      "request": {
+        "carry_events": 25513,
+        "closing_at_ns": 1640995200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1577923200000000000,
+        "opportunities": 2918,
+        "request_contract": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "retention": "score"
+      },
+      "retention": "score",
+      "scope": "is",
+      "source_clock_qualified": true,
+      "status": "PASS_FIXED_CURRENT_CARRY_CONTROL",
+      "terminal_nav": 23789.231095360003
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 9467092992,
+      "free_inodes": 6141713,
+      "new_forecast_bytes": 588550144,
+      "ram_available_bytes": 7724732416,
+      "retained_bytes": 82534400,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "free_bytes": 9424809984,
+      "free_inodes": 6133263,
+      "new_forecast_bytes": 546267136,
+      "ram_available_bytes": 7721410560,
+      "retained_bytes": 82530304,
+      "scratch_bytes": 42291200
+    },
+    "host_pids_checked": 165,
+    "observed_free_delta_bytes": 42283008,
+    "protected_files": 5600,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 5988352,
+        "files": 2,
+        "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/import",
+        "symlinks": {}
+      },
+      {
+        "allocated_file_bytes": 34508800,
+        "files": 8159,
+        "path": ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/pytest",
+        "symlinks": {
+          "pure-controller-v1/9be5a8dcdb44cb861fcebab2/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/pytest/pure-controller-v1/9be5a8dcdb44cb861fcebab2/actual",
+          "pure-controller-v1/b51eb449d2c6fe461c4b9ed7/symlink/segment-0000.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/pytest/pure-controller-v1/b51eb449d2c6fe461c4b9ed7/external",
+          "pure-controller-v1/c02525ede94df468375628eb/symlink/intent.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/pytest/pure-controller-v1/c02525ede94df468375628eb/external",
+          "pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/symlink/blobs/.campaign164-store.lock": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/scratch/pytest/pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/external"
+        }
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 3.0590812710579485
+  },
+  "cleanup_seconds": 3.0590812710579485,
+  "command_seconds": {
+    "architecture": 1.3279360991436988,
+    "control-continuous-audit": 74.12042418518104,
+    "control-high-audit": 67.56325339106843,
+    "control-high-score": 65.49359764391556,
+    "control-late-audit": 66.76318140001968,
+    "control-low-audit": 69.94431339600123,
+    "control-low-score": 67.14949843008071,
+    "control-mid-audit": 68.44691060390323,
+    "control-mid-score": 66.33155074901879,
+    "prepare": 92.89709583995864,
+    "pure": 39.26804903708398,
+    "reconcile": 3.500706372084096,
+    "stage": 2.013210949022323,
+    "surface": 4.051912422059104
+  },
+  "conditional_forecast": {
+    "actual_study_output_policy": "REQUIRES_LOSSLESS_STUDY_WRITER_AND_PHASE_COST_QUALIFICATION",
+    "forward_latency_seconds": null,
+    "hypothetical_3584_is_with_identical_full_pilot_capture_hours": [
+      50.509457417792746,
+      52.62628365079562
+    ],
+    "measured_is_execution_plus_full_capture_seconds": [
+      50.73494606697932,
+      52.86122241709381
+    ],
+    "native_only_latency_seconds": null,
+    "status": "NOT_A_STUDY_ETA_OR_ADMISSION"
+  },
+  "conditional_work_inventory": {
+    "applied_score_audit_replays": 2,
+    "native_score_audit_replays": 2,
+    "not_actual_work": true,
+    "observer_forward_upper_bound": 504,
+    "physical_account_upper_bound": 4121,
+    "physical_is_upper_bound": 3584,
+    "proposal_slots": 3584,
+    "public_deployment": 1,
+    "selected_forward": 28
+  },
+  "current_distinct_cold_tests": 173,
+  "evidence_sha256": {
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/accounts/001/manifest.json": "fbebd4f1a90962fbc534383421301aa607b93cc5a6493610a837feff51c6825a",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/archive.json": "66eec45fc0a842a8cc6fe0aaa5c36ce9d0e66a795fc09a5a819320441b8df854",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/ledger.json": "944c0cfa7370c238a96b64638d1d3d87e0d1ae11e6cd5275c606ce441d22e4c9",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/lineage.json": "5c39c2f346119935211d98e7eadd1817f99baa0576f64a0332984943c7633124",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/work.json": "abfc3e3791c56d04a183eede93cff14e2e75bb0a10753abd59c60d814bb683f4",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/accounts/001/manifest.json": "042ba75cc1ee8eaa2ced48f8cd5dd60fb50c4e0ad46f9907cb58709e1b410ca7",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/archive.json": "87a07824408f6366c23f655ee7879f3323617abee57271f7f326ee9d4f0cad15",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/ledger.json": "9a1c0841da0e52b4300f49d256d8b3e6482a0fb459c962bdb1218001e418bb59",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/lineage.json": "1a88a4f6d86e0edac454976a77bf4835fdf66a23004789f755363098150b9014",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/result.json": "255f5e23d17af1883818bd20d75eacc059f6ad5b502100f38348761afee362ac",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/work.json": "65264bf9e8dfaa21723dc45716b3f2dbe6bfc981457b5a30847fdda13b179680",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/accounts/001/manifest.json": "ac5b9b531ae0cc96a2777b3fc06f0cb962738fd0abded2230e2dd7c4fea17f50",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/archive.json": "f141a8fa8381b366f8055dd5331d8b9bcf620f2cacc4e7de7c9dbcb19b5e1cea",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/ledger.json": "eabb1dc68021962131d98fc37ceff7c901f7344373b2fc0b91219530a35f9a2f",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/lineage.json": "a2803fc72adc2e20307570577109b9c49ec12ca3bf4d74dc0d9e215420b2cbb8",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/result.json": "83b71d609b72221836ee26282e157598ebb41681e0cae26381df0aebeac32f96",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/work.json": "9a525a6ec11982aaea4da4ba97060bd02b17b007416ebe688c9d9b24161817fc",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/accounts/001/manifest.json": "ba396f0c0b8f69f6384d79b61232c82eb7ad9ccb01061af28dad5a91c928b67a",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/archive.json": "43aa86a4b2bb94a013c63106ca0007f58b43490a9b9ac4c1ecb745f0fbfaf69a",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/ledger.json": "017c994a5840d364e88bdba0f5ad2760e05983a1b76e93dd8c2b40019b195eb8",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/lineage.json": "3c1fa8a2e9b46454f218ca3f149ea610eb31ccd7df202bcd211953431729686b",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/result.json": "4575775a5d907c76a5a4d6340be91688650735b9dc7fab464f0ce1a522650f0a",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/work.json": "774f85b8d2a54c3e8033cb9697431dce4c9fae1305bf22bca6db46ac9b0c7906",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/accounts/001/manifest.json": "2bb312b3000f155de07357b084830ddda32b3a547d39d5da3a3d179e3eed1c72",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/archive.json": "9ee46d194eea81b48213fcf3c3593d9002d5007f606c07a50ca9f0845334770d",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/ledger.json": "86fbcc6bd2f6f165636f70c111b601197919e5a936636f6328c0ab6c7f12b063",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/lineage.json": "009a70d209fbb42791c3ed89ea0c433e5a465e266a372dd538b94dcf701f0b6b",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/result.json": "1c917b8a1da3d3bdcb82abdea367dcc36538aff00053a5d17fcfa2fb79792bf7",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/work.json": "e30730210834a3be5437d65b366dec5c36ac0933b8c95108d85780cf5c0a97a9",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/accounts/001/manifest.json": "e98b6d9abf912eafe01732c992a35b5fe9d3022e8551ac1910e6fe0fed5ce538",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/archive.json": "dba6c8107c5416ad51aa745209f1d092529fd3987d6b765bc885ba9bd05dffc6",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/ledger.json": "2f1ccc2c3459911cb428856fb9125f4ff1b05b724ec135aae59c2be5d80bbe3e",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/lineage.json": "022ff8026e4593c5d40ea2ea28ffbefd0303fe53702df59c1b0bc30c04dabe95",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/result.json": "4c3bb070ea218b570fa66dd6249447727545cc10c95b92fe960bdc64f618c3f5",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/work.json": "82afa1fd2180c212675794720cdb15379dbc85bf0423051082bbe86bf99cca1b",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/accounts/001/manifest.json": "433d69af1356374d68f58ca5d01b107aa7665517148b66870cb71e0031384b7f",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/archive.json": "ab12cc0409b5a42c44ccc0f990fd8030a7ae615953c81ca23eaa07bcb9da4d87",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/ledger.json": "b6bc5e99b19bbef954f3605df506c3881832703f7610dcae7f570c8afb033624",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/lineage.json": "c904b67cb550bf28ca7db9b53050274d275dc72a7eab570cf9b2db0acb564315",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/result.json": "ede47e37efe874e29c099b023a652e5d263b33f3a4ddd9edc6da1aeee6cb5698",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/work.json": "0754598419334160c9f1961908f012f9b81e3a1ad30ce9e900bdefece0cc72c3",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/accounts/001/manifest.json": "8bc07a3a61915c6ea3799bb2c311d66594c7828c971f0fc6c988bbe4682a315c",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/archive.json": "93d2ec3e6543ab79fa7901492a6e2512494e54f0d17b5f2d8a888a12f4ade6bd",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/ledger.json": "4c7416c0a85334bc49148b588708b3931fb55563458cbd2d34446a97f701a6e4",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/lineage.json": "615073909669352728f4e79f88b553d1247d23fc050c62f15efad3e3dd140df3",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/result.json": "285567b09d21ff515b0edfb7c3c767e8de187c0ffb671e78f8d81c7c4677e679",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/work.json": "fbf6d0a8895a764609788a0fbd4a3b08b54175f14280a7bcd5ec682876dbdb46",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/cleanup/receipt.json": "2c887206a503cfaedfd129b7a4de02338b7a1731f667fa97a7406a5285464edc",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/architecture/receipt.json": "483874a09e01559af4f3e4bc5bf4017488d1fa1d27fa8a2047affff2686d8459",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-continuous-audit/receipt.json": "ec1689826bef209a989573cced843ca00418001d87709ab5a87cf2d00d26a2f4",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-high-audit/receipt.json": "83450b3beeeb713f4397b2a9b4d2e2e727c1a07f7cba791c8005fcddc1019231",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-high-score/receipt.json": "a55b87c6dafc3422ea2a75da28cb20e834f23090d9ef2650b2aed4ceedce2d97",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-late-audit/receipt.json": "3d442086b398a79f72e457f002f920f005f2ed530a00bf4083ee1fdc00cf5ad8",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-low-audit/receipt.json": "35cf6f58b3d44ae7552daf8fa4cf6d5c00d21e2bc9583e590293f00501030e98",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-low-score/receipt.json": "007c83c9b582a1e375f7f9ed7f5ba9149f1cc54d5f8743add24c68ebe2251b67",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-mid-audit/receipt.json": "fb3938b443f77804dbd567f4e8a731799406694a1e84c2132759c01923470bc0",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/control-mid-score/receipt.json": "d88a8d92eba90157aea59f42c28e629531cb83e5cc2723c829d387db4bf31475",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/prepare/receipt.json": "d20453ba1a7602b1c28ee5737c3d9ec5dca1ebbcd78348e56881b4d0f659831d",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/pure/receipt.json": "7238f899e7b65b16aafcf56b2652ad1364f7e292231a005c0ee0ec8227d63dea",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/reconcile/receipt.json": "71cc0aa62e59cbce6639bc46b6e584af187fa4baba59d2dd811487854b1148a8",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/stage/receipt.json": "9a745ad9f7c21918fa2eead8bdbf274af9377755442ecac1fe4aa56f5cb7a819",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/commands/surface/receipt.json": "bf2079bda22508fb0b9d1716acbd7e75ea6d6b01ff010078ee67e7d17928a1df",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/input-roundtrip.json": "527943c3b011a7f13ecf9bf3b557c4d0d7269f89aded413040c670731a9ee9e6",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/prepared.json": "f1a94aa9abf515c1c3a4e80ed0a118467c4ba93a17652f0087aae9132baffba8",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/reconciliation.json": "ede0bea78a9a305ad94106d27f04649f0494280152b9189cc95f5eb2be99bf8b",
+    ".maturin/q121-16-7/attempt-001/carry-current-fixed-01/seal.json": "2eaa28ac83774e2de1a58b12c683e64e0f059e7b74b54ba90baeb1b7d9562a3b"
+  },
+  "exact_wheel_sha256": "e18239bc0f8637ba60c0805f7254e8cc9b73f4c94570ca2149a44807e4145903",
+  "financial_invocations": 8,
+  "full_study_qualified": false,
+  "new_command_seconds": 688.8716405185405,
+  "optimizer_proposals": 0,
+  "peak_rss_bytes": 904413184,
+  "peak_scratch_bytes": 42291200,
+  "required_remaining": [
+    "legacy_original_counter_owners_and_complete_public_study_lineage",
+    "whole_study_lossless_writer_and_phase_cost_admission",
+    "fresh_full_current_Carry_28x128_mature_meta",
+    "Mode1_regression_and_affected_matched_performance",
+    "reset_cancel_soak",
+    "16_8_final_source_artifact_installed_coverage_docs_privacy_handoff"
+  ],
+  "schema": "quantbt.q121167.current_carry_pilot_result.v1",
+  "score_audit_pairs": 3,
+  "source_clock_qualified": true,
+  "source_sha256": {
+    "tests/q12116/test_carry167_pilot_admission.py": "e5b02628ff115646ac25049f76df3038513231a488e06adc3140ec7ec81d2bb6",
+    "tools/q121_runtime/carry167_pilot_inputs.py": "b0ab243a69990d7d6e8968f187c192d0db4aa2dfc92e45caad13aec2d3dc8c81",
+    "tools/q121_runtime/carry167_pilot_lane.py": "f5377bfa3a3f2408383a565fcfe963902308c0453062c65f595142d84eb39e4b",
+    "tools/q121_runtime/carry167_pilot_worker.py": "5b12bb27df30590f14532cc1e080fe5b4ca2aac3841b1083044feb1d075eb3a3"
+  },
+  "status": "PASS_EIGHT_FIXED_CURRENT_CARRY_CONTROLS_NOT_FULL_STUDY",
+  "successful_account_reruns": 0
+}

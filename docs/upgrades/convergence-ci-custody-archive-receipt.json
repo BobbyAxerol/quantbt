@@ -1,0 +1,187 @@
+{
+  "artifacts": {
+    "native": {
+      "path": ".maturin/convergence-acceptance/attempt-043/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "eeed43c1d33d3e239789df6e3f68c1d5f456265f2a6ae5dde4ed3a62297074d1",
+      "size": 7906588
+    },
+    "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "path": ".maturin/convergence-acceptance/attempt-043/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "size": 2643624
+    },
+    "retained/core-direct/quantbt_engine-1.2.1.tar.gz": {
+      "path": ".maturin/convergence-acceptance/attempt-043/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156",
+      "size": 2225481
+    },
+    "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "path": ".maturin/convergence-acceptance/attempt-043/retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "size": 2643624
+    }
+  },
+  "authority": {
+    "ci": "AWAITING_TECHNICAL_OWNER_AND_EXACT_SHA_APPROVAL",
+    "hosted_runs_in_round": 0,
+    "original_and_signed_actual": "OWNER_GATE",
+    "release": "SEPARATE"
+  },
+  "candidate": {
+    "sha": "84dbc136d731a3ecc15b5430b26b0c78204f222a",
+    "tree": "d70e3b229f3af781f3dea0bc4e714f83f1926487"
+  },
+  "ci_custody": {
+    "evidence": {
+      "after/main-layout-SHA256SUMS": {
+        "path": ".maturin/convergence-acceptance/attempt-046/after/main-layout-SHA256SUMS",
+        "sha256": "61f018e0b49438944a2e188e097ec94c4b79138a5c81c44163d2b10880cc509f",
+        "size": 1035
+      },
+      "after/native-layout-SHA256SUMS": {
+        "path": ".maturin/convergence-acceptance/attempt-046/after/native-layout-SHA256SUMS",
+        "sha256": "a6453e5924647e6118fff687fbce2ac4184d41953aecfa39a082161a1d23bb25",
+        "size": 1035
+      },
+      "after/result.json": {
+        "path": ".maturin/convergence-acceptance/attempt-046/after/result.json",
+        "sha256": "2f88e6119089881f7184c7881bea2a2686417fb8ae27cb4360f0fdcb14e818a0",
+        "size": 845
+      },
+      "before-retry/result.json": {
+        "path": ".maturin/convergence-acceptance/attempt-046/before-retry/result.json",
+        "sha256": "3b3a47212549720bc086917cd12eec7ec9e14827f30b5f73dd12d9f9893657ae",
+        "size": 835
+      },
+      "before/preparation-exit.json": {
+        "path": ".maturin/convergence-acceptance/attempt-046/before/preparation-exit.json",
+        "sha256": "893116850263a3423ff11e41438f83fd2045bfe6f88066ee0fd015734e4ef5aa",
+        "size": 219
+      },
+      "cleanup-receipt.json": {
+        "path": ".maturin/convergence-acceptance/attempt-046/cleanup-receipt.json",
+        "sha256": "da7daa4f9e15a2c062d4fe8e030e13c655a2efd621f47ae8f0f88ee655be1694",
+        "size": 15758
+      },
+      "tools-final/pytest.xml": {
+        "path": ".maturin/convergence-acceptance/attempt-046/tools-final/pytest.xml",
+        "sha256": "8259254189897d4a347bf1353ea6b4a068a9c2c2f4d8765819707a7f39c92259",
+        "size": 2993
+      },
+      "tools-first/pytest.xml": {
+        "path": ".maturin/convergence-acceptance/attempt-046/tools-first/pytest.xml",
+        "sha256": "2e953525933b35b00859713f11244503d1d9cbb9118d1fc4a2311a609cfd9b86",
+        "size": 6666
+      }
+    },
+    "matched_layouts": 2,
+    "rejected_disagreements": 6,
+    "status": "PASS_LOCAL_ONLY",
+    "tests": 18
+  },
+  "oma_feedback": {
+    "affected": [
+      "CLK-03",
+      "CLK-07",
+      "INT-10"
+    ],
+    "count": 4,
+    "evidence": {
+      "causality.json": {
+        "path": ".maturin/convergence-acceptance/attempt-047/run-1/causality.json",
+        "sha256": "7f4b58a13440995c2cc23c341170d31cb17cbe40abd05a43d3ede38a16afd12f",
+        "size": 43695
+      },
+      "cleanup-receipt.json": {
+        "path": ".maturin/convergence-acceptance/attempt-047/run-1/cleanup-receipt.json",
+        "sha256": "a41fe043713dcf9880d6b4fbeae8d08271b01908b6403ee0c387665278b3e095",
+        "size": 24903
+      },
+      "execution-receipt.json": {
+        "path": ".maturin/convergence-acceptance/attempt-047/run-1/execution-receipt.json",
+        "sha256": "d7385d623f4dfa76a716a71029bea73d421b59e938c3e4469f86397dad02c28d",
+        "size": 1771
+      }
+    },
+    "first_public_divergence_at": 60000000003,
+    "published_at": 60000000020,
+    "request_at": 60000000002,
+    "status": "FAIL_REPRODUCED_LOCAL"
+  },
+  "owner_tips": {
+    "feat/oma-institutional-simulation-v1.2": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+    "feat/regime-intelligence-v1.2": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+    "feat/v1.2.1-economics-apf": "95d467914721b0887dee7b7c2bc7e8ccb8298007"
+  },
+  "precedent": {
+    "path": "docs/upgrades/convergence-native-bar-clock-receipt.json",
+    "sha256": "716583764dffb0e1536b2df71269a97ccc9f9f9e47a13802d39ad748438afc60",
+    "size": 11517
+  },
+  "q121_api06": {
+    "evidence": {
+      "cleanup.json": {
+        "path": ".maturin/convergence-acceptance/attempt-049/cleanup.json",
+        "sha256": "00b87e914abd8908fba76937655e9e01e14ba13b6e029931c42939c6adffff91",
+        "size": 534
+      },
+      "retained/qualification.json": {
+        "path": ".maturin/convergence-acceptance/attempt-049/retained/qualification.json",
+        "sha256": "65202d19a44c18c51845404c408678173332c3f2c3161e7be652715dee1eb195",
+        "size": 2201
+      },
+      "terminal-index.json": {
+        "path": ".maturin/convergence-acceptance/attempt-049/terminal-index.json",
+        "sha256": "2a91b69a5c043e155c9e53d7afe7e80dc3fafa7b2c3f7a97c84d06ec1ec430d7",
+        "size": 2477
+      }
+    },
+    "r05": "INCONCLUSIVE",
+    "status": "PASS_SCOPED_TWO_MEMBER_PREFIX"
+  },
+  "ri_quick": {
+    "economy": {
+      "client_receipt_time": 24,
+      "fees": 4,
+      "physical_quote_counts": 1996,
+      "physical_sale_time": 21,
+      "published_at": 25,
+      "signed_native_counts": [
+        18,
+        -22
+      ]
+    },
+    "evidence": {
+      "cleanup.json": {
+        "path": ".maturin/convergence-acceptance/attempt-048/cleanup.json",
+        "sha256": "bd04fa4c83b00a266b277694d4d322ff0fc23d83085e93d7c56be2d9cffd7f23",
+        "size": 6645
+      },
+      "detached-archive-qualification.json": {
+        "path": ".maturin/convergence-acceptance/attempt-048/detached-archive-qualification.json",
+        "sha256": "dfe12dc7e1a4ee36d9c585dc3f4e28ae709e12cbf72e216fc6c126b57870fce0",
+        "size": 4026
+      },
+      "retained/cold-reader-authority.json": {
+        "path": ".maturin/convergence-acceptance/attempt-048/retained/cold-reader-authority.json",
+        "sha256": "b17e485f0bdf5e63624e28fbfda50ca1ebd6ab2ecce8f716da8b40148091d446",
+        "size": 42132
+      }
+    },
+    "status": "PASS_SCOPED_SYNTHETIC_DETACHED_ARCHIVE"
+  },
+  "runtime_elf_sha256": "94a554741876966464dbbfd6c8f2f3f4278313e57bbdf03232ffd8434b7eb9bc",
+  "runtime_sha": "312f15ee1009927ab32f3d80b54c0a996d15bec8",
+  "schema": "quantbt.convergence.ci-custody-and-archive.v1",
+  "scope_delta": [
+    ".github/actions/retain-ci-gate-evidence/action.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/native.yml",
+    "tests/test_ci_gate_artifacts.py",
+    "tests/test_ci_native_identity.py",
+    "tools/check_ci_gate_artifacts.py",
+    "tools/ci_native_identity.py",
+    "tools/verify_wheels.py"
+  ],
+  "status": "LOCAL_PROGRESS_OPEN_OMA_FEEDBACK"
+}

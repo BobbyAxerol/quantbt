@@ -26,8 +26,9 @@ BASELINE = json.loads((ROOT / "docs/metrics/evidence/met01/baseline.json").read_
 
 
 @pytest.mark.parametrize("path", sorted(BASELINE["protected_sources"]))
-def test_t01_t08_every_existing_production_byte_is_unchanged(path):
-    assert_protected(path, BASELINE["protected_sources"][path])
+def test_t01_t08_current_source_matches_reviewed_q121_profile(path):
+    from tools.q121_runtime.current_source import convergence_profile
+    convergence_profile().assert_member(path, BASELINE["protected_sources"][path])
 
 
 @pytest.mark.parametrize("cls,required", [
@@ -43,13 +44,38 @@ def test_t01_existing_raw_shapes_record_capability_not_assumed_completeness(cls,
 
 def test_t01_t08_new_schema_has_no_production_consumer_or_heavy_import():
     from tools.mode5_public_source_guard import without_continuous
+    from tools.q121_runtime.current_source import convergence_profile
+
+    convergence_consumers = {
+        "src/quantbt/core/bar_outcomes.py",
+        "src/quantbt/core/event_outcomes.py",
+        "src/quantbt/core/executed_outcomes.py",
+        "src/quantbt/core/financial_action.py",
+        "src/quantbt/core/financial_action_partition.py",
+        "src/quantbt/core/financial_outcome_history.py",
+        "src/quantbt/core/financial_outcome_history_v2.py",
+        "src/quantbt/core/financial_outcomes.py",
+        "src/quantbt/core/intrabar_actions.py",
+        "src/quantbt/core/intrabar_outcomes.py",
+        "src/quantbt/diagnostics/quick_native_cash.py",
+        "src/quantbt/diagnostics/quick_populations.py",
+        "src/quantbt/diagnostics/regime_conditional_risk.py",
+        "src/quantbt/diagnostics/regime_mode5_continuous.py",
+        "src/quantbt/metrics/financial_wfo.py",
+    }
+    source = convergence_profile()
     for path in (ROOT / "src/quantbt").rglob("*.py"):
-        if (path.name == "report_contracts.py" or path.is_relative_to(ROOT / "src/quantbt/metrics/reporting")
-                or path.relative_to(ROOT).as_posix() in ADMITTED
-                or path.relative_to(ROOT).as_posix() == "src/quantbt/mode5/evaluation.py"):
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in convergence_consumers:
+            source.assert_member(relative)
             continue
-        if path.relative_to(ROOT).as_posix() == "src/quantbt/mode5/continuous.py":
-            assert without_continuous(path.read_bytes(), path.relative_to(ROOT).as_posix()) == b""
+        if (path.name == "report_contracts.py" or path.is_relative_to(ROOT / "src/quantbt/metrics/reporting")
+                or relative in ADMITTED
+                or relative == "src/quantbt/diagnostics/apf/research_metrics.py"
+                or relative == "src/quantbt/mode5/evaluation.py"):
+            continue
+        if relative == "src/quantbt/mode5/continuous.py":
+            assert without_continuous(source.assert_member(relative), relative) == b""
             continue
         assert "report_contracts" not in path.read_text(), str(path)
     tree = ast.parse((ROOT / "src/quantbt/metrics/report_contracts.py").read_text())

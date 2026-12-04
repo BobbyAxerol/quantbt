@@ -1,0 +1,433 @@
+{
+  "107_core": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "515be70b8907f8b88cb65e18b4e3e5f3f9bcdb1bcc5f0c03a32b6a96fd094928"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588"
+    }
+  },
+  "107_native": {
+    "elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+    "wheel_sha256": "4405ea04ab30143e9b237bd9630f465b80f7a15d6cdef399361244ca51aa1240"
+  },
+  "abi": {
+    "added_recorded_capability": "order_recorded_cumulative_confirmation_v1",
+    "core_abi": "0.5",
+    "native_api": "0.4",
+    "new_runtime_invocations": 0,
+    "public_sdk_bytes_unchanged": true,
+    "stream_v2_declaration_unchanged": true
+  },
+  "action": "OMA-01/D1",
+  "after_dependency_worktrees": {
+    "Q121": {
+      "dirty": [
+        " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+        " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+        " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+        " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+        " M docs/upgrades/q121-16/migration.md",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+        " M rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+        " M rust/crates/quantbt-engine/src/orders/lifecycle_v1/reports.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_plan.py",
+        " M src/quantbt/core/financial_replay.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? docs/upgrades/q121-16/RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md",
+        "?? tests/q12116/test_recorded_cumulative_working_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ],
+      "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "tree": "86f2f97450c632a3dcfbabf81db15113ac7be791"
+    },
+    "RI": {
+      "dirty": [],
+      "ref": "0d038fa53491eac64a566b3a156231e75ef04b88",
+      "tree": "2ab758cbcddb63d99a6370de652a9691599b254e"
+    }
+  },
+  "approved_incoming_paths": [
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+    "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+    "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+    "docs/upgrades/q121-16/RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md",
+    "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+    "docs/upgrades/q121-16/migration.md",
+    "docs/upgrades/q121-16/recorded_cumulative_confirmation_result.json",
+    "rust/crates/quantbt-engine/src/account/carry/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/crates/quantbt-engine/src/orders/lifecycle_v1/protocol.rs",
+    "rust/crates/quantbt-engine/src/orders/lifecycle_v1/reports.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "rust/native_event/src/order_request/recorded.rs",
+    "src/quantbt/backends/financial_stream_adapter.py",
+    "src/quantbt/core/financial_replay.py",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/core/order_recorded.py",
+    "tests/q12116/test_recorded_cumulative_confirmation.py",
+    "tests/test_order_business_contract.py",
+    "tests/test_q121_recorded_contract.py",
+    "upgrade/implement.md"
+  ],
+  "artifact_and_log_pins": {
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/build.log": "13e5429e555459606e96b50c408669bb4c1f952ecdd3935e09bb3b981080825d",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/cold-capture-current.log": "94e33a2f1a553f08cdcd266e4b3c2c86f274f9580d4c6e130ed538b7c0afe56b",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/cold-capture-old.log": "e2c2a970cb408f687c60329281d5266ec125d77561305f530cf5d2e9556173a8",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/cold-mixed.log": "e3fd11f0536b36ae5b56d2d42068dc0793163a239f1288b18ea409002f9fbf8a",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/cold-restore-first.log": "25c1dbd7b5669268521dfae4edb968a7d9fa550661ee5159b07de8e4c4ecb8b1",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/cold-restore.log": "18a2dfeb684c291d3e8f2954bbf3c940d851fa3b5a948c22fd52f72adfb52ee2",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/direct-wheel.log": "c759593b0fc6ab753508142ef5483f83c9fa6a4e2d4f8d2f1dcf5b61ccb478ad",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/green.log": "5f94340f7e56ba0843a296cd27e3ef08abaa9812082612f3478d1873f228be52",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/native-build.log": "ee19e1135b6192f455f3673aebbc06274625825cf36c95c826fe8362d938633b",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/native42/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "4405ea04ab30143e9b237bd9630f465b80f7a15d6cdef399361244ca51aa1240",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "515be70b8907f8b88cb65e18b4e3e5f3f9bcdb1bcc5f0c03a32b6a96fd094928",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/sdist.stdout.log": "9b65b5843626626e3a1ea340ee6157110bab2a9e2d4b5aad68ea8c2ae5d7fc77",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/wheel-from-sdist.stdout.log": "4f41ddff3c5fed0f672d512ab7008dacdb6176c41fbb9c116af0e4321e334c22",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/core-build-logs/wheel.stdout.log": "c5b57a862a8d04ba8e7adf93fa51d400b4babdf6d9e0f14df1177ccedff0e240",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/qualified-source.log": "39308d49b52cf7aa3d4ff8566cc86db8cf0d4885a4fc2c4c87b64d8866569d55",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/red-final.log": "00c83ca82ccb55a59a9ff91b2c6d5ffe591d0e7abf18ad5f14543bf4a13de173",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/red.log": "4ba46a12c6c26ed804e9470e47aa107ef0ec94739e26177bd1bf2a9c3e89d197",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/rust.log": "31968e24327d0ff1258f8a6a8c54ef2a1616fddd84d2dca39ab2641b9fb1fb16",
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/sdist-wheel.log": "c8324f6273f869ec82914ee7a157849f214e2bd8b929e468d7c77fb050a1321a"
+  },
+  "before_worktrees": {
+    "OMA": {
+      "dirty": [],
+      "ref": "2afa445e68e68334dd593e313a91aace92cfd76e",
+      "tree": "7481b5438f49437b1456dee2d190819b21eb0373"
+    },
+    "Q121": {
+      "dirty": [
+        " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+        " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+        " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+        " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+        " M docs/upgrades/q121-16/migration.md",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+        " M rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+        " M rust/crates/quantbt-engine/src/orders/lifecycle_v1/reports.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_plan.py",
+        " M src/quantbt/core/financial_replay.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? docs/upgrades/q121-16/RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md",
+        "?? tests/q12116/test_recorded_cumulative_working_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ],
+      "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "tree": "86f2f97450c632a3dcfbabf81db15113ac7be791"
+    },
+    "RI": {
+      "dirty": [],
+      "ref": "0d038fa53491eac64a566b3a156231e75ef04b88",
+      "tree": "2ab758cbcddb63d99a6370de652a9691599b254e"
+    }
+  },
+  "budget": {
+    "approved_incremental_bytes": 67108864,
+    "approved_seconds": 120,
+    "before_commit": {
+      "available_bytes": 15863717888,
+      "available_inodes": 5650384
+    },
+    "deleted_paths": [],
+    "entry": {
+      "available_bytes": 15865413632,
+      "available_inodes": 5650396
+    },
+    "estimated_checkout_delta_bytes": 5795035,
+    "reclaimed_bytes": 0,
+    "required_reserve_bytes": 5368709120,
+    "scratch_paths": [],
+    "seconds_before_commit": 2.794439,
+    "workers": 1
+  },
+  "consumer_receipt": {
+    "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+    "path": "docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json",
+    "ref": "0d038fa53491eac64a566b3a156231e75ef04b88",
+    "scoped_cases": 83,
+    "sha256": "f5bcbdf247e874350668bcca0118b488f00f269f05379c5a258060466858f2a7"
+  },
+  "date_utc": "2026-11-30",
+  "dependency_observation_unchanged": true,
+  "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "integration_receipt_commit_parents": [
+    "2afa445e68e68334dd593e313a91aace92cfd76e",
+    "bb3b74dfae594f21b8a58f73ca5733f31cbd102a"
+  ],
+  "link_gate": "documentation link gate: PASS",
+  "overlap": {
+    "Q121_OMA": [
+      "upgrade/implement.md"
+    ],
+    "Q121_RI": [
+      "src/quantbt/metrics/reporting/ledger.py",
+      "upgrade/implement.md"
+    ],
+    "RI_OMA": [
+      ".gitattributes",
+      "src/quantbt/metrics/reporting/ledger.py",
+      "upgrade/implement.md"
+    ]
+  },
+  "predecessor_oma": "2afa445e68e68334dd593e313a91aace92cfd76e",
+  "predicted_plan_match": true,
+  "preserved_oma_paths": [
+    ".gitattributes",
+    "docs/upgrades/oma/oma-01-106-action-a.json",
+    "docs/upgrades/oma/oma-01-106-action-b.json",
+    "docs/upgrades/oma/oma-01-106-action-c.json",
+    "docs/upgrades/oma/oma-01-report.json",
+    "docs/upgrades/oma/oma-01-report.md",
+    "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md"
+  ],
+  "producer_receipt": {
+    "path": "docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json",
+    "ref": "0d038fa53491eac64a566b3a156231e75ef04b88",
+    "sha256": "e043165a5ea36ddf460ac6254bcabb34038e610b36eb7fbedb52af270268c9df"
+  },
+  "producer_source_107": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+  "requirement_review": {
+    "active_recorded_gate": "OPEN_OTHER_APPROVAL",
+    "affected_route_groups": [
+      {
+        "bindings": [
+          {
+            "line": 1549,
+            "path": "src/quantbt/endpoint.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+            "symbol": "def event_driven("
+          },
+          {
+            "line": 122,
+            "path": "src/quantbt/core/financial_replay.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb",
+            "symbol": "def native_financial_module("
+          },
+          {
+            "line": 138,
+            "path": "src/quantbt/core/financial_transport.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "9849fd1524efdddabe4a90b27ae05e8b2e9011d53b6cdf5054f665844c48c246",
+            "symbol": "def _required_capabilities("
+          },
+          {
+            "line": 18,
+            "path": "src/quantbt/core/order_recorded.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "33e29e14d33081bccb1b6d67e8e5a17cd9a2fbdc4598cdf9d29f9c4c9a4e33a6",
+            "symbol": "class OrderExecutionRecordedReport"
+          }
+        ],
+        "impact": "Typed cumulative revision and recorded native gate; unchanged SDK dispatch and source-compatible defaults",
+        "requirement_links_are_impact_only": true,
+        "requirements": [
+          "OMA:SDK-02",
+          "OMA:SDK-09",
+          "OMA:SDK-11",
+          "OMA:ECOA-08"
+        ],
+        "route": "Explicit native-currency event_driven/orders recorded profile"
+      },
+      {
+        "bindings": [
+          {
+            "line": 38,
+            "path": "src/quantbt/backends/financial_stream_adapter.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "d48afdf178cd1f042ffb7a34dc6f639d606f10bf6a6bd82fd9f43d8a79bb3f44",
+            "symbol": "class NativeFinancialStreamSessionV2"
+          },
+          {
+            "line": 69,
+            "path": "src/quantbt/backends/financial_stream_adapter.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "d48afdf178cd1f042ffb7a34dc6f639d606f10bf6a6bd82fd9f43d8a79bb3f44",
+            "symbol": "execution_source == \"recorded_reports\""
+          },
+          {
+            "line": 16,
+            "path": "rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "c98418c168bf41aaf7937957fe8a01380617d695e0eb04d7caf1d312f22c98dc",
+            "symbol": "fn validate_recorded_confirmations"
+          },
+          {
+            "line": 44,
+            "path": "rust/native_event/src/financial_transport.rs",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "59bf800113dd19563dac07ad7ae9ac487c427777a292c97f5dff3ee63c896a29",
+            "symbol": "order_recorded_cumulative_confirmation_v1"
+          }
+        ],
+        "impact": "Old native refused before owner; restore ties zero-delta receipt to the original source event and retains execution authority",
+        "requirement_links_are_impact_only": true,
+        "requirements": [
+          "OMA:SDK-09",
+          "OMA:SDK-11",
+          "OMA:VAL-05"
+        ],
+        "route": "NativeFinancialStreamSessionV2 recorded, including empty opening"
+      },
+      {
+        "bindings": [
+          {
+            "line": 10,
+            "path": "rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "82ee2915181ab216fa312913bed5847d96537e46f334a1deac97367648df88bc",
+            "symbol": "fn bind_recorded_execution"
+          },
+          {
+            "line": 95,
+            "path": "rust/crates/quantbt-engine/src/orders/lifecycle_v1/reports.rs",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "11fe730c7528d4a5454964b8a47edb48d4ce13d5ac8bddb3156438ee2a63e2bf",
+            "symbol": "fn confirms_filled_total"
+          }
+        ],
+        "impact": "Repeat fully filled total at higher sequence without financial operation yields one zero-delta receipt. Exact retry deduplicates. Correction targets actual execution; attempts to change total or attach an ambiguous financial fact reject.",
+        "requirement_links_are_impact_only": true,
+        "requirements": [
+          "OMA:TRG-07",
+          "OMA:MTX-08",
+          "OMA:ECOA-03",
+          "OMA:ECOA-08",
+          "OMA:COR-12"
+        ],
+        "route": "Recorded confirmation, rejection, correction and receipt timing"
+      },
+      {
+        "bindings": [
+          {
+            "line": 26,
+            "path": "src/quantbt/core/financial_replay.py",
+            "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+            "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb",
+            "symbol": "MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY"
+          }
+        ],
+        "impact": "Prior A/B stays pinned to 106 and its modeled pre-session proof; 107 adds a distinct recorded guard.",
+        "requirement_links_are_impact_only": true,
+        "requirements": [
+          "OMA:SDK-02",
+          "OMA:SDK-09",
+          "OMA:COR-09"
+        ],
+        "route": "Modeled immediate order and default compatibility"
+      },
+      {
+        "bindings": [
+          {
+            "line": 125,
+            "path": "src/quantbt/diagnostics/regime_native_lifecycle.py",
+            "ref": "fcdc7cd36d43620ebb0ad980dee171803df99e53",
+            "sha256": "2431fde6338226860bb0c29007011f7f7700204dac6fad268f00192283dc7edb",
+            "symbol": "produce_completed_outcomes(result)"
+          },
+          {
+            "line": 267,
+            "path": "src/quantbt/diagnostics/regime_opportunity.py",
+            "ref": "fcdc7cd36d43620ebb0ad980dee171803df99e53",
+            "sha256": "fd180a24d40dc6cb366523ec09a6b9179fdce8d36ad19ca8dcf1d57ba51681e9",
+            "symbol": "def read_opportunity_lifecycle"
+          }
+        ],
+        "impact": "A confirmation must not create another financial outcome, fill or opportunity. RI owns further consumer scope and recorded/native runtime. Available evidence is static, authored and pre-session.",
+        "requirement_links_are_impact_only": true,
+        "requirements": [
+          "OMA:SDK-10",
+          "OMA:SDK-12",
+          "OMA:INT-12"
+        ],
+        "route": "RI retained native lifecycle/opportunity/economics readers"
+      }
+    ],
+    "affected_source_tests": [
+      {
+        "executed_by_OMA_C": false,
+        "focused_functions": [
+          "test_terminal_cumulative_confirmation_is_one_nonfinancial_receipt",
+          "test_confirmation_does_not_prevent_correction_of_actual_fill",
+          "test_confirmation_cannot_become_the_target_of_a_financial_correction",
+          "test_ambiguous_filled_timestamp_keeps_original_money",
+          "test_restored_confirmation_keeps_pending_receipt_and_original_correction_authority"
+        ],
+        "parametrized_cases_in_producer_receipt": 9,
+        "path": "tests/q12116/test_recorded_cumulative_confirmation.py",
+        "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "sha256": "503367785f331de2625e0a5b76b5640fd5b2644f796d9c01a9a058b196888fcf"
+      },
+      {
+        "executed_by_OMA_C": false,
+        "path": "tests/test_order_business_contract.py",
+        "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "sha256": "b05cc9ab20ee38874a97602ebd7262028604b4fcaba9bea58664ebc7a99d94be"
+      },
+      {
+        "executed_by_OMA_C": false,
+        "path": "tests/test_q121_recorded_contract.py",
+        "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "sha256": "748fd315cfba3a2563961b7e985cdb26e0f753ee7f066fa7253bd8a8ba7ed052"
+      },
+      {
+        "executed_by_OMA_C": false,
+        "path": "tests/q12116/test_modeled_immediate_match_ownership.py",
+        "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "sha256": "d3a3e0a728963732b20da9e74c468ef8c7808904001a471ea361ea75aacb1145"
+      },
+      {
+        "executed_by_OMA_C": false,
+        "path": "tests/q12116/test_financial_outcome_scope_boundary.py",
+        "ref": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "sha256": "b22d09dfe1ce70c0802c08f35b029eb0719270451c05aed1166cf1112adb32e1"
+      }
+    ],
+    "cold_controls_inherited": [
+      "current-corrected",
+      "current-undelivered",
+      "preceding-fill"
+    ],
+    "predecessor_refusals_inherited": [
+      "component",
+      "empty-recorded-stream",
+      "envelope"
+    ],
+    "retained_c_receipt_sha256": "83a7839e61d858c41d559a2aff1db93262d95aad8578a133005c64c7f87fb204",
+    "tests_executed": 0
+  },
+  "source_106": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+  "status": "PASS_EXACT_107_LOCAL_SOURCE_INTEGRATION",
+  "verified_staged_tree_before_receipt": "639bd1414fafa00a8d855b54a7287d6176b16ef6",
+  "whitespace": "PASS"
+}

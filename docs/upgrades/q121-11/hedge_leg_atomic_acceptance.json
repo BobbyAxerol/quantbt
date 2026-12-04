@@ -1,0 +1,33 @@
+{
+  "fault_lanes": [
+    "shared_book",
+    "modeled_firm_quote"
+  ],
+  "physical_and_received_clocks_separate": true,
+  "postcommit_stage": 8,
+  "precommit_fault_stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "public_packet_count": 11,
+  "schema": "quantbt.q12111.hda_leg_atm.v1",
+  "source_revisions": "CANONICAL_AS_OBSERVED_DELTAS_NO_AUTOMATIC_HISTORICAL_DEPENDENCY_REWRITE",
+  "tests": {
+    "affected_regression": {
+      "cases": 2380,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package": {
+      "cases": 649,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "unit_fault_receipt": ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json"
+}

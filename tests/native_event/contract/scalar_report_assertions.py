@@ -12,11 +12,49 @@ SCORE_REPORT_KEYS = frozenset((
     "expectancy_pct", "num_trades", "liquidated",
 ))
 COLD_REPORT_KEYS = frozenset(("period_expected_return_pct", "position_state_count", "metric_population"))
+MODELED_EVENT_V2_REPORT_KEYS = frozenset(("closed_outcomes_v1", "ohlcv_execution_assumptions_v1"))
 
 
-def assert_scalar_report_parity(metrics, audit, *, atol):
+def assert_scalar_report_parity(metrics, audit, *, atol, modeled_event_v2=False):
     report = audit.full_report()
-    assert set(report) == SCORE_REPORT_KEYS | COLD_REPORT_KEYS
+    expected_keys = SCORE_REPORT_KEYS | COLD_REPORT_KEYS
+    if modeled_event_v2:
+        expected_keys |= MODELED_EVENT_V2_REPORT_KEYS
+        assert MODELED_EVENT_V2_REPORT_KEYS.isdisjoint(metrics)
+        assumptions = dict(report["ohlcv_execution_assumptions_v1"])
+        assert assumptions.pop("summary").startswith("Unordered OHLCV:")
+        assert assumptions == {
+            "schema": "quantbt.ohlcv.execution-assumptions.v1",
+            "contract_id": "event_lifecycle_v2_next_bar_close",
+            "certification_scope": "DECLARED_MODEL_ONLY",
+            "sequence_basis": "UNORDERED_BAR_RANGE",
+            "path": None,
+            "observed_intrabar_order": False,
+            "joint_sequence_certified": False,
+            "individual_fill_ambiguity_is_joint_sequence_proof": False,
+            "supports_limit_entry": True,
+        }
+        assert report["closed_outcomes_v1"] == {
+            "version": "quantbt.closed-outcomes-report.v1",
+            "status": "unavailable",
+            "reason": "typed executed-outcome source authority unavailable",
+            "population": "closed_position_episode",
+            "metrics": [],
+            "source": None,
+            "source_identity": None,
+            "contract": None,
+            "contract_identity": None,
+            "result_identity": None,
+            "input_identity": None,
+            "currency": None,
+            "provenance": {},
+            "closed_action": {
+                "status": "unavailable",
+                "reason": "native authoritative action roster and closed_action contract unavailable",
+                "metrics": [],
+            },
+        }
+    assert set(report) == expected_keys
     assert SCORE_REPORT_KEYS <= metrics.keys()
     for key in SCORE_REPORT_KEYS:
         expected, actual = report[key], metrics[key]

@@ -1,0 +1,287 @@
+{
+  "admission": "docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md",
+  "approved_harness_deltas": {
+    "tools/q121_runtime/pilot164/artifact.py": {
+      "after": "aff00bc66608896701f2663f518ee881a7f04b78822faed0e4c698485aaeef53",
+      "before": "2d0aa97f06bdfa2b4c0ddd5ea8fd4dee0d5f4f7a33f61d2d88350a3dda606a38"
+    },
+    "tools/q121_runtime/pilot164/cleanup.py": {
+      "after": "c4514787480c9a9f11ce1ce0e4d69758849a7a362234068e57363909e3edc596",
+      "before": "5409485a6fa93ace3b343ac7959eb9d383fd9c220a52796a516f67de194a0231"
+    },
+    "tools/q121_runtime/pilot164/control.py": {
+      "after": "fc5693c316bdf2237209507534e652278a9bf31eb3e740410c8cf70efa861c15",
+      "before": "188e076b725f05edf6ce0af7eafd7dc1e0ee4d6bd3ab117b4a5fa547cee4dbf7"
+    },
+    "tools/q121_runtime/pilot164/forecast.py": {
+      "after": "5e6780e5f75711f144703fefd0be1099be3cdaa5e0caa74198da6316a8edb702",
+      "before": "b846d5deda74e6df3aa593ba2e55d57f0dde2a749fe6d3c812398ad76e19360f"
+    },
+    "tools/q121_runtime/pilot164/worker.py": {
+      "after": "fcc7eb2e4249a4ad2145c5165337896b35afaff2cbfc97584f81086844696eb0",
+      "before": "db953ebd39056c4edac83146f3cb56b2685580bf7903368279e291e485ca36d2"
+    }
+  },
+  "cases": [
+    {
+      "disposition": "FAIL_RETAINED_SPENT",
+      "key": "U04-cash-20",
+      "number": 2
+    },
+    {
+      "disposition": "NOT_RUN_HELD",
+      "key": "U05-partial-one-lot",
+      "number": 5
+    },
+    {
+      "disposition": "NOT_RUN_HELD",
+      "key": "U06-quota-grace-daily",
+      "number": 10
+    },
+    {
+      "disposition": "NOT_RUN_HELD",
+      "key": "U07-main-cancel-remainder",
+      "number": 28
+    }
+  ],
+  "ci_push_release": false,
+  "cleanup": {
+    "after_free_bytes": 13061656576,
+    "aggregate_charged_seconds": 58.929098876193166,
+    "before_free_bytes": 13053923328,
+    "busy_owners": [],
+    "command_seconds": 23.562557425233535,
+    "current_evidence_files": 33,
+    "current_source_pins": 1254,
+    "entry_seconds": 1.5759828879963607,
+    "environments_removed": 0,
+    "external_readonly_charge_seconds": 30,
+    "historical_files": 3172,
+    "host_pid1": "systemd",
+    "host_pids_checked": 147,
+    "native_builds": 0,
+    "network_requests": 0,
+    "new_intents": 1,
+    "observed_free_bytes_delta": 7733248,
+    "prior_intents": 58,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02"
+    ],
+    "reviewed_fifos": [
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_traversal_and_non_regular0/fifo"
+    ],
+    "reviewed_internal_fixture_symlinks": [
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_entire_batch_budget_is_chcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_cold_gate_requires_exact_current",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_cleanup_charges_guard_durcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_full_cold_blob_decode_checurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_blob_corruption_and_outsicurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_seal_rebuild_is_lossless_current",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_manifest_hash_must_be_pincurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_request_custody_is_boundecurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_interrupted_write_is_retacurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_gzip_rejection_is_boundedcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_hardlinked_pins_are_countcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_wrong_artifact_identity_rcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_symlinks_never_followed_ocurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_store_cap_must_be_a_boundcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_corrupt_staging_is_deniedcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_missing_intent_cannot_makcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_bad_array_is_rejected_befcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_uncertain_prior_intent_blcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_no_symlink_packet_pathcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_deterministic_gzip_and_excurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_digest_match_alone_cannotcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_incomplete_command_is_notcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_roundtrip_keeps_all_nestecurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_full_oracle_on_hand_expeccurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_traversal_and_non_regularcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_encoded_hash_checked_befocurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_corrupt_blob_does_not_getcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_gate_needs_both_current_ecurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_existing_unrelated_files_current",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_case_sequence_no_duplicatcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_current_output_seal_recorcurrent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_symlinks_never_followed_o1/parent",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_symlinks_never_followed_o0/alias",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_no_symlink_packet_path0/link",
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/pure-01/test_symlinks_never_followed_o2/other/694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a.blob"
+    ],
+    "scratch_absent": true,
+    "scratch_allocated_before": 6844416,
+    "seconds": 3.7905585629632697,
+    "services_stopped": 0,
+    "status": "PASS_REGISTERED_INACTIVE_SCRATCH_CLEANUP",
+    "terminal_resources": {
+      "available_ram_bytes": 7842361344,
+      "charged_command_seconds": 25.138540313229896,
+      "free_bytes": 13061656576,
+      "free_inodes": 6207310,
+      "incremental_retained_bytes": 851968,
+      "phase_unique_inode_allocated_bytes": 118018048,
+      "scratch_bytes": 0
+    }
+  },
+  "cleanup_receipt_sha256": "1755ff8a68172d7290ab55c4fd623872618de1ff66f9b28e596d130bda5c68e6",
+  "entry_sha256": "1e16b7140d7d32e1e05812a9b34ae06ac68936967494149c60d167b80532b898",
+  "first_pilot": {
+    "boundary": "PASS_CONTRACT_ONLY_BOUNDARY",
+    "components_passed_before_history": [
+      "sealed_scope",
+      "terminal_counts_positions_nav",
+      "posting_continuity_cash_fee_equations",
+      "terminal_risk",
+      "terminal_reservations"
+    ],
+    "encoded_blob_bytes": 10406,
+    "finance_rerun": false,
+    "full_output_manifest_sha256": "351bee43bc7e343b35a73c37795b6b198c3527070ed6411cd293244427fa61fd",
+    "history_failure": "pilot oracle: history position differs from supplied opportunity",
+    "history_snapshots": 12,
+    "key": "U04-cash-20",
+    "manifest_case": 2,
+    "native_status": "COMPLETE",
+    "oracle_changed": false,
+    "readback_sha256": "8da9ebe5d730ebe6e33e41db6c7f83c01149757895f9fb58e74d96fc246939ad",
+    "receipt_sha256": "d68e591177c073a56be0721982d6c242350f37d713d17ba0c457e404d1de41d9",
+    "simulate_seconds": 0.016600692993961275,
+    "status": "FAIL_RETAINED_SPENT",
+    "terminal": {
+      "balance_counts": [
+        3000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fee_counts": 0,
+      "nav": "20",
+      "position_lots": -1,
+      "risk_status": "SolventAndLiquid"
+    }
+  },
+  "full_guide_pass": false,
+  "final_static_checks": {
+    "status": "PASS_METADATA_ONLY_NOT_ACCOUNT_QUALIFICATION",
+    "new_document_links_checked": 14,
+    "git_diff_check": "PASS",
+    "source_pins_preserved": 1254,
+    "historical_files_preserved": 3172,
+    "approved_post_cleanup_existing_metadata_deltas": ["upgrade/implement.md"],
+    "native_or_test_reruns": 0
+  },
+  "guards": {
+    "case-01": {
+      "child_receipt_sha256": "d68e591177c073a56be0721982d6c242350f37d713d17ba0c457e404d1de41d9",
+      "peak_rss_bytes": 217083904,
+      "receipt_sha256": "17220b42dea549cbcb7ef82f3d7bdc8a24cc93847abc2c236a4cf65923237ee4",
+      "seconds": 4.8230807420331985,
+      "status": "FAIL_RETAINED"
+    },
+    "probe-01": {
+      "child_receipt_sha256": "47fcc42057723982074233cca378d0642e47d177bf91ba78be3e3435f55f43b6",
+      "peak_rss_bytes": 218198016,
+      "receipt_sha256": "24ae938013c7ca779b0405a3932250aeacba11eccab98039a2def3ca32918555",
+      "seconds": 6.112762242089957,
+      "status": "PASS"
+    },
+    "pure-01": {
+      "child_receipt_sha256": "12ada3d2ff24d986e9a6d891ffd1fd00b48d5a7afad31cf9802344a0b16dd69e",
+      "peak_rss_bytes": 137879552,
+      "receipt_sha256": "7cb3cc60c71b5fcb40988a4b86425e42204e526ad3d83e00e0dec79276ab1f96",
+      "seconds": 8.79387408006005,
+      "status": "PASS"
+    },
+    "restore-01": {
+      "child_receipt_sha256": "9c3c5535da5d075a1e0c343d7ff1f44e8176c1268a023bc5801148a4d70a6b81",
+      "peak_rss_bytes": 31305728,
+      "receipt_sha256": "5a69c2d848762b3d5d2dad47390b02456d39f205343f770ec42acbb843b348fb",
+      "seconds": 3.83284036105033,
+      "status": "PASS"
+    }
+  },
+  "historical_files_preserved": 3172,
+  "http_requests": 0,
+  "identity": {
+    "core_origin": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+    "descriptor": {
+      "core_abi": "0.5",
+      "data_schema": "quantbt.data_capability_manifest.v1",
+      "instrument_schema": "quantbt.instrument_definition.v1",
+      "native_api": "0.4",
+      "numeric_policy": "quantbt.numeric_policy.v1",
+      "request_schema": "quantbt.execution_request.q121.v1",
+      "required_capabilities": [
+        "financial_envelope_v1",
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "order_recorded_reports_v1",
+        "financial_observations_v1",
+        "order_effective_rules_v1",
+        "liquidity_execution_v1",
+        "order_algorithms_v1",
+        "package_execution_v1",
+        "historical_funding_entitlement_v1",
+        "order_risk_observations_v1",
+        "financial_observation_budget_v2"
+      ],
+      "result_schema": "quantbt.execution_result.q121.v1"
+    },
+    "extension_sha256": "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626",
+    "fingerprints": {
+      "U04-cash-20": "a9557fbc2e14f395a616b79d0a8399b089b660684a47c147c1b0b9915d0bde93",
+      "U05-partial-one-lot": "9778d55c737b565b213aa9af86c9ab4c2e571ed0114fcde626033660e26deb1f",
+      "U06-quota-grace-daily": "7779a7e760613bbb0150ff921b57d96462dea7671704d070abfadf6cac46a714",
+      "U07-main-cancel-remainder": "53017d0f984a7db3a34dd8150a906bf5c95151c3d9cf4533a9cb232a750726f4"
+    },
+    "native_calls": 0,
+    "origin": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/native/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "package_origin": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02/native/_quantbt_native/__init__.py",
+    "status": "PASS_ACTUAL_LOADED_ORIGIN_AND_HANDSHAKES",
+    "wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+  },
+  "new_builds": 0,
+  "next_decision": "APPROVAL_REQUIRED_FOR_COLD_HISTORY_ORACLE_CORRECTION_TESTS_AND_SAVED_PACKET_RECONCILIATION_THEN_THREE_UNSPENT_PILOTS_ONLY_AFTER_PASS_NO_ACCOUNT_RERUN",
+  "next_phase_started": false,
+  "optimizer_attempts": 0,
+  "original_intents": {
+    "after": 59,
+    "before": 58,
+    "new": 1,
+    "retries": 0
+  },
+  "original_manifest_cases": {
+    "not_run": 32,
+    "other_unadmitted": 29,
+    "spent_failed": 2,
+    "total": 34
+  },
+  "phase": "Q121-16.4",
+  "qualified_rust_pins_preserved": 303,
+  "read_only_review": {
+    "additional_budget_regression_controls_added": true,
+    "closed": true,
+    "delegates": 1,
+    "pre_execution_findings_fixed": 6,
+    "second_review": "NO_REMAINING_CONCRETE_FINDINGS_IN_BOUNDED_STATIC_RECHECK"
+  },
+  "resource_scope": "GUARDED_COMMAND_COST_NOT_CONVERSATION_WALL_TIME_OR_PERFORMANCE_BENCHMARK",
+  "schema": "quantbt.q121164.four_pilot_successor_result.v1",
+  "source_pins": 1254,
+  "status": "FAIL_RETAINED_HISTORY_ORACLE_THREE_PILOTS_HELD",
+  "tests": {
+    "failed": 0,
+    "financial_calls": 0,
+    "new_successor_tests": 48,
+    "pure_boundary": "PASS_CONTRACT_ONLY_BOUNDARY",
+    "skipped": 0,
+    "total": 225
+  },
+  "wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+}

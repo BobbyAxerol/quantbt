@@ -1,0 +1,172 @@
+{
+  "comparators": {
+    "B0": "installed1.2.0/native0.4.3 exact retained wheels",
+    "B1": "pinned checkout, original declared backend/reference contract",
+    "B2": "later candidate; no artifact exists yet"
+  },
+  "counters": [
+    "bars",
+    "events",
+    "commands",
+    "fills",
+    "copied_bytes",
+    "callback_crossings",
+    "retained_bytes",
+    "peak_rss",
+    "cache_state",
+    "fallback_reason"
+  ],
+  "partitions": [
+    "load_validate_prepare",
+    "strategy_context",
+    "matching",
+    "account_carry_settlement",
+    "risk_valuation",
+    "metrics",
+    "render_serialize_flush"
+  ],
+  "policy": {
+    "changed_economics": "separate corrected-contract workload, never parity with known bug",
+    "cold_fresh_process_repeats": 5,
+    "confidence": 0.95,
+    "decision": "freeze guide31.7 defaults for same-contract comparisons",
+    "existing_fast_path_median_ratio_max": 1.05,
+    "new_economics": "pilot budget before optimization; no arbitrary latency promise",
+    "noisy_short_cell": "INCONCLUSIVE_BENCHMARK",
+    "numeric_threads": 1,
+    "p95_ratio_max": 1.1,
+    "paired_alternating_repeats": 20,
+    "warmup_repeats": 3,
+    "working_rss_ratio_max": 1.1
+  },
+  "schema": "quantbt.q121.benchmark_plan.v1",
+  "status": "REGISTERED_BEFORE_FINANCIAL_PATCH",
+  "workloads": [
+    {
+      "binding_id": "target",
+      "contract": "units/close/gross-cross; same fee/slippage/funding/constraints",
+      "id": "target_units",
+      "retention": "score,compact,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "pct_equity",
+      "contract": "legacy transition; canonical fee/2 and execution-position semantics",
+      "id": "pct_transition",
+      "retention": "score,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "static_event",
+      "contract": "same exogenous command IDs/v2-close or v3-next-open; compare separately",
+      "id": "static_commands",
+      "retention": "score,compact,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "callback",
+      "contract": "same actual-feedback Python policy; no numeric substitute",
+      "id": "generic_callback",
+      "retention": "minimal,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "reactive_numeric",
+      "contract": "same certified numeric policy and wake schedule",
+      "id": "numeric_reactive",
+      "retention": "score,compact,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "intrabar_rust",
+      "contract": "same session/bracket/funding/ambiguity and terminal policy",
+      "id": "intrabar",
+      "retention": "score,audit",
+      "size": 100000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "portfolio",
+      "contract": "eight symbols; same admission/order/leverage and execution authority",
+      "id": "shared_portfolio",
+      "retention": "minimal,audit",
+      "size": 20000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "bounded_package",
+      "contract": "same policy/leg quantities; not new currency-graph comparison",
+      "id": "bounded_package",
+      "retention": "score,audit",
+      "size": 10000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "options",
+      "contract": "same premium/currency/settlement/margin and hedge contract",
+      "id": "options",
+      "retention": "minimal,audit",
+      "size": 1000,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "wfo",
+      "contract": "fixed16-candidate synthetic small-fold roster; modes1..5 separately",
+      "id": "wfo_five_modes",
+      "retention": "score,selected_audit",
+      "size": 4096,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "mode5",
+      "contract": "same sealed observations/geometry/objectives/selectors/sampler sequence",
+      "id": "diagnostics_mode5",
+      "retention": "diagnostics,decision",
+      "size": 4096,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "diagnostics",
+      "contract": "same completed account/retained ledgers; numerical versus rendering costs separate",
+      "id": "plot_report",
+      "retention": "json,light_png,dark_png",
+      "size": 4096,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "arbitrage",
+      "contract": "120 simulated days; explicit carry/claims/expiry/debt; no dense/no-cost substitute",
+      "id": "new_finance_sparse",
+      "retention": "score,audit",
+      "size": 120,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    },
+    {
+      "binding_id": "apf",
+      "contract": "same artifact/return/flow/overlap/estimator/allocation contract",
+      "id": "apf",
+      "retention": "json,panels,optional_png",
+      "size": 4096,
+      "status": "NOT_MEASURED",
+      "timing_claim": "NO_SPEEDUP_CLAIM"
+    }
+  ]
+}

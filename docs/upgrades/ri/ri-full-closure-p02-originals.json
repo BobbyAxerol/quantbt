@@ -1,0 +1,635 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 2,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T01:35:26.148286+00:00",
+  "baseline": {
+    "ri": "5df2e2fb3dd603299fba65d907377bd243fd2aff",
+    "q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-native-partial-cancel-69/exit-custody.json"
+  },
+  "steps": [
+    {
+      "step": 6,
+      "status": "SCOPED_PASS",
+      "observed": "Registered exact owner, role, cutoff, original source and per-family eligibility for five owner request groups and six pilot families."
+    },
+    {
+      "step": 7,
+      "status": "SCOPED_PASS",
+      "observed": "Recomputed ten account windows and verified 38 original observer publications and twelve typed capture rows."
+    },
+    {
+      "step": 8,
+      "status": "SCOPED_PASS",
+      "observed": "Bound both unavailable targets to exact prior sizing/risk witnesses and rejected false completion from /68 and /69 owner evidence."
+    },
+    {
+      "step": 9,
+      "status": "SCOPED_PASS",
+      "observed": "Reconciled all 15,991 original gap dispositions while verifying the /69 chain with zero external reads."
+    },
+    {
+      "step": 10,
+      "status": "SCOPED_PASS",
+      "observed": "Published authorized archive inventory, precise missing original inputs, planned-only replay candidates and approval boundaries."
+    }
+  ],
+  "verification": {
+    "exact_evidence": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/retained-control/evidence.json",
+      "sha256": "e5dae06df9ec4f9bd07cebb942c407be237ede1728b20d3a3d11b3c64bed2671"
+    },
+    "archive_inventory": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/retained-control/archive-inventory.json",
+      "sha256": "88cf3496efb57d24eb12aa406b3a518931af0aa8c8acba45b1fcdbfb9c88c900"
+    },
+    "exact_sources": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/retained-control/inventory.json",
+      "sha256": "ca98d5d08f7848f6d41299b229ce17f24f9e3a69d2127d003f3a8604cb3bf365"
+    },
+    "current_sources": {
+      "mode4_development_account_windows": 10,
+      "matured_observer_labels": 38,
+      "native_reset_registration_rows": 12,
+      "exact_original_slot_books": 8,
+      "producer_only_imported_and_partial_cancel": {
+        "cross": {
+          "imported": [
+            29,
+            null
+          ],
+          "imported_metric": [
+            2,
+            24,
+            12,
+            0.5
+          ],
+          "audited_imported_cash_anchors": [
+            600,
+            830
+          ],
+          "partial": {
+            "10": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "11": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "31": {
+              "metrics": [
+                1.0,
+                -8.0,
+                3.0,
+                0.0
+              ],
+              "times": [
+                null,
+                31
+              ]
+            },
+            "35": {
+              "metrics": [
+                2.0,
+                6.0,
+                6.0,
+                0.5
+              ],
+              "times": [
+                34,
+                31
+              ]
+            }
+          },
+          "restored": {
+            "callbacks": [
+              34
+            ],
+            "fills": 0,
+            "inherited": 5
+          }
+        },
+        "isolated": {
+          "imported": [
+            29,
+            null
+          ],
+          "imported_metric": [
+            2,
+            24,
+            12,
+            0.5
+          ],
+          "audited_imported_cash_anchors": [
+            600,
+            830
+          ],
+          "partial": {
+            "10": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "11": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "31": {
+              "metrics": [
+                1.0,
+                -8.0,
+                3.0,
+                0.0
+              ],
+              "times": [
+                null,
+                31
+              ]
+            },
+            "35": {
+              "metrics": [
+                2.0,
+                6.0,
+                6.0,
+                0.5
+              ],
+              "times": [
+                34,
+                31
+              ]
+            }
+          },
+          "restored": {
+            "callbacks": [
+              34
+            ],
+            "fills": 0,
+            "inherited": 5
+          }
+        }
+      }
+    },
+    "custody": {
+      "rows": 15991,
+      "layers": 553,
+      "missing": 15988,
+      "changed": 3,
+      "external_files_opened": 0
+    },
+    "independent_looks": 0,
+    "financial_replays": 0,
+    "owner_prerequisites": [
+      {
+        "owner": [
+          "Q121",
+          "native account/venue custodian",
+          "original sizing study owner"
+        ],
+        "exact": "250 USD original execution fill and cutoff-24 snapshot",
+        "requires": [
+          "physical owner and venue",
+          "same original run or compatible registered matched arm",
+          "native order and fill identity for the prepared 0.25 lot",
+          "reporting currency, effective fee and historical FX",
+          "time-24 actor frontier with NAV, cash, amount due and exact original source/grant"
+        ],
+        "impact": "Full native sizing and time-24 observed cash shortfall are open.",
+        "eligible_witness": {
+          "sizing_500": {
+            "allocation_fraction": 0.5,
+            "contract_size": 10.0,
+            "entry_fraction": 1.0,
+            "equity_basis": 1000,
+            "fill_price": 100.0,
+            "owner_request_sha256": "db532862f5b6ca33ca8c8c18106dd76cdbbc8b1848319e684cb81aa5c9423011",
+            "prepared_notional": 500.0,
+            "prepared_quantity": 0.5,
+            "retained_fill_status": "OWNER_ORIGINAL_NUMBA_REFERENCE_AND_RUST_PARITY_RECEIPT"
+          },
+          "prepared_250": {
+            "allocation_fraction": 0.5,
+            "contract_size": 10.0,
+            "entry_fraction": 0.5,
+            "equity_basis": 1000,
+            "fill_price": 100.0,
+            "prepared_notional": 250.0,
+            "prepared_quantity": 0.25,
+            "retained_fill_status": "ORIGINAL_MATCHED_250_FILL_UNAVAILABLE"
+          },
+          "risk": {
+            "available_counts": 120000,
+            "due_counts": 1030000,
+            "full_actor_frontier_packet": "UNAVAILABLE_AT_24",
+            "native_quantum": "0.0001",
+            "nav": 59,
+            "qualification": "ORIGINAL_CERTIFIED_JUNIT_AND_PINNED_ASSERTIONS",
+            "shortfall_counts": 910000,
+            "status": "SolventButCurrencyShortfall",
+            "test_id": "test_recalled_financed_graph_is_solvent_but_cash_short_without_free_repayment"
+          }
+        },
+        "existing_profile_rejection": "The /68 imported cash anchors and /69 partial cancel clocks have different registered actor/profile and do not supply either original."
+      },
+      {
+        "owner": [
+          "Q121",
+          "portfolio producer"
+        ],
+        "exact": "same-capital, same-horizon, same-economics resource pair",
+        "requires": [
+          "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+          "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+          "REJECT_MISS_EXPIRY_ROSTER",
+          "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+          "FULL_SLOT_PROTECTED_REDUCE_RISK"
+        ],
+        "impact": "RI-10 PLAN_ONLY; native actor protection and original decisions remain gated."
+      },
+      {
+        "owner": [
+          "QMS",
+          "WFO",
+          "Mode 5",
+          "capture producer"
+        ],
+        "exact": "broader original capture, label and live activation join",
+        "requires": [
+          "exact actor, request, registered trial and result",
+          "original label maturity and current grants",
+          "observed pending orders, liabilities and activation receipts"
+        ],
+        "impact": "Reset/development identities do not establish the broader deployment claim."
+      },
+      {
+        "owner": [
+          "Regime Lab",
+          "pilot owners"
+        ],
+        "exact": "authorized original historical lab and eligible pilot scopes",
+        "requires": [
+          "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+          "original HMA/E-D traces, per-family source manifests and independent usability review"
+        ],
+        "impact": "Historical remedy and broader pilot evidence remain unestablished."
+      },
+      {
+        "owner": [
+          "Guide custodian",
+          "workstation custodian",
+          "Q121"
+        ],
+        "exact": "recover hash-matched original custody or obtain specific disposition",
+        "requires": [
+          "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+          "15,987 exact workstation originals and original preimages for three changed paths"
+        ],
+        "impact": "Full inherited preservation gate remains open."
+      }
+    ],
+    "prospective_experiments": [
+      {
+        "phase": 8,
+        "question": "original 250 fill parity",
+        "scope_needed": "producer request identity, same owner, market, last observation and fill/terminal audit"
+      },
+      {
+        "phase": 8,
+        "question": "matched same-capital slots",
+        "scope_needed": "full candidate/anchor opportunity and admission roster with prior ownership and protections"
+      },
+      {
+        "phase": 8,
+        "question": "reactive migration under shared liabilities",
+        "scope_needed": "registered causal activation, unchanged economics and original pending order/debt feedback"
+      }
+    ],
+    "pilot_sources": [
+      {
+        "id": "RI-PILOT-01",
+        "family": "trend_following",
+        "role": "HISTORICAL_DEVELOPMENT",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1",
+        "test_scope": "SCOPED_QUICK",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact opening exposure, matched cost-adjusted comparator and independently recorded context"
+        },
+        "required": [
+          "state/episode attribution",
+          "exposure-matched reference",
+          "entry or exit hypothesis"
+        ],
+        "next_phase": 10
+      },
+      {
+        "id": "RI-PILOT-02",
+        "family": "mean_reversion",
+        "role": "MODELED_CONTROL",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454",
+        "test_scope": "BLOCKED_DATA",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Authorized original reversion family, campaign path and competing stop roster"
+        },
+        "required": [
+          "entry cohort",
+          "recovery and competing failures",
+          "risk/exit control"
+        ],
+        "next_phase": 10
+      },
+      {
+        "id": "RI-PILOT-03",
+        "family": "dynamic_grid_or_pyramiding",
+        "role": "MODELED_CONTROL",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "f8d8fccd7cf5c2b757852c3c3752708013006e87258b2a964b572a3c9e41fdbe",
+        "test_scope": "SCOPED_CONTROL_ONLY",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Freeze safety-size and a fixed-size incumbent on both paths; a nonnegative paired change under both paths falsifies deterioration."
+        },
+        "required": [
+          "fill-linked inventory",
+          "risk/spacing/size hypothesis"
+        ],
+        "next_phase": 10
+      },
+      {
+        "id": "RI-PILOT-04",
+        "family": "sparse_or_reactive",
+        "role": "MODELED_CONTROL",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "8368ca0e9365dd4baae6e9577ec163133c131df56fb16200e5f76c45b5530652",
+        "test_scope": "SCOPED_CONTROL_ONLY",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact unique opportunities, no-order cases and terminal feedback for a registered sparse strategy"
+        },
+        "required": [
+          "unique opportunity IDs or scoped blocker",
+          "actual activity and fills"
+        ],
+        "next_phase": 10
+      },
+      {
+        "id": "RI-PILOT-05",
+        "family": "funding_or_basis_arb",
+        "role": "HISTORICAL_DEVELOPMENT_WITH_MODELED_EXECUTION",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725",
+        "test_scope": "SCOPED_NATIVE_ORACLE",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Test financing-only attribution at fixed actual hedge/costs. Changed hedge exposure or unexplained residual falsifies the claim."
+        },
+        "required": [
+          "actual carry/funds/leg fees",
+          "unwind or hedge comparator",
+          "recognition and settlement when applicable"
+        ],
+        "next_phase": 10
+      },
+      {
+        "id": "RI-PILOT-06",
+        "family": "multi_alpha_portfolio",
+        "role": "HISTORICAL_MODELLED_SHARED_ACCOUNT",
+        "reviewer": null,
+        "cutoff": "2026-11-28T23:04:45.479870+00:00",
+        "source": "ac1ecde0ae99da571c429e30b39d30554e33158b19d6d2ad78f500ae32a3be96",
+        "test_scope": "SCOPED_HISTORICAL_APF",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Registered common regime and same-account resource use before inferring displacement."
+        },
+        "required": [
+          "P0/Pcash/Pnew same-capital evidence",
+          "risk/tail scope",
+          "replay guard"
+        ],
+        "next_phase": 10
+      }
+    ],
+    "archived_lab": {
+      "archived_name": "REGIME_LAB_ACTUAL_SOURCE_AUDIT_VI.md",
+      "expected_sha256": "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+      "status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE"
+    }
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-05/06",
+        "QMS",
+        "Q121"
+      ],
+      "item": "Broader admissible observer and score mappings require producer-backed common ownership and publication state."
+    },
+    {
+      "owner": [
+        "RI-09/10",
+        "Q121"
+      ],
+      "item": "Authenticated resource and slot plans require their original physical owner capability."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "native account/venue custodian",
+        "original sizing study owner"
+      ],
+      "exact": "250 USD original execution fill and cutoff-24 snapshot",
+      "requires": [
+        "physical owner and venue",
+        "same original run or compatible registered matched arm",
+        "native order and fill identity for the prepared 0.25 lot",
+        "reporting currency, effective fee and historical FX",
+        "time-24 actor frontier with NAV, cash, amount due and exact original source/grant"
+      ],
+      "impact": "Full native sizing and time-24 observed cash shortfall are open.",
+      "eligible_witness": {
+        "sizing_500": {
+          "allocation_fraction": 0.5,
+          "contract_size": 10.0,
+          "entry_fraction": 1.0,
+          "equity_basis": 1000,
+          "fill_price": 100.0,
+          "owner_request_sha256": "db532862f5b6ca33ca8c8c18106dd76cdbbc8b1848319e684cb81aa5c9423011",
+          "prepared_notional": 500.0,
+          "prepared_quantity": 0.5,
+          "retained_fill_status": "OWNER_ORIGINAL_NUMBA_REFERENCE_AND_RUST_PARITY_RECEIPT"
+        },
+        "prepared_250": {
+          "allocation_fraction": 0.5,
+          "contract_size": 10.0,
+          "entry_fraction": 0.5,
+          "equity_basis": 1000,
+          "fill_price": 100.0,
+          "prepared_notional": 250.0,
+          "prepared_quantity": 0.25,
+          "retained_fill_status": "ORIGINAL_MATCHED_250_FILL_UNAVAILABLE"
+        },
+        "risk": {
+          "available_counts": 120000,
+          "due_counts": 1030000,
+          "full_actor_frontier_packet": "UNAVAILABLE_AT_24",
+          "native_quantum": "0.0001",
+          "nav": 59,
+          "qualification": "ORIGINAL_CERTIFIED_JUNIT_AND_PINNED_ASSERTIONS",
+          "shortfall_counts": 910000,
+          "status": "SolventButCurrencyShortfall",
+          "test_id": "test_recalled_financed_graph_is_solvent_but_cash_short_without_free_repayment"
+        }
+      },
+      "existing_profile_rejection": "The /68 imported cash anchors and /69 partial cancel clocks have different registered actor/profile and do not supply either original."
+    },
+    {
+      "owner": [
+        "Q121",
+        "portfolio producer"
+      ],
+      "exact": "same-capital, same-horizon, same-economics resource pair",
+      "requires": [
+        "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+        "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+        "REJECT_MISS_EXPIRY_ROSTER",
+        "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+        "FULL_SLOT_PROTECTED_REDUCE_RISK"
+      ],
+      "impact": "RI-10 PLAN_ONLY; native actor protection and original decisions remain gated."
+    },
+    {
+      "owner": [
+        "QMS",
+        "WFO",
+        "Mode 5",
+        "capture producer"
+      ],
+      "exact": "broader original capture, label and live activation join",
+      "requires": [
+        "exact actor, request, registered trial and result",
+        "original label maturity and current grants",
+        "observed pending orders, liabilities and activation receipts"
+      ],
+      "impact": "Reset/development identities do not establish the broader deployment claim."
+    },
+    {
+      "owner": [
+        "Regime Lab",
+        "pilot owners"
+      ],
+      "exact": "authorized original historical lab and eligible pilot scopes",
+      "requires": [
+        "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+        "original HMA/E-D traces, per-family source manifests and independent usability review"
+      ],
+      "impact": "Historical remedy and broader pilot evidence remain unestablished."
+    },
+    {
+      "owner": [
+        "Guide custodian",
+        "workstation custodian",
+        "Q121"
+      ],
+      "exact": "recover hash-matched original custody or obtain specific disposition",
+      "requires": [
+        "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+        "15,987 exact workstation originals and original preimages for three changed paths"
+      ],
+      "impact": "Full inherited preservation gate remains open."
+    }
+  ],
+  "approval": {
+    "next_phase": 3,
+    "further_for_next_phase": false,
+    "separate": [
+      "new rights",
+      "replay/optimizer",
+      "independent confirmation",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "parallel": {
+    "primary_status": [
+      "M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_replay.py",
+      " M upgrade/implement.md",
+      "?? tests/q12116/test_recorded_order_integrity.py",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "affected": "recorded order integrity, financial owner/source and receipt observation",
+    "q121_owns_producer": true,
+    "ri_owns_archive_entitlement": true
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/custody.json",
+      "sha256": "d5661a9ea1ed7a2001c44fd94645b2cbdae463c864d92d2cf5562ad4391770c6"
+    },
+    "status": "PASS",
+    "protected_paths": 120,
+    "before": {
+      "bytes": 5512773632,
+      "inodes": 5557688
+    },
+    "after": {
+      "bytes": 5512777728,
+      "inodes": 5557689
+    },
+    "observed_free_bytes": 4096,
+    "remaining_scratch_bytes": 0
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/admission.json",
+    "sha256": "39228318beb3d224fadac85779b776ac05c1691638f4ef1494096965b67cd0e2"
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p02/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "2c5671e8035ddec733d326b27352aba3d97385b33c0fb34bb34af09b8cf02106"
+  }
+}

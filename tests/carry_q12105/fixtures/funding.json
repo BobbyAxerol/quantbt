@@ -1,0 +1,47 @@
+{
+  "schema": "q12105.reference.v1",
+  "pack_id": "ADP-CARRY-Q12105-FUNDING-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "Hand-authored arithmetic examples from the approved Q121-05 specification; no observed prices, venue rules, private alpha, or private data.",
+    "guide_sections": ["2.3", "9", "10.1", "10.2", "30.6", "30.7", "30.11", "Q121-05", "37-43"],
+    "profile_scope": "Generic linear funding model v1, not a venue claim. All opening positions are supplied actual facts; no matching is certified."
+  },
+  "numeric_contract": {
+    "intermediate_decimal_precision": 512,
+    "encoding": "Financial values are decimal strings; clocks and sequences are integer seconds relative to synthetic epoch 0.",
+    "rounding_layer": "Round each native funding entitlement once, before cash attribution; never round a daily sum instead.",
+    "units": {"contracts": "signed contracts, short negative", "multiplier": "BASE per contract", "price": "QUOTE per BASE", "rate": "decimal per settlement event", "cash": "QUOTE"}
+  },
+  "limitations": [
+    "Reference computes settlement arithmetic and identity-scoped replay expectations only. Native binding, public-route parity and actor-prefix tests remain NOT_RUN.",
+    "Candle/reporting grids do not create entitlement. Supplied reference prices are not filled from candles.",
+    "Final rates are settlement facts, not observations eligible for an earlier strategy decision."
+  ],
+  "cases": [
+    {
+      "case_id": "actual_three_requested_ten_two_instruments_no_candles",
+      "kind": "funding",
+      "profile_id": "generic-linear-funding-v1",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "opening_cash": "100",
+      "opening_state_mode": "SUPPLIED_SYNTHETIC_SNAPSHOT",
+      "market_candles": [],
+      "planned_reporting_grids": ["1m", "1h", "1D"],
+      "clock_contract": "Entitlement snapshot at boundary; final observation available one second later; cash posts two seconds after boundary. Same-time independent instruments use explicit sequence. Replay delivery has a new row ID but the original economic identity.",
+      "hand_calculation": "A short3, not requested10: -(-3)*1*100*0.001=+0.3 QUOTE. B short2 with multiplier2, price50, negative rate-0.002 pays0.4. A replay and explicit zero add0. Later A negative funding pays0.3; reduced actual short1 receives0.1. Net=-0.3; cash=99.7.",
+      "events": [
+        {"event_id": "predicted-A", "economic_second": 28000, "sequence": 0, "kind": "rate_observation", "instrument_id": "SYNTH-PERP-A", "rate_role": "ESTIMATED_FOR_DECISION", "rate": "0.009", "rate_unit": "decimal_per_event", "available_second": 28000, "expected": {"status": "OBSERVED_ONLY", "amount": "0", "cash": "100", "funding_total": "0"}},
+        {"event_id": "final-A-observed", "economic_second": 28801, "sequence": 0, "kind": "rate_observation", "instrument_id": "SYNTH-PERP-A", "rate_role": "FINAL_FOR_SETTLEMENT", "rate": "0.001", "rate_unit": "decimal_per_event", "available_second": 28801, "expected": {"status": "OBSERVED_ONLY", "amount": "0", "cash_delta": "0", "cash": "100"}},
+        {"event_id": "A-positive-first", "economic_second": 28802, "sequence": 0, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-A", "settlement_id": "boundary-1", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 28800, "final_rate_available_second": 28801, "actual_eligible_contracts": "-3", "requested_contracts": "-10", "base_per_contract": "1", "quote_per_base": "100", "final_rate": "0.001", "rate_unit": "decimal_per_event", "expected": {"status": "SETTLED", "raw_amount": "0.3", "amount": "0.3", "requested_counterfactual_amount": "1.0", "completion_shortfall_amount": "0.7", "cash": "100.3", "funding_total": "0.3"}},
+        {"event_id": "B-negative-same-boundary", "economic_second": 28802, "sequence": 1, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-B", "settlement_id": "boundary-1", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 28800, "final_rate_available_second": 28801, "actual_eligible_contracts": "-2", "requested_contracts": "-2", "base_per_contract": "2", "quote_per_base": "50", "final_rate": "-0.002", "rate_unit": "decimal_per_event", "expected": {"status": "SETTLED", "amount": "-0.4", "completion_shortfall_amount": "0", "cash": "99.9", "funding_total": "-0.1"}},
+        {"event_id": "A-replay-new-delivery", "economic_second": 28803, "sequence": 0, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-A", "settlement_id": "boundary-1", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 28800, "final_rate_available_second": 28801, "actual_eligible_contracts": "-3", "requested_contracts": "-10", "base_per_contract": "1", "quote_per_base": "100", "final_rate": "0.001", "rate_unit": "decimal_per_event", "expected": {"status": "DUPLICATE_IGNORED", "entitled_amount": "0.3", "amount": "0", "cash_delta": "0", "cash": "99.9", "funding_total": "-0.1"}},
+        {"event_id": "A-explicit-zero", "economic_second": 57602, "sequence": 0, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-A", "settlement_id": "boundary-2", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 57600, "final_rate_available_second": 57601, "actual_eligible_contracts": "-3", "requested_contracts": "-10", "base_per_contract": "1", "quote_per_base": "100", "final_rate": "0", "rate_unit": "decimal_per_event", "rate_provenance": "Explicit supplied zero, not an imputed missing observation.", "expected": {"status": "SETTLED", "amount": "0", "cash": "99.9"}},
+        {"event_id": "A-negative-next-day", "economic_second": 86402, "sequence": 0, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-A", "settlement_id": "boundary-3", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 86400, "final_rate_available_second": 86401, "actual_eligible_contracts": "-3", "requested_contracts": "-10", "base_per_contract": "1", "quote_per_base": "100", "final_rate": "-0.001", "rate_unit": "decimal_per_event", "expected": {"amount": "-0.3", "requested_counterfactual_amount": "-1.0", "completion_shortfall_amount": "-0.7", "cash": "99.6", "funding_total": "-0.4"}},
+        {"event_id": "A-after-supplied-reduction", "economic_second": 115202, "sequence": 0, "kind": "funding_settlement", "run_id": "synthetic-run", "account_id": "carry-account", "instrument_id": "SYNTH-PERP-A", "settlement_id": "boundary-4", "profile_id": "generic-linear-funding-v1", "revision": 0, "currency": "QUOTE", "entitlement_second": 115200, "final_rate_available_second": 115201, "actual_eligible_contracts": "-1", "requested_contracts": "-10", "base_per_contract": "1", "quote_per_base": "100", "final_rate": "0.001", "rate_unit": "decimal_per_event", "expected": {"amount": "0.1", "requested_counterfactual_amount": "1", "completion_shortfall_amount": "0.9", "cash": "99.7", "funding_total": "-0.3"}}
+      ]
+    }
+  ]
+}

@@ -25,8 +25,9 @@ class Mode5MetricPolicy:
         self.calibration = calibration
         self.policy = calibration.binding.data["metrics"]
         self.evaluations = 0
+        self.retain_ri_clock = getattr(calibration, "retain_ri_reset_clock", False)
 
-    def observe(self, result, index):
+    def observe(self, result, index, *, retain_ri_clock=False):
         if hasattr(result, "accounting"):
             a = result.accounting
             equity = pd.Series(a.equity, index=a.datetime_index)
@@ -78,7 +79,7 @@ class Mode5MetricPolicy:
             item = getattr(result, name, None)
             if item is not None:
                 finance[name] = array_identity(item.to_numpy() if hasattr(item, "to_numpy") else item)
-        return dict(schema="quantbt.mode5.observation.v1", account_identity=account_id, finance=finance,
+        row = dict(schema="quantbt.mode5.observation.v1", account_identity=account_id, finance=finance,
             metric_contract=contract.identity, daily_returns=values.tolist(), daily_count=n,
             partial_days=int(partial.sum()), raw_sharpe=raw_sharpe,
             utility=utility.to_metadata(), psr=psr.to_metadata(), net_return=ret,
@@ -92,9 +93,21 @@ class Mode5MetricPolicy:
             execution_contract=result.metadata.get("execution_contract"),
             initial_capital=float(result.initial_capital), final_equity=float(marks[-1]))
 
+        if retain_ri_clock:
+            periods = obs.returns
+            row["ri_reset_clock"] = dict(start_ns=contract.baseline_time_ns, end_ns=contract.scope_end_ns,
+                ends_ns=periods.end_times_ns.tolist() if periods is not None else [],
+                partial=periods.partial_mask.tolist() if periods is not None else [],
+                disposition="TERMINAL" if bankrupt or row["liquidated"] else "OBSERVED")
+        return row
+
     def score(self, result, index):
-        row = self.observe(result, index)
-        return dict(sharpe=row["raw_sharpe"] or 0., turnover=float(row["closed_records"]),
+        row = self.observe(result, index, retain_ri_clock=self.retain_ri_clock)
+        clock = row.pop("ri_reset_clock", None)
+        scored = dict(sharpe=row["raw_sharpe"] or 0., turnover=float(row["closed_records"]),
             trade_count=float(row["closed_records"]), mean_return=row["net_return"] or 0.,
             volatility=0., max_drawdown_pct=100*(row["max_drawdown"] or 0.),
             mode5_observation=row)
+        if clock is not None:
+            scored["mode5_ri_reset_clock"] = clock
+        return scored

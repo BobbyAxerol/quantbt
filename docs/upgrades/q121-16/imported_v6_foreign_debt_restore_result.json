@@ -1,0 +1,44 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "329dcd2ccc67b215a3d267caae1c8bdf0da28ade0557b415c6f4a03cb3db66a8",
+  "cold": {
+    "distinct_process_runs": 18,
+    "durable_terminal_receipts": [
+      36
+    ],
+    "original_native_books": 4,
+    "physical_replays": 0,
+    "status": "PASS",
+    "terminal_restored_books": 6
+  },
+  "exact_artifacts": {
+    "native-wheel": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "sdist": "72845ec9e4cfdf71ba6af3f8d1415083f13b5360510ef87a7a2b73a26c124e1c",
+    "sdist-wheel": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7",
+    "wheel": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7"
+  },
+  "final_validation_parent_sha256": "033d4204de7f4d84c86b4293ec65d2f220d45302a429a220baf06937de9c31cf",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 156,
+  "rust_ignored": 12,
+  "rust_reused_passed": 1035,
+  "scope": "audited native recorded V6 imported foreign-currency debt, native principal and interest cash, causal FX, both margin laws and paid receipt",
+  "software_gate_receipts": {
+    "build-core-imported-foreign-debt-01": "7bd6b9854b79a60296f38135b79ef419c4b63c00e8a42ca5fad501dbcfe1d423",
+    "maintained-sdist-wheel-01": "b4402176914d96b5d0b9bf9454fc8fe78be00747d97f7df36e6930038b7c737b",
+    "maintained-source-01": "2e7ac6738922166414610a8b8976fc7633c42cd399173f56dd7ed356ef644625",
+    "maintained-wheel-01": "eeb72993d8a1c3a6368c9516c49601d478cacceb40582921458e5207051543c0",
+    "public-fresh-imported-foreign-debt-sdist-wheel-01": "0f7f4e696ca52ddf529c7cbda95e6ebf45853e82857aceb13ad9ee55c1e50d60",
+    "public-fresh-imported-foreign-debt-source-01": "2df60734c0d1d41d2501d55c72ca41557bf43657b8967aaf59d4d3211f3ff9b1",
+    "public-fresh-imported-foreign-debt-wheel-01": "55bc2894d5d0690422a67869d14676d779f3aa6bb943597b2aa6cbecf3c8968b",
+    "public-imported-foreign-debt-cross-01": "12488b7a3ad36186dda648fbe9062aedf5aedc8bae56a1c9a8da34c97a69e6df",
+    "public-imported-foreign-debt-isolated-01": "e90c385b779d052809a9e653888f2baeeab0850a61abc7773b9afce200c95f2f",
+    "public-imported-foreign-debt-smoke-02": "f6f0bfde58af16487c7d038d9bdace5e89d321de939a36af0b9d086e9fbe4e79",
+    "strict-recorded-integrity-sdist-wheel-01": "a0ef619a05c1a8fd62c7a72b886fdab7c4a011525ecbb1d4d421d37a399afb15",
+    "strict-recorded-integrity-source-01": "93276e4d1ba8eb4999fedee92a1bbc9a75c4a36d85435e1ca0e320b430d383ed",
+    "strict-recorded-integrity-wheel-01": "8445235f1cade5e46b7698816ce397cb45e7257b30da44856298a9007fd58c62"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_FOREIGN_DEBT_RESTORE_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

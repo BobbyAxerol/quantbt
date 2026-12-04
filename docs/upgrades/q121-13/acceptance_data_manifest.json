@@ -1,0 +1,11 @@
+{
+  "classification": "PUBLIC_SYNTHETIC_HAND_COMPUTABLE_AND_DECIMAL_ORACLES",
+  "companion_sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+  "examples": "folder_and_frames_examples.py",
+  "expected": "return_normalization_fixtures/expected.json",
+  "guide_sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+  "network": false,
+  "pack": "ADP-APF",
+  "private_alpha": false,
+  "schema": "quantbt.q12113.data.v1"
+}

@@ -1,0 +1,321 @@
+{
+  "acceptance_extension": {
+    "actual_public_routes": "issue_repro_matrix.json and public_native_smoke.json",
+    "atomicity_status": "NOT_CERTIFIED_BY_BASELINE",
+    "causal_prefix_mutation_status": "LATER_PHASE_NOT_RUN",
+    "conformance_status": "BASELINE_SCOPE_ONLY",
+    "coverage_matrix": "acceptance_coverage_matrix.json",
+    "data_packs": [
+      "ADP-CORE",
+      "ADP-L2",
+      "ADP-CARRY",
+      "ADP-RECEIPT",
+      "ADP-NLEG",
+      "ADP-DATED",
+      "ADP-APF",
+      "ADP-SPARSE"
+    ],
+    "empirical_calibration_status": "NOT_RUN",
+    "full_requirement_pass_count": 0,
+    "future_work_packages_planned": 90,
+    "hedge_status": "REFERENCE_AND_BASELINE_LIMITATIONS_ONLY",
+    "observed_integration_status": "NOT_RUN",
+    "opening_state": "baseline controls START_FLAT_BY_DESIGN; later fixture state explicit",
+    "real_strategy_pilots": "GENERIC_SYNTHETIC_CONTROLS_NOT_PRIVATE_ALPHA_VALIDATION",
+    "requirements_registered": 310,
+    "work_packages_registered": 96
+  },
+  "artifacts": [
+    {
+      "name": "acceptance_coverage_matrix.json",
+      "sha256": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c"
+    },
+    {
+      "name": "acceptance_data_manifest.json",
+      "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7"
+    },
+    {
+      "name": "baseline_manifest.json",
+      "sha256": "440b88efb2ead7fbade33d17701103cfb1815b3eee79692a7b29f8c648030579"
+    },
+    {
+      "name": "benchmark_plan.json",
+      "sha256": "3c2f4e3ea28c953a33917e34007de8c7c33f055f8a0696a38e8423ab7a7fd205"
+    },
+    {
+      "name": "certification_scope_matrix.json",
+      "sha256": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0"
+    },
+    {
+      "name": "cleanup.json",
+      "sha256": "fd1f5719109a6e4cfe6bc532f787d184cd8b68fc1dbeb60ce7cb406e0113ec59"
+    },
+    {
+      "name": "existing-quick-plot-dark.png",
+      "sha256": "8924577a2542d20250224e579602f392b7b9a41ec54ec0cd2c42563bde7c4f66"
+    },
+    {
+      "name": "existing-quick-plot-light.png",
+      "sha256": "d684d3a9abcc6a3cb6ab068b866579b4814c992c4571c69bae51b1e38c2f4aa8"
+    },
+    {
+      "name": "issue_repro_matrix.json",
+      "sha256": "73f8d7055588b6699637ddea58bea2945eb668ef7d763937d31831daef1cbc2c"
+    },
+    {
+      "name": "public_native_smoke.json",
+      "sha256": "9c9e05dab8aa51d7374b5b26d3f1a78a5eee27c50e14da7296712e0b2a9982f8"
+    },
+    {
+      "name": "real_strategy_pilot_registry.json",
+      "sha256": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6"
+    },
+    {
+      "name": "release_capability_matrix.json",
+      "sha256": "2bb48d3abca362550fb98f6d713b736ff03005e0608b603b654e8b6130194870"
+    },
+    {
+      "name": "review_summary.json",
+      "sha256": "7d3b92d674b8b2f2635dd6a86fb9083638aa43ba0eeea4fb5ad664b09e4582d8"
+    },
+    {
+      "name": "semantic_change_register.json",
+      "sha256": "9811c47f521aa28ba1c35c92b7e47caae457ba0d9c280d132db45189f1f03490"
+    },
+    {
+      "name": "source_binding_map.json",
+      "sha256": "1efeef06df801e8460872b93bd539ba7747cd946fbf059865adb8385fdd05dca"
+    },
+    {
+      "name": "test_execution_plan.json",
+      "sha256": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78"
+    },
+    {
+      "name": "test_results.json",
+      "sha256": "55f5fb0efcbe09424731c09e7869c0fa3ad9cf69ba32dd8d0710f64443f4855e"
+    },
+    {
+      "name": "visualization_baseline.json",
+      "sha256": "558ceaad74ef446095e1c7111ee69b9a1b86914a5a799e24985336cbdae0aa97"
+    },
+    {
+      "name": "visualization_requirements.json",
+      "sha256": "1b27c4cc2e502ed994f1cb6cc5b638007c80b3ec0afc2486ffe0d24167702438"
+    },
+    {
+      "name": "work_package_tracker.json",
+      "sha256": "5363fcd9e94fa50708ba5ef8017625e2cb060b1375ad7ec664c1045422bfcf36"
+    }
+  ],
+  "baseline_findings_for_later_phases": [
+    {
+      "id": "ISS68-ALIAS",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-05"
+      ]
+    },
+    {
+      "id": "ISS69-SPOT-DEBT",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-04",
+        "Q121-05",
+        "Q121-07"
+      ]
+    },
+    {
+      "id": "ISS70-TRIANGLE",
+      "owner_phases": [
+        "Q121-08",
+        "Q121-11",
+        "Q121-12"
+      ]
+    },
+    {
+      "id": "ISS71A-RECEIPT",
+      "owner_phases": [
+        "Q121-05",
+        "Q121-06",
+        "Q121-07",
+        "Q121-11",
+        "Q121-12"
+      ]
+    },
+    {
+      "id": "ISS71B-JOINT",
+      "owner_phases": [
+        "Q121-07",
+        "Q121-09",
+        "Q121-12"
+      ]
+    },
+    {
+      "id": "ISS72-APF",
+      "owner_phases": [
+        "Q121-13",
+        "Q121-14"
+      ]
+    }
+  ],
+  "claims": {
+    "allowed": [
+      "installed/source baseline pinned",
+      "seven issue subcases reproduce same observations on B0/B1",
+      "one explicit static Rust/Python lifecycle parity control",
+      "manifest/source/provenance mutation guards",
+      "frozen scope/requirements and resource plans"
+    ],
+    "evidence_class": "LOCAL_BASELINE_INVENTORY_REPRODUCTION_AND_PLAN",
+    "not_allowed": [
+      "issues fixed",
+      "310requirements passed",
+      "new 1.2.1 capabilities implemented",
+      "all public endpoints Rust-owned",
+      "venue-exact or observed matching",
+      "fresh install/sdist/remote proof",
+      "APF economic contribution superiority",
+      "publication authorized"
+    ]
+  },
+  "cleanup": {
+    "observed_free_byte_delta": 7155712,
+    "protected_pins_verified": 117,
+    "receipt": "cleanup.json",
+    "status": "PASS_REGISTERED_OWN_SCRATCH_ONLY"
+  },
+  "completed_utc": "2026-11-05T14:58:05.728255+00:00",
+  "contracts_changed": [],
+  "declared_limitations": [
+    "no original standalone issue-export bytes; exact embedded guide content hashed",
+    "original private receipt wrapper convention not reproduced",
+    "old repo venv and source egg-info must not establish installed identities",
+    "native binary compiler not inferred from local rustc",
+    "CMA-ES execution not run; optional cmaes absent in B0",
+    "current promotion-doc version drift assigned15/16",
+    "candidate native package/schema/API/ABI decision required in02",
+    "all310full requirements need later phase qualification"
+  ],
+  "execution": {
+    "builds": 0,
+    "financial_runtime_modified": false,
+    "live_actions_authorized": false,
+    "market_backtest_run": false,
+    "new_installs": 0,
+    "optimizer_studies": 0,
+    "private_alpha_runs": 0,
+    "private_api_called": false,
+    "remote_actions": [],
+    "repository_modified": true,
+    "synthetic_public_controls_run": true
+  },
+  "issue_refs": [
+    68,
+    69,
+    70,
+    71,
+    72
+  ],
+  "open_defects_in_phase_scope": [],
+  "performance": {
+    "comparison_scope": "probe timings retained separately from registered benchmarks",
+    "future_workloads": 14,
+    "median_ratio_budget": 1.05,
+    "p95_ratio_budget": 1.1,
+    "rss_ratio_budget": 1.1,
+    "speedup_claim": null,
+    "status": "NOT_MEASURED_AS_B0_B1_B2_BENCHMARK"
+  },
+  "phase_id": "Q121-01",
+  "review": {
+    "merge_state": "NOT_REQUESTED",
+    "next_phase_approval": "PENDING",
+    "owner_final_phase_approval": "PENDING",
+    "receipt": "review_summary.json",
+    "release_state": "NOT_REQUESTED",
+    "review_method": "read-only source/evidence; original three findings and counterexamples retained",
+    "status": "THREE_IN_SCOPE_TOOLING_FINDINGS_CLOSED"
+  },
+  "schema": "quantbt.phase_report.v1_3",
+  "scope_changes": [],
+  "source": {
+    "approved_base_sha": "626805e88da14c92057f2db113c6766a923ea40f",
+    "artifact_digests": [
+      {
+        "filename": "quantbt_engine-1.2.0-py3-none-any.whl",
+        "installed_members_checked": 387,
+        "installed_mismatches": [],
+        "scope": "Retained local artifact comparison, not a fresh index/download/publication check",
+        "sha256": "68331929bbb96a84401ab39632baffb10b8f687f8fa4495a4430347ccf03b659",
+        "source_differences": [],
+        "status": "LOCAL_RETAINED_ARTIFACT_MATCH"
+      },
+      {
+        "filename": "quantbt_native-0.4.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "installed_members_checked": 2,
+        "installed_mismatches": [],
+        "scope": "Retained local artifact comparison, not a fresh index/download/publication check",
+        "sha256": "475a7679714f6dca84b1fdd58e2fe137e12c8b976ebf382c7ba5b098028e3bee",
+        "source_differences": [],
+        "status": "LOCAL_RETAINED_ARTIFACT_MATCH"
+      }
+    ],
+    "captured_source_commit": "9cb5288db577c97c2a8c00eb4458143f221d0d38",
+    "core_version": "1.2.0",
+    "dirty_tree_recorded": true,
+    "native_version": "0.4.3",
+    "owner_unrelated_hunk_preserved": true,
+    "tooling_commits": [
+      "9cb5288db577c97c2a8c00eb4458143f221d0d38",
+      "1a92597"
+    ]
+  },
+  "status": "PHASE_REVIEW_READY",
+  "tests": {
+    "count_scope": "unique latest registered cases; not full guide requirements",
+    "failed": 0,
+    "historical_failure_or_error_entries": 22,
+    "historical_failures_preserved": true,
+    "historical_invocations": 201,
+    "later_exact_pass_matches": 22,
+    "not_run": 0,
+    "passed": 67,
+    "planned": 67,
+    "result_manifest": "test_results.json",
+    "run": 67,
+    "skipped": 0
+  },
+  "validity": {
+    "causality": "NO_BROAD_CAUSAL_CLAIM",
+    "data_coverage": "SYNTHETIC_ONLY_OBSERVED_NOT_ADMITTED",
+    "financial": "BASELINE_OBSERVATIONS_ONLY_NO_NEW_FINANCIAL_CERTIFICATE",
+    "numeric": "TINY_EXPECTED_VALUES_AND_STATIC_LIFECYCLE_PARITY_WITHIN_SCOPE",
+    "public_route": "SEVEN_OBSERVATIONS_AND_ONE_STATIC_NATIVE_CONTRACT"
+  },
+  "work_packages": [
+    {
+      "id": "Q121-01-W01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    },
+    {
+      "id": "Q121-01-W02",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    },
+    {
+      "id": "Q121-01-W03",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    },
+    {
+      "id": "Q121-01-W04",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    },
+    {
+      "id": "Q121-01-W05",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    },
+    {
+      "id": "Q121-01-W06",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "actual_export_files": 12,
+  "actual_fills": 24,
+  "actual_result_fields": 136,
+  "artifacts": {
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/event-parquet-01/wheels/pyarrow-25.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "5d1dbf24e151042f2fa3c129563f65d66674128868496fb008c4272b16bdf778",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": "315fd984ec4b5c9bf869c65d21dbf182e22f2cd2d4d25e30edc33d8512af3fee",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-core-artifacts-01/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "3d7fce69c364742c11151752c7a8ac23818e8cbc8bcb3ad76d1138993e30041f",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-core-artifacts-01/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "3d7fce69c364742c11151752c7a8ac23818e8cbc8bcb3ad76d1138993e30041f"
+  },
+  "ci_release": false,
+  "consumer_retention": "TESTED_THEN_REMOVE_EXACT_TARGETS",
+  "defaults_changed": false,
+  "evidence": {
+    "cold-final-gates.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-final-gates.json",
+      "sha256": "2eb1734842e5c88605bf697d81bbf00c48266ec68ef35e4a16299b3f8dab5e9a"
+    },
+    "cold-final-result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-final-result.json",
+      "sha256": "93ee1c5b7a403a03ecc2b8fb391d9f7d1d2366731bfe234e080c1a90033dff3a"
+    },
+    "cold-result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-result.json",
+      "sha256": "b42498a710544eecd9bb9e52e72c9c3e2a3bf2a0245c0a448adefee7762e8196"
+    },
+    "cold-review-entry.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-review-entry.json",
+      "sha256": "133d2e5c45fc75286439a92ebee2833a03f25d9f8c638d5098f7c013a9db5d38"
+    },
+    "cold-review-failure.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-review-failure.json",
+      "sha256": "5cdb97791ce70070a46d8cc9c590d99ea7826ea6a3a61093a3c0fd303028dbf3"
+    },
+    "cold-review-pure.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-review-pure.json",
+      "sha256": "2db06dcf17edfb4bc6c36b85a9a7bd84676486c3135047f4ecb15d2b1b401d02"
+    },
+    "cold-review-s2-entry.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-review-s2-entry.json",
+      "sha256": "ef98e336de3f87e836a897a2969f661bfe525c1e4c9658528935fd78c9a6df52"
+    },
+    "cold-s2-failure-audit.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-s2-failure-audit.json",
+      "sha256": "62f411118533944be2f86b255d6f27d3e811e6b080f480f150b41c07ba1a33df"
+    },
+    "cold-s2-pure.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-s2-pure.json",
+      "sha256": "3ccfab9792b256557b364f31f837365880ed11ff911809ce4bb17b4bd4387773"
+    },
+    "cold-s3-entry.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-s3-entry.json",
+      "sha256": "846be667e8838a04b44edcda638dab490a136cdd0024abf926cc3112c366f738"
+    },
+    "cold-s3-pure.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/cold-s3-pure.json",
+      "sha256": "94a9f439d7ddc714f2e0379b37c85eb89ba5553b98c3aff02706654d9fd1d8e2"
+    },
+    "entry.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/entry.json",
+      "sha256": "428d1488c1e77e2539df1ea47511c183d3fe364cb2d09ded92c143685340f1bf"
+    },
+    "installed-codec.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/installed-codec.json",
+      "sha256": "1c1862dd4362f8bf7c9f6ce32ba13202a0ad3e7c14d12ff0e0dd589e849a4dec"
+    },
+    "installed-sdist.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/installed-sdist.json",
+      "sha256": "20f78ecdb3a4d99b4b5b30975cfd121ce74000ff230fbd5f5bbb2975d138e538"
+    },
+    "installed-wheel.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/installed-wheel.json",
+      "sha256": "6798dbecd1a78a1d72e180dab1ddbdd27761b1b0b32d581b5f15669433395917"
+    },
+    "metadata-diagnostic-index.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/metadata-diagnostic-index.json",
+      "sha256": "ea7f68a06add17d6f48ea4c66e1d0ae6d84f28ed6410be272f2e441dccbab3bd"
+    },
+    "metadata-diagnostic.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/metadata-diagnostic.json",
+      "sha256": "b0705ab0e90ef4e9641e93bef2ec8bafe2a7ac14a33b994724e396f255abdea0"
+    },
+    "pure-result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/pure-result.json",
+      "sha256": "ba7eaf209dee5061675e6a1fc6bc41f0b4f132a14b5e990f615c4a9fea6b21a6"
+    },
+    "runtime-admission.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/runtime-admission.json",
+      "sha256": "707d23100c3aa1a9db60b51ed5870403b105d5b0dfe56bbe1f70283c4413de6f"
+    },
+    "source-gates.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-execution-01/source-gates.json",
+      "sha256": "038bb776da79438fa7dd867a67a351683205a3faed541668557daf2a7c9647ea"
+    }
+  },
+  "financial_invocations": 8,
+  "financial_replays": 0,
+  "metadata_equality": "ALL_FIELDS_INSPECTED_PATH_ROOTS_NORMALIZED_NATIVE_STEP_NS_RETAINED_SEPARATELY",
+  "native_source_exact": true,
+  "original_financial_failures": 0,
+  "production_changed": false,
+  "pure_tests": 30,
+  "qualified_core_package_members": 632,
+  "remaining": [
+    "other current installed family/Mode4/Mode5/financial-WFO/APF/CLI/plot consumers",
+    "310 requirements and 96 original work packages",
+    "final manifests, privacy, migration and owner handoff",
+    "remote matrix requires separate authorization"
+  ],
+  "report": "docs/upgrades/q121-16/INSTALLED_EXECUTION_REPORT.md",
+  "report_sha256": "8738bf3446b4eb8a93403ef7d606754514ee686c8ebc337eade16ac2462876f1",
+  "required_custody_delta": ".maturin/q121-16-8/attempt-002/installed-execution-01/final-protected-delta.json",
+  "required_terminal_receipt": ".maturin/q121-16-8/attempt-002/installed-execution-01/final-custody.json",
+  "schema": "quantbt.q121168.current_installed_execution.v1",
+  "status": "PASS_NAMED_INSTALLED_EXECUTION_EXPORT_COLD_CUSTODY_REQUIRED",
+  "supplementary_cold_failures_retained": 2,
+  "synthetic_identity_accounts": 0,
+  "targets": [
+    "wheel",
+    "sdist"
+  ],
+  "whole_phase_complete": false
+}

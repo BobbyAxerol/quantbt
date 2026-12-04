@@ -1,0 +1,30 @@
+{
+  "schema": "quantbt.q121163.study_resource_amendment.v1",
+  "status": "OWNER_APPROVED_CONDITIONAL_ON_ADMISSION",
+  "owner_reply": "Duyet budget de xuat; chi chay khi du admission",
+  "approved_utc_date": "2026-11-08",
+  "queue_wall_seconds": 64800,
+  "study_wall_seconds": {
+    "carry-mode4": 43200,
+    "carry-mode5": 14400,
+    "ta-mode4": 3600,
+    "ta-mode5": 1800
+  },
+  "retained_bytes": 134217728,
+  "owned_rss_bytes": 2147483648,
+  "scratch_bytes": 4294967296,
+  "minimum_free_disk_bytes": 5368709120,
+  "financial_workers": 1,
+  "numeric_threads": 1,
+  "non_study_command_timeout_seconds": 900,
+  "conditions": [
+    "LOSSLESS_WRITER_FITS_APPROVED_CAP",
+    "ACCOUNTING_AND_MUTATION_GATES_PASS",
+    "EXACT_NON_PROFILING_NATIVE_CANDIDATE_005",
+    "UNCHANGED_METHODOLOGY_TRIALS_HORIZON_AND_RNG",
+    "GUARD_FAILURE_RETAINS_EVIDENCE_AND_NEVER_REDUCES_TRIALS",
+    "NO_UNCERTIFIED_FULL_WFO_RESUME"
+  ],
+  "future_phase": "NOT_AUTHORIZED",
+  "ci_push_release_publication": "NOT_AUTHORIZED"
+}

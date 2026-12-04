@@ -1,5 +1,56 @@
 # Nautilus Backend
 
+**Current installed successor:** [report](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
+qualifies core4782d5cd/sdistef725956/native9e29b7ef for the explicit partial
+profile below.198pure per target, actual short partial TP/SL six-fill controls
+and original/current cold checks pass. This supersedes the source-only artifact
+gap below, not the persistent-stop/async/general margin limits.
+
+**26November partial-liquidity source candidate:**
+[report](upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) qualifies13named
+native cases and two explicit refusal prefixes. `NautilusCandleExecutionV2`
+uses one declared L2capacity snapshot per vertex; repeated quote pulses cannot
+refill it. Native wallet/fills/positions remain authoritative. This new source
+has not yet received wheel/sdist/installed-core qualification.
+
+```python
+from quantbt import (
+    QuantBTEndpoint, NautilusCandleExecutionV2, NautilusVertexLiquidityV1,
+)
+from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+
+# Three UTC close-labelled candles, one symbol: initial close + 8vertices.
+# Each pair is (bid quantity, ask quantity), in the planned feed order.
+profile = NautilusCandleExecutionV2(
+    ChronologicalOHLCV1(tuple(opening_ns), "OHLC"),
+    price_ceiling=1300.,
+    liquidity=NautilusVertexLiquidityV1(sizes=((.1, .1),) * 9),
+)
+endpoint = QuantBTEndpoint.orders(
+    backend="nautilus", execution_contract=profile,
+    initial_capital=10000., leverage=10., use_funding=False,
+    slippage_bps=0., report_level="audit",
+)
+# endpoint.simulate(data=three_candles, symbols=["BTCUSDT"],
+#                   order_commands=commands)
+```
+
+Use `plan_liquid_vertices` from `quantbt.core.nautilus_liquidity` to inspect
+the exact book/quote clocks and symbol/vertex order before execution. Supply
+exactly one capacity pair per planned book, on the native instrument lot
+lattice. This is exogenous scenario liquidity, not inferred bar-volume capacity
+or observed venue depth. MARKET entries require explicit IOC/FOK. V2 refuses
+partially executed stop residuals after price recovery and empty first stop
+crossings without persistent native trigger authority. Generic async, dynamic
+margin/liquidation and independent strategy hedge accounts remain OPEN.
+
+**26November source:** the [owned candle profile](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md)
+uses Nautilus1.230.0 for owned TP/SL/cycles with discrete quote vertices,
+settlement pulses, native fees/currency/lot rounding and a financed envelope.
+1176 pure controls and named actual native accounts are source-qualified;
+new wheel/sdist/installed proof is pending. Generic bar routes below retain
+their historical timing and do not silently select this profile.
+
 The Nautilus adapter is an optional validation backend for smaller, high-fidelity
 single-symbol runs. Native QuantBT engines remain the fast research path.
 

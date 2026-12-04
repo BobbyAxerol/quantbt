@@ -1,0 +1,208 @@
+{
+  "admission": "docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_ADMISSION.md",
+  "admission_sha256": "34cfef839b87dc039858715ff0258e21447881f270cca7880e1d8b4e9a01f4e9",
+  "agent_closed": true,
+  "build_output_sealed": true,
+  "canonical_production_authorities_unchanged": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs": "1f5c2d64c20c84a6f11303a79df190f66d2b3a7f984060db453ca64e815644af",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "1eb1c1468b15804e0513010e2e649cb1d0de8449701a64dd7e14df39fdae9f75",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/policy.rs": "b5c1eb0aa0faf43f647d2e2d6ccf8b2fef9b1641e21a38befe3257622bd2ec0c",
+    "rust/crates/quantbt-engine/src/account/native_currency/operations.rs": "ba91ce8fa48cc10e4cff25072f07f0433bf1867e500768739e23590c519fcaa1",
+    "rust/crates/quantbt-engine/src/orders/budget_v1.rs": "5d896410e971a3913b61fed47dd9c58a29f742485f2d12a48b90e4490bbce93b",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/financial.rs": "8e5a86593789774a8a443cb4423fcfe4a3c5388b3b905b7053375e8281c90f35",
+    "tests/families_q12112/funding_calendar.py": "662e31f4131bfbd54e84398195a916b6b08c8a3935df1494a4dd951c4644d8cd",
+    "tests/families_q12112/test_funding_calendar.py": "4eb81edbc241fd2344ed2f0730f33fdeee8f5952184e7af71e9158cf6eb303d1"
+  },
+  "carry_existing_oracles": {
+    "audit_actual_fee_counts": [
+      200,
+      200,
+      210,
+      210
+    ],
+    "audit_cash_positive_funding_count": 20,
+    "basis_zero_funding": 99180,
+    "cash_positive": 99200,
+    "fills_each": 4,
+    "financed_negative": 98760,
+    "financed_positive": 98800,
+    "retention_profiles": [
+      "score",
+      "compact",
+      "audit"
+    ]
+  },
+  "charged_seconds_total": 439.60141004098114,
+  "cleanup": {
+    "after_free_bytes": 13151756288,
+    "aggregate_seconds": 409.60141004098114,
+    "attempted_paths": [
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-cargo",
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-import",
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-pytest"
+    ],
+    "before_free_bytes": 11201204224,
+    "busy_owners": [],
+    "cleanup_error": null,
+    "environments_removed": 0,
+    "external_metadata_charge_seconds": 30,
+    "host_pid1": "systemd",
+    "host_pids_checked": 148,
+    "new_market_pilot_intents": 0,
+    "observed_free_bytes_delta": 1950552064,
+    "protected_files": 9044,
+    "protected_mismatches": [],
+    "protected_pins_sha256": "8f396203d246fa12f7a31bb00daa0554d99fa09b83c351ad1036564336ebd91c",
+    "removed_paths": [
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-cargo",
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-import",
+      ".maturin/q121-16-4/attempt-001/scratch/carry-price-fee-pytest"
+    ],
+    "retained_bytes": 117161984,
+    "roots_absent": true,
+    "scope": "OPERATIONAL_NOT_FINANCIAL_ACCEPTANCE",
+    "seconds": 6.735286907991394,
+    "services_stopped": 0,
+    "status": "PASS"
+  },
+  "cleanup_receipt": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/cleanup/receipt.json",
+  "cleanup_receipt_sha256": "979396c5422c27f69b83f50e1c09c9fa82b287db431929487ff49e9aaa9eaa49",
+  "cleanup_seconds": 6.735286907991394,
+  "commands": {
+    "architecture-01": {
+      "receipt_sha256": "e23e03c5d6e6fea6dd663b88b5d9c1f9f06aa7179eb9879caddb495f3510b645",
+      "seconds": 0.8475569150177762,
+      "status": "PASS"
+    },
+    "cold-qualification-01": {
+      "receipt_sha256": "6ebf7d4c974aab18e48d08a586d7c7f955ca22c6b5aef97bb2b7ed5c1f7ccbd5",
+      "seconds": 1.6867395939771086,
+      "status": "PASS"
+    },
+    "native-build-01": {
+      "receipt_sha256": "5fa16fe36071b49dcabd714aa3275ba361433d8dcfc93849421fb77239fa85b4",
+      "seconds": 221.21732736798003,
+      "status": "PASS"
+    },
+    "native-carry-regression-01": {
+      "receipt_sha256": "e15f5de47b48c8f54720887dcc3b88b4164a619181351829046f1ae50912d4c5",
+      "seconds": 3.131868586060591,
+      "status": "PASS"
+    },
+    "native-domain-regression-01": {
+      "receipt_sha256": "90ce3d7cfb3c7ac3a064961b19bef425f5e7d33f612f2b34ab5876a4c97cd3c3",
+      "seconds": 48.2381606210256,
+      "status": "PASS"
+    },
+    "native-identity-01": {
+      "receipt_sha256": "0fe9565cdee0163c6bad6b4342b9072506d2b2cabb624147120108cdb1cd7fd6",
+      "seconds": 2.2650252929888666,
+      "status": "PASS"
+    },
+    "native-risk-price-01": {
+      "receipt_sha256": "b5617cf94a5202bbe60ed76e2d06422f53577193f1a1e0e2f6848547bdfafdef",
+      "seconds": 3.496673414018005,
+      "status": "PASS"
+    },
+    "owner-contracts-01": {
+      "receipt_sha256": "7db5927fc01a72d1e6db0c10c77e8be163fb05bdb3c13ab44fa5fd6467541129",
+      "seconds": 1.22027597296983,
+      "status": "PASS"
+    },
+    "rust-dependents-01": {
+      "receipt_sha256": "5bb2a5008ed089b8f7f3a59ecaacee9a5b4514a2f52ed8a21f2cfddefc804914",
+      "seconds": 17.412065183976665,
+      "status": "PASS"
+    },
+    "rust-engine-01": {
+      "receipt_sha256": "6ae18c7b985ba9f6a9adb03d6463e0cec6fdd9049ad6975c61b434c7ab861dd4",
+      "seconds": 100.8720728950575,
+      "status": "PASS"
+    },
+    "stage-candidate-01": {
+      "receipt_sha256": "c6aaced459aa9e25556ca5917d91d1290b8759087a964764883038b37cda927f",
+      "seconds": 0.6058871179120615,
+      "status": "PASS"
+    },
+    "storage-01": {
+      "receipt_sha256": "3051c88cf19ac2430daecae2f84439409a0b9e31ca2aa8e33069bda617ece82e",
+      "seconds": 1.8724701720057055,
+      "status": "PASS"
+    }
+  },
+  "commands_seconds": 402.86612313298974,
+  "core_abi": "0.5",
+  "core_source_version": "1.2.1",
+  "coverage_note": "Focused42carry cases overlap broad2586; pure10new within38. Counts are not independent economic studies.",
+  "current_executed_source_scopes": {
+    "AFFECTED": 1247,
+    "OWNER": 288,
+    "RUST": 307
+  },
+  "date": "2026-11-11",
+  "extension_sha256": "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626",
+  "external_metadata_charge_seconds": 30,
+  "final_documentation_static_checks": "PASS",
+  "future_execution_requires_reinstall": true,
+  "grant_cap_seconds": 1800,
+  "guarded_commands": 12,
+  "http_optimizer_ci_push_release": false,
+  "loaded_origin_verified_before_cleanup": true,
+  "native_api": "0.4",
+  "native_version": "0.4.4",
+  "new_market_pilot_intents": 0,
+  "new_public_linear_actual": {
+    "basis": 12,
+    "cash_counts": 1988,
+    "fee_counts_once": 12,
+    "nav": 21.88,
+    "projection_fee_not_posted": true
+  },
+  "original_failed_case": "FAIL_RETAINED_NOT_RERUN",
+  "original_held_cases": 4,
+  "original_other_unadmitted_cases": 29,
+  "original_pilot_counter_unchanged": true,
+  "phase": "Q121-16.4",
+  "phase_16_5_started": false,
+  "pin_storage_receipt_sha256": "67af141f18de33262d2aa0338b4851ba6f848546f06e74c8ba2a3f4872ab7b2f",
+  "pin_storage_reclaimed_allocated_bytes": 17997824,
+  "postcleanup_custody": {
+    "checked": 9044,
+    "historical_files": 2959,
+    "historical_mismatches": 0,
+    "intentional_summary_deltas": [
+      "docs/BUILD_TEST_CLEANUP.md",
+      "upgrade/implement.md"
+    ],
+    "unexpected_deltas": []
+  },
+  "postcleanup_retained_allocated_bytes": 117166080,
+  "previous_grant_charges_retained": true,
+  "pytest_counts": {
+    "native-carry-regression-01": 42,
+    "native-domain-regression-01": 2586,
+    "native-risk-price-01": 12,
+    "owner-contracts-01": 38
+  },
+  "pytest_failed_error_skipped": 0,
+  "record_verified_members": 6,
+  "rust_dependents_passed": 82,
+  "rust_engine_passed": 564,
+  "rust_failed_or_ignored": 0,
+  "rust_input_pins": 303,
+  "rust_pins_sha256": "0491f258e38afee2647ee4d7ddb20ba37547f9edc2e712fc4d6ec711847cfd9b",
+  "schema": "q121_16_4_carry_price_fee_native_result_v1",
+  "scope_limits": [
+    "fixed-lot static quote-fee Gross/unit-collateral completion witnesses",
+    "not arbitrary partial-fill partitions or execution permutations",
+    "not observed-market/venue calibration or full phase",
+    "not installed-core, manylinux matrix, public PyPI consumer or release"
+  ],
+  "source_commit": "4402965",
+  "source_receipt_sha256": "8b2b6a6d9e145cbff60ec9f3d99d35057a1e0fbdff4450dcc4f7968a48aadaa9",
+  "staging_removed": true,
+  "status": "PASS_LOCAL_SCOPE",
+  "timezone": "Asia/Saigon",
+  "wheel": ".maturin/q121-16-4/attempt-001/native-wheel-carry-price-fee/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+  "wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+}

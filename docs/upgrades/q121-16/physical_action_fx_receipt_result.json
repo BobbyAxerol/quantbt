@@ -1,0 +1,727 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "general correction/funding/product composition",
+    "arbitrary earlier-end action reconstruction",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "financial_action_receipt_frontier_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "b2cd27852f0d7e86e6bc105d088ee9bf8bfad6c16a2fdae3b4e3a6ddc69c52fc",
+  "cold": {
+    "candidate_books": 33,
+    "financial_owners": 0,
+    "fresh_restores": 12,
+    "incumbent_books": 4,
+    "inherited_stream_fills": 84,
+    "physical_stream_fills": 48,
+    "replayed_fills": 0
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "sdist": "c113324b895b957ad7a75ffc6fa0128428424fa616a111bcc3d5cef7eceede8d",
+    "sdist-wheel": "b8ec20787cf80eb39b4eb135f227a8ac9dc39f6d3b23d06c79aacbb412a2e272",
+    "wheel": "b8ec20787cf80eb39b4eb135f227a8ac9dc39f6d3b23d06c79aacbb412a2e272"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 46,
+  "observed_free_delta_bytes": 46088192,
+  "outcomes": {
+    "cross-static-32": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": null,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          false
+        ]
+      ],
+      "physical": null,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579
+      },
+      "stats": [
+        1.0,
+        75.0,
+        7.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cross-static-35": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": null,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          true
+        ]
+      ],
+      "physical": null,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579,
+        "33": 579
+      },
+      "stats": [
+        2.0,
+        -21.0,
+        14.0,
+        0.5,
+        0.0
+      ]
+    },
+    "cross-stream-17": {
+      "inherited": 0,
+      "physical": 6,
+      "status": "UNFINALIZED"
+    },
+    "cross-stream-32": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": 6,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          false
+        ]
+      ],
+      "physical": 2,
+      "status": "UNFINALIZED"
+    },
+    "cross-stream-35": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": 8,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          true
+        ]
+      ],
+      "physical": 0,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579,
+        "33": 579
+      },
+      "stats": [
+        2.0,
+        -21.0,
+        14.0,
+        0.5,
+        0.0
+      ]
+    },
+    "isolated-stale-35": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": null,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          true
+        ]
+      ],
+      "physical": null,
+      "scopes": {
+        "22": null,
+        "23": 791
+      },
+      "stats": [
+        2.0,
+        -21.0,
+        14.0,
+        0.5,
+        0.0
+      ]
+    },
+    "isolated-static-32": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": null,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          false
+        ]
+      ],
+      "physical": null,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579
+      },
+      "stats": [
+        1.0,
+        75.0,
+        7.0,
+        1.0,
+        1.0
+      ]
+    },
+    "isolated-static-35": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": null,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          true
+        ]
+      ],
+      "physical": null,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579,
+        "33": 579
+      },
+      "stats": [
+        2.0,
+        -21.0,
+        14.0,
+        0.5,
+        0.0
+      ]
+    },
+    "isolated-stream-17": {
+      "inherited": 0,
+      "physical": 6,
+      "status": "UNFINALIZED"
+    },
+    "isolated-stream-32": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": 6,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          false
+        ]
+      ],
+      "physical": 2,
+      "status": "UNFINALIZED"
+    },
+    "isolated-stream-35": {
+      "cash": [
+        [
+          0,
+          0,
+          375,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          204,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "conversions": [
+        [
+          40,
+          "3",
+          -92
+        ],
+        [
+          41,
+          "1",
+          -105
+        ]
+      ],
+      "inherited": 8,
+      "observed": [
+        [
+          302,
+          0,
+          32,
+          true
+        ],
+        [
+          40,
+          0,
+          29,
+          true
+        ],
+        [
+          41,
+          1,
+          33,
+          true
+        ]
+      ],
+      "physical": 0,
+      "scopes": {
+        "22": 594,
+        "23": 791,
+        "24": 790,
+        "26": 790,
+        "27": 580,
+        "28": 579,
+        "33": 579
+      },
+      "stats": [
+        2.0,
+        -21.0,
+        14.0,
+        0.5,
+        0.0
+      ]
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 37391536,
+  "retained_harness_stops": [
+    "installed-action-fx-source-smoke-02",
+    "installed-action-fx-source-smoke-03",
+    "strict-action-fx-sdist-wheel-01"
+  ],
+  "retired_core_extraction_cleanup_sha256": "1ee7772c302c0c4cabe63dab8d6119ddd8b0235e48d51e789bd64ffcf83b137e",
+  "retired_core_extraction_logical_bytes": 24923788,
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "unchanged_native_regression": {
+    "ignored": 12,
+    "passed": 1035,
+    "producer_commit": "66b7ee5"
+  },
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

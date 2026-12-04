@@ -1,0 +1,93 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.5",
+  "package": "Q121-N06-N09",
+  "status": "PARTIAL_WITH_NAMED_HOLDS",
+  "phase_closed": false,
+  "goal_objective_achieved": false,
+  "launch_utc": "2026-11-14T00:14:00Z",
+  "hard_stop_utc": "2026-11-14T12:14:00Z",
+  "source_baseline": "ddcfdfa",
+  "source_commits": ["b965d9f", "f97b0ed"],
+  "native_wheel_sha256": "d1ef6d3d5656f08d70b2e58174a97e973694793d516799c416cd8c4f496b2eb7",
+  "stages": {
+    "N06": "CODEC_COMPONENTS_PASS_COMPLETE_BOUND_HELD",
+    "N07": "AUTHORED_FULL_TREE_PASS_ERROR_NATIVE_GATES_HELD",
+    "N08": "NOT_LAUNCHED_OUTPUT_ADMISSION_REJECTED",
+    "N09": "SCOPED_REPORT_AND_HOST_CLEANUP_PASS_PHASE_OPEN"
+  },
+  "tests": {
+    "valid_distinct_pass": 238,
+    "newly_authored_distinct_nodes": 161,
+    "existing_regression_distinct_nodes": 77,
+    "all_valid_distinct_executed_in_package": true,
+    "call_attempts": 535,
+    "passed_call_attempts": 534,
+    "historical_failed_call_attempts_retained": 1,
+    "currently_failed": 0,
+    "architecture": "PASS"
+  },
+  "output": {
+    "unchanged_financial_json_cap_bytes": 262144,
+    "g02_source_lower_bound_bytes": 279774,
+    "source_lower_bound_is_native_measurement": false,
+    "g02_synthetic_literal_financial_json_bytes": 761647,
+    "g02_synthetic_future_financial_json_bytes": 787654,
+    "g02_synthetic_score_compact_financial_json_bytes": 761670,
+    "synthetic_codec_requests_passed": 15,
+    "synthetic_renderer_requests_checked": 15,
+    "synthetic_financial_json_overflow_requests": 4,
+    "synthetic_maximum_header_bytes": 58209,
+    "synthetic_maximum_payload_bytes": 102800,
+    "native_actual_output_bound_certified": false,
+    "complete_error_catalogue_certified": false
+  },
+  "cost": {
+    "completed_commands_through_final_report_seconds": 100.0628249142319,
+    "conservative_metadata_allowance_seconds": 60,
+    "command_upper_seconds": 160.0628249142319,
+    "command_cap_seconds": 7200,
+    "peak_sampled_owned_rss_bytes": 119513088,
+    "resource_sampling_is_continuous_peak_proof": false
+  },
+  "execution": {
+    "financial_invocations": 0,
+    "native_sessions": 0,
+    "native_imports": 0,
+    "staged_targets": 0,
+    "builds": 0,
+    "optimizer": 0,
+    "network": 0,
+    "next_phase_activated": false,
+    "ci_release": false
+  },
+  "cleanup": {
+    "status": "PASS_HOST_CLEANUP",
+    "final_host_pids_checked": 175,
+    "final_protected_files": 2860,
+    "final_scratch_remaining_bytes": 0,
+    "final_cleanup_removed_allocated_scratch_bytes": 389120,
+    "final_cleanup_observed_free_delta_bytes": 385024,
+    "original_cleanup_failure_retained": true,
+    "all_packet_log_junit_error_before_images_retained": true,
+    "source_artifact_data_environment_preserved": true
+  },
+  "evidence": {
+    "full_local_closeout": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N09/closeout-final.json",
+    "final_reporting_receipt": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N09/round-04/commands/final-report/receipt.json",
+    "source_bounds": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N06/round-06/commands/bound-disposition/bounds.json",
+    "final_cleanup": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N09/cleanup-final.json"
+  },
+  "holds": [
+    "expanded financial JSON contract contradicts unchanged cap for four G02 purposes",
+    "complete normal/public/error/capture/overflow source certificate not closed",
+    "fifteen native public/ownership/prefix/default/retention controls not run"
+  ],
+  "historical_scope_preserved": {
+    "source302_rust685": true,
+    "component144_slice5": true,
+    "prior_seven_controls": true,
+    "strict_observed_support": "0/6",
+    "accepted_R02_and_16_4_limits": true
+  }
+}

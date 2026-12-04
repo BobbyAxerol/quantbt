@@ -1,0 +1,860 @@
+{
+  "as_of": "2026-11-16",
+  "bindings": {
+    "architecture": {
+      "canonical": [],
+      "worktree": []
+    },
+    "execution_denials": [],
+    "exit_code": 0,
+    "financial_executions": 0,
+    "io_denials": [],
+    "native_denials": [],
+    "native_executions": 0,
+    "original_reads": 0,
+    "self_peak_rss_bytes": 92872704,
+    "status": "PASS",
+    "wall_seconds": 2.0634751431643963
+  },
+  "bulk_recovery_qualified": false,
+  "carry_complete_origins": 27,
+  "carry_target_origins": 28,
+  "cleanup": {
+    "busy": [],
+    "directories_deleted": 0,
+    "files_deleted": 0,
+    "final_free_bytes": 8943136768,
+    "final_free_inodes": 5934542,
+    "financial_executions": 0,
+    "host_pids_checked": 182,
+    "links_deleted": 0,
+    "native_executions": 0,
+    "observed_free_delta_bytes": 0,
+    "original_pins_verified": 7977,
+    "original_source_data_evidence_artifacts_env_cache_preserved": true,
+    "parent": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-input-ref-cleanup-01/protected-delta.json",
+    "protected_files": 19741,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 1708032,
+    "retained_limit_bytes": 33554432,
+    "self_lifetime_peak_rss_bytes": 32567296,
+    "status": "PASS_STREAMED_HOST_CUSTODY_NO_DISPOSABLE_SCRATCH",
+    "wall_seconds": 6.1910053780302405
+  },
+  "evidence": {
+    "bindings": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-bindings-01/receipt.json",
+      "sha256": "a56dd0531b18ba7082f7df316db261ba348736e13ff5b447c357b54f6e4e7830"
+    },
+    "cleanup": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-cleanup-01/poststate.json",
+      "sha256": "544b0765c6a82464c5057107bffbed2b6eac94f87f35bed47a5cc5bae198e4a7"
+    },
+    "forecast": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-readback-01/forecast.json",
+      "sha256": "0d490d9d6f3b7085cb813665475ecef9db9d3267e49bbd2f50f069c32e593f3e"
+    },
+    "plan": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-plan-01/plan.json",
+      "sha256": "69046a42455ff5735b1efbda2f99bf2c5a5fd6356ddc6ec38ddcf6e90d848cd5"
+    },
+    "readback": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-readback-01/result.json",
+      "sha256": "6bfabf3d49ec143a97f399cbf659bda1eb8915e23f886ede51cb9e88cb6c21df"
+    },
+    "runtime": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-runtime-01/result.json",
+      "sha256": "d910c2aadaa8a278ff1e1d3c0f670bc0c4740b5382a8af3e01caa7d4852e0487"
+    },
+    "source": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-probe-source-01/receipt.json",
+      "sha256": "2dbd8e3b6a6e2d03c0c512aead2d46640950b96258b34d90a689b2e7d243a5ec"
+    }
+  },
+  "financial_executions": 0,
+  "forecast": {
+    "aggregate_raw_debit_forecast": 36162542049,
+    "financial_executions_planned": 0,
+    "forecast_is_not_upper_bound_or_eta": true,
+    "forecast_with_50pct_headroom_seconds": 7553.8543524256675,
+    "maximum_observed_seconds_by_kind": {
+      "FORWARD_MONTHLY": 0.2102985370438546,
+      "IS_730D": 2.420699624111876
+    },
+    "measured_case_extrapolation_seconds": 4871.202712833183,
+    "original_encoded_forecast": 2656592162,
+    "previous_complete_accounts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      75,
+      76,
+      81
+    ],
+    "previous_complete_distinct_refs": 12,
+    "remaining_accounts": 2415,
+    "remaining_distinct_refs": 2113,
+    "remaining_period_kinds": {
+      "FORWARD_MONTHLY": 441,
+      "IS_730D": 1974
+    },
+    "remaining_request_groups": 54,
+    "request_original_encoded_forecast": 14931128,
+    "request_original_raw_debit_forecast": 235477362,
+    "request_restore_extrapolation_seconds": 164.70018878392875,
+    "retained_history_copies_planned": 0
+  },
+  "full_wfo_continuation_qualified": false,
+  "history_imports": 0,
+  "model_fits": 0,
+  "native_executions": 0,
+  "optimizer_proposals": 0,
+  "plan": {
+    "expected_statuses": {
+      "1": [
+        "VALID"
+      ],
+      "2": [
+        "VALID"
+      ],
+      "3": [
+        "VALID"
+      ],
+      "4": [
+        "VALID"
+      ],
+      "5": [
+        "VALID"
+      ],
+      "6": [
+        "VALID"
+      ],
+      "7": [
+        "VALID"
+      ],
+      "76": [
+        "VALID"
+      ],
+      "8": [
+        "VALID"
+      ],
+      "81": [
+        "NO_VARIANCE"
+      ]
+    },
+    "original_encoded_forecast": 10857143,
+    "probe_accounts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      76,
+      81
+    ],
+    "raw_debit_forecast": 145941835,
+    "self_peak_rss_bytes": 141242368,
+    "status": "PASS_EXACT_TEN_OR_FEWER_FUNCTIONAL_PROBE_FORECAST",
+    "wall_seconds": 0.5628511977847666
+  },
+  "readback": {
+    "complete_accounts": 12,
+    "complete_distinct_refs": 12,
+    "financial_executions": 0,
+    "forecast_sha256": "0d490d9d6f3b7085cb813665475ecef9db9d3267e49bbd2f50f069c32e593f3e",
+    "history_imports": 0,
+    "native_executions": 0,
+    "original_payload_reads": 0,
+    "publication_sha256": "5b73164a09a103114bd0d8d59e6d482fd8c456b9df312e369b8c3f1efed07c41",
+    "raw_sharpe_imputation": false,
+    "remaining_accounts": 2415,
+    "remaining_distinct_refs": 2113,
+    "reviewed_revision_ids": [],
+    "self_peak_rss_bytes": 95780864,
+    "source_entry_sha256": "ef5a2198568994a4049288854e8ddcbee990b04c9afe15a2a685db3608d0972f",
+    "status": "PASS_COMPLETE_COMPACT_WITNESS_READBACK_AND_QUEUE_FORECAST",
+    "wall_seconds": 0.360467913094908
+  },
+  "reviewed_revision_ids": [],
+  "runtime": {
+    "bulk_recovery_qualified": false,
+    "complete_roster_resident": 2427,
+    "execution_denials": [],
+    "financial_executions": 0,
+    "io_denials": [],
+    "model_fits": 0,
+    "native_denials": [],
+    "native_executions": 0,
+    "pure_measurements": 10,
+    "read_debit": {
+      "aggregate_raw_debit": 145941835,
+      "native_delivered_bytes": 6677823,
+      "native_file_reads": 272,
+      "native_raw_debit_bound": 131850379,
+      "object_read": {
+        "checkpoint_qualified": false,
+        "decoded_debit": 14091456,
+        "delivered_raw_bytes": 14091438,
+        "financial_execution": false,
+        "objects_completed": 10,
+        "original_delivered_bytes": 1601058
+      },
+      "own_expanded_read_bytes": 27255839,
+      "total_original_encoded_bytes": 8278881
+    },
+    "request_groups": [
+      {
+        "accounts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "read_debit": {
+          "aggregate_raw_debit": 0,
+          "native_delivered_bytes": 0,
+          "native_file_reads": 0,
+          "native_raw_debit_bound": 0,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 0,
+            "delivered_raw_bytes": 0,
+            "financial_execution": false,
+            "objects_completed": 0,
+            "original_delivered_bytes": 0
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 0
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "restore_seconds": 5.871571440948173,
+        "saved_capture_reused": true,
+        "self_peak_rss_bytes": 219041792
+      },
+      {
+        "accounts": [
+          76,
+          81
+        ],
+        "read_debit": {
+          "aggregate_raw_debit": 143778402,
+          "native_delivered_bytes": 6559625,
+          "native_file_reads": 256,
+          "native_raw_debit_bound": 129923955,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 13854447,
+            "delivered_raw_bytes": 13854431,
+            "financial_execution": false,
+            "objects_completed": 8,
+            "original_delivered_bytes": 1572858
+          },
+          "own_expanded_read_bytes": 27255839,
+          "total_original_encoded_bytes": 8132483
+        },
+        "request_identity": "2c5cdfb1a2020260404ddc88007a68d107afe745542f70cf7b83f9557c0bee0a",
+        "restore_seconds": 0.22843555104918778,
+        "saved_capture_reused": true,
+        "self_peak_rss_bytes": 240750592
+      }
+    ],
+    "results": [
+      {
+        "account": 1,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "9ec10793707ad1fb956651d93f20e0a4279a84a13b8a2598e859af4024b3d262",
+        "native_manifest_sha256": "ee0ecdbaa1dfd0d04840ecd676c3ec286359ead33575f04fa10e3a61009f2614",
+        "observation": {
+          "activity_count": 22,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "a75f6f5333e186bbbb54ad7cadbef7258f91a755b8ff87cb7ea5b489eff16f08",
+          "raw_sharpe": 8.779549473297347,
+          "sample_count": 730,
+          "sample_std": 0.0005043599998268577,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "574aabb74a5b8ffd8c3987248baa59195981ae8a396479eeb3178476ae455197",
+        "observation_indices": [
+          1
+        ],
+        "output_ref": "a75f6f5333e186bbbb54ad7cadbef7258f91a755b8ff87cb7ea5b489eff16f08",
+        "physical_rows": 36459,
+        "raw_sharpe": 8.779549473297347,
+        "read_debit": {
+          "aggregate_raw_debit": 18125374,
+          "native_delivered_bytes": 845767,
+          "native_file_reads": 32,
+          "native_raw_debit_bound": 16381174,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 1744200,
+            "delivered_raw_bytes": 1744198,
+            "financial_execution": false,
+            "objects_completed": 1,
+            "original_delivered_bytes": 198192
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 1043959
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "a522e3facd662535cc3c0398ca8e9033c8905593923ac2c657dbf5292b54625a",
+        "self_peak_rss_bytes": 238284800,
+        "source_identity": "e09995d3923602dadb6e47968dab35b8c053af7dc935dfc8e44b8b4405ee0b87",
+        "wall_seconds": 2.2217752870637923
+      },
+      {
+        "account": 2,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "3cddd26d85a56008c0148541968c7a9152d224f816d2ca1eb3bd298c13406c05",
+        "native_manifest_sha256": "ee224b29f1b8a2f6d5999d10e8cdc667fb2a57d095265aeb8481cbe6eb8877de",
+        "observation": {
+          "activity_count": 22,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "e90aa02cce5c6cf74f746fef35dc9fa3e71c7dd29d17f7eb603a225e90e84135",
+          "raw_sharpe": 8.84168888590254,
+          "sample_count": 730,
+          "sample_std": 0.000489037173318635,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "4f5b18b8dc56f68ea336285eeaf60010eb5921d82106b41129c7abc62a693132",
+        "observation_indices": [
+          2
+        ],
+        "output_ref": "e90aa02cce5c6cf74f746fef35dc9fa3e71c7dd29d17f7eb603a225e90e84135",
+        "physical_rows": 36465,
+        "raw_sharpe": 8.84168888590254,
+        "read_debit": {
+          "aggregate_raw_debit": 36253645,
+          "native_delivered_bytes": 1692393,
+          "native_file_reads": 64,
+          "native_raw_debit_bound": 32764989,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 3488656,
+            "delivered_raw_bytes": 3488652,
+            "financial_execution": false,
+            "objects_completed": 2,
+            "original_delivered_bytes": 396336
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 2088729
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "3e1b82a7a27dd19e56e0c562ddd1326a697043401936412956ee84aedeaa9d80",
+        "self_peak_rss_bytes": 238284800,
+        "source_identity": "ff0ca3f49d8043eb3934f524ea31ac6904fdd265019f2b2ebf440608ddb45cd6",
+        "wall_seconds": 2.398293324979022
+      },
+      {
+        "account": 3,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "e3fb744011688cf5c12fbd758a1b1d7ef2b34ed4b3c16d9b13a73c08cf373792",
+        "native_manifest_sha256": "ce1ea171ab5a4aa4fb723b8815044f2d6977130ced210aa664f77d306f9e88ea",
+        "observation": {
+          "activity_count": 26,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "c653d8eb8bfa69fda95302a139d413b9e7d05b7cbe8995ac8479cd50968fdacd",
+          "raw_sharpe": 9.419168665637418,
+          "sample_count": 730,
+          "sample_std": 0.0005075676744860746,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "49f0a615a1c042deb0218e98bfc6da28babb3fddfb56ef05a4b22d32edad702f",
+        "observation_indices": [
+          3
+        ],
+        "output_ref": "c653d8eb8bfa69fda95302a139d413b9e7d05b7cbe8995ac8479cd50968fdacd",
+        "physical_rows": 37071,
+        "raw_sharpe": 9.419168665637418,
+        "read_debit": {
+          "aggregate_raw_debit": 54710643,
+          "native_delivered_bytes": 2587911,
+          "native_file_reads": 96,
+          "native_raw_debit_bound": 49451674,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 5258969,
+            "delivered_raw_bytes": 5258963,
+            "financial_execution": false,
+            "objects_completed": 3,
+            "original_delivered_bytes": 597422
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 3185333
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "29ab95221538b4aff5c487b9e98ef369b1766715420f4d992e5fa7566e2fbc74",
+        "self_peak_rss_bytes": 239669248,
+        "source_identity": "8359039bb1dc669e09d61e99d721d9d700ba101d194c50f324d13372ebdd37db",
+        "wall_seconds": 2.3097514489199966
+      },
+      {
+        "account": 4,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "2d9253680122a6572de48f89357c90fba04eae2c1a8abc61cc5866e766b15192",
+        "native_manifest_sha256": "4bf60227c6970ae99466521078e977e756903e693ca3cb3d528f7902b185fc35",
+        "observation": {
+          "activity_count": 18,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "93c9258ed770a5cb2c2c140ceaab68dd5bda8d8b21f0a64dc6e776b7560ffc86",
+          "raw_sharpe": 8.830639990940348,
+          "sample_count": 730,
+          "sample_std": 0.0004622301313369051,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "57ec8a96dca83dcff8dba916222a8be7c9e98d526fb0cb79e42a92b29059c486",
+        "observation_indices": [
+          4
+        ],
+        "output_ref": "93c9258ed770a5cb2c2c140ceaab68dd5bda8d8b21f0a64dc6e776b7560ffc86",
+        "physical_rows": 36165,
+        "raw_sharpe": 8.830639990940348,
+        "read_debit": {
+          "aggregate_raw_debit": 72688519,
+          "native_delivered_bytes": 3409299,
+          "native_file_reads": 128,
+          "native_raw_debit_bound": 65697894,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 6990625,
+            "delivered_raw_bytes": 6990617,
+            "financial_execution": false,
+            "objects_completed": 4,
+            "original_delivered_bytes": 794029
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 4203328
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "363728d9f7fbdf15d76acc7f9850ce9b947fb111414d60fa57edc5f5461eaec5",
+        "self_peak_rss_bytes": 240209920,
+        "source_identity": "6e8e22b93c73f39fa22bcf9f1709c1ff5d7085938225f65d06a4be01fad3e852",
+        "wall_seconds": 2.221364038065076
+      },
+      {
+        "account": 5,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "c578a918306ff903fd6ed24463985deaf292c7a483d4d95a80450a875c4e5ac8",
+        "native_manifest_sha256": "30db36d88ef24002ade498d905477fb53b95f7a1c74cb144d53fc09b24a44d3e",
+        "observation": {
+          "activity_count": 24,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "d7f5fb726495f7a9c9df0265fefb11bf4f5a36dbea3a6af4d802d36eefad7e73",
+          "raw_sharpe": 8.407332005758875,
+          "sample_count": 730,
+          "sample_std": 0.00046402905783114577,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "14d423e360cf9ffeffec6bb36aa87708c80ae19c11265f0542294baad230447d",
+        "observation_indices": [
+          5
+        ],
+        "output_ref": "d7f5fb726495f7a9c9df0265fefb11bf4f5a36dbea3a6af4d802d36eefad7e73",
+        "physical_rows": 35477,
+        "raw_sharpe": 8.407332005758875,
+        "read_debit": {
+          "aggregate_raw_debit": 90323070,
+          "native_delivered_bytes": 4167140,
+          "native_file_reads": 160,
+          "native_raw_debit_bound": 81630142,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 8692928,
+            "delivered_raw_bytes": 8692918,
+            "financial_execution": false,
+            "objects_completed": 5,
+            "original_delivered_bytes": 987112
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 5154252
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "116957460f88c3c17aa86f9324a63ee10415a3ca37a1b5804956116255b6de50",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "c03c138ed5e44700e3e6cbd5230c3bafcb66239e97b02e7670d79025265ed583",
+        "wall_seconds": 2.1200868140440434
+      },
+      {
+        "account": 6,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "807b143010d0a8cb4d2f6cf90bd147f48cea339b413ce35aedd6103a596b75d9",
+        "native_manifest_sha256": "51541b95ece583a8e513b3dd5b96e64e2af354aaab6c317edf87843cedcc5c3c",
+        "observation": {
+          "activity_count": 18,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "9d4ad369093eaeba33885b4214a87f13716490c0d6856d20ec2255b89aab20a5",
+          "raw_sharpe": 8.828319316912348,
+          "sample_count": 730,
+          "sample_std": 0.0004635502920999189,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "d272f4611ca186ad25c444b2d61d7d1c9865cd1d7b1b1f31958e7d52e148f623",
+        "observation_indices": [
+          6
+        ],
+        "output_ref": "9d4ad369093eaeba33885b4214a87f13716490c0d6856d20ec2255b89aab20a5",
+        "physical_rows": 36117,
+        "raw_sharpe": 8.828319316912348,
+        "read_debit": {
+          "aggregate_raw_debit": 108260289,
+          "native_delivered_bytes": 4984253,
+          "native_file_reads": 192,
+          "native_raw_debit_bound": 97837753,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 10422536,
+            "delivered_raw_bytes": 10422524,
+            "financial_execution": false,
+            "objects_completed": 6,
+            "original_delivered_bytes": 1183404
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 6167657
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "93b9a964c9d34e60d5c8fbc1eb525e5d40b293b7ab07c0ca9e47adc826e25d5f",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "dc8accbb1385dbf2e4ee8179910d073e5e2cecb42976018163aa7604a55159a1",
+        "wall_seconds": 2.420699624111876
+      },
+      {
+        "account": 7,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "1ad70b81fbbc1d49f8506b4752a5aecdfdfb853c902bf76abef3e2538e48dfff",
+        "native_manifest_sha256": "28a80543289bb3ce8b62f51d7d422f94ffa32aede444fe1f78d05fe1a18b5259",
+        "observation": {
+          "activity_count": 20,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "5b25bf311ca169320c6621efa21242c861437dbd93cd3e7901aa2ae369ea3203",
+          "raw_sharpe": 8.249962483156871,
+          "sample_count": 730,
+          "sample_std": 0.0004737002743015516,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "8ee7dc96d9b0eacf6bb69ab29508bef20b01be90ce3fe6d90e1da12074b6e1fd",
+        "observation_indices": [
+          7
+        ],
+        "output_ref": "5b25bf311ca169320c6621efa21242c861437dbd93cd3e7901aa2ae369ea3203",
+        "physical_rows": 35477,
+        "raw_sharpe": 8.249962483156871,
+        "read_debit": {
+          "aggregate_raw_debit": 125854286,
+          "native_delivered_bytes": 5741326,
+          "native_file_reads": 224,
+          "native_raw_debit_bound": 113729447,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 12124839,
+            "delivered_raw_bytes": 12124825,
+            "financial_execution": false,
+            "objects_completed": 7,
+            "original_delivered_bytes": 1376577
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 7117903
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "715092c905991f6c66b27f7d984acaa282ba3395db160588eb273ca014e6441b",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "2aca7a0351f4802f59cd76f61fdb8834ea56353d1b7479fa87a0ab3926aa0e38",
+        "wall_seconds": 2.403871334157884
+      },
+      {
+        "account": 8,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "native_binding_sha256": "028986397719faab00cbeab1d29768175236983dc64922c9dd29736fa98f61d9",
+        "native_manifest_sha256": "3313fadf4680d62c2cbb8ef5d224cf7dcaae3b7e635407ab0c87f1dd710e9142",
+        "observation": {
+          "activity_count": 18,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-01-01T00:00:00+00:00",
+          "input_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "a1886a231622dacb47410e00c6f76634f5b26ab6b114be660784291213d73966",
+          "raw_sharpe": 8.77806707458726,
+          "sample_count": 730,
+          "sample_std": 0.0004677914195542079,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-01-01T00:00:00+00:00",
+          "window_start": "2020-01-02T01:00:00+00:00"
+        },
+        "observation_digest": "3e849ad382b8897c9e34c26883e7c3a174108831a682439e957fd14d27a2d610",
+        "observation_indices": [
+          8
+        ],
+        "output_ref": "a1886a231622dacb47410e00c6f76634f5b26ab6b114be660784291213d73966",
+        "physical_rows": 36117,
+        "raw_sharpe": 8.77806707458726,
+        "read_debit": {
+          "aggregate_raw_debit": 143778402,
+          "native_delivered_bytes": 6559625,
+          "native_file_reads": 256,
+          "native_raw_debit_bound": 129923955,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 13854447,
+            "delivered_raw_bytes": 13854431,
+            "financial_execution": false,
+            "objects_completed": 8,
+            "original_delivered_bytes": 1572858
+          },
+          "own_expanded_read_bytes": 26885799,
+          "total_original_encoded_bytes": 8132483
+        },
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "reviewed_revision_right": false,
+        "sample_count": 730,
+        "score_identity": "62c4bf5988ccf39a9ebca7be7eb1f336b40dc83122933afbdd48cbddcc1b9d0c",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "a834efadc5d7e2d93d068e6b1162cbbb6dc936bb49f3ee23ff87b6c7242e1021",
+        "wall_seconds": 2.305557774147019
+      },
+      {
+        "account": 76,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "67af2685ec5a16437615cdc43106787c3a39fa76d0bb837c5ea8d60f2cd7f2f4",
+        "native_binding_sha256": "8e76770f24a322eb8f5eb1bbdb10c97eac9e4f6312944315c18cf66ec41f245e",
+        "native_manifest_sha256": "2d8d6acf25d6c0d55f17acb848b0e829b2ad77219711710ce68b7e0086d81814",
+        "observation": {
+          "activity_count": 8,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-02-01T00:00:00+00:00",
+          "input_signature": "67af2685ec5a16437615cdc43106787c3a39fa76d0bb837c5ea8d60f2cd7f2f4",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "8fab04c27ac71aa2a14c6cd30230356ba17824d5003b2da7d1b3e6dab3160232",
+          "raw_sharpe": 0.020474280719628344,
+          "sample_count": 31,
+          "sample_std": 3.768693455762016e-05,
+          "status": "VALID",
+          "verification": "original_result",
+          "window_end": "2022-02-01T00:00:00+00:00",
+          "window_start": "2022-01-01T01:00:00+00:00"
+        },
+        "observation_digest": "4ce3e58f954cf4c040ac68aa106d4a051a29f01814875c942b4bf0d188977e7d",
+        "observation_indices": [
+          76
+        ],
+        "output_ref": "8fab04c27ac71aa2a14c6cd30230356ba17824d5003b2da7d1b3e6dab3160232",
+        "physical_rows": 1586,
+        "raw_sharpe": 0.020474280719628344,
+        "read_debit": {
+          "aggregate_raw_debit": 144984916,
+          "native_delivered_bytes": 6629428,
+          "native_file_reads": 264,
+          "native_raw_debit_bound": 131007119,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 13977797,
+            "delivered_raw_bytes": 13977780,
+            "financial_execution": false,
+            "objects_completed": 9,
+            "original_delivered_bytes": 1587740
+          },
+          "own_expanded_read_bytes": 27255839,
+          "total_original_encoded_bytes": 8217168
+        },
+        "request_identity": "2c5cdfb1a2020260404ddc88007a68d107afe745542f70cf7b83f9557c0bee0a",
+        "reviewed_revision_right": false,
+        "sample_count": 31,
+        "score_identity": "1b8b7868a1937a7f025029e7a02fb7787d63706153683b7c01bcfebbd2e3aa1d",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "c400f7f1ba736180428ddce557fcd9c0d2a8793e3230106bcdc6a49ab387686b",
+        "wall_seconds": 0.2019696889910847
+      },
+      {
+        "account": 81,
+        "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "full_native_history_and_score_equal": true,
+        "independently_verified_output_witness": true,
+        "input_signature": "67af2685ec5a16437615cdc43106787c3a39fa76d0bb837c5ea8d60f2cd7f2f4",
+        "native_binding_sha256": "dca435f4f0555a88e1ee005f587cef0f4cf4051402ef88ab88f07920eed8f9e7",
+        "native_manifest_sha256": "090e56a6b525c68d6003b28c4695931e680e46bf8929b5ec7f36781b9ce6e86f",
+        "observation": {
+          "activity_count": 0,
+          "economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+          "initial_capital": 20000.0,
+          "initial_mark_equity": 20000.0,
+          "input_frontier": "2022-02-01T00:00:00+00:00",
+          "input_signature": "67af2685ec5a16437615cdc43106787c3a39fa76d0bb837c5ea8d60f2cd7f2f4",
+          "metric_contract_id": "d6ef4629c08130d6c0bc0703fc4351e327f05b55562f2b5e0118e5d41570f737",
+          "output_ref": "38fc7b90b08a7c06dd6f9c7a9a120d2827c42b24d4b15b9e58805d6016969e27",
+          "raw_sharpe": null,
+          "sample_count": 31,
+          "sample_std": null,
+          "status": "NO_VARIANCE",
+          "verification": "original_result",
+          "window_end": "2022-02-01T00:00:00+00:00",
+          "window_start": "2022-01-01T01:00:00+00:00"
+        },
+        "observation_digest": "8a0d09911fb3ee85f413f78a563df43eab0a162977dc26b54446114f47d852e4",
+        "observation_indices": [
+          81
+        ],
+        "output_ref": "38fc7b90b08a7c06dd6f9c7a9a120d2827c42b24d4b15b9e58805d6016969e27",
+        "physical_rows": 1400,
+        "raw_sharpe": null,
+        "read_debit": {
+          "aggregate_raw_debit": 145941835,
+          "native_delivered_bytes": 6677823,
+          "native_file_reads": 272,
+          "native_raw_debit_bound": 131850379,
+          "object_read": {
+            "checkpoint_qualified": false,
+            "decoded_debit": 14091456,
+            "delivered_raw_bytes": 14091438,
+            "financial_execution": false,
+            "objects_completed": 10,
+            "original_delivered_bytes": 1601058
+          },
+          "own_expanded_read_bytes": 27255839,
+          "total_original_encoded_bytes": 8278881
+        },
+        "request_identity": "2c5cdfb1a2020260404ddc88007a68d107afe745542f70cf7b83f9557c0bee0a",
+        "reviewed_revision_right": false,
+        "sample_count": 31,
+        "score_identity": "e2441327bb0f60ebed68a0d3411eeff902af8501e264a0ade1d557468894232e",
+        "self_peak_rss_bytes": 240750592,
+        "source_identity": "31eb2ecd00181c518041b7799739bb13915246b7fcde2677b4d13c4f79bd3273",
+        "wall_seconds": 0.2102985370438546
+      }
+    ],
+    "reused_previous_complete_accounts": [
+      0,
+      75
+    ],
+    "reviewed_revision_ids": [],
+    "self_peak_rss_bytes": 240750592,
+    "status": "PASS_TEN_COMPLETE_ORIGINAL_OUTPUT_WITNESS_PROBES",
+    "wall_seconds": 28.43810937507078
+  },
+  "schema": "quantbt.q121167.complete_witness_probe_report.v1",
+  "source": {
+    "execution_denials": [],
+    "exit_code": 0,
+    "financial_executions": 0,
+    "io_denials": [],
+    "native_denials": [],
+    "native_executions": 0,
+    "original_reads": 0,
+    "self_peak_rss_bytes": 88449024,
+    "status": "PASS",
+    "wall_seconds": 1.6274742630776018
+  },
+  "source_worktree_commit": "603163c",
+  "status": "PASS_TEN_ADDITIONAL_COMPLETE_OLD_OUTPUT_WITNESSES_NOT_BULK_OR_WFO_PASS"
+}

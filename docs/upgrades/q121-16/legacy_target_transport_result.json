@@ -1,0 +1,71 @@
+{
+  "schema": "quantbt.q121167.legacy_target_transport_result.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_OFFLINE_FFI_WITH_RETAINED_HARNESS_FAILURE",
+  "date_utc": "2026-11-15",
+  "original_lane": ".maturin/q121-16-7/attempt-001/legacy-target-transport-01",
+  "successor_lane": ".maturin/q121-16-7/attempt-001/legacy-target-transport-02",
+  "original_seal_sha256": "dbe39b89576107b4fe9631d736c2f1d057a2a8be464bace6cd2ba2a626269843",
+  "successor_seal_sha256": "8cc5dcccf0980c92122272a134c7f1574da0c04710d3277ce308611bc1c8cc38",
+  "original_pins": 3366,
+  "successor_pins": 3491,
+  "original_receipt_sha256": {
+    "commands/pure/receipt.json": "a53320b0e0b7a706dc9de46ca6e037147944a5b1ae10d6bf627900a8cde5e033",
+    "commands/architecture/receipt.json": "372103f1081eade53c612d314d349bf8841ce966c3c58823ebc4452b995c9a76",
+    "commands/rust-ffi/receipt.json": "4bb29dfc38163205d98e2f14a60867b02b752f3ba7e72296870e22fce3c7c3ac",
+    "cleanup/receipt.json": "f83f025b2e0d6ecffe265c1e523274e7b2c89ea64c8e951ff5b7f578206489fb"
+  },
+  "successor_receipt_sha256": {
+    "commands/pure/receipt.json": "48f811050ba84b77557087b1946c0d2122afb41137f86dbdc39b25c352ae8245",
+    "commands/architecture/receipt.json": "f5db4775d60b31d953d5aeb7fec22bb200874a2bbb6fe252e7f61b73353676eb",
+    "commands/rust-ffi/receipt.json": "d6e93c773ead101e7e2e49f5834802a3fa85045a1eda4707d42f2039f7b12362",
+    "commands/verify-rust/receipt.json": "1ac382ef18ab1d1006d2fb3acdde7236a6b751ddc3fe553d7926822eb7cdbbe1",
+    "rust-verification.json": "298039c83dc3061479cea1cd494034cac537fca6c773739287aab15470d764c6",
+    "cleanup/receipt.json": "8b292493d575dd8a144d69ef74e3300b4b87eccc3a67c9cf911a4c8b26cc100d"
+  },
+  "source_sha256": {
+    "rust/native_event/src/lib.rs": "b781b02c1b9682f7866f4ab912126d536f925f0dfdd04fb358f5e6e20bca8451",
+    "rust/native_event/src/prepared_evaluation.rs": "c09f100440e4f32deef07ee6cb7a7c5e0d77e09c354a5c1647985e16630cfc34",
+    "rust/native_event/src/execution_work_capture.rs": "7a6aceddc7367413e9bca713f480822386a688525863d4c7b3907864ebbc69c6",
+    "rust/native_event/src/execution_work_capture_tests.rs": "5c902117a0af2f5ffe3bf68ff71167eeeff68d18e2c2042ca59d6338375397b9",
+    "rust/native_event/src/prepared_work_tests.rs": "93420c66185c6af0775156fab7378fd8f22d3f7e3c77337da06e3fccff436092",
+    "tools/q121_runtime/legacy167_transport_lane.py": "6a925196f1b21e4c44df4e2267cf4dfc58f947da983d6dd3dcb81ba1fa64b71d",
+    "tools/q121_runtime/legacy167_transport_recovery.py": "475d86951ce0525661e0baab6f4c8232571b8c25382f29d215d1ba58da322cae",
+    "tests/q12116/test_legacy167_transport_lane.py": "a7cae7265214f7c6642006b32bf96305ed5e08e151b61386980605acefa30ada",
+    "tests/q12116/test_legacy167_transport_recovery.py": "cee73bd6b13f6572a9d276ef283f71491d4c6887cd3eda933a3b3ef4446bc91e"
+  },
+  "retained_test_binary_sha256": "656bac3f80ca50ab3c4c8ebc99f001e49e62255f08af9424a8ee70b95fb5085c",
+  "tests": {
+    "initial_pure_passed_reused_in_successor": 32,
+    "successor_new_pure_passed": 14,
+    "rust_ffi_passed_once": 74,
+    "named_new_capture_witnesses_in_rust_total": 35,
+    "named_new_prepared_witnesses_in_rust_total": 18,
+    "distinct_executed_pass_nodes": 120,
+    "rust_failed": 0,
+    "rust_ignored": 0,
+    "retained_harness_failures": 1,
+    "architecture": "PASS_BOTH_LANES"
+  },
+  "resources": {
+    "all_command_seconds": 114.55998775293119,
+    "failed_command_seconds_in_total": 87.25774210901,
+    "cleanup_seconds": [2.4713223460130394, 2.1844117869623005],
+    "peak_owned_rss_bytes": 816402432,
+    "peak_scratch_bytes": 264069120,
+    "cleanup_free_deltas_bytes": [243834880, 20480],
+    "final_cleanup_free_bytes": 9317253120,
+    "final_cleanup_free_inodes": 6124831,
+    "combined_cleanup_retained_bytes": 13205504,
+    "combined_empty_scratch_parents_bytes": 8192
+  },
+  "rust_test_target_compilations": 1,
+  "rust_unit_suite_executions": 1,
+  "python_financial_calls": 0,
+  "optimizer_proposals": 0,
+  "wheel_builds": 0,
+  "exact_wheel_qualified": false,
+  "python_bridge_consumption_qualified": false,
+  "remaining_legacy_routes_qualified": false,
+  "whole_phase_qualified": false,
+  "release_ready": false
+}

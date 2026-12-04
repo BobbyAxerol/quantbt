@@ -1,0 +1,52 @@
+{
+  "schema": "quantbt.night.local_closeout.metadata_validation.v1",
+  "captured_utc": "2026-11-13T15:17:05.807709+00:00",
+  "status": "PASS_SCOPED_METADATA_NOT_DOMAIN_FINANCE_OR_RELEASE",
+  "code_commit": "03c2e7c",
+  "files": [
+    {
+      "path": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "sha256": "26d460cb0905cfab1f79674bd9472db43b681f381998ea57b6db2850b5b5b924"
+    },
+    {
+      "path": "docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md",
+      "sha256": "50d05f2d2fb89f7c6850e2ea256f4fa0413653f7b9eb208978ccb60b0dd997d2"
+    },
+    {
+      "path": "docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json",
+      "sha256": "d6ecf5489d3d17a5527651be0f0bb9431b4675a47092733a41251eb9dd4ae293"
+    }
+  ],
+  "authenticated_reference_occurrences": 103,
+  "current_n04_entry_pins": 873,
+  "current_n05_producer_source_pins": 503,
+  "current_n05_public_package_members": 487,
+  "current_core_artifacts": 3,
+  "core_wheels_byte_identical": true,
+  "guide_and_companion_hashes": "MATCH",
+  "lettered_obligations": 26,
+  "successful_public_calls": 1428,
+  "retained_unknown_prior_attempts": 1,
+  "benchmark_proposal_slots": 6720,
+  "study_proposal_slots": 3584,
+  "n04_n05_scratch": "ZERO",
+  "installer_targets_currently_present": false,
+  "prior_document_links_checked": 19,
+  "final_document_links_checked": 20,
+  "metadata_first_whitespace_check": "One trailing blank line at EOF corrected in new N04 report; no source/artifact/economic edit or execution repeat.",
+  "new_financial_calls": 0,
+  "new_optimizer_attempts": 0,
+  "new_native_builds": 0,
+  "new_installed_consumers": 0,
+  "production_source_changed_by_closeout": false,
+  "old_receipts_rewritten": false,
+  "whole_guide_pass": false,
+  "release_ready": false,
+  "publication": "NOT_AUTHORIZED",
+  "read_only_reviewer": {
+    "status": "NO_CONCRETE_FINDINGS_WITHIN_SCOPED_READ_ONLY_REVIEW",
+    "agent_id": "01a1d579-0781-7772-976d-0f34ae654361",
+    "closed": true,
+    "scope": "statistical/accounting/cost/scope claims in N04 and final handoff; no edits/tests/imports/accounts/network"
+  }
+}

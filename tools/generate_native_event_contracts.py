@@ -18,6 +18,9 @@ PYTHON_OUTPUT = ROOT / "src" / "quantbt" / "core" / "generated_native_event_cont
 # PyO3 crate consumes it as a dependency and must not keep a second generated
 # copy that could drift from the engine.
 RUST_OUTPUT = ROOT / "rust" / "crates" / "quantbt-domain" / "src" / "generated_contracts.rs"
+CHRONOLOGY_REGISTRY = ROOT / "contracts" / "native_event_chronology_v1.json"
+CHRONOLOGY_PYTHON = ROOT / "src" / "quantbt" / "core" / "generated_chronology_contracts.py"
+CHRONOLOGY_RUST = ROOT / "rust" / "crates" / "quantbt-domain" / "src" / "generated_chronology_contracts.rs"
 
 
 def canonical_payload() -> tuple[dict, str]:
@@ -140,9 +143,26 @@ def render_rust(payload: dict, fingerprint: str) -> str:
 
 def generated_outputs() -> dict[Path, str]:
     payload, fingerprint = canonical_payload()
+    chronology = json.loads(CHRONOLOGY_REGISTRY.read_text(encoding="utf-8"))
+    chronology_hash = hashlib.sha256(json.dumps(chronology, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
+    if chronology["contract_id"] != "event_lifecycle_v4_chronological" or chronology["contract_code"] != 4:
+        raise ValueError("chronology binding must not redefine frozen contract identity")
+    chronology_python = (
+        '"""Generated from contracts/native_event_chronology_v1.json; do not edit."""\n\n'
+        f'CHRONOLOGY_BUNDLE_FINGERPRINT = "{chronology_hash}"\n'
+        f"CHRONOLOGY_CLOCK_SPEC_JSON = {json.dumps(chronology, sort_keys=True)!r}\n"
+    )
+    chronology_rust = "\n".join([
+        "//! Generated from contracts/native_event_chronology_v1.json; do not edit.",
+        *rust_string_constant("CHRONOLOGY_BUNDLE_FINGERPRINT", chronology_hash),
+        *rust_string_constant("CONTRACT_ID", chronology["contract_id"]),
+        f'pub const CONTRACT_CODE: i64 = {chronology["contract_code"]};', "",
+    ])
     return {
         PYTHON_OUTPUT: render_python(payload, fingerprint),
         RUST_OUTPUT: render_rust(payload, fingerprint),
+        CHRONOLOGY_PYTHON: chronology_python,
+        CHRONOLOGY_RUST: chronology_rust,
     }
 
 
@@ -164,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         path.write_text(content, encoding="utf-8")
     rustfmt = shutil.which("rustfmt")
     if rustfmt is not None:
-        subprocess.run([rustfmt, str(RUST_OUTPUT)], check=True)
+        subprocess.run([rustfmt, str(RUST_OUTPUT), str(CHRONOLOGY_RUST)], check=True)
     print("native-event contracts generated: PASS")
     return 0
 

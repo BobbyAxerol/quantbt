@@ -1,0 +1,471 @@
+{
+  "artifacts": {
+    "direct": {
+      "core_sha256": "0eb18c08ac4de1319be431d97a9a04a2c845218148c2ea18e51c48820a656357",
+      "elf_sha256": "4fa86c79f54a63d510abffaf5b0996e0aea1261486833aed238b25a09670637e",
+      "wheel_sha256": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+    },
+    "oma": {
+      "core_sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+      "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+      "wheel_sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829"
+    },
+    "rebuilt": {
+      "core_sha256": "0eb18c08ac4de1319be431d97a9a04a2c845218148c2ea18e51c48820a656357",
+      "elf_sha256": "4fa86c79f54a63d510abffaf5b0996e0aea1261486833aed238b25a09670637e",
+      "wheel_sha256": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+    }
+  },
+  "audit": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/audit.json",
+    "sha256": "24fca0e9703377eff4899cdbbfa427627a77022926a1c58f3bbdb4fdfec0d948"
+  },
+  "audited_archive": {
+    "archive_refs": {
+      "ri-confirmation-protocol": {
+        "path": "docs/upgrades/ri/ri-confirmation-protocol.json",
+        "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+      },
+      "ri-full-closure-p02-originals": {
+        "path": "docs/upgrades/ri/ri-full-closure-p02-originals.json",
+        "sha256": "480a336d303d6beb2a6753454c15641fea54ac79081da6eabd63fa51f07499d9"
+      },
+      "ri-full-closure-p08-admission": {
+        "path": "docs/upgrades/ri/ri-full-closure-p08-admission.json",
+        "sha256": "07975b324424ae4efca53834251632b1f813761e4337b2f2b208ace83d769690"
+      },
+      "ri-full-closure-p12-expiry-and-owner-gates-143": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json",
+        "sha256": "8455831943f6ee04fadad24d935fe33b7246284afe7cfa1328aab220efb515f8"
+      },
+      "ri-mode4-native-integration": {
+        "path": "docs/upgrades/ri/ri-mode4-native-integration.json",
+        "sha256": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00"
+      },
+      "ri-mode4-paired-policy": {
+        "path": "docs/upgrades/ri/ri-mode4-paired-policy.json",
+        "sha256": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572"
+      }
+    },
+    "owner_intake": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/owner-intake.json",
+      "sha256": "f7e3bd2d2d002582827518593bce373d8468401d5d9792d75e2204f83743db05"
+    },
+    "ri05": "ORIGINAL_250_FILL_AND_FULL_ACTOR_FRONTIER_UNAVAILABLE",
+    "ri06": "BOUNDED_REGISTERED_FIXTURES_ONLY_ORIGINAL_PRODUCER_JOIN_REQUIRED",
+    "ri07_08": "SYNTHETIC_PUBLIC_MODE4_PREREGISTRATION_AVAILABLE_NO_MATCHED_ORIGINAL_REACTIVE_PAIR",
+    "ri10": "OLD_SLOT_ARMS_NOT_MATCHED_LOCAL_OMA_SYNTHETIC_PAIR_KEPT_SEPARATELY"
+  },
+  "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+  "cleanup": {
+    "free_bytes_delta": 127873024,
+    "free_inodes_delta": 3010,
+    "protected_paths": 352,
+    "protected_wheels": 5,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/cleanup-receipt.json",
+      "sha256": "7693591d8f265829e0ee281cc9e956108e95c5fe47560a8cb80dcb0b3d1662ec"
+    },
+    "retained_bytes": 4940000,
+    "scratch_roots_remaining": 0
+  },
+  "custody": {
+    "index_paths": 544693,
+    "index_sha256": "5422d96fb793906ef50a26767a18ab9b9c87104f67f8a1968d171f41b38d13d6",
+    "metadata_aliases": 0,
+    "new_paths": 119,
+    "opened_external_payloads": 0,
+    "pending_originals": {
+      "changed": 3,
+      "missing": 15988
+    },
+    "proof": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/custody-reconciliation.json",
+      "sha256": "ca401dffe2bd4d7693dcddfd15e060c90d90e058c970a87916a78c4b694294c3"
+    },
+    "restored_originals": 0,
+    "through": 144,
+    "updated_paths": 24
+  },
+  "development": {
+    "account": {
+      "arms": {
+        "anchor": {
+          "accepted_size": 0.5,
+          "fill_notional": 500.0,
+          "fill_prices": [
+            "100"
+          ],
+          "filled_size": 0.5
+        },
+        "challenge": {
+          "accepted_size": 0.25,
+          "fill_notional": 250.0,
+          "fill_prices": [
+            "100"
+          ],
+          "filled_size": 0.25
+        }
+      },
+      "original_archival_gate_open": true,
+      "risk": [
+        {
+          "available": 12,
+          "cutoff": 23,
+          "due": 0.0,
+          "nav": 59,
+          "shortfall": 0.0
+        },
+        {
+          "available": 12,
+          "cutoff": 24,
+          "due": 103.0,
+          "nav": 59,
+          "shortfall": 91.0
+        }
+      ],
+      "sizing_and_fill_are_separate_public_calls": true,
+      "status": "PASS_SCOPED_DEVELOPMENT"
+    },
+    "capture": {
+      "direct": {
+        "crosswalk": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/ri06-capture-crosswalk.json",
+          "sha256": "911715f543f8954bb2c2cd19facdebb5bb1b4ffa0358427db077c96797a4e484"
+        },
+        "reset_folds": {
+          "10": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/fold-10-report.json",
+            "sha256": "718c454d9d69596941eef2ddc445469ae5515ffbe1338a704eea705230940fbb"
+          },
+          "20": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/fold-20-report.json",
+            "sha256": "1490d6df895027cbd9d55a9379fc2d7090cdc41050124342f6c0649870fbbe55"
+          }
+        },
+        "rows": 6
+      },
+      "rebuilt": {
+        "crosswalk": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/ri06-capture-crosswalk.json",
+          "sha256": "911715f543f8954bb2c2cd19facdebb5bb1b4ffa0358427db077c96797a4e484"
+        },
+        "reset_folds": {
+          "10": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/fold-10-report.json",
+            "sha256": "718c454d9d69596941eef2ddc445469ae5515ffbe1338a704eea705230940fbb"
+          },
+          "20": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/fold-20-report.json",
+            "sha256": "1490d6df895027cbd9d55a9379fc2d7090cdc41050124342f6c0649870fbbe55"
+          }
+        },
+        "rows": 6
+      }
+    },
+    "full_reactive_pair_open": true,
+    "mode4": {
+      "direct": {
+        "clocks": {
+          "C0": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          },
+          "C1": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          }
+        },
+        "economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "net_contrast": 0.0,
+        "registration": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-mode4/registration.json",
+          "sha256": "b68244e06a5ebeec9534f4398dda6d37344e0267f0df8fa6086be32a675b489f"
+        },
+        "result": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-mode4/result.json",
+          "sha256": "7234f148f6732888d2133326c103db2ecc17b4e58e3c2ed373ff6d01ec7d5fe4"
+        }
+      },
+      "rebuilt": {
+        "clocks": {
+          "C0": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          },
+          "C1": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          }
+        },
+        "economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "net_contrast": 0.0,
+        "registration": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-mode4_rebuilt/registration.json",
+          "sha256": "1b486b5a35ce374371c9e4a87b9067afd462b981ea999616f55ff554b8d6f567"
+        },
+        "result": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-mode4_rebuilt/result.json",
+          "sha256": "099962ee039e2c5da71cbd7b3effe2bc249ebb65c89156f3e972b596e1c91f05"
+        }
+      }
+    },
+    "mode4_native_economic_parity": true,
+    "mode4_trial_rows_per_arm": 40,
+    "native_mechanism": {
+      "direct": {
+        "cash": {
+          "carry": -1.08,
+          "fee": -0.22000000000000003,
+          "gross_before_fee_carry": 12.0,
+          "net_pnl": 10.699999999999932
+        },
+        "counts": {
+          "admission_rate_given_attempt": 0.5,
+          "admitted_mature_roots": 1,
+          "any_fill_mature_roots": 1,
+          "attempt_rate": 0.6666666666666666,
+          "attempted_mature_roots": 2,
+          "excluded_attempts": 0,
+          "late_opportunity_reports": 0,
+          "mature_roots": 3,
+          "observed_any_fill_given_admission": 1.0,
+          "observed_fills": 1,
+          "pending_roots": 0,
+          "rejected_attempts": 1,
+          "roots": 3
+        },
+        "report": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/ri05-native-mechanism-report.json",
+          "sha256": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc"
+        }
+      },
+      "rebuilt": {
+        "cash": {
+          "carry": -1.08,
+          "fee": -0.22000000000000003,
+          "gross_before_fee_carry": 12.0,
+          "net_pnl": 10.699999999999932
+        },
+        "counts": {
+          "admission_rate_given_attempt": 0.5,
+          "admitted_mature_roots": 1,
+          "any_fill_mature_roots": 1,
+          "attempt_rate": 0.6666666666666666,
+          "attempted_mature_roots": 2,
+          "excluded_attempts": 0,
+          "late_opportunity_reports": 0,
+          "mature_roots": 3,
+          "observed_any_fill_given_admission": 1.0,
+          "observed_fills": 1,
+          "pending_roots": 0,
+          "rejected_attempts": 1,
+          "roots": 3
+        },
+        "report": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/ri05-native-mechanism-report.json",
+          "sha256": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc"
+        }
+      }
+    },
+    "ri10_production_status": "PLAN_ONLY",
+    "slot": {
+      "accounting_owner": "native_currency_v1",
+      "aggregate_production_scope_open": true,
+      "arms": {
+        "challenger": {
+          "denied": [
+            20,
+            30,
+            31
+          ],
+          "expired": [
+            32
+          ],
+          "fills": [
+            [
+              10,
+              0,
+              3,
+              10,
+              "100"
+            ],
+            [
+              51,
+              0,
+              11,
+              -10,
+              "100"
+            ]
+          ],
+          "origins": 7,
+          "reports": 9,
+          "slots": 1,
+          "terminal_nav": 2000.0
+        },
+        "incumbent": {
+          "denied": [
+            30,
+            31
+          ],
+          "expired": [
+            20,
+            32
+          ],
+          "fills": [
+            [
+              10,
+              0,
+              3,
+              10,
+              "100"
+            ],
+            [
+              51,
+              0,
+              11,
+              -10,
+              "100"
+            ]
+          ],
+          "origins": 7,
+          "reports": 10,
+          "slots": 2,
+          "terminal_nav": 2000.0
+        }
+      },
+      "no_mid_campaign": true,
+      "only_changed_dimension": "maximum_entry_slots",
+      "status": "PASS_SCOPED_DEVELOPMENT"
+    },
+    "slot_design": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/oma-slot/design.json",
+      "sha256": "e448a2547b1428ab962033c1f87071aeaaaf92a00071601938a222a758468f6f"
+    },
+    "slot_dispositions": {
+      "challenger": {
+        "10": "FILLED",
+        "20": "SLOT_REFUSED",
+        "30": "SLOT_REFUSED",
+        "31": "SLOT_REFUSED",
+        "32": "EXPIRED",
+        "51": "FILLED",
+        "99": "SKIPPED_NO_ORDER"
+      },
+      "incumbent": {
+        "10": "FILLED",
+        "20": "EXPIRED",
+        "30": "SLOT_REFUSED",
+        "31": "SLOT_REFUSED",
+        "32": "EXPIRED",
+        "51": "FILLED",
+        "99": "SKIPPED_NO_ORDER"
+      }
+    }
+  },
+  "expiry_local_bare_omissions_per_role": 0,
+  "expiry_owner_adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION",
+  "oma_candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+  "oma_review_head": "73e0a04417cddc1525eb40cd2da7cb8abd34637a",
+  "open_signoffs": 29,
+  "owner_intake": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-143-expiry/owner-intake.json",
+    "sha256": "f7e3bd2d2d002582827518593bce373d8468401d5d9792d75e2204f83743db05"
+  },
+  "parallel_sources": {
+    "integration_order": [
+      "Q121 financial source and receipt adoption",
+      "OMA native policy and feedback",
+      "RI/APF cutoff, current adapter and both installed formats"
+    ],
+    "oma_entry": "fabf80cdf535f101cefbb9d4d5d1bbbe40ef1fa3",
+    "oma_funding_review_sha256": "1ae178fef61ff9a3a4298dc2859b75d2fd0ddcb8bd598e4bcd8fe345964832c6",
+    "oma_review": "73e0a04417cddc1525eb40cd2da7cb8abd34637a",
+    "q121_funding_producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+    "ri_entry": "920739c4eeff0f4dd25685509476fe644b1cf81f",
+    "successor_integrated_runtime": "OPEN"
+  },
+  "q121": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+  "release_ready": false,
+  "ri_f_looks": 0,
+  "ri_f_missing_bindings": [
+    "evaluation_manifest_id",
+    "evaluation_source_sha256",
+    "covered_utc_interval",
+    "registered_origins",
+    "cutoff_utc",
+    "untouched_attestation_id",
+    "current_grant_id",
+    "permitted_development_manifests_and_eligible_revisions",
+    "independent_reviewer",
+    "reviewer_admission_id"
+  ],
+  "ri_f_outcomes_read": 0,
+  "schema": "quantbt.ri.phase12.development_and_custody_144.v1",
+  "source_and_admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/admission.json",
+    "sha256": "7d1bcd93731d720d7a7f54b5edbda6c06f229d58f1bb84da600b1180a01df929"
+  },
+  "status": "SCOPED_DEVELOPMENT_COMPLETE_OWNER_GATES_OPEN",
+  "tests": {
+    "reactive": {
+      "identical_roster": true,
+      "per_role": 35,
+      "reports": {
+        "direct": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reactive/junit.xml",
+          "sha256": "09b94554537b944c71aeac0f8861786a6835b7e414a8fb469a9cf0e35b81db04"
+        },
+        "rebuilt": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reactive/junit.xml",
+          "sha256": "97d2641cdba679f6bbb19e8441b18d17ab928e634b82a9ba884ec2e11e585a35"
+        }
+      }
+    },
+    "reader": {
+      "identical_roster": true,
+      "per_role": 44,
+      "reports": {
+        "direct": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/reader-direct.xml",
+          "sha256": "f3974b7a3d5f2491411ed33e821629f29da527d600eab65683d6ab1ff5bb852b"
+        },
+        "rebuilt": {
+          "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/reader-rebuilt.xml",
+          "sha256": "7ba731aae5570d4596fe10cca819b2421976fb9e07cf2045c9dd6da693cafa71"
+        }
+      }
+    }
+  },
+  "unresolved_original_evidence": [
+    "RI-05",
+    "RI-06",
+    "RI-07/08"
+  ]
+}

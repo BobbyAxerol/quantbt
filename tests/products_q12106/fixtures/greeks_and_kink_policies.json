@@ -1,0 +1,56 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-GREEKS-KINK-POLICIES-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "guide_sections": ["16.2", "16.4", "16.6", "30.5", "38.4", "Q121-06.W04"], "source": "Hand-calculated two-state European payoff average and exact terminal payoffs; not observed Greeks, Black-Scholes, a surface or executable quotes."},
+  "numeric_contract": {"encoding": "Exact rational strings; compare expected numeric witnesses by rational value, nulls/statuses exactly.", "arithmetic": "Fraction central differences of the SAME frozen whole-account value.", "absolute_tolerance": "0", "relative_tolerance": "0", "scope": "These zero tolerances apply only to exact rational oracle laws. Native float/model checks require predeclared unit/scale tolerances, not a retroactive widened epsilon.", "units": {"spot": "QUOTE/BASE", "strike": "QUOTE/BASE", "half_move": "QUOTE/BASE terminal price displacement; NOT annual volatility", "option_contracts": "CONTRACT", "base_per_contract": "BASE/CONTRACT", "hedge_base": "BASE, actual filled linear base-equivalent", "wallet_quote": "QUOTE after premium", "nav_quote": "QUOTE", "delta": "QUOTE/(QUOTE/BASE) = BASE", "gamma": "QUOTE/(QUOTE/BASE)^2", "theta": "undefined at expiry; no per-day/year convention is invented", "vega": "undefined for payoff-only contract; no per-point/unit-vol conversion is invented"}},
+  "clock_contract": {"smooth_local_snapshot": {"economic_second": 10, "known_second": 10, "paid_second": null}, "terminal_payoff_snapshot": {"economic_second": 20, "known_second": 21, "paid_second": 25}, "bump_policy": "All bump alternatives share the SAME as-of/model/positions/cash/basis, expiry and knowledge vintage. No strategy rerun, rehedge, surface recalibration or future data. Every spot-h and two-state terminal spot-H is positive."},
+  "policies": {
+    "pre_expiry_model": "At zero rate, C(S)=0.5*[max(S-H-K,0)+max(S+H-K,0)]. H=20 fixed. For80<S<120 andK100, C=(S-80)/2 so delta0.5 and gamma0. This model has additional price kinks at80/120; it is intentionally not a smooth diffusion model.",
+    "finite_shock": "A locally zero-delta account can cross a pricing kink and earn/lose PnL at frozen positions. Gamma0 locally does not certify finite-shock neutrality or immunity to other factors.",
+    "terminal_factor": "expiry_greeks varies the counterfactual official FIXING argument of the terminal payoff law, not current spot after the final QUOTE claim is fixed. A recognized fixed-QUOTE claim has current-spot delta0, as in mixed_expiry_hedge.json.",
+    "expiry_at_strike": "Return NONDIFFERENTIABLE, delta/gamma null, both one-sided deltas retained. A central0.5 or-0.5 is NOT a uniquely true delta.",
+    "expiry_away_from_strike": "Spot-only derivative can be piecewise smooth with gamma0; this does not define theta/vega or permit a post-expiry pricing bump.",
+    "attribution": "All sensitivities/finite shocks are diagnostics, never second theta/gamma/FX cash income."
+  },
+  "limitations": ["No smooth Black-Scholes/surface Greeks, volatility calibration, rho or cross-model equivalence is certified.", "Model marks are not execution assumptions. Actual hedge is supplied; no policy chooses it.", "Maturity/volatility bumps are unsupported in this bounded exact model, rather than silently approximated with zero Greeks."],
+  "cases": [
+    {
+      "case_id": "two_state_local_delta_zero_finite_shock_nonzero",
+      "kind": "nonlinear",
+      "inputs": {"wallet_quote": "990", "option_contracts": "1", "base_per_contract": "1", "spot": "100", "strike": "100", "half_move": "20", "hedge_base": "-0.5", "hedge_basis": "100", "bumps": ["1", "0.1", "0.01"], "shock_prices": ["75", "125"]},
+      "hand_calculation": "C100=(0+20)/2=10. WholeV=990+C-0.5*(S-100). At100 delta0.5-0.5=0 for all three h. At75 C=0, hedgeUPL12.5 =>1002.5. At125 C=(5+45)/2=25, hedgeUPL-12.5 =>1002.5. No strategy rerun or cash attribution was added.",
+      "expected": {"option_value": "10", "nav_quote": "1000", "local_delta_quote_per_price": "0", "local_gamma_quote_per_price_squared": "0", "fd": [{"step": "1", "delta": "0"}, {"step": "0.1", "delta": "0"}, {"step": "0.01", "delta": "0"}], "shocks": [{"price": "75", "nav_quote": "1002.5", "pnl_quote": "2.5"}, {"price": "125", "nav_quote": "1002.5", "pnl_quote": "2.5"}]}
+    },
+    {
+      "case_id": "call_strike_kink_one_sided_not_unique_half",
+      "kind": "expiry_greeks",
+      "inputs": {"right": "CALL", "spot": "100", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "bumps": ["1", "0.1", "0.01"]},
+      "expected": {"status": "NONDIFFERENTIABLE", "delta": null, "gamma": null, "left_delta": "0", "right_delta": "1", "theta": null, "theta_status": "UNDEFINED_AT_EXPIRY", "vega": null, "vega_status": "NOT_DEFINED_BY_PAYOFF_ONLY_CONTRACT", "fd": [{"step": "1", "central": "0.5"}, {"step": "0.1", "central": "0.5"}, {"step": "0.01", "central": "0.5"}]}
+    },
+    {
+      "case_id": "put_strike_kink_one_sided_not_unique_minus_half",
+      "kind": "expiry_greeks",
+      "inputs": {"right": "PUT", "spot": "100", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "bumps": ["1", "0.1", "0.01"]},
+      "expected": {"status": "NONDIFFERENTIABLE", "delta": null, "gamma": null, "left_delta": "-1", "right_delta": "0", "theta": null, "vega": null, "fd": [{"step": "1", "central": "-0.5"}, {"step": "0.1", "central": "-0.5"}, {"step": "0.01", "central": "-0.5"}]}
+    },
+    {
+      "case_id": "short_call_kink_reverses_sides",
+      "kind": "expiry_greeks",
+      "inputs": {"right": "CALL", "spot": "100", "strike": "100", "contracts": "-2", "base_per_contract": "0.5", "bumps": ["1", "0.1", "0.01"]},
+      "expected": {"status": "NONDIFFERENTIABLE", "delta": null, "gamma": null, "left_delta": "0", "right_delta": "-1", "fd": [{"step": "1", "central": "-0.5"}, {"step": "0.1", "central": "-0.5"}, {"step": "0.01", "central": "-0.5"}]}
+    },
+    {
+      "case_id": "expired_itm_call_spot_only_delta1",
+      "kind": "expiry_greeks",
+      "inputs": {"right": "CALL", "spot": "125", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "bumps": ["1", "0.1", "0.01"]},
+      "expected": {"status": "PIECEWISE_SMOOTH_SPOT_ONLY", "delta": "1", "gamma": "0", "left_delta": "1", "right_delta": "1", "theta": null, "vega": null, "fd": [{"step": "1", "central": "1"}, {"step": "0.1", "central": "1"}, {"step": "0.01", "central": "1"}]}
+    },
+    {
+      "case_id": "expired_otm_call_spot_only_delta0",
+      "kind": "expiry_greeks",
+      "inputs": {"right": "CALL", "spot": "80", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "bumps": ["1", "0.1", "0.01"]},
+      "expected": {"status": "PIECEWISE_SMOOTH_SPOT_ONLY", "delta": "0", "gamma": "0", "left_delta": "0", "right_delta": "0", "theta": null, "vega": null, "fd": [{"step": "1", "central": "0"}, {"step": "0.1", "central": "0"}, {"step": "0.01", "central": "0"}]}
+    }
+  ]
+}

@@ -144,14 +144,17 @@ def test_declared_release_pair_and_default_features_are_exact():
     import tomllib
     from tools.qms08_package import ROOT, declared_pair
 
-    assert declared_pair() == ("1.2.0", "0.4.3")
+    expected = ("1.2.1", "0.4.4")
+    assert declared_pair() == expected
     cargo = tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())
     assert cargo["features"]["default"] == ["qms-numeric-candidate", "qms-prepared-witness-candidate"]
-    assert cargo["package"]["version"] == "0.4.3"
+    assert cargo["package"]["version"] == expected[1]
     product = json.loads((ROOT / "contracts/native_event_product_registry.json").read_text())
-    assert product["versions"]["native_package"]["published"] is False
+    versions = product["versions"]
+    assert (versions["core_package"]["version"], versions["native_package"]["version"]) == expected
+    assert versions["native_package"]["published"] is False
     core = tomllib.loads((ROOT / "pyproject.toml").read_text())
-    assert sum(dep.startswith("quantbt-native==0.4.3;") for dep in core["project"]["dependencies"]) == 1
+    assert sum(dep.startswith(f"quantbt-native=={expected[1]};") for dep in core["project"]["dependencies"]) == 1
 
 
 def test_release_stage_has_no_private_identity_rewrites(tmp_path):
@@ -170,9 +173,9 @@ def test_release_stage_has_no_private_identity_rewrites(tmp_path):
 def test_release_source_allowlist_cannot_hide_financial_changes():
     from tools.qms_release_source_guard import ROOT, PACKAGING_FILES, without_release_identity
     from tools import portfolio_repair_source_guard as guard
-    # Current finance is certified by the exact amendment chain, not the old
-    # R03 identity-only allowlist. That historical guard must still reject drift.
-    assert guard.verify_current_source()["current_source_qualified"]
+    from tests.meta_selection.current_source_assertions import current_source_rejects_historical_certificate
+
+    current_source_rejects_historical_certificate(guard.verify_current_source)
     for name in PACKAGING_FILES:
         source = (ROOT / name).read_bytes()
         with pytest.raises(AssertionError, match="unapproved"):

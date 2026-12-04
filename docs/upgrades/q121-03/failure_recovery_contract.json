@@ -1,0 +1,17 @@
+{
+  "schema": "quantbt.q12103.failure_recovery.v1",
+  "rows": [
+    {"stage": "structural input before mutation", "effect": "reject without poisoning or account change", "retry": "corrected input permitted"},
+    {"stage": "callback raises before submit", "effect": "discard unsubmitted staged rows; preserve earlier fills and commands", "retry": "no dirty strategy retry; explicit independent reset"},
+    {"stage": "ordinary venue business rejection", "effect": "reject individual order; do not rollback independent accepted orders", "retry": "later commands follow existing lifecycle"},
+    {"stage": "tentative same-bar native transaction", "effect": "existing checkpoint restores mutable session including optional clock", "retry": "explicit retry/abort only before commit and absent poison"},
+    {"stage": "inner invariant or Rust panic", "effect": "first failure retained; uncertain_bar identifies potentially partial current bar", "retry": "no silent replay; reset/recreate independent run"},
+    {"stage": "cancel/deadline at safe boundary", "effect": "retain actual state and committed watermark; incomplete, never successful score", "retry": "clearing request does not authorize dirty reuse"},
+    {"stage": "required output failure after commit", "effect": "preserve committed fill/equity; mark OutputIncomplete", "retry": "never rollback or reapply committed financial work"},
+    {"stage": "unsupported durable/strategy resume", "effect": "explicit UnsupportedCheckpoint or codec/contract mismatch", "retry": "no reset-flat, account-only or replay fallback"}
+  ],
+  "checkpoint_scope": "in-process existing FullSession state with explicit bounded caller-codec bytes",
+  "not_certified_here": ["crash-durable whole-run manifests", "arbitrary Python state serialization", "financial reservation/debt/claims operations not yet implemented", "OOM survival after operating-system process kill"],
+  "resource_policy": "bounded capacity/deadline/cancel tests; do not deliberately exhaust host memory",
+  "first_divergence_policy": "retain failed command/log/source receipt; never rewrite it as PASS"
+}

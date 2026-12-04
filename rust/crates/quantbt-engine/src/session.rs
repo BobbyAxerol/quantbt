@@ -8,8 +8,53 @@
 
 use std::sync::Arc;
 
+mod cancel_scopes;
 mod transaction;
 use transaction::BarTransaction;
+pub mod causal_clock;
+mod checkpoint;
+mod chronological_tape;
+pub mod chronology;
+pub mod input_stream;
+pub mod owned_execution;
+pub use chronological_tape::{
+    ChronologicalAuditV1, ChronologicalBarAuditV1, NativeChronologicalOutputV1,
+};
+use chronological_tape::{CommandExpiryV1, CommandExpiryValueV1};
+#[cfg(test)]
+mod chronology_preparation_tests;
+#[cfg(test)]
+mod chronology_tests;
+mod committed_fill;
+mod executed_outcomes;
+mod execution_work;
+pub use executed_outcomes::{
+    EVENT_OUTCOME_ROW_LIMIT_V1, EventOutcomeFactV1, EventOutcomeSnapshotV1,
+};
+#[cfg(test)]
+mod executed_outcomes_tests;
+mod interactive_work;
+pub mod order_ambiguity;
+pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1};
+#[cfg(test)]
+mod execution_work_tests;
+#[cfg(test)]
+mod parent_outcome_tests;
+#[cfg(test)]
+mod q121_order_semantics_tests;
+pub mod runtime;
+mod scheduler;
+pub use checkpoint::{
+    BarStreamCheckpointV1, BarStreamInspectionV1, CallerStateV1, DURABLE_BAR_STREAM_SCHEMA_V1,
+    DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
+    SessionCheckpointV1, decode_checkpoint_caller_v1, encode_checkpoint_caller_v1,
+    inspect_bar_input_stream_checkpoint_v1,
+};
+pub use chronology::{
+    ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
+    validate_chronological_preparation_v1,
+};
+pub use runtime::{CancellationHandleV1, RuntimeErrorCodeV1, RuntimeFailureV1, RuntimeStatusV1};
 
 use crate::execution_model::{
     ExecutionClockStateV1, ExecutionModelPlanV1, ExecutionModelV1, FillCostInputV1, FillDecisionV1,
@@ -19,13 +64,16 @@ use crate::generated_contracts::{
     CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN,
 };
 use crate::metrics_v2::{MetricContractV2, MetricFinishInputV2, OnlineMetricReducerV2};
+use crate::orders::parent_outcomes::ParentOutcomeStoreV1;
 use crate::orders::{ExternalOrderAliases, IndexOrderState, LifecycleIndexes, OrderArena};
 use crate::output::{
     AuditRetentionV1, NativeAuditOutputV1, NativeCompactOutputV1, NativeEventOutputV1,
     NativeExecutionOutputV1, NativeFillOutputV1, NativePathOutputV1, NativeScoreOutputV1,
     NativeTerminalStateOutputV1, OutputRequirementsV1, StaticOutputProfile, StaticTapeOutput,
 };
+use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::commands::{CommandTapeV5, OrderCommandV5};
+use quantbt_domain::execution_work::ExecutionWorkProbeV1;
 use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId};
 
 const STATUS_PENDING: i64 = 0;
@@ -197,6 +245,7 @@ pub const REJECT_UNKNOWN_ORDER: i64 = 3;
 pub const REJECT_INVALID_AMEND: i64 = 4;
 pub const REJECT_REDUCE_ONLY_NO_POSITION: i64 = 5;
 pub const REJECT_UNSUPPORTED_ACTION: i64 = 6;
+pub const REJECT_PARENT_OUTCOME_NOT_ELIGIBLE: i64 = 7;
 
 pub const LIQ_NONE: i64 = 0;
 pub const LIQ_INTRABAR: i64 = 1;
@@ -229,9 +278,11 @@ pub struct StepCounters {
     pub rejected_count: i64,
     pub canceled_count: i64,
     pub canceled_event_count: i64,
+    /// Completion evidence for count-only command capture; not an event counter.
+    pub last_reject_code: i64,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct FillBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -299,7 +350,7 @@ impl FillBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct EventBuffer {
     pub kind: Vec<i64>,
     pub status: Vec<i64>,
@@ -354,7 +405,7 @@ impl EventBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct ActiveOrderBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -438,7 +489,7 @@ impl ActiveOrderBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct StepBuffers {
     pub fills: FillBuffer,
     pub events: EventBuffer,
@@ -553,6 +604,12 @@ impl DetailSink<'_> {
         }
     }
 
+    fn completion_reject_code(&self) -> i64 {
+        match self {
+            Self::CountOnly(counters) | Self::Collect { counters, .. } => counters.last_reject_code,
+        }
+    }
+
     #[inline]
     pub fn event(
         &mut self,
@@ -565,6 +622,7 @@ impl DetailSink<'_> {
     ) {
         match self {
             Self::CountOnly(counters) => {
+                counters.last_reject_code = reject_code;
                 counters.event_count += 1;
                 counters.canceled_event_count += i64::from(kind == EVENT_CANCEL);
                 if kind == EVENT_REPLACE {
@@ -572,6 +630,7 @@ impl DetailSink<'_> {
                 }
             }
             Self::Collect { counters, buffers } => {
+                counters.last_reject_code = reject_code;
                 counters.event_count += 1;
                 counters.canceled_event_count += i64::from(kind == EVENT_CANCEL);
                 if kind == EVENT_REPLACE {
@@ -611,7 +670,7 @@ impl DetailSink<'_> {
 }
 
 #[allow(dead_code)]
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct FullMarketData {
     pub timestamps_ns: Box<[i64]>,
     pub opens: Box<[f64]>,
@@ -698,11 +757,12 @@ impl FullMarketData {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, serde::Serialize, serde::Deserialize)]
 struct OrderState {
-    command_index: usize,
+    command_index: i64,
     /// Output-only static slot identity. It never participates in matching.
     terminal_slot: Option<usize>,
+    parent_outcome_index: Option<usize>,
     order_id: i64,
     symbol: u32,
     side: i8,
@@ -717,10 +777,13 @@ struct OrderState {
     oco_id: i64,
     activation: u8,
     expires_bar: i64,
+    expires_at_ns: Option<i64>,
     active: bool,
     waiting_parent: bool,
     status: i64,
     trigger_armed: bool,
+    policy_disabled: bool,
+    target_units: Option<f64>,
     sequence: u64,
 }
 
@@ -828,7 +891,7 @@ impl StaticTerminalCaptureV1 {
             return;
         };
         let retired = event_kind >= 0;
-        self.output.command_index[slot] = order.command_index as i64;
+        self.output.command_index[slot] = order.command_index;
         self.output.working_state_available[slot] = true;
         self.output.status[slot] = status;
         self.output.reject_code[slot] = reject_code;
@@ -898,7 +961,7 @@ pub struct PreCommandAccountProjectionV1 {
 /// reuse this cache under broader semantics.  Every mutation also invalidates
 /// the cache directly; the version vector is provenance and a debug oracle,
 /// not the only protection against stale data.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountVersionsV1 {
     pub mark: u64,
     pub position: u64,
@@ -916,7 +979,7 @@ pub struct DerivedAccountVersionsV1 {
 /// package admission uses [`PreCommandAccountProjectionV1`] because it must
 /// value the account before command acceptance; conflating the two phases
 /// would introduce a same-bar look-ahead error.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountSnapshotV1 {
     pub bar: usize,
     pub equity: f64,
@@ -927,7 +990,7 @@ pub struct DerivedAccountSnapshotV1 {
     pub versions: DerivedAccountVersionsV1,
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, serde::Serialize, serde::Deserialize)]
 struct DerivedAccountCacheV1 {
     snapshot: Option<DerivedAccountSnapshotV1>,
 }
@@ -946,7 +1009,7 @@ struct DerivedAccountInvalidationV1 {
     instrument: bool,
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, serde::Serialize, serde::Deserialize)]
 struct MarginCache {
     bar: usize,
     initial_margin: f64,
@@ -993,6 +1056,9 @@ pub struct FullSession {
     // keeps that public behavior while terminal cleanup remains local to the
     // released order instead of scanning every live alias.
     order_aliases: ExternalOrderAliases,
+    // O(accepted revisions and distinct aliases), not active-order-only.
+    // Compact history survives terminal arena release and optional audit sinks.
+    parent_outcomes: ParentOutcomeStoreV1,
     lifecycle_indexes: LifecycleIndexes,
     next_order_sequence: u64,
     // Exact sequence priority remains the matching authority. This vector is
@@ -1021,6 +1087,16 @@ pub struct FullSession {
     relationship_scan_count: u64,
     last_bar: Option<usize>,
     bar_transaction: Option<Box<BarTransaction>>,
+    execution_work: Option<ExecutionWorkProbeV1>,
+    interactive_work: Option<interactive_work::InteractiveExecutionWorkV1>,
+    execution_work_step_active: bool,
+    runtime: runtime::SessionRuntimeV1,
+    bar_input_owner: Option<u64>,
+    causal_clock: Option<causal_clock::CausalClock>,
+    chronology: Option<chronology::ChronologyStateV1>,
+    owned_execution: Option<owned_execution::NativeOwnedExecutionV1>,
+    executed_outcomes: Option<executed_outcomes::EventOutcomeJournalV1>,
+    order_ambiguity: Option<Box<order_ambiguity::OrderAmbiguityArchiveV1>>,
     pub compaction_count: u64,
     pub terminal_orders_removed: u64,
 }
@@ -1075,12 +1151,15 @@ impl FullSession {
             || contract_sizes.len() != n_symbols
             || leverages.len() != n_symbols
             || fee_rates.len() != n_symbols
+            || !initial_capital.is_finite()
+            || !maintenance_ratio.is_finite()
+            || !slippage.is_finite()
             || initial_capital <= 0.0
             || maintenance_ratio < 0.0
             || slippage < 0.0
-            || contract_sizes.iter().any(|v| *v <= 0.0)
-            || leverages.iter().any(|v| *v <= 0.0)
-            || fee_rates.iter().any(|v| *v < 0.0)
+            || contract_sizes.iter().any(|v| !v.is_finite() || *v <= 0.0)
+            || leverages.iter().any(|v| !v.is_finite() || *v <= 0.0)
+            || fee_rates.iter().any(|v| !v.is_finite() || *v < 0.0)
         {
             return Err("invalid full-contract account or execution parameters".to_owned());
         }
@@ -1107,6 +1186,7 @@ impl FullSession {
             orders: OrderArena::new(DEFAULT_MAX_LIVE_ORDERS, DEFAULT_MAX_TOTAL_ORDERS),
             terminal_capture: None,
             order_aliases: ExternalOrderAliases::default(),
+            parent_outcomes: ParentOutcomeStoreV1::new(DEFAULT_MAX_TOTAL_ORDERS as usize),
             lifecycle_indexes: LifecycleIndexes::with_symbols(n_symbols),
             next_order_sequence: 0,
             matching_candidates: Vec::new(),
@@ -1126,6 +1206,16 @@ impl FullSession {
             relationship_scan_count: 0,
             last_bar: None,
             bar_transaction: None,
+            execution_work: None,
+            interactive_work: None,
+            execution_work_step_active: false,
+            runtime: runtime::SessionRuntimeV1::default(),
+            bar_input_owner: None,
+            causal_clock: None,
+            chronology: None,
+            owned_execution: None,
+            executed_outcomes: None,
+            order_ambiguity: None,
             compaction_count: 0,
             terminal_orders_removed: 0,
         })
@@ -1146,7 +1236,26 @@ impl FullSession {
     }
 
     pub fn reset(&mut self) {
+        self.bar_input_owner = None;
+        self.reset_executed_outcomes();
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.clear();
+        }
+        self.execution_work = None;
+        self.interactive_work = None;
+        self.execution_work_step_active = false;
+        self.runtime.reset();
+        if let Some(clock) = &mut self.causal_clock {
+            clock.reset();
+        }
+        if let Some(state) = &mut self.chronology {
+            state.reset();
+        }
+        if let Some(state) = &mut self.owned_execution {
+            state.reset();
+        }
         self.bar_transaction = None;
+        self.positions.resize(self.market.n_symbols, 0.0);
         self.positions.fill(0.0);
         self.equity = self.initial_capital;
         self.liquidated = false;
@@ -1155,6 +1264,7 @@ impl FullSession {
         self.orders.clear();
         self.terminal_capture = None;
         self.order_aliases.clear();
+        self.parent_outcomes.clear();
         self.lifecycle_indexes.clear();
         self.next_order_sequence = 0;
         self.matching_candidates.clear();
@@ -1198,6 +1308,13 @@ impl FullSession {
         if bar >= self.n_bars() {
             return Err("fresh session start is outside the full prepared market tape".to_owned());
         }
+        if self
+            .order_ambiguity
+            .as_ref()
+            .is_some_and(|archive| archive.start() != bar)
+        {
+            return Err("native order ambiguity capture forbids skipping source bars".to_owned());
+        }
         if self.last_bar.is_some()
             || self.liquidated
             || self.orders_len() != 0
@@ -1210,6 +1327,17 @@ impl FullSession {
         }
         if bar > 0 {
             self.last_bar = Some(bar - 1);
+        }
+        if self.chronology.is_some() {
+            let prices: Vec<_> = (0..self.market.n_symbols)
+                .map(|symbol| self.close(bar, symbol))
+                .collect();
+            self.chronology
+                .as_mut()
+                .expect("checked chronological owner")
+                .begin_fresh_observation_at(bar, &prices);
+            self.margin_cache.valid = false;
+            self.invalidate_derived_account_cache();
         }
         Ok(())
     }
@@ -1238,6 +1366,9 @@ impl FullSession {
     }
 
     pub fn set_event_contract(&mut self, contract_code: i64) -> Result<(), String> {
+        if self.chronology.is_some() {
+            return Err("event contract cannot change while chronology is configured".to_owned());
+        }
         if contract_code != CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
             && contract_code != CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN
         {
@@ -1263,6 +1394,9 @@ impl FullSession {
     pub fn set_execution_model(&mut self, model: ExecutionModelPlanV1) -> Result<(), String> {
         if self.last_bar.is_some() || self.bar_transaction.is_some() {
             return Err("execution model cannot change after execution has started".to_owned());
+        }
+        if self.chronology.is_some() && model != ExecutionModelPlanV1::legacy(self.slippage)? {
+            return Err("chronology requires the default full-quantity execution model".to_owned());
         }
         self.execution_model = model;
         self.bump_derived_versions(DerivedAccountInvalidationV1 {
@@ -1290,7 +1424,8 @@ impl FullSession {
             contract.zero_variance_policy,
             contract.short_run_policy,
             contract.trade_count_definition,
-        )?;
+        )?
+        .with_zero_base_return_policy(contract.zero_base_return_policy);
         Ok(())
     }
 
@@ -1322,6 +1457,39 @@ impl FullSession {
         self.order_aliases.len()
     }
 
+    #[must_use]
+    pub fn parent_outcome_record_count(&self) -> usize {
+        self.parent_outcomes.record_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_count(&self) -> usize {
+        self.parent_outcomes.alias_count()
+    }
+
+    /// Capture only actual execution facts; no report-retention or financial policy change.
+    pub fn set_parent_fill_basis_capture(&mut self, enabled: bool) -> Result<(), String> {
+        if self.last_bar.is_some() || self.bar_transaction.is_some() || self.orders_len() != 0 {
+            return Err("parent fill basis capture must be configured before execution".to_owned());
+        }
+        self.parent_outcomes.set_fill_basis_capture(enabled)
+    }
+
+    #[must_use]
+    pub fn parent_fill_basis(&self, alias: i64) -> Option<crate::orders::ParentFillBasisV1> {
+        self.parent_outcomes.fill_basis(alias)
+    }
+
+    #[must_use]
+    pub fn parent_outcome_record_capacity(&self) -> usize {
+        self.parent_outcomes.record_capacity()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_capacity(&self) -> usize {
+        self.parent_outcomes.alias_capacity()
+    }
+
     pub fn release_step_buffer_capacity(&mut self, max_capacity: usize) {
         self.step_buffers.release_excess_capacity(max_capacity);
     }
@@ -1335,6 +1503,13 @@ impl FullSession {
     /// full-rebuild path because its handle generations are lifecycle state.
     pub fn release_resettable_scratch_capacity(&mut self, max_capacity: usize) {
         self.step_buffers.release_excess_capacity(max_capacity);
+        if self.last_bar.is_none()
+            && self.bar_transaction.is_none()
+            && self.orders_len() == 0
+            && self.parent_outcomes.record_count() == 0
+        {
+            self.parent_outcomes.release_excess_capacity(max_capacity);
+        }
         // These are only snapshots assembled around a completed phase. Clear
         // their logical length before shrinking; otherwise a just-completed
         // cancel-all/OCO pass can pin its full candidate capacity indefinitely.
@@ -1521,6 +1696,7 @@ impl FullSession {
         &self,
         bar: usize,
     ) -> Result<PreCommandAccountProjectionV1, String> {
+        self.validate_chronological_contract()?;
         if bar >= self.n_bars() {
             return Err("bar_index is outside the full prepared market tape".to_owned());
         }
@@ -1535,7 +1711,7 @@ impl FullSession {
         }
         if self.liquidated {
             return Ok(PreCommandAccountProjectionV1 {
-                equity: 0.0,
+                equity: self.halted_equity_v1(),
                 funding: 0.0,
                 initial_margin: 0.0,
                 maintenance_margin: 0.0,
@@ -1544,6 +1720,9 @@ impl FullSession {
             });
         }
 
+        if self.chronology.is_some() {
+            return self.project_chronological_open(bar);
+        }
         let mut equity = self.equity;
         if bar > 0 {
             for symbol in 0..self.market.n_symbols {
@@ -1636,7 +1815,7 @@ impl FullSession {
             return Ok(snapshot);
         }
         let (equity, initial_margin, maintenance_margin) = if self.liquidated {
-            (0.0, 0.0, 0.0)
+            (self.halted_equity_v1(), 0.0, 0.0)
         } else {
             let (initial_margin, maintenance_margin) = self.close_margin(bar);
             (self.equity, initial_margin, maintenance_margin)
@@ -1669,7 +1848,7 @@ impl FullSession {
             );
         }
         let (equity, initial_margin, maintenance_margin) = if self.liquidated {
-            (0.0, 0.0, 0.0)
+            (self.halted_equity_v1(), 0.0, 0.0)
         } else {
             let (initial_margin, maintenance_margin) = self.compute_close_margin(bar);
             (self.equity, initial_margin, maintenance_margin)
@@ -1724,7 +1903,7 @@ impl FullSession {
         let mut maintenance = 0.0;
         for symbol in 0..self.market.n_symbols {
             let notional = self.positions[symbol].abs()
-                * self.close(bar, symbol)
+                * self.valuation_price(bar, symbol)
                 * self.contract_sizes[symbol];
             initial += notional / self.leverages[symbol];
             maintenance += notional * self.maintenance_ratio;
@@ -1771,7 +1950,7 @@ impl FullSession {
             self.margin_recompute_count += 1;
             return;
         }
-        let close = self.close(bar, symbol);
+        let close = self.valuation_price(bar, symbol);
         let contract_size = self.contract_sizes[symbol];
         let leverage = self.leverages[symbol];
         let old_notional = old_position.abs() * close * contract_size;
@@ -1802,7 +1981,9 @@ impl FullSession {
         worst_maintenance > 0.0 && worst_equity <= worst_maintenance
     }
 
-    fn liquidate(&mut self, bar: usize, reason: i64) {
+    fn liquidate(&mut self, bar: usize, reason: i64) -> Result<(), String> {
+        self.owned_observe_termination(bar)?;
+        self.observe_non_fill_liquidation(bar);
         self.liquidated = true;
         self.liquidation_bar = bar as i64;
         self.liquidation_reason = reason;
@@ -1816,6 +1997,7 @@ impl FullSession {
             ..DerivedAccountInvalidationV1::default()
         });
         self.invalidate_derived_account_cache();
+        Ok(())
     }
 
     fn find_pending(&self, order_id: i64) -> Option<OrderHandle> {
@@ -1844,21 +2026,36 @@ impl FullSession {
         &mut self,
         mut order: OrderState,
         aliases: &[i64],
-    ) -> Result<OrderHandle, String> {
+    ) -> Result<Option<OrderHandle>, String> {
+        self.check_order_ambiguity_capacity()?;
         order.terminal_slot = self
             .terminal_capture
             .as_ref()
             .and_then(|capture| capture.current_slot);
         let sequence = self.next_order_sequence;
-        self.next_order_sequence = self
+        let next_sequence = self
             .next_order_sequence
             .checked_add(1)
             .ok_or_else(|| "native order sequence exhausted; rebuild the session".to_owned())?;
         order.sequence = sequence;
-        let handle = self
-            .orders
-            .insert(order)
-            .map_err(|error| error.to_string())?;
+        let handle = match self.orders.insert(order) {
+            Ok(handle) => handle,
+            Err(_) => return Ok(None),
+        };
+        let fact_index = match self.parent_outcomes.register(order.order_id, aliases) {
+            Ok(index) => index,
+            Err(error) => {
+                self.orders
+                    .remove(handle)
+                    .map_err(|error| error.to_string())?;
+                return Err(error);
+            }
+        };
+        self.orders
+            .get_mut(handle)
+            .ok_or_else(|| "arena lost freshly inserted order".to_owned())?
+            .parent_outcome_index = fact_index;
+        self.next_order_sequence = next_sequence;
         let state = self
             .orders
             .get(handle)
@@ -1866,16 +2063,16 @@ impl FullSession {
             .ok_or_else(|| "arena lost freshly inserted order".to_owned())?;
         self.lifecycle_indexes.insert(handle, state);
         self.order_aliases.bind_all(handle, aliases);
-        Ok(handle)
+        self.owned_accept_order(handle, aliases)?;
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.register(sequence, order.command_index, order.order_id);
+        }
+        Ok(Some(handle))
     }
 
-    /// Terminal records are emitted before this function. Releasing a slot is
-    /// O(1), updates every lifecycle index, and invalidates stale handles by
-    /// incrementing its generation. There is no hot compaction pass.
-    fn release_order(&mut self, handle: OrderHandle) -> Option<OrderState> {
-        self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, 0.0, 0)
-    }
-
+    /// Terminal records are emitted before this function. Release visits only
+    /// this order and its aliases, updates lifecycle indexes, and invalidates
+    /// stale handles. There is no hot historical compaction pass.
     fn release_order_with_terminal(
         &mut self,
         handle: OrderHandle,
@@ -1883,15 +2080,74 @@ impl FullSession {
         event_kind: i64,
         filled_qty: f64,
         reject_code: i64,
-    ) -> Option<OrderState> {
-        let order = self.orders.remove(handle).ok()?;
+    ) -> Result<Option<OrderState>, String> {
+        let Some(order) = self.orders.get(handle).copied() else {
+            return Ok(None);
+        };
+        self.parent_outcomes
+            .mark_terminal(order.parent_outcome_index)?;
+        self.orders
+            .remove(handle)
+            .map_err(|error| error.to_string())?;
         self.lifecycle_indexes.remove(handle);
         self.order_aliases.release(handle);
         self.terminal_orders_removed += 1;
         if let Some(capture) = self.terminal_capture.as_mut() {
             capture.snapshot_order(&order, status, event_kind, filled_qty, reject_code);
         }
-        Some(order)
+        Ok(Some(order))
+    }
+
+    fn admit_parent_attachment(
+        &self,
+        order: &mut OrderState,
+        aliases: &[i64],
+    ) -> Result<Option<i64>, i64> {
+        if !order.waiting_parent {
+            return Ok(None);
+        }
+        // Follow live dependencies only. Prospective aliases include every
+        // inherited replacement ID, even a parent ID not bound yet.
+        let mut parent_id = order.parent_id;
+        let mut chain_resolved = false;
+        for _ in 0..=self.orders_len() {
+            if parent_id >= 0 && aliases.contains(&parent_id) {
+                return Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE);
+            }
+            let Some(parent) = self
+                .order_aliases
+                .resolve(parent_id)
+                .and_then(|handle| self.orders.get(handle))
+            else {
+                chain_resolved = true;
+                break;
+            };
+            if !parent.waiting_parent {
+                chain_resolved = true;
+                break;
+            }
+            parent_id = parent.parent_id;
+        }
+        if !chain_resolved {
+            return Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE);
+        }
+        let Some(facts) = self.parent_outcomes.lookup(order.parent_id) else {
+            return Ok(None);
+        };
+        let eligible = match i64::from(order.activation) {
+            ACTIVATION_ON_PARENT_FIRST_FILL => facts.ever_filled,
+            ACTIVATION_ON_PARENT_FULL_FILL => facts.full_fill_reached,
+            _ => false,
+        };
+        if eligible {
+            order.active = true;
+            order.waiting_parent = false;
+            Ok(Some(facts.primary_id))
+        } else if facts.terminal {
+            Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+        } else {
+            Ok(None)
+        }
     }
 
     /// Test/debug-only invariant validator. It is intentionally absent from
@@ -1936,8 +2192,9 @@ impl FullSession {
     fn build_order(code: &[i64], values: &[f64], expires_bar: i64) -> OrderState {
         let active = code[11] == ACTIVATION_IMMEDIATE;
         OrderState {
-            command_index: code[12].max(0) as usize,
+            command_index: code[12].max(0),
             terminal_slot: None,
+            parent_outcome_index: None,
             order_id: code[6],
             symbol: code[1] as u32,
             side: code[2] as i8,
@@ -1952,10 +2209,13 @@ impl FullSession {
             oco_id: code[10],
             activation: code[11] as u8,
             expires_bar,
+            expires_at_ns: None,
             active,
             waiting_parent: !active,
             status: STATUS_PENDING,
             trigger_armed: false,
+            policy_disabled: false,
+            target_units: None,
             sequence: 0,
         }
     }
@@ -1986,6 +2246,9 @@ impl FullSession {
     /// Production bar-touch dispatch. The common execution plan owns this
     /// decision; account/lifecycle code only consumes its typed outcome.
     fn fill_decision(&self, order: &OrderState, bar: usize) -> FillDecisionV1 {
+        if self.chronology.is_some() {
+            return self.chronological_fill_decision(order);
+        }
         let clock = ExecutionClockStateV1::new(self.event_contract_code)
             .expect("FullSession validates the event contract before execution");
         self.execution_model.evaluate_order(
@@ -2253,10 +2516,22 @@ impl FullSession {
         }
     }
 
-    fn activate_children(&mut self, parent_id: i64, sink: &mut DetailSink<'_>) {
+    fn activate_children(
+        &mut self,
+        parent_handle: OrderHandle,
+        parent_id: i64,
+        parent_fully_filled: bool,
+        sink: &mut DetailSink<'_>,
+    ) {
         self.lifecycle_candidates.clear();
-        self.lifecycle_indexes
-            .append_children_of(ExternalOrderId(parent_id), &mut self.lifecycle_candidates);
+        for alias in self.order_aliases.aliases_for(parent_handle) {
+            self.lifecycle_indexes
+                .append_children_of(ExternalOrderId(alias), &mut self.lifecycle_candidates);
+        }
+        let orders = &self.orders;
+        self.lifecycle_candidates.sort_unstable_by_key(|handle| {
+            orders.get(*handle).map_or(u64::MAX, |order| order.sequence)
+        });
         self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
         let candidate_count = self.lifecycle_candidates.len();
         for candidate_index in 0..candidate_count {
@@ -2265,15 +2540,21 @@ impl FullSession {
                 continue;
             };
             if child.waiting_parent
-                && child.parent_id == parent_id
+                && self.order_aliases.resolve(child.parent_id) == Some(parent_handle)
                 && (child.activation as i64 == ACTIVATION_ON_PARENT_FIRST_FILL
-                    || child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL)
+                    || (child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL
+                        && parent_fully_filled))
             {
                 if let Some(child_mut) = self.orders.get_mut(handle) {
                     child_mut.waiting_parent = false;
                     child_mut.active = true;
                 }
                 self.lifecycle_indexes.set_activation(handle, true, false);
+                self.record_chronological_order_handle(
+                    handle,
+                    chronology::counts(sink),
+                    EVENT_ACTIVATE,
+                );
                 Self::add_event(
                     sink,
                     EVENT_ACTIVATE,
@@ -2294,10 +2575,11 @@ impl FullSession {
         &mut self,
         oco_id: i64,
         filled_order_id: i64,
+        filled_source: i64,
         sink: &mut DetailSink<'_>,
-    ) -> i64 {
+    ) -> Result<i64, String> {
         if oco_id < 0 {
-            return 0;
+            return Ok(0);
         }
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
@@ -2314,8 +2596,16 @@ impl FullSession {
                 && sibling.oco_id == oco_id
                 && sibling.status == STATUS_PENDING
                 && (sibling.active || sibling.waiting_parent)
+                && self.owned_oco_allows(filled_source, &sibling)
             {
-                self.release_order(handle);
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
                 canceled += 1;
                 Self::add_event(
                     sink,
@@ -2327,7 +2617,7 @@ impl FullSession {
                 );
             }
         }
-        canceled
+        Ok(canceled)
     }
 
     #[allow(dead_code)]
@@ -2414,12 +2704,167 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<FullStepResult, String> {
+        self.step_with_buffers_retaining_commit(
+            bar,
+            codes,
+            values,
+            expiry,
+            command_count,
+            output_mask,
+            materialize_rows,
+            buffers,
+        )
+        .and_then(|(step, boundary_error)| match boundary_error {
+            Some(message) => Err(message),
+            None => Ok(step),
+        })
+    }
+
+    /// Output owners must retain a committed step even when cancellation arrives
+    /// at its closing boundary. The legacy wrapper still returns that error.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_with_buffers_retaining_commit(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+    ) -> Result<(FullStepResult, Option<String>), String> {
+        self.step_with_expiry_buffers_retaining_commit(
+            bar,
+            codes,
+            values,
+            CommandExpiryV1::Legacy(expiry),
+            command_count,
+            output_mask,
+            materialize_rows,
+            buffers,
+            None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn step_with_expiry_buffers_retaining_commit(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: CommandExpiryV1<'_>,
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
+    ) -> Result<(FullStepResult, Option<String>), String> {
+        self.ensure_execution_work_step_allowed()?;
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        self.validate_chronological_contract()?;
+        // Shape/clock errors are structural, before any account mutation. Use
+        // checked arithmetic so malicious lengths never overflow at the FFI.
+        if bar >= self.n_bars() || bar != self.next_bar() {
+            return Err("bar_index must be the next bar inside the prepared tape".to_owned());
+        }
+        if let Some(archive) = &self.order_ambiguity {
+            archive.check_bar(bar)?;
+        }
+        if command_count.checked_mul(CODE_WIDTH) != Some(codes.len())
+            || command_count.checked_mul(VALUE_WIDTH) != Some(values.len())
+            || expiry.len() != command_count
+        {
+            return Err("full command buffers do not match command count".to_owned());
+        }
+        self.validate_cancel_creator_scope_step(codes, cancel_scopes)?;
+        if self
+            .active_bar_transaction()
+            .is_some_and(|active| active != bar)
+        {
+            return Err(
+                "commit or abort the current bar transaction before another bar".to_owned(),
+            );
+        }
+        self.enter_interactive_work();
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            self.step_inner(
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
+                cancel_scopes,
+            )
+        }));
+        match result {
+            Ok(Ok(step)) => {
+                if self.bar_transaction.is_none() {
+                    self.runtime.commit(bar);
+                }
+                self.complete_interactive_work(bar, true);
+                let boundary_error = self
+                    .runtime
+                    .ensure_ready()
+                    .err()
+                    .map(|error| error.to_string());
+                Ok((step, boundary_error))
+            }
+            Ok(Err(message)) => {
+                self.complete_interactive_work(bar, false);
+                self.runtime.uncertain(bar);
+                self.runtime
+                    .fail(RuntimeErrorCodeV1::Invariant, message.clone());
+                Err(message)
+            }
+            Err(_) => {
+                self.complete_interactive_work(bar, false);
+                self.runtime.uncertain(bar);
+                let message = "native session panic contained; reset required".to_owned();
+                self.runtime
+                    .fail(RuntimeErrorCodeV1::Panic, message.clone());
+                Err(message)
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn step_inner(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: CommandExpiryV1<'_>,
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
+    ) -> Result<FullStepResult, String> {
         if self
             .active_bar_transaction()
             .is_some_and(|transaction_bar| transaction_bar != bar)
         {
             return Err(
                 "commit or abort the current bar transaction before another bar".to_owned(),
+            );
+        }
+        if self.chronology.is_some() {
+            return self.step_chronological(
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
+                cancel_scopes,
             );
         }
         buffers.clear();
@@ -2486,7 +2931,7 @@ impl FullSession {
             });
         }
         if self.intrabar_liquidated(bar) {
-            self.liquidate(bar, LIQ_INTRABAR);
+            self.liquidate(bar, LIQ_INTRABAR)?;
             self.last_bar = Some(bar);
             return Ok(FullStepResult {
                 equity: 0.0,
@@ -2519,7 +2964,7 @@ impl FullSession {
         }
         let (_, close_mm) = self.close_margin(bar);
         if close_mm > 0.0 && self.equity <= close_mm {
-            self.liquidate(bar, LIQ_AFTER_FUNDING);
+            self.liquidate(bar, LIQ_AFTER_FUNDING)?;
             self.last_bar = Some(bar);
             return Ok(FullStepResult {
                 equity: 0.0,
@@ -2556,7 +3001,14 @@ impl FullSession {
                 && order.expires_bar >= 0
                 && bar as i64 >= order.expires_bar
             {
-                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0);
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_EXPIRE,
+                    0.0,
+                    0,
+                    chronology::counts(&sink),
+                )?;
                 canceled += 1;
                 Self::add_event(
                     &mut sink,
@@ -2569,275 +3021,11 @@ impl FullSession {
             }
         }
 
-        for command_index in 0..command_count {
-            let code = &codes[command_index * CODE_WIDTH..(command_index + 1) * CODE_WIDTH];
-            let value = &values[command_index * VALUE_WIDTH..(command_index + 1) * VALUE_WIDTH];
-            let action = code[0];
-            let order_id = code[6];
-            let target_id = code[7];
-            let rejected_before = rejected;
-            let canceled_before = self
-                .terminal_capture
-                .as_ref()
-                .map_or(0, |capture| capture.output.canceled_orders_by_bar[bar]);
-            if let Some(capture) = self.terminal_capture.as_mut() {
-                capture.current_slot = Some(capture.next_slot);
-                capture.next_slot += 1;
-            }
-            match action {
-                ACTION_PLACE => {
-                    if !Self::valid_order(code, value)
-                        || code[1] < 0
-                        || code[1] >= self.market.n_symbols as i64
-                    {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            order_id,
-                            -1,
-                            code[1],
-                            REJECT_UNSUPPORTED_ORDER_TYPE,
-                        );
-                        if let Some(capture) = self.terminal_capture.as_mut() {
-                            capture.finish_command(action, true, REJECT_UNSUPPORTED_ORDER_TYPE, 0);
-                        }
-                        continue;
-                    }
-                    match self.insert_order(
-                        Self::build_order(code, value, expiry[command_index]),
-                        &[order_id],
-                    ) {
-                        Ok(_) => Self::add_event(
-                            &mut sink,
-                            EVENT_PLACE,
-                            STATUS_PENDING,
-                            order_id,
-                            -1,
-                            code[1],
-                        ),
-                        Err(_) => {
-                            rejected += 1;
-                            Self::add_event_with_reject(
-                                &mut sink,
-                                EVENT_REJECT,
-                                STATUS_REJECTED,
-                                order_id,
-                                -1,
-                                code[1],
-                                REJECT_INSUFFICIENT_MARGIN,
-                            );
-                        }
-                    }
-                }
-                ACTION_CANCEL => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        let Some(order) = self.release_order(handle) else {
-                            continue;
-                        };
-                        canceled += 1;
-                        Self::add_event(
-                            &mut sink,
-                            EVENT_CANCEL,
-                            STATUS_FILLED,
-                            -1,
-                            order.order_id,
-                            order.symbol as i64,
-                        );
-                    } else {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            -1,
-                            target_id,
-                            code[1],
-                            REJECT_UNKNOWN_ORDER,
-                        );
-                    }
-                }
-                ACTION_AMEND => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        let (resolved_target_id, symbol) = {
-                            let order = self.orders.get_mut(handle).ok_or_else(|| {
-                                "order handle became stale during amend".to_owned()
-                            })?;
-                            if value[0] > 0.0 {
-                                order.qty = value[0];
-                            }
-                            if value[1] > 0.0 {
-                                order.price = value[1];
-                            }
-                            if value[2] > 0.0 {
-                                order.trigger = value[2];
-                            }
-                            (order.order_id, order.symbol as i64)
-                        };
-                        Self::add_event(
-                            &mut sink,
-                            EVENT_AMEND,
-                            STATUS_FILLED,
-                            -1,
-                            resolved_target_id,
-                            symbol,
-                        );
-                    } else {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            -1,
-                            target_id,
-                            code[1],
-                            REJECT_UNKNOWN_ORDER,
-                        );
-                    }
-                }
-                ACTION_REPLACE => {
-                    if let Some(handle) = self.find_pending(target_id) {
-                        // Preserve every historical external ID resolving to
-                        // the target before terminal release removes stale
-                        // entries. The reverse index makes this O(aliases of
-                        // this order), preserving `a -> b -> c` chains
-                        // without scanning all live aliases.
-                        let mut aliases = self.order_aliases.aliases_for(handle);
-                        if !aliases.contains(&target_id) {
-                            aliases.push(target_id);
-                        }
-                        if !aliases.contains(&order_id) {
-                            aliases.push(order_id);
-                        }
-                        self.release_order_with_terminal(
-                            handle,
-                            STATUS_CANCELED,
-                            EVENT_REPLACE,
-                            0.0,
-                            0,
-                        );
-                        if !Self::valid_order(code, value)
-                            || code[1] < 0
-                            || code[1] >= self.market.n_symbols as i64
-                        {
-                            rejected += 1;
-                            Self::add_event_with_reject(
-                                &mut sink,
-                                EVENT_REJECT,
-                                STATUS_REJECTED,
-                                order_id,
-                                target_id,
-                                code[1],
-                                REJECT_UNSUPPORTED_ORDER_TYPE,
-                            );
-                        } else {
-                            match self.insert_order(
-                                Self::build_order(code, value, expiry[command_index]),
-                                &aliases,
-                            ) {
-                                Ok(_) => Self::add_event(
-                                    &mut sink,
-                                    EVENT_REPLACE,
-                                    STATUS_PENDING,
-                                    order_id,
-                                    target_id,
-                                    code[1],
-                                ),
-                                Err(_) => {
-                                    rejected += 1;
-                                    Self::add_event_with_reject(
-                                        &mut sink,
-                                        EVENT_REJECT,
-                                        STATUS_REJECTED,
-                                        order_id,
-                                        target_id,
-                                        code[1],
-                                        REJECT_INSUFFICIENT_MARGIN,
-                                    );
-                                }
-                            }
-                        }
-                    } else {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            order_id,
-                            target_id,
-                            code[1],
-                            REJECT_UNKNOWN_ORDER,
-                        );
-                    }
-                }
-                ACTION_CANCEL_ALL => {
-                    self.lifecycle_candidates.clear();
-                    self.lifecycle_indexes
-                        .append_live_priority_handles(&mut self.lifecycle_candidates);
-                    self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
-                    let candidate_count = self.lifecycle_candidates.len();
-                    let mut retained = 0;
-                    for candidate_index in 0..candidate_count {
-                        let handle = self.lifecycle_candidates[candidate_index];
-                        let Some(order) = self.orders.get(handle) else {
-                            continue;
-                        };
-                        let matches = (order.active || order.waiting_parent)
-                            && order.status == STATUS_PENDING
-                            && (code[1] < 0 || code[1] == order.symbol as i64)
-                            && (code[2] == 0 || code[2] == order.side as i64)
-                            && (code[3] < 0 || code[3] == order.order_type as i64)
-                            && (code[8] < 0 || code[8] == order.parent_id)
-                            && (code[9] < 0 || code[9] == order.group_id)
-                            && (code[10] < 0 || code[10] == order.oco_id);
-                        if matches {
-                            self.lifecycle_candidates[retained] = handle;
-                            retained += 1;
-                        }
-                    }
-                    self.lifecycle_candidates.truncate(retained);
-                    for candidate_index in 0..retained {
-                        let handle = self.lifecycle_candidates[candidate_index];
-                        if self.release_order(handle).is_some() {
-                            canceled += 1;
-                        }
-                    }
-                    Self::add_event(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_FILLED,
-                        order_id,
-                        -1,
-                        code[1],
-                    );
-                }
-                _ => {
-                    rejected += 1;
-                    Self::add_event_with_reject(
-                        &mut sink,
-                        EVENT_REJECT,
-                        STATUS_REJECTED,
-                        order_id,
-                        target_id,
-                        code[1],
-                        REJECT_UNSUPPORTED_ACTION,
-                    );
-                }
-            }
-            if let Some(capture) = self.terminal_capture.as_mut() {
-                let canceled_slots = capture.output.canceled_orders_by_bar[bar] - canceled_before;
-                capture.finish_command(
-                    action,
-                    rejected > rejected_before,
-                    sink.last_reject_code(),
-                    canceled_slots,
-                );
-            }
-        }
+        let (command_rejected, command_canceled) =
+            self.process_commands(bar, codes, values, expiry, command_count, &mut sink, None)?;
+        rejected += command_rejected;
+        canceled += command_canceled;
 
-        let mut fee_total = 0.0;
-        let mut turnover = 0.0;
         // The ledger is reset once for the whole canonical bar. All matching
         // candidates, including siblings and package-emitted orders, consume
         // the same declared synthetic liquidity budget.
@@ -2846,219 +3034,14 @@ impl FullSession {
         }
         self.execution_model
             .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
-        // Stable monotonic sequence is priority. The index contains only
-        // active orders; terminal history never participates in matching.
-        // Reusing the session-owned buffer avoids an allocation per bar.
-        self.matching_candidates.clear();
-        self.lifecycle_indexes
-            .append_active_priority_handles(&mut self.matching_candidates);
-        let mut cursor = 0;
-        while cursor < self.matching_candidates.len() {
-            let handle = self.matching_candidates[cursor];
-            self.matching_scan_count += 1;
-            let Some(order) = self.orders.get(handle).copied() else {
-                cursor += 1;
-                continue;
-            };
-            if !order.active || order.status != STATUS_PENDING {
-                cursor += 1;
-                continue;
-            }
-            let decision = self.fill_decision(&order, bar);
-            if let Some(order_mut) = self.orders.get_mut(handle) {
-                order_mut.trigger_armed = decision.triggered;
-            }
-            let Some(raw_price) = decision.raw_price else {
-                if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle);
-                    canceled += 1;
-                    Self::add_event(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_CANCELED,
-                        order.order_id,
-                        -1,
-                        order.symbol as i64,
-                    );
-                }
-                cursor += 1;
-                continue;
-            };
-            let mut qty = order.qty;
-            let current = self.positions[order.symbol as usize];
-            if order.reduce_only() {
-                if current == 0.0
-                    || (current > 0.0 && order.side as i64 == SIDE_BUY)
-                    || (current < 0.0 && order.side as i64 == SIDE_SELL)
-                {
-                    self.release_order_with_terminal(
-                        handle,
-                        STATUS_CANCELED,
-                        EVENT_CANCEL,
-                        0.0,
-                        REJECT_REDUCE_ONLY_NO_POSITION,
-                    );
-                    canceled += 1;
-                    Self::add_event_with_reject(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_CANCELED,
-                        order.order_id,
-                        -1,
-                        order.symbol as i64,
-                        REJECT_REDUCE_ONLY_NO_POSITION,
-                    );
-                    cursor += 1;
-                    continue;
-                }
-                qty = qty.min(current.abs());
-            }
-            let symbol = order.symbol as usize;
-            let cs = self.contract_sizes[symbol];
-            let close = self.close(bar, symbol);
-            let Some(fill) = self.execution_model.preview_fill(
-                FillCostInputV1 {
-                    symbol,
-                    side: order.side,
-                    raw_price,
-                    requested_qty: qty,
-                    bar_volume: self.bar_volumes[symbol],
-                    contract_multiplier: cs,
-                    one_way_fee_rate: self.fee_rates[symbol],
-                    apply_price_cost: decision.apply_price_cost,
-                },
-                &self.liquidity_ledger,
-            )?
-            else {
-                if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle);
-                    canceled += 1;
-                    Self::add_event(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_CANCELED,
-                        order.order_id,
-                        -1,
-                        order.symbol as i64,
-                    );
-                }
-                cursor += 1;
-                continue;
-            };
-            // FOK must not reserve/consume partial synthetic liquidity.
-            if order.tif as i64 == TIF_FOK && fill.partial {
-                self.release_order(handle);
-                canceled += 1;
-                Self::add_event(
-                    &mut sink,
-                    EVENT_CANCEL,
-                    STATUS_CANCELED,
-                    order.order_id,
-                    -1,
-                    order.symbol as i64,
-                );
-                cursor += 1;
-                continue;
-            }
-            let qty = fill.quantity;
-            let delta = qty * order.side as f64;
-            let exec_price = fill.price;
-            let notional = fill.turnover;
-            let fee = fill.fee;
-            let (cur_initial, _) = self.close_margin(bar);
-            let old_initial = current.abs() * close * cs / self.leverages[symbol];
-            let new_initial = (current + delta).abs() * exec_price * cs / self.leverages[symbol];
-            let required = fee + (new_initial - old_initial).max(0.0);
-            // A pure reduce-only fill releases collateral. Its fee must be
-            // affordable from fill-price equity, not pre-close free margin.
-            let pure_reduction =
-                order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
-            let margin_allowed = if pure_reduction {
-                fee <= self.equity + delta * (close - exec_price) * cs
-            } else {
-                required <= self.equity - cur_initial
-            };
-            if !margin_allowed {
-                self.release_order_with_terminal(
-                    handle,
-                    STATUS_REJECTED,
-                    EVENT_REJECT,
-                    0.0,
-                    REJECT_INSUFFICIENT_MARGIN,
-                );
-                rejected += 1;
-                Self::add_event_with_reject(
-                    &mut sink,
-                    EVENT_REJECT,
-                    STATUS_REJECTED,
-                    order.order_id,
-                    -1,
-                    order.symbol as i64,
-                    REJECT_INSUFFICIENT_MARGIN,
-                );
-                cursor += 1;
-                continue;
-            }
-            self.equity += delta * (close - exec_price) * cs - fee;
-            let new_position = current + delta;
-            self.positions[symbol] = new_position;
-            self.update_margin_cache_after_fill(bar, symbol, current, new_position);
-            self.bump_derived_versions(DerivedAccountInvalidationV1 {
-                position: true,
-                wallet: true,
-                fee: true,
-                ..DerivedAccountInvalidationV1::default()
-            });
-            self.execution_model
-                .commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
-            fee_total += fee;
-            turnover += notional;
-            sink.fill(
-                order.order_id,
-                order.symbol as i64,
-                order.side as i64,
-                qty,
-                exec_price,
-                fee,
-                decision.reason,
-                decision.ambiguity,
-                i64::from(order.order_type),
-            );
-            Self::add_event(
-                &mut sink,
-                EVENT_FILL,
-                STATUS_FILLED,
-                order.order_id,
-                -1,
-                order.symbol as i64,
-            );
-            self.activate_children(order.order_id, &mut sink);
-            canceled += self.cancel_oco_siblings(order.oco_id, order.order_id, &mut sink);
-            if fill.partial {
-                if order.tif as i64 == TIF_IOC {
-                    self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, qty, 0);
-                    canceled += 1;
-                    Self::add_event(
-                        &mut sink,
-                        EVENT_CANCEL,
-                        STATUS_CANCELED,
-                        order.order_id,
-                        -1,
-                        order.symbol as i64,
-                    );
-                } else if let Some(order_mut) = self.orders.get_mut(handle) {
-                    order_mut.qty = (order_mut.qty - qty).max(0.0);
-                    order_mut.trigger_armed = decision.triggered;
-                }
-            } else {
-                self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0);
-            }
-            cursor += 1;
-        }
+        let (fee_total, turnover, match_rejected, match_canceled) =
+            self.match_pending_orders(bar, &mut sink)?;
+        rejected += match_rejected;
+        canceled += match_canceled;
 
         let (_initial_margin, maintenance_margin) = self.close_margin(bar);
         if maintenance_margin > 0.0 && self.equity <= maintenance_margin {
-            self.liquidate(bar, LIQ_AFTER_ORDER);
+            self.liquidate(bar, LIQ_AFTER_ORDER)?;
         }
         if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
             for handle in self.lifecycle_indexes.live_priority_iter() {
@@ -3115,6 +3098,933 @@ impl FullSession {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    fn process_commands(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: CommandExpiryV1<'_>,
+        command_count: usize,
+        sink: &mut DetailSink<'_>,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
+    ) -> Result<(i64, i64), String> {
+        let mut rejected = 0_i64;
+        let mut canceled = 0_i64;
+        for command_index in 0..command_count {
+            self.record_execution_work_command();
+            let code = &codes[command_index * CODE_WIDTH..(command_index + 1) * CODE_WIDTH];
+            let value = &values[command_index * VALUE_WIDTH..(command_index + 1) * VALUE_WIDTH];
+            self.owned_enable_source(code[12]);
+            let action = code[0];
+            let order_id = code[6];
+            let target_id = code[7];
+            let rejected_before = rejected;
+            let chronology_event_start = chronology::counts(sink).0;
+            let chronology_canceled_before = canceled;
+            let canceled_before = self
+                .terminal_capture
+                .as_ref()
+                .map_or(0, |capture| capture.output.canceled_orders_by_bar[bar]);
+            if let Some(capture) = self.terminal_capture.as_mut() {
+                capture.current_slot = Some(capture.next_slot);
+                capture.next_slot += 1;
+            }
+            let owned_reject = self.owned_command_reject(code);
+            if owned_reject != 0 {
+                rejected += 1;
+                Self::add_event_with_reject(
+                    sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order_id,
+                    target_id,
+                    code[1],
+                    owned_reject,
+                );
+                if let Some(capture) = self.terminal_capture.as_mut() {
+                    capture.finish_command(action, true, owned_reject, 0);
+                }
+                self.finish_chronological_command(
+                    command_index,
+                    code,
+                    false,
+                    owned_reject,
+                    canceled - chronology_canceled_before,
+                    chronology_event_start,
+                    chronology::counts(sink).0,
+                )?;
+                continue;
+            }
+            let owned_policy_amend = self.owned_policy_amend(code, sink)?;
+            if !owned_policy_amend {
+                match action {
+                    ACTION_PLACE => {
+                        if !Self::valid_order(code, value)
+                            || code[1] < 0
+                            || code[1] >= self.market.n_symbols as i64
+                        {
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                order_id,
+                                -1,
+                                code[1],
+                                REJECT_UNSUPPORTED_ORDER_TYPE,
+                            );
+                            if let Some(capture) = self.terminal_capture.as_mut() {
+                                capture.finish_command(
+                                    action,
+                                    true,
+                                    REJECT_UNSUPPORTED_ORDER_TYPE,
+                                    0,
+                                );
+                            }
+                            self.finish_chronological_command(
+                                command_index,
+                                code,
+                                false,
+                                REJECT_UNSUPPORTED_ORDER_TYPE,
+                                canceled - chronology_canceled_before,
+                                chronology_event_start,
+                                chronology::counts(sink).0,
+                            )?;
+                            continue;
+                        }
+                        let mut order =
+                            self.build_request_order(code, value, expiry.at(command_index))?;
+                        let activation_parent =
+                            match self.admit_parent_attachment(&mut order, &[order_id]) {
+                                Ok(parent) => parent,
+                                Err(reject_code) => {
+                                    rejected += 1;
+                                    Self::add_event_with_reject(
+                                        sink,
+                                        EVENT_REJECT,
+                                        STATUS_REJECTED,
+                                        order_id,
+                                        -1,
+                                        code[1],
+                                        reject_code,
+                                    );
+                                    if let Some(capture) = self.terminal_capture.as_mut() {
+                                        capture.finish_command(action, true, reject_code, 0);
+                                    }
+                                    self.finish_chronological_command(
+                                        command_index,
+                                        code,
+                                        false,
+                                        reject_code,
+                                        canceled - chronology_canceled_before,
+                                        chronology_event_start,
+                                        chronology::counts(sink).0,
+                                    )?;
+                                    continue;
+                                }
+                            };
+                        match self.insert_order(order, &[order_id])? {
+                            Some(handle) => {
+                                self.record_chronological_order_handle(
+                                    handle,
+                                    chronology::counts(sink),
+                                    EVENT_PLACE,
+                                );
+                                Self::add_event(
+                                    sink,
+                                    EVENT_PLACE,
+                                    STATUS_PENDING,
+                                    order_id,
+                                    -1,
+                                    code[1],
+                                );
+                                if let Some(parent_id) = activation_parent {
+                                    self.record_chronological_order_handle(
+                                        handle,
+                                        chronology::counts(sink),
+                                        EVENT_ACTIVATE,
+                                    );
+                                    Self::add_event(
+                                        sink,
+                                        EVENT_ACTIVATE,
+                                        STATUS_PENDING,
+                                        order_id,
+                                        parent_id,
+                                        code[1],
+                                    );
+                                }
+                            }
+                            None => {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    order_id,
+                                    -1,
+                                    code[1],
+                                    REJECT_INSUFFICIENT_MARGIN,
+                                );
+                            }
+                        }
+                    }
+                    ACTION_CANCEL => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            let Some(order) = self.release_order_observed(
+                                handle,
+                                STATUS_CANCELED,
+                                EVENT_CANCEL,
+                                0.0,
+                                0,
+                                chronology::counts(sink),
+                            )?
+                            else {
+                                self.finish_chronological_command(
+                                    command_index,
+                                    code,
+                                    true,
+                                    0,
+                                    canceled - chronology_canceled_before,
+                                    chronology_event_start,
+                                    chronology::counts(sink).0,
+                                )?;
+                                continue;
+                            };
+                            canceled += 1;
+                            Self::add_event(
+                                sink,
+                                EVENT_CANCEL,
+                                STATUS_FILLED,
+                                -1,
+                                order.order_id,
+                                order.symbol as i64,
+                            );
+                        } else {
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                -1,
+                                target_id,
+                                code[1],
+                                REJECT_UNKNOWN_ORDER,
+                            );
+                        }
+                    }
+                    ACTION_AMEND => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            let target = *self.orders.get(handle).ok_or_else(|| {
+                                "order handle became stale during amend".to_owned()
+                            })?;
+                            let quantity = if self.chronology.is_some() && value[0] > 0.0 {
+                                self.owned_requested_amendment(&target, value[0])
+                            } else {
+                                Ok(value[0])
+                            };
+                            if let Ok(quantity) = quantity {
+                                let (resolved_target_id, symbol) = {
+                                    let order = self.orders.get_mut(handle).ok_or_else(|| {
+                                        "order handle became stale during amend".to_owned()
+                                    })?;
+                                    if value[0] > 0.0 {
+                                        order.qty = quantity;
+                                    }
+                                    if value[1] > 0.0 {
+                                        order.price = value[1];
+                                    }
+                                    if value[2] > 0.0 {
+                                        order.trigger = value[2];
+                                    }
+                                    (order.order_id, order.symbol as i64)
+                                };
+                                self.record_chronological_order_handle(
+                                    handle,
+                                    chronology::counts(sink),
+                                    EVENT_AMEND,
+                                );
+                                Self::add_event(
+                                    sink,
+                                    EVENT_AMEND,
+                                    STATUS_FILLED,
+                                    -1,
+                                    resolved_target_id,
+                                    symbol,
+                                );
+                            } else {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    -1,
+                                    target_id,
+                                    i64::from(target.symbol),
+                                    REJECT_INVALID_AMEND,
+                                );
+                            }
+                        } else {
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                -1,
+                                target_id,
+                                code[1],
+                                REJECT_UNKNOWN_ORDER,
+                            );
+                        }
+                    }
+                    ACTION_REPLACE => {
+                        if let Some(handle) = self.find_pending(target_id) {
+                            // Preserve every historical external ID resolving to
+                            // the target before terminal release removes stale
+                            // entries. The reverse index makes this O(aliases of
+                            // this order), preserving `a -> b -> c` chains
+                            // without scanning all live aliases.
+                            let mut aliases = self.order_aliases.aliases_for(handle);
+                            if !aliases.contains(&target_id) {
+                                aliases.push(target_id);
+                            }
+                            if !aliases.contains(&order_id) {
+                                aliases.push(order_id);
+                            }
+                            let valid = Self::valid_order(code, value)
+                                && code[1] >= 0
+                                && code[1] < self.market.n_symbols as i64;
+                            let mut order =
+                                self.build_request_order(code, value, expiry.at(command_index))?;
+                            let activation_parent = if valid {
+                                match self.admit_parent_attachment(&mut order, &aliases) {
+                                    Ok(parent) => parent,
+                                    Err(reject_code) => {
+                                        rejected += 1;
+                                        Self::add_event_with_reject(
+                                            sink,
+                                            EVENT_REJECT,
+                                            STATUS_REJECTED,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                            reject_code,
+                                        );
+                                        if let Some(capture) = self.terminal_capture.as_mut() {
+                                            capture.finish_command(action, true, reject_code, 0);
+                                        }
+                                        self.finish_chronological_command(
+                                            command_index,
+                                            code,
+                                            false,
+                                            reject_code,
+                                            canceled - chronology_canceled_before,
+                                            chronology_event_start,
+                                            chronology::counts(sink).0,
+                                        )?;
+                                        continue;
+                                    }
+                                }
+                            } else {
+                                None
+                            };
+                            if valid {
+                                self.check_order_ambiguity_capacity()?;
+                            }
+                            self.release_order_observed(
+                                handle,
+                                STATUS_CANCELED,
+                                EVENT_REPLACE,
+                                0.0,
+                                0,
+                                chronology::counts(sink),
+                            )?;
+                            if !valid {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    order_id,
+                                    target_id,
+                                    code[1],
+                                    REJECT_UNSUPPORTED_ORDER_TYPE,
+                                );
+                            } else {
+                                match self.insert_order(order, &aliases)? {
+                                    Some(handle) => {
+                                        self.record_chronological_order_handle(
+                                            handle,
+                                            chronology::counts(sink),
+                                            EVENT_REPLACE,
+                                        );
+                                        Self::add_event(
+                                            sink,
+                                            EVENT_REPLACE,
+                                            STATUS_PENDING,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                        );
+                                        if let Some(parent_id) = activation_parent {
+                                            self.record_chronological_order_handle(
+                                                handle,
+                                                chronology::counts(sink),
+                                                EVENT_ACTIVATE,
+                                            );
+                                            Self::add_event(
+                                                sink,
+                                                EVENT_ACTIVATE,
+                                                STATUS_PENDING,
+                                                order_id,
+                                                parent_id,
+                                                code[1],
+                                            );
+                                        }
+                                    }
+                                    None => {
+                                        rejected += 1;
+                                        Self::add_event_with_reject(
+                                            sink,
+                                            EVENT_REJECT,
+                                            STATUS_REJECTED,
+                                            order_id,
+                                            target_id,
+                                            code[1],
+                                            REJECT_INSUFFICIENT_MARGIN,
+                                        );
+                                    }
+                                }
+                            }
+                        } else {
+                            rejected += 1;
+                            Self::add_event_with_reject(
+                                sink,
+                                EVENT_REJECT,
+                                STATUS_REJECTED,
+                                order_id,
+                                target_id,
+                                code[1],
+                                REJECT_UNKNOWN_ORDER,
+                            );
+                        }
+                    }
+                    ACTION_CANCEL_ALL => {
+                        self.lifecycle_candidates.clear();
+                        self.lifecycle_indexes
+                            .append_live_priority_handles(&mut self.lifecycle_candidates);
+                        self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
+                        let candidate_count = self.lifecycle_candidates.len();
+                        let mut retained = 0;
+                        for candidate_index in 0..candidate_count {
+                            let handle = self.lifecycle_candidates[candidate_index];
+                            let Some(order) = self.orders.get(handle) else {
+                                continue;
+                            };
+                            let matches =
+                                (order.active || order.waiting_parent || order.policy_disabled)
+                                    && order.status == STATUS_PENDING
+                                    && (code[1] < 0 || code[1] == order.symbol as i64)
+                                    && (code[2] == 0 || code[2] == order.side as i64)
+                                    && (code[3] < 0 || code[3] == order.order_type as i64)
+                                    && (code[8] < 0 || code[8] == order.parent_id)
+                                    && (code[9] < 0 || code[9] == order.group_id)
+                                    && (code[10] < 0 || code[10] == order.oco_id)
+                                    && cancel_scopes.is_none_or(|scope| {
+                                        scope.allows(code[12], order.command_index)
+                                    })
+                                    && self.owned_cancel_all_allows(code[12], order);
+                            if matches {
+                                self.lifecycle_candidates[retained] = handle;
+                                retained += 1;
+                            }
+                        }
+                        self.lifecycle_candidates.truncate(retained);
+                        for candidate_index in 0..retained {
+                            let handle = self.lifecycle_candidates[candidate_index];
+                            if self
+                                .release_order_observed(
+                                    handle,
+                                    STATUS_CANCELED,
+                                    EVENT_CANCEL,
+                                    0.0,
+                                    0,
+                                    chronology::counts(sink),
+                                )?
+                                .is_some()
+                            {
+                                canceled += 1;
+                            }
+                        }
+                        Self::add_event(sink, EVENT_CANCEL, STATUS_FILLED, order_id, -1, code[1]);
+                    }
+                    _ => {
+                        rejected += 1;
+                        Self::add_event_with_reject(
+                            sink,
+                            EVENT_REJECT,
+                            STATUS_REJECTED,
+                            order_id,
+                            target_id,
+                            code[1],
+                            REJECT_UNSUPPORTED_ACTION,
+                        );
+                    }
+                }
+            }
+            canceled += self.owned_synchronize(sink)?;
+            if let Some(capture) = self.terminal_capture.as_mut() {
+                let canceled_slots = capture.output.canceled_orders_by_bar[bar] - canceled_before;
+                capture.finish_command(
+                    action,
+                    rejected > rejected_before,
+                    sink.last_reject_code(),
+                    canceled_slots,
+                );
+            }
+            self.finish_chronological_command(
+                command_index,
+                code,
+                rejected == rejected_before,
+                sink.completion_reject_code(),
+                canceled - chronology_canceled_before,
+                chronology_event_start,
+                chronology::counts(sink).0,
+            )?;
+        }
+
+        Ok((rejected, canceled))
+    }
+
+    fn match_pending_orders(
+        &mut self,
+        bar: usize,
+        sink: &mut DetailSink<'_>,
+    ) -> Result<(f64, f64, i64, i64), String> {
+        let mut fee_total = 0.0;
+        let mut turnover = 0.0;
+        let mut rejected = 0_i64;
+        let mut canceled = 0_i64;
+        // Stable monotonic sequence is priority. The index contains only
+        // active orders; terminal history never participates in matching.
+        // Reusing the session-owned buffer avoids an allocation per bar.
+        self.matching_candidates.clear();
+        self.lifecycle_indexes
+            .append_active_priority_handles(&mut self.matching_candidates);
+        let mut cursor = 0;
+        while cursor < self.matching_candidates.len() {
+            let handle = self.matching_candidates[cursor];
+            self.matching_scan_count += 1;
+            let Some(order) = self.orders.get(handle).copied() else {
+                cursor += 1;
+                continue;
+            };
+            if !order.active || order.status != STATUS_PENDING {
+                cursor += 1;
+                continue;
+            }
+            if !self.owned_resolve_target(bar, handle, sink)? {
+                canceled += 1;
+                cursor += 1;
+                continue;
+            }
+            let Some(order) = self.orders.get(handle).copied() else {
+                cursor += 1;
+                continue;
+            };
+            if !self.owned_ready_to_fill(&order) {
+                self.release_order_observed(
+                    handle,
+                    STATUS_REJECTED,
+                    EVENT_REJECT,
+                    0.0,
+                    12,
+                    chronology::counts(sink),
+                )?;
+                rejected += 1;
+                Self::add_event_with_reject(
+                    sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                    12,
+                );
+                cursor += 1;
+                continue;
+            }
+            let decision = self.fill_decision(&order, bar);
+            if let Some(archive) = &mut self.order_ambiguity {
+                archive.observe(order.sequence, bar, decision.ambiguity)?;
+            }
+            if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
+                self.record_chronological_trigger(order.order_id, chronology::counts(sink));
+                if self.owned_managed(&order) {
+                    canceled += self.owned_entries_stop(&order, sink)?;
+                }
+            }
+            if let Some(order_mut) = self.orders.get_mut(handle) {
+                order_mut.trigger_armed = decision.triggered;
+            }
+            let Some(raw_price) = decision.raw_price else {
+                if self.chronology.is_some()
+                    && !decision.triggered
+                    && matches!(
+                        order.order_type as i64,
+                        ORDER_STOP_MARKET | ORDER_STOP_LIMIT
+                    )
+                {
+                    cursor += 1;
+                    continue;
+                }
+                if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        order.symbol as i64,
+                    );
+                }
+                cursor += 1;
+                continue;
+            };
+            let mut qty = order.qty;
+            let current = self.positions[order.symbol as usize];
+            if order.reduce_only() {
+                let entitled = self.owned_reduction_position(&order, current);
+                if entitled == 0.0
+                    || (entitled > 0.0 && order.side as i64 == SIDE_BUY)
+                    || (entitled < 0.0 && order.side as i64 == SIDE_SELL)
+                {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        REJECT_REDUCE_ONLY_NO_POSITION,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event_with_reject(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        order.symbol as i64,
+                        REJECT_REDUCE_ONLY_NO_POSITION,
+                    );
+                    cursor += 1;
+                    continue;
+                }
+                qty = qty.min(entitled.abs());
+            }
+            qty = self.owned_executable_quantity(&order, qty)?;
+            if qty <= 0.0 {
+                if matches!(i64::from(order.tif), TIF_IOC | TIF_FOK) {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        i64::from(order.symbol),
+                    );
+                }
+                cursor += 1;
+                continue;
+            }
+            if self.owned_execution.is_some()
+                && i64::from(order.tif) == TIF_FOK
+                && qty < self.owned_normalize_quantity(order.qty, order.symbol as usize)?
+            {
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
+                canceled += 1;
+                Self::add_event(
+                    sink,
+                    EVENT_CANCEL,
+                    STATUS_CANCELED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                );
+                cursor += 1;
+                continue;
+            }
+            if self.owned_below_minimum(&order, qty) {
+                self.release_order_observed(
+                    handle,
+                    STATUS_REJECTED,
+                    EVENT_REJECT,
+                    0.0,
+                    13,
+                    chronology::counts(sink),
+                )?;
+                rejected += 1;
+                Self::add_event_with_reject(
+                    sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order.order_id,
+                    -1,
+                    i64::from(order.symbol),
+                    13,
+                );
+                cursor += 1;
+                continue;
+            }
+            let symbol = order.symbol as usize;
+            let cs = self.contract_sizes[symbol];
+            let close = self.valuation_price(bar, symbol);
+            let Some(fill) = self.execution_model.preview_fill(
+                FillCostInputV1 {
+                    symbol,
+                    side: order.side,
+                    raw_price,
+                    requested_qty: qty,
+                    bar_volume: self.bar_volumes[symbol],
+                    contract_multiplier: cs,
+                    one_way_fee_rate: self.fee_rates[symbol],
+                    apply_price_cost: decision.apply_price_cost,
+                },
+                &self.liquidity_ledger,
+            )?
+            else {
+                if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        order.symbol as i64,
+                    );
+                }
+                cursor += 1;
+                continue;
+            };
+            // Completion uses accepted leaves, not the reduce-only clipped preview.
+            let partial = if self.owned_execution.is_some() {
+                fill.quantity < self.owned_normalize_quantity(order.qty, order.symbol as usize)?
+            } else {
+                fill.quantity + 1e-12 < order.qty
+            };
+            let retain_partial_leaves =
+                !self.execution_model.is_legacy_equivalent() || self.owned_has_capacity();
+            // FOK must not reserve/consume partial synthetic liquidity.
+            if order.tif as i64 == TIF_FOK && partial {
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
+                canceled += 1;
+                Self::add_event(
+                    sink,
+                    EVENT_CANCEL,
+                    STATUS_CANCELED,
+                    order.order_id,
+                    -1,
+                    order.symbol as i64,
+                );
+                cursor += 1;
+                continue;
+            }
+            let qty = fill.quantity;
+            let delta = qty * order.side as f64;
+            let exec_price = fill.price;
+            let notional = fill.turnover;
+            let fee = fill.fee;
+            let (cur_initial, _) = self.close_margin(bar);
+            let reject_code = if self.chronology.is_some() {
+                self.chronological_fill_reject(&order, delta, exec_price, fee, cur_initial)?
+            } else {
+                let old_initial = current.abs() * close * cs / self.leverages[symbol];
+                let new_initial =
+                    (current + delta).abs() * exec_price * cs / self.leverages[symbol];
+                let required = fee + (new_initial - old_initial).max(0.0);
+                // A pure reduce-only fill releases collateral. Its fee must be
+                // affordable from fill-price equity, not pre-close free margin.
+                let pure_reduction =
+                    order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
+                let margin_allowed = if pure_reduction {
+                    fee <= self.equity + delta * (close - exec_price) * cs
+                } else {
+                    required <= self.equity - cur_initial
+                };
+                if margin_allowed {
+                    REJECT_NONE
+                } else {
+                    REJECT_INSUFFICIENT_MARGIN
+                }
+            };
+            if reject_code != REJECT_NONE {
+                self.release_order_observed(
+                    handle,
+                    STATUS_REJECTED,
+                    EVENT_REJECT,
+                    0.0,
+                    reject_code,
+                    chronology::counts(sink),
+                )?;
+                rejected += 1;
+                Self::add_event_with_reject(
+                    sink,
+                    EVENT_REJECT,
+                    STATUS_REJECTED,
+                    order.order_id,
+                    -1,
+                    order.symbol as i64,
+                    reject_code,
+                );
+                cursor += 1;
+                continue;
+            }
+            self.commit_actual_fill_v1(bar, &order, fill, !partial, None)?;
+            fee_total += fee;
+            turnover += notional;
+            self.record_chronological_order(
+                &order,
+                chronology::counts(sink),
+                EVENT_FILL,
+                if !partial || !retain_partial_leaves {
+                    STATUS_FILLED
+                } else {
+                    STATUS_PENDING
+                },
+                qty,
+                0,
+            );
+            sink.fill(
+                order.order_id,
+                order.symbol as i64,
+                order.side as i64,
+                qty,
+                exec_price,
+                fee,
+                decision.reason,
+                decision.ambiguity,
+                i64::from(order.order_type),
+            );
+            Self::add_event(
+                sink,
+                EVENT_FILL,
+                STATUS_FILLED,
+                order.order_id,
+                -1,
+                order.symbol as i64,
+            );
+            self.activate_children(handle, order.order_id, !partial, sink);
+            if !self.owned_keep_oco_after_partial(&order) {
+                canceled += self.cancel_oco_siblings(
+                    order.oco_id,
+                    order.order_id,
+                    order.command_index,
+                    sink,
+                )?;
+            }
+            // Legacy BarTouch fills a reduce-only order once at its clipped
+            // quantity. Explicit cost/participation models retain accepted leaves.
+            if partial && retain_partial_leaves {
+                let reduce_flat = order.reduce_only()
+                    && self.owned_reduction_position(&order, self.positions[symbol]) == 0.0;
+                if order.tif as i64 == TIF_IOC || reduce_flat {
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        qty,
+                        0,
+                        chronology::counts(sink),
+                    )?;
+                    canceled += 1;
+                    Self::add_event(
+                        sink,
+                        EVENT_CANCEL,
+                        STATUS_CANCELED,
+                        order.order_id,
+                        -1,
+                        order.symbol as i64,
+                    );
+                } else {
+                    let remaining =
+                        self.owned_normalize_quantity((order.qty - qty).max(0.0), symbol)?;
+                    if let Some(order_mut) = self.orders.get_mut(handle) {
+                        order_mut.qty = remaining;
+                        order_mut.trigger_armed = decision.triggered;
+                    }
+                    if self.chronology.is_some() {
+                        self.record_chronological_order_handle(
+                            handle,
+                            chronology::counts(sink),
+                            EVENT_AMEND,
+                        );
+                        Self::add_event(
+                            sink,
+                            EVENT_AMEND,
+                            STATUS_PENDING,
+                            order.order_id,
+                            -1,
+                            i64::from(order.symbol),
+                        );
+                    }
+                }
+            } else {
+                self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0)?;
+            }
+            canceled += self.owned_after_fill(&order, sink)?;
+            if self.chronology.is_some()
+                && self.chronological_risk(bar, LIQ_AFTER_ORDER, sink, &mut canceled)?
+            {
+                break;
+            }
+            cursor += 1;
+        }
+
+        canceled += self.owned_synchronize(sink)?;
+        Ok((fee_total, turnover, rejected, canceled))
+    }
+
     /// Submit a bounded ABI-0.5 command slice for one canonical bar.
     ///
     /// This is intentionally the only typed-command entry point used by the
@@ -3131,6 +4041,11 @@ impl FullSession {
         buffers: &mut StepBuffers,
         scratch: &mut TypedCommandScratch,
     ) -> Result<FullStepResult, String> {
+        if self.chronology.is_some() {
+            return Err(
+                "chronological typed commands require explicit UTC expiry transport".to_owned(),
+            );
+        }
         scratch.encode(commands);
         self.step_with_buffers(
             bar,
@@ -3237,8 +4152,8 @@ impl FullSession {
             || ptr
                 .windows(2)
                 .any(|pair| pair[1] < pair[0] || pair[1] > command_count as i64)
-            || codes.len() != command_count * CODE_WIDTH
-            || values.len() != command_count * VALUE_WIDTH
+            || command_count.checked_mul(CODE_WIDTH) != Some(codes.len())
+            || command_count.checked_mul(VALUE_WIDTH) != Some(values.len())
             || expiry.len() != command_count
         {
             return Err("invalid full command tape ABI 0.4 input".to_owned());
@@ -3343,6 +4258,9 @@ impl FullSession {
             output.liquidation_bar = step.liquidation_bar;
             output.liquidation_reason = step.liquidation_reason;
         }
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         Ok(output)
     }
 
@@ -3433,7 +4351,33 @@ impl FullSession {
         tape: &CommandTapeV5,
         requirements: OutputRequirementsV1,
     ) -> Result<NativeExecutionOutputV1, String> {
+        if self.chronology.is_some() {
+            return Err(
+                "chronological typed commands require explicit UTC expiry transport".to_owned(),
+            );
+        }
+        self.run_static_output_with_requirements_v1(tape, None, requirements)
+            .map(|(output, _)| output)
+    }
+
+    fn run_static_output_with_requirements_v1(
+        &mut self,
+        tape: &CommandTapeV5,
+        chronological: Option<&quantbt_domain::chronological_commands::ChronologicalCommandTapeV1>,
+        requirements: OutputRequirementsV1,
+    ) -> Result<(NativeExecutionOutputV1, Option<ChronologicalAuditV1>), String> {
+        self.run_static_output_with_public_score_v1(tape, chronological, requirements, None)
+    }
+
+    fn run_static_output_with_public_score_v1(
+        &mut self,
+        tape: &CommandTapeV5,
+        chronological: Option<&quantbt_domain::chronological_commands::ChronologicalCommandTapeV1>,
+        requirements: OutputRequirementsV1,
+        mut public_score: Option<&mut crate::legacy_event_score::ReactiveOnlineScoreV1>,
+    ) -> Result<(NativeExecutionOutputV1, Option<ChronologicalAuditV1>), String> {
         self.ensure_no_bar_transaction()?;
+        self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
         if tape.bars() != self.n_bars() {
             return Err("typed command tape bars do not match prepared market".to_owned());
@@ -3454,6 +4398,8 @@ impl FullSession {
             .then(|| AuditRetentionV1::new(requirements.detail_row_limit.unwrap_or(0)));
         let mut step_buffers = StepBuffers::default();
         let mut typed_scratch = TypedCommandScratch::with_capacity(8);
+        let mut chronology = (chronological.is_some() && requirements.retain_detail)
+            .then(|| ChronologicalAuditV1::new(requirements.detail_row_limit.unwrap_or(0)));
 
         self.terminal_capture = requirements
             .retain_detail
@@ -3461,6 +4407,7 @@ impl FullSession {
         let mut tape_offset = 0;
 
         for bar in 0..n_bars {
+            self.enter_execution_work_bar(bar);
             // Preserve the frozen P0 bar-zero behavior: it is an initial
             // snapshot, not an executable command phase.
             let commands = if bar > 0 { tape.commands_at(bar) } else { &[] };
@@ -3470,18 +4417,30 @@ impl FullSession {
                 capture.current_slot = None;
             }
             tape_offset += tape.commands_at(bar).len();
-            let step = self.step_typed_with_buffers(
-                bar,
-                commands,
-                if requirements.retain_detail {
-                    OUTPUT_FILLS | OUTPUT_EVENTS
-                } else {
-                    0
-                },
-                false,
-                &mut step_buffers,
-                &mut typed_scratch,
-            );
+            let output_mask = if requirements.retain_detail {
+                OUTPUT_FILLS | OUTPUT_EVENTS
+            } else {
+                0
+            };
+            let step = if let Some(tape) = chronological {
+                self.step_chronological_typed_output_with_work(
+                    bar,
+                    commands,
+                    tape.expiry_ns_at(bar),
+                    output_mask,
+                    &mut step_buffers,
+                    &mut typed_scratch,
+                    tape.cancel_scopes(),
+                )
+            } else {
+                self.step_typed_output_with_work(
+                    bar,
+                    commands,
+                    output_mask,
+                    &mut step_buffers,
+                    &mut typed_scratch,
+                )
+            };
             let step = match step {
                 Ok(step) => step,
                 Err(error) => {
@@ -3514,6 +4473,9 @@ impl FullSession {
             {
                 append_step_details_v1(fills, events, retention, &step_buffers, bar);
             }
+            if let Some(chronology) = chronology.as_mut() {
+                chronology.append(self, bar);
+            }
             score.max_initial_margin = score.max_initial_margin.max(step.initial_margin);
             score.max_maintenance_margin =
                 score.max_maintenance_margin.max(step.maintenance_margin);
@@ -3527,8 +4489,23 @@ impl FullSession {
             );
             if let Err(error) = observation {
                 self.terminal_capture = None;
+                self.mark_output_incomplete(error.clone());
                 return Err(error);
             }
+            if let Some(reducer) = public_score.as_deref_mut()
+                && let Err(error) = reducer.observe(
+                    self.timestamp_ns(bar),
+                    step.equity,
+                    &self.positions,
+                    step.initial_margin,
+                    step.maintenance_margin,
+                )
+            {
+                self.terminal_capture = None;
+                self.mark_output_incomplete(error.clone());
+                return Err(error);
+            }
+            self.complete_execution_work_bar(bar);
         }
         // Each surviving owner slot is copied once, after the final bar. Retired
         // slots were captured at removal, without retaining/replaying audit rows.
@@ -3556,7 +4533,10 @@ impl FullSession {
             canceled_count: score.canceled_count,
             liquidated: score.liquidated,
         }));
-        match requirements.profile {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        let output: Result<NativeExecutionOutputV1, String> = match requirements.profile {
             StaticOutputProfile::Score => Ok(NativeExecutionOutputV1::Score(score)),
             StaticOutputProfile::Compact => Ok(NativeExecutionOutputV1::Compact(Box::new(
                 NativeCompactOutputV1 {
@@ -3577,7 +4557,8 @@ impl FullSession {
                     terminal_state,
                 },
             ))),
-        }
+        };
+        Ok((output?, chronology))
     }
 
     /// Execute a typed workload whose command slice is resolved causally by
@@ -3616,6 +4597,7 @@ impl FullSession {
         F: FnMut(usize, &FullSession, &mut Vec<OrderCommandV5>) -> Result<(), String>,
     {
         self.ensure_no_bar_transaction()?;
+        self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
         let n_bars = self.n_bars();
         let n_symbols = self.market.n_symbols;
@@ -3637,14 +4619,31 @@ impl FullSession {
         let mut command_count = 0_usize;
 
         for bar in 0..n_bars {
+            self.enter_execution_work_bar(bar);
             commands.clear();
             if bar > 0 {
-                command_provider(bar, self, &mut commands)?;
+                let supplied = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    command_provider(bar, self, &mut commands)
+                }));
+                match supplied {
+                    Ok(Ok(())) => (),
+                    Ok(Err(error)) => {
+                        self.mark_output_incomplete(error.clone());
+                        return Err(error);
+                    }
+                    Err(_) => {
+                        let message =
+                            "native command provider panic contained; reset required".to_owned();
+                        self.runtime
+                            .fail(RuntimeErrorCodeV1::Panic, message.clone());
+                        return Err(message);
+                    }
+                }
                 command_count = command_count
                     .checked_add(commands.len())
                     .ok_or_else(|| "dynamic native command count overflow".to_owned())?;
             }
-            let step = self.step_typed_with_buffers(
+            let step = self.step_typed_output_with_work(
                 bar,
                 &commands,
                 if requirements.retain_detail {
@@ -3652,7 +4651,6 @@ impl FullSession {
                 } else {
                     0
                 },
-                false,
                 &mut step_buffers,
                 &mut typed_scratch,
             )?;
@@ -3684,11 +4682,16 @@ impl FullSession {
             score.liquidated = step.liquidated;
             score.liquidation_bar = step.liquidation_bar;
             score.liquidation_reason = step.liquidation_reason;
-            metric_reducer.observe(
+            let observation = metric_reducer.observe(
                 self.timestamp_ns(bar),
                 step.equity,
                 self.gross_exposure(bar, step.equity),
-            )?;
+            );
+            if let Err(error) = observation {
+                self.mark_output_incomplete(error.clone());
+                return Err(error);
+            }
+            self.complete_execution_work_bar(bar);
         }
         score.final_positions = self.positions.clone();
         score.metric_contract = self.metric_contract;
@@ -3725,6 +4728,9 @@ impl FullSession {
                 }))
             }
         };
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         Ok((output, command_count))
     }
 }
@@ -3832,6 +4838,7 @@ mod tests {
 
     fn order(order_type: i64, side: i64, price: f64, trigger: f64) -> OrderState {
         OrderState {
+            parent_outcome_index: None,
             command_index: 0,
             terminal_slot: None,
             order_id: 1,
@@ -3848,10 +4855,13 @@ mod tests {
             oco_id: -1,
             activation: ACTIVATION_IMMEDIATE as u8,
             expires_bar: -1,
+            expires_at_ns: None,
             active: true,
             waiting_parent: false,
             status: STATUS_PENDING,
             trigger_armed: false,
+            policy_disabled: false,
+            target_units: None,
             sequence: 0,
         }
     }

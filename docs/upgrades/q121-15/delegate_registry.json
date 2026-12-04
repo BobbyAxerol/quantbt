@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12115.delegates.v1",
+  "execution_owner": "MAIN_ONLY",
+  "delegates": [
+    {"id": "01a1b528-27cc-7ab1-ada9-76ed29ec57c0", "role": "static public result/renderer map and disjoint renderer/tests; no runtime", "status": "CLOSED"},
+    {"id": "01a1b528-283d-7b71-a91e-4a447b794898", "role": "WFO/causal tests and independent main-code review; no runtime", "status": "CLOSED"},
+    {"id": "01a1b536-8cd0-7552-8827-1e7b8ddc0c76", "role": "disjoint public benchmark harness and APF evidence review; no runtime", "status": "CLOSED"},
+    {"id": "01a1b583-14d5-7b11-a545-57b7551d8573", "role": "independent retained-producer/view units and privacy review only; no edits/runtime; five P2 findings handed to main", "status": "CLOSED"},
+    {"id": "01a1b5f5-87f8-7430-a095-54da7e6f2e45", "role": "acceptance coverage documentation only; no source changes/imports/runtime; 40 mapped requirements and focused reconciliation items handed to main", "status": "CLOSED"}
+  ]
+}

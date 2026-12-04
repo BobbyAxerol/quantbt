@@ -1,0 +1,74 @@
+"""Position episodes from recorded native realized deltas; no price matcher."""
+from ..verification.canonical_trace_v2 import CanonicalEventKindV2 as Kind
+from .outcome_source import OutcomeInvalid
+from .position_episodes import PositionEpisodesV1, near
+
+
+def collect_position_episodes(source, trace, *, timestamps_ns):
+    episodes = PositionEpisodesV1(source)
+    positions = episodes.positions
+    cash, realized, fees, funding = source.initial_cash, 0., 0., 0.
+    fills = funding_events = liquidation_fills = 0
+    previous_time = source.opening_ns
+    last_snapshot = -1
+    for ordinal, row in enumerate(trace.rows):
+        if row.sequence != ordinal or row.account_id != 0:
+            raise OutcomeInvalid("complete single-account event sequence required")
+        if (not 0 <= row.bar_index < len(timestamps_ns) or row.event_timestamp_ns != row.effective_timestamp_ns
+                or row.effective_timestamp_ns != int(timestamps_ns[row.bar_index])):
+            raise OutcomeInvalid("recorded event clock differs from the admitted close calendar")
+        if not source.opening_ns <= row.effective_timestamp_ns <= source.closing_ns or row.effective_timestamp_ns < previous_time:
+            raise OutcomeInvalid("recorded event outside or out of order in executed horizon")
+        previous_time = row.effective_timestamp_ns
+        near(row.cash_before, cash, "cash continuity")
+        near(row.realized_pnl_before, realized, "realized continuity")
+        delta_realized = row.realized_pnl_after-row.realized_pnl_before
+        cash_change = row.cash_after-row.cash_before
+        if row.event_kind in {Kind.FILL_COMMITTED, Kind.LIQUIDATION_FILL}:
+            col = row.symbol_id
+            near(cash_change, delta_realized-row.fee, "fill realized/fee/cash identity")
+            episodes.fill(symbol=col, before=row.position_before, after=row.position_after,
+                quantity=row.qty, realized=delta_realized, fee=row.fee, sequence=row.sequence,
+                bar=row.bar_index, timestamp=row.effective_timestamp_ns,
+                reason="liquidation_fill" if row.event_kind == Kind.LIQUIDATION_FILL else "position_flat")
+            if row.event_kind == Kind.LIQUIDATION_FILL: liquidation_fills += 1
+            else: fills += 1
+            fees += row.fee
+        elif row.event_kind == Kind.FUNDING_APPLIED:
+            col = row.symbol_id
+            if not 0 <= col < len(positions):
+                raise OutcomeInvalid("recorded funding symbol required")
+            near(row.position_before, positions[col], "funding inventory", quantity=True)
+            near(row.position_after, positions[col], "funding does not alter quantity", quantity=True)
+            near(delta_realized, 0., "funding is not trade gross PnL")
+            charge = -cash_change
+            near(abs(charge), row.fee, "recorded funding absolute amount")
+            episodes.funding(symbol=col, position=row.position_before, cost=charge)
+            funding += charge
+            funding_events += 1
+        else:
+            near(cash_change, 0., "unsupported non-fill cash mutation")
+            near(delta_realized, 0., "unsupported non-fill realized mutation")
+            if row.event_kind == Kind.ACCOUNT_SNAPSHOT:
+                last_snapshot = row.bar_index
+        cash, realized = row.cash_after, row.realized_pnl_after
+    if last_snapshot != source.bar_count-1 or previous_time != source.closing_ns:
+        raise OutcomeInvalid("executed outcome trace does not cover closing snapshot")
+    if (fills != source.accepted_fill_count or funding_events != source.accepted_funding_count
+            or liquidation_fills != source.liquidation_fill_count):
+        raise OutcomeInvalid("native accepted-event counts differ from trace")
+    for actual, expected, name in ((cash, source.terminal_cash, "terminal cash"),
+            (realized, source.terminal_realized_pnl, "terminal realized"), (fees, source.total_fee, "total fees"),
+            (funding, source.total_funding, "total funding")):
+        near(actual, expected, name)
+    for actual, expected in zip(positions, source.terminal_positions):
+        near(actual, expected, "terminal inventory", quantity=True)
+    near(source.initial_cash+realized-fees-funding, cash, "native cash decomposition")
+    if not episodes.active:
+        near(source.terminal_equity, cash, "flat native equity/cash identity")
+    records = episodes.finish(final_sequence=len(trace.rows),
+        terminal_unrealized=source.terminal_equity-source.terminal_cash)
+    near(sum(row.gross_pnl for row in records), realized, "all episode realized allocation")
+    near(sum(row.allocated_fee for row in records), fees, "all episode fee allocation")
+    near(sum(row.allocated_funding_cost for row in records), funding, "all episode funding allocation")
+    return tuple(records)

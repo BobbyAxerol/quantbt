@@ -1,0 +1,114 @@
+{
+  "base_commit": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_disk_bytes": 2383872,
+    "observed_disk_delta": 2383872,
+    "recovered_compiler_tmpfs_bytes": 307503104,
+    "scratch_paths_removed": 17,
+    "verified_hashes_twice": 1947
+  },
+  "cleanup_sha256": "3b309e1feb40953a80bf4230b2fc87f150a6cd5c60b86e02cbb0ee564765bf5d",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-modeled-correction-123/producer-final/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "eecc7eab05d6d97ed7908ca7a6fa91da409ebac6b20745d2eb5630303b0126cf"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-modeled-correction-123/producer-final/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bf194013d43cde832c2871b5f12972d6ff7600b530f02ca62bec07412aac573e"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-modeled-correction-123/producer-final/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bf194013d43cde832c2871b5f12972d6ff7600b530f02ca62bec07412aac573e"
+    }
+  },
+  "core_reuse_recovery_sha256": "788cf4094f941f9acc103dab2d8430cbaf2145ff69255686f35b546c1d60c03c",
+  "current_literal_probes_sha256": "d8052fe06d470b0cb2ecf743449ff7677a4b55d57d303b9a198f50b59a0eaacd",
+  "full_inherited_custody_passed": false,
+  "historical_rust_boundary": "MISSING_EVIDENCE",
+  "installed_join_sha256": "83f4bca21ce7bf26eb2c8671e2bb5e04b2b85c1928ae4aa38323211af2cb063c",
+  "local_installations": {
+    "direct_cases": 155,
+    "sdist": "IDENTICAL_ARCHIVE_WITH_FRESH_INSTALL_AND_LINKED_REGRESSION"
+  },
+  "mixed": {
+    "isolated-receivable": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "direct": "REFUSED_PREDECESSOR"
+    },
+    "pooled-payable": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "direct": "REFUSED_PREDECESSOR"
+    }
+  },
+  "native": {
+    "elf_sha256": "3413a0663247c7cb49e7b51776058362bb00ddd6e950d5f24853d90714d0788d",
+    "wheel_sha256": "fd04607b0a8bc4b407399048b7246c6208cc8f6a0aee68db555f03464a7bc7f0"
+  },
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "new_native_capability": "financial_imported_correction_history_v1",
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_refusal_sha256": "69416812dce73709e19f7a541d1f1b71d216387e5ac43a4d1b087558ff4e20b9",
+  "provisional_audit_failure_sha256": "4c3f07512bd73f80bb88436cabaed8203316c43c798847420c949667429d5cc9",
+  "rebuild_install_seconds": 7.063160703983158,
+  "restored": {
+    "isolated-receivable-midpoint.bin.gz": {
+      "claim": [
+        8,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -27.0,
+      "scoped_baseline": 2373.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "pooled-payable-midpoint.bin.gz": {
+      "claim": [
+        5,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -36.0,
+      "scoped_baseline": 2364.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "predecessor": {
+      "checkpoint": {
+        "raw": "f6eebce68b3ac1de58447e5f77fe9e84e5683fb94388b177e9a04a47d96b8785",
+        "stored": "45eba841c2c2cae7a6335c2850e5a8f32f47d487ed17721cb22e22af595fd1ba"
+      },
+      "inputs": {
+        "raw": "0887fa42c70948b0bd2752fa29ecd338bf85caa8c22c7621edb25a851ece06bf",
+        "stored": "1d885424a9850b361279572e22d7daf3bba4c61e3f2a9c536f7253e20fb57ffa"
+      }
+    }
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "source_freeze_sha256": "7317b0bc2fc3d01715da47b5b68eafcfb0a9627f9d27d1e8b4bf48d88bf25bea",
+  "status": "SCOPED_IMPORTED_MODELED_CORRECTION_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "4958b06fa3668150d9037854b5b9879ba68d88530632d6723b956ae24e9d9a66",
+      "passed": 155
+    },
+    "focused": {
+      "junit_sha256": "c9bd1375f2913024fc40fc278ca05c1eaee755ec919ea8b68f3edccfc16031bd",
+      "passed": 6
+    },
+    "source-late-product": {
+      "junit_sha256": "b15104ca7f6890ec28a7d6d9e6db2f0d3e674b6f4312ca0a7cf1a3127ddf0233",
+      "passed": 18
+    }
+  },
+  "whole_requested_program_complete": false
+}

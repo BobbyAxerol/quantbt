@@ -61,6 +61,11 @@ from .optimization.space import stable_params_key, suggest_params as _optimizati
 from .optimization.config import SamplerConfig
 from .optimization.exact_is_reuse import qualifies_exact_is_shard_reuse
 from .optimization.samplers import build_sampler
+from .optimization.work_capture import current_capture, work_span
+from .optimization.wfo_work_lineage import (
+    deployment_generation, finish_generation, generation_cursor, generation_ids,
+    logical_batch, reset_deployment,
+)
 
 try:  # optional acceleration; Python/NumPy baseline remains available
     from numba import njit
@@ -617,10 +622,30 @@ class WalkForwardConfig:
         invalid_intent = self.metadata.get("invalid_execution_intent_policy", "raise")
         if invalid_intent not in {"raise", "prune_nonpositive_price_v1"}:
             raise ValueError("invalid_execution_intent_policy must be raise or prune_nonpositive_price_v1")
+        price_pruning_schedule = (
+            (schedule == "per_fold_causal" and opt_mode == "mode_4_is_only_robust")
+            or (schedule == "global" and opt_mode == "mode_5_full_robust"
+                and self.mode5_calibration is None)
+        )
         if invalid_intent != "raise" and (
-                schedule != "per_fold_causal" or opt_mode != "mode_4_is_only_robust"
+                not price_pruning_schedule
                 or self.target_mode not in {"intrabar", "event_driven", "order_commands", "delivery_arbitrage"}):
-            raise NotImplementedError("non-positive-price pruning requires causal Mode 4 execution WFO")
+            raise NotImplementedError(
+                "non-positive-price pruning requires causal Mode 4 or legacy global Mode 5 execution WFO"
+            )
+
+        financial_undefined = self.metadata.get("financial_undefined_is_policy", "raise")
+        if type(financial_undefined) is not str or financial_undefined not in {
+                "raise", "prune_undefined_v1"}:
+            raise ValueError("financial_undefined_is_policy must be raise or prune_undefined_v1")
+        if financial_undefined != "raise" and (
+                self.scoring_backend.lower().strip() != "endpoint" or self.target_mode != "event_driven"
+                or opt_mode not in {"mode_1_decay", "mode_3_flat_minima", "mode_4_is_only_robust", "mode_5_full_robust"}
+                or self.optuna_trials <= 0 or self.mode5_calibration is not None):
+            raise NotImplementedError("financial undefined IS pruning requires an optimizing financial endpoint scorer")
+
+        from .backends.financial_wfo_policy import validate_oos_policy
+        validate_oos_policy(self)
 
         calendar_contract = str(self.calendar_contract).lower().strip()
         if calendar_contract not in {"exact_v2", "intersection_v2", "legacy_v1"}:
@@ -1042,6 +1067,11 @@ class WalkForwardEngine:
             is_pool_observer.validate(self.config, scorer)
         if self.config.scoring_backend == "endpoint" and self.scorer is None:
             raise ValueError("scoring_backend='endpoint' requires a scorer callback")
+        if any(self.config.metadata.get(key, "raise") != "raise" for key in
+               ("financial_undefined_is_policy", "financial_undefined_oos_policy")):
+            from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
+            if type(self.scorer) is not FinancialWfoEndpointScorerV1:
+                raise NotImplementedError("financial undefined policy requires FinancialWfoEndpointScorerV1")
         if self.config.scoring_backend == "proxy" and self.config.proxy_validation_mode == "enforce" and self.native_scorer is None:
             raise ValueError(
                 "proxy_validation_mode='enforce' requires a native_scorer; "
@@ -1061,6 +1091,7 @@ class WalkForwardEngine:
         meta_history=None,
     ) -> WalkForwardResult:
         """Build folds, call the strategy per fold, and stitch OOS output."""
+        reset_deployment(self)
         self._meta_runtime = None
         if self.config.meta_selection is not None:
             from .optimization.meta_selection.runtime import PublicMetaRuntime
@@ -1068,6 +1099,8 @@ class WalkForwardEngine:
                 raise ValueError("META_METHODOLOGY_UNSUPPORTED: optimizing param_ranges required")
             self._meta_runtime = PublicMetaRuntime(self, meta_history, param_ranges)
             self._is_pool_observer = self._meta_runtime.capture
+        elif getattr(meta_history, "regime_gate", None) is not None:
+            raise ValueError("RI_REGIME_POLICY_UNSUPPORTED: the efficiency gate requires active Meta Selection")
         profile_enabled = bool(self.config.metadata.get("profile_walkforward", False))
         perf01_enabled = bool(self.config.metadata.get("perf_01_profile", False))
         self._performance_profile = {"enabled": profile_enabled, "strategy_calls": 0, "score_calls": 0}
@@ -1169,6 +1202,9 @@ class WalkForwardEngine:
                 if use_prepared_context
                 else None
             )
+        plan_validator = getattr(self.scorer, "validate_walkforward_plan", None)
+        if callable(plan_validator):
+            plan_validator(idx, folds)
         if profile_enabled:
             self._performance_profile["data_alignment_fold_prepare_seconds"] = time.perf_counter() - prepare_started
         self._prepared_context = prepared_context
@@ -1318,6 +1354,7 @@ class WalkForwardEngine:
             for fold in folds:
                 out = self._call_strategy(data=data_for_strategy, params=chosen_params, fold=fold)
                 outputs.append(_slice_output_to_test(out, fold.test_index))
+                deployment_generation(self)
         else:
             if params is not None:
                 raise ValueError(
@@ -1607,6 +1644,9 @@ class WalkForwardEngine:
         inner_fold_rows: List[Dict[str, Any]] = []
 
         for fold in folds:
+            begin_causal = getattr(self.scorer, "begin_causal_fold", None)
+            if schedule == "per_fold_causal" and callable(begin_causal):
+                begin_causal(fold)
             if self._meta_runtime is not None:
                 self._meta_runtime.begin_fold(fold)
             fold_seed = _derive_fold_seed(self.config.random_seed, fold.fold_id)
@@ -1702,14 +1742,19 @@ class WalkForwardEngine:
             )
             if self._meta_runtime is not None:
                 selected = self._meta_runtime.select(fold, selected)
+            seal_causal = getattr(self.scorer, "seal_causal_fold", None)
+            if schedule == "per_fold_causal" and callable(seal_causal):
+                seal_causal(fold)
             params_by_fold[int(fold.fold_id)] = dict(selected.params)
 
             out = self._call_strategy(data=data, params=dict(selected.params), fold=fold)
             out = _slice_output_to_test(out, fold.test_index)
             outputs.append(out)
+            deployment_generation(self)
             if self._meta_runtime is not None:
                 self._meta_runtime.observe(data, fold)
 
+            oos_disposition = {}
             if oos_used:
                 outer_is = float(selected.mean_is_sharpe)
                 outer_oos = float(selected.mean_oos_sharpe)
@@ -1722,6 +1767,7 @@ class WalkForwardEngine:
                     fold=fold,
                     params=dict(selected.params),
                     context="post-selection outer OOS realization",
+                    trial_id=int(selected.trial_id),
                 )
                 required = self._required_trades(fold.test_index)
                 factor = 1.0 if self.config.trade_penalty_factor is None else float(self.config.trade_penalty_factor)
@@ -1729,13 +1775,18 @@ class WalkForwardEngine:
                 outer_is = float(selected.mean_is_sharpe)
                 outer_oos = float(oos_metrics["sharpe"] - penalty)
                 outer_decay = float(outer_is - outer_oos)
+                if self.config.metadata.get("financial_undefined_oos_policy", "raise") != "raise":
+                    from .backends.financial_wfo_policy import OOS_REPORT_FIELDS
+                    oos_disposition = {key: oos_metrics.get(key) for key in OOS_REPORT_FIELDS}
+                missing_oos = bool(oos_disposition.get("financial_undefined_oos_measurement"))
                 selected = _with_selection_metadata(
                     selected,
                     {
                         **selected.selection_metadata,
                         "outer_is_metric": outer_is,
-                        "outer_oos_metric": outer_oos,
-                        "outer_realized_decay": outer_decay,
+                        "outer_oos_metric": None if missing_oos else outer_oos,
+                        "outer_realized_decay": None if missing_oos else outer_decay,
+                        **oos_disposition,
                         "outer_oos_trade_count": float(oos_metrics["trade_count"]),
                         "outer_oos_trade_penalty": float(penalty),
                     },
@@ -1762,8 +1813,9 @@ class WalkForwardEngine:
                     "selected_params": dict(selected.params),
                     "selected_is_objective": float(selected.mean_is_sharpe),
                     "candidate_is_metric": outer_is,
-                    "candidate_oos_metric": outer_oos,
-                    "candidate_decay": outer_decay,
+                    "candidate_oos_metric": None if oos_disposition.get("financial_undefined_oos_measurement") else outer_oos,
+                    "candidate_decay": None if oos_disposition.get("financial_undefined_oos_measurement") else outer_decay,
+                    **oos_disposition,
                     "candidate_count": int(len(tagged_candidates)),
                     "study_trial_rows": int(optuna_rows),
                     "outer_oos_used_for_selection": bool(oos_used),
@@ -1840,6 +1892,8 @@ class WalkForwardEngine:
 
         records: List[WalkForwardTrialRecord] = []
         seen_params = set()
+        financial_undefined = self.config.metadata.get("financial_undefined_is_policy", "raise")
+        from .backends.financial_wfo_scorer import FinancialWfoMeasurementError
         compact_ledger = bool(self.config.metadata.get("compact_trial_ledger", True))
         study_seed = int(self.config.random_seed if random_seed is None else random_seed)
         study_identifier = int(study_id)
@@ -1856,12 +1910,15 @@ class WalkForwardEngine:
             if not hasattr(self, "_sampler_studies"):
                 self._sampler_studies = []
 
-        def rejected_record(trial, params, reason, *, failure=None):
+        def rejected_record(trial, params, reason, *, failure=None, financial_failure=None):
             trial.set_user_attr("qms_rejection_reason", reason)
+            unavailable = np.nan if financial_failure is not None else 0.0
             records.append(WalkForwardTrialRecord(trial_id=int(trial.number), params=dict(params),
-                objective=-np.inf, mean_is_sharpe=0.0, mean_oos_sharpe=0.0, mean_decay=0.0,
-                std_decay=0.0, fold_metrics=[], pruned=True,
+                objective=-np.inf, mean_is_sharpe=unavailable, mean_oos_sharpe=unavailable,
+                mean_decay=unavailable, std_decay=unavailable, fold_metrics=[], pruned=True,
                 selection_metadata={"reason": reason, "state": "PRUNED",
+                    **({"stage": "is_search", "financial_undefined_measurement": financial_failure}
+                       if financial_failure is not None else {}),
                     **({"invalid_execution_intent": failure} if failure is not None else {})}))
             raise optuna.TrialPruned(reason)
 
@@ -1907,6 +1964,14 @@ class WalkForwardEngine:
                         execution_seed=study_seed,
                         study_id=study_identifier,
                     )
+            except FinancialWfoMeasurementError as error:
+                if financial_undefined != "prune_undefined_v1":
+                    raise
+                failure = error.undefined_is_metadata()
+                if failure is None:
+                    raise
+                trial.set_user_attr("financial_undefined_measurement", failure)
+                rejected_record(trial, params, error.score.reason, financial_failure=failure)
             except Exception as error:
                 failure = nonpositive_price_cause(error)
                 if (self.config.metadata.get("invalid_execution_intent_policy", "raise")
@@ -1942,9 +2007,11 @@ class WalkForwardEngine:
         study = optuna.create_study(direction="maximize", sampler=sampler, pruner=pruner)
         if bridge:
             bridge.enqueue(study, self.config.sampler_warm_start)
-        if bridge:
+        completion_safe_logging = (bridge is not None or financial_undefined != "raise"
+            or self.config.metadata.get("invalid_execution_intent_policy") == "prune_nonpositive_price_v1")
+        if completion_safe_logging:
             from .optimization.wfo_study import logging_completed
-        callbacks = [logging_callback if bridge is None else logging_completed]
+        callbacks = [logging_completed if completion_safe_logging else logging_callback]
         if self.config.optuna_early_stopping is not None:
             callbacks.append(EarlyStoppingCallback(self.config.optuna_early_stopping))
         study.optimize(
@@ -2084,6 +2151,7 @@ class WalkForwardEngine:
         score_tasks = []
         fold_work = []
         exact_is_shard_aliases = {}
+        work_generations = []
         reuse_full_is_shard = (
             self.config.scoring_backend == "endpoint"
             and self.config.optimization_mode in {"mode_4_is_only_robust", "mode_5_full_robust"}
@@ -2103,6 +2171,8 @@ class WalkForwardEngine:
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "anti-leakage in-sample search")
             )
+            generated = generation_ids(self)
+            work_generations.append(generated)
             shard_tasks = []
             if self.config.optimization_mode in {"mode_4_is_only_robust", "mode_5_full_robust"}:
                 for shard_id, shard_index in enumerate(
@@ -2122,6 +2192,7 @@ class WalkForwardEngine:
                             f"is-only robustness subperiod {shard_id}",
                         )
                     )
+                    work_generations.append(generated)
             fold_work.append((fold, is_task, shard_tasks))
 
         scored = self._score_strategy_outputs_with_scope(
@@ -2134,6 +2205,8 @@ class WalkForwardEngine:
             execution_seed=execution_seed,
             study_id=study_id,
             exact_is_shard_aliases=exact_is_shard_aliases,
+            work_roles=("candidate_is",) * len(score_tasks),
+            work_generations=tuple(work_generations),
         )
         for fold, is_task, shard_tasks in fold_work:
             is_metrics = scored[is_task]
@@ -2162,6 +2235,9 @@ class WalkForwardEngine:
                     "is_required_trades": required_trades,
                     "is_trade_penalty": penalty,
                     "oos_evaluated": False,
+                    **{key: is_metrics[key] for key in ("financial_metric_identity",
+                        "financial_metric_status", "original_fill_count", "activity_definition")
+                        if key in is_metrics},
                     **({"meta_observation": is_metrics["meta_observation"]}
                        if "meta_observation" in is_metrics else {}),
                     **shard_stats,
@@ -2282,6 +2358,7 @@ class WalkForwardEngine:
         oos_scores = []
         decay = []
         score_tasks = []
+        work_generations = []
         fold_work = []
         for fold in folds:
             is_output = self._call_strategy_for_indices(
@@ -2292,6 +2369,7 @@ class WalkForwardEngine:
                 fold=fold,
                 context="in-sample scoring",
             )
+            is_generation = generation_ids(self)
             oos_output = self._call_strategy_for_indices(
                 data=data,
                 params=params,
@@ -2300,6 +2378,7 @@ class WalkForwardEngine:
                 fold=fold,
                 context="out-of-sample scoring",
             )
+            work_generations.extend((is_generation, generation_ids(self)))
             is_task = len(score_tasks)
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "in-sample scoring")
@@ -2319,6 +2398,8 @@ class WalkForwardEngine:
             adaptive_optimizer=adaptive_optimizer,
             execution_seed=execution_seed,
             study_id=study_id,
+            work_roles=("candidate_is", "counterfactual_forward") * len(folds),
+            work_generations=tuple(work_generations),
         )
         for fold, is_task, oos_task in fold_work:
             is_metrics = scored[is_task]
@@ -2404,6 +2485,7 @@ class WalkForwardEngine:
         synthetic_stds = []
         decay = []
         score_tasks = []
+        work_generations = []
         fold_work = []
         for fold in folds:
             is_output = self._call_strategy_for_indices(
@@ -2418,6 +2500,7 @@ class WalkForwardEngine:
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "sbb train scoring")
             )
+            work_generations.append(generation_ids(self))
             fold_work.append((fold, is_output, is_task))
 
         scored = self._score_strategy_outputs_with_scope(
@@ -2429,6 +2512,8 @@ class WalkForwardEngine:
             adaptive_optimizer=True,
             execution_seed=execution_seed,
             study_id=study_id,
+            work_roles=("candidate_is",) * len(score_tasks),
+            work_generations=tuple(work_generations),
         )
         for fold, is_output, is_task in fold_work:
             is_metrics = scored[is_task]
@@ -2649,6 +2734,7 @@ class WalkForwardEngine:
         fold: WalkForwardFold,
         params: Dict[str, Any],
         context: str,
+        trial_id: int = -1,
     ) -> Dict[str, float]:
         return self._score_strategy_outputs_with_scope(
             data,
@@ -2659,6 +2745,9 @@ class WalkForwardEngine:
             adaptive_optimizer=False,
             execution_seed=int(self.config.random_seed),
             study_id=int(fold.fold_id),
+            work_roles=("selected_replay",),
+            work_generations=(generation_ids(self),),
+            work_trial_id=trial_id,
         )[0]
 
     def _score_strategy_outputs_with_scope(
@@ -2673,6 +2762,9 @@ class WalkForwardEngine:
         execution_seed: Optional[int] = None,
         study_id: int = 0,
         exact_is_shard_aliases: Optional[Mapping[int, int]] = None,
+        work_roles=None,
+        work_generations=None,
+        work_trial_id=None,
     ) -> list[Dict[str, float]]:
         """Score a batch while attaching an explicit optimizer interaction scope.
 
@@ -2689,6 +2781,9 @@ class WalkForwardEngine:
             "adaptive_optimizer": bool(adaptive_optimizer),
             "rng_seed": int(self.config.random_seed if execution_seed is None else execution_seed),
             "study_id": int(study_id),
+            "_work_roles": tuple(work_roles) if work_roles is not None else (None,) * len(tasks),
+            "_work_generations": tuple(work_generations) if work_generations is not None else ((),) * len(tasks),
+            "_work_trial_id": work_trial_id,
         }
         try:
             if exact_is_shard_aliases:
@@ -2739,54 +2834,14 @@ class WalkForwardEngine:
             else None
         )
         accepts_prepared_window = callable(endpoint_batch)
-        payloads = []
-        for position in physical_positions:
-            output, index, fold, params, context = entries[position]
-            scoring_data = (
-                data
-                if self.config.optimization_schedule == "global"
-                else self._prepared_data_through(data, index[-1], strategy_copy=False)
-            )
-            payload = {
-                "data": scoring_data,
-                "output": output,
-                "index": index,
-                "fold": fold,
-                "params": params,
-                "context": context,
-                "trading_days": int(self.config.scoring_trading_days),
-            }
-            # This private value is a run-local positional certificate, not a
-            # cache key or user-facing scorer API. A legacy endpoint scorer
-            # without score_batch() must receive the historic kwargs exactly.
-            prepared_window = self._prepared_window_for(index)
-            if accepts_prepared_window and prepared_window is not None:
-                payload["_quantbt_prepared_window"] = prepared_window
-            payloads.append(payload)
-        try:
-            if not payloads:
-                scored_misses = []
-            elif self.config.scoring_backend == "endpoint":
-                assert self.scorer is not None
-                if accepts_prepared_window:
-                    scored_misses = list(endpoint_batch(payloads))
-                else:
-                    scored_misses = [self.scorer(**payload) for payload in payloads]
-            else:
-                scored_misses = [
-                    score_strategy_output(
-                        payload["data"],
-                        payload["output"],
-                        payload["index"],
-                        trading_days=int(self.config.scoring_trading_days),
-                        use_numba=bool(self.config.use_numba),
-                    )
-                    for payload in payloads
-                ]
-        except Exception:
-            if reuse_runtime is not None and reuse_lookup is not None:
-                reuse_runtime.mark_batch_failure(reuse_lookup)
-            raise
+        with logical_batch(self, entries, physical_positions, aliases, reuse_lookup):
+            payloads = self._prepare_score_payloads(data, entries, physical_positions, accepts_prepared_window)
+            try:
+                scored_misses = self._dispatch_score_payloads(payloads, endpoint_batch, accepts_prepared_window)
+            except Exception:
+                if reuse_runtime is not None and reuse_lookup is not None:
+                    reuse_runtime.mark_batch_failure(reuse_lookup)
+                raise
         if len(scored_misses) != len(physical_positions):
             raise RuntimeError("walk-forward scorer returned a metric row count different from its task batch")
         if aliases:
@@ -2825,6 +2880,39 @@ class WalkForwardEngine:
                 activity={"metric_observation_passes": len(entries)},
             )
         return [dict(metric) for metric in metrics if metric is not None]
+
+    def _prepare_score_payloads(self, data, entries, physical_positions, accepts_prepared_window):
+        payloads = []
+        for position in physical_positions:
+            output, index, fold, params, context = entries[position]
+            scoring_data = (data if self.config.optimization_schedule == "global"
+                else self._prepared_data_through(data, index[-1], strategy_copy=False))
+            payload = dict(data=scoring_data, output=output, index=index, fold=fold,
+                params=params, context=context, trading_days=int(self.config.scoring_trading_days))
+            prepared_window = self._prepared_window_for(index)
+            if accepts_prepared_window and prepared_window is not None:
+                payload["_quantbt_prepared_window"] = prepared_window
+            payloads.append(payload)
+        return payloads
+
+    def _dispatch_score_payloads(self, payloads, endpoint_batch, accepts_prepared_window):
+        from .optimization.work_lineage import physical_task
+        if not payloads:
+            return []
+        if self.config.scoring_backend == "endpoint" and accepts_prepared_window:
+            return list(endpoint_batch(payloads))
+        if self.config.scoring_backend == "endpoint":
+            assert self.scorer is not None
+        scored = []
+        for ordinal, payload in enumerate(payloads):
+            with physical_task(ordinal):
+                if self.config.scoring_backend == "endpoint":
+                    scored.append(self.scorer(**payload))
+                else:
+                    scored.append(score_strategy_output(payload["data"], payload["output"],
+                        payload["index"], trading_days=int(self.config.scoring_trading_days),
+                        use_numba=bool(self.config.use_numba)))
+        return scored
 
     def _validate_proxy_screening(
         self,
@@ -2988,6 +3076,14 @@ class WalkForwardEngine:
         context: str = "out-of-sample generation",
     ) -> StrategyOutput:
         strategy_started = time.perf_counter()
+        work_cursor = generation_cursor(self)
+        work_labels = ()
+        if current_capture() is not None:
+            work_labels = (("candidate_id", _strategy_candidate_id(params)),
+                           ("context", context),
+                           ("cutoff_ns", int(pd.Timestamp(test_index[-1]).value)),
+                           ("fold_id", int(fold.fold_id)),
+                           ("schedule", self.config.optimization_schedule))
         prepared_adapter = getattr(self, "_prepared_wfo_strategy_adapter", None)
         if prepared_adapter is not None:
             try:
@@ -2996,6 +3092,7 @@ class WalkForwardEngine:
                     fold_id=int(fold.fold_id),
                     expected_index=test_index,
                     context=context,
+                    _work_labels=work_labels,
                 )
                 validated = validate_walkforward_strategy_output(
                     output,
@@ -3018,6 +3115,7 @@ class WalkForwardEngine:
                     elapsed_ns=int(strategy_elapsed * 1_000_000_000.0),
                     activity={"python_strategy_entries": 1},
                 )
+            finish_generation(self, work_cursor)
             return validated
         strategy_data = (
             data
@@ -3080,29 +3178,34 @@ class WalkForwardEngine:
                     record["warmup_called"] = False
                     record["warmup_bars"] = 0
                 if hasattr(strategy, "build_signal"):
-                    output = strategy.build_signal(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    generate = strategy.build_signal
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.build_signal", labels=work_labels):
+                        output = generate(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 elif hasattr(strategy, "generate_signal"):
-                    output = strategy.generate_signal(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    generate = strategy.generate_signal
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.generate_signal", labels=work_labels):
+                        output = generate(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 elif callable(strategy):
-                    output = strategy(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.__call__", labels=work_labels):
+                        output = strategy(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 else:
                     raise TypeError("strategy must be callable or expose build_signal/generate_signal")
         except Exception as exc:
@@ -3134,6 +3237,7 @@ class WalkForwardEngine:
                 elapsed_ns=int(strategy_elapsed * 1_000_000_000.0),
                 activity={"python_strategy_entries": 1},
             )
+        finish_generation(self, work_cursor)
         return validated
 
     def _prepared_data_through(self, data, end: pd.Timestamp, *, strategy_copy: bool):
@@ -5781,6 +5885,12 @@ def _config_hash(config: WalkForwardConfig, *, strategy_rng: bool = False) -> st
     if invalid_intent != "raise" and not strategy_rng:
         # Admission changes provenance, not the RNG of an otherwise valid call.
         payload["invalid_execution_intent_policy"] = invalid_intent
+    financial_undefined = config.metadata.get("financial_undefined_is_policy", "raise")
+    if financial_undefined != "raise" and not strategy_rng:
+        payload["financial_undefined_is_policy"] = financial_undefined
+    financial_oos = config.metadata.get("financial_undefined_oos_policy", "raise")
+    if financial_oos != "raise" and not strategy_rng:
+        payload["financial_undefined_oos_policy"] = financial_oos
     if config.sampler_config is not None or config.sampler_warm_start or config.parameter_constraints or config.result_constraints:
         payload["sampler_policy"] = {
             "config": None if config.sampler_config is None else config.sampler_config.metadata(),

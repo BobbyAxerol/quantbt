@@ -1,0 +1,84 @@
+{
+  "status": "REPRODUCED_REVIEW_CONTINUITY_GAP",
+  "installed_source_sha256": "875d5fefeb96d9be1238b8cbd8e88c440edc5145b7f9422b15d8d1c2ea0ef5f2",
+  "frozen_protocol_sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+  "current_grant_exact_review": "PASS",
+  "expired_grant_before_seal": "REJECTED",
+  "fixture_replacements": 1,
+  "replacement_review_receipt_id": "820ca6d5d9f9f5c81bbf14feca5743948dd62bf9af9b0029d2ab3c79a8fbd3f6",
+  "fixture_terminal_receipt_id": "cdf4f6e510e2335c7e678ddba83950b1c405bae4c7e32a49cdaae1eb7de51832",
+  "replacement_contains_only_review": true,
+  "original_has_spent_claim_and_terminal": true,
+  "replacement_readback": "MISSING_BOOKING",
+  "original_second_look": "REFUSED_BEFORE_OUTCOME_OPENER",
+  "original_claim_and_terminal_hashes": {
+    "ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa"
+  },
+  "fixture_outcome_reads": 0,
+  "fixture_arms": 0,
+  "independent_outcome_reads": 0,
+  "independent_looks": 0,
+  "external_bindings_missing": 10,
+  "schema": "quantbt.ri.phase11.review_continuity_84.v1",
+  "q121": "0027bac",
+  "base_ri": "3b05b87",
+  "authority": "APPROVED_LOCAL_FIXTURE_ONLY",
+  "resource_budget": {
+    "workers": 1,
+    "seconds": 90,
+    "rss_bytes": 268435456,
+    "peak_bytes": 25165824,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120
+  },
+  "metrics": {
+    "install.log": {
+      "wall_seconds": 0.67,
+      "peak_rss_bytes": 34254848
+    },
+    "rehearse.log": {
+      "wall_seconds": 5.45,
+      "peak_rss_bytes": 189644800
+    }
+  },
+  "pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-84.json": "6b3f0f94956fa7ba28c3c283afe93bc81fe0060bc65fd9cee728b0c068a64b0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-015-mark-84/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "4dbb42f21170a54be5e345604d15f9ab007a855621355568def4e3e259a81d96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-015-mark-84/retained-control/producer.json": "f614143669e72026192ef74c097fe608a2fc25fe4a036234de69c27ed08634f3",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_confirmation.py": "cafff9884b78b47b2b05659502237892bdc54f88940f659c4fd1df0754f55e4f",
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/decisions/confirmation.py": "875d5fefeb96d9be1238b8cbd8e88c440edc5145b7f9422b15d8d1c2ea0ef5f2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/admission-plan.patch": "7bb663f59270b26931fd2985ee4cfb4d3fc008d59a63ab5807438da0f9000a4c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/install.py": "28eede5d5b13306364f64d0f00ae86992d61de6e75ab859b91c651ed3b493bb7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/rehearse.py": "e45bf05940413e527e1d900c3f1bb55f5f79249415ac87f1464eacb263ce49ac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/stable-store-ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/stable-store-ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/stable-store-ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/expected-store-ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/detached-original-ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-receipts/detached-original-ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/install.log": "fdc71e204f1a0d9d67ce60c79bc18e6f5df3c496f1b7809e0c255c67ea82924f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/fixture-result.json": "19e25357f8a8618ae1d964f4ad6d27ea7c3181591db15bb4f32576a92d809595",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/input-pins.json": "4e87bb5dce1fdaf857047b9e7c998943d9fc18eb1e5aaf3ed7ee592736ec8996",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/closeout.py": "7c7b8a904b5b870388af23012f3c4118b183df05db4eeed6fd8aea9b13d5d17b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-continuity-84/rehearse.log": "f516b2cb1f0dd832a75fa1be8c3afcb19ea791167f303c365d4d55ae450b46fc"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "host_processes": 189,
+    "pins_reverified": 20,
+    "removed_scratch_bytes": 11161600,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 21417,
+    "free_before": {
+      "bytes": 5981679616,
+      "inodes": 5639654
+    },
+    "free_after": {
+      "bytes": 5992845312,
+      "inodes": 5640542
+    },
+    "observed_free_bytes_change": 11165696
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+  "expected": {
+    "apf_parity": {
+      "indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e",
+      "report_bytes": 2538750,
+      "report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+      "retained_index_bytes": 67108800
+    },
+    "defaults": {
+      "meta_selection": null,
+      "optimization_mode": "none"
+    },
+    "response": {
+      "bytes": 11374,
+      "result_sha256": "88377045760694fdd110ec922a33f4aed54c31af6b3dc1b5c9acaca3f9c4604f"
+    }
+  },
+  "financial_replays": 0,
+  "holdout_looks": 0,
+  "retained_pins": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/admission.json": "a9c667a56a2645ee7daaa26a142411ec902ebd3b432f4e67523ed877434e0b35",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/admission.md": "171e58cb4fb0b0280baffe9699418d4d96396f19ec2b50ff997b28f770e7c719",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/check.py": "a05dc0ed22a775316e267594686bc68aa1329267e757adb2679831ee6e3aea49",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/execute.sh": "3780da6b9d6e88dbcb3fae0e17b9619a9f8216eaeb388ac4fc54b01c652efb4c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/install.py": "8835411c631abe4dbc91b675a6b8632b7d8798e36706e5412599cc5b10a1e82b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/journal.jsonl": "315915061e607c33720be411019016bccd9b043fa94acc8634cbe343422fe260",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/check-rollback.log": "868cb921c0ef8c7e9949c48fc6107646a7e5c6a6ce730142535abf17d99e96ef",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/check-sdist-wheel.log": "4bf686deba7b621d27bff563dbdc557b0684c8af64405b55b1813d64b547bd04",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/check-source.log": "01bcdb3104e9e8eaeaee1c90bd81061a71ae3747787880a297c1b93c66851160",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/check-wheel.log": "ec95522a61cfc8b7c1c9703af1c8e15ca5b3e5b5bd2b9bf6ea06de898a167896",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/install-rollback.log": "471f2e0b308f3c913482341553919d6ec67e166bbcb64abd6198020d15cac21d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/install-sdist-wheel.log": "0b7a9f915d5a68ffd8a7917d726fb2379811b715e1accfb4fdd339fb78e2e369",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/install-wheel.log": "13ef8a9093bec03f5c090cb64a2d4afc4ec47d9b3a4e533601d1d127a0bebb61",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/logs/restore-source.log": "9a0a7a99c8efc514d7e6f9a338a70d5a54f68885a59c629e4c5733ae7150d58c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/parquet.py": "e3a2236b14fd0c52c2221ed86fb68d294b7a70dcd7845c0b2fcbca80e0483164",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/check-rollback.json": "d35d735ac2929df837f942aacdf36be1acb3fcbf7bc5ca9766e4b68e55c6fe30",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/check-sdist-wheel.json": "9d37e2ae71ec280dcef50d1f1d55c68947af5875238ec8a9b6503e9e90baebb2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/check-source.json": "b3d51a9ab8c8b12054711e57444dace1a984449631f977a53ba18157752a35d4",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/check-wheel.json": "4d50081eaefa780e31e3e551cf4f7220ed0e778b82c2952f4a7499b5bbd7c090",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/install-rollback.json": "891c7894ab9f39efb9ed3b80ba5421565f8630b09a33503e1a7ffa6ecb2919dd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/install-sdist-wheel.json": "8318f31105d513f1bc56c53dd374de2408d6d1933e73ca45b7b41a3e8c5592ec",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/install-wheel.json": "9ea145f85ffbf9032a519caf6b6b470dca46d8a6531d149e1f793300c1748f76",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/mount.log": "1a08bcbd1fc603dafaa2fd6f92074da26fd9dc2de3ee65e44f1d0d61b1b5e881",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/retire-rollback.json": "5eebe1ca4a0e4b9feb359ac1c2718950e6df15db37593c302b348ff600ee7409",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/retire-sdist-wheel.json": "63f88c0e5d90adde010bed3f41784b8aec65d20b07890351fc6c2da0a0f84016",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/retire-source.json": "fc0ac14a19e523ddd5a240bb7d1e1168bc4650948265d648dc3a09df6805ccef",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/retained-control/retire-wheel.json": "468c2f8672792a3e1f9720d164cd8c3de9015790aafcf5f0804cd3a8e266d095",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-049-apf-rollback-101/scratch-exit.py": "542800e1ca29b535d6f4d7d6a69c44b1f5fd3ab3a5503c01790649f3f6a615b6"
+  },
+  "roles": {
+    "rollback": {
+      "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+      "cleanup": {
+        "checked_host_processes": 174,
+        "reclaimed_tmpfs_bytes": 10977280,
+        "remaining": [],
+        "removed": [
+          "site-rollback",
+          "fixture-rollback",
+          "numba-cache"
+        ],
+        "role": "rollback",
+        "verified_hashes": 49
+      },
+      "install": {
+        "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+        "installed_record_sha256": "9bd1f53621a188effce18c1abb2602f005ec083a8428f50fc56cb5a4b249caaf",
+        "installer": "uv pip install --offline --no-index --no-deps --link-mode copy",
+        "members": 823,
+        "role": "rollback",
+        "wheel": {
+          "bytes": 2567139,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/direct-3/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8"
+        }
+      },
+      "origins": 384,
+      "probe_sha256": "d35d735ac2929df837f942aacdf36be1acb3fcbf7bc5ca9766e4b68e55c6fe30",
+      "rss_bytes": 247918592
+    },
+    "sdist-wheel": {
+      "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+      "cleanup": {
+        "checked_host_processes": 178,
+        "reclaimed_tmpfs_bytes": 10985472,
+        "remaining": [],
+        "removed": [
+          "site-sdist-wheel",
+          "fixture-sdist-wheel",
+          "numba-cache"
+        ],
+        "role": "sdist-wheel",
+        "verified_hashes": 44
+      },
+      "install": {
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "installed_record_sha256": "0d3eb715fd04ec4453bae0a14fcd182d5d0117394efd68e21ced579894cc6650",
+        "installer": "uv pip install --offline --no-index --no-deps --link-mode copy",
+        "members": 824,
+        "role": "sdist-wheel",
+        "wheel": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        }
+      },
+      "origins": 384,
+      "probe_sha256": "9d37e2ae71ec280dcef50d1f1d55c68947af5875238ec8a9b6503e9e90baebb2",
+      "rss_bytes": 245018624
+    },
+    "source": {
+      "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+      "cleanup": {
+        "checked_host_processes": 178,
+        "reclaimed_tmpfs_bytes": 12296192,
+        "remaining": [],
+        "removed": [
+          "parquet-source",
+          "parquet-objects",
+          "fixture-source",
+          "numba-cache"
+        ],
+        "role": "source",
+        "verified_hashes": 34
+      },
+      "origins": 384,
+      "probe_sha256": "b3d51a9ab8c8b12054711e57444dace1a984449631f977a53ba18157752a35d4",
+      "rss_bytes": 244703232
+    },
+    "wheel": {
+      "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+      "cleanup": {
+        "checked_host_processes": 178,
+        "reclaimed_tmpfs_bytes": 10985472,
+        "remaining": [],
+        "removed": [
+          "site-wheel",
+          "fixture-wheel",
+          "numba-cache"
+        ],
+        "role": "wheel",
+        "verified_hashes": 39
+      },
+      "install": {
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "installed_record_sha256": "32efd7432a14582ed29ab96b4c6ee09d58e794ac5a38fdb59dcfadcde8403bb2",
+        "installer": "uv pip install --offline --no-index --no-deps --link-mode copy",
+        "members": 824,
+        "role": "wheel",
+        "wheel": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        }
+      },
+      "origins": 384,
+      "probe_sha256": "4d50081eaefa780e31e3e551cf4f7220ed0e778b82c2952f4a7499b5bbd7c090",
+      "rss_bytes": 245772288
+    }
+  },
+  "schema": "ri-read-side-rollback-v1",
+  "scratch_empty": true,
+  "scratch_unmounted": true,
+  "status": "SCOPED_PASS"
+}

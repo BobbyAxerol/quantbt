@@ -1,0 +1,1068 @@
+{
+  "artifact": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "e6f1fd1a530ea4ef3d248ab38689f4e5047daeb41f3783d6f24fda8224406689"
+    },
+    "schema": "quantbt.q12109.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "wheel": ".maturin/q121-09/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "d2db3e195c7932e22160524b20e3e872965dcb8eed02db377ee3a0405472d2ec"
+  },
+  "axes": {
+    "CONTRACT_CONFORMANCE": "LOCAL_SCOPED_PASS_ON_EXACT_PRIVATE_SOURCE_NATIVE_PAIR",
+    "EMPIRICAL_MODEL_CALIBRATION": "NOT_CERTIFIED_NO_ELIGIBLE_EXECUTION_OR_QUEUE_COHORT",
+    "OBSERVED_DATA_INTEGRATION": "PASS_BINANCE_SPOT_ETHUSDT_ONE_BOUNDED_PUBLIC_TAKER_SLICE"
+  },
+  "cleanup": {
+    "receipt": {
+      "path": ".maturin/q121-09/attempt-001/cleanup.json",
+      "sha256": "15333c3e37559c5730d84c5e0e038347fa226a531fa8a97bf9674dd630f1b28f"
+    },
+    "result": {
+      "after_available_bytes": 15831506944,
+      "after_free_inodes": 6222851,
+      "before_available_bytes": 14743461888,
+      "busy_owners": [],
+      "captured_utc": "2026-11-06T10:04:18.688572+00:00",
+      "delegates_closed": [
+        "01a1afcb-d861-7de0-915d-4a4c8d07b561",
+        "01a1b009-de3b-75b2-a106-bbac696a98e1",
+        "01a1b009-deb4-7ee1-9201-814ec61677cb",
+        "01a1b009-df39-7dc3-abe5-0c1bf5cd9c93"
+      ],
+      "earlier_delegate_registry_status": null,
+      "executed": true,
+      "host_pid1": "systemd",
+      "host_pids_checked": 149,
+      "observed_free_bytes_delta": 1088045056,
+      "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+      "protected_files": 1101,
+      "protected_mismatches": [],
+      "removed_paths": [
+        ".maturin/q121-09/attempt-001/scratch/cargo",
+        ".maturin/q121-09/attempt-001/scratch/pytest",
+        ".maturin/q121-09/attempt-001/scratch/numba",
+        ".maturin/q121-09/attempt-001/scratch/native-import",
+        ".maturin/q121-09/attempt-001/scratch/native-import-v2",
+        ".maturin/q121-09/attempt-001/scratch/observed-raw"
+      ],
+      "schema": "quantbt.q12109.cleanup.v1",
+      "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "retained_bytes": 9201628
+  },
+  "correctness_fixes": [
+    "same-journal sequential basis/effects",
+    "FOK multi-level all-or-nothing",
+    "stale amended queue",
+    "no later taker conversion of resting limits",
+    "phase-correct qualified prints",
+    "no late own/external credit",
+    "pre-close bar eligibility",
+    "partial reset unknown queue support",
+    "precommit N+1 generation/operation headroom"
+  ],
+  "cost": {
+    "receipt": {
+      "path": ".maturin/q121-09/attempt-001/public-cost-v2.json",
+      "sha256": "aebc537467a423dfd1f22b543e8fa2e8d20745d9aedf99388f441fe6a6df4a0f"
+    },
+    "result": {
+      "native_origin": "/root/bobby/pool_alpha/quantbt/.maturin/q121-09/attempt-001/scratch/native-import-v2/_quantbt_native/__init__.py",
+      "performance_claim": "DESCRIPTIVE_LOCAL_COST_NOT_UNIVERSAL_SPEEDUP_OR_REGRESSION_FREE_CERTIFICATE",
+      "process_peak_rss_bytes": 214024192,
+      "protocol": {
+        "all_retention": [
+          "score",
+          "compact",
+          "audit"
+        ],
+        "cases": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            8,
+            10
+          ]
+        ],
+        "numeric_threads": 1,
+        "repeats": 9,
+        "warmups": 1
+      },
+      "reuse": "Immutable Python request only. Native lowering still packs per run; no public financial reset/prepared-tape speed claim",
+      "rows": [
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.875358,
+            0.619859,
+            0.596071,
+            0.586811,
+            0.581941,
+            0.554584,
+            0.582043,
+            0.558419,
+            0.533266
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.582043,
+          "p95_ms": 0.875358,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "score",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.293699,
+            0.398456,
+            0.444662,
+            0.573539,
+            0.424083,
+            0.318384,
+            0.387842,
+            0.347631,
+            0.503121
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.398456,
+          "p95_ms": 0.573539,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "score",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.637694,
+            0.628865,
+            0.661464,
+            0.613724,
+            0.686693,
+            0.458487,
+            0.418914,
+            0.608079,
+            0.624619
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.624619,
+          "p95_ms": 0.686693,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "compact",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.43286,
+            0.494582,
+            0.651165,
+            0.348248,
+            0.275607,
+            0.304427,
+            0.403158,
+            0.427621,
+            0.304971
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.403158,
+          "p95_ms": 0.651165,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "compact",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.468051,
+            0.706719,
+            0.548292,
+            0.540877,
+            0.616881,
+            0.636244,
+            0.782018,
+            0.630478,
+            0.472514
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.616881,
+          "p95_ms": 0.782018,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "audit",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            0.285556,
+            0.275803,
+            0.413418,
+            0.393809,
+            0.289421,
+            0.319237,
+            0.28691,
+            0.276045,
+            0.281921
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 1,
+            "gaps": 0,
+            "levels_visited": 4,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 0.28691,
+          "p95_ms": 0.413418,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "audit",
+          "source_events": 1
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            46.295888,
+            41.104379,
+            40.200159,
+            41.868128,
+            42.783078,
+            43.671559,
+            41.986745,
+            42.955249,
+            42.089324
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 42.089324,
+          "p95_ms": 46.295888,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "score",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            43.482526,
+            38.132946,
+            38.061552,
+            41.588114,
+            42.926216,
+            44.210174,
+            38.548281,
+            44.141399,
+            39.405707
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 41.588114,
+          "p95_ms": 44.210174,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "score",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            41.468072,
+            42.279844,
+            44.449232,
+            42.496884,
+            41.887725,
+            49.134414,
+            42.63788,
+            52.227608,
+            43.650733
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 42.63788,
+          "p95_ms": 52.227608,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "compact",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            44.772575,
+            50.475387,
+            44.87925,
+            45.528594,
+            48.210405,
+            47.519634,
+            52.082528,
+            51.176688,
+            56.043296
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 48.210405,
+          "p95_ms": 56.043296,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "compact",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            53.218585,
+            49.178126,
+            48.160911,
+            75.095593,
+            67.859378,
+            67.524094,
+            59.408341,
+            54.978008,
+            64.182133
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 59.408341,
+          "p95_ms": 75.095593,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "audit",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 1,
+          "actual_nav": 20000.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 20000,
+          "filled_lots": 2,
+          "levels_per_side_cap": 1,
+          "milliseconds": [
+            63.702476,
+            62.58802,
+            60.07861,
+            50.983706,
+            50.173378,
+            53.204507,
+            45.206132,
+            51.357573,
+            49.549393
+          ],
+          "native_work_counters": {
+            "consumptions": 1,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 766,
+            "lots_consumed": 2,
+            "resets": 0
+          },
+          "orders": 1,
+          "p50_ms": 51.357573,
+          "p95_ms": 63.702476,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "audit",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            64.267048,
+            62.560753,
+            85.965413,
+            101.425589,
+            79.641145,
+            94.645073,
+            93.127429,
+            112.180308,
+            91.287056
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 91.287056,
+          "p95_ms": 112.180308,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "score",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            75.859699,
+            72.086998,
+            68.753393,
+            74.742465,
+            72.583551,
+            68.356666,
+            72.031482,
+            76.620593,
+            73.69779
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 72.583551,
+          "p95_ms": 76.620593,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "score",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            80.083492,
+            81.74802,
+            68.328041,
+            66.827907,
+            68.006621,
+            80.762799,
+            71.284279,
+            69.692093,
+            69.017983
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 69.692093,
+          "p95_ms": 81.74802,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "compact",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": false,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            70.142118,
+            77.257085,
+            64.019857,
+            66.841232,
+            72.503669,
+            69.466008,
+            78.444591,
+            72.824887,
+            67.8175
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 70.142118,
+          "p95_ms": 78.444591,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "compact",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            73.424387,
+            69.584468,
+            63.727657,
+            82.760786,
+            76.189771,
+            82.012105,
+            69.247128,
+            67.352095,
+            68.479623
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 69.584468,
+          "p95_ms": 82.760786,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "fresh_cold_request",
+          "retention": "audit",
+          "source_events": 128
+        },
+        {
+          "actual_fills": 8,
+          "actual_nav": 19944.0,
+          "audit_rows_materialized": true,
+          "expected_nav": 19944,
+          "filled_lots": 16,
+          "levels_per_side_cap": 10,
+          "milliseconds": [
+            85.144238,
+            90.84597,
+            100.894611,
+            73.999012,
+            68.308195,
+            70.651366,
+            63.009818,
+            62.446358,
+            64.043191
+          ],
+          "native_work_counters": {
+            "consumptions": 8,
+            "events": 128,
+            "gaps": 0,
+            "levels_visited": 4213,
+            "lots_consumed": 16,
+            "resets": 0
+          },
+          "orders": 8,
+          "p50_ms": 70.651366,
+          "p95_ms": 100.894611,
+          "p95_policy": "nearest-rank ceil(.95*9), max of nine; small-sample descriptive only",
+          "preparation": "reused_immutable_python_request",
+          "retention": "audit",
+          "source_events": 128
+        }
+      ],
+      "schema": "quantbt.q12109.public_cost.v1",
+      "scope": "FULL_PUBLIC_ENDPOINT_CONSTRUCTION_SIMULATE_FFI_FINANCE_AND_COLD_RESULT; no optimizer or network",
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "observed_size_scenarios": 5,
+    "observed_source_events": 131,
+    "python_passed": 1119,
+    "python_skipped": 0,
+    "rust_ignored": 0,
+    "rust_passed": 329
+  },
+  "failures_retained": [
+    ".maturin/q121-09/attempt-001/resting-amend-red-001/receipt.json",
+    ".maturin/q121-09/attempt-001/rust-unit-002/receipt.json",
+    ".maturin/q121-09/attempt-001/rust-compile-001/receipt.json",
+    ".maturin/q121-09/attempt-001/rust-unit-003/receipt.json",
+    ".maturin/q121-09/attempt-001/final-public-regression-001/receipt.json",
+    ".maturin/q121-09/attempt-001/public-depth-001/receipt.json",
+    ".maturin/q121-09/attempt-001/native-ffi-check-001/receipt.json",
+    ".maturin/q121-09/attempt-001/boundary-review-red-001/receipt.json"
+  ],
+  "gates": {
+    "architecture": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/architecture-final-001/receipt.json",
+        "sha256": "36a33cca971c5f9e32f7f4382c67aa9c310e3e5af82d8076e1ea63e56110843d"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 19156992,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "tools/check_module_architecture.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "observed_scratch_peak_bytes": 1087217664,
+        "observed_tree_peak_rss_bytes": 16134144,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "89b48e9a710db3fde5af093c1c57513629d4998b46abb05f338bc328bd9036d3",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 0.47019790997728705
+      }
+    },
+    "cost": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/public-cost-002/receipt.json",
+        "sha256": "a359551caeaeec2947b08a3db8a7d7e10f8a138bdc91b4ab9ca1e770913e45a2"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 220413952,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "-m",
+          "tools.q121_runtime.liquidity_measure",
+          "--revision",
+          "2"
+        ],
+        "exit_code": 0,
+        "log_sha256": "fd6e5de8a45508628b3548531f0f4efdbf6ef15a18f902386ade10cc2451763c",
+        "observed_scratch_peak_bytes": 1087217664,
+        "observed_tree_peak_rss_bytes": 214024192,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "11963949f34693719847c3448a0552a7ca1dc5b1b2d60148cfac7041d9892d1c",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 9.91468583396636
+      }
+    },
+    "docs": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/doc-links-final-001/receipt.json",
+        "sha256": "4bcd72058222cd0df796105b8cd9848bded22ba4e0e23e29cd02286134f92c6f"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 30425088,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "tools/check_docs_links.py",
+          "--check-anchors",
+          "--file",
+          "upgrade/implement.md",
+          "--file",
+          "docs/upgrades/q121-09/phase-report.md",
+          "--file",
+          "docs/upgrades/q121-09/usage.md",
+          "--file",
+          "docs/upgrades/q121-09/view-data-spec.md",
+          "--file",
+          "docs/upgrades/q121-09/liquidity_replenishment_contract.md",
+          "--file",
+          "docs/upgrades/q121-09/queue_latency_limits.md",
+          "--file",
+          "docs/maintenance/Q121_09_CLEANUP.md"
+        ],
+        "exit_code": 0,
+        "log_sha256": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "observed_scratch_peak_bytes": 0,
+        "observed_tree_peak_rss_bytes": 24567808,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "692824c65c29621b256e2deff0e87e6cad7edab2d1c0c4dd16fcc73fee562a9e",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 1.102637975011021
+      }
+    },
+    "native": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/native-wheel-002/receipt.json",
+        "sha256": "e7d89466729608d72772cf249a057747f25fe46ea02806c769bacb9d22714875"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 899641344,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/maturin",
+          "build",
+          "--manifest-path",
+          "rust/native_event/Cargo.toml",
+          "--release",
+          "--locked",
+          "--offline",
+          "--interpreter",
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "--out",
+          ".maturin/q121-09/attempt-001/native-wheel-v2"
+        ],
+        "exit_code": 0,
+        "log_sha256": "6957ef80bee45b5679551a84b01077827e8a8569bd1699391ded62c83572fcea",
+        "observed_scratch_peak_bytes": 1085075456,
+        "observed_tree_peak_rss_bytes": 944074752,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "0da9a012e2ad6b9fe8dac8c0109f0d457f0c12c3e120293d1a493161ff83d6e1",
+        "source_scope": "RUST_ONLY",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 169.5673157030251
+      }
+    },
+    "observed": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/observed-finance-002/receipt.json",
+        "sha256": "8e8568d3ea2f6915393eb064d236a010b925c2b09632682a57db691a7928a355"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 211529728,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "-m",
+          "tools.q121_runtime.liquidity_observed_proof",
+          "--revision",
+          "2"
+        ],
+        "exit_code": 0,
+        "log_sha256": "634768ab03d2ff6b249f493c416604cf6fab614aea4a3c1c354775eb161dc1a9",
+        "observed_scratch_peak_bytes": 1076318208,
+        "observed_tree_peak_rss_bytes": 211529728,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "350df6b93510aa75a88de303973c3650ed1897d2616a0adaf6199d5bfd1f773f",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 2.5141785470186733
+      }
+    },
+    "observed_boundaries": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/observed-boundaries-002/receipt.json",
+        "sha256": "b714dd5e60b7cf4785c700941dc9d717290b728f8d94bd12e7e8047e64828a3a"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 211369984,
+        "command": [
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "-m",
+          "tools.q121_runtime.liquidity_observed_proof",
+          "--depth-boundaries",
+          "--revision",
+          "2"
+        ],
+        "exit_code": 0,
+        "log_sha256": "4c17270e73d32858fda9e4debe6ff275f045c02e5f94173275bbfb8f546509df",
+        "observed_scratch_peak_bytes": 1076318208,
+        "observed_tree_peak_rss_bytes": 211369984,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "350df6b93510aa75a88de303973c3650ed1897d2616a0adaf6199d5bfd1f773f",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 2.553186579956673
+      }
+    },
+    "public": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/final-public-regression-003/receipt.json",
+        "sha256": "5b8481d9c004f4309d4412fa1f9d3051d3d9556189be8fbf87eb16958181f0d7"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 320569344,
+        "command": [
+          "env",
+          "Q12108_LEGACY_BACKENDS=python,rust",
+          "/root/bobby/pool_alpha/.venv/bin/python",
+          "-m",
+          "tools.q121_runtime.pytest_runner",
+          "-q",
+          "tests/liquidity_q12109",
+          "tests/orders_q12108",
+          "tests/accounting_q12104",
+          "tests/carry_q12105",
+          "tests/products_q12106",
+          "tests/risk_q12107",
+          "tests/test_phase62_reactive_numeric_coruntime.py",
+          "tests/test_phase63_sparse_block_reactive.py",
+          "tests/native_event/test_rust_r1_single_symbol.py",
+          "tests/test_phase69_rust_intrabar_authority.py",
+          "tests/contracts/test_q121_runtime_owner.py",
+          "tests/contracts/test_q121_order_cost_reporting.py",
+          "--junitxml=.maturin/q121-09/attempt-001/final-public-regression-003/junit.xml"
+        ],
+        "exit_code": 0,
+        "log_sha256": "2733654d0c22358715e815558d79f223512850e66f54f82821c841ef8d7b43b1",
+        "observed_scratch_peak_bytes": 1087217664,
+        "observed_tree_peak_rss_bytes": 339066880,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "11963949f34693719847c3448a0552a7ca1dc5b1b2d60148cfac7041d9892d1c",
+        "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 18.06647683796473
+      }
+    },
+    "rust": {
+      "receipt": {
+        "path": ".maturin/q121-09/attempt-001/rust-final-006/receipt.json",
+        "sha256": "10a7fdef906c6d5aee0505e6211c3332f1d47070e0371cae8e47335ffe9a51d2"
+      },
+      "result": {
+        "child_high_water_rss_bytes": 879329280,
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "rust/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "--test",
+          "q121_order_identity",
+          "--test",
+          "q121_order_rules",
+          "--test",
+          "q121_order_execution",
+          "--test",
+          "q121_order_projection",
+          "--test",
+          "q121_order_recorded"
+        ],
+        "exit_code": 0,
+        "log_sha256": "7ee2d3bba9279443ef9766579a67ff22b29732b0d3452f19bc51162078b8aa15",
+        "observed_scratch_peak_bytes": 1087201280,
+        "observed_tree_peak_rss_bytes": 908095488,
+        "publication": "NOT_AUTHORIZED",
+        "rust_test_threads": "1",
+        "schema": "quantbt.q12109.command.v1",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "source_pins_sha256": "0da9a012e2ad6b9fe8dac8c0109f0d457f0c12c3e120293d1a493161ff83d6e1",
+        "source_scope": "RUST_ONLY",
+        "source_unchanged": true,
+        "status": "PASS",
+        "stop_reason": null,
+        "wall_seconds": 32.809850525984075
+      }
+    }
+  },
+  "limitations": [
+    "modeled FIFO not venue priority",
+    "displayed bounded depth only",
+    "no empirical live queue/impact/latency calibration",
+    "additional impact off",
+    "fixed financial packet at most64operations",
+    "preview/reconstruction clones remain a performance optimization opportunity",
+    "immutable Python-request reuse still lowers per run; no new native reset/prepared-cache claim",
+    "no downstream10/11/12/15/16 certification"
+  ],
+  "observed": {
+    "depth_boundaries": {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+      "sha256": "0541be11cf056a0a2228f1da8cb25c722899907cb4a582a7f0bb0649443a5723"
+    },
+    "normalized_exact_execution_facts_retained": true,
+    "ordinary": {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json",
+      "sha256": "8f09576782e5110980a3dbc80ed991992e0338a1202919482b43d91a744fc487"
+    },
+    "qualification": {
+      "path": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+      "sha256": "e5e82c56c85292d66b0e47fdcebce29a1ee4b19ae66594a7bc3286df5a1979f7"
+    },
+    "raw_deleted_by_owner_request": true,
+    "same_slice_not_independent_market_experiments": true
+  },
+  "publication": "NOT_AUTHORIZED",
+  "remote_installed_release": "NOT_RUN_NOT_AUTHORIZED",
+  "reviewed_code_commit": "90a58b5b48b503b3b454c7824f4827ac32e184ae",
+  "schema": "quantbt.q12109.phase_closeout.v1",
+  "scope": "Approved sequential07->08->09 only; current public source plus exact unpacked local CPython3.12 native candidate",
+  "status": "PHASE_REVIEW_READY_LOCAL_SCOPED_PASS",
+  "versions": {
+    "candidate_only": true,
+    "core": "1.2.0",
+    "future_approved_pair": "1.2.1/0.4.4; not activated/published",
+    "native": "0.4.3"
+  }
+}

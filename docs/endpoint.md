@@ -1,5 +1,18 @@
 # QuantBT Endpoint Contract
 
+For the unreleased 1.2.1 candidate, read the
+[conditional execution guide](conditional_execution.md) before choosing an
+OHLCV route. Target/portfolio routes execute at close and have no conditional
+order matcher. Unsupported order inputs and ignored execution clocks now reject
+before dispatch. V4 orders an explicit OHLC/OLHC model; default static DCA safety
+orders can still reopen inventory after TP without replacement protection. The
+opt-in Python V4 `cancel_pending_on_exit_v1` cycle retires pending orders at an
+exit-to-flat; its declared-reference/quantity and backend requirements are in the
+[execution guide](conditional_execution.md). The
+[portfolio upgrade contract](portfolio_execution_upgrade.md) distinguishes
+target allocation, conditional matching and multi-alpha inventory. Legacy
+whole-bar matching remains explicitly unsafe for entry/TP chronology.
+
 `QuantBTEndpoint` is the public integration layer for notebooks, alpha services,
 and research jobs. Other services should import this class instead of choosing
 internal engines directly.
@@ -90,7 +103,7 @@ bt.metrics      # alias for bt.full_report()
 | `QuantBTEndpoint.intrabar_bracket_rust()` | `intrabar_bracket_rust` | `rust_intrabar` | explicit Rust | bounded single-symbol OHLC intrabar contract with typed whole-tape execution |
 | `QuantBTEndpoint.fill_replay()` | `fill_replay` | `native_intrabar` | Numba V1 default; explicit Rust V2 | explicit-fill accounting replay; V2 adds multi-symbol funding, margin, liquidation, and canonical audit trace |
 | `QuantBTEndpoint.dca_ladder()` | `dca_ladder` | `legacy` | Python | structural DCA/grid levels with high/low limit-touch simulation |
-| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | explicit `OrderIntent` market/limit/stop simulation |
+| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | V1 `OrderIntent` market-at-close/limit; unsupported stops reject; V4 uses lifecycle commands |
 | `QuantBTEndpoint.event_driven()` | strategy or orders | `auto` | Python by auto; static command tapes remain explicit Rust only | stable facade for reactive strategies or explicit lifecycle commands |
 | `QuantBTEndpoint.basket()` | `basket` | `native_event` | Python package | pair/basket entry with frozen hedge-ratio units |
 | `QuantBTEndpoint.arbitrage()` | `arbitrage` | `native_event` | Python package | package-style arbitrage specs and validation |
@@ -139,7 +152,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",
     profile="research",
     backend="auto",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,       # canonical one-way fee
@@ -154,6 +167,12 @@ result = bt.simulate(
 )
 bt.show_metrics()
 ```
+
+This example uses the V2 next-bar-close clock. For chronological next-open
+execution on a supported route, pass `ChronologicalOHLCV1` explicitly to
+`event_driven_chronological(..., chronology=...)`. The typed request requires
+verified `opening_ns` and an explicit OHLC or OLHC path.
+See [OHLCV execution](ohlcv_execution.md).
 
 ### Profiles
 
@@ -296,7 +315,7 @@ instruments = QuantBTEndpoint.prepare_instruments(
 plan = QuantBTEndpoint.prepare_execution_plan(
     market=market,
     instruments=instruments,
-    timing_contract="event_lifecycle_v3_next_open",
+    timing_contract="event_lifecycle_v2_next_bar_close",
 )
 
 bt = QuantBTEndpoint.event_driven(input_mode="orders", backend="auto")
@@ -327,19 +346,37 @@ the full policy and rounding rules.
 
 ### Event clock contracts
 
-The compatibility default remains `event_lifecycle_v2_next_bar_close`: a
-command effective on bar `t` executes a market order at `close[t]`. New causal
-close-to-next-open research should request
-`execution_contract="event_lifecycle_v3_next_open"`; this fills market orders
-at the real `open[t]`, applies explicit limit/stop gap rules, and rejects data
-without an `open` column. Both Python and Rust routes consume the same generated
-contract fingerprint.
+The compatibility default is `event_lifecycle_v2_next_bar_close`. A market
+order effective on bar `t` executes at `close[t]`. Execution and planning
+requests for `event_lifecycle_v3_next_open`, its aliases `event_v3` and
+`lifecycle_v3`, or numeric code `3` raise `EVENT_V3_RETIRED`. Historical
+readers preserve the recorded contract identity and clock.
+
+For supported chronological next-open execution, use
+`event_lifecycle_v4_chronological` with a `ChronologicalOHLCV1` request.
+Supply verified `opening_ns` aligned one-to-one with close-labeled bars and a
+declared joint `OHLC` or `OLHC` path. QuantBT selects V4 only when requested.
 
 For explicit tapes, a command timestamp denotes its effective execution bar.
 Bar zero is the immutable initial snapshot and is reported as outside tape;
 the final explicit bar remains executable. For reactive strategies, commands
 emitted after observing close `t` are retimed to the next bar, while finalize
 commands after the last bar are retained only as outside-tape audit intent.
+
+### Optional BAR1M execution for higher-timeframe signals
+
+Use `event_driven(input_mode="strategy", backend="rust", profile="audit",
+accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` in
+`simulate(market_inputs=...)` when limit orders, amendments or supported
+protective exits are sensitive to prices between parent closes. Supply an
+audited financial request, qualified parent data and a separate trade-minute
+source. The actor can read the parent close at its receipt clock. The chosen
+BAR1M profile governs matching clocks, shared participation and the time at
+which the actor can see the fill. Use `Bar1MCloseStreamV1` to continue a
+registered plan and restore its checkpoint.
+
+See [when to use BAR1M and which profiles to select](ohlcv_execution.md#when-to-use-bar1m)
+and [the public request example](ohlcv_execution.md#modeled-bar1m-cash-spot-close).
 
 ### Static command-tape Rust ABI
 
@@ -355,7 +392,7 @@ bt = QuantBTEndpoint.event_driven(
     profile="audit",
     backend="rust",
     native_static_abi="0.5",  # default
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -363,9 +400,10 @@ result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
 
 `native_static_abi="0.4_compat"` is retained solely as an explicit rollback
 or comparison route. It is never selected automatically. For a prepared
-low-retention score path, call `NativeEventBackend.run_compiled_tape_score(...)`;
-with V3 it requires explicit `opens`, while V2's declared close clock can use
-the close array. Inspect `result.metadata["native_static_abi_resolved"]` and
+low-retention score path, call `NativeEventBackend.run_compiled_tape_score(...)`.
+V2's declared close clock can use the close array. The supported V4 scalar
+route separately requires its typed chronology, explicit opens and a correctly
+bound prepared tape. Inspect `result.metadata["native_static_abi_resolved"]` and
 `result.metadata["native_result_v2"]` rather than inferring the route from a
 successful `_quantbt_native` import.
 
@@ -1643,7 +1681,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     initial_capital=20_000,
     leverage=4,
     fee_rate=0.0004,
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
 )
 result = bt.simulate(data=df, strategy=NumericGridR1(), symbols=["BTCUSDT"])
 ```
@@ -1810,7 +1848,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     reactive_runtime="numeric_sparse_wake_v1",
     reactive_kernel_mode="single_pass",
     audit_sink="memory",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
 )
 result = bt.simulate(data=df, strategy=CertifiedSparseStrategy(), symbols=["BTCUSDT"])
 ```
@@ -1889,7 +1927,7 @@ did not show a stable Rust advantage:
 
 | Workload | Automatic Rust condition |
 |---|---|
-| Static V2/V3 command tape | Python auto; explicit Rust remains available (`public_score_performance_not_stable_enough_for_auto`) |
+| Static V2 command tape | Python auto; explicit Rust remains available (`public_score_performance_not_stable_enough_for_auto`) |
 | Native Strategy IR v1, one symbol, `score`, >= 2,000 bars | Rust auto with exact wheel/capability/contract; Python otherwise |
 | Native Strategy IR v1 `minimal` / `standard` / `audit`, or < 2,000 bars | Python auto with a structured profile/threshold reason; explicit Rust remains available |
 | Default Python callback/reactive strategy, generic portfolio, generic package/arbitrage | Python compatibility route |
@@ -2360,7 +2398,11 @@ result.metadata["package_pnl_report"]
 result.metadata["beta_drift_report"]
 ```
 
-Supported executable specs:
+Legacy package support:
+
+All executable rows require `ContractType.LINEAR` legs and
+`carry_model.borrow_rate == 0`, `carry_model.cash_yield == 0`. Nautilus package
+validation is controlled backtest validation, not live venue execution.
 
 | Spec | Native event | Native vectorized | Nautilus | Notes |
 |---|---:|---:|---:|---|
@@ -2368,16 +2410,24 @@ Supported executable specs:
 | `StatArbPairSpec` | yes | yes | package validation | frozen or rebalance-threshold hedge-ratio pair; dynamic `hedge_ratios` supported |
 | `CalendarSpreadSpec` | yes | yes | no | package-style futures spread |
 | `FundingArbitrageSpec` | yes | yes | no | funding-enabled leg required |
-| `SpotPerpCashCarrySpec` | yes | yes | no | spot plus funding-enabled derivative |
+| `SpotPerpCashCarrySpec` | no | no | no | `schema_only`; real spot plus funding-enabled derivative; no generic legacy execution |
 | `IndexBasketArbSpec` | yes | yes | no | requires `target_gross_notional` sizing |
 
-Schema-only specs that must not be routed through generic package execution yet:
+Every valid `SpotPerpCashCarrySpec` requires a real spot leg, so legacy package
+validation rejects it with `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`. Real spot
+execution requires a separate, explicit `FamilyExecutionSpec` with
+`accounting_backend="native_currency_v1"` and `backend="rust"` through the
+[existing native-currency family route](upgrades/q121-12/actual_route_examples/README.md#existing-facades-one-financial-owner)
+(local source candidate). There is no automatic legacy-spec translation;
+do not relabel spot as `ContractType.LINEAR` or use a linear PnL proxy.
 
-| Spec | Why it is not executable yet |
+Other specs excluded from generic legacy package execution:
+
+| Spec | Required execution scope |
 |---|---|
 | `CrossExchangeArbSpec` | needs venue/account split, transfer state, borrow constraints, and venue-specific margin |
 | `TriangularArbSpec` | needs sequenced path execution, latency, partial-fill propagation, and path PnL |
-| `OptionsVolArbSpec` | needs option instruments, Greeks, IV surface, expiry, assignment, and hedge behavior |
+| `OptionsVolArbSpec` | `specialized_route`: use the [Options Endpoint](#options-endpoint) with `OptionPackageIntent`, not generic package execution |
 
 You can inspect the live matrix from Python:
 
@@ -2419,9 +2469,11 @@ Stat-arb reporting:
 
 Current hard guards:
 
-- inverse and quanto contract sizing raises `NotImplementedError` until proper
-  contract-value formulas are implemented;
-- `BasisArbitrageSpec` remains linear-only;
+- legacy linear account validation rejects spot legs and nonzero
+  `carry_model.borrow_rate` or `carry_model.cash_yield` with `ContractError`
+  code `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`;
+- schema or sizing validation can reject earlier: inverse/quanto contract
+  sizing remains unsupported and invalid model values are not accepted;
 - missing, NaN, infinite, or non-positive close data raises `ValueError`.
 
 Basis example:
@@ -2917,6 +2969,18 @@ routes: `intrabar`, `event_driven`, `order_commands`, `delivery_arbitrage`.
 Pass `execution_endpoint=financial_endpoint` to the existing constructor;
 the strategy returns `WfoExecutionWindow`, not an effective signal proxy.
 Read [stable calls and fold-account semantics](meta_selection/EXECUTION_WFO.md).
+The local Q121 candidate also accepts explicitly versioned multi-TP windows
+on the Rust chronological intrabar route; see
+[policy, plan schema and runnable example](meta_selection/EXECUTION_WFO.md#opt-in-multi-tp-windows).
+This does not enable multi-TP on Python/Numba or certify mature meta models
+for the new execution policy.
+Optional [venue translation profiles](venue_execution_profiles.md) validate
+versioned Binance/OKX payloads and can lower representable commands to the
+original modeled event endpoint with explicit config/consent. This is not
+venue-equivalent matching or attached-protection execution qualification.
+Modeled lowering requires the exact `execution_index` as well as the unchanged
+endpoint config: its close-label timestamp resolves to an actual opening, and
+a decision after that opening is rejected rather than backdated.
 Meta admission for these execution routes remains Mode 4/per-fold-causal, with synthetic software evidence
 separate from economic promotion. Delivery uses explicit pre-expiry flatten/roll,
 not cash settlement. Existing standalone endpoints/defaults are unchanged.
@@ -4334,11 +4398,12 @@ adapter/engine fidelity item.
 - Build a spec such as `BasisArbitrageSpec` or `StatArbPairSpec`, then pass it
   to `QuantBTEndpoint.arbitrage(arb_type="...", spec=spec, ...)`.
 
-`inverse/quanto contract sizing is not implemented`
+`ARBITRAGE_NATIVE_CURRENCY_REQUIRED`
 
-- Generic arbitrage execution currently supports spot and linear contracts.
-  Inverse/quanto legs are guarded until exchange-specific sizing formulas are
-  implemented.
+- Generic legacy arbitrage execution requires linear legs and zero borrow/yield.
+  Use the explicit native-currency family request described under
+  [Arbitrage](#arbitrage) for real spot; legacy specs are not translated and
+  spot must not be marked as linear.
 
 `is schema-validated but requires a specialized arbitrage engine`
 

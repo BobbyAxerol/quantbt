@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12107.risk_profiles.v1",
+  "rows": [
+    {"method": "gross", "status": "SOFTWARE_QUALIFIED_DECLARED_PROXY", "netting": "one risk unit per physical account", "collateral": ["marginal native tiers", "whole-balance native tiers"], "limits": "not option venue margin; zero mark/gross is not proof of zero finite-shock risk"},
+    {"method": "scenario", "status": "SOFTWARE_QUALIFIED_SUPPLIED_JOINT_FRAMES", "loss": "max(0, NAV loss, eligible collateral loss) per permitted physical account", "limits": "model scenarios, not observed independent-leg extrema or empirical venue liquidation"},
+    {"method": "venue_exact", "status": "UNAVAILABLE_NO_QUALIFIED_VENUE_RULE_EVIDENCE", "fallback": "NONE"},
+    {"method": "isolated_or_same_instrument_hedge_inventory", "status": "UNSUPPORTED_IN_THIS_SCHEMA", "fallback": "NONE"}
+  ],
+  "profile_versions": "ID/revision/effective/available/max-age retained; stale/future/missing inputs explicit",
+  "currency_policy": "risk numeraire independent display; liabilities weight1; no cross-account cash pooling",
+  "proof": ".maturin/q121-07/attempt-001/native-final-v3.xml"
+}

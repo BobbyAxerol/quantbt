@@ -1,0 +1,406 @@
+//! Reserve native debits under the declared fill-price/per-fill-fee bound.
+//! Financial preview, not an order-side currency conversion, determines debits.
+use super::financial::{PreparedOrderFinancialV1, required_spending};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::execution_v1::*,
+};
+
+mod linear;
+
+#[derive(Clone, Copy)]
+enum ReservationProjectionV1<'a> {
+    Ordinary,
+    CorrectionGroup(Option<&'a [FinancialOperationV1]>),
+    SpotReductionCorrection,
+}
+
+impl CarrySessionV1 {
+    /// Conservative per-fill fee/rounding bound: every tradable exact lattice
+    /// block can be a separate fill. Rebates cannot fund an acceptance reserve.
+    pub(super) fn order_required_resources(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_after(order, event, &[])
+    }
+
+    pub(super) fn order_required_resources_after(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        prefix: &[FinancialOperationV1],
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            prefix,
+            ReservationProjectionV1::Ordinary,
+        )
+    }
+
+    pub(super) fn order_required_resources_after_group(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        corrections: &[FinancialOperationV1],
+        batch_adjustments: Option<&[FinancialOperationV1]>,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            corrections,
+            ReservationProjectionV1::CorrectionGroup(batch_adjustments),
+        )
+    }
+
+    pub(super) fn order_required_resources_after_spot_reduction_correction(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        correction: &FinancialOperationV1,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            event,
+            std::slice::from_ref(correction),
+            ReservationProjectionV1::SpotReductionCorrection,
+        )
+    }
+
+    fn order_required_resources_at_prefix(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        prefix: &[FinancialOperationV1],
+        projection: ReservationProjectionV1<'_>,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        let grouped = matches!(projection, ReservationProjectionV1::CorrectionGroup(_));
+        let prior = match projection {
+            ReservationProjectionV1::CorrectionGroup(Some(adjustments)) => adjustments,
+            _ => &[],
+        };
+        let binding = self.effective_order_binding(order)?;
+        let ticks = order.reserve_price_ticks;
+        let mut worst = std::collections::BTreeMap::new();
+        let inherited = if !grouped
+            && prefix
+                .iter()
+                .any(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. }))
+        {
+            self.correction_account()?
+        } else {
+            None
+        };
+        let account = inherited.as_ref().unwrap_or(&self.account);
+        let ordinary = |operations: &[FinancialOperationV1]| {
+            let preview = account.preview_batch(
+                operations,
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?;
+            if inherited.is_some() {
+                self.local_correction_preview(account, preview)
+            } else {
+                Ok(preview)
+            }
+        };
+        let preview = if grouped {
+            self.prepare_order_correction_group(prefix, prior)?.preview
+        } else {
+            ordinary(prefix)?
+        };
+        let before = preview.effects(&self.account)?;
+        let mut spot_reduction =
+            self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
+        if matches!(
+            projection,
+            ReservationProjectionV1::CorrectionGroup(Some(_))
+        ) && let Some((base, capacity)) = &mut spot_reduction
+        {
+            let key = (order.place.account, *base);
+            let balance = before
+                .balances
+                .iter()
+                .find(|row| row.key == key)
+                .map(|row| row.after)
+                .or_else(|| self.account.state().balances.get(&key).copied())
+                .unwrap_or_default();
+            // Earlier legs have already earmarked part of the settled base.
+            // An additional leg cannot promise the same base behind debt.
+            let unreserved = balance.settled_liquid_inventory() - i128::from(balance.reserved);
+            *capacity = (*capacity).min(unreserved.max(0));
+        }
+        let projected_position = match binding.kind {
+            OrderInstrumentKindV1::Position { instrument } => {
+                let key = (order.place.account, instrument);
+                let position = before
+                    .positions
+                    .iter()
+                    .find(|row| row.key == key)
+                    .map(|row| row.after)
+                    .or_else(|| self.account.state().positions.get(&key).copied())
+                    .unwrap_or_default();
+                Some((instrument, position))
+            }
+            OrderInstrumentKindV1::Spot { .. } => None,
+        };
+        let linear_close = match projected_position {
+            Some((instrument, position))
+                if self.mode == FinancialAdmissionV1::ModelProposal
+                    && position.lots.signum() == -i64::from(order.place.side)
+                    && self.account.plan.instruments[instrument.0 as usize].product
+                        == FinancialProductV1::Linear =>
+            {
+                let cash_ticks = if order.place.side == -1 {
+                    self.lowest_sell_ticks(order, &binding)?
+                } else {
+                    ticks
+                };
+                let definition = &self.account.plan.instruments[instrument.0 as usize];
+                Some(linear::LinearCloseCashBound {
+                    definition,
+                    position,
+                    price: binding.price_quantum.amount(cash_ticks)?,
+                    currency: &self.account.plan.currencies[definition.settlement.0 as usize],
+                })
+            }
+            _ => None,
+        };
+        let cap = if order.place.reduce_only {
+            match projected_position {
+                Some((_, position)) if position.lots.signum() == -i64::from(order.place.side) => {
+                    position
+                        .lots
+                        .checked_abs()
+                        .ok_or(FinancialErrorV1::Overflow)?
+                }
+                Some(_) => 0,
+                None => binding.maximum_lots,
+            }
+        } else {
+            binding.maximum_lots
+        };
+        for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
+            let math = crate::orders::execution_v1::financial::fill_math(
+                &binding,
+                role,
+                order.place.side,
+                &self.account.plan,
+            )?;
+            let price = binding.price_quantum.amount(ticks)?;
+            let mut lots = self.demand_lots(order, ticks, role, cap)?;
+            if let Some((base, capacity)) = spot_reduction {
+                let funded =
+                    math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+                if !matches!(projection, ReservationProjectionV1::Ordinary) {
+                    let working = i64::try_from(order.lifecycle.quantities().working)
+                        .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if lots != working {
+                        return Err(FinancialErrorV1::InvalidInput(if grouped {
+                            "recorded correction group has off-grid working spot remainder"
+                        } else {
+                            "working spot correction has off-grid working spot remainder"
+                        }));
+                    }
+                    if funded != working {
+                        return Err(FinancialErrorV1::InvalidInput(if grouped {
+                            "recorded correction group exceeds owned working spot inventory"
+                        } else {
+                            "working spot correction exceeds owned working spot inventory"
+                        }));
+                    }
+                }
+                lots = funded;
+            }
+            if lots == 0 {
+                continue;
+            }
+            let fee_bounds = math.split_fee_debit_bounds(lots, price)?;
+            let mut op = crate::orders::execution_v1::financial::fill_operation(
+                &binding,
+                role,
+                &self.account.plan,
+                order.place.account,
+                lots * i64::from(order.place.side),
+                ticks,
+                self.order_execution
+                    .as_ref()
+                    .expect("order owner")
+                    .next_operation
+                    .checked_add((prefix.len() + prior.len()) as u64)
+                    .ok_or(FinancialErrorV1::Overflow)?,
+                event.economic_at,
+            )?;
+            op.available_at = event.available_at;
+            // Project linear settlement at the adverse eligible price.
+            // Fees retain their independent upper price and split bound.
+            if let (Some(close), FinancialOperationKindV1::PositionFill { price, .. }) =
+                (&linear_close, &mut op.kind)
+            {
+                *price = close.price;
+            }
+            for (fee, (_, bound)) in op.fees.iter_mut().zip(fee_bounds) {
+                fee.count = fee.count.max(0).max(bound);
+            }
+            // RecordedFact is a noncommitting calculation here: the proposed
+            // reservation below still has to pass ModelProposal spendability.
+            let preview = if grouped {
+                let group = self.prepare_order_correction_group(prefix, prior)?;
+                self.account
+                    .probe_after_correction_group(group.preview, op)?
+            } else {
+                let mut operations = prefix.to_vec();
+                operations.push(op);
+                ordinary(&operations)?
+            };
+            let mut effects = preview.effects(&self.account)?;
+            // A suffix can bring a touched balance back to its original value;
+            // the whole preview then omits it. Restore that key before taking
+            // the prefix-relative delta, otherwise receipts could hide debits.
+            for old in &before.balances {
+                if !effects.balances.iter().any(|row| row.key == old.key) {
+                    effects.balances.push(FinancialBalanceEffectV1 {
+                        key: old.key,
+                        before: old.before,
+                        after: old.before,
+                    });
+                }
+            }
+            for effect in &mut effects.balances {
+                if let Some(value) = before.balances.iter().find(|old| old.key == effect.key) {
+                    effect.before = value.after;
+                }
+            }
+            let mut spending = required_spending(&effects)?;
+            if let Some(close) = &linear_close {
+                let correction = close.extra_for_partitions(lots)?;
+                if correction > 0 {
+                    let currency = close.definition.settlement;
+                    let already_projected = effects
+                        .balances
+                        .iter()
+                        .find(|effect| effect.key == (order.place.account, currency))
+                        .map_or(0, |effect| {
+                            i128::from(effect.before.available) - i128::from(effect.after.available)
+                        });
+                    let count = i64::try_from((already_projected + i128::from(correction)).max(0))
+                        .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if let Some(amount) = spending.iter_mut().find(|a| a.currency == currency) {
+                        amount.count = count;
+                    } else if count > 0 {
+                        spending.push(ResourceAmountV1 { currency, count });
+                    }
+                }
+            }
+            if math.quote_principal_sign < 0 {
+                let extra = math
+                    .split_quote_principal_debit_bound(lots, price)?
+                    .checked_sub(math.amounts(lots, price)?.notional_count)
+                    .filter(|value| *value >= 0)
+                    .ok_or(FinancialErrorV1::Overflow)?;
+                if extra > 0 {
+                    let currency = quantbt_domain::ids::CurrencyId(
+                        u16::try_from(math.quote_currency)
+                            .map_err(|_| FinancialErrorV1::UnknownCurrency)?,
+                    );
+                    if let Some(amount) = spending
+                        .iter_mut()
+                        .find(|amount| amount.currency == currency)
+                    {
+                        amount.count = amount
+                            .count
+                            .checked_add(extra)
+                            .ok_or(FinancialErrorV1::Overflow)?;
+                    } else {
+                        spending.push(ResourceAmountV1 {
+                            currency,
+                            count: extra,
+                        });
+                    }
+                }
+            }
+            for amount in spending {
+                worst
+                    .entry(amount.currency)
+                    .and_modify(|value: &mut i64| *value = (*value).max(amount.count))
+                    .or_insert(amount.count);
+            }
+        }
+        if let Some(budget) = order.quote_budget
+            && budget.mode == crate::orders::budget_v1::OrderQuoteBudgetModeV1::FeeInclusive
+            && let OrderInstrumentKindV1::Spot { quote, .. } = binding.kind
+            && order.place.side == 1
+            && let Some(value) = worst.get_mut(&quote)
+        {
+            *value = (*value).min(budget.remaining()?);
+        }
+        Ok(worst
+            .into_iter()
+            .map(|(currency, count)| ResourceAmountV1 { currency, count })
+            .collect())
+    }
+
+    /// Release/re-reserve is one financial journal. Failed amendment therefore
+    /// retains its original reserve and working revision in the live owner.
+    pub(super) fn prepare_order_reservation(
+        &self,
+        old: &NativeOrderV1,
+        new: &mut NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<(PreparedOrderFinancialV1, usize)> {
+        let mut operations = Vec::new();
+        if let Some(id) = old.reservation_id {
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Release { id },
+            )?);
+        }
+        let remaining = if new.lifecycle.lifecycle().is_working() {
+            let required = self.order_required_resources(new, event)?;
+            if let Some(base) = self.order_quota_base(new)? {
+                self.order_quota_reservation(
+                    new,
+                    base,
+                    required,
+                    self.order_quota_available(old, base)?,
+                    0,
+                    event.available_at,
+                )?
+            } else {
+                required
+            }
+        } else {
+            vec![]
+        };
+        new.reservation_id = None;
+        if !remaining.is_empty() {
+            let id = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            let reservation = FinancialReservationV1 {
+                id,
+                account: new.place.account,
+                parent_id: new.place.task_id,
+                package_id: 0,
+                remaining,
+            };
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Reserve(reservation),
+            )?);
+            new.reservation_id = Some(id);
+        }
+        let count = operations.len();
+        let packet =
+            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+        Ok((packet, count))
+    }
+}

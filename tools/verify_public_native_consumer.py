@@ -167,7 +167,7 @@ def public_probe_script(core_version: str, native_version: str) -> str:
 
         ir_selection_kwargs = dict(
             workload_id="native_strategy_ir_v1",
-            execution_contract_id="event_lifecycle_v3_next_open",
+            execution_contract_id="event_lifecycle_v2_next_bar_close",
             strategy_mode="ir_v1",
             profile="score",
             account_model="linear_quote_settled_gross_cross",
@@ -196,7 +196,7 @@ def public_probe_script(core_version: str, native_version: str) -> str:
 
         static_selection_kwargs = dict(
             workload_id="event_static_tape_v2_v3",
-            execution_contract_id="event_lifecycle_v3_next_open",
+            execution_contract_id="event_lifecycle_v2_next_bar_close",
             strategy_mode="static_commands",
             profile="audit",
             account_model="linear_quote_settled_gross_cross",
@@ -226,7 +226,7 @@ def public_probe_script(core_version: str, native_version: str) -> str:
                 fee_rate=0.0002,
                 use_funding=False,
                 native_backend="auto",
-                execution_contract="event_lifecycle_v3_next_open",
+                execution_contract="event_lifecycle_v2_next_bar_close",
             )
         ).prepare_native_strategy_ir(
             index,
@@ -439,7 +439,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         timeout_seconds=int(args.timeout_seconds),
         index_url=str(args.index_url) if args.index_url else None,
         require_qms=args.require_qms or (args.core_version, args.native_version) in {
-            ("1.1.2", "0.4.3"), ("1.2.0", "0.4.3")},
+            ("1.1.2", "0.4.3"), ("1.2.0", "0.4.3"), ("1.2.1", "0.4.4")},
     )
     try:
         logs = None if args.output is None else args.output.parent / (args.output.stem + "-qms-consumers")

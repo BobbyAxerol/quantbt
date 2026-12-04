@@ -1,0 +1,116 @@
+{
+  "asserted": {
+    "discarded_new_rows": 1,
+    "fault_bar": 2,
+    "fault_equity": 1009.89,
+    "fault_next_bar": 3,
+    "fault_position": [
+      1
+    ],
+    "first_fill": [
+      1,
+      110,
+      0.11
+    ],
+    "original_exception_identity": true,
+    "pending_and_new_scheduled_rows": 0,
+    "same_received_prefix": true,
+    "success_acceptance": [
+      false,
+      true
+    ],
+    "success_equity": 1039.89,
+    "synthetic_only": true
+  },
+  "base_checkout": "f4408f12f355fddb0958049db120c69e8c229970",
+  "ci_dispatched": false,
+  "clause": {
+    "expected": "Raise discard staged batch; success preserves per-command semantics, no new all-or-none.",
+    "id": "R121-05",
+    "pointer": "/rows/194/fields/2",
+    "register": {
+      "bytes": 2914723,
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8"
+    }
+  },
+  "cleanup": {
+    "collective_with_receipts_bytes": 536829952,
+    "free_bytes_delta": 12288,
+    "free_inodes_delta": 3,
+    "lane_with_receipts_bytes": 90112,
+    "protected_hashes": 34
+  },
+  "elapsed_seconds": 9.196630282793194,
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "cleanup": {
+      "bytes": 445,
+      "path": ".maturin/convergence-acceptance/attempt-114/run/cleanup-receipt.json",
+      "sha256": "7a1c0d086cb38c987efd1508892e5a5b0690905fc1215f2336868f1fbd6fdfca"
+    },
+    "entry": {
+      "bytes": 5670,
+      "path": ".maturin/convergence-acceptance/attempt-114/entry.json",
+      "sha256": "048a8cda3bf1a017d7b0eaa6f9e715bd291971ae59ae793a05b081b7b8055fea"
+    },
+    "execution": {
+      "bytes": 3433,
+      "path": ".maturin/convergence-acceptance/attempt-114/run/execution-receipt.json",
+      "sha256": "fe5d8e84e15156e62cb39d00b1373f2512a914a4c19ec195ca8458b215a2769f"
+    }
+  },
+  "fixture": {
+    "append_only": true,
+    "bytes": 20336,
+    "path": "tests/native_event/test_q12103_ffi.py",
+    "preimage_sha256": "39e229330bd84732ac002116b747b1ae54ecec140f4ed677bbdb59b1f3b55c78",
+    "selector": "tests/native_event/test_q12103_ffi.py::test_q12103_business_rejection_then_later_callback_fault_preserves_fill",
+    "sha256": "a128e4ff15439515253af265115e2e752474f1355450e0cbcabca711fe91b85f",
+    "suffix_sha256": "f16ede44e6c7db7bf0a399087a5d1a54679972adbdd06de60ff30ecd8519e6fa"
+  },
+  "new_runtime_builds": 0,
+  "role_receipts": {
+    "direct": {
+      "junit": {
+        "bytes": 392,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/direct.xml",
+        "sha256": "d43951914ddb1a0b70fb5b106405f7e2242f3039ed4c5275cfd55558d9e09e75"
+      },
+      "log": {
+        "bytes": 529,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/commands/direct/command.log",
+        "sha256": "7c32d0f002b0989a42528f2cdd45c12467f0cbd14f5653312e10a67ffcc503b1"
+      },
+      "process": {
+        "bytes": 506,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/commands/direct/receipt.json",
+        "sha256": "d95acde7ef5a94a74d65f3d69723e4f20e736b2581391d4e8ea122fbca99793c"
+      },
+      "rss_bytes": 202338304
+    },
+    "rebuilt": {
+      "junit": {
+        "bytes": 392,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/rebuilt.xml",
+        "sha256": "2adf9fabfb07d39b21df6a4ae25f57310aac6d37cd50fedebd070546ca621798"
+      },
+      "log": {
+        "bytes": 531,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/commands/rebuilt/command.log",
+        "sha256": "600d7c62925413e26d6477452407229ebf13eb1a3fdaafac5d4f88e5a60c8e18"
+      },
+      "process": {
+        "bytes": 506,
+        "path": ".maturin/convergence-acceptance/attempt-114/run/commands/rebuilt/receipt.json",
+        "sha256": "b023349294420be28753b3e0c12ce115f240a685473386e56e359354359bb17f"
+      },
+      "rss_bytes": 200470528
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.q121_r12105_compound_callback_receipt.v1",
+  "scope": "direct synthetic ReactiveNumericRunnerCore FFI with reused owner; phases 08 and 10 broader routes are separate",
+  "status": "PASS_A114_BOTH_A090_ROLES_R12105_COMPOUND_CALLBACK"
+}

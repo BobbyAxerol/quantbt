@@ -1,0 +1,2278 @@
+{
+  "capability_promoted": false,
+  "closure_rule": "No known unresolved correctness issue in the implemented04 financial contract. Later laws retain NOT_RUN and require their own source/artifact qualification.",
+  "contract_tuples": {
+    "ACCOUNT": {
+      "authority": "Existing Rust account substrate extended for native currencies; one run-local financial mutation owner",
+      "execution_claim": "Financial parity on supplied facts, not matching or policy parity",
+      "inputs": "Explicit opening assets/debt/accrual/claims/positions/basis plus ordered identified actual fills and financial events",
+      "units_and_profiles": "Stable asset/instrument/physical scope IDs, definition/product/fee/valuation versions, native units and per-event rounding",
+      "valuation": "Qualified marks/FX at the economic/knowledge frontier; no gross-notional NAV, duplicate claims or implicit currency conversion"
+    },
+    "CAPITAL": {
+      "authority": "Native physical account plus deterministic attribution lineage and explicit unallocated residual",
+      "failure": "Unknown flows/attribution and nonpositive equity preserved with validity reasons; no fabricated sleeve curve or epsilon clipping",
+      "flows": "Source/destination/reporting boundaries, native quantity, event FX and pre/post-flow values",
+      "performance": "Physical equity and flow-normalized analytical path separately versioned; canonical service pending13"
+    },
+    "EXPOSURE": {
+      "authority": "Whole economic valuation of fixed actual assets/liabilities/claims/positions",
+      "projection": "Actual, desired, eligible-working projection and adverse scenarios separately identified; no pending-order NAV or carry",
+      "units_and_clocks": "Factor ID/unit, numeraire, valuation timestamp, source availability/received frontier and profile revisions"
+    },
+    "RESERVATION": {
+      "authority": "Same account/product/fee convention in preview and commit",
+      "budget": "Explicit trade-notional versus fee-inclusive debit, actual fee currencies and partial remainder",
+      "finality": "Stage before simulated commit, restore relevant logical state on failure; committed facts require compensation, not rollback",
+      "resources": "Physical scope, currency/margin resource, parent/package, operation and revision"
+    },
+    "RETENTION": {
+      "inputs": "Same opening state, ordered events, versions, seed and numerical contract",
+      "outputs": "Score/compact/audit change retained detail only; financial outcome, invalid-event disposition, safety counters and committed watermark remain equal"
+    }
+  },
+  "correction_obligation": {
+    "actual_contract": "correction_dependency_adr.md",
+    "actual_evidence": "evidence/rust-final-004.json",
+    "amendment": "ADJ-05",
+    "downstream": [
+      {
+        "obligation": "Qualify actual entitlement/product/order/return dependencies and knowledge-time restatements; no implicit replay of old decisions.",
+        "phase_ids": [
+          "Q121-05",
+          "Q121-06",
+          "Q121-08",
+          "Q121-13"
+        ],
+        "status": "NOT_RUN"
+      }
+    ],
+    "expected": "Preserve original execution/decision vintage. Append source-authorized reversal/corrected postings with original IDs, new revision, economic/known times and dependency references. Independent funding/settlement/reward facts retain their source amounts until separately revised; derived entitlements require an explicit approved retain/revise/recompute rule with compensating postings. Duplicate revisions apply once; conflicting revisions refuse. Invalidate affected valuation/attribution caches and export as-observed versus restated views separately.",
+    "foundation_work_packages": [
+      "Q121-04-W01",
+      "Q121-04-W04",
+      "Q121-04-W05",
+      "Q121-04-W06"
+    ],
+    "limit": "Independent supplied downstream facts retained; calendar-derived entitlements require later authorized dependency integration.",
+    "mutation_checks": [
+      "Reverse a fill but silently retain inconsistent derived funding/interest",
+      "Recompute an independent source fact without authority",
+      "Let late correction change earlier callback decisions",
+      "Apply corrected revision twice"
+    ],
+    "requirement_refs": [
+      "R121-09",
+      "R121-12",
+      "E121-05",
+      "E121-07",
+      "T67",
+      "API-27",
+      "ATM-08",
+      "ECO-04"
+    ],
+    "status": "FINANCIAL_RESTATEMENT_QUALIFIED"
+  },
+  "execution_status": "FINAL_LOCAL_TESTS_PASS",
+  "phase_id": "Q121-04",
+  "planned_route_bindings": {
+    "CAPITAL_FACTS": {
+      "actual_internal_adapter": "quantbt.core.financial_replay.run_financial_replay",
+      "actual_native_symbol": "run_financial_account_v1",
+      "actual_public_route": null,
+      "binding_status": "QUALIFIED_INTERNAL_FINANCIAL_SLICE",
+      "kind": "Authority-derived scope flows, boundary valuations and attribution exported by the native replay result",
+      "note": "Request/output schema1; native reservation preview/commit Rust primitives and valuation finite-difference controls. No public facade promotion."
+    },
+    "EXOGENOUS_TARGET_EVENT": {
+      "actual_internal_adapter": null,
+      "actual_native_symbol": null,
+      "actual_public_route": null,
+      "binding_status": "NOT_RUN_LATER_PUBLIC_INTEGRATION",
+      "kind": "Existing target/vectorized and event facades with the same expressible financial packet",
+      "note": "Actual public mixed lowering must be requalified by its later owner; regression on legacy routes is not this capability."
+    },
+    "MIXED_PACKAGE": {
+      "actual_internal_adapter": null,
+      "actual_native_symbol": null,
+      "actual_public_route": null,
+      "binding_status": "NOT_RUN_LATER_PUBLIC_INTEGRATION",
+      "kind": "Existing package facade lowering to the same mixed native account, after later dependencies",
+      "note": "Actual public mixed lowering must be requalified by its later owner; regression on legacy routes is not this capability."
+    },
+    "NATIVE_EXPOSURE": {
+      "actual_internal_adapter": "quantbt.core.financial_replay.run_financial_replay",
+      "actual_native_symbol": "run_financial_account_v1",
+      "actual_public_route": null,
+      "binding_status": "QUALIFIED_INTERNAL_FINANCIAL_SLICE",
+      "kind": "Authority-derived qualified valuation/exposure snapshots on the replay packet",
+      "note": "Request/output schema1; native reservation preview/commit Rust primitives and valuation finite-difference controls. No public facade promotion."
+    },
+    "NATIVE_RESERVATION": {
+      "actual_internal_adapter": "quantbt.core.financial_replay.run_financial_replay",
+      "actual_native_symbol": "run_financial_account_v1",
+      "actual_public_route": null,
+      "binding_status": "QUALIFIED_INTERNAL_FINANCIAL_SLICE",
+      "kind": "Typed proposal preview/reserve/commit/release through the same account authority",
+      "note": "Request/output schema1; native reservation preview/commit Rust primitives and valuation finite-difference controls. No public facade promotion."
+    },
+    "NATIVE_TYPED_REPLAY": {
+      "actual_internal_adapter": "quantbt.core.financial_replay.run_financial_replay",
+      "actual_native_symbol": "run_financial_account_v1",
+      "actual_public_route": null,
+      "binding_status": "QUALIFIED_INTERNAL_FINANCIAL_SLICE",
+      "kind": "Explicit typed native-currency fixed-fill/financial-event adapter through existing Rust account substrate",
+      "note": "Request/output schema1; native reservation preview/commit Rust primitives and valuation finite-difference controls. No public facade promotion."
+    }
+  },
+  "policy": "37 requirement slices are bound to actual assertions; no full-row downstream or public-route PASS. Original numerical examples are specifications, not automatically verbatim executed cases.",
+  "requirement_count": 37,
+  "mutation_check_policy": "Registered mutation_checks are sensitivity hypotheses, not an executed mutation-testing suite. Actual assertions, injected financial faults and historical red-before/green-after tests are bound separately.",
+  "row_defaults": {
+    "financial_slice_status": "QUALIFIED_WITH_EXPLICIT_LIMIT",
+    "full_chain_status": "NOT_RUN_DEPENDENT_PHASES",
+    "planned_examples_are_not_receipts": true
+  },
+  "rows": [
+    {
+      "actual_passed_assertions": [
+        "borrow_accrue_pay_capitalize_and_repay_have_exact_intermediate_counts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT"
+      ],
+      "downstream": [
+        {
+          "obligation": "Borrow lifecycle, rate/capacity updates and repayment integration;04 principal accounting must already reconcile.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Borrow100 QUOTE at FX1: asset+100, debt+100, NAV/PnL delta0; duplicate source revision adds nothing.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-BORROW-100",
+      "foundation": "Post owned asset and native principal together; enforce supplied bounded authorization and preserve source identity.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.2",
+        "7.3",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Remove debt posting and detect false NAV+100",
+        "Reapply source event and detect duplicate principal"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Borrow principal at constant prices and no fees does not increase NAV.",
+      "requirement_id": "T09",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "borrow_accrue_pay_capitalize_and_repay_have_exact_intermediate_counts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT"
+      ],
+      "downstream": [
+        {
+          "obligation": "Rate, grace, maturity/recall and actual lifecycle repayment-policy scheduling.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Opening A200/D100/I5 has NAV95 at FX1. Under explicit principal-first policy repay20 then pay5: A175/D80/I0, NAV95 at both boundaries; prior accrual expense is not charged again.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-REPAY-ORDER",
+      "foundation": "Typed principal/accrued-interest/payable balances and source-linked native repayment postings.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.2",
+        "7.3",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Debit expense again at payment",
+        "Ignore supplied repayment waterfall"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Principal then interest repayment follows the declared order without recognizing interest expense twice.",
+      "requirement_id": "T10",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "disabled_or_exhausted_credit_and_over_repayment_have_no_postings"
+      ],
+      "actual_scope_limit": "Strict bounded authorization tested; automatic partial borrowing is not implemented or claimed.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Bounded-credit borrow lifecycle and capacity events.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Collateral-sensitive authorization, recursive borrowing and executed repayment/recall loops; no primitive certificate implies full financing support.",
+          "phase_ids": [
+            "Q121-07",
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Request5 with borrowing disabled rejects unchanged. With capacity3, strict request5 rejects; separately declared partial policy accepts3, asset/debt+3 and capacity0, not debt5.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-BOUNDED-CREDIT",
+      "foundation": "Validate explicit borrow permission/capacity in proposal and reserve its actual resource; reject creates no postings.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W03"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.3"
+      ],
+      "mutation_checks": [
+        "Infer unlimited borrowing from a negative cash balance",
+        "Skip the permission or capacity check"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Disabled auto-borrow or insufficient quota cannot create unlimited debt; reject/partial policy is explicit.",
+      "requirement_id": "T11",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "native_fx_haircut_claim_interest_and_reservation_changes_match_full_values"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Tier/eligibility/account-mode margin and collateral-sensitive actions on the same state.",
+          "phase_ids": [
+            "Q121-07"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Owned value100, no debt, fixed mark/FX. Supplied simple haircut coefficient0.8->0.5 changes collateral80->50 while NAV100 and economic PnL0 remain.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-HAIRCUT-ONLY",
+      "foundation": "Keep economic and risk outputs separate and invalidate qualified profile-dependent views.",
+      "foundation_work_packages": [
+        "Q121-04-W02",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.2",
+        "27.3"
+      ],
+      "mutation_checks": [
+        "Use haircutted value as NAV",
+        "Leave risk snapshot keyed only by positions"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Haircut-only changes alter collateral/risk capacity, not economic NAV.",
+      "requirement_id": "T12",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_whole_native_value_delta_includes_receipt_asset_base_debt_and_actual_linear_hedge"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Changing receipt/reward/interest and product-specific valuation/settlement laws.",
+          "phase_ids": [
+            "Q121-05",
+            "Q121-06"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Risk policy, executed hedging and real-family residual/repayment integration.",
+          "phase_ids": [
+            "Q121-07",
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Fixed receipt equivalent500 BASE minus debt400 BASE plus actual hedge-100 BASE equals delta0. A hedge-500 instead leaves delta-400, not neutral.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-DEBT-ADJUSTED-DELTA",
+      "foundation": "Whole-value asset/debt/claim/actual-position exposure with declared factor units and no duplicate representation.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.4",
+        "38.2"
+      ],
+      "mutation_checks": [
+        "Omit debt from factor exposure",
+        "Apply collateral haircut as the exposure coefficient"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Receipt/debt/perp exposure includes liabilities, not just trading legs.",
+      "requirement_id": "T13",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "partial_quote_fee_budget_retains_only_required_remainder_and_shared_dust"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Margin policy, effective order revisions/cancel and package contention use these same resource journals.",
+          "phase_ids": [
+            "Q121-07",
+            "Q121-08",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Owned100 QUOTE: parentA reserves60, spendable40; parentB request60 rejects unchanged under strict admission. Total owned/NAV remain100 and reserved60 until actual release/commit.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-TWO-PARENTS",
+      "foundation": "Physical-scope/currency/resource/parent/package reservation journal and remaining-capacity query.",
+      "foundation_work_packages": [
+        "Q121-04-W03"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.5",
+        "30.4"
+      ],
+      "mutation_checks": [
+        "Give each parent the initial100 availability",
+        "Subtract the same reservation twice from spendable"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "Two parents cannot reserve or spend the same capital/margin twice.",
+      "requirement_id": "T14",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_source_claim_and_destination_cash_are_never_counted_twice",
+        "test_unsettled_claim_cannot_be_spent_by_destination_or_collected_as_generic_income"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Transfer timing/finality/failure, currency shortfall actions and cross-venue execution integration.",
+          "phase_ids": [
+            "Q121-05",
+            "Q121-07",
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "A100/B0; debit30 into a recognized in-transit claim leaves aggregate100 but B spendable0. B purchase10 fails until the supplied credit event makes B30; aggregate reporting FX cannot settle it.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-PARTITION-LIQUIDITY",
+      "foundation": "Partition-local available balances and single-valued in-transit claim; reporting aggregation grants no funding permission.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W03"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.6",
+        "27.3.2",
+        "30.4"
+      ],
+      "mutation_checks": [
+        "Use aggregate cash for B admission",
+        "Count the transfer at source, claim and destination simultaneously"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "VenueB cannot spend venueA cash before explicit transfer credit/authorized credit.",
+      "requirement_id": "T15",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_source_claim_and_destination_cash_are_never_counted_twice",
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Partial/failed transfer and settlement-availability lifecycle.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Scope-specific normalized returns and consistent APF/report/export consumption.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Transfer30 A->B with no cost: aggregate value100 at debit/in-transit/credit, fund external flow0/PnL0; linked account flow A-30/B+30 at declared boundary times.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-INTERNAL-TRANSFER",
+      "foundation": "Scope-classified actual transfers/capital allocations with linked boundary flows and financial reconciliation.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W05"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20.2",
+        "7.1",
+        "27.3.2",
+        "26.3",
+        "26.10"
+      ],
+      "mutation_checks": [
+        "Classify every ledger credit as external fund profit",
+        "Lose source/destination flow linkage"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Internal aggregate transfer is not alpha PnL; subaccount flow lineage remains.",
+      "requirement_id": "T16",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_premium_notional_is_value_not_income_and_zero_mark_is_valid",
+        "partial_quote_fee_budget_retains_only_required_remainder_and_shared_dust"
+      ],
+      "actual_scope_limit": "Premium/fee accounting and inclusive currency budgets only; native package debit/min-credit guard remains Q121-11.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Product premium units, risk/order admission and signed native package price/fee integration, not certified by04 algebra.",
+          "phase_ids": [
+            "Q121-06",
+            "Q121-07",
+            "Q121-08",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Proposed max-debit100 with premium99+fee2 requires101 and fails inclusive guard. Proposed min-credit100 with gross101-fee2 nets99 and fails. Independently recorded fills remain facts with discrepancy, not erased.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-FEE-INCLUSIVE-GUARD",
+      "foundation": "Fee-currency posting and same-snapshot preview/commit budget semantics, including ADJ-03 fee-inclusive versus trade-notional limits.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20",
+        "7.5",
+        "30.2.1",
+        "39.8"
+      ],
+      "mutation_checks": [
+        "Guard excludes fees despite inclusive contract",
+        "Charge preview and commit fees twice",
+        "Delete observed fills after a modeled budget violation"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Option debit/credit package guards use one authoritative fee source and actual fee convention.",
+      "requirement_id": "T57",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_one_mixed_packet_has_no_second_capital_premium_or_claim_income"
+      ],
+      "actual_scope_limit": "Only financial facts change NAV; theta/basis model and rendered attribution remain Q121-06/12/15.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Product-specific Greek/explanation models, family/analysis attribution and rendering on unchanged financial authority.",
+          "phase_ids": [
+            "Q121-06",
+            "Q121-12",
+            "Q121-14",
+            "Q121-15"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Opening100, financial price/value gain10, fee1 gives closing109 and investment PnL9. A theta4/basis6 explanation of the10 cannot add another10 to NAV.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-ATTRIBUTION-NO-DOUBLE-COUNT",
+      "foundation": "Financial versus economic-risk tables have separate source/model/residual fields; only financial postings change authority.",
+      "foundation_work_packages": [
+        "Q121-04-W02",
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20",
+        "17.3",
+        "17.4",
+        "38.4"
+      ],
+      "mutation_checks": [
+        "Post explanatory theta/basis as extra PnLAdjustment",
+        "Hide financial mismatch in an unexplained rounding component"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Theta/basis attribution is explanation, not another cash/NAV component.",
+      "requirement_id": "T63",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Monetary reconciliation and event-time FX; no qualified TWR/unit-NAV API until Q121-13.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Qualified versioned flow-adjusted/unit-NAV path, APF and same-basis total-return/CAGR/DD/report export (ADJ-02).",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "100->110 from economics, then end-period deposit50->160: physical delta60 = PnL10 + external50. Independent end-flow return oracle10%; period partitions preserve the same monetary reconciliation.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-BOUNDARY-FLOWS",
+      "foundation": "Export actual opening/closing values, scope-tagged flows, boundary valuations and monetary PnL without changing performance basis implicitly.",
+      "foundation_work_packages": [
+        "Q121-04-W04",
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "20",
+        "8",
+        "17.4",
+        "26.3"
+      ],
+      "mutation_checks": [
+        "Call equity jump60 investment PnL",
+        "Normalize returns but retain physical-equity CAGR/DD as the same certified path",
+        "Duplicate opening capital at a chunk boundary"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Boundary PnL, external capital flows and scope partitions reconcile under the declared return convention.",
+      "requirement_id": "T67",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "borrow_accrue_pay_capitalize_and_repay_have_exact_intermediate_counts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Actual borrow lifecycle/rate/quota streams and integration of the same paired posting.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "At constant FX1 and no fees, ownedBASE+40/debtBASE+40, NAV100 before/after; starting authorized capacity50 leaves10.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-BORROW-40",
+      "foundation": "Native asset/principal paired posting and supplied capacity delta, preserving operation/source IDs.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Record loan proceeds as profit or external investor contribution",
+        "Fail to consume capacity"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "Borrow40 BASE into NAV100 does not create income and consumes correct borrow capacity.",
+      "requirement_id": "E121-04",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "borrow_accrue_pay_capitalize_and_repay_have_exact_intermediate_counts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT"
+      ],
+      "downstream": [
+        {
+          "obligation": "Rate calendars, periodic rounding, simple versus compound laws, grace/priority and correction entitlement dependencies;04 supplied postings must already work.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "A200/D100/I0 NAV100; accrue5 gives I5/NAV95. Branch1 capitalize5 gives D105/I0/NAV95. Branch2 pay5 gives A195/D100/I0/NAV95. Duplicate source revision changes nothing.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-INTEREST-CHANNELS",
+      "foundation": "Separate native principal/accrued interest and typed accrual/capitalize/pay operations, not one generic PnL adjustment.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Expense at both accrual and payment",
+        "Capitalize without removing accrued payable",
+        "Apply duplicate interest source"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Accrual, capitalization and payment apply once; only accrual recognizes the interest expense.",
+      "requirement_id": "E121-05",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "marked_claims_pay_without_second_income_and_locked_assets_stay_unspendable"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Debt lifecycle priority/minimums/recall and asynchronous unlock/repayment events.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "A30 consists of available10/locked20, D20, NAV10. Request repay15 strictly rejects unchanged; explicit partial policy repays10, leaves locked20/D10 and NAV10, never spends locked20.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-LOCKED-REPAY",
+      "foundation": "Native availability and principal/payable proposal validation, partial actual outcome and residual debt.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W03"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "7.3",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Use total assets instead of spendable",
+        "Erase unpaid principal after a partial repayment"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "Partial principal repayment uses spendable funds only and retains unresolved debt under its waterfall.",
+      "requirement_id": "E121-06",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "acquired_base_quote_and_third_asset_fees_debit_only_the_actual_currency"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Order-size/budget acceptance and next-leg sizing use actual net available output; this row alone does not certify matching.",
+          "phase_ids": [
+            "Q121-08",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Buy2 BASE at100: quote fee1 gives QUOTE-201/BASE+2/NAV cost1; base fee0.002 gives QUOTE-200/BASE+1.998/NAV cost0.2; third fee0.5 TOKEN at FX2 costs1 with only TOKEN-0.5 fee debit. Each variant has its own funded opening state. Separate fee-inclusive QUOTE budget100 at price100, quote fee1%, quantity step0.01 and currency quantum0.01 admits0.99 BASE/cost99.99; partial0.40 costs40.40 and leaves only59.59 reserved for0.59, with0.01 budget dust.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-SPOT-FEE-CURRENCIES",
+      "foundation": "Same fee authority and native-currency postings in supplied-fill replay, proposal budgets and actual balances.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "30.2.1",
+        "38.6"
+      ],
+      "mutation_checks": [
+        "Treat gross2 as net acquired despite base fee",
+        "Debit a quote estimate as well as the actual third-asset fee",
+        "Exceed a fee-inclusive debit budget on partial fills"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Spot fills debit the actual fee currency and expose net acquired units without a duplicate quote fee.",
+      "requirement_id": "E121-07",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "marked_claims_pay_without_second_income_and_locked_assets_stay_unspendable"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Product variation/expiry entitlement, basis reset and actual delayed payment calendars; supplied claim accounting belongs04.",
+          "phase_ids": [
+            "Q121-06"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Wallet1000 plus qualified claim10 has NAV1010 and spendable1000. A spend1005 request fails. Supplied payment transfers claim10 to wallet1010, claim0, unchanged NAV1010.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-UNSETTLED-CLAIM",
+      "foundation": "Claim creation/payment as supplied financial facts, separate custody value/spendability and no duplicate unposted product value.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "30.2.1",
+        "30.3",
+        "30.4"
+      ],
+      "mutation_checks": [
+        "Treat receivable as available cash",
+        "Keep the claim after crediting its payment",
+        "Retain the same settled UPL as an extra NAV component"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "A recognized unsettled receivable contributes qualified value, but cannot be spent before actual payment.",
+      "requirement_id": "E121-10",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_premium_notional_is_value_not_income_and_zero_mark_is_valid"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Actual product premium/Greek/expiry/exercise/settlement conventions and unsupported-profile guards; no full options certificate from this posting identity.",
+          "phase_ids": [
+            "Q121-06"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "One option with premium/value5, multiplier1, wallet1000: long gives cash995/value+5/NAV1000; short gives cash1005/value-5/NAV1000. Fee1 separately gives NAV999, not another premium expense.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-PREMIUM-VALUE",
+      "foundation": "Typed supplied premium cash exchange and qualified option asset/liability valuation in the same physical account.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "7.2",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Expense premium then add full option value",
+        "Treat short premium proceeds as immediate profit",
+        "Add duplicate option equity outside the shared account"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Premium and option signed value are accounted once; sale proceeds alone are not profit.",
+      "requirement_id": "E121-11",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_quote_liability_is_not_base_delta_and_fx_is_an_independent_factor"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Nonlinear/inverse/option sensitivity and full-recompute collateral/risk policy qualification.",
+          "phase_ids": [
+            "Q121-06",
+            "Q121-07"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Receipt500 BASE - debt400 BASE - hedge100 BASE has base delta0 under stated linear assumptions. Independently, native value10 QUOTE at FX1->2 changes reporting NAV10->20 without a trade; changing only haircut cannot create economic PnL.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-DEBT-FX-FACTORS",
+      "foundation": "Fixed actual-state whole-value exposure with explicit factor/numeraire and valuation source revisions.",
+      "foundation_work_packages": [
+        "Q121-04-W02",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "7.4",
+        "38.2",
+        "38.4"
+      ],
+      "mutation_checks": [
+        "Drop liabilities in whole-value derivative",
+        "Assume reporting FX1 for distinct currencies",
+        "Reuse base sensitivity as FX sensitivity"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Economic delta includes debt and independent FX factors, not collateral haircuts.",
+      "requirement_id": "E121-27",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "partial_quote_fee_budget_retains_only_required_remainder_and_shared_dust"
+      ],
+      "actual_scope_limit": "Actual cash reservations only; effective pending-cancel hedge projection remains Q121-08/11.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Risk bands, effective order/parent cancel races and package hedge commitment integration using04 resource facts.",
+          "phase_ids": [
+            "Q121-07",
+            "Q121-08",
+            "Q121-10",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Cash100 reserved60 leaves40, not100. Primary+3/hedgefilled-1/working-1 remains actual+2/projected+1. A pending cancel releases neither cash nor commitment until effective; release only remaining actual leaves then.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-CONTENTION-CANCEL",
+      "foundation": "Resource/reservation deltas and separate actual versus eligible-working exposure projections.",
+      "foundation_work_packages": [
+        "Q121-04-W03",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.1",
+        "7.5",
+        "38.5"
+      ],
+      "mutation_checks": [
+        "Release on cancel request instead of effective event",
+        "Net working hedge into actual delta",
+        "Count superseded leaves twice"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Shared-parent reservations and pending hedge cancellation cannot overspend or suppress actual residual risk.",
+      "requirement_id": "E121-30",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill",
+        "postcommit_failures_preserve_exact_fill_watermark_and_poison_retry_in_each_retention"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Extend the same transaction equality to new order/package/native-match state and actual failure boundaries; no blanket exemption for04 financial effects.",
+          "phase_ids": [
+            "Q121-08",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Inject at validate/reserve/risk-preview/match-plan/account-postings/child-task-update/precommit: logical account, basis, debt/claims, reservations, relevant orders/tasks, candidate liquidity, generated queues/cursors and metrics equal pretransaction snapshot; no published fill. Postcommit failure preserves fill once.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-PRECOMMIT-FAULTS",
+      "foundation": "Stage all currently relevant account/reservation/liquidity/event/metric effects under the declared simulated transaction and preserve committed financial watermark.",
+      "foundation_work_packages": [
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.2",
+        "7.5",
+        "39.6"
+      ],
+      "mutation_checks": [
+        "Restore cash but leak reservation or consumed liquidity",
+        "Publish generated child/fill before commit",
+        "Rollback or retry a committed posting"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Transactional delta failure restores precommit state; committed outcomes use compensation, not rollback.",
+      "requirement_id": "R121-08",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "native_fx_haircut_claim_interest_and_reservation_changes_match_full_values",
+        "missing_stale_and_future_prices_invalidate_cached_values_not_native_facts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Full margin/risk-policy caches and prepared/public/WFO integration requalify all newly introduced dependencies.",
+          "phase_ids": [
+            "Q121-07",
+            "Q121-15"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Independent single-input changes include owned1 BASE mark100->110 giving NAV+10, native value10 FX1->2 giving NAV+10, accrued liability1 QUOTE giving NAV-1, and reserve10 changing availability not NAV. Every profile/claim/basis/correction change recomputes affected views against an independent full valuation.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-INVALIDATION-AXES",
+      "foundation": "Dependency revisions cover position/basis, wallet, marks/FX, debt/interest, claims, reservations, profiles and corrections; compare same-frontier full recompute.",
+      "foundation_work_packages": [
+        "Q121-04-W02",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.2",
+        "31.2",
+        "42.2"
+      ],
+      "mutation_checks": [
+        "Key cache by positions only",
+        "Omit FX, claim, interest, reservation or profile revision",
+        "Use stale risk snapshot after corrected posting"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Mark, FX, debt/accrual, reservation and profile changes invalidate risk/valuation caches; incremental equals full recomputation.",
+      "requirement_id": "R121-09",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "score_compact_and_audit_replay_keep_identical_financials_and_duplicate_watermarks",
+        "test_fixed_seed_cash_debt_claim_prefixes_reconcile_exactly"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RETENTION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Repeat financial/decision parity through each new lifecycle, execution, family and WFO/public route, not just the04 packet.",
+          "phase_ids": [
+            "Q121-05",
+            "Q121-08",
+            "Q121-09",
+            "Q121-10",
+            "Q121-11",
+            "Q121-12",
+            "Q121-15"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Same mixed fixed-fill/fee/debt/claim/capital tape and invalid-event variant give equal per-event normalized financial state, final score values, safety/reject counters and committed watermark across retention profiles; detailed rows may differ only as declared.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-RETENTION-PARITY",
+      "foundation": "Output retention projects the same native financial authority; it never skips fees, debt/claims, corrections or validity checks.",
+      "foundation_work_packages": [
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "34.2",
+        "17.7",
+        "42.6"
+      ],
+      "mutation_checks": [
+        "Drop financial events or safety checks in score",
+        "Truncate audit without status/counts",
+        "Change invalid-event disposition by output mode"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Score/compact/audit share financial outcomes and safety counters, including invalid events.",
+      "requirement_id": "R121-12",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Capital is separate from PnL; end-flow return API remains Q121-13.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Canonical flow-normalized return path and same-basis APF/report metrics; no return-service acceptance from04 facts alone.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "100->110 economic value, then deposit50->160: external50/PnL10. Independent qualified end-flow return is (160-50)/100-1=0.10, not0.60; pure deposit100->200 gives PnL0.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-END-FLOW",
+      "foundation": "Post actual external capital and export event timing/scope plus pre/post valuation and monetary PnL.",
+      "foundation_work_packages": [
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.3",
+        "26.14"
+      ],
+      "mutation_checks": [
+        "Call deposit a profit posting",
+        "Calculate performance directly from physical-equity ratio with known flow"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "End-period deposit is not investment performance from a naive equity jump.",
+      "requirement_id": "API-09",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Native flow facts plus explicit prefix valuations; begin/mid/end qualified return integration remains Q121-13.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Versioned exact/approximate return carriers, consistent unit-NAV/metrics/export and null/status validity handling.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Begin100+50->165 gives10%; end100->110+50=160 gives10%; mid100->110+50=160->176 gives chained21% and monetary PnL26. Mid withdrawal100->110-20=90->99 gives21%, F-20/PnL19. Missing boundary valuation cannot become exact TWR.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-FLOW-TIMING",
+      "foundation": "Export actual flow order, scope, event FX and pre/post boundary valuations without inventing missing history.",
+      "foundation_work_packages": [
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.3",
+        "26.14"
+      ],
+      "mutation_checks": [
+        "Use end-flow formula on begin/mid flow",
+        "Sort same-time deposit after a valuation contrary to source order",
+        "Relabel Modified Dietz approximation exact TWR"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Begin/mid/end flows use correctly timed boundary valuations, not a universal adjustment formula.",
+      "requirement_id": "API-10",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "borrow_accrue_pay_capitalize_and_repay_have_exact_intermediate_counts"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Borrow lifecycle uses the same principal classification.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Canonical return/APF/export integration preserves financing versus investor-flow distinction.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Opening NAV100, borrow40 at constant FX1 gives asset+40/debt+40/NAV100, investment PnL0, external investor flow0 and return oracle0 under otherwise unchanged eligible path.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-BORROW-40",
+      "foundation": "Financing principal has its own native posting/classification, neither profit nor investor flow.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W05"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.3",
+        "26.14",
+        "7.3"
+      ],
+      "mutation_checks": [
+        "Use gross asset credit as alpha gain",
+        "Misclassify principal as external capital to mask a missing liability"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Borrow principal creates an asset and liability, not positive alpha return.",
+      "requirement_id": "API-11",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_source_claim_and_destination_cash_are_never_counted_twice",
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Physical transfer/finality lifecycle.",
+          "phase_ids": [
+            "Q121-05"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Scope-specific flow-normalized panels, capital weights and APF/report integrations.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Fund physical100 allocates30 to a virtual sleeve: physical100, sleeve capital30/unallocated70, fund external flow0, sleeve external capital+30. Separate actual A->B transfer30 retains linked A-30/B+30 and aggregate100 through transit.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-SCOPE-ALLOCATION",
+      "foundation": "Explicit physical versus virtual allocation, linked source/destination and scope-aware classification without duplicated custody.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W05"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.3",
+        "26.10",
+        "26.14",
+        "27.3.2"
+      ],
+      "mutation_checks": [
+        "Create custody cash on a virtual allocation",
+        "Treat all scope flow labels as globally external",
+        "Assign fees twice to fund and sleeve as separate account costs"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Internal fund transfer is neutral at fund scope but a classified capital flow at the crossed sleeve scope.",
+      "requirement_id": "API-12",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_currency_liquidity_queries_do_not_clamp_cash_or_invent_withdrawal_capacity",
+        "recorded_reservation_overrun_preserves_fill_and_deficit_not_fictitious_debt"
+      ],
+      "actual_scope_limit": "Negative cash/NAV/debt are preserved; CAGR/log-return bankruptcy policy is not produced by this adapter.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL",
+        "RETENTION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Liquidation/insolvency policy and unresolved-deficit actions.",
+          "phase_ids": [
+            "Q121-07"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Versioned return/metric status carriers, APF failure diagnostics and faithful reporting/export (ADJ-07).",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "No-flow path100->0 or100->-20 preserves loss-100/-120 and drawdown100%/120% on the declared physical path. Log return is null with invalidity reason; undefined CAGR remains null, not epsilon. Recapitalization has a new identified performance segment.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-NONPOSITIVE-EQUITY",
+      "foundation": "Keep negative physical equity, unresolved native liabilities, monetary loss and validity/reason fields; do not force account state to zero.",
+      "foundation_work_packages": [
+        "Q121-04-W02",
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.3.4",
+        "26.14",
+        "30.4"
+      ],
+      "mutation_checks": [
+        "Clamp negative equity to0 or epsilon",
+        "Drop terminal losing row from exports",
+        "Force values into old bounded WFO metric carrier without an explicit version"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Total loss/negative equity preserves bankruptcy evidence; undefined log/CAGR is null, not clipped or dropped.",
+      "requirement_id": "API-13",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_one_mixed_packet_has_no_second_capital_premium_or_claim_income",
+        "test_actual_native_prefixes_match_independent_financial_state"
+      ],
+      "actual_scope_limit": "Physical account-only output; no sleeve ownership input or fabricated sleeve NAV. Attribution allocation remains later integration.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "CAPITAL"
+      ],
+      "downstream": [
+        {
+          "obligation": "Package/family execution lineage into physical fills.",
+          "phase_ids": [
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Account-only APF result and contribution/report/export scope enforcement.",
+          "phase_ids": [
+            "Q121-13",
+            "Q121-14",
+            "Q121-15",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Physical100->103 without flows or fill ownership exports account PnL3 and unallocated residual3, no sleeve NAV. With supported attribution+4/-1, sleeve sums3/residual0; parent/child IDs cannot count an execution twice.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-UNATTRIBUTED-ACCOUNT",
+      "foundation": "Deterministic source lineage, attributed sums plus explicit residual and missing-capital/ownership status.",
+      "foundation_work_packages": [
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "26.10",
+        "26.14",
+        "41.5"
+      ],
+      "mutation_checks": [
+        "Split PnL by guessed allocation weights",
+        "Sum independent full-capital curves as shared physical equity",
+        "Count parent and child postings twice"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "CAPITAL_FACTS"
+      ],
+      "requirement": "Shared account without fill attribution returns account-only results, not fabricated alpha sleeves.",
+      "requirement_id": "API-27",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_one_mixed_packet_has_no_second_capital_premium_or_claim_income"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Product settlement conventions, executed package hedging and real-family integration; no universal risk-free claim.",
+          "phase_ids": [
+            "Q121-06",
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Actual spot+1 and linear-1 base-equivalent, mark100->110: spot value+10/derivative-10, price PnL0. Supplied fee1 leaves net PnL-1, not0; no unfilled target is substituted for the hedge.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-SPOT-LINEAR-OFFSET",
+      "foundation": "Actual mixed-asset/linear postings and qualified whole-value exposure under identical unit/multiplier/mark assumptions.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "38.2",
+        "38.8"
+      ],
+      "mutation_checks": [
+        "Offset requested rather than actual position",
+        "Hide costs to report neutrality",
+        "Include derivative notional as a NAV asset"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Opposite spot/linear actual exposures on one price tape offset ideal price PnL; costs remain separate.",
+      "requirement_id": "HDA-01",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "marked_claims_pay_without_second_income_and_locked_assets_stay_unspendable"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "downstream": [
+        {
+          "obligation": "Actual reward entitlement/payment/lock calendars and dependent package hedge responses; not deferred claim bookkeeping.",
+          "phase_ids": [
+            "Q121-05",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Claim5 BASE already valued at S100 contributes500 value and delta5. Payout replaces claim5 with owned5, unchanged NAV/delta. If owned5 remains locked, spendable stays0 until an explicit availability event.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-MARKED-CLAIM-PAYOUT",
+      "foundation": "Claim-to-owned transfer and actual exposure/availability derived from the same native state.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "38.2",
+        "38.8",
+        "30.2.1"
+      ],
+      "mutation_checks": [
+        "Retain both claim and owned payout in value/delta",
+        "Recognize already-accrued yield again at payment",
+        "Use custody value as spendable"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Accrued marked reward/claim payout cannot add yield or delta twice; locked/spendable differs from custody value.",
+      "requirement_id": "HDA-03",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_quote_liability_is_not_base_delta_and_fx_is_an_independent_factor"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE"
+      ],
+      "dependency_owners": [
+        {
+          "obligation": "Stable typed factor/asset/numeraire identities; this04 packet has not exercised their integration, and no new02 approval or global re-certification is implied.",
+          "phase_ids": [
+            "Q121-02"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "downstream": [
+        {
+          "obligation": "Product-specific native payoff/settlement and sensitivity integration.",
+          "phase_ids": [
+            "Q121-06"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Spot1 BASE at S100 financed by100 QUOTE debt has net value0 but dV/dS=+1 at fixed reporting FX1; do not compute1-100 BASE. For a separate native10 QUOTE cash position, reporting-FX derivative is10 QUOTE.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-QUOTE-DEBT-FACTOR",
+      "foundation": "Typed native liability and whole-value factor/numeraire snapshots using Q121-02 identities/units.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "38.2",
+        "38.4",
+        "38.8"
+      ],
+      "mutation_checks": [
+        "Subtract numeric quote debt from base units",
+        "Treat a zero NAV snapshot as zero sensitivity",
+        "Alias FX factor to price factor"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Quote-funded debt is not base debt; base/quote/FX factor mapping is independent.",
+      "requirement_id": "HDA-04",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_three_currency_output_fees_follow_real_received_quantities"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Quote-size/lot admission, graph-driven matching, partial/failure/dust/unwind and real-family public-route triangle closure.",
+          "phase_ids": [
+            "Q121-08",
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "100A, rates A->B2/B->C3/C->A1/6, no rounding: no-fee terminal100A. Fee1% of received currency each leg gives198B,588.06C,97.0299A; each fee/quantity is posted once, no theoretical proceeds are spendable early.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-TRIANGLE-OUTPUT-FEES",
+      "foundation": "Replay supplied ordered conversion fills/fees through the same native asset authority, checking each next-leg available balance.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "39.3",
+        "39.7"
+      ],
+      "mutation_checks": [
+        "Use gross200B for leg2",
+        "Use reporting FX as an executed conversion",
+        "Post theoretical full-cycle profit without supplied fills"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "NATIVE_RESERVATION"
+      ],
+      "requirement": "Fair-rate triangle with output-currency fees uses actual native outputs and does not bypass fills.",
+      "requirement_id": "LEG-04",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "partial_quote_fee_budget_retains_only_required_remainder_and_shared_dust"
+      ],
+      "actual_scope_limit": "Financial cash contention only; matching liquidity and alias/scheduler integration remain Q121-09/11.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION"
+      ],
+      "dependency_owners": [
+        {
+          "obligation": "Inherited deterministic scheduler/transaction boundary dependency, extended rather than replaced.",
+          "phase_ids": [
+            "Q121-03"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "downstream": [
+        {
+          "obligation": "Actual shared depth/trade consumption and package arbitration; cash-only04 conformance cannot close the liquidity half.",
+          "phase_ids": [
+            "Q121-09",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Cash100 and two proposed60-debit parents with explicit A-before-B priority: reserve/commitA60 leaves40, so strictB60 rejects; symbol aliases preserve this priority and same normalized financial state. Shared liquidity must also be finite in later matcher acceptance.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-SHARED-PARENT-RESOURCES",
+      "foundation": "Cash/resource contention and transactional reconciliation for supplied actual fills; intentional priority is an explicit input, not storage order.",
+      "foundation_work_packages": [
+        "Q121-04-W03",
+        "Q121-04-W04"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "39.7",
+        "7.5"
+      ],
+      "mutation_checks": [
+        "Reset cash availability per parent",
+        "Use symbol storage order instead of declared priority",
+        "Leak liquidity/resource delta after failed simulated transaction"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Two parents share finite cash/liquidity under deterministic intentional priority; rename does not create a new budget.",
+      "requirement_id": "LEG-08",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill",
+        "last_operation_failure_discards_all_staged_debt_claim_position_and_flow_deltas"
+      ],
+      "actual_scope_limit": "All visited financial stages; match/child/task/liquidity stages are not in this financial authority.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION",
+        "RETENTION"
+      ],
+      "dependency_owners": [
+        {
+          "obligation": "Inherited session/clock transaction foundation must incorporate new04 financial state.",
+          "phase_ids": [
+            "Q121-03"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "downstream": [
+        {
+          "obligation": "Extend faults and equality to their actual order/package/native matched state; venue matching and settlement finality remain distinct claims.",
+          "phase_ids": [
+            "Q121-08",
+            "Q121-11"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Faults at validate/reserve/risk-preview/match-plan/account-postings/child-task-updates/precommit restore all relevant assets/debt/claims/positions/basis/fees, reservations, orders/tasks, simulated candidate liquidity, generated events/cursors and metric deltas. Independent processed market history is unchanged, not rewound.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-PRECOMMIT-FAULTS",
+      "foundation": "Financial ownership of SIM_ACCOUNT_TRANSACTION, staged native posting/reservation journal and logical-state fingerprint equality.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W03",
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "39.5",
+        "39.6",
+        "39.8"
+      ],
+      "mutation_checks": [
+        "Inject only before validation and miss later-stage failures",
+        "Rollback balances but leak child event or metric",
+        "Rewind unrelated market events"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_RESERVATION",
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Every relevant precommit stage rolls back completely, without phantom events/fees/liquidity.",
+      "requirement_id": "ATM-07",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "postcommit_failures_preserve_exact_fill_watermark_and_poison_retry_in_each_retention",
+        "replay_failures_return_exact_committed_prefix_and_identify_uncommitted_operation"
+      ],
+      "actual_scope_limit": "Supplied financial facts only; lifecycle/risk/public integration remain assigned downstream.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION",
+        "RETENTION"
+      ],
+      "dependency_owners": [
+        {
+          "obligation": "Inherited session failure/cancellation/watermark safety integrates new account state.",
+          "phase_ids": [
+            "Q121-03"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "downstream": [
+        {
+          "obligation": "Package output failures and independently validated installed-artifact/durable evidence closure; no OS crash-durability claim from a local fault fixture.",
+          "phase_ids": [
+            "Q121-11",
+            "Q121-16"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "After committed buy2 at100 with fee0.002 BASE, fail feedback/audit completion: QUOTE-200/BASE+1.998 and commit watermark remain once; incomplete status and poisoned/unsafe-reuse guard persist. Retry/reconciliation cannot create a second fill or remove the first.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-POSTCOMMIT-OUTPUT-FAILURE",
+      "foundation": "Committed native facts survive feedback/reducer/output failure; typed incompleteness and safe retry/reuse disposition.",
+      "foundation_work_packages": [
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "39.6",
+        "39.8",
+        "17.6"
+      ],
+      "mutation_checks": [
+        "Restore prefill account after a report error",
+        "Reapply committed fill on output retry",
+        "Return successful audit without mandatory durable artifacts"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY"
+      ],
+      "requirement": "Postcommit output/audit failure preserves economic result/watermark without rollback or reapplication.",
+      "requirement_id": "ATM-08",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "admissible_recorded_facts_and_proposals_match_at_each_financial_boundary"
+      ],
+      "actual_scope_limit": "Identical financial packet with proposal/fact parity; new mixed public target/event lowering is NOT_RUN until Q121-08/15.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "RESERVATION",
+        "RETENTION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Bind and exercise actual supported public target/event adapters with the same full contract and installed/native provenance;04 internal oracle is not route acceptance.",
+          "phase_ids": [
+            "Q121-08",
+            "Q121-15"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "Equivalent declared exogenous intents/opening state/timing/fees/events/constraints yielding the same actual fills must give equal native postings, positions/basis, debt/claims, fees/PnL/NAV and statuses. If a route cannot express required detailed orders it refuses; it cannot discard them to force parity.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-EXOGENOUS-FINANCIAL-PACKET",
+      "foundation": "A common financial packet and native posting/valuation oracle; same actual fills/events compare per currency and event, not final equity alone.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "41.2",
+        "41.3",
+        "41.4",
+        "41.6"
+      ],
+      "mutation_checks": [
+        "Swap in a different fee/timing/carry convention",
+        "Compare only final equity",
+        "Replace a reactive decision path with a pre-generated tape and call it policy parity"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "EXOGENOUS_TARGET_EVENT"
+      ],
+      "requirement": "Exogenous target/vectorized and event routes have financial parity only under matched timing/fees/carry/constraints; unsupported detail is not silently simplified.",
+      "requirement_id": "ECO-02",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    },
+    {
+      "actual_passed_assertions": [
+        "test_one_mixed_packet_has_no_second_capital_premium_or_claim_income"
+      ],
+      "actual_scope_limit": "One actual mixed financial packet, not public package matching/lifecycle certification.",
+      "contract_tuple_refs": [
+        "ACCOUNT",
+        "EXPOSURE",
+        "CAPITAL",
+        "RETENTION"
+      ],
+      "downstream": [
+        {
+          "obligation": "Carry/receipt lifecycle, product payoff/settlement and risk laws applied to these same native financial facts.",
+          "phase_ids": [
+            "Q121-05",
+            "Q121-06",
+            "Q121-07"
+          ],
+          "status": "NOT_RUN"
+        },
+        {
+          "obligation": "Actual package facade lowering, executable hedge/repayment behavior and family public-route evidence;04 mixed accounting remains mandatory before that integration.",
+          "phase_ids": [
+            "Q121-11",
+            "Q121-12"
+          ],
+          "status": "NOT_RUN"
+        }
+      ],
+      "expected": "One opening capital source funds the spot/linear/qualified option-premium facts, bounded debt and marked claim packet. Each event has one posting owner and NAV decomposition; claim payment and principal leave value unchanged at fixed marks; option/linear notional and independently funded sleeve curves are not extra NAV. No unrequested sweep/conversion is fabricated.",
+      "final_evidence": [
+        "evidence/native-qualified.json",
+        "evidence/rust-final-004.json"
+      ],
+      "fixture_id": "P04-MIXED-SINGLE-AUTHORITY",
+      "foundation": "Mixed supplied financial facts share existing Rust native-currency authority and reconcile assets/debt/claims/product value/capital by physical scope.",
+      "foundation_work_packages": [
+        "Q121-04-W01",
+        "Q121-04-W02",
+        "Q121-04-W04",
+        "Q121-04-W05",
+        "Q121-04-W06"
+      ],
+      "full_requirement_status": "NOT_RUN_DEPENDENT_INTEGRATION",
+      "guide_sections": [
+        "41.2",
+        "41.6",
+        "27.3",
+        "31.2"
+      ],
+      "mutation_checks": [
+        "Add a separate arbitrage/options cash ledger to physical equity",
+        "Treat principal or paid marked claim as fresh profit",
+        "Auto-sweep asset balances to fund a later leg",
+        "Expose Python-replayed callback balances as native authority"
+      ],
+      "planned_example_executed_verbatim": false,
+      "planned_routes": [
+        "NATIVE_TYPED_REPLAY",
+        "MIXED_PACKAGE",
+        "CAPITAL_FACTS",
+        "NATIVE_EXPOSURE"
+      ],
+      "requirement": "Mixed spot/debt/receipt/perp/option package uses a single ledger without duplicated capital/NAV or fake sweep-to-funding.",
+      "requirement_id": "ECO-04",
+      "status": "FINANCIAL_SLICE_QUALIFIED"
+    }
+  ],
+  "schema": "quantbt.q12104.acceptance_coverage.v1",
+  "scope": {
+    "access_rule": "No private alpha/data or external account access.",
+    "approval": "Q121-04 local implementation/qualification only; no05+, CI, push or publication.",
+    "evidence_rule": "No missing observed L2, later calendar or package implementation blocks an otherwise complete independent04 accounting fixture. Conversely an04 fixture cannot promote those later capabilities.",
+    "implementation_owner": "Rust FinancialAccountV1 inside existing account substrate; Python typed packing and cold output adaptation only.",
+    "later_laws_not_certified": {
+      "Q121-05": "Rate/calendar/entitlement, borrowing/interest/reward/redemption/transfer lifecycle generation and sparse carry integration; supplied native postings remain required in04.",
+      "Q121-06": "Product-specific inverse/option/settlement/expiry/Greek laws; supplied premium/claim/basis financial facts remain required in04.",
+      "Q121-07": "Collateral-sensitive authorization, margin tiers, liquidity/risk actions and liquidation policy;04 still owns reservation/account/valuation facts.",
+      "Q121-08": "Order acceptance, effective revisions/cancels/TIF and actual callback feedback integration.",
+      "Q121-09": "Liquidity/matching/queue/latency and observed-data qualification.",
+      "Q121-10": "Parent algorithms, protection and replacement races.",
+      "Q121-11": "Package/hedge graph, native spread/RFQ and shared resource integration.",
+      "Q121-12": "Arbitrage-family conformance and real public-route pilots.",
+      "Q121-13": "Canonical qualified returns/unit-NAV, archive/evidence and APF input service.",
+      "Q121-14": "APF contribution/dependence and research-execution comparison.",
+      "Q121-15": "Cross-route/WFO/retention/performance and canonical rendering integration.",
+      "Q121-16": "Independent installed-package/release evidence and final review."
+    },
+    "required_q12104": [
+      "Native-currency operation/posting state for assets, principal/accrual, claims, positions/basis, fees and capital",
+      "Economic valuation, availability/reservations, provenance and actual financial exposure",
+      "Preview/reserve/commit/release journals, remaining budgets and precommit versus postcommit failure laws",
+      "Supplied ordered fill/financial-event replay, facts preserved despite modeled risk discrepancy",
+      "Source-authorized correction/dependency treatment, physical capital and attribution reconciliation",
+      "Incremental/full valuation comparison and canonical retention-independent financial outputs"
+    ]
+  },
+  "scope_decisions_and_ambiguities": [
+    {
+      "decision": "Owner explicitly approved04 on the existing feature branch. Local coherent commits only; unrelated historical plan edit remains unstaged.",
+      "id": "P04-SCOPE-01",
+      "status": "RESOLVED"
+    },
+    {
+      "decision": "Owner deferred03 cost optimization until the execution flow is fuller. Preserve all original NOT_MET evidence; no03 performance waiver or relabeling.",
+      "id": "P04-SCOPE-02",
+      "status": "OWNER_DEFERRED_NOT_PASS"
+    },
+    {
+      "decision": "Exact typed request/native symbol/artifact hashes bound in final report; legacy rust_v2 remains linear, public routes unchanged.",
+      "id": "P04-SCOPE-03",
+      "status": "BOUND_INTERNAL_ONLY"
+    },
+    {
+      "decision": "Financial flow/deficit facts qualified04; canonical returns/bankruptcy reducers and APF remain13/15.",
+      "id": "P04-SCOPE-04",
+      "status": "EXPLICIT_DOWNSTREAM_BOUNDARY"
+    },
+    {
+      "decision": "Supplied financial facts are04; calendars/rates/entitlement/product lifecycle generation remain05/06, not a reason to skip04 posting tests.",
+      "id": "P04-SCOPE-05",
+      "status": "EXPLICIT_DOWNSTREAM_BOUNDARY"
+    },
+    {
+      "decision": "Prior02/03 receipts remain historical. New04 financial witnesses do not promote later session/order/package integration.",
+      "id": "P04-SCOPE-06",
+      "status": "DEPENDENCY_EVIDENCE_RETAINED"
+    }
+  ],
+  "source_reuse_points": [
+    {
+      "meaning": "Existing Rust account substrate to extend; not a separate account authority.",
+      "path": "rust/crates/quantbt-engine/src/account/mod.rs",
+      "symbols": [
+        "AccountState",
+        "PositionBook",
+        "LinearGrossCrossAccountV1",
+        "LinearAccountTransactionV1"
+      ]
+    },
+    {
+      "meaning": "Existing linear replay contract retained, not relabeled mixed-native support.",
+      "path": "rust/crates/quantbt-engine/src/fill_replay.rs",
+      "symbols": [
+        "FillReplayConfigV2",
+        "FillReplayFillV2",
+        "FillReplayOutputProfileV2"
+      ]
+    },
+    {
+      "meaning": "Legacy linear bridge unchanged. Explicit native-currency adapter is src/quantbt/core/financial_replay.py; no old rust_v2 relabeling.",
+      "path": "src/quantbt/core/fill_replay_v2.py",
+      "symbols": [
+        "FillReplayTapeV2",
+        "run_fill_replay_v2_native"
+      ]
+    },
+    {
+      "meaning": "Preserve numba_v1/rust_v2 contracts and defaults; no invented public mixed-native symbol or backend value.",
+      "path": "src/quantbt/endpoint.py",
+      "symbols": [
+        "QuantBTEndpoint.fill_replay"
+      ]
+    }
+  ],
+  "sources": {
+    "capital_contract": "capital_attribution_contract.md",
+    "detailed_guide": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-04",
+    "execution_plan_reference": "docs/upgrades/q121-04/test_execution_plan.json",
+    "exposure_contract": "actual_projected_exposure_contract.md",
+    "numeric_policy_reference": "docs/upgrades/q121-02/numeric_policy.json",
+    "owner_amendments": [
+      "ADJ-01",
+      "ADJ-02",
+      "ADJ-03",
+      "ADJ-05",
+      "ADJ-07"
+    ],
+    "phase_plan": "upgrade/implement.md#q121-04",
+    "register_sections": [
+      "20.2",
+      "20",
+      "26.14",
+      "34.1",
+      "34.2",
+      "38.8",
+      "39.7",
+      "39.8",
+      "41.6"
+    ],
+    "required_sections": [
+      "Q121-04.A-I",
+      "7",
+      "8",
+      "17",
+      "27",
+      "30.2",
+      "30.3",
+      "30.4",
+      "31.2",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ]
+  },
+  "status": "QUALIFIED_FINANCIAL_FOUNDATION_ONLY"
+}

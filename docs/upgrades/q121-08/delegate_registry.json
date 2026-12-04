@@ -1,0 +1,21 @@
+{
+  "schema": "quantbt.q12108.delegates.v1",
+  "main_is_sole_build_test_owner": true,
+  "delegates": [
+    {"id": "01a1aee1-b3fe-7f22-aaed-135ea16cc390", "role": "read-only actual-source/architecture/public-route review", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1aee6-d0e5-7eb3-a31f-5f30798b0db7", "role": "pure per-order lifecycle algebra author; no arena/account or execution permission", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1aef0-b4cb-7b81-914d-ed47d9104e21", "role": "exact financial-operation binding helper author; no account/order owner or execution permission", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1aefe-774f-74d3-b8f9-5276676cbf8d", "role": "Python immutable order request records author only", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af0a-f277-70b1-abdc-ff4c4319d8b2", "role": "mechanical organization of13 existing financial helper test bodies", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af12-7562-7663-87ff-3d016151d757", "role": "atomic generated-event batch primitive in existing causal clock", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af1c-2f58-7ea2-97bf-a13b124a95c5", "role": "native FullSession partial-parent and reduce-only FOK bug fixes", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af38-dbac-7b80-8c8f-b9c5c0151d71", "role": "received order report projection and bounded metadata", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af3a-237a-7d51-bfba-216c7ec14b53", "role": "shared risk completion preflight helper and independent cases", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af4c-4d18-71b3-bb12-d164dba0ee04", "role": "cold order-request lowering into existing native financial boundary", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af5b-01b3-7c41-930c-0911ee64c9b2", "role": "readonly typed order/received output adaptation", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af65-de4e-79d2-9495-65bca9795409", "role": "legacy Python FOK/parent acceptance parity fix and public cases", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af7b-3126-7bc0-b877-fe828c28f56e", "role": "legacy public cold report reconciliation only", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af7b-73d5-7f91-9506-a5ead75885a8", "role": "effective rule component/11 tests/document author; main runtime integration separate", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1afa4-58ff-7e80-ade6-0efef5d2d1dc", "role": "read-only review; two source-derived witnesses returned, awaiting main execution", "status": "CLOSED", "build_test_permission": false}
+  ]
+}

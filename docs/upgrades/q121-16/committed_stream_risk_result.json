@@ -1,0 +1,121 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "current_fresh_restores": 12,
+    "fresh_process_restores": 16,
+    "inherited_fill_observations": 32,
+    "original_native_books": 54,
+    "physical_original_fills": 75,
+    "restored_recovery_appends_refused_before_original_end": 2,
+    "same_owner_prefix_observations": 12
+  },
+  "advances": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "da8c52ef645638bca1b4ba1cce52f43ecafff7510a87d1dab8c6470c10f9c99e",
+    "core_sdist_rebuilt_wheel": "a80aa304388e267b742be95f5351b4df871501baa584d7fe46edeecae1f4ffda",
+    "core_wheel": "a80aa304388e267b742be95f5351b4df871501baa584d7fe46edeecae1f4ffda",
+    "native_elf": "2d589aad5ba7a11f9023e7ac33126d3aa23d9e420bd8ec4a6e545fb81e64399a",
+    "native_wheel": "acc5f59851fe52b40e87135c149189e9b61aae6c3fb524b98c40154e59c7c36e"
+  },
+  "capability": "financial_stream_committed_risk_report_v1",
+  "ci_release_push_calls": 0,
+  "committed_cross_report": {
+    "collateral": 153,
+    "deficit": 0,
+    "maintenance": 150,
+    "new_fills": 0
+  },
+  "committed_isolated_report": {
+    "closing_tick": 60,
+    "collateral": 56,
+    "deficit": 34,
+    "explicit_fee_count": 1,
+    "free_native_cash": 176,
+    "maintenance": 90,
+    "new_fills": 1,
+    "realized_pnl_count": -40
+  },
+  "compiler_cleanup": {
+    "ci_release_calls": 0,
+    "distinct_inodes": 423,
+    "files": 436,
+    "host_pids": 186,
+    "inventory_sha256": "a676b24cdc31f15e57dad3918481bd2321e0d81d807fd9ec4f491b258b69ea36",
+    "observed_free_delta_bytes": 357117952,
+    "protected": 1317,
+    "removed_logical_bytes": 355669216,
+    "status": "PASS"
+  },
+  "default_promotion": false,
+  "expired_fx_unavailable": true,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "fx_available_at": 10,
+  "fx_declared_received_at": 13,
+  "isolated_and_cross_concurrent": true,
+  "maintenance_order_arrival": 11,
+  "matching_and_accounting_same_original_facts": true,
+  "native_engine_ignored": 12,
+  "native_engine_passed": 1035,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 162054144,
+  "ohlc_paths": "declared",
+  "old_provider_guard": true,
+  "original_frozen_cross_report": {
+    "collateral": 296,
+    "deficit": 4,
+    "maintenance": 300
+  },
+  "original_rust_boundaries_missing": true,
+  "prelaunch_stops": [
+    "build-core-foreign-risk-01",
+    "public-sdist-wheel-committed-risk-isolated-stale-suffix-01",
+    "source-committed-risk-cold-01",
+    "wheel-committed-risk-pure-01"
+  ],
+  "price_basis": "committed_carry_prices_v2",
+  "readback_sha256": {
+    "sdist-wheel": "e98d79605002ba21b20dda5efe704bfcecca4869e9fdec2b07326495ed44aea7",
+    "source": "e98d79605002ba21b20dda5efe704bfcecca4869e9fdec2b07326495ed44aea7",
+    "wheel": "e98d79605002ba21b20dda5efe704bfcecca4869e9fdec2b07326495ed44aea7"
+  },
+  "removed_scratch_logical_bytes": 37198568,
+  "retained_failed_commands": [
+    "public-original-fx-maintenance-cross-constant-01",
+    "public-original-fx-maintenance-cross-recovery-01",
+    "public-original-fx-maintenance-isolated-constant-01",
+    "public-original-fx-maintenance-isolated-constant-02",
+    "public-original-fx-maintenance-isolated-recovery-01",
+    "public-original-fx-maintenance-isolated-recovery-02",
+    "public-source-fx-maintenance-cross-recovery-prefix-01",
+    "public-source-fx-maintenance-cross-recovery-suffix-02",
+    "public-source-fx-maintenance-cross-stale-prefix-01",
+    "public-source-fx-maintenance-isolated-recovery-prefix-01",
+    "public-source-fx-maintenance-isolated-recovery-suffix-02",
+    "public-source-fx-maintenance-isolated-stale-prefix-01",
+    "public-source-paired-committed-risk-01",
+    "public-source-paired-committed-risk-02",
+    "source-committed-risk-pure-01"
+  ],
+  "retired_consumer_files": 1520,
+  "retired_consumer_logical_bytes": 16880746,
+  "route": "event_driven/orders/rust/financial-stream/committed-live-v2-risk/audit",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3319,
+  "terminal_custody_sha256": "cde0a39b804171b1280e9c5ed1d9514a681beebdbe76db536f7e5c21d8f055f9",
+  "whole_requested_program_complete": false
+}

@@ -8,6 +8,8 @@ the facade can re-export the helpers for compatibility without an import cycle.
 
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
+from numbers import Integral, Real
 from typing import Any, Mapping, TYPE_CHECKING, Sequence
 
 import numpy as np
@@ -25,27 +27,85 @@ def _normalize_schedule(value: str) -> str:
 
 
 def _candidate_ids(values, *, expected_size: int | None) -> np.ndarray:
+    if expected_size is not None and (type(expected_size) is not int or expected_size < 0):
+        raise ValueError("expected_size must be a non-negative integer or None")
     if values is None:
         if expected_size is None:
             raise ValueError("candidate_ids are required")
         values = np.arange(expected_size, dtype=np.uint64)
-    raw = np.asarray(values)
+    # Object ingress preserves mixed Python integers before NumPy can promote
+    # them to float64. Native integer arrays keep a vectorized, lossless path.
+    raw = np.asarray(values) if isinstance(values, np.ndarray) else np.asarray(values, dtype=object)
     if raw.ndim != 1 or (expected_size is not None and len(raw) != expected_size):
         raise ValueError("candidate_ids must be a one-dimensional array matching candidate rows")
     if raw.dtype.kind == "b":
         raise ValueError("candidate_ids must be non-negative integer identifiers, not booleans")
-    try:
-        numeric = np.asarray(raw, dtype=np.float64)
-    except (TypeError, ValueError) as exc:
-        raise ValueError("candidate_ids must be finite non-negative integer identifiers") from exc
-    if not np.isfinite(numeric).all() or np.any(numeric < 0.0) or np.any(numeric != np.floor(numeric)):
-        raise ValueError("candidate_ids must be finite non-negative integer identifiers")
-    if np.any(numeric > np.iinfo(np.uint64).max):
-        raise ValueError("candidate_ids exceed the native uint64 range")
-    identifiers = np.ascontiguousarray(numeric.astype(np.uint64, copy=False))
+    maximum = (1 << 64) - 1
+    if raw.dtype.kind in "iu":
+        if raw.dtype.kind == "i" and np.any(raw < 0):
+            raise ValueError("candidate_ids must be finite non-negative integer identifiers")
+        identifiers = np.array(raw, dtype=np.uint64, order="C", copy=True)
+    else:
+        normalized = []
+        for value in raw:
+            try:
+                if isinstance(value, (bool, np.bool_)):
+                    raise ValueError("boolean identifier")
+                if isinstance(value, Integral):
+                    identifier = int(value)
+                elif isinstance(value, (str, Decimal)):
+                    number = Decimal(value)
+                    if (not number.is_finite() or not 0 <= number <= maximum
+                            or number != number.to_integral_value()):
+                        raise ValueError("non-integral identifier")
+                    identifier = int(number)
+                elif isinstance(value, Real):
+                    identifier = int(value)
+                    if value != identifier:
+                        raise ValueError("non-integral identifier")
+                else:
+                    raise ValueError("unsupported identifier type")
+                if not 0 <= identifier <= maximum:
+                    raise ValueError("identifier outside uint64 range")
+            except (TypeError, ValueError, OverflowError, InvalidOperation) as exc:
+                raise ValueError("candidate_ids must be finite non-negative integer identifiers within uint64") from exc
+            normalized.append(identifier)
+        identifiers = np.array(normalized, dtype=np.uint64, order="C")
     if len(np.unique(identifiers)) != len(identifiers):
         raise ValueError("candidate_ids must be unique")
     return identifiers
+
+
+def _signal_audit_preflight(owner, batch, selected_candidate_ids):
+    selected = _candidate_ids(selected_candidate_ids, expected_size=None)
+    owner.runtime_budget.require_preflight(
+        bars=len(owner.runner.full_runner.idx), workers=owner.workers,
+        native_memory_bytes=_estimated_runner_market_bytes(owner.runner) + batch.intent_ingest_bytes,
+        metric_rows=len(selected) * len(owner.folds), audit_rows=len(selected) * len(owner.folds),
+    )
+    return selected
+
+
+def _validate_signal_batch(owner, batch, batch_type):
+    if not isinstance(batch, batch_type):
+        raise TypeError("batch must be NativeWfoPreparedSignalBatchV2")
+    if owner.closed:
+        raise RuntimeError("native WFO runtime is closed")
+    batch._require_open()
+    if batch._plan_fingerprint != owner.plan_fingerprint:
+        raise ValueError("prepared native WFO batch belongs to a different immutable runtime plan")
+    if batch._runtime_id != owner._identity.session_id:
+        raise ValueError("prepared native WFO batch belongs to a different runtime session")
+
+
+def _signal_batch_budget(owner, values, *, audit):
+    candidates = int(values.shape[0] if values.ndim == 2 else values.shape[1])
+    rows = candidates * len(owner.folds)
+    owner.runtime_budget.require_preflight(
+        bars=len(owner.runner.full_runner.idx), workers=owner.workers,
+        native_memory_bytes=_estimated_runner_market_bytes(owner.runner) + int(values.nbytes),
+        metric_rows=rows, audit_rows=rows if audit else 0,
+    )
 
 
 def _native_parameter_matrix(values, candidates: int) -> np.ndarray | None:

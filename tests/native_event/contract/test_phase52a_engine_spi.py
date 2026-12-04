@@ -50,7 +50,7 @@ def _prepared(backend: str, profile: RunProfile = RunProfile.AUDIT):
         endpoint_mode="orders",
         input_mode="orders",
         requested_backend=backend,
-        execution_contract_id="event_lifecycle_v3_next_open",
+        execution_contract_id="event_lifecycle_v2_next_bar_close",
         strategy_mode=StrategyMode.STATIC_COMMANDS,
         workload=WorkloadClass.STATIC_COMMAND_TAPE,
         profile=profile,
@@ -62,7 +62,6 @@ def _prepared(backend: str, profile: RunProfile = RunProfile.AUDIT):
         public_result=profile is not RunProfile.SCORE,
         required_capabilities=(
             "native_event_v2_full_contract",
-            "event_lifecycle_v3_next_open",
         ) if backend == "rust" else (),
     )
     plan = resolve_execution_plan(request)
@@ -75,13 +74,14 @@ def _prepared(backend: str, profile: RunProfile = RunProfile.AUDIT):
         lows={"BTC": frame["low"]},
         opens={"BTC": frame["open"]},
         volumes={"BTC": frame["volume"]},
-        funding_rate=0.0001,
+        funding_rate=1 / 8192,
         symbols=["BTC"],
         contract_size=10.0,
         leverage=5.0,
-        fee_rate=0.0005,
+        fee_rate=1 / 2048,
         account=AccountConfig(initial_capital=10_000.0, leverage=5.0),
-        execution=ExecutionConfig(slippage_bps=3.0),
+        # 9.765625 bps is exactly 1/1024, preserving strict summary parity.
+        execution=ExecutionConfig(slippage_bps=9.765625),
         use_funding=True,
     )
     return plan, preparation

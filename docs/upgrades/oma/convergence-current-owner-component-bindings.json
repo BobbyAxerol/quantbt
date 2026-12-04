@@ -1,0 +1,227 @@
+{
+  "attachments": {
+    "10": {
+      "cleanup": {
+        "bytes": 452,
+        "path": ".maturin/convergence-acceptance/attempt-110/run/cleanup-receipt.json",
+        "sha256": "366a74ef1dd6997ba05394e00a1dbd042906aeccf3b05dd8a294a9b82c81e90d"
+      },
+      "current_guard_fixture": {
+        "bytes": 10612,
+        "path": "tests/q12116/test_product_order_expiry.py",
+        "sha256": "bfc6779be6b2d90853a244eaebc1dd96acc56a23a7a490a5cb7840c10b249dd8"
+      },
+      "current_guard_roles": {
+        "direct": {
+          "case_ids": [
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-risk-plan-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-risk-plan-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-risk-plan-pooled-cross]"
+          ],
+          "xml": {
+            "bytes": 2340,
+            "path": ".maturin/convergence-acceptance/attempt-110/run/direct.xml",
+            "sha256": "bd6b5521bace52184a33c175b8b6d665ae890b1b0347e4577045b95e2f5fd916"
+          }
+        },
+        "rebuilt": {
+          "case_ids": [
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[bare-risk-plan-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[typed-risk-plan-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-order-bundle-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-order-bundle-pooled-cross]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-risk-plan-isolated]",
+            "test_missing_retirement_authority_is_refused_at_every_ingress[mapping-risk-plan-pooled-cross]"
+          ],
+          "xml": {
+            "bytes": 2340,
+            "path": ".maturin/convergence-acceptance/attempt-110/run/rebuilt.xml",
+            "sha256": "e8f2d91d8d588701d8b56f6384756b51949e1c8f8517ee7a376fe2e77d699380"
+          }
+        }
+      },
+      "execution": {
+        "bytes": 5621,
+        "path": ".maturin/convergence-acceptance/attempt-110/run/execution-receipt.json",
+        "sha256": "b4a2175a0b9d3a568287a69667006f548d472dce2f26e99821effc14ebe28270"
+      },
+      "guard_cleanup_result": {
+        "actual_free_bytes_delta": 12288,
+        "actual_free_inodes_delta": 3,
+        "global_retained_bytes": 536002560,
+        "protected_hash_count": 42,
+        "retained_bytes": 94208
+      },
+      "guard_cleanup_wrapper": {
+        "bytes": 436,
+        "path": ".maturin/convergence-acceptance/attempt-110/cleanup-a110.py",
+        "sha256": "aaa801000ce283794719e75d6523ca5faeb3968ad185772b1f893a23c9a62005"
+      },
+      "guard_elapsed_seconds": 11.252649642061442,
+      "producer_handoff": {
+        "bytes": 14467,
+        "path": "docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md",
+        "sha256": "e8154ebf4a443301b4fa5da9baf83610634f5aa5a95312883aeecf206362e63c"
+      },
+      "retirement_guard_source_adopted": "f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d",
+      "scope": "Unadmitted request cannot trigger native import. Probe has preloaded the exact runtime; the fixture spies on request-time import.",
+      "synthetic_detached_readback": {
+        "bytes": 5701,
+        "path": "docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json",
+        "sha256": "555d41a472f8aa32c338f82a86a12500d899c6a29899804b0999e565ceb61974"
+      },
+      "unresolved": "Signed actual cash, registered membership and cutoff, exact independent disposition"
+    },
+    "4": {
+      "actual_fill_lots": [
+        6,
+        3
+      ],
+      "evidence": {
+        "bytes": 9391,
+        "path": "docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json",
+        "sha256": "cbba0775b546bb3e3342975351452505e5977461fa569d20d25d5f0ad7001db0"
+      },
+      "fixture": {
+        "bytes": 11377,
+        "path": "tests/packages_q12111/test_oma_package_contention.py",
+        "sha256": "73cb1e0317bdb4e56eca02736c4565d2a7d28788eaf23174aafc57fb45332d7f"
+      },
+      "id": "OMA:PAK-06",
+      "parent_units": [
+        3,
+        5
+      ],
+      "scope": "Modeled spread partial fill and incomplete parent",
+      "target_lots": [
+        10,
+        5
+      ],
+      "unresolved": "Firm quote validity and actual settlement finality"
+    },
+    "7": {
+      "checked_sources": [
+        {
+          "bytes": 6947,
+          "path": "src/quantbt/contracts/minute_resolution.py",
+          "sha256": "b824040788fe04ccb311f761cf20f92511c19e1b7638867193b5eb690d1ae283"
+        },
+        {
+          "bytes": 23526,
+          "path": "src/quantbt/core/financial_replay.py",
+          "sha256": "f30ae4b88a498f9867891cbb23acf41a117e75b01fb299ecfb32f0675b0fcbba"
+        }
+      ],
+      "missing_proof": "Public typed minute-to-native producer for HTF cadence, separate market-input roles, intraminute path and continuation.",
+      "scoped_bar_evidence": {
+        "bytes": 12225,
+        "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+        "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1"
+      },
+      "static_direct_callsite_search": [
+        "src/quantbt/contracts/minute_resolution.py"
+      ],
+      "status": "PUBLIC_FULL_PRODUCER_AND_INPUT_GATE_OPEN"
+    },
+    "9": {
+      "comparator_archive_admitted": false,
+      "comparison_executed": false,
+      "historical_installed_manifest": {
+        "bytes": 280130,
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-owned-03/dependencies.json",
+        "sha256": "1b91a3a667e37bfb18d7e57a3029cfee14225f380fc54b52ad328deb8ccfb87a"
+      },
+      "historical_owner_intake": {
+        "bytes": 20713,
+        "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+        "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+      },
+      "ids": [
+        "OMA:SRC-07",
+        "OMA:VAL-02"
+      ],
+      "lock": {
+        "bytes": 394562,
+        "path": "uv.lock",
+        "sha256": "685377013c50be0d53b15c8646f022c95a33a7726db730900d63b55fb19ee15b"
+      },
+      "quantbt_side": {
+        "direct": {
+          "bytes": 3484,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-54/direct-result.json",
+          "sha256": "f3e2febe89c00d6f7010dfdd8b2363d6ba9530ad8c94bf34de45b20b422dd739"
+        },
+        "rebuilt": {
+          "bytes": 3486,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-54/rebuilt-result.json",
+          "sha256": "249a33a04a8d7509c92b082cf5886b35d83700e4e338151ab0bfb9e99aff7ced"
+        },
+        "source": {
+          "bytes": 3486,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-54/source-result.json",
+          "sha256": "346886b80f8f6498a2b24616befc2722f92dfef8434dc50f07df8519f7b0b4ec"
+        },
+        "tape": {
+          "bytes": 2000,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-54/tape.json",
+          "sha256": "0773c47577c70524045ac8d5a9cf8bf25f08e239e0fbbfd21af44be82f49a62d"
+        }
+      },
+      "release_version": "1.230.0",
+      "scope": "historical release locator and exact QuantBT-side tape",
+      "sdist": {
+        "hash": "sha256:cc7eaa247e640e46588094fcca44f34f4b6330eeec41e9247068f2500921757d",
+        "size": 9519123,
+        "upload-time": "2026-06-29T12:04:09.982Z",
+        "url": "https://files.pythonhosted.org/packages/f7/33/af01e6a9d26b9594228a903eb00b7175d82777955cc331aab0faffbc614e/nautilus_trader-1.230.0.tar.gz"
+      },
+      "wheel": {
+        "hash": "sha256:8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9",
+        "size": 182608916,
+        "upload-time": "2026-06-29T11:59:20.916Z",
+        "url": "https://files.pythonhosted.org/packages/c7/ce/f5d1ebe03896d5dc5c0e77a99bea3959d7cc78338e6b575981835dbd82ed/nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl"
+      },
+      "wheel_name": "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl"
+    }
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "hosted_ci_dispatched": false,
+  "new_external_data_reads": 0,
+  "oma_review_inputs": {
+    "bytes": 76686,
+    "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+    "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+  },
+  "open_authority_rows": 23,
+  "open_groups": 10,
+  "owner_register": {
+    "bytes": 488656,
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+  },
+  "readback_runtime_executions": 0,
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.oma_current_owner_component_bindings.v1",
+  "status": "SCOPED_COMPONENTS_BOUND_ALL_AUTHORITY_ROWS_OPEN",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "verifier": {
+    "bytes": 9189,
+    "path": ".maturin/convergence-acceptance/attempt-111/bind_oma_components.py",
+    "sha256": "f470ee704075875dd05e270fe5e67bac95427c13c6292786ab98de47de791ce6"
+  }
+}

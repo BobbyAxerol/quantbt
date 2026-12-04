@@ -114,7 +114,7 @@ def test_scalar_score_matches_public_audit_metrics_without_accounting_paths():
     assert scalar.metadata["score_pandas_materialized"] is False
     assert all(value is False for value in scalar.metadata["score_retained_paths"].values())
     assert not hasattr(scalar, "accounting")
-    assert_scalar_report_parity(scalar.metrics, audit, atol=1e-12)
+    assert_scalar_report_parity(scalar.metrics, audit, atol=1e-12, modeled_event_v2=True)
     assert scalar.final_equity == audit.equity.iloc[-1]
     assert endpoint.result is audit
 

@@ -1,0 +1,203 @@
+{
+  "schema": "quantbt.ri.phase2.custody_continuity_84.v1",
+  "status": "INHERITED_GAP_PINS_UNCHANGED_RECOVERY_OPEN",
+  "ri": "17ad7de9036c76f49b9c3a1e6effe04351db0e5e",
+  "q121": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+  "parent": "2badecb329f0c45b81a94850e29d6aea06cd75ca",
+  "metadata_events": {
+    "83": {
+      "added_files": 191,
+      "authorized_changed_files": 10,
+      "removed_files": 0
+    },
+    "84": {
+      "added_files": 152,
+      "authorized_changed_files": 8,
+      "removed_files": 0
+    }
+  },
+  "events_on_known_gaps": 0,
+  "verified_expected_sha256": 15991,
+  "distinct_historical_observed_hashes": 1,
+  "index_paths": {
+    "82": 536333,
+    "83": 536524,
+    "84": 536676
+  },
+  "mark_owner_readback": {
+    "commit": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+    "committed_pins": 10,
+    "staged_plan_hunk_verified": true,
+    "original_rows": 4,
+    "native_wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+    "original_opening_marks": [
+      100,
+      300
+    ],
+    "original_shortfall": [
+      0,
+      130
+    ],
+    "owner_controls": {
+      "maintenance_per_owner": [
+        12.5,
+        16
+      ],
+      "margin_modes": [
+        "isolated",
+        "pooled cross"
+      ],
+      "native_opening_mark": 125,
+      "physical_suffix_fills": 0,
+      "pooled_maintenance": [
+        25,
+        32
+      ],
+      "subsequent_observed_mark": 160,
+      "unchanged_cash": true
+    },
+    "owner_affected_native_per_role": 58,
+    "ri_consumer_rerun_pending": true
+  },
+  "missing_paths": 15988,
+  "changed_paths": 3,
+  "guide": {
+    "workspace_path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+    "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+    "recovered": false
+  },
+  "recovered_paths": 0,
+  "signed_dispositions": 0,
+  "external_file_reads": 0,
+  "independent_looks": 0,
+  "peak_rss_bytes": 423563264,
+  "inputs": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/admission-plan.patch": {
+      "sha256": "54d0dfe741a045b0e489226f2d7f2516af73c091307e5ecbe62c67b1252827ee",
+      "bytes": 1957
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.json": {
+      "sha256": "c08870868956cf81767165df1f709c292c7cf464bf00e52c6ffb3e7b7b9f5a28",
+      "bytes": 4645
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.json": {
+      "sha256": "72aaf47cc48064fb13557b3a585426a1baca9ed84aace0af750b91b0c03d9599",
+      "bytes": 11471
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-83.json": {
+      "sha256": "c3c33991ac5d206d97927855ad4fc26def154ce81b54ba1676d50aeab2729cad",
+      "bytes": 31158
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": {
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+      "bytes": 38140
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": {
+      "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+      "bytes": 876258
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": {
+      "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+      "bytes": 876255
+    },
+    ".maturin/q121-16-8/attempt-002/imported-product-preflight-82/exit-custody.json": {
+      "sha256": "aaf609c89b210fe8f540184e6c581b8e92493f3a1d4a56f29c4cc76e75b9177a",
+      "bytes": 1784
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-014-fx-83/admission.json": {
+      "sha256": "66ca495556f73a98648c3d596a4542ac653f827e209a54fd50c368d732ef6403",
+      "bytes": 171752
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-opening-continuity-83/exit-custody.json": {
+      "sha256": "78b8dfbeaa650c69a47b0cb8c52336272595398d6c6daccd81dd2ee9f065caef",
+      "bytes": 1816
+    },
+    "upgrade/local/ri-v1.2/tools/q121_runtime/protected_custody.py": {
+      "sha256": "c7275bccb827d455f61d0637a0241aa8f8049182bc44e23376c8642a1e8c8412",
+      "bytes": 2563
+    },
+    ".maturin/q121-16-8/attempt-002/imported-product-preflight-82/publication-delta.json": {
+      "sha256": "641774d3d6963a05a6813d54e53de1ec9f4d68f3d991621f1e20ab7b0eda3139",
+      "bytes": 58513
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-opening-continuity-83/publication-delta.json": {
+      "sha256": "89092966f869ec52afcd1a22e3b1dc1eef4bced2b2b405e50fef905cf070c0fb",
+      "bytes": 47397
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-opening-continuity-83/final-validation.json": {
+      "sha256": "5aa96f9960136c27ccc2ada799c25d81434fdd342271879441d470ead35bf251",
+      "bytes": 1887
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/exit-custody.json": {
+      "sha256": "956df6984fe5391764cc0253c29b1ad45d147bc06e689244bafd6aa8f557f815",
+      "bytes": 1832
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/opening.json": {
+      "sha256": "21a1c6866a80c5d437115a2d8b6d323eb00582e2849d0392221c8b87f4138183",
+      "bytes": 734
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/publication-delta.json": {
+      "sha256": "d422142b84aeecbe39be663b28da4033fc77a569f2b3f1071cdeced107afb204",
+      "bytes": 38527
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/final-validation.json": {
+      "sha256": "ec7f2aa6280f7ba529026cea1a792fb7140e02007f4f65c087aabc9f5b2a2b7d",
+      "bytes": 1657
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/commit.log": {
+      "sha256": "f3282f2c2161045a98321b8424f53bf0d45b25c5f8b963f3b03b0eca38d1fa82",
+      "bytes": 395
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/stage-receipt.json": {
+      "sha256": "45864da54f9f7aac71c9d3a4336d0720a86a3ff3aed8f29bc3c33ac26ace7cc6",
+      "bytes": 762
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/staged-plan.patch": {
+      "sha256": "36467460334ca2ce24c87c8906b16169884cc5c82035dab6d76e74126e571322",
+      "bytes": 1261
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/original.json": {
+      "sha256": "93a60d448d67530a65fe76c4c49fa8cadd10bbeaa7831a52bc6173a7e6120dca",
+      "bytes": 183675
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/producer/core-artifacts.json": {
+      "sha256": "a68201972f452e8d474e6224a6984d55eb2844dcb62363d883d6ff99f6c6e834",
+      "bytes": 448497
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": {
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "bytes": 3537
+    }
+  },
+  "retained": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/admission-plan-01.patch": "1df2955e879f2e9fffbe0a26bfb939a0498a40838b4bbc6a5e1de80b88649a51",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/admission-plan.patch": "54d0dfe741a045b0e489226f2d7f2516af73c091307e5ecbe62c67b1252827ee",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/command-01.log": "aa74001b7be51a2840c3e07ab0bf0ec045dd47f8645064314573479e099f53e9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/command.log": "e1bb48fbb6d274b213130e497f5c59d480d5a277b25def0599ea12f842e6d9b9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/filesystem-before.txt": "da4c10bf1c76ce123db4e537d4e9c57f6438302c4c342e3c279a7e859da98508",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/timing-01.log": "519040faef627bc7ca3ff8cc31e3c951d0078ac4326b843675d454bc28b166a8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/timing.log": "1ebe2d2ebe4b25fe92fdfbfde1158123c9221564720475378a208292acaa7a0c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/verified.json": "1f9e9be9fc2c5308d60a5ef9a8b520e85648795c4fda7e650e8dd6e68f39feb8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/verify-01.py": "e86491a44224d45bea75021c124cccff7392aadd90bb0d185e89a1fa0699d812",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-83/verify.py": "b5812ba8e267a4b8d520cc7757fb2945a2982d34d1e54a5ee83cc59b3456585b"
+  },
+  "first_preflight_failure": "Workspace relative V1 guide key used to query an absolute manifest path. Corrected and rerun.",
+  "cleanup": {
+    "status": "PASS_NO_SCRATCH_CREATED",
+    "remaining_scratch_bytes": 0,
+    "input_pins_reverified": 24,
+    "retained_bytes": 31771,
+    "free_bytes_before": 6090469376,
+    "free_bytes_after": 6089838592,
+    "observed_free_bytes_change": -630784,
+    "free_inodes_before": 5641784,
+    "free_inodes_after": 5641780
+  },
+  "resource_budget": {
+    "workers": 1,
+    "seconds": 120,
+    "rss_bytes": 536870912,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120
+  }
+}

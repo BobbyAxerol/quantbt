@@ -518,18 +518,32 @@ def test_cold_restore_and_strict_payload_failures(data):
 def test_frozen_sources_and_current_qualified_sources_are_separate():
     from hashlib import sha256
     import subprocess
+    from tests.meta_selection.current_source_assertions import current_source_rejects_historical_certificate
+    from tools import m5_12_ci_rust_amendment as ci_rust
     from tools import portfolio_repair_source_guard as guard
+
+    source = current_source_rejects_historical_certificate(guard.verify_current_source)
+    qualification = guard._qualification_manifest()
+    receipt = ci_rust.manifest(guard)
     root = Path(__file__).resolve().parents[2]
     manifest = json.loads((root / "benchmarks/optimization/meta_selection/model_research_v1/ridge_v1_freeze.json").read_text())
-    changed = []
+    reviewed = guard._committed_source_hashes(receipt["source_commit"], receipt["scopes"])
+    baseline = guard._committed_source_hashes(qualification["baseline_commit"], qualification["scopes"])
+    repair_changed = {name for name in baseline.keys() | reviewed.keys() if baseline.get(name) != reviewed.get(name)}
+    archived_changed = set()
+    current_changed = set()
     for name, expected in manifest["source_sha256"].items():
         current = (root / name).read_bytes()
         historical = subprocess.check_output(["git", "show", f"{manifest['source_commit']}:{name}"], cwd=root)
         assert sha256(historical).hexdigest() == expected
+        if reviewed[name] != expected:
+            archived_changed.add(name)
         if current != historical:
-            changed.append(name)
-    assert "rust/native_event/src/qms_numeric.rs" in changed
-    source = guard.verify_current_source()
-    assert source["current_source_qualified"] and source["historical_receipts_unchanged"]
-    assert set(changed) <= set(source["repair_changed_sources"])
-    assert not source["financial_numeric_source_unchanged"]
+            current_changed.add(name)
+    assert "rust/native_event/src/qms_numeric.rs" in archived_changed & current_changed
+    assert archived_changed <= repair_changed
+    successor_delta = subprocess.check_output(
+        ["git", "diff", "--name-only", receipt["source_commit"], source["source_commit"]], cwd=root, text=True,
+    ).splitlines()
+    assert current_changed <= repair_changed | set(successor_delta)
+    assert receipt["financial_numeric_source_unchanged"] is False

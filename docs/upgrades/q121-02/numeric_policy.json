@@ -1,0 +1,52 @@
+{
+  "analytics": {
+    "representation": "finite_f64",
+    "tolerance": "absolute_plus_relative_by_explicit_unit"
+  },
+  "common_lot": {
+    "capacity": "0.50",
+    "common_step": "0.30",
+    "feasible": "0.30",
+    "ratios": [
+      "1",
+      "1"
+    ],
+    "steps": [
+      "0.06",
+      "0.10"
+    ]
+  },
+  "exact": {
+    "counts": "signed_int64",
+    "exports": "decimal_strings_and_integer_counts",
+    "grids": "positive_exact_decimal_quantum",
+    "intermediates": "checked_symmetric_signed_int128",
+    "max_decimal_scale": 18,
+    "tolerance": "NONE"
+  },
+  "native_extension_status": "NOT_BUILT",
+  "not_claimed": [
+    "full fixed-point rewrite",
+    "posted affordability from budget helper"
+  ],
+  "phase": "Q121-02",
+  "price_domains": [
+    "positive",
+    "nonnegative",
+    "signed",
+    "bounded_inclusive"
+  ],
+  "rounding": {
+    "currency_posting": "per_event_explicit_policy_not_aggregate",
+    "limit_buy": "floor",
+    "limit_sell": "ceiling",
+    "mark": "half_even",
+    "trigger_buy": "ceiling",
+    "trigger_sell": "floor"
+  },
+  "schema": "quantbt.numeric_policy.v1",
+  "shared_corpus": {
+    "path": "rust/crates/quantbt-domain/tests/fixtures/q121_numeric_v1.tsv",
+    "sha256": "dfae4f2030d5d17d68d8bc34d2b47d836bdaccf119f4d80c46ae6ab099301c78"
+  }
+}

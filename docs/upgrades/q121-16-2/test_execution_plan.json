@@ -1,0 +1,27 @@
+{
+  "schema": "quantbt.q121162.test_execution_plan.v1",
+  "phase": "Q121-16.2",
+  "entry_commit": "751e3c2",
+  "continuation_entry_commit": "16b14f1",
+  "semantic_freeze": "OWNER_APPROVED_TRANSPORT_RECORDED_RETENTION_OWNERSHIP_2026_11_08",
+  "authorization": "OWNER_APPROVED_LOCAL_ONLY",
+  "pair": {"core": "1.2.1", "native": "0.4.4"},
+  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib"],
+  "external_scratch": [],
+  "limits": {
+    "numeric_threads": 1,
+    "concurrent_build_or_test_owners": 1,
+    "owned_rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296,
+    "retained_bytes": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "forecast_peak_incremental_bytes": 4294967296,
+    "per_command_timeout_seconds": 900
+  },
+  "native_build": "ONLY_AFTER_SOURCE_FREEZE_AND_ADMISSION",
+  "network": "NOT_AUTHORIZED",
+  "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED",
+  "future_subphases": "NOT_AUTHORIZED"
+}

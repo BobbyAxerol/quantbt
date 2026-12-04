@@ -1,0 +1,24 @@
+{
+  "schema": "quantbt.q121161.test_execution_plan.v1",
+  "phase": "Q121-16.1",
+  "authorization": "OWNER_APPROVED_LOCAL_ONLY",
+  "pair": {"core": "1.2.1", "native": "0.4.4"},
+  "internal_scratch_children": ["pytest", "numba", "hypothesis", "matplotlib"],
+  "external_scratch": [],
+  "limits": {
+    "numeric_threads": 1,
+    "concurrent_build_or_test_owners": 1,
+    "owned_rss_bytes": 2147483648,
+    "scratch_bytes": 536870912,
+    "retained_bytes": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "forecast_peak_incremental_bytes": 536870912,
+    "per_command_timeout_seconds": 900
+  },
+  "network": "NOT_AUTHORIZED",
+  "native_build": "NOT_PLANNED",
+  "future_subphases": "NOT_AUTHORIZED",
+  "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED"
+}

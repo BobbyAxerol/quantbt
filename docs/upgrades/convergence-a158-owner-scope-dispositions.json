@@ -1,0 +1,193 @@
+{
+  "cleanup": {
+    "deleted_paths": [],
+    "free_after": {
+      "free_bytes": 6229204992,
+      "free_inodes": 5478929
+    },
+    "free_before": {
+      "free_bytes": 6229204992,
+      "free_inodes": 5478929
+    },
+    "same_git_status": true,
+    "scratch_inventory": [],
+    "source_and_receipt_hashes_passed": 90
+  },
+  "current_artifacts": {
+    "core_direct_and_rebuilt_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+  },
+  "decision_source": {
+    "engineering_review": "Three delegated technical reviews. Source grants, custodian decisions and final release signoffs are separately attributable.",
+    "ownership_reference": {
+      "path": ".github/CODEOWNERS",
+      "sha256": "e36ec1d7755747a97f1a6192e81f8e72befd6f42221159a81426b7343ca9f478"
+    },
+    "scope": "User directed implementation of the exact Q121, OMA and RI decisions and source conditions in the previous scoped table.",
+    "type": "direct_maintainer_instruction_in_project_conversation"
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-158/ADMISSION.md",
+      "sha256": "338cb0dfeeb44a7ef9bd447082eabb612019b36b02f51b066c39031c1967b9bc"
+    },
+    "seal_scope_dispositions.py": {
+      "path": ".maturin/convergence-acceptance/attempt-158/seal_scope_dispositions.py",
+      "sha256": "e5df5ca2006b069cbd7474b5025b4634203516ffdc574fdb73761f0e3f777879"
+    },
+    "verification.json": {
+      "path": ".maturin/convergence-acceptance/attempt-158/verification.json",
+      "sha256": "cd6d2d31ae0ecac0be203f16a69fde2003749b4c4be1ba2bed49cdd3223805a9"
+    },
+    "verification.log": {
+      "path": ".maturin/convergence-acceptance/attempt-158/verification.log",
+      "sha256": "9e89af951e1c2d8c426eea4709689079670e142d129ad2df9b1602be227d665e"
+    },
+    "verification.time": {
+      "path": ".maturin/convergence-acceptance/attempt-158/verification.time",
+      "sha256": "dc9c09aa6afcdb8ebf59be75cf9940fbec9f3e680eb8c0f88c8b1d75bbc10c56"
+    },
+    "verify_scope_inputs.py": {
+      "path": ".maturin/convergence-acceptance/attempt-158/verify_scope_inputs.py",
+      "sha256": "b02d268d7feefb74f1ef58682ef1074c997913c1a46364c462d5ef90874daa79"
+    }
+  },
+  "gate_e": {
+    "dispatch_authorized": false,
+    "review_required": true,
+    "status": "OPEN"
+  },
+  "operations": {
+    "benchmark_runs": 0,
+    "builds": 0,
+    "functional_test_runs": 0,
+    "hosted_ci_runs": 0,
+    "optimizer_calls": 0,
+    "original_reads": 0,
+    "releases": 0
+  },
+  "receipt_joins": [
+    {
+      "path": "docs/upgrades/convergence-a154-owner-evidence-readback.json",
+      "sha256": "073ce250f48ba6f8dad483b9808466ef4ec43b2fa52f49d6f509745866a0952c"
+    },
+    {
+      "path": "docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json",
+      "sha256": "7476bc7d0293b0dfabe6deb6132a7708a9524265f8080443e864fff62028b6d4"
+    },
+    {
+      "path": "docs/upgrades/convergence-a156-acc09-sdk15-installed.json",
+      "sha256": "b72d96d92c6771cefe36a36f59685ee9b692930cdd6891fc3a4b9d06e2885fec"
+    }
+  ],
+  "recorded_on_utc": "2026-12-02",
+  "review_checkout": {
+    "commit": "736da766eca7c7f891bbfaf0725c422c226099a6",
+    "tree": "9e995083704048cc101701397d9586274c4d5518"
+  },
+  "ri_int02": {
+    "intake_and_owners": {
+      "path": "docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md",
+      "sha256": "78b62312beab99c99f0a925d0c7435188309010be9ee6917d78a8b4375b502ff"
+    },
+    "mandatory_gate": "OPEN",
+    "original_reads": 0,
+    "ri_f_looks": 0,
+    "source_authority_required": "Current grant against the pinned original, or path-level decision by the relevant custodian and producer, accepted by the applicable guide gate.",
+    "source_dispositions": {
+      "A01": {
+        "original_claim": "EXCLUDED",
+        "required": "Exact original prepared request, fee alias configuration and same-run account/fill receipt for notional 2000 at 4 bps with fee 0.8.",
+        "status": "NEEDS_REPRO"
+      },
+      "A04": {
+        "original_claim": "EXCLUDED",
+        "required": "Exact corrective exit with the same account/venue and order, fill, cancel and report trace, retention and actual receipt clock.",
+        "status": "NEEDS_REPRO"
+      },
+      "A06": {
+        "original_claim": "EXCLUDED",
+        "required": "Exact matched data and route inputs with declared resolution, funding, sizing and fill quantity across direct and prepared.",
+        "status": "NEEDS_REPRO"
+      },
+      "Regime Lab": {
+        "original_claim": "EXCLUDED",
+        "registered_archive": "regime-lab-main.zip",
+        "registered_archive_sha256": "2765bd069a5caf16921c3df03dfafd8f090f4fdd2de5e1550a5ce390c87a980f",
+        "registered_audit": "REGIME_LAB_ACTUAL_SOURCE_AUDIT_VI.md",
+        "registered_audit_sha256": "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+        "required": "Authorized location and current grant for registered scope, or named custodian disposition under the applicable guide.",
+        "status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE"
+      }
+    }
+  },
+  "runtime": {
+    "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "schema": "quantbt.convergence.a158-owner-scope-dispositions.v1",
+  "scope_decisions": {
+    "oma": {
+      "bar1m_default": "OFF",
+      "c11_capability": "PUBLIC_PRODUCER_OPEN",
+      "excluded_claims": [
+        "C1.1",
+        "full BAR1M"
+      ],
+      "new_producer_implemented": false,
+      "remaining_authority_rows": 23,
+      "remaining_groups": 10,
+      "reopen": "Typed public parent-close producer and ExecutionPlan, causal clocks and warm/cold oracles on that route.",
+      "retained_claims": [
+        "named modeled profile and fixture controls",
+        "fixed-fact valuation",
+        "qualified feedback and checkpoint",
+        "named A156 SDK-15 example and archive"
+      ],
+      "scope_status": "ADOPTED_MODELED_SCOPE",
+      "technical_review": {
+        "path": "docs/upgrades/oma/oma-12-report.md",
+        "sha256": "014b551d47514b9e6e9c35646d82add4ec89811011d48b0125d7304c0d352b37"
+      }
+    },
+    "q121_r05": {
+      "acc12_owner_scope_report": "REVIEWED_FOR_DECLARED_SCOPE",
+      "acc12_whole_requirement_pass": false,
+      "excluded_claims": [
+        "Mode 1 speedup",
+        "same work",
+        "Mode 1 performance certification"
+      ],
+      "phase_16_7_and_16_8": "OPEN_APPLICABLE_EXITS",
+      "reopen": "Require authentic relevant B0/ENTRY counters or a qualified separately registered WorkCapture comparison.",
+      "scientific_verdict": "INCONCLUSIVE_BENCHMARK",
+      "scope_status": "ADOPTED_NARROW_SCOPE",
+      "technical_review": {
+        "path": "docs/upgrades/q121-16/CONVERGENCE_PRE_CI_Q121_REVIEW.md",
+        "sha256": "076a180b01686fc4a38798fa8677cc00cc3b2fba734f289578325a0cacb78a8d"
+      }
+    },
+    "ri_v11_01": {
+      "active_migration": "EXCLUDED_V11_31_REQUIRED_IF_CLAIMED",
+      "final_ri_signoffs_open": 29,
+      "receipt_e_rows_where_applicable": [
+        "01",
+        "11",
+        "12",
+        "19",
+        "27",
+        "28",
+        "29"
+      ],
+      "scope": "A096 mapped source and aliases, single optimizer/score and exactly nine A155/A155B installed cases per role on A151.",
+      "scope_status": "ADOPTED_READBACK_ONLY",
+      "technical_review": {
+        "path": "docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md",
+        "sha256": "78b62312beab99c99f0a925d0c7435188309010be9ee6917d78a8b4375b502ff"
+      }
+    }
+  },
+  "status": "SCOPE_DECISIONS_ADOPTED_PRE_CI_OPEN"
+}

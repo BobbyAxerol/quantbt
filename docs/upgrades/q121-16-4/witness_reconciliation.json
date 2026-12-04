@@ -1,0 +1,84 @@
+{
+  "schema": "quantbt.q121164.witness_reconciliation.v1",
+  "status": "WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION_NOT_PHASE_CLOSED",
+  "admission": "docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_ADMISSION.md",
+  "report": "docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md",
+  "generated_evidence": ".maturin/q121-16-4/attempt-001/witness-reconciliation-01",
+  "phase": "Q121-16.4_OPEN",
+  "whole_card_passes_issued": 0,
+  "old_projection_or_receipts_modified": false,
+  "new_finance_replays_tests_builds_imports_network": 0,
+  "later_phase_activation": false,
+  "proofs": {
+    "native_current": {
+      "receipt": ".maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/receipt.json",
+      "junit": ".maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/junit.xml",
+      "expected_parent_status": "PASS",
+      "scope": "CURRENT_SOURCE_CURRENT_LOCAL_NATIVE_SYNTHETIC_CONFORMANCE_NOT_OBSERVED_PROFILE",
+      "wheel_sha256": "7b0fc622079364bc9523fb3801eb3fa1d1352c1343afa817bc4c363ac7c1f19c"
+    },
+    "apf_retained": {
+      "receipt": ".maturin/q121-16-2/attempt-001/transport-final-regression/receipt.json",
+      "junit": ".maturin/q121-16-2/attempt-001/transport-final-regression.xml",
+      "expected_parent_status": "PASS",
+      "scope": "RETAINED_APF_PYTHON_COMPONENTS_SELECTED_SOURCE_UNCHANGED_NOT_CURRENT_NATIVE_OR_164_ARCHIVE_CHAIN"
+    },
+    "ownership_historical": {
+      "receipt": ".maturin/q121-16/attempt-001/native-stable-final/receipt.json",
+      "junit": ".maturin/q121-16/attempt-001/native-stable.xml",
+      "expected_parent_status": "FAIL_RETAINED",
+      "scope": "ONLY_NAMED_INDIVIDUAL_PASS_NODES_HISTORICAL_ARTIFACT_PARENT_REMAINS_FAIL"
+    },
+    "rename_historical": {
+      "receipt": ".maturin/q121-16/attempt-001/current-financial-regression/receipt.json",
+      "junit": ".maturin/q121-16/attempt-001/financial.xml",
+      "expected_parent_status": "PASS",
+      "scope": "HISTORICAL_PYTHON_SINGLE_INSTRUMENT_NO_FEE_NO_CARRY_FUNCTION_SLICE_ONLY"
+    }
+  },
+  "groups": [
+    {"id": "J05-01", "gap": "D05", "cards": ["T18", "CAU-06"], "proof": "native_current", "file": "tests/carry_q12105/test_native_carry.py", "functions": ["test_actual_entitlement_is_frozen_before_later_fills_and_final_rate_payment", "test_late_yield_fails_without_using_later_inventory"], "claim": "Actual-lot frozen funding entitlement and future payment prefix; late yield is an explicit rejection witness, not successful future reward capture."},
+    {"id": "J05-02", "gap": "D05", "cards": ["T18", "CAU-06"], "proof": "native_current", "file": "tests/families_q12112/test_late_entitlement.py", "functions": ["test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding", "test_future_fill_revision_and_payment_rate_do_not_change_prefix"], "claim": "Sealed funding survives later fill correction; explicit funding correction remains distinct. Synthetic supplied clock law only."},
+    {"id": "J05-03", "gap": "D05", "cards": ["E121-12", "CAU-07"], "proof": "native_current", "file": "tests/families_q12112/test_funding_calendar.py", "functions": ["test_w02_future_fixing_cannot_be_used_before_publication"], "claim": "Synthetic unpublished fixing cannot alter the earlier account; not real fixing/payment clock admission."},
+    {"id": "J05-04", "gap": "D05", "cards": ["E121-12", "CAU-07"], "proof": "native_current", "file": "tests/families_q12112/test_receipt_options.py", "functions": ["test_future_official_fixing_cannot_change_earlier_actual_fills_or_cash"], "claim": "Synthetic direct-cash fixing prefix and later financial positive control; not the post-April expiry-future convention."},
+    {"id": "J05-05", "gap": "D05", "cards": ["CAU-12"], "proof": "native_current", "file": "tests/orders_q12108/test_public_recorded_reports.py", "functions": ["test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal"], "claim": "Producer report correction and received-prefix isolation; APF current-archive chain remains separate."},
+    {"id": "J06-01", "gap": "D06", "cards": ["T01", "T77"], "proof": "native_current", "file": "tests/families_q12112/test_receipt_options.py", "functions": ["test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics"], "claim": "Receipt forms, retention and symbol-key offset meet fixed financial oracles; not complete renamed/rescaled traces for every family."},
+    {"id": "J06-02", "gap": "D06", "cards": ["T02", "T77"], "proof": "native_current", "file": "tests/products_q12106/test_public_product_runtime.py", "functions": ["test_option_quantity_quantum_multiplier_and_third_currency_fee"], "claim": "One explicit quantity quantum/multiplier/fee-FX configuration, not paired economic-unit rescaling."},
+    {"id": "J06-03", "gap": "D06", "cards": ["T01"], "proof": "rename_historical", "file": "tests/contracts/test_q121_identity_profiles.py", "functions": ["test_public_execution_alias_rename_preserves_single_instrument_economics"], "allow_changed_test_file_with_original_projection_function_digest": true, "claim": "Unchanged historical function slice; Python single-instrument equity/quantity/fee equality, not current-native all-family evidence."},
+    {"id": "J07-01", "gap": "D07", "cards": ["T58", "T64", "E121-28"], "proof": "native_current", "file": "tests/risk_q12107/test_scenarios_and_paths.py", "functions": ["test_joint_opposites_cancel_common_path_but_not_independent_basis_shock", "test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label", "test_short_premium_option_shock_preserves_signed_value_and_actual_cash"], "claim": "Independent snapshot risk/scenario values and worsening hedge close; opening short-option holdings do not certify post-order short-option admission."},
+    {"id": "J07-02", "gap": "D07", "cards": ["E121-19", "E121-20"], "proof": "native_current", "file": "tests/packages_q12111/test_public_financial_packages.py", "functions": ["test_financed_graph_preserves_rate_recall_fx_and_actual_funding_between_fills", "test_recalled_financed_graph_is_solvent_but_cash_short_without_free_repayment"], "claim": "Changed rates/recall/FX/funding plus actual fills/repayment; positive NAV is not spendable debt currency."},
+    {"id": "J07-03", "gap": "D07", "cards": ["E121-20"], "proof": "native_current", "file": "tests/carry_q12105/test_native_carry.py", "functions": ["test_rate_change_and_partial_payments_preserve_expense_once"], "claim": "Piecewise ordinary rate and partial repayments; no implicit quota/grace/tier-law qualification."},
+    {"id": "J07-04", "gap": "D07", "cards": ["E121-27", "E121-28"], "proof": "native_current", "file": "tests/risk_q12107/test_collateral.py", "functions": ["test_native_unit_tier_edges_not_risk_currency_edges"], "claim": "Collateral-tier units/edges, not interest-free borrowing tiers."},
+    {"id": "J07-05", "gap": "D07", "cards": ["E121-27", "E121-28"], "proof": "native_current", "file": "tests/risk_q12107/test_vintages_and_identity.py", "functions": ["test_unqualified_profile_never_becomes_zero_margin_or_gross_fallback"], "claim": "Missing/future/stale/unsupported risk profiles fail closed."},
+    {"id": "J07-06", "gap": "D07", "cards": ["T64"], "proof": "native_current", "file": "tests/packages_q12111/test_risk_recovery.py", "functions": ["test_client_waits_for_shock_receipt_before_declared_liquidation"], "claim": "Received-clock actual full close; not actual partial liquidation with fees and remaining deficit."},
+    {"id": "J07-07", "gap": "D07", "cards": ["E121-28"], "proof": "native_current", "file": "tests/families_q12112/test_receipt_options.py", "functions": ["test_joint_option_perp_risk_increases_when_actual_hedge_is_closed"], "claim": "Actual hedge-close fills increase IM on the declared joint profile; no universal reduce-only margin exemption."},
+    {"id": "J09-01", "gap": "D09", "cards": ["R121-04"], "proof": "ownership_historical", "file": "tests/native_event/test_q12103_context_snapshot.py", "functions": ["test_generic_context_has_owned_immutable_visible_row_after_copy_or_pickle"], "claim": "Historical generic owned snapshots; current financial callback lifetime is a different tuple."},
+    {"id": "J09-02", "gap": "D09", "cards": ["R121-04", "R121-06"], "proof": "ownership_historical", "file": "tests/native_event/test_q12103_ffi.py", "functions": ["test_q12103_escaped_batch_arrays_are_owned_immutable_across_reset_and_drop", "test_q12103_callback_thread_reentry_and_cancellation_are_process_bounded"], "claim": "Historical held views, thread reentry and cancellation; not literal SIGINT or current-artifact qualification."},
+    {"id": "J09-03", "gap": "D09", "cards": ["ECO-11"], "proof": "native_current", "file": "tests/families_q12112/test_triangle_venues.py", "functions": ["test_independent_fraction_reference_preserves_fees_and_first_divergence"], "claim": "Independent terminal Fraction arithmetic is executed. Function name does not establish an event-level first-divergence report."},
+    {"id": "J09-04", "gap": "D09", "cards": ["R121-04"], "proof": "native_current", "file": "tests/orders_q12108/test_public_recorded_reports.py", "functions": ["test_copy_pickle_inputs_and_returned_history_have_no_mutable_aliases"], "claim": "Current financial request/result immutable alias checks, not escaped callback worker/GIL stress."}
+  ],
+  "d08_component_join": ".maturin/q121-16-4/attempt-001/witness-reconciliation-01/d08-component-join.json",
+  "d08_scope": "23_NAMED_SELECTORS_62_RETAINED_PARAMETER_CASES_NOT_62_NEW_RUNS_NOT_WHOLE_ARCHIVE_CHAIN",
+  "rust_log_witnesses": [
+    {"gap": "D05", "source": "rust/crates/quantbt-engine/tests/q121_product_lifecycle.rs", "function": "future_fixing_mutation_prefix_duplicates_retention_and_pending_checkpoint_are_equal"},
+    {"gap": "D05", "source": "rust/crates/quantbt-engine/tests/q121_carry_lifecycle.rs", "function": "future_rate_ratio_and_financial_fill_mutations_leave_same_replay_prefix"}
+  ],
+  "remaining_tuples": [
+    {"id": "U01", "gaps": ["D05"], "scope": "Public receipt ratio/reward entitlement/payout availability mutations with actual actor prefix, financial prefix and later positive control; all supported receipt forms; unsupported late entitlement must still reject.", "state": "PUBLIC_COMPOSITION_NOT_WITNESSED", "execution": "SEPARATE_NATIVE_FIXTURE_ADMISSION"},
+    {"id": "U02", "gaps": ["D05"], "scope": "Short registered real-price funding recipe with future final-rate/entitlement-correction mutation on declared artifact; existing market exit-price mutation retained, no new optimizer.", "state": "REAL_RECIPE_MUTATION_NOT_WITNESSED", "execution": "SEPARATE_FINANCIAL_ADMISSION"},
+    {"id": "U03", "gaps": ["D06"], "scope": "Accepted family/profile matrix: entity rename and economic-unit denomination changes with inverse-normalized complete postings/commands/fees/risk/residual comparison; explicit unsupported profiles.", "state": "FULL_PUBLIC_METAMORPHISM_MATRIX_NOT_WITNESSED", "execution": "SEPARATE_BOUNDED_FIXTURE_ADMISSION"},
+    {"id": "U04", "gaps": ["D07"], "cards": ["T58"], "scope": "Actual short-option order under insufficient post-fill margin, with independently expected reject/admit and no ghost fill/reservation.", "state": "POST_ORDER_ADMISSION_NOT_WITNESSED", "execution": "CONTRACT_AND_NATIVE_FIXTURE_ADMISSION"},
+    {"id": "U05", "gaps": ["D07"], "cards": ["T64"], "scope": "Actual declared partial liquidation, actual fees, surviving position/debt, revaluation and explicit remaining deficit/bankruptcy; planner proposal/full close alone do not suffice.", "state": "PARTIAL_EXECUTION_NOT_WITNESSED", "execution": "CAPABILITY_REVIEW_AND_NATIVE_FIXTURE_ADMISSION"},
+    {"id": "U06", "gaps": ["D07"], "cards": ["E121-20"], "scope": "Interest-free quota/grace/borrowing tiers and missing-versus-zero rate; use an admitted existing law or explicit unsupported capability, never reinterpret collateral tiers as borrow tiers.", "state": "PROFILE_LAW_AND_WITNESS_INCOMPLETE", "execution": "SEMANTICS_APPROVAL_IF_NEW_LAW_REQUIRED"},
+    {"id": "U07", "gaps": ["D07"], "scope": "Independent dynamic admission/reservation oracle across working/fill/fee/profile changes, comparing expected IM/MM and resize/reject before mutation; not only supplied-fill NAV or snapshot risk.", "state": "INDEPENDENT_DYNAMIC_ADMISSION_NOT_WITNESSED", "execution": "SEPARATE_BOUNDED_ORACLE_ADMISSION"},
+    {"id": "U08", "gaps": ["D08"], "cards": ["CAU-12", "CAU-15", "ECO-09", "ECO-10"], "scope": "Retained 16.4 packet -> explicit revision/roles/flows/FX archive -> canonical return/APF -> report/export with preserved invalid masks/obligations and no finance; producer rights stay 16.4, APF decision/estimator/visual acceptance stays 16.6.", "state": "CURRENT_REAL_ARCHIVE_FULL_CHAIN_NOT_EVALUATED", "execution": "SEPARATE_COLD_CONSUMER_PROTOCOL_NOT_NEW_MARKET_RUN"},
+    {"id": "U09", "gaps": ["D09"], "cards": ["R121-04", "R121-06"], "scope": "Current-artifact held views/reset/drop plus financial callback lifetime, bounded reentry/cancel and literal SIGINT/partial-status/resource-release; retain historical individual PASS and aggregate FAIL.", "state": "CURRENT_ARTIFACT_AND_INTERRUPT_TUPLES_NOT_WITNESSED", "execution": "SEPARATE_RESTORE_AND_BOUNDED_RUNTIME_ADMISSION"},
+    {"id": "U10", "gaps": ["D09"], "cards": ["ECO-11"], "scope": "Independent common-contract event trace and actual first divergent event/field report, with negative corruption control, fixed fees and unchanged tolerances; independent literal reference is allowed, Nautilus not mandatory.", "state": "FIRST_DIVERGENCE_REFERENCE_REPORT_NOT_WITNESSED", "execution": "COLD_TRACE_IF_SUFFICIENT_OTHERWISE_SEPARATE_TINY_FIXTURE_ADMISSION"},
+    {"id": "U11", "gaps": ["D09"], "scope": "Final source/wheel/sdist/platform installed pair, with dependency-bound reuse and only affected successor cases; old long campaigns remain certified solely on old tuples until a valid join exists.", "state": "FINAL_ARTIFACT_DEPENDENCY_Q121_16_8_NOT_EVALUATED", "execution": "LATER_SEPARATELY_APPROVED_QUALIFICATION_NOT_AUTHORIZED_NOW"}
+  ],
+  "d01_decision": "PENDING_OWNER_ACCEPT_SHORT_SCOPE_OR_REGISTER_MISSING_LONG_AND_COMBINED_CAMPAIGNS",
+  "d02_decision": "PENDING_OWNER_RETAIN_THROUGH_EXPIRY_THREE_CYCLE_BLOCK_OR_ADMIT_DATA_PROFILE_WORK",
+  "recommendation": "REUSE_FOUNDATIONS_FIRST_ADMIT_ONLY_U_TUPLES_APPROPRIATE_TO_ACCEPTED_TARGET_NO_OPTIMIZER_RERUN",
+  "next_phase": "NOT_ACTIVATED",
+  "publication": "NOT_AUTHORIZED"
+}

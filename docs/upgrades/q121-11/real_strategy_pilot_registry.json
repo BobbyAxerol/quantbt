@@ -1,0 +1,15 @@
+{
+  "schema": "quantbt.q12111.pilot_registry.v1",
+  "status": "EXECUTED_GENERIC_POLICY_PILOTS",
+  "pilot_kind": "GENERIC_POLICY_PILOT_NOT_PRIVATE_ALPHA_VALIDATION",
+  "public_packets": ["triangle3_fee", "triangle3_leftover", "hedge_partial_cancel_pending", "hedge_partial_cancel_effective", "hedge_100day_sparse", "firm_rfq_partial", "joint_risk_accepted", "joint_risk_rejected", "financed5leg", "redemption4leg", "declared_risk_recovery"],
+  "public_route": "QuantBTEndpoint.event_driven(input_mode=orders, backend=rust, accounting_backend=native_currency_v1).simulate(financial_request=request)",
+  "financial_ownership": "existing CarrySessionV1/FinancialAccountV1",
+  "packet_manifest": ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+  "tests": ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+  "cost": ".maturin/q121-11/attempt-001/package-cost-v5.json",
+  "measured_cost_protocol": "3 warmups plus15 fresh-account measured repeats for each of3 tiny public workloads",
+  "no_profitability_gate": true,
+  "private_alpha_runs": 0,
+  "observed_native_quote_pilot": "NOT_CERTIFIED"
+}

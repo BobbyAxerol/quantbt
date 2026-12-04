@@ -1,0 +1,16 @@
+{
+  "carry_whole_remaining_forecast": 4159221760,
+  "final_receipt_forecast_bytes": 16384,
+  "free_bytes": 9563627520,
+  "free_inodes": 5956272,
+  "not_a_continuous_peak_certificate": true,
+  "observed_at": 1794834884.3644617,
+  "proof_cap": 67108864,
+  "proof_retained_before_this_receipt": 64311296,
+  "schema": "quantbt.q121167.mode1_profile_closeout_resources.v1",
+  "scratch_bytes": 0,
+  "source_remaining_forecast": 12410880,
+  "status": "PASS_AT_FINAL_INDEX",
+  "worktree_cap": 150994944,
+  "worktree_inclusive_before_this_receipt": 138584064
+}

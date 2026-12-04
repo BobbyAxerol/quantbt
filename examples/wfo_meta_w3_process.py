@@ -1,4 +1,4 @@
-"""Synthetic W3 meta, reset-flat, original-pass witnesses; no private alpha.
+"""Synthetic W3 meta and reset-flat worker example using the V2 close clock.
 
 Run from an installed local C02 pair, in a dedicated single-thread process:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python examples/wfo_meta_w3_process.py
@@ -63,7 +63,7 @@ def run(worker_mode="process"):
     endpoint = QuantBTEndpoint.native_event_strategy(initial_capital=20_000., leverage=3.,
         fee_rate=.0004, use_funding=True, funding_rate=data.funding_rate,
         native_backend="rust", reactive_runtime="numeric_every_bar_v1",
-        reactive_kernel_mode="single_pass", execution_contract="event_lifecycle_v3_next_open")
+        reactive_kernel_mode="single_pass", execution_contract="event_lifecycle_v2_next_bar_close")
     config = WalkForwardConfig(split_mode="2024-03-01", split_frequency="monthly",
         window_mode="rolling", train_window="45D", min_train_bars=20, min_test_bars=8,
         target_mode="signal_notional", optimization_mode="mode_4_is_only_robust",

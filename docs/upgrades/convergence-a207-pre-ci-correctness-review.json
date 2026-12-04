@@ -1,0 +1,148 @@
+{
+  "cleanup": {
+    "attempt-207-installed": {
+      "observed_free_bytes": 184590336,
+      "observed_free_inodes": 6863
+    },
+    "attempt-207-pre-ci": {
+      "observed_free_bytes": 44589056,
+      "observed_free_inodes": 929
+    }
+  },
+  "core_artifacts": {
+    ".maturin/convergence-acceptance/attempt-207-installed/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "a8cee124f455856657d0e91939061aa22103a071e75bd3f9fcd49e855675bc6a",
+    ".maturin/convergence-acceptance/attempt-207-installed/artifacts-core/quantbt_engine-1.2.1.tar.gz": "241eb05adc83450331d3377bd3734a1bbdba8ee2dd871083fd72412d2445578e",
+    ".maturin/convergence-acceptance/attempt-207-installed/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "a8cee124f455856657d0e91939061aa22103a071e75bd3f9fcd49e855675bc6a"
+  },
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-207-installed/audit-entry.json": "a60a8fab0bded6623433a19a695f94d59d2085d9b2c2977a776b8963af65e420",
+    ".maturin/convergence-acceptance/attempt-207-installed/audit-retry-entry.json": "af76941c2738611636628d1a72ad6dd1515474f74e1fcdcd8979a5b1e6180eb6",
+    ".maturin/convergence-acceptance/attempt-207-installed/chronology-python.xml": "750cadb79f4dd8bee05dc44e549055499029a377f5151c40439b779429e1c56f",
+    ".maturin/convergence-acceptance/attempt-207-installed/cleanup.json": "fff33a1c646ad9033756242847398ae37d7a1348f9ab7eda140b147c84679a1f",
+    ".maturin/convergence-acceptance/attempt-207-installed/core-artifacts.json": "e65549b775d71d19a9daa1be7eaa6e55b2fe2e7a061520de6f47ff6531897b43",
+    ".maturin/convergence-acceptance/attempt-207-installed/direct-raw.jsonl": "9b22de5b27d62b8158a3d8c1002432b5b413eda6afe6f627bb34e6581856b7d8",
+    ".maturin/convergence-acceptance/attempt-207-installed/entry.json": "67a28549d58e69915eea401e9824136b772fe351f0c402a42e850beb10d15ef3",
+    ".maturin/convergence-acceptance/attempt-207-installed/issues.xml": "96d42af97722010034b0cdc68b7e12229a3a984db1ee04d2a9daaf57ede3550d",
+    ".maturin/convergence-acceptance/attempt-207-installed/rebuilt.xml": "ccdca4b2139552127d8a93c5f20281916bf7909cf48aa47c4006e26629f65d7d",
+    ".maturin/convergence-acceptance/attempt-207-installed/risk-bar1m.xml": "ba96003d5cf3124c5d5d427d3c4b1d6730fb3cf71aab55634674c419559f895a",
+    ".maturin/convergence-acceptance/attempt-207-installed/risk-carry.xml": "626e91db955617a2898276a8a280a02a62c2073d5a2e48688e3e0dfdde0d593a",
+    ".maturin/convergence-acceptance/attempt-207-installed/risk.log": "8e60e828688087e0302a26b2d54453ac7d25ad6b5dd19b966f0127fd3c869e17",
+    ".maturin/convergence-acceptance/attempt-207-installed/rollback.log": "98651111488e3a01491f1182f36784e992050bf7479bf9ab880e8628fcd77a17",
+    ".maturin/convergence-acceptance/attempt-207-installed/site-relocation.json": "70843eb774b2866927820e44cfb4d8609d47a5a1a785af572385d6dd69d15106",
+    ".maturin/convergence-acceptance/attempt-207-installed/terminal.json": "9cb6f29ca473bbbcb15acfd1d265fdba39f9a15d2136e856f3c8318d9aba44e9",
+    ".maturin/convergence-acceptance/attempt-207-pre-ci/cleanup.json": "26fc15a85d14b58c7cfea452f981d7b137db91c3e3e5d06154bcc345abd6699b",
+    ".maturin/convergence-acceptance/attempt-207-pre-ci/fix-source.xml": "d1a4117b4aaf321e977762e23dec96d2a7196b11b7f02b5669e4594470be6e64",
+    ".maturin/convergence-acceptance/attempt-207-pre-ci/github.json": "6dae0bff42ea93009fb7e62f77b4a2b66ca4330c298b2f8c4997f61b72c72697",
+    ".maturin/convergence-acceptance/attempt-207-pre-ci/issues.xml": "136310db5fc855bbb13c112f502d55a8162ffd3c5e88ceeee9d9d0c0ff8c35f7",
+    ".maturin/convergence-acceptance/attempt-207-pre-ci/short-callback.log": "b2dd998c17c7b2343d8a1464b71ee73f7ca4e1cb730c67d0aaf28f456d4b1ca2",
+    "docs/upgrades/oma/convergence-a206-bar1m-composed-risk.json": "661c3d792ce2e75e8adb66c65b26e5d24dbc732ab246e9f430407a71daff6d54"
+  },
+  "installed_direct_group_cases": {
+    "chronology-python": 49,
+    "issues": 119,
+    "risk-bar1m": 179,
+    "risk-carry": 15
+  },
+  "issue_disposition": {
+    "68": "Propose closure on promotion to default branch after exact CI and merge approval",
+    "69": "Both financed spot legs and package credit competition remain unqualified",
+    "70": "Legacy TriangularArbSpec and three-leg atomicity remain unqualified",
+    "71": "Legacy rebase hedge and incoherent wick route remain separate open clauses",
+    "72": "Diagnostics has scoped evidence. Maintainer must decide the MPT optimization clause."
+  },
+  "limits": [
+    "Explicit V4/OHLC/OLHC and BAR1M opt-in model assumptions apply",
+    "Physical same-instrument hedge and coherent active multi-market cross are open",
+    "Cross-minute liquidation arrival, broad venue and production claims are open",
+    "Q121 16.7–16.8, RI release signoffs, and OMA authority apply by claim"
+  ],
+  "native_elf_sha256": "7163ccb386fa430f416581c01555e20814cd28de9f7e06034ffd87fd82b187d9",
+  "old_native": {
+    "new_capability_refusals": 3,
+    "single_pair_control": "PASS"
+  },
+  "one_way_short": {
+    "actual_reduction_lots": 4,
+    "cash": 242,
+    "entry_and_reduction_fee_counts": [
+      2,
+      2
+    ],
+    "maintenance_mark": 145,
+    "modes": 2,
+    "open_lots": -10,
+    "open_price": 100,
+    "realized_native": -104,
+    "residual_lots": -6,
+    "take_ask": 126
+  },
+  "rebuilt_cases": 28,
+  "remote": {
+    "api_dispatch_credential_in_environment": false,
+    "captured_utc": "2026-12-03T16:25:23.673489+00:00",
+    "default_branch": "main",
+    "dev": "a4431380ba149809d16e29bfc78ece0707d5a137",
+    "integration_ref": null,
+    "latest_release": "v1.2.0",
+    "main": "d0e6bf8b0290993fcdd0ab1ef2e4c7aa003457a8",
+    "open_issues": [
+      {
+        "html_url": "https://github.com/BobbyAxerol/quantbt/issues/72",
+        "number": 72,
+        "title": "feat: Thêm Correlation, MI, MPT vào diagnostics or Portfolio Management riêng.",
+        "updated_at": "2026-11-03T09:27:40Z"
+      },
+      {
+        "html_url": "https://github.com/BobbyAxerol/quantbt/issues/71",
+        "number": 71,
+        "title": "bug: Unhedge rebase delta leakage and Independent-leg intrabar high low wick Liquidation Trap",
+        "updated_at": "2026-10-30T10:16:27Z"
+      },
+      {
+        "html_url": "https://github.com/BobbyAxerol/quantbt/issues/70",
+        "number": 70,
+        "title": "feat: Hoàn thiện TriangularArbSpec to executable",
+        "updated_at": "2026-10-26T09:37:40Z"
+      },
+      {
+        "html_url": "https://github.com/BobbyAxerol/quantbt/issues/69",
+        "number": 69,
+        "title": "feat: spot margin cho 2 chân Spot trong TriArbPakage, Arb",
+        "updated_at": "2026-10-26T09:37:02Z"
+      },
+      {
+        "html_url": "https://github.com/BobbyAxerol/quantbt/issues/68",
+        "number": 68,
+        "title": "bug: Lỗi Triệt  tiêu Funding trên dữ liệu Funding và Nhầm lần chuỗi định danh Symbols",
+        "updated_at": "2026-10-26T08:30:34Z"
+      }
+    ],
+    "open_prs": 0,
+    "ssh_auth_readback": "BobbyAxerol",
+    "workflows": [
+      {
+        "id": 306975164,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      },
+      {
+        "id": 326151391,
+        "name": "Native Event API 0.4 Gate",
+        "path": ".github/workflows/native.yml",
+        "state": "active"
+      }
+    ]
+  },
+  "rollback_elf_sha256": "728192bfab0d91dfe67c1a14f52f76ad068706ee549f835744eec1f4b73210e6",
+  "rust": {
+    "fresh_retired_v3_denials": 4,
+    "fresh_v4_cases": 10,
+    "inherited_engine_pass": 1066,
+    "inherited_ignored": 12
+  },
+  "source_commit": "21b050d7e39a86952858f8d20c9189e05be48caf",
+  "source_fix_cases": 66,
+  "source_tree": "d9a560e2b83ebd967271454e42686a6658ea533f",
+  "status": "PASS_SCOPED_CI_APPROVAL_PENDING_RELEASE_OPEN"
+}

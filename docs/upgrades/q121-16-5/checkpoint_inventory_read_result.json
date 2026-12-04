@@ -1,0 +1,652 @@
+{
+  "actual_cases": [
+    {
+      "arrival_depth_upper": [
+        1,
+        1,
+        5
+      ],
+      "arrival_displayed_lots_upper": [
+        5610207,
+        19008991,
+        41691826
+      ],
+      "blocked": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W0-BASE",
+      "explicit_zero_updates": 18225,
+      "fx_events": 8035,
+      "groups": 10629,
+      "invalidation_events": 246,
+      "inventory_encoded_bytes": 76488,
+      "inventory_raw_bytes": 820438,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 2,
+      "retained_peak": 2048,
+      "retained_terminal": 2048,
+      "rows": 10629,
+      "slots_blocked": 1,
+      "slots_prepared": 3,
+      "source_events": 10630,
+      "source_union": 2048,
+      "zero_or_tombstone_terminal": 1248
+    },
+    {
+      "arrival_depth_upper": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "arrival_displayed_lots_upper": [
+        24808118,
+        24808118,
+        18738761,
+        18738761
+      ],
+      "blocked": [],
+      "case_id": "W0-COMPETE",
+      "explicit_zero_updates": 18225,
+      "fx_events": 8035,
+      "groups": 10629,
+      "invalidation_events": 246,
+      "inventory_encoded_bytes": 76314,
+      "inventory_raw_bytes": 820599,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 2,
+      "retained_peak": 2048,
+      "retained_terminal": 2048,
+      "rows": 10629,
+      "slots_blocked": 0,
+      "slots_prepared": 4,
+      "source_events": 10630,
+      "source_union": 2048,
+      "zero_or_tombstone_terminal": 1248
+    },
+    {
+      "arrival_depth_upper": [],
+      "arrival_displayed_lots_upper": [],
+      "blocked": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W0-GAP",
+      "explicit_zero_updates": 18225,
+      "fx_events": 45,
+      "groups": 10629,
+      "invalidation_events": 2,
+      "inventory_encoded_bytes": 1749,
+      "inventory_raw_bytes": 9136,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 2,
+      "retained_peak": 852,
+      "retained_terminal": 852,
+      "rows": 10629,
+      "slots_blocked": 4,
+      "slots_prepared": 0,
+      "source_events": 46,
+      "source_union": 2048,
+      "zero_or_tombstone_terminal": 52
+    },
+    {
+      "arrival_depth_upper": [
+        1,
+        1
+      ],
+      "arrival_displayed_lots_upper": [
+        18152318,
+        68309262
+      ],
+      "blocked": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-BASE",
+      "explicit_zero_updates": 19103,
+      "fx_events": 8834,
+      "groups": 11387,
+      "invalidation_events": 225,
+      "inventory_encoded_bytes": 81845,
+      "inventory_raw_bytes": 891984,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 3,
+      "retained_peak": 2457,
+      "retained_terminal": 2457,
+      "rows": 11387,
+      "slots_blocked": 2,
+      "slots_prepared": 2,
+      "source_events": 11388,
+      "source_union": 2457,
+      "zero_or_tombstone_terminal": 1657
+    },
+    {
+      "arrival_depth_upper": [
+        1,
+        1
+      ],
+      "arrival_displayed_lots_upper": [
+        1225490,
+        1225490
+      ],
+      "blocked": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 1
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W1-COMPETE",
+      "explicit_zero_updates": 19103,
+      "fx_events": 8834,
+      "groups": 11387,
+      "invalidation_events": 225,
+      "inventory_encoded_bytes": 81760,
+      "inventory_raw_bytes": 892063,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 2,
+      "retained_peak": 2457,
+      "retained_terminal": 2457,
+      "rows": 11387,
+      "slots_blocked": 2,
+      "slots_prepared": 2,
+      "source_events": 11388,
+      "source_union": 2457,
+      "zero_or_tombstone_terminal": 1657
+    },
+    {
+      "arrival_depth_upper": [],
+      "arrival_displayed_lots_upper": [],
+      "blocked": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-GAP",
+      "explicit_zero_updates": 19103,
+      "fx_events": 47,
+      "groups": 11387,
+      "invalidation_events": 4,
+      "inventory_encoded_bytes": 1821,
+      "inventory_raw_bytes": 9634,
+      "lossless_hash_roundtrip": "PASS",
+      "projected_input_clock_density": 2,
+      "retained_peak": 1002,
+      "retained_terminal": 1002,
+      "rows": 11387,
+      "slots_blocked": 4,
+      "slots_prepared": 0,
+      "source_events": 51,
+      "source_union": 2457,
+      "zero_or_tombstone_terminal": 202
+    }
+  ],
+  "actual_source_certified": false,
+  "baseline": "1c47124",
+  "budgets": {
+    "actual_successful_checkpoint_expanded_bytes": 12367908,
+    "bootstrap_uncompressed_bytes": 21821,
+    "carried_source_upper_seconds": 310.81859642591985,
+    "combined_prior_read_plus_new_upper_seconds": 609.1468195548514,
+    "failure_policy": "Retain full reservation if run fails; original reservation remains immutable.",
+    "final_cumulative_expanded_debit": 1819312749,
+    "initial_expanded_reservation_bytes": 16777216,
+    "interpretation": "Conservative separate source/read allowances, not elapsed cumulative benchmark or a reset.",
+    "inventory_output_encoded_bytes": 319977,
+    "inventory_output_raw_bytes": 3443854,
+    "native_attempts_new": 0,
+    "new_read_grant_seconds": 120,
+    "new_read_upper_seconds": 52.15667311497964,
+    "old_bounded_native_attempts": 45,
+    "old_bounded_native_cap": 64,
+    "prior_normalized_read_seconds": 556.9901464398718,
+    "read_cleanup_static_metadata_allowance_seconds": 20,
+    "read_scan_seconds": 32.15667311497964,
+    "reserved_cumulative_debit": 1823722057,
+    "source_cleanup_static_metadata_allowance_seconds": 30,
+    "source_grant_seconds": 600,
+    "source_preparation_seconds": 0.5029667280614376,
+    "source_pure_seconds": 2.2316671799635515,
+    "status": "PASS_EXACT_READ_DEBIT_NATIVE_UNSPENT",
+    "total_source_upper_seconds": 343.55323033394484
+  },
+  "cleanup": {
+    "busy": [],
+    "host_pids_checked": 161,
+    "observed_free_delta_bytes": 303104,
+    "protected_files": 31,
+    "removed_allocated_bytes": 139264,
+    "resources": {
+      "available_ram_bytes": 7159914496,
+      "free_bytes": 12171223040,
+      "free_inodes": 6202931,
+      "limits_passed": true,
+      "phase_nonraw_bytes": 51470336,
+      "retained_bytes": 790528,
+      "scratch_bytes": 0
+    },
+    "source_pins": 1231,
+    "status": "PASS"
+  },
+  "cold_inventory_output_roundtrip": "PASS_INVENTORY_OUTPUT_ROUNDTRIP_ONLY",
+  "decoded_rows_lifetime": "Worker-only; no full native-input recovery/live-cache claim",
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/08c883d6c6104ba6c68638a169d5dcbf89194dde69f08006144615362d50deb9.blob": "08c883d6c6104ba6c68638a169d5dcbf89194dde69f08006144615362d50deb9",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/2847ed827e0aa49c858959f21e5a69094721437bfc317a6027ca1ac976b77526.blob": "2847ed827e0aa49c858959f21e5a69094721437bfc317a6027ca1ac976b77526",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/29e8c194f4a41308c9251a885b44326be534480124f11ad26ebeadf4a15cf2ac.blob": "29e8c194f4a41308c9251a885b44326be534480124f11ad26ebeadf4a15cf2ac",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/2deb3f7f38b83d54ecf3462d889ea270325ded4e3024e777438e784f34bc706b.blob": "2deb3f7f38b83d54ecf3462d889ea270325ded4e3024e777438e784f34bc706b",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/44705b077a16c3d0baf533af373c91c7dde5776915b642a7bd9c3ebcc7c9bf16.blob": "44705b077a16c3d0baf533af373c91c7dde5776915b642a7bd9c3ebcc7c9bf16",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/blobs/b3f5fd9612630dd444edcdc365daba4d3bbc0787c4d2e26b095abffe6510352b.blob": "b3f5fd9612630dd444edcdc365daba4d3bbc0787c4d2e26b095abffe6510352b",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/budget-exit.json": "85180de022db1845d5649afd55c029704ad8049dfdbbeef7ac7141a5722ab411",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/cleanup.json": "9c62ba2155f194ad01fac833c02120312764d8ddc80468fb44b9369425c901e3",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/cold-inventory.json": "e41fe3c90255742e35b9fd9ad103c17ff05054f6e5bd520ec17d91144f32b9e0",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/decode-complete.json": "cff4f9c640932d384d345b881e03eb6ba0625dbeaa0bd1d9a21cfcdc77ee4f9f",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/decode-window-0.json": "c6aae87e0ed3e879ce4cd62220d3ef78b8078e5f7be8357ea03b1b42b197f17c",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/decode-window-1.json": "7f632244cbec116de5a50d8f4b5e70c01b3bd933e35c0398bc898a983d869006",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/entry.json": "b46515ee5e8afaa10ab1e126a82869d72f367457ad81728724c7ebeebe3ddba7",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/native-preflight.json": "48d74b71919e4a8bde6ec699e3cb1094a0d03a60e512c3ece7212c87b94c328e",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-complete-0000.json": "c66286aa9b0b585b6ee9fbc0844e1f3f1cb74af45a885bdcc7df663443ef1b82",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-complete-0001.json": "67629d74053c18abb02da18fc4fb8ebc1f655cdf9e30ec217bff3f088098a3a2",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-complete-0002.json": "3353fda1b24ec4e32e65fe5b0dbab92c7369c054e9409f5a1a3eef09e1204ae9",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-complete-0003.json": "7fb8e7c4ceb4fd92eb89a62448937e8db9c30cf7c4a24cf3b0fd51b05dac6084",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-intent-0000.json": "78e2fb1d61ebf5365e5183d2ff86e54bc649e7c2a4f304d628f670205c0c7f6d",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-intent-0001.json": "a436c28567539b85362cd4ec88b1c4d6de1879286324e2e3c2808841cdaf22ad",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-intent-0002.json": "b6d46518ebcbedf8cfe2f924f27079965fb5438a88887f62f832f839b543d85c",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/open-intent-0003.json": "2392ad1f3f4b11cd74cc137bb567e0659bae65a64d838a7c8296f0ed9faff7f1",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/pure/command.log": "1e29590c734e3070c508ee1346ac2050ae707789b5b91f7bb2c7f9972ef5cadf",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/pure/intent.json": "69c11b31cf23cfdf176910fcb505484b3f654c628087d0bfa167bd0bb93ba4f0",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/pure/junit.xml": "164402affd56bd6aa0f2ffb590b0138d2098f76a0af46d6368c003ea05330769",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/pure/receipt.json": "f0bc40f717cec41eb7aba7916644c4d2ad57f8805982f4a892e322cc562ec636",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/pure/result.json": "c5a6ae6168aca4c71269cbc180ff2389cd2ce68375b41dc35c2fc87de8815e82",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/read/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/read/intent.json": "27f9b77adc4bbea835189baaa6064543a0065a22a90784e9d2d21f696e5f6170",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/read/receipt.json": "0849226c071859111ba20e45f50910fcf63374bc3c31f0b18eb89c3d2bc96351",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/read/result.json": "baf27b7a7a42b6e24a0ce3ad1a456eb6f9d1169224735bcb184e97f41e1f66f8",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-read-01/reservation.json": "3ca5c4daf436c10088270f2e1c0787cdc0a73add28b8d88ab0a13835d5e36662"
+  },
+  "execution": {
+    "actual_bootstrap_reads": 2,
+    "actual_checkpoint_reads": 2,
+    "builds": 0,
+    "ci_runs": 0,
+    "http_calls": 0,
+    "native_accounts": 0,
+    "native_imports": 0,
+    "native_staging": 0,
+    "optimizer_calls": 0,
+    "private_alpha_used": false,
+    "pushes": 0,
+    "releases": 0
+  },
+  "historical_stat_identities": 974,
+  "input_custody": {
+    "bootstrap_intents": 2,
+    "checkpoint_intents": 2,
+    "crc_eof_raw_encoded_hashes_identity": "PASS",
+    "immutable_reservation_sha256": "3ca5c4daf436c10088270f2e1c0787cdc0a73add28b8d88ab0a13835d5e36662",
+    "original_archive_reads": 0,
+    "original_payload_reopens": 0,
+    "unique_open_paths": [
+      ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/4f93864d93673b54afe36efd3d88055b36fb3a788c4353148bea07d004ca8035.blob",
+      ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/bootstrap-0.json",
+      ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/73ce0b1627338bd612db5f70985d79d37a2c4d54fe3388d25ccb4a4d6c5704b1.blob",
+      ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/bootstrap-1.json"
+    ],
+    "window_certificates": [
+      {
+        "bootstrap_levels": 0,
+        "bootstrap_missing": true,
+        "crc_eof_hash_identity": "PASS",
+        "individual_ages": "UNKNOWN",
+        "raw_bytes": 5875250,
+        "rows": 10629,
+        "window_id": "W0"
+      },
+      {
+        "bootstrap_levels": 800,
+        "bootstrap_missing": false,
+        "crc_eof_hash_identity": "PASS",
+        "individual_ages": "UNKNOWN",
+        "raw_bytes": 6492658,
+        "rows": 11387,
+        "window_id": "W1"
+      }
+    ]
+  },
+  "native_gate": {
+    "blockers": [
+      "shifted_internal_scheduler_fanout",
+      "actual getter/error cardinality derivations",
+      "artifact-bound trusted actual emitter and complete codec bounds",
+      "pre-mutation reserve/admission integration"
+    ],
+    "cases": [
+      {
+        "case_id": "W0-BASE",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      },
+      {
+        "case_id": "W0-COMPETE",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      },
+      {
+        "case_id": "W0-GAP",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      },
+      {
+        "case_id": "W1-BASE",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      },
+      {
+        "case_id": "W1-COMPETE",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      },
+      {
+        "case_id": "W1-GAP",
+        "first_missing_term": "shifted_internal_scheduler_fanout",
+        "full_output_bound": "UNKNOWN_HOLD"
+      }
+    ],
+    "native_accounts_started": 0,
+    "native_staging_started": 0,
+    "not_a_financial_preflight_or_native_test": true,
+    "proof_kind": "STATIC_SOURCE_REVIEW_AND_ACTUAL_CHECKPOINT_INVENTORY",
+    "source_bindings": {
+      "tools/q121_runtime/limited165/output_bound.py": "dca0686c857c1671ff6b32a2e458b1f3f78d5e6c4d843a5b9a9938eb72e0e56a",
+      "tools/q121_runtime/limited165/output_codec.py": "3965e84154360a76d3e8f321ec693de0a691b542b29e75b530227e4f1b2a2bdd",
+      "tools/q121_runtime/limited165/packets.py": "8348f4e46590e266f0c16cf1d917a51bef68a65a4c26d1526e5fdcf15787ce71",
+      "tools/q121_runtime/limited165/wire_schema.py": "c71ae4fb52dd121638b46b46f9d8c4c5402c4360ba903694f1e4418ea573dfed"
+    },
+    "source_scope": "NO_TRUSTED_ACTUAL_EMITTER_REGISTERED",
+    "status": "NATIVE_HELD_DESPITE_CONDITIONAL_OWNER_APPROVAL"
+  },
+  "old_ledgers_unchanged_except_successful_checkpoint_read": {
+    "bounded_control_cap": 64,
+    "bounded_controls": 45,
+    "broad_regression_account_count": "NOT_INSTRUMENTED",
+    "decompression_upper_debit": 1806944841,
+    "native_qualification_seconds": 622.4191604533698,
+    "normalized_read_seconds": 556.9901464398718
+  },
+  "performance": {
+    "actual_read_receipt": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 258985984,
+      "resources": {
+        "available_ram_bytes": 7126511616,
+        "free_bytes": 12172836864,
+        "free_inodes": 6202836,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 51453952,
+        "retained_bytes": 774144,
+        "scratch_bytes": 139264
+      },
+      "returncode": 0,
+      "seconds": 32.15667311497964,
+      "status": "PASS"
+    },
+    "cleanup_completed_command_seconds": 0.719932904,
+    "cold_output_audit_seconds": 0.4580362039851025,
+    "matched_speedup_claim": false,
+    "pure_receipt": {
+      "error": null,
+      "log_sha256": "1e29590c734e3070c508ee1346ac2050ae707789b5b91f7bb2c7f9972ef5cadf",
+      "peak_owned_rss_bytes": 60039168,
+      "resources": {
+        "available_ram_bytes": 7149416448,
+        "free_bytes": 12174491648,
+        "free_inodes": 6202861,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 51060736,
+        "retained_bytes": 380928,
+        "scratch_bytes": 139264
+      },
+      "returncode": 0,
+      "seconds": 2.2316671799635515,
+      "status": "PASS"
+    }
+  },
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/architecture/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/architecture/intent.json": "365baf1d373185031f19522a98e2872282ef86402209cdf8f32ce52328bb888e",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/architecture/receipt.json": "ca376186d68b42f6c77b6c1b5b9dd3fd52a78353233d5adab50995992537fc09",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/architecture/result.json": "62e31b87fdacffc55eb245b66be48867814ceaedea01620bf173888a767d88b5",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/budget-exit.json": "58a1d7412ec5471607b9b582adfec7fab3b90a8db5eb66aefcc4273210c8ad68",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/cleanup.json": "0574bd028ac4b5bdb55937f4baa1f93c20c82ef1967a0b86d8b36590fea6840b",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/collect/command.log": "6f110a7bb0614052d2f90aebf7c3f62070b735564dd43bcd2a21c4fdeb056eb3",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/collect/intent.json": "5a9074f9a2b10cbd7717c45892e3364263f4e4c7d0320805399e5e7c3a84cf2e",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/collect/junit.xml": "15702e73f433ce3955fc9d7a0e5da5ba1ffc04846815afe4c85975453495dcfe",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/collect/receipt.json": "69512fb5890823455549d05774128b5150cd169e65d0c0c7fe462b736006f153",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/collect/result.json": "e032367c2b136f3b26fcf7227df8a55277e3c9dd81e7604ba0e9849cd155cdb8",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/entry.json": "a8b2e5f125ea24db718a79b0866116995a6ccdf6c2779d523468d3999ce1b1c0",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/final-metadata.json": "de97617acbbd172f68a4617bd8885bd2360bcef6472ce3b8eb750cfa5d8cdca7",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/tests/command.log": "986fc3cc8199463d27070153ef0a8c7d80fb0ef58ea43d92ac5f476b7cde6d71",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/tests/intent.json": "2cd7813607b54b80f93de49974a1f4fa53d032413ea4613b5dba3cd3d018916e",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/tests/junit.xml": "696c905a7ffdd6eecd81279dae13977686b03c7f052cd2e1e70f11a50e2c477a",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/tests/receipt.json": "7380b5937833f7bfba40f3660e89e40c18fe452bf282f6b9e527ef0d8e6b406d",
+    ".maturin/q121-16-5/attempt-001/actual-output-commit-successor-01/tests/result.json": "e862182c3cb1484c67b697b80d06e9692908dcbf9c8f99855dc26204d2c43248",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/budget-exit.json": "e756f5e91144c585d4bdbc8d73fdae9439bc6a72156b8611029cc04110e6a5e9",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/cleanup.json": "ea4d1c6454a6391be8b941671cf2efce5255feebeb55a777a05fb29cfb8cea5f",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/command.log": "17543659ca18a37ced09de7942eda7aa7b18d6f643b63a5eaee8cd2490791ae4",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/intent.json": "1eadd2df620d57f439a7954179269250ff22ecdb2bb8f3c24b3d5359305fc0ec",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/junit.xml": "9f7a41ca78aee0238f7eb9114effe1dcd5ac8c22d534d990bc29cb842b41db49",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/receipt.json": "9fae17d7fe7aea6d95c9742da4aab83d5949806506179386c7a8d24bd9cf48a0",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/result.json": "e032367c2b136f3b26fcf7227df8a55277e3c9dd81e7604ba0e9849cd155cdb8",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/entry.json": "bf911eb923e25f05a882a96c9157153416236c1f44c9054e89c45d48e8cedf16",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/final-metadata.json": "5cc941c08b4ce9d3c908d0c2bcf14b8724131c0600db994664e6035efb345211",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/command.log": "30188a247b32040b97ed6f481437032bab499e71f0767d3af19eab1470ef8a6d",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/intent.json": "247ec2bda8a3764ad7622f96e054c603b41deb3f93dc1cc16b98223af1e352e0",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/junit.xml": "76052295e2df03a3130415786c78d638849e4bc3fa536a02ef366b3559ed5d01",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/receipt.json": "a710da6a6c8646ec4666c7cce9d5f06cf307c10fe407b7b195f596968d8f7e51",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/result.json": "8db427b432d821311e56f544fcaa652cb94da96d43e8e959bf59fc533d1f2dbd",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/budget-exit.json": "0fe7bb5849ddf3166f339695ea7b4d1013c3eef799272c5df0b680e46bbb7ac2",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/cleanup.json": "0d3f2729ccbae29430e83e338db1013f14dd99aaa51a29964dffe62cbe5d5e7e",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/command.log": "f552f27a7be74fcc04d08e90f308dc01ab7a6bbfd44e29b012e4c5e464fb9c68",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/intent.json": "63f639a0976911cd1423719c0dffaa28f0d28c49246b8ae30c822f814b37c167",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/junit.xml": "7a7988dbb0c5280ee1aa3629c4c541fef682ff7db08752d997bc6b9610de4215",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/receipt.json": "91a9b79a3d4b3318484f699c5b7471e5b5280d821cecc29e5c5694064bc80629",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/result.json": "20981409750d42b5233096ba9cb2bf02015f3f5a0048e816e79618bc5655078a",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/entry.json": "0ae1d9aef62b22be7ed2e75c43b8f0500fb0954a13517176cbba3d185e3a811e",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/final-metadata.json": "06a7ef4c955c8998553cf7f314dfa83047dc4705f494ba1456db5f5089e07873",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/command.log": "d774dff3b400453f27dba2a589659b045269cc21210ef4a65832310e5cd41d6f",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/intent.json": "53898d2fd55dd9e36b894fe6731506a1a60d328337505b512a90d64c4f62298f",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/junit.xml": "e83e46f8a6db781040c48e3a0e070aa023760e8fece0d2451458c8570bb4b379",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/receipt.json": "f909c8e70b7dfb811808995bbf86508fd5083cecbefe82d65f6cb42ecd1f15ff",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/result.json": "98b30f09a72cb36b025ca25f6febfcd65928aaea3d4b02b1d5547e47460c40be",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/budget-exit.json": "9fd62c52895721e10a2102de4979265245f2100fcaa23bfa81ff647095b7bcbe",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/cleanup.json": "10090d3649f32a45a4c44bbddf369cff1a3a94ef69241446d8ff59bb875e2114",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/final-metadata.json": "c2695075fc2244197e695d671adaaaea17e1ab6de40282e657f7eb67581eea2a",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/seal-failure.json": "b7562efdc7dee7ab19696345330c8abf6bf0bc5391a5eed311392fc9fa55be87",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/seal-tool-output.txt": "6499cf1960e720a1ad179cc8b440d81ae7ff62601a8eea6c6b640c0d9ad65a35",
+    ".maturin/q121-16-5/attempt-001/checkpoint-inventory-preflight-01/source-pins-after-failure.json": "38fe9c719e723bbd754dd452925c28f62a078aded2d7d1107be055aa0779990f",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/architecture/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/architecture/intent.json": "7041a19f6b3950d957644fd5a8c2b2c6ea095d5b852c93df0a4f75a9ec0d3e58",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/architecture/receipt.json": "31cea6e60e4ddb26558991a7936f6fbac9091ad65f8796dade2fda9417e48dce",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/architecture/result.json": "62e31b87fdacffc55eb245b66be48867814ceaedea01620bf173888a767d88b5",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/budget-exit.json": "664bf059c43d0077c631047790e0aa8b551ac6582e171ef8fae8e9d515f4367a",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/cleanup.json": "13f5ac446186922aa18291e19e6a5bd1e5d958f19b2e8218e9394729504906a6",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/collect/command.log": "50e701aeaa680dde4b038b4b1cec11c43d13ec990c8e9ec1c4ec61d4d283e35f",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/collect/intent.json": "daecae6e84857e59839402ae81b7c4562c34b8c32119c641b78c2ce0c8bdb502",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/collect/junit.xml": "72a4062ae92f9b397870665ef651e1047435af621f3ecbb7dad7a8d78a733db7",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/collect/receipt.json": "f999d6d9db29047a7dbb744dc2c272d7401b954fbe208f9a1f2fe14b82b48de5",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/collect/result.json": "845da462c95f98ff10bb5332cb86e798507dff442ee6ed24df1c5ad338d7e2d4",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/entry.json": "5ff10d3fb0b1f88487f55d98f6d707e5513f2c0d6039402dba2eea56a3006b68",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/final-metadata.json": "644abde2b5a2364bdc007a4a1ba7cbcb82a0c1c318af28fdc180c576d213790f",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/tests/command.log": "bdad5b85438e182f0eb7b2189f0876f2b5392b1d9a03e688000354bd17d1e0d4",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/tests/intent.json": "45738a53f0cf97cf722ed4f8f4a89aff21336b0d1d49efe972718056543a7bc1",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/tests/junit.xml": "995c619670042a9fa42c2037fae036e4adcd09cdf56c99b0678dc2008af198f2",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/tests/receipt.json": "b7b1fd5c25d943f8e58d2bb612f420fd7034c8dcbec527cf3ee5bbee750b2046",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-assertion-successor-01/tests/result.json": "9be374452f993d83c1e317dac5fd970e0497cfa793ac914c37a3ca5c92436fae",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/budget-exit.json": "8f98d89d9002b8a5b7ddafc7c9b7208ca687e7801a16c4a85c992f1c91523989",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/cleanup.json": "5d83b05a56f751ec4b28fce3dfb3312e91106685985c47515a592c0743299158",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/collect/command.log": "6c8ea0bf92bfcc94ac3555bc875cd411ca085c4a16cda06a9a03612c1bb015a1",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/collect/intent.json": "af4e6b1ee0c1f38967a3e73756c28f53dc593a4f3b2e6a659834ee2c5095f18b",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/collect/junit.xml": "0b2a828a9c19cca1dc5ff79c583c3f310c1e6f4ba6c43a1d66f281ef28069771",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/collect/receipt.json": "646affad3d2bf429256b6b45b1a3e94c83adeb699223b4708a0609d20bfe1f7b",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/collect/result.json": "856886e161fa6da42e2f55f03fd05fbaaf4f3d6e9ab492ca1397578d9ae90af1",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/entry.json": "162a81d160ab4554e1c79613dae4370b20385d1cf64b9c89ae4c42cd23994ab2",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/final-metadata.json": "c9ab4dc95a50d2e72fcbe1a1a7d594cfa57328e21fe989e0310d19e400c083a2",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/tests/command.log": "024a7acc21b9ac0eadf6d02c8d458e54810bd2461291122513438a3dd0966c6c",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/tests/intent.json": "3afe90b41b05c27a1ec7efd17396d661e99062cf7b1642cd260d9cd08b66b721",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/tests/junit.xml": "937a92a9d537b92115910761f55650b9d46a7ad891e6157d6af836478acd49df",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/tests/receipt.json": "19609d6b01f4b6da31ab5027e3417d772d5b9160b9a84250986bc0e0e1cec7f4",
+    ".maturin/q121-16-5/attempt-001/checkpoint-reader-source-01/tests/result.json": "36fd18a85ca246c9a37c385f7d07e0edc0f1bfede09d49adb06869d1fec79824",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/architecture/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/architecture/intent.json": "51fd014a5f14cb47f0925756f77d264e0455d03724a2369160727502714553ee",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/architecture/receipt.json": "ec964d29ffc77c72e7e5f45d83b421f5a2d26795fefe480fa84cd31f2213be11",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/architecture/result.json": "62e31b87fdacffc55eb245b66be48867814ceaedea01620bf173888a767d88b5",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/budget-exit.json": "ec21d50f1623121bf21563b8232577b0c481a841ceda223f5647cd1e39150d29",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/cleanup.json": "52289d8b6d69c506be826870e29f4f46bde12bb1d1e1c35f7dae73ce37c647ff",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/collect/command.log": "fc31b64c67fcb5ecd3f1772862d17ff548b1b0209c44ada88412c04215e339ed",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/collect/intent.json": "2ce036d0383e36c68e81a00185be8c587972b2987b24bd2b10d6cebe7db225b7",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/collect/junit.xml": "88a81ef60ef53dbf9951d8a70108cab44a7da1430f8ac804e5b00ec4627dc918",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/collect/receipt.json": "07451358d9d1e6a1093a0112e9a98be07ead994261ea0c4a1e13fbd065b64bcc",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/collect/result.json": "5b1b4fa4b928c09034220aff0f911650c4fcad825efa93c608c206a2e74aacec",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/entry.json": "7f4d59b16501621794ef9de976aa39c7bfd09a52e9888d2b388d814178051c3c",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/final-metadata.json": "2c12ae34086a71b1e388438e2a635c6d8ba3c1a8e11646d043b31f86e997f293",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/tests/command.log": "07631ed39ef722e1e1767877953c586b0cbf87ad20c8c6ab3c0a51652d2de62d",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/tests/intent.json": "b4cb6e9639b2afc35025bd833ea24d6ab3dff8242e8d4697f9a3326af3cdc375",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/tests/junit.xml": "c8ff7c5ad6b046aec2f4fae4fea8125ec959a17d6b8585017ea903988b2190c8",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/tests/receipt.json": "90815ad7bb1632ecfc42e439ac14b61e8664c1edd811b350c52af393e5049cf5",
+    ".maturin/q121-16-5/attempt-001/checkpoint-schema-successor-01/tests/result.json": "592923b138e0117490b7cc38636590a0baebab53ac749ff1972630bb8275fc12",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0000.json": "575cf419428ac7c3437368a87dbb572a5e5cd514adc5e13bfbb80f500b6f84bc",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0001.json": "3dd7bfc74543c916d60ec235afc1e8a43ef6cd2f4194fccbe397d1c330e08b13",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0002.json": "097d951cc85ee54d7bb24b29670c0aba0b89ed59526f8348e7ab9942e6edc036",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0003.json": "1d03b23714a238adc230d61d2c5d15a81ff942b65443bfd3a6e884eb9f09d264",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0004.json": "3bb436f7c30ca7c87e72ca6de71e6b0752daa1f3dcfd4efb54deed3f97602897",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0005.json": "ec0102c3a82c326bad0a5317022a48bde2920404929ac6eac46f93ecce1bd793",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0006.json": "fe63d6a137a3944a82f39f8390c093e88be5e45dc3728d1267d7ecf1e1ed8bcb",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0007.json": "482c1792d5c8b95d0403cb2658f6714c1b520944d031858a222670560d816572",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0008.json": "b58e06df5245e35e007f354c5a52f3f1df19b5db727bbebbfd82b363f452a767",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0009.json": "1e4fdb596e15f8fcfe95ae8401b82313687f00a424c2f6bd85474858d94cb515",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0010.json": "13e46ba3ea78ba918bf038801c135002b10054626ca78002871d3e396f388ff7",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0011.json": "4ae8ba9000d3632e45101bbfbfe7ce55059cc4bfa1d7a23d2a2edf6782038b68",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0012.json": "a3c5a41075019d615134f8c5afdb5ff9c6663504f577dc63e298874974776368",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0013.json": "794849d1a0e6e72f252f3c5f133e2e38579fe641703db4c0ce3dcb72663c8166",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0014.json": "0a697b02e2c810855f9ebfe8a0acd91b959d7e8742796aa979f81f747081189f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0015.json": "df1c108a7277ddc54a3e1e53ad4d532e37a911cfa8f976b069c905fa1daedb3a",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0016.json": "12457f3616fd3bcbde28608dd2adb3a721988a4b9bb26e07bf01e4de6be344d9",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0017.json": "f9d4b421c0a568863688332dc723dcab0800528da16a45d00d9a4882d200e4d5",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0018.json": "5f3de14e78c191479f0ccdcaad255729d753c04e0dadc5b76ee638d952cc1f65",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0019.json": "3eda560c4a84fa4178fe06d6ed8dd57e48583489d4ccf30fe4092b25bb166159",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0020.json": "a6bbe0d508a451a59e226431fd98e630a25f39584ff51ef6f762f3307684793c",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0021.json": "9239617264a41edefe22f25425e92e578191820930faf2524ddf6a476809ff90",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0022.json": "e981e5e9e5ede7e4efc18875417bb10e4e0b808e96dfae7a35377bbb863f4607",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0023.json": "273434a573258e16ed3a7e4fb4eced96166ccd73712d99e98fa7e28bd938f3b0",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0024.json": "6c85af7baaf9af543f204c08a55ff2ea052b8d7557e6387248d747dc0b47ed83",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0025.json": "4caee3bf087acc9a1c36c27395ba87efe9fb7cb1f3c998f96a236a2c2ae2b64f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0026.json": "eefaf53886d7797530088b5ce670c0f3fb12fcb52446b7d10e7b0167cd9908af",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0027.json": "993c10e1cdc3a13f65b43d89244770b97682a7c3555155d5c9c741cfd13bdc36",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0028.json": "44c16697854d17f991fa4a98ede0d4657a0994ff23a2c37856de3c3a4a79e155",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0029.json": "ee7e51f556e8d9625b970655c9b5ddc338c9e3d4ae402c7e880c149fd915eedd",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0030.json": "cf42bf63d5cf05f11d20405444ef142da5aedecec12e18e209d342767cb15b22",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0031.json": "d9e9fecb73765a782c2817c84ce3c476f7ca39b1fc8e4d1a90205a9baf6acb9f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0032.json": "1d1a9ecca67e69aa6149765a1ae54bf609528ba3a5f7114c6688eb6eb18a08fc",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0033.json": "ba902008b30d30b803c9b2db47500f41bb9509ff488cdac0385ae1f2a169f1d6",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0034.json": "614911357db526a4fed712831a5d5c73ddba2a9becaffb5dc1939faad3b4e8de",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0035.json": "106ceac01aeae53eb45588c884d284c0f4e1e86d30631b087c90f93d208d4a04",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0036.json": "73e425429aa9725f788f03ebd57a820f9ef2d5dbd382eda0192cf087a07df20b",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0037.json": "bfe010b052d419e11b484cdde6e2cef519e9f3e29e8930a61e095dafd3fd2ec0",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0038.json": "624cb1bd2ae4421c2eafdeb928f7f6831f485787b4fff35268c72b022e08b361",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0039.json": "b13b08956fd94c61000af1e591df9dea7686228e83c02e64d341cac70db5564d",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/progress.json": "0332ecf2a484d555e44295afca451984faafb08cf7fce36117a1fe1390b35258",
+    "docs/upgrades/q121-16-5/actual_commit_fixture_successor_result.json": "ca969d13bcd8a31add1f9ec1aa06bb956abd2113533cddddc90f58e84fb85b83",
+    "docs/upgrades/q121-16-5/actual_output_dtype_successor_result.json": "caa4fb2ac664b174b5cc6134b329f50b31749e0aa8be677895567411b7199abe",
+    "docs/upgrades/q121-16-5/actual_output_source_result.json": "76c203e43ed0eecb8a8cf9b1e1132d857967b2345def8aba0a5a65c9aeb1a76d",
+    "docs/upgrades/q121-16-5/checkpoint_inventory_preflight_result.json": "76612688d74e5bf0b45a1381c578547b861f0117fcd144ae509713b150a0b84b",
+    "docs/upgrades/q121-16-5/checkpoint_metadata_schema_successor_result.json": "49580834a3ce6faccf124e0626efad9158544bf8c8d378ef9903ee3e30b8dfd6",
+    "docs/upgrades/q121-16-5/checkpoint_reader_assertion_successor_result.json": "a7526cfe8f06758f0bdf2c749a0f34c3e36175b88061dfcb0228d87d08fca835",
+    "docs/upgrades/q121-16-5/checkpoint_reader_source_result.json": "9e3ddc8fefae7868f1a298c540207cb28f742d9543c7ebf8b365557dc4926d63",
+    "docs/upgrades/q121-16-5/limited_pilot_data_manifest.json": "fa32e47dd5aa7b768ef9b4c45c14998b9b054518d2db1a1699bff3a964ee8e8c",
+    "docs/upgrades/q121-16-5/limited_pilot_task_manifest.json": "79f39eb40ae7859c1e5c3d9c3cd7053710cac186aa90a6b49a986b7e802b26fb",
+    "docs/upgrades/q121-16-5/normalized_read_execution_result.json": "8b26ad072ae77c37f8ab0d2df8ff1bf9b241ece9f9d6b776a4bbb581286e7f67"
+  },
+  "previous_source_witness": {
+    "commit": "1c47124",
+    "primary_pass": 571,
+    "rerun": false,
+    "reused_by_unchanged_old_source": true,
+    "subtests_pass": 16
+  },
+  "resources_at_metadata": {
+    "available_ram_bytes": 7139598336,
+    "free_bytes": 12170801152,
+    "free_inodes": 6202903,
+    "limits_passed": true,
+    "phase_nonraw_bytes": 51478528,
+    "retained_bytes": 798720,
+    "scratch_bytes": 0
+  },
+  "reviewer_closed": "01a1d007-766a-7010-8233-d8d7f3643bf2",
+  "schema": "quantbt.q121165.checkpoint_inventory_read_result.v1",
+  "source_claims_allowed": [
+    "Exact saved checkpoint/bootstrap integrity and lineage within registered windows",
+    "Six-case source inventory, not native matching or observed continuity"
+  ],
+  "source_claims_not_allowed": [
+    "Finite complete native output bounds",
+    "Venue sequence or receive-clock qualification",
+    "Native source fills/accounts",
+    "Economic edge or calibration",
+    "Whole phase16.5 PASS"
+  ],
+  "source_pins": 1231,
+  "source_seal_sha256": "b46515ee5e8afaa10ab1e126a82869d72f367457ad81728724c7ebeebe3ddba7",
+  "status": "CHECKPOINT_INVENTORY_PASS_NATIVE_HELD",
+  "tests": {
+    "architecture": "PASS",
+    "architecture_violations": [],
+    "failed": 0,
+    "first_divergence": null,
+    "new_protocol_primary_pass": 11,
+    "not_run": 0,
+    "skipped": 0
+  }
+}

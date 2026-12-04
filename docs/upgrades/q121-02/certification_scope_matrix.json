@@ -1,0 +1,11 @@
+{
+  "existing_single_linear_execution": "RENAME_ORACLE_AND_V2_REGRESSION_ONLY",
+  "new_native_extension": "NOT_BUILT",
+  "new_product_economics": "NOT_RUN",
+  "observed_data_integration": "NOT_QUALIFIED",
+  "publication": "NOT_AUTHORIZED",
+  "pure_rust_primitives": "DOMAIN_UNIT_TESTS_ONLY",
+  "remote": "NOT_RUN",
+  "schema": "quantbt.q12102.certification_scope.v1",
+  "source_boundary": "TESTED_SEPARATELY_SEE_QUALIFICATION_RECEIPT"
+}

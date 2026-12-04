@@ -1,0 +1,207 @@
+{
+  "schema": "quantbt.convergence.oma-a121-atm10.v1",
+  "status": "PASS_SCOPED_A090_ATM10_C02_C04_C07_BOTH_ROLES",
+  "candidate": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "checkout": "7be2f09c23eeaa1fc9dcce120663b3f48833a745",
+  "request_hashes": {
+    "C02": "cf3bd7e8ad9b2ca170fc2994c3952331f5da7ee10ae8f4e3dcda161056dad2f8",
+    "C04": "8110c75db232043ffba0ac3c3047a38af63e197b2518c0c82b9b202dacb6e21c",
+    "C07": "184879aec1fdab4cedf8c0364d43bd193553f181013131da3bd3f54c3fa27783"
+  },
+  "retained_failed_preflight": {
+    "entry": {
+      "path": ".maturin/convergence-acceptance/attempt-121/entry.json",
+      "sha256": "36a45271b46c9b6b1b8ce2f58cb452c5e974911903c4e5531e77a51fed90d7d0",
+      "bytes": 12175
+    },
+    "execution": {
+      "path": ".maturin/convergence-acceptance/attempt-121/evidence/execution-receipt.json",
+      "sha256": "6a55a76f0a6e1bf7c761d0af8dfa0d3a2bff9a91f1061ebed4ddacb142345bf8",
+      "bytes": 4547
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-121/evidence/cleanup-receipt.json",
+      "sha256": "dd1afd6025095e9ee45f95cec84f4672881d97ca3410871263023e5843bcbb21",
+      "bytes": 408
+    },
+    "elapsed_seconds": 7.988356394227594,
+    "peak_rss_bytes": 185253888,
+    "cleanup_observed": {
+      "actual_free_bytes_delta": 16384,
+      "actual_free_inodes_delta": 4,
+      "execution_status": "FAIL_RETAINED",
+      "global_retained_bytes": 541499392,
+      "processes_reviewed": 176,
+      "protected_hash_count": 60,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-121/scratch",
+      "retained_bytes": 90112,
+      "status": "PASS_CUSTODY"
+    },
+    "status": "FAIL_RETAINED",
+    "native_account_intents": 0,
+    "first_divergence": "Harness compared endpoint.py origin with the ABI's package __init__.py pin. Both stopped before account execution."
+  },
+  "successor": {
+    "entry": {
+      "path": ".maturin/convergence-acceptance/attempt-121b/entry.json",
+      "sha256": "be9009530b24d22041b699b61fca0e6fe9926fec93dd49afea3326fca671337b",
+      "bytes": 12400
+    },
+    "execution": {
+      "path": ".maturin/convergence-acceptance/attempt-121b/evidence/execution-receipt.json",
+      "sha256": "69cc7f9c03feba0fa7deef52fe02b02e648be1ac41b6aa54186ec1d961c83df7",
+      "bytes": 40601
+    },
+    "cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-121b/evidence/cleanup-receipt.json",
+      "sha256": "2d51a6b4dd97eea02e69036aeb4918407741cb703b9dc925cb388a60a326d902",
+      "bytes": 443
+    },
+    "elapsed_seconds": 10.347049999050796,
+    "peak_rss_bytes": 200560640,
+    "cleanup_observed": {
+      "actual_free_bytes_delta": 16384,
+      "actual_free_inodes_delta": 4,
+      "execution_status": "PASS_SCOPED_A090_ATM10_C02_C04_C07_BOTH_ROLES",
+      "global_retained_bytes": 542240768,
+      "processes_reviewed": 179,
+      "protected_hash_count": 165,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-121b/scratch",
+      "retained_bytes": 733184,
+      "status": "PASS_CUSTODY"
+    },
+    "status": "PASS_SCOPED_A090_ATM10_C02_C04_C07_BOTH_ROLES",
+    "native_account_intents": 6
+  },
+  "both_installed_roles_case_parity": true,
+  "cases": {
+    "C02": {
+      "literal": {
+        "acceptance": true,
+        "accepted_target": 8,
+        "base_lots": 16,
+        "case_id": "C02",
+        "cash_counts": 1983994,
+        "close_at": 100,
+        "delivered_clocks": [
+          24,
+          28
+        ],
+        "derivative_contracts": -24,
+        "eligible": 0,
+        "execution_mode": "native-rfq",
+        "fee_counts": 6,
+        "fill_count": 6,
+        "known_matched": 8,
+        "matched": 8,
+        "nav": "19999.94",
+        "parent_command_pending": false,
+        "parent_present": true,
+        "profile": "audit",
+        "request_clocks": [
+          20,
+          24,
+          28
+        ],
+        "terminal_unfilled": 0,
+        "transport_requests": [
+          20
+        ]
+      },
+      "native_projection": "e9ee581682900a5cb88da2dd56dd595aa07af9094b83d1527a7983408ce8c168",
+      "parent_projection": "fa3b3cc2966b143ba0d33e212bcf246ebf984dfc903749ee33c186eebb47d69c",
+      "snapshot": {
+        "array_count": 9,
+        "status": "PASS_ACTUAL_READONLY_CALLER_COPY_AND_EXPLICIT_OWNER_RELEASE"
+      }
+    },
+    "C04": {
+      "literal": {
+        "acceptance": true,
+        "accepted_target": 10,
+        "base_lots": 10,
+        "case_id": "C04",
+        "cash_counts": 1989996,
+        "close_at": 100,
+        "delivered_clocks": [
+          24,
+          28
+        ],
+        "derivative_contracts": -15,
+        "eligible": 0,
+        "execution_mode": "native-rfq",
+        "fee_counts": 4,
+        "fill_count": 4,
+        "known_matched": 5,
+        "matched": 5,
+        "nav": "19999.96",
+        "parent_command_pending": false,
+        "parent_present": true,
+        "profile": "audit",
+        "request_clocks": [
+          20,
+          24,
+          28
+        ],
+        "terminal_unfilled": 5,
+        "transport_requests": [
+          20,
+          21
+        ]
+      },
+      "native_projection": "8e879359cc675b7524f9ed258bddea7ddcc37f2d3c0d131b90a3ab4263d05f76",
+      "parent_projection": "02e88af4d61422caa3484c8f9963e5580a16302aaf465223b1f031f425fd3757",
+      "snapshot": {
+        "array_count": 9,
+        "status": "PASS_ACTUAL_READONLY_CALLER_COPY_AND_EXPLICIT_OWNER_RELEASE"
+      }
+    },
+    "C07": {
+      "literal": {
+        "acceptance": true,
+        "accepted_target": 10,
+        "base_lots": 6,
+        "case_id": "C07",
+        "cash_counts": 1993998,
+        "close_at": 100,
+        "delivered_clocks": [
+          24,
+          28
+        ],
+        "derivative_contracts": -9,
+        "eligible": 0,
+        "execution_mode": "client-committed",
+        "fee_counts": 2,
+        "fill_count": 2,
+        "known_matched": 3,
+        "matched": 3,
+        "nav": "19999.98",
+        "parent_command_pending": false,
+        "parent_present": true,
+        "profile": "audit",
+        "request_clocks": [
+          20,
+          24,
+          28
+        ],
+        "terminal_unfilled": 7,
+        "transport_requests": [
+          20
+        ]
+      },
+      "native_projection": "7efba62d1a62fff0476cb37c69c74b25cf4ca5cd2382e449a6b18dc9dfc1cc0b",
+      "parent_projection": "4d988f5db5a099b2525cae5e3875e2dfd3856edf7c753e10a32a1538ad417935",
+      "snapshot": {
+        "array_count": 9,
+        "status": "PASS_ACTUAL_READONLY_CALLER_COPY_AND_EXPLICIT_OWNER_RELEASE"
+      }
+    }
+  },
+  "live_c02_parent_snapshot": "Read-only fields, caller-copy mutation isolation and usable after the endpoint/native owner references were discarded. This confirms the lifetime of the exported snapshot.",
+  "historical_hot_c02_failure_sha256": "434989c523537f531bc1397facd8a6765ad0e6c73269bc3ec6c1517fd255d6ac",
+  "remaining": "The three simulated cases do not cover all ATM-10 cases, direct atomic causation identifiers or observed venue calibration and firm quote provenance.",
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

@@ -7,14 +7,22 @@
 //! available while its complete ABI 0.5 execution migration is certified.
 
 pub mod account;
+mod checkpoint_codec;
+pub mod chronology;
 pub mod execution_model;
 pub mod fill_replay;
 pub mod legacy;
+pub mod legacy_event_score;
 pub mod market;
 pub mod metrics_v2;
 pub mod orders;
 pub mod output;
+pub mod public_event_score;
 pub mod session;
+
+#[cfg(feature = "runtime-profiling")]
+#[doc(hidden)]
+pub mod runtime_profile;
 
 pub mod generated_contracts {
     pub use quantbt_domain::generated_contracts::*;

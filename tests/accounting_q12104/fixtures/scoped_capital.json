@@ -1,0 +1,60 @@
+{
+  "schema": "q12104.reference.v1",
+  "evidence_status": "HAND_EXPECTATIONS_TESTS_NOT_RUN",
+  "units": {"USD": "USD", "EUR": "EUR", "fx": "USD per EUR", "external_flow_reporting": "cumulative signed USD capital valued at each flow's event-time FX"},
+  "posting_quantum": {"USD": "0.01", "EUR": "0.01"},
+  "numeric_contract": "Exact quantum-aligned, synchronous, fee-free supplied transfers. Scope membership defines externality, not the operation label alone. Physical NAV and external capital are separate; no TWR/unit-NAV policy is chosen.",
+  "reconciliation": "At opening, portfolio1000=A600+B400. After all shared transfers, portfolio1150=A650+B500. Portfolio external150=A external50+B external100. No PnL or synthetic independent sleeve curves are invented.",
+  "cases": [
+    {
+      "case_id": "capital_parent_scope",
+      "reporting_asset": "USD",
+      "scope_members": ["A", "B"],
+      "opening": {"assets": {"USD": "1000"}},
+      "opening_expected": {"nav": "1000", "external_flow_reporting": "0", "pnl_ex_external": "0"},
+      "events": [
+        {"operation_id": "deposit-to-A", "source_event_id": "capital-1", "timestamp_ns": 100, "sequence": 0, "kind": "capital_flow", "source": "OUTSIDE", "destination": "A", "asset": "USD", "amount": "200", "expected": {"assets": {"USD": "1200"}, "nav": "1200", "external": {"USD": "200"}, "external_flow_reporting": "200", "pnl_ex_external": "0"}},
+        {"operation_id": "transfer-A-to-B", "source_event_id": "capital-2", "timestamp_ns": 200, "sequence": 0, "kind": "capital_flow", "source": "A", "destination": "B", "asset": "USD", "amount": "150", "expected": {"assets": {"USD": "1200"}, "nav": "1200", "external_flow_reporting": "200", "pnl_ex_external": "0"}},
+        {"operation_id": "withdraw-from-B", "source_event_id": "capital-3", "timestamp_ns": 300, "sequence": 0, "kind": "capital_flow", "source": "B", "destination": "OUTSIDE", "asset": "USD", "amount": "50", "expected": {"assets": {"USD": "1150"}, "nav": "1150", "external": {"USD": "150"}, "external_flow_reporting": "150", "pnl_ex_external": "0", "fill_count": 0}}
+      ]
+    },
+    {
+      "case_id": "capital_A_scope",
+      "reporting_asset": "USD",
+      "scope_members": ["A"],
+      "opening": {"assets": {"USD": "600"}},
+      "opening_expected": {"nav": "600", "external_flow_reporting": "0", "pnl_ex_external": "0"},
+      "events": [
+        {"operation_id": "deposit-to-A", "source_event_id": "capital-1", "timestamp_ns": 100, "sequence": 0, "kind": "capital_flow", "source": "OUTSIDE", "destination": "A", "asset": "USD", "amount": "200", "expected": {"assets": {"USD": "800"}, "nav": "800", "external_flow_reporting": "200", "pnl_ex_external": "0"}},
+        {"operation_id": "transfer-A-to-B", "source_event_id": "capital-2", "timestamp_ns": 200, "sequence": 0, "kind": "capital_flow", "source": "A", "destination": "B", "asset": "USD", "amount": "150", "expected": {"assets": {"USD": "650"}, "nav": "650", "external_flow_reporting": "50", "pnl_ex_external": "0"}},
+        {"operation_id": "withdraw-from-B", "source_event_id": "capital-3", "timestamp_ns": 300, "sequence": 0, "kind": "capital_flow", "source": "B", "destination": "OUTSIDE", "asset": "USD", "amount": "50", "expected": {"assets": {"USD": "650"}, "nav": "650", "external_flow_reporting": "50", "pnl_ex_external": "0", "fill_count": 0}}
+      ]
+    },
+    {
+      "case_id": "capital_B_scope",
+      "reporting_asset": "USD",
+      "scope_members": ["B"],
+      "opening": {"assets": {"USD": "400"}},
+      "opening_expected": {"nav": "400", "external_flow_reporting": "0", "pnl_ex_external": "0"},
+      "events": [
+        {"operation_id": "deposit-to-A", "source_event_id": "capital-1", "timestamp_ns": 100, "sequence": 0, "kind": "capital_flow", "source": "OUTSIDE", "destination": "A", "asset": "USD", "amount": "200", "expected": {"assets": {"USD": "400"}, "nav": "400", "external_flow_reporting": "0", "pnl_ex_external": "0"}},
+        {"operation_id": "transfer-A-to-B", "source_event_id": "capital-2", "timestamp_ns": 200, "sequence": 0, "kind": "capital_flow", "source": "A", "destination": "B", "asset": "USD", "amount": "150", "expected": {"assets": {"USD": "550"}, "nav": "550", "external_flow_reporting": "150", "pnl_ex_external": "0"}},
+        {"operation_id": "withdraw-from-B", "source_event_id": "capital-3", "timestamp_ns": 300, "sequence": 0, "kind": "capital_flow", "source": "B", "destination": "OUTSIDE", "asset": "USD", "amount": "50", "expected": {"assets": {"USD": "500"}, "nav": "500", "external_flow_reporting": "100", "pnl_ex_external": "0", "fill_count": 0}}
+      ]
+    },
+    {
+      "case_id": "capital_event_time_fx",
+      "reporting_asset": "USD",
+      "scope_members": ["A"],
+      "fx": {"EUR": "1.20"},
+      "opening": {"assets": {"USD": "100", "EUR": "10"}},
+      "opening_expected": {"nav": "112", "external_flow_reporting": "0", "pnl_ex_external": "0"},
+      "hand_calculation": "Deposit 5 EUR at 1.20 is external6 USD, not profit. Revalue all 15 EUR at1.50: gain4.50 USD. Withdraw2 EUR at1.50: external net6-3=3 USD. Final NAV100+13*1.50=119.50; PnL119.50-112-3=4.50 USD.",
+      "events": [
+        {"operation_id": "deposit-eur-5", "timestamp_ns": 100, "sequence": 0, "kind": "capital_flow", "source": "OUTSIDE", "destination": "A", "asset": "EUR", "amount": "5", "expected": {"assets": {"EUR": "15"}, "nav": "118", "external_flow_reporting": "6", "pnl_ex_external": "0"}},
+        {"operation_id": "eur-revalue", "timestamp_ns": 200, "sequence": 0, "kind": "fx", "asset": "EUR", "reporting_per_unit": "1.50", "expected": {"nav": "122.50", "external_flow_reporting": "6", "pnl_ex_external": "4.50", "fill_count": 0}},
+        {"operation_id": "withdraw-eur-2", "timestamp_ns": 300, "sequence": 0, "kind": "capital_flow", "source": "A", "destination": "OUTSIDE", "asset": "EUR", "amount": "2", "expected": {"assets": {"EUR": "13"}, "external": {"EUR": "3"}, "nav": "119.50", "external_flow_reporting": "3", "pnl_ex_external": "4.50", "fill_count": 0}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "balance_counts_width7": [
+    1000300000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "balance_keys_width2": [
+    0,
+    0
+  ],
+  "carry_trace_width9": [
+    1000,
+    10,
+    10,
+    0,
+    0,
+    -3,
+    0,
+    -10,
+    0,
+    1001,
+    20,
+    20,
+    0,
+    0,
+    -3,
+    300000,
+    -10,
+    0
+  ],
+  "case": "actual_short3_requested10",
+  "classification": "PUBLIC_SYNTHETIC_ACTUAL_NATIVE_NOT_OBSERVED_VENUE",
+  "extension_sha256": "56f27523f3c0506c28eaddba5a27f1a62f71dc0ad7d3ed413c5cd720640374b9",
+  "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+  "liquidity_width10": [
+    0,
+    0,
+    1000300000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "nav": 1000.3,
+  "outstanding": [
+    "account0/instrument0: open lots=-3"
+  ],
+  "pending_events": 0,
+  "quantum": [
+    "0.000001"
+  ],
+  "schema": "quantbt.q12105.actual_trace.v1",
+  "visited": 2
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "quantbt.q121167.legacy_native_bridge_result.v1",
+  "status": "PASS_SOURCE_COLD_BRIDGE_NOT_EXACT_WHEEL_OR_PUBLIC",
+  "lane": ".maturin/q121-16-7/attempt-001/legacy-native-bridge-01",
+  "source_pins_verified_after_cleanup": 7024,
+  "tests": {
+    "distinct_executed_pass": 1414,
+    "new_parser_nodes": 278,
+    "new_bridge_nodes": 56,
+    "new_admission_nodes": 5,
+    "existing_nodes_executed_again": 1075,
+    "historical_nodes_counted_as_fresh": 0,
+    "architecture": "PASS",
+    "native_execution_io_boundary_denials": 0
+  },
+  "actual_work": {
+    "python_native_account_calls": 0,
+    "optimizer_proposals": 0,
+    "model_fits": 0,
+    "rust_compilations": 0,
+    "wheel_builds": 0,
+    "benchmarks": 0,
+    "network_requests": 0
+  },
+  "resources": {
+    "registered_command_seconds": 32.98198094195686,
+    "cleanup_seconds": 5.361543743871152,
+    "observed_peak_rss_bytes": 258621440,
+    "observed_peak_scratch_bytes": 344064,
+    "retained_including_preimages_at_cleanup_bytes": 21975040,
+    "retained_cap_bytes": 33554432,
+    "host_pids_checked": 163,
+    "protected_files": 11282,
+    "removed_synthetic_files": 40,
+    "removed_symlinks": 0,
+    "empty_scratch_parent_bytes": 4096,
+    "observed_cleanup_free_delta_bytes": -212992,
+    "final_cleanup_free_bytes": 9290342400,
+    "final_cleanup_free_inodes": 6120419
+  },
+  "evidence_sha256": {
+    "seal.json": "3e27aa946cb0bc2af95abf74ecd27ecdfd7085c5228b5b7e214d04b3590d628c",
+    "commands/pure/receipt.json": "2c4db32bd17730398697c91387d1feee5496cafeeac8666624597c5cde3e667d",
+    "commands/pure/test-results.json": "fb1afa642497c338af9d3e54c20e9eb4fe906894004e6106fa8ca9f99098081f",
+    "commands/pure/junit.xml": "4fe2e6a72e8f140465fd773a82e08c075af65fe813991277513f6e0eb7b3cc02",
+    "commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    "commands/architecture/receipt.json": "487dd344f413a5db27c9718da555e36e76137b7b9ad620976432a4c25eec88c0",
+    "cleanup/receipt.json": "02a40f326bea13380030ac2366d6981a97dbfa27c3ae59c87eec194f75172027"
+  },
+  "exact_wheel_qualified": false,
+  "public_native_consumption_qualified": false,
+  "whole_legacy_counter_qualified": false,
+  "full_current_carry_qualified": false,
+  "whole_phase_qualified": false,
+  "ci_or_release_authorized": false
+}

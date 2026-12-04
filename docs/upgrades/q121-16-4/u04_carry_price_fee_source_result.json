@@ -1,0 +1,120 @@
+{
+  "base_commit": "26ac0fa5929323966b0865d4a9bd728d4eef01d2",
+  "ci_push_release": false,
+  "custody": {
+    "expected_deltas": [
+      "docs/BUILD_TEST_CLEANUP.md",
+      "docs/maintenance/Q121_16_4_U04_RISK_PRICE_NATIVE_CLEANUP.md",
+      "docs/upgrades/q121-16-4/U04_RISK_PRICE_NATIVE_REPORT.md",
+      "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk/price.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk/price_tests.rs",
+      "tests/orders_q12108/test_public_risk_prices.py",
+      "upgrade/implement.md"
+    ],
+    "historical_mismatches": 0,
+    "historical_phase_files_checked": 2959,
+    "missing": 0,
+    "previous_cleanup_members_checked": 8958,
+    "unexpected_deltas": []
+  },
+  "date": "2026-11-11",
+  "executed_this_round": {
+    "cargo_commands": 0,
+    "http_requests": 0,
+    "market_pilot_intents": 0,
+    "native_account_invocations": 0,
+    "native_builds": 0,
+    "native_imports": 0,
+    "optimizers": 0,
+    "rust_tests": 0
+  },
+  "existing_carry_oracle_counts": 99200,
+  "next_approval": "offline Rust tests + fresh sealed native build/qualification; pilots separately",
+  "original_cases_not_run": 33,
+  "original_economic_intents_unchanged": 58,
+  "original_failed_case_sha256": "fcbd00a91253df89ae2984c43200699707a1b053ef72d16f0d2d0379e2c4b987",
+  "phase": "Q121-16.4",
+  "phase_16_5_started": false,
+  "previous_failed_disposition_sha256": "c73e63b909cdf3b8c36213435c2e16b613d8f05ec98b8db96a1e97f46f8ee0ee",
+  "public_new_cases": 2,
+  "public_tests_status": "NOT_RUN",
+  "public_updated_unsupported_case": 1,
+  "registered_lattice_price_inventory_pairs": 505,
+  "resources": {
+    "agents_closed": 2,
+    "disk_reserve_bytes": 5368709120,
+    "entry_free_bytes": 13156286464,
+    "environments_created_or_removed": 0,
+    "new_source_docs_forecast_bytes": 1048576,
+    "phase_allocated_bytes": 130510848,
+    "phase_cap_bytes": 134217728,
+    "phase_files": 3097,
+    "phase_logical_bytes": 121757692,
+    "readback_free_bytes": 13145264128,
+    "readback_free_inodes": 6207395,
+    "readback_note": "Snapshot before final tracked receipt/docs/commit, not attributed cost/reclaimed bytes",
+    "readback_observed_free_delta_bytes": -11022336,
+    "removed_paths": [],
+    "scratch_inventory": [],
+    "services_stopped": 0,
+    "unique_phase_inodes": 3053
+  },
+  "retained_artifacts": {
+    ".maturin/q121-16-4/attempt-001/native-wheel-pending-dust/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": {
+      "certifies_current_source": false,
+      "sha256": "7b0fc622079364bc9523fb3801eb3fa1d1352c1343afa817bc4c363ac7c1f19c"
+    },
+    ".maturin/q121-16-4/attempt-001/native-wheel-risk-price/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": {
+      "certifies_current_source": false,
+      "sha256": "74a8643bb806cb0405e0da034ed361ea50048f74247b9f55c4682ce174883022"
+    }
+  },
+  "runtime_carry_restoration": "NOT_CERTIFIED",
+  "rust_new_test_functions": [
+    "linear_sell_proposal_mixes_lower_price_and_upper_fee_without_notional_credit",
+    "actual_fill_recheck_keeps_canonical_fees_at_100_105_and_200",
+    "every_actual_tick_dominates_projection_for_open_increase_reduce_close_and_reverse",
+    "pending_sell_two_and_candidate_sell_two_require_48_not_47_99",
+    "fee_bound_uses_canonical_signed_max_with_rounding_minima_and_rebates",
+    "completion_fee_bound_preserves_the_selected_maker_or_taker_role",
+    "unsupported_linear_fee_proofs_fail_closed_before_preview",
+    "mixed_fee_witness_does_not_refresh_future_or_stale_marks_or_profiles",
+    "ceiling_aggregate_fee_does_not_replace_split_fee_reservation_or_actual_recheck"
+  ],
+  "rust_new_tests_status": "NOT_RUN",
+  "rust_updated_test_functions": 1,
+  "schema": "q121_16_4_carry_price_fee_source_v1",
+  "source_pins": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "85aed048f393ce0f561db17a12ad9f68907ef2cb55def3619ee8f81f2bfb7437",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs": "ba1140c8e0da2e0eba2bca58f3345a13b33b7269e8b5b3d6ad7166859f1335b6",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/fee_witness_tests.rs": "1f79e7f49b78ff8ac6c232407964f214d98c00f38c6779b56dc70f974c8e6265",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/price.rs": "0a23169ed4fa9b3c2c4cb725ec719fbe28f18440f6fbfc8ad2dfb59c2b157777",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/price_tests.rs": "571d5f4264a25e90a449c147e5407bc3c32197f12f8dca047cd40b9dd85c0947",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/witness.rs": "026d32a64ee4fc31da776d000673a57a1fd85bbe262a808a35ee0b67b6a8bd79",
+    "tests/orders_q12108/test_public_risk_prices.py": "5c89ed00465b98c0af74d6b2754b1b7c73d426f4f2292b6d4a82ada7921d6840"
+  },
+  "source_pins_sha256": "ec74d1d0a52dd6f236def415ee62cb00d89a491930016b1d4a3a96efc45e6ccd",
+  "static_attempt_note": "Initial link scan found only the two references to this not-yet-created receipt; final scan required after creation. No domain suite ran.",
+  "static_checks": {
+    "diff_whitespace": "PASS",
+    "documentation_links": "PASS",
+    "module_ownership_boundaries": "PASS",
+    "python_ast": "PASS",
+    "rust_format_four_modules": "PASS",
+    "rust_syntax_six_modules": "PASS"
+  },
+  "status": "SOURCE_IMPLEMENTED_EXECUTION_PENDING",
+  "timezone": "Asia/Saigon",
+  "unchanged_authority_pins": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs": "1f5c2d64c20c84a6f11303a79df190f66d2b3a7f984060db453ca64e815644af",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "1eb1c1468b15804e0513010e2e649cb1d0de8449701a64dd7e14df39fdae9f75",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/policy.rs": "b5c1eb0aa0faf43f647d2e2d6ccf8b2fef9b1641e21a38befe3257622bd2ec0c",
+    "rust/crates/quantbt-engine/src/account/native_currency/operations.rs": "ba91ce8fa48cc10e4cff25072f07f0433bf1867e500768739e23590c519fcaa1",
+    "rust/crates/quantbt-engine/src/orders/budget_v1.rs": "5d896410e971a3913b61fed47dd9c58a29f742485f2d12a48b90e4490bbce93b",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/financial.rs": "8e5a86593789774a8a443cb4423fcfe4a3c5388b3b905b7053375e8281c90f35",
+    "tests/families_q12112/funding_calendar.py": "662e31f4131bfbd54e84398195a916b6b08c8a3935df1494a4dd951c4644d8cd",
+    "tests/families_q12112/test_funding_calendar.py": "4eb81edbc241fd2344ed2f0730f33fdeee8f5952184e7af71e9158cf6eb303d1"
+  }
+}

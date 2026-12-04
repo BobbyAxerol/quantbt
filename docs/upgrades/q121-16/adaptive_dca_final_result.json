@@ -1,0 +1,170 @@
+{
+  "R05": "INCONCLUSIVE",
+  "actual_work": {
+    "all_cold_financial_invocations": 0,
+    "audit_returns": 42,
+    "ci_release_calls": 0,
+    "complete_returns": 48,
+    "native_builds": 0,
+    "new_installed_public_calls": 18,
+    "optimizer_calls": 0,
+    "original_incomplete_failures": 2,
+    "original_source_complete_returns": 30,
+    "original_source_invocations": 32,
+    "position_nav_marks": 192,
+    "score_returns": 6,
+    "total_audited_fill_facts": 109,
+    "total_literal_accounting_assertions": 1821,
+    "total_public_invocations": 50
+  },
+  "added_members": [
+    "quantbt/backends/actual_fill_group.py",
+    "quantbt/core/fill_group_policy.py"
+  ],
+  "architecture": "PASS",
+  "artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "4676b5072ac7b828446f57d3f15d98febbe0c4dac04d0f825280318d9d31e05c"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+    }
+  },
+  "as_of_utc": "2026-11-25",
+  "changed_members": [
+    "quantbt/backends/fill_group_lifecycle.py",
+    "quantbt/backends/native_event.py",
+    "quantbt/backends/native_event_chronological_public.py",
+    "quantbt/core/ohlcv_sequence_notice.py",
+    "quantbt/core/order_compiler.py",
+    "quantbt/core/order_group_policy.py",
+    "quantbt/core/orders.py",
+    "quantbt/core/structured_orders.py"
+  ],
+  "ci_release": false,
+  "cleanup": {
+    "available_bytes_at_worker_exit": 10244108288,
+    "full_protected_reads": [
+      {
+        "bytes": 11664311667,
+        "files": 366688,
+        "seconds": 150.7529879938811,
+        "status": "PASS_FULL_PROTECTED_SHA256"
+      },
+      {
+        "bytes": 11664311667,
+        "files": 366688,
+        "seconds": 150.83170429291204,
+        "status": "PASS_FULL_PROTECTED_SHA256"
+      }
+    ],
+    "observed_free_delta_bytes": 74539008,
+    "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/closure/cleanup.json",
+    "scratch_remaining_bytes": 0,
+    "sha256": "7fd7c7e9591d909befe9107db1ff8af23dfc65c662ff4b783ab72c8516af9160"
+  },
+  "cleanup_status": "PASS_HOST_TWO_READ_EXACT_CLEANUP",
+  "cold_original_populations": [
+    {
+      "bar_cases": 40,
+      "fills": 90,
+      "financial_groups": 21,
+      "financial_original_invocations": 22,
+      "marks": 140,
+      "original_kind": "source"
+    },
+    {
+      "bar_cases": 9,
+      "fills": 23,
+      "financial_groups": 21,
+      "financial_original_invocations": 22,
+      "marks": 32,
+      "original_kind": "wheel"
+    },
+    {
+      "bar_cases": 9,
+      "fills": 23,
+      "financial_groups": 21,
+      "financial_original_invocations": 22,
+      "marks": 32,
+      "original_kind": "sdist-wheel"
+    }
+  ],
+  "current_installed_old_source_reductions": [
+    {
+      "bar_cases": 40,
+      "fills": 90,
+      "financial_groups": 21,
+      "financial_original_invocations": 22,
+      "marks": 140,
+      "original_kind": "source"
+    }
+  ],
+  "default_promotion": false,
+  "failures_preserved": {
+    "all_original_oracle_supervision_resource_failures_retained": true,
+    "original_partial_facts_unrecovered": true,
+    "source_financial_regenerations": 1,
+    "source_incomplete": 2
+  },
+  "installed_targets_after_cleanup": "REQUIRE_FRESH_EXACT_STAGING",
+  "limitations": [
+    "modeled OHLC/OLHC scenario, not observed history",
+    "full eligible fills, predeclared ladder only",
+    "native/Nautilus unsupported",
+    "exclusive-symbol ownership, not simultaneous strategy inventory",
+    "no target-plus-conditional portfolio adapter",
+    "general imported/funded/product/correction/async composition remains open"
+  ],
+  "native_elf_sha256": "86ed2710ac65ccd7384db199e7c14809b839c4776d0a00c15f796c635a136a0f",
+  "native_wheel_sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9",
+  "phase16_6": "SCOPED_CLOSED",
+  "previous_complete_outcome_public_invocations": 124,
+  "previous_cycle_complete_returns": 42,
+  "previous_cycle_returns_per_installed_origin": 7,
+  "private_result": {
+    "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/acceptance.json",
+    "sha256": "10871455439d6e9b09aa295a5641b2ff076ea0d2fe0f668af75e33ad5f44c09e"
+  },
+  "profile": "actual_fill_vwap_v1 / explicit Python V4 / full eligible quantity / exclusive symbol",
+  "register": {
+    "accepted_limits": 3,
+    "open": 126,
+    "selected": 181
+  },
+  "report": "docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md",
+  "required_terminal": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/closure/final-validation.json",
+  "schema": "quantbt.actual_fill_dca.final_qualification.v1",
+  "score_outcomes": "unavailable",
+  "six_broad_workstreams": {
+    "Rust_Nautilus_cycles": "OPEN",
+    "general_adaptive_DCA": "OPEN",
+    "legacy_V2_V3_DCA": "OPEN",
+    "portfolio_targets_with_TP_limit": "OPEN",
+    "simultaneous_strategy_inventory": "OPEN",
+    "wider_final_acceptance": "OPEN"
+  },
+  "source_constructor_join": {
+    "changed_package_files": [
+      "/root/bobby/pool_alpha/quantbt/src/quantbt/core/fill_group_policy.py"
+    ],
+    "float_of_float_identical": true,
+    "only_constructor_changed": true,
+    "original_scalar_type": "float"
+  },
+  "source_package_members": 668,
+  "status": "PASS_NAMED_SCOPE_WITH_CURRENT_ARTIFACTS_AND_CUSTODY",
+  "tests": {
+    "sdist-wheel": 431,
+    "source": 1090,
+    "wheel": 431
+  },
+  "unchanged_members": 658,
+  "whole16_7_16_8": "OPEN"
+}

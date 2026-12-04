@@ -1,0 +1,235 @@
+{
+  "schema": "quantbt.convergence.oma-dynamic-grid-installed-parity.v1",
+  "status": "PASS_SCOPED_REGISTERED_SYNTHETIC_DYNAMIC_GRID_BOTH_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "original_registry": {
+    "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+    "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef",
+    "bytes": 15826
+  },
+  "a088_role_index": {
+    "path": "docs/upgrades/ri/convergence-v11-01-readback-receipt.json",
+    "sha256": "d433b6043bde0d92523ec8003f0237861f49f555dcd479b9dae934a9a273e5a2",
+    "bytes": 23045
+  },
+  "a115_index": {
+    "path": "docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json",
+    "sha256": "a726f802ae9387f6f671d493388c03b0187a7c6917e566afd78486f6eb000da9",
+    "bytes": 7875
+  },
+  "scope": "Recorded synthetic dynamic grid fixture parity on both installed roles. Close the registry's named installed role follow-up for this roster.",
+  "sources": {
+    "tests/accounting_q12104/test_oma_fixed_valuation.py": {
+      "path": "tests/accounting_q12104/test_oma_fixed_valuation.py",
+      "sha256": "74ec3d3186b42e4fd27925aad346e92cc015a9e2526fca4a2b0373cb6c32df9b",
+      "bytes": 11700
+    },
+    "tests/q12116/test_oma_actual_fill_bracket.py": {
+      "path": "tests/q12116/test_oma_actual_fill_bracket.py",
+      "sha256": "6d33a72544cdfca5287a44d46e544d4c6f1a3ae085441532742b4ed0bd30565b",
+      "bytes": 8346,
+      "registered_source_sha256": "6d33a72544cdfca5287a44d46e544d4c6f1a3ae085441532742b4ed0bd30565b"
+    },
+    "tests/q12116/test_oma_campaign_entry_slots.py": {
+      "path": "tests/q12116/test_oma_campaign_entry_slots.py",
+      "sha256": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12",
+      "bytes": 9847,
+      "registered_source_sha256": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12"
+    },
+    "tests/q12116/test_oma_client_conditional.py": {
+      "path": "tests/q12116/test_oma_client_conditional.py",
+      "sha256": "3fd7d5d83f5b36e083e8947c73d346e9c8d4ef863102876c9c61d82136e21a0e",
+      "bytes": 14538,
+      "registered_source_sha256": "3fd7d5d83f5b36e083e8947c73d346e9c8d4ef863102876c9c61d82136e21a0e"
+    },
+    "tests/q12116/test_oma_dynamic_grid_ladder.py": {
+      "path": "tests/q12116/test_oma_dynamic_grid_ladder.py",
+      "sha256": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1",
+      "bytes": 8936,
+      "registered_source_sha256": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1"
+    },
+    "tests/q12116/test_oma_matching_constraints.py": {
+      "path": "tests/q12116/test_oma_matching_constraints.py",
+      "sha256": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+      "bytes": 15949,
+      "registered_source_sha256": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec"
+    },
+    "tests/q12116/test_oma_minute_feedback.py": {
+      "path": "tests/q12116/test_oma_minute_feedback.py",
+      "sha256": "5f6022a7ae9e959e7068b428d7f4b3de3399979be291841ff6f3302c3672b186",
+      "bytes": 3073
+    }
+  },
+  "passed_per_role": 23,
+  "execution_and_resolution_arms": {
+    "DG-E1": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]"
+    ],
+    "DG-E2": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]"
+    ],
+    "DG-E3": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]"
+    ],
+    "DG-E4": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt"
+    ],
+    "DG-E5": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]"
+    ],
+    "DG-E6": [
+      "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]"
+    ],
+    "DG-R1": [
+      "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner"
+    ],
+    "DG-R2": [
+      "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]",
+      "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]",
+      "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]"
+    ],
+    "DG-R3": [
+      "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+      "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]"
+    ]
+  },
+  "additional_feedback_and_cutoff_controls": [
+    "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+    "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]",
+    "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity"
+  ],
+  "holding_and_carry_controls": [
+    "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis",
+    "tests/q12116/test_oma_dynamic_grid_ladder.py::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working",
+    "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]",
+    "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+  ],
+  "authority_open": {
+    "DG-E0": {
+      "original_register_status": "BLOCKED_SOURCE/DATA",
+      "pointer": "/execution_arms/DG-E0"
+    },
+    "DG-R0": {
+      "original_register_status": "BLOCKED_SOURCE/DATA",
+      "pointer": "/resolution_arms/DG-R0"
+    },
+    "DG-E7": {
+      "original_register_status": "BLOCKED_SOURCE",
+      "pointer": "/execution_arms/DG-E7",
+      "qualified_cases": [
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy"
+      ],
+      "remaining": "Exchange-native exclusive slots and venue authority"
+    }
+  },
+  "roles": {
+    "direct": {
+      "examined_junit": {
+        "A088/business": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/business/pytest.xml",
+          "sha256": "f6c278bbca90fdaae5ce38342878876421b90a6cadb213ddd1c4caef92a600cb",
+          "bytes": 9074
+        },
+        "A088/inherited": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml",
+          "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b",
+          "bytes": 381052
+        },
+        "A088/order-controls": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/order-controls/pytest.xml",
+          "sha256": "8fbec1735b2536d26b026d2966143ddd72f002e139f8dcca017f5b08ba6c49b7",
+          "bytes": 9294
+        },
+        "A115": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/direct.xml",
+          "sha256": "0b852b72c41ab5033f2fe655b5b88d48a480e57e87f7409d12db260b18af6c21"
+        }
+      },
+      "passed_named_ids": {
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner": "A088/inherited",
+        "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working": "A088/inherited",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis": "A088/order-controls",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission": "A115",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]": "A115",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]": "A115"
+      }
+    },
+    "rebuilt": {
+      "examined_junit": {
+        "A088/business": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/business/pytest.xml",
+          "sha256": "f21b0cc78daf757fb1d03c0c39af806608381fcf990f0ae16c26c8aabae3080d",
+          "bytes": 9075
+        },
+        "A088/inherited": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml",
+          "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3",
+          "bytes": 381052
+        },
+        "A088/order-controls": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/order-controls/pytest.xml",
+          "sha256": "4346d116116063daf4d9063697f429b9eb6039d1b2f1b5eb2722cb4e1588513c",
+          "bytes": 9294
+        },
+        "A115": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/rebuilt.xml",
+          "sha256": "639aa75dcdda3536c081af3d4bdfd20c431593bb13c4e4577503eabb6b0e8599"
+        }
+      },
+      "passed_named_ids": {
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner": "A088/inherited",
+        "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]": "A088/inherited",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working": "A088/inherited",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis": "A088/order-controls",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission": "A115",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]": "A115",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]": "A115",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]": "A115"
+      }
+    }
+  },
+  "original_reads": 0,
+  "new_test_runs": 0,
+  "closed_owner_authority_rows": 0,
+  "hosted_dispatches": 0
+}

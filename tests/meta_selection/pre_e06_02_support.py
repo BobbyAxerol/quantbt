@@ -8,6 +8,7 @@ import pandas as pd
 
 from quantbt import ExecutionConfig, QuantBTEndpoint, StrategyContextRequirements
 from quantbt.core.delivery_lifecycle import DeliveryContract, DeliveryLifecycle
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.core.orders import OrderAction, OrderCommand
 from quantbt.core.schema import OrderSide, OrderType
 from quantbt.optimization.meta_selection.config import MetaHistoryContext
@@ -163,7 +164,7 @@ def endpoint(route, data, mode, *, start="2020-04-01", prepared=False, numeric="
         financial = QuantBTEndpoint.native_event_strategy(initial_capital=20000., leverage=2.,
             fee_rate=.0005, use_funding=True, funding_rate=data.funding_rate,
             report_level="audit", native_backend="rust", reactive_kernel_mode="single_pass",
-            reactive_runtime="numeric_every_bar_v1", execution_contract="event_lifecycle_v3_next_open",
+            reactive_runtime="numeric_every_bar_v1", execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
             execution=ExecutionConfig(slippage_bps=1.))
         return financial.prepare_reactive_walk_forward(data=data, strategy_factory=CyclicFactory(),
             walkforward_config=wf, symbols=["X"])

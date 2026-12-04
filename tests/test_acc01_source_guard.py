@@ -5,6 +5,8 @@ import json
 
 import pytest
 
+from support.portfolio_qualification import verify_historical_portfolio_source
+
 from tools import account_metrics_source_guard as amendment
 from tools import portfolio_repair_source_guard as guard
 
@@ -34,8 +36,8 @@ def test_acc01_amendment_is_locked_and_preserves_old_receipts(tmp_path, monkeypa
         amendment.manifest(guard)
 
 
-def test_acc01_current_source_never_reissues_historical_financial_claims():
-    source = guard.verify_current_source()
+def test_acc01_current_source_never_reissues_historical_financial_claims(tmp_path, monkeypatch):
+    source = verify_historical_portfolio_source(tmp_path, monkeypatch)
     assert source["current_source_qualified"]
     assert source["historical_receipts_unchanged"]
     assert not source["financial_numeric_source_unchanged"]

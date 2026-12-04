@@ -1,0 +1,154 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.5",
+  "status": "PARTIAL_FINANCIAL_HISTORY_SLICE_PASS_OUTPUT_BLOCKED_CLEANUP_RECOVERED",
+  "source_base": "9fadfcb",
+  "source_pins_verified": 2509,
+  "pure_new_passed": 5,
+  "architecture": "PASS",
+  "whole_packet_qualified": false,
+  "qualified_slice": {
+    "case": "G03",
+    "provenance": "synthetic_test",
+    "fills": 3,
+    "postings": 22,
+    "history_samples": 23,
+    "opening": 0,
+    "closing": 100,
+    "terminal_quote_counts": 1502,
+    "terminal_base_counts": 5,
+    "terminal_nav": 2002,
+    "algorithm_trace_and_all_event_lineage": "HELD_NOT_MATCHED"
+  },
+  "output_gate": {
+    "status": "BLOCKED_SOURCE_SERIALIZATION_REVIEW",
+    "case": "G02",
+    "native_output_measured": false,
+    "method": "shorter minimal JSON subtree at actual object-tag nesting, indent2",
+    "expired_retry_children": 11,
+    "frontiers_in_minimal_subtree": 33,
+    "order_request_occurrences": 297,
+    "child_occurrences": 198,
+    "minimal_subtree_header_bytes": 300244,
+    "unchanged_header_cap_bytes": 262144,
+    "no_field_drop_or_cap_raise_authorized": true,
+    "full_exception_and_public_summary_bounds": "HELD"
+  },
+  "cost": {
+    "old_measured_qualification_seconds": 17.487774799810722,
+    "new_pure_seconds": 3.094688953948207,
+    "new_architecture_seconds": 1.1364863950293511,
+    "cleanup_failure_tool_wall_seconds": 0.065817458,
+    "cleanup_failure_conservative_debit_seconds": 1,
+    "original_metadata_allowance_seconds": 60,
+    "original_command_cap_seconds": 600,
+    "original_hard_stop_utc": "2026-11-13T23:45:13Z",
+    "peak_sampled_rss_bytes": 124379136,
+    "all_old_costs_and_failures_retained": true
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 10631065600,
+      "free_inodes": 6191739,
+      "phase_nonraw_bytes": 83402752,
+      "ram_available_bytes": 6377529344,
+      "retained_bytes": 5664768,
+      "scratch_bytes": 0
+    },
+    "before": {
+      "free_bytes": 10630770688,
+      "free_inodes": 6191697,
+      "phase_nonraw_bytes": 83628032,
+      "ram_available_bytes": 6378004480,
+      "retained_bytes": 5664768,
+      "scratch_bytes": 225280
+    },
+    "host_pids_checked": 180,
+    "observed_free_delta": 294912,
+    "protected_files": 2512,
+    "removed_allocated_bytes": 225280,
+    "scratch_remaining_bytes": 0,
+    "source_artifacts_evidence_preserved": true,
+    "status": "PASS_HOST_CLEANUP",
+    "synthetic_scratch_custody": {
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/synthetic-scratch-custody.tar.gz": {
+        "files": null,
+        "reused_already_cleaned": true,
+        "sha256": "2405503612ac67f00a8fd66690c407ab51fbccb94eeebec39d25a3d6608065c5"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/synthetic-scratch-custody.tar.gz": {
+        "files": null,
+        "reused_already_cleaned": true,
+        "sha256": "c27f7f432ae12a994c53c79f8d9a353697e5f66501c2745537018fb809daa4b6"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/synthetic-scratch-custody.tar.gz": {
+        "files": null,
+        "reused_already_cleaned": true,
+        "sha256": "bcd5a5a3d6df34ed69a19ba32abfd7685e28344c02575c0cbd69a68e783106e6"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cleanup-01/synthetic-scratch-custody.tar.gz": {
+        "files": 0,
+        "sha256": "953eefd56ce3ba3c463df0179e3f2144cf031a36d7864bb46ae8d106bfa9b0b0"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cold-01/synthetic-scratch-custody.tar.gz": {
+        "files": 25,
+        "sha256": "4c90b8b1a5b467262149e4c2d8451867a4aeab18afa856dae633917a553f5e2b"
+      }
+    }
+  },
+  "evidence": {
+    "entry_sha256": "a6bb70eba6313b4d331ca29da68fa49a641eec6ad2963fabbb52e6f2e1d71717",
+    "pure_receipt_sha256": "c7c8b69e286da2d2e010136ed37a72203cf5f100a01cb6f307fe15b42291594e",
+    "architecture_receipt_sha256": "4ee377359b6dc9f5f085b3692d1a369dd4e24c340c9afc8bacb28d970be7e278"
+  },
+  "execution": {
+    "native_imports": 0,
+    "native_accounts": 0,
+    "builds": 0,
+    "optimizer": 0,
+    "network": 0,
+    "ci_release": false,
+    "next_phase_activated": false
+  },
+  "native_admission": "DESIGN_ONLY_NOT_READY",
+  "source_pins_historical": 2481,
+  "cleanup_historical": {
+    "status": "FAIL_RETAINED_BEFORE_DELETION",
+    "cause": "harness ModuleSpec namespace lacks parent for relative import",
+    "repair_or_retry_performed": false,
+    "host_pid_scan_started": false,
+    "scratch_preserved": true,
+    "receipt": ".maturin/q121-16-5/attempt-001/packet-a-whole-cold-01/cleanup-failure.json",
+    "receipt_sha256": "46ce0d89c682e8eece4ad55978245167d3407bf7260ff862df9aa8f062c335fa"
+  },
+  "cleanup_recovery": {
+    "status": "PASS_APPROVED_METADATA_IMPORT_AND_HOST_CLEANUP",
+    "source_base_before_recovery": "1fac477",
+    "original_source_before_image_authenticated": true,
+    "exact_approved_delta_verified": true,
+    "import_controls": {
+      "actual_relative_import": "PASS",
+      "module_spec": "REAL_EXISTING_MODULE_SPEC",
+      "native_denials": [],
+      "old_failure_reproduced": true
+    },
+    "financial_tests_rerun": 0,
+    "native_accounts": 0,
+    "old_source_grant_expired_unchanged": true,
+    "cleanup_only_first_read_utc": "2026-11-13T23:45:38Z",
+    "self_imposed_cleanup_only_deadline_utc": "2026-11-13T23:55:38Z",
+    "self_imposed_wall_seconds": 600,
+    "self_imposed_command_cap_seconds": 60,
+    "measured_capture_seconds": 0.3729353880044073,
+    "measured_import_seal_seconds": 0.8765589030226693,
+    "measured_cleanup_seconds": 1.041875735973008,
+    "conservative_metadata_allowance_seconds": 15,
+    "metadata_readback": "PASS_CURRENT_AND_HISTORICAL_CUSTODY",
+    "evidence_pins": {
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cleanup-01/before.json": "b4b916af5135fbccdc6983efe9cf52e76893bc5c804082221731c37ec9b9557f",
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cleanup-01/cleanup.json": "ab04bedb6ae7fcee84b674244b4d8d81a6826b2d32f1559a92252c99d7dd39f3",
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cleanup-01/entry.json": "eafa980b3b5cdfffed63f9b78aedec066b4f6bc3187ad54ea13a02b9f41d010b",
+      ".maturin/q121-16-5/attempt-001/packet-a-whole-cold-01/cleanup-failure.json": "46ce0d89c682e8eece4ad55978245167d3407bf7260ff862df9aa8f062c335fa"
+    }
+  }
+}

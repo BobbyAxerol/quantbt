@@ -1,0 +1,231 @@
+{
+  "apf_previous_receipt_source_check": {
+    "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+    "new_runtime": false,
+    "per_role": {
+      "sdist-wheel": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      },
+      "source": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      },
+      "wheel": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      }
+    }
+  },
+  "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418763776,
+        "inodes": 1272274
+      },
+      "checked_host_processes": 171,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420549632,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 171,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429560832,
+        "inodes": 1273141
+      },
+      "checked_host_processes": 176,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "cleanup_mounts_inactive": true,
+  "native_identity": {
+    "elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-working-correction-108/native44/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "0698aa2c779736df0a4ee408e596e8e2298219d875b6c0e8309836f744e3133c"
+  },
+  "parents": [
+    "d0c44df61c159d778f53349b2227f4ab62b96016",
+    "7da971ad14f413a1b000ed80ae681aac5225c669"
+  ],
+  "phase12_step": 57,
+  "pinned_inputs_and_outputs": {
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-working-correction-108/native44/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "0698aa2c779736df0a4ee408e596e8e2298219d875b6c0e8309836f744e3133c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json": "4c189780d95306a323f019ecf4b1914e7854ec1b33c769ec8c991c16c8e906b1",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-apf-rollback-106.json": "fa659474938724f42195926a0b4f810f31946c09a5e54c977dc5d42aab0030bd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-parquet-106.json": "f59f507dc9330a44ea7f44814cd189f18965f0f2ba5aa9fe0a013767b31eef80",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json": "57fcf76e8796a2dc47fdd26e7d4dd0898345e08dd11598b563f02eebe2678d95",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-sdist-wheel.json.gz": "b07d518587b808c450fb52bb2c71b9fa9c255d0e9eebd0571f344b8eca5d7176",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-source.json.gz": "ab2ded16c9dcca5c39c4135407b323f95bd82dc4943d2c6f401b9881946c10cd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-wheel.json.gz": "64c562602d119e3df03b23620f3b98cc76c598400431f5f7841582f7b72d61bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-sdist-wheel.json": "d6ed985ac424a0a2897405214596755e023f6f41a2716ca57b0226cb044525fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-source.json": "4101d88cffc593e6db2036991a970db5dd7f80cfa78c017d64242920a0840fd0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-wheel.json": "165b7279f6b33727ed306caeecba5daef6a4cd6fe89ccc558be06da3a1bf0c8d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-071-static-cumulative-confirmation-107/retained-control/synchronization.json": "9dd5caa9a3821aadc350333bc33b4301ee5ddb0f8d9839d7ae0a299336ceea43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/candidate-parent-relative.pack": "9e928f5159279e95c97e8a1014bfefc8d9647d0755e0d29825bcc9438d643968",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/candidate_pack.json": "6c910d95dce98565734e282a79ff8f74e852f9346d4ccb18ce230d8e1e433a65",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/synchronization.json": "f09967781094bd3527af412d149d8fc841150efbd4d8fe419ed0fe2b2b540f77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/admission.json": "c08f5a2a2485145136d10c28dcd2900e93f39d39de5668e2e353105c3617f867",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/admission.md": "f28eeb6d4633d2303d926b4383b010c5e94be9abf9c22454efb6dd69d7542c20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/artifacts/quantbt_engine-1.2.1.tar.gz": "0d4956f1e05e08268559db34ef06602ea4f156b18f0accce3c9987ccdb562af9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/candidate-sdist.py": "dd3aeda83d2271265e8a72607ad578c9e6df485f79b2d7194c10b86697bc4831",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/journal.jsonl": "e09a9fa0e58ee306f6653247e6c8dea271f204be414ad8a223966a52a608c147",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/logs/build.log": "0f50b70f9e883c37ba7433ddcebfc10e6fea13954859ca56f0bbc4290460722c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/logs/restore.log": "aef774a926c50563815ff197436104fceae66477439b7da6aac014a95552ede1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/mount.sh": "7f2100bee6654313cad1889bb9c837db48e3f018e802c5edf5e5c77db0430b41",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/retained-control/mount.log": "799201aab7702220a5082e1d1830d68c4d73cf41035e24c77d04a6052ed59390",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/retained-control/restored.json": "ede6ec1285f66c479e4ff02b1525f8652326aa27eb2a5cd133aaa4ab399cc2a6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/retained-control/retire-package.json": "c598d49e67135cbb54fb8a5fcb398717090dc857818bf01b545e300ce263ba4e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/retained-control/sdist.json": "490d51395917aec20c601edb8074cbcdb8f24468e41327606635a76868e9cf7a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/admission.json": "e2e3bd1e98cbe5c39e5d5237815555f7157f28b150eaa36d842eba0c287cf983",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/admission.md": "7ed427296e633c21275ee85a53744280c625b2a3e6956ffc745f65a813ee17dc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/candidate-sdist.py": "dd3aeda83d2271265e8a72607ad578c9e6df485f79b2d7194c10b86697bc4831",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/journal.jsonl": "fda7a093abbd32e61db6a7feb2f82aaf063d69bb99d5c515716a9bd3e35dc5d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/logs/direct.log": "7c9a12afcc3a264566282975c20149a2e4235796fd56dc2d497e7ce0bbf3452f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/logs/rebuilt.log": "4678e00d8aea57adaf13b39279aea1932d281bff07f3f14c7f796f1444d473a3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/logs/restore.log": "88c90ba24ada523727de6b2a0ef728344a895f94eb936a74b6141509541ef610",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/mount.sh": "248f68a07a6398f9e7e71a6275e20cbf2b573af9b449dec7b21ab9d3e7f37736",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/direct.json": "411d3668b7e045363e01de254ea3032a6051264d20e07fb17b58f6fd066e4a8a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/mount.log": "9b75e3122c0e9256bc87636c3ab3bb853b13db55a6cd390c9ea858f710c518e8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/rebuilt.json": "a3ebf485def90dda458d9a6ef8385f857650f1a8ed578da3482d64971c101f98",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/restored.json": "ede6ec1285f66c479e4ff02b1525f8652326aa27eb2a5cd133aaa4ab399cc2a6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/retire-direct.json": "63c0860eb579545c7f688b0a11afce42af51c509bc19ae4361abf377d346b72c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retained-control/retire-rebuilt.json": "c982da629b662e199d4b02fee51086816b413f8b695696a58702ad4af852aa1c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/wheel.py": "d617870e3c423f5e6aa5d3aaf4f519fe02c795c61841431efeba3a1c0883816e"
+  },
+  "remaining": [
+    "installed current consumer tests",
+    "native runtime and cold approval",
+    "originals and final review",
+    "CI merge and release approval"
+  ],
+  "sdist": {
+    "added": [],
+    "artifact": {
+      "bytes": 2163834,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-078-sdist-cumulative-working-correction-108/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "0d4956f1e05e08268559db34ef06602ea4f156b18f0accce3c9987ccdb562af9"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 825,
+    "replaced": [
+      "src/quantbt/backends/financial_stream_adapter.py",
+      "src/quantbt/core/financial_action_plan.py",
+      "src/quantbt/core/financial_replay.py",
+      "src/quantbt/core/financial_transport.py"
+    ]
+  },
+  "source_pack_sha256": "9e928f5159279e95c97e8a1014bfefc8d9647d0755e0d29825bcc9438d643968",
+  "status": "SCOPED_OFFLINE_DISTRIBUTIONS_PASS",
+  "tree": "a8fdedf3f9a33be1854db1b6ecea629aeb0969c0",
+  "wheel_bytes_equal": true,
+  "wheel_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2571096,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "0d4956f1e05e08268559db34ef06602ea4f156b18f0accce3c9987ccdb562af9",
+      "tree": "a8fdedf3f9a33be1854db1b6ecea629aeb0969c0"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2571096,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "0d4956f1e05e08268559db34ef06602ea4f156b18f0accce3c9987ccdb562af9",
+      "tree": "a8fdedf3f9a33be1854db1b6ecea629aeb0969c0"
+    }
+  }
+}

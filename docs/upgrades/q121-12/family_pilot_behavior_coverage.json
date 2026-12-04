@@ -1,0 +1,188 @@
+{
+  "additional_witnesses": {
+    "four_currency_and_input_output_third_asset_fees": "tests/families_q12112/test_triangle_venues.py",
+    "prefix_fit_activation_and_fixing_mutation": "tests/families_q12112/test_funding_calendar.py",
+    "public_factories_dynamic_partition_and_legacy_guard": "tests/families_q12112/test_public_families.py",
+    "receipt_variants_expiry_joint_margin_inverse": "tests/families_q12112/test_receipt_options.py"
+  },
+  "mandatory_open": [
+    {
+      "behavior": "late available_at funding entitlement currently rejects rather than resolving historical actual lots",
+      "counts_as_completion": false,
+      "id": "W01-LATE-ENTITLEMENT",
+      "status": "BLOCKED_PENDING_OWNER_SEMANTICS",
+      "witness": "tests/families_q12112/test_funding_calendar.py::test_w01_late_historical_entitlement_is_an_explicit_execution_blocker"
+    }
+  ],
+  "rows": [
+    {
+      "actual_fills": 4,
+      "expected_nav": 991.8,
+      "family": "basis",
+      "first_divergence": null,
+      "id": "basis",
+      "nav": 991.8,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/basis.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "ff129b1affc8ae169cbf5d8fd29d15784d07f47efaaff360f92fe6ef150b926e"
+    },
+    {
+      "actual_fills": 4,
+      "expected_nav": 992.0,
+      "family": "funding",
+      "first_divergence": null,
+      "id": "funding",
+      "nav": 992.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/funding.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "7f5a995891b23cf7c10ec7f7e20ddc301ec4f255290fd7058a2eef131c43cfd8"
+    },
+    {
+      "actual_fills": 4,
+      "expected_nav": 988.0,
+      "family": "spot_perp_cash_carry",
+      "first_divergence": null,
+      "id": "financed_spot_perp",
+      "nav": 988.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/financed_spot_perp.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "538150c0b4081db8b28502c4a54d6fe7c3f2b67340ed38de9dac57bd456c859a"
+    },
+    {
+      "actual_fills": 4,
+      "expected_nav": 1007.0,
+      "family": "calendar_spread",
+      "first_divergence": null,
+      "id": "calendar_roll",
+      "nav": 1007.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/calendar_roll.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "8de0d3dfdf26a12d29ef6d5c364917155fb156417780d0271f657c0b710ef7fc"
+    },
+    {
+      "actual_fills": 2,
+      "expected_nav": 997.0,
+      "family": "stat_arb_pair",
+      "first_divergence": null,
+      "id": "stat_pair",
+      "nav": 997.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/stat_pair.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "7ba0e5f2b11a10ba5b53e60bde6e6ccd6dbd7eb29cb9651e8ac49552a803cfcb"
+    },
+    {
+      "actual_fills": 2,
+      "expected_nav": 149.2,
+      "family": "index_basket",
+      "first_divergence": null,
+      "id": "basket",
+      "nav": 149.2,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/basket.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "124269094defa9970e6326b85052f7d87c3cf6cd4111cf49a36c696d3f97df77"
+    },
+    {
+      "actual_fills": 3,
+      "expected_nav": 97.0299,
+      "family": "triangular",
+      "first_divergence": null,
+      "id": "triangle",
+      "nav": 97.0299,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/triangle.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "49c699ba095d41cd92d3de554ce2d10569b28e185a274172fe170765bad31b58"
+    },
+    {
+      "actual_fills": 3,
+      "expected_nav": 97.51,
+      "family": "triangular",
+      "first_divergence": null,
+      "id": "triangle_partial",
+      "nav": 97.50999999999999,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/triangle_partial.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "03ea6583c6f6eabaca22cd25e9ad67d24cf9ecceb7539f176ffee6b3f760b7e1"
+    },
+    {
+      "actual_fills": 2,
+      "expected_nav": 1199.96,
+      "family": "cross_exchange",
+      "first_divergence": null,
+      "id": "prefunded",
+      "nav": 1199.96,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/prefunded.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "2dfa67dc542efe8dde330fd6e59a7a91a8700ac4d05f3e9a0a6822d58fe4ecf7"
+    },
+    {
+      "actual_fills": 2,
+      "expected_nav": 1004.0,
+      "family": "cross_exchange",
+      "first_divergence": null,
+      "id": "transfer",
+      "nav": 1004.0,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/transfer.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "8a3b5dea072bdab9284cb970742bf59969716086a9a16c0c5d1a2e69ea442a00"
+    },
+    {
+      "actual_fills": 5,
+      "expected_nav": 1045.846,
+      "family": "receipt_debt_hedge",
+      "first_divergence": null,
+      "id": "receipt_distribution",
+      "nav": 1045.846,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/receipt_distribution.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "1a096557709991862fd3318a4463d0260d60b7a974f0de0c2f2e727f3091f075"
+    },
+    {
+      "actual_fills": 5,
+      "expected_nav": 1045.846,
+      "family": "receipt_debt_hedge",
+      "first_divergence": null,
+      "id": "receipt_rebase",
+      "nav": 1045.846,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/receipt_rebase.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "c28ea8b33aa722b1285e83d5daa1c0b97e2f27fe0b926648bd2b3f2db39ea082"
+    },
+    {
+      "actual_fills": 5,
+      "expected_nav": 1045.846,
+      "family": "receipt_debt_hedge",
+      "first_divergence": null,
+      "id": "receipt_share",
+      "nav": 1045.846,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/receipt_share.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "fdcb45a4b5907ca28bb63aa03c323d7174b1c7d0f36ac5c645081d04eb10b58d"
+    },
+    {
+      "actual_fills": 2,
+      "expected_nav": 999.8,
+      "family": "european_options_hedge",
+      "first_divergence": null,
+      "id": "european_option",
+      "nav": 999.8,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/european_option.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "bc8c0338752103498c7f6bae990de4898ab5fd5bb258e1c096c60ed4323c016f"
+    },
+    {
+      "actual_fills": 3,
+      "expected_nav": 999.7,
+      "family": "portfolio",
+      "first_divergence": null,
+      "id": "joint_margin",
+      "nav": 999.7,
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v2/joint_margin.json",
+      "scope": "SYNTHETIC_GENERIC_POLICY_PILOT_NOT_OBSERVED",
+      "sha256": "e09427271b8b96c86f39b3c88cfed71333df6136d9d39ed74271e07dd7a1557b"
+    }
+  ],
+  "schema": "quantbt.q12112.pilot_behavior.v1",
+  "status_role": "HISTORICAL_ROUND1",
+  "current_results": "economic_family_fixture_results-current.json",
+  "current_qualification": "late_entitlement_qualification.json"
+}

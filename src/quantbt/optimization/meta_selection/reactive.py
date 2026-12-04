@@ -4,6 +4,7 @@ from .observer import canonical_metric_contract, economics_identity
 from .reactive_transport import ReactiveDetachedMetricAdapter
 from .runtime import PublicMetaRuntime
 from .witness import PreparedMetricWitness
+from ..work_capture import current_capture
 
 
 class ReactiveMetricBoundary:
@@ -41,22 +42,68 @@ class ReactiveMetricBoundary:
         if self._executor is not None:
             self._executor.cancel_active()
 
-    def execute(self, marker, *, include_observation=True, observer_seed=None):
+    def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
+                scoring_work=False, calendar_work=False, metric_work=None):
+        if type(scoring_work) is not bool:
+            raise TypeError("scoring_work requires an exact boolean")
+        if scoring_work:
+            from ...backends.reactive_process_scoring import check_scoring_request
+
+            check_scoring_request(scoring_work, physical_work)
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from ...backends.reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work)
+        capture = current_capture()
+        if physical_work is None and capture is not None and capture._reactive_work is not None:
+            from ...backends.reactive_wfo_work import metric_call
+
+            return metric_call(self, marker, include_observation=include_observation,
+                observer_seed=observer_seed)
+        return self._execute(marker, include_observation=include_observation,
+            observer_seed=observer_seed, physical_work=physical_work,
+            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}),
+            **({"metric_work": metric_work} if metric_work is not None else {}))
+
+    def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
+                 scoring_work=False, calendar_work=False, metric_work=None):
+        if metric_work is not None:
+            from ...backends.reactive_process_metric_work import validate_metric_request
+
+            validate_metric_request(metric_work, physical_work, self.executor())
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from ...backends.reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work)
         owner, task = self.runtime, marker.task
         owner._check_canceled()
         executor = self.executor()
         binding = executor.binding(marker, observer_seed=observer_seed)
+        work_options = {} if physical_work is None else {"physical_work": physical_work}
+        if scoring_work:
+            from ...backends.reactive_process_scoring import check_scoring_request
+
+            check_scoring_request(scoring_work, physical_work)
+            work_options["scoring_work"] = True
+        if calendar_work:
+            work_options["calendar_work"] = True
         if owner.runtime_config.worker_mode == "process":
             from ...backends.reactive_wfo_workers import ReactiveWfoWorkerError
             from .common import MetaRecordError
 
             try:
+                if metric_work is not None:
+                    work_options["metric_work"] = metric_work
                 packet = owner._ensure_process_worker().score(marker,
-                    canceled=lambda: owner._cancel.canceled, witness_binding=binding)
+                    canceled=lambda: owner._cancel.canceled, witness_binding=binding, **work_options)
             except ReactiveWfoWorkerError as exc:
                 raise MetaRecordError("REACTIVE_WITNESS_TRANSPORT_ABORTED: " + str(exc)) from exc
         else:
-            packet, _fingerprint = executor.execute(marker, observer_seed=observer_seed)
+            packet, _fingerprint = executor.execute(marker, observer_seed=observer_seed, **work_options)
         owner._check_canceled()
         index = owner._prepared_runner.idx[task.start_bar:task.end_bar]
         packet.validate(binding=binding, index=index, initial_capital=self.score_config.account.initial_capital)

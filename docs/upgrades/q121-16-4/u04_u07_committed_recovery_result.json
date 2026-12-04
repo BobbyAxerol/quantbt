@@ -1,0 +1,542 @@
+{
+  "admission": "docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_ADMISSION.md",
+  "approved_source_deltas": {
+    "tests/tools/test_u04_u07_successor.py": {
+      "after": "86b33b71e7642f886358d3148a38bc9c9e52f012c6f9dfe7810c46f3e42ce9b8",
+      "before": "e6e37700fe156b56c8cbdec101f56066db2de69af32473132add3a84f6aaac2b"
+    },
+    "tests/tools/u04_u07_literal.py": {
+      "after": "59c4251f7df984ad120f534c5e427073f933db732134a5cc93516ba7b6cb8e8f",
+      "before": "c1b87d824300c11cc9efbc16fbea1284e9c52502f2e7f235cbdac1add080b626"
+    },
+    "tools/q121_runtime/pilot164/cleanup.py": {
+      "after": "0be81734f2575012559e56b2699c676ce3d32adba15edda81a6a56ae9e0655f0",
+      "before": "c4514787480c9a9f11ce1ce0e4d69758849a7a362234068e57363909e3edc596"
+    },
+    "tools/q121_runtime/pilot164/oracle.py": {
+      "after": "e0cdeef6ccbcc710dc300f50eb6ce085eb5a70998b517be3e7737dbea0b1f9c8",
+      "before": "600f1cd63a9482c0bf03cc1e7f0fa52ad3984c44689f1255c62f82efafe11adf"
+    },
+    "tools/q121_runtime/pilot164/successor.py": {
+      "after": "92e0871f575a99710a35587b30e4f13a782b893c1dda43c3d3c8c78611b887f6",
+      "before": "680fcbc1b2e82266eefe8e259d7f592eb8635b64cec489171cb4157344ac9d03"
+    },
+    "tools/q121_runtime/pilot164/successor_run.py": {
+      "after": "e8a59f1def0bffb84b7470668d7846d88a0356e7fa33bfd4944505cc5e02bb59",
+      "before": "49a27a4deededde49511c85e2a9138d26ec1486c44bce010dcb7a6949ec991d8"
+    },
+    "tools/q121_runtime/pilot164/worker.py": {
+      "after": "d2108e378590a65d2cc7724555edce50a12fbaa95003951d0e5395d9211bdcf1",
+      "before": "fcc7eb2e4249a4ad2145c5165337896b35afaff2cbfc97584f81086844696eb0"
+    }
+  },
+  "artifact": {
+    "core": "1.2.1",
+    "extension_sha256": "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626",
+    "handshake_keys": [
+      "U04-cash-20",
+      "U05-partial-one-lot",
+      "U06-quota-grace-daily",
+      "U07-main-cancel-remainder"
+    ],
+    "identity_receipt_sha256": "c88a20c81ca8fc01d03a4b5e9f01af9b795e265a8048f16257d0fee1cbf6c58c",
+    "native": "0.4.4",
+    "new_builds": 0,
+    "origin": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-4/attempt-001/scratch/u04-u07-native-03/native/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+  },
+  "ci_push_release": false,
+  "cleanup": {
+    "after_free_bytes": 13052178432,
+    "aggregate_charged_seconds": 157.43199266609736,
+    "before_free_bytes": 13044502528,
+    "busy_owners": [],
+    "command_seconds": 117.9445467852056,
+    "current_evidence_files": 63,
+    "current_source_pins": 1258,
+    "entry_seconds": 2.728458344936371,
+    "environments_removed": 0,
+    "external_readonly_charge_seconds": 30,
+    "historical_files": 3206,
+    "host_pid1": "systemd",
+    "host_pids_checked": 160,
+    "native_builds": 0,
+    "network_requests": 0,
+    "new_intents": 3,
+    "observed_free_bytes_delta": 7675904,
+    "prior_intents": 59,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-03"
+    ],
+    "scratch_absent": true,
+    "scratch_allocated_before": 6811648,
+    "seconds": 6.758987535955384,
+    "services_stopped": 0,
+    "status": "PASS_REGISTERED_INACTIVE_SCRATCH_CLEANUP",
+    "terminal_resources": {
+      "available_ram_bytes": 7694200832,
+      "charged_command_seconds": 120.67300513014197,
+      "free_bytes": 13052178432,
+      "free_inodes": 6207191,
+      "incremental_retained_bytes": 1368064,
+      "phase_unique_inode_allocated_bytes": 118534144,
+      "scratch_bytes": 0
+    }
+  },
+  "cleanup_receipt_sha256": "7b2aad03c76861c4f7116af461ff68b058decff3edf5b594cf179c5fe307ef4d",
+  "cold_boundary": {
+    "financial_calls": 0,
+    "native_imports": 0,
+    "status": "PASS_CONTRACT_ONLY_BOUNDARY",
+    "violations": []
+  },
+  "cold_readback_sha256": "ba8d66c31435375e77865362229a79f3e9d58f4201089f0413e76965bdba5768",
+  "cold_reports": {
+    "U04-cash-20": {
+      "actual_event_lineage": [
+        {
+          "available_at": 2,
+          "economic_at": 2,
+          "event_id": 144115188075855870,
+          "operation_ids": [
+            2305843009213694000
+          ],
+          "received_at": 2,
+          "source_id": 9367487224930632000,
+          "source_sequence": 0
+        }
+      ],
+      "case": "U04-cash-20",
+      "causation_scope": "INPUT_CLOCKS_IDS_AND_ACTUAL_COMMIT_JOINS_NOT_UNEXPOSED_PARENT_CAUSE_DAG",
+      "fills": [
+        {
+          "available_at": 2,
+          "command_id": 10000,
+          "economic_at": 2,
+          "fee_counts": 0,
+          "lots": 1,
+          "order_id": 10000,
+          "price_ticks": 10,
+          "received_at": 2,
+          "report_id": 2,
+          "revision": 1,
+          "side": -1
+        }
+      ],
+      "nav": "20",
+      "paid_fee_counts": 0,
+      "posting_rows_checked": 1,
+      "risk_status": "SolventAndLiquid",
+      "schema": "quantbt.q121164.pilot.cold_oracle.v1",
+      "snapshots_checked": 12,
+      "status": "PASS",
+      "terminal_balance_counts": [
+        3000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "terminal_position_lots": -1
+    },
+    "U05-partial-one-lot": {
+      "actual_event_lineage": [
+        {
+          "available_at": 8,
+          "economic_at": 8,
+          "event_id": 144115188075855870,
+          "operation_ids": [
+            2305843009213694000
+          ],
+          "received_at": 8,
+          "source_id": 9367487224930632000,
+          "source_sequence": 0
+        },
+        {
+          "available_at": 10,
+          "economic_at": 10,
+          "event_id": 144115188075855870,
+          "operation_ids": [
+            2305843009213694000,
+            2305843009213694000,
+            2305843009213694000
+          ],
+          "received_at": 10,
+          "source_id": 9367487224930632000,
+          "source_sequence": 0
+        }
+      ],
+      "case": "U05-partial-one-lot",
+      "causation_scope": "INPUT_CLOCKS_IDS_AND_ACTUAL_COMMIT_JOINS_NOT_UNEXPOSED_PARENT_CAUSE_DAG",
+      "fills": [
+        {
+          "available_at": 10,
+          "command_id": 100000,
+          "economic_at": 10,
+          "fee_counts": 25,
+          "lots": 1,
+          "order_id": 100000,
+          "price_ticks": 10,
+          "received_at": 10,
+          "report_id": 2,
+          "revision": 1,
+          "side": 1
+        }
+      ],
+      "nav": "19/4",
+      "paid_fee_counts": 25,
+      "posting_rows_checked": 7,
+      "risk_status": "MarginBreach",
+      "schema": "quantbt.q121164.pilot.cold_oracle.v1",
+      "snapshots_checked": 24,
+      "status": "PASS",
+      "terminal_balance_counts": [
+        650,
+        25,
+        0,
+        200,
+        0,
+        0,
+        0
+      ],
+      "terminal_position_lots": -1
+    },
+    "U06-quota-grace-daily": {
+      "actual_event_lineage": [
+        {
+          "available_at": 0,
+          "economic_at": 0,
+          "event_id": 606000,
+          "interest_counts": 0,
+          "principal_counts": 10000,
+          "received_at": 0,
+          "source_id": 606,
+          "source_sequence": 0
+        },
+        {
+          "available_at": 86400000000000,
+          "economic_at": 86400000000000,
+          "event_id": 606001,
+          "interest_counts": 0,
+          "principal_counts": 10000,
+          "received_at": 86400000000007,
+          "source_id": 607,
+          "source_sequence": 0
+        },
+        {
+          "available_at": 172800000000000,
+          "economic_at": 172800000000000,
+          "event_id": 606002,
+          "interest_counts": 0,
+          "principal_counts": 10000,
+          "received_at": 172800000000007,
+          "source_id": 607,
+          "source_sequence": 1
+        },
+        {
+          "available_at": 259200000000000,
+          "economic_at": 259200000000000,
+          "event_id": 606003,
+          "interest_counts": 80,
+          "principal_counts": 10000,
+          "received_at": 259200000000007,
+          "source_id": 607,
+          "source_sequence": 2
+        }
+      ],
+      "case": "U06-quota-grace-daily",
+      "causation_scope": "INPUT_CLOCKS_IDS_AND_ACTUAL_COMMIT_JOINS_NOT_UNEXPOSED_PARENT_CAUSE_DAG",
+      "fills": [],
+      "nav": "246/5",
+      "paid_fee_counts": 0,
+      "posting_rows_checked": 1,
+      "risk_status": null,
+      "schema": "quantbt.q121164.pilot.cold_oracle.v1",
+      "snapshots_checked": 0,
+      "status": "PASS",
+      "terminal_balance_counts": [
+        15000,
+        0,
+        0,
+        10000,
+        80,
+        0,
+        0
+      ],
+      "terminal_position_lots": 0
+    },
+    "U07-main-cancel-remainder": {
+      "adapted_observation_history_present": false,
+      "balance_counts": [
+        [
+          2500,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "error": {
+        "message": "InvalidInput(\"no currently available effective fee schedule\"); failed_operation=Some(144115188075855873)",
+        "partial_available": true,
+        "seconds": 0.010052668047137558,
+        "type": "ValueError"
+      },
+      "native_status": "INCOMPLETE",
+      "nav": null,
+      "order_count": 1,
+      "original_fill_count": 0,
+      "posting_count": 0,
+      "raw_observation_history_present": true,
+      "status": "FAIL_RETAINED_NATIVE_INPUT_GATE_PARTIAL_NOT_FULL_HORIZON"
+    }
+  },
+  "context": "committed-dispatch-v1",
+  "current_guard_command_seconds": 59.01544790901244,
+  "entry_sha256": "c41ba42f399755fe5f13985771c58110f2301ac3e41b9e01bd5bea222f239347",
+  "final_four_complete_packet_gate": "NOT_RUN_U07_INCOMPLETE_NATIVE_FAILURE",
+  "financial_packets": {
+    "case-01": {
+      "binding": {
+        "entry_sha256": "c41ba42f399755fe5f13985771c58110f2301ac3e41b9e01bd5bea222f239347",
+        "expected_sha256": "9defd6858d5741d3abd2937e9a53edd36192dbf34797428d87d84b28a21d3318",
+        "key": "U05-partial-one-lot",
+        "native_wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+        "request_sha256": "d14bb906f244f45e294961443486684da43d4afc40064589252dc0dc4766dd91"
+      },
+      "committed": {
+        "encoded_blob_bytes": 12291,
+        "full_output_manifest_sha256": "a101e0e77330d46806a7d2ef8ba5fe4c9ef7722e87b7f6cdc2c6b3b1a84e1e98",
+        "native_status": "COMPLETE",
+        "simulate_seconds": 0.01688474405091256,
+        "status": "COMPLETED_PACKET_SAVED_NOT_ORACLE_QUALIFIED"
+      },
+      "packet_sha256": "a101e0e77330d46806a7d2ef8ba5fe4c9ef7722e87b7f6cdc2c6b3b1a84e1e98"
+    },
+    "case-02": {
+      "binding": {
+        "entry_sha256": "c41ba42f399755fe5f13985771c58110f2301ac3e41b9e01bd5bea222f239347",
+        "expected_sha256": "7348e4ab93a6f05591a1aadc814bb8123fbb8156c2b3e53d3a3f9927e20ec8af",
+        "key": "U06-quota-grace-daily",
+        "native_wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+        "request_sha256": "59e42de7d052fcdb6bc1a0dacbb2223e78af18d766e4d8ef038f1799d310009e"
+      },
+      "committed": {
+        "encoded_blob_bytes": 2469,
+        "full_output_manifest_sha256": "6b0a65fc7a9adafd727a6c2909cb17850ee6251ce57352eee6e367589b9461c9",
+        "native_status": "COMPLETE",
+        "simulate_seconds": 0.006169797037728131,
+        "status": "COMPLETED_PACKET_SAVED_NOT_ORACLE_QUALIFIED"
+      },
+      "packet_sha256": "6b0a65fc7a9adafd727a6c2909cb17850ee6251ce57352eee6e367589b9461c9"
+    },
+    "case-03": {
+      "binding": {
+        "entry_sha256": "c41ba42f399755fe5f13985771c58110f2301ac3e41b9e01bd5bea222f239347",
+        "expected_sha256": "580bbe10d80cf3adf69ef8708b0e2b8bf17bae7275054d6cdbf6551106c38b9c",
+        "key": "U07-main-cancel-remainder",
+        "native_wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+        "request_sha256": "d97f80134439c4a456c67726a17ca532680fedcb0deac2be8371f87369540a9f"
+      },
+      "committed": null,
+      "packet_sha256": "34ff33194f25643856f67ce9417c6fbd4edac14c700225777957b571b30ff42d"
+    }
+  },
+  "full_guide_pass": false,
+  "final_static_checks": {
+    "status": "PASS_METADATA_CUSTODY_NOT_U07_ACCEPTANCE",
+    "new_document_links_checked": 18,
+    "git_diff_check": "PASS",
+    "source_pins_preserved": 1258,
+    "historical_files_preserved": 3206,
+    "approved_post_cleanup_existing_metadata_deltas": ["upgrade/implement.md"],
+    "new_financial_or_test_execution": 0
+  },
+  "guards": {
+    "case-01": {
+      "child_receipt_sha256": "3700777a8b006ea7bbcf9a5f0f629aabdd26c05fe7eb8936b86e08bc83f42ad9",
+      "peak_child_tree_rss_bytes": 220479488,
+      "receipt_sha256": "3d5467245a53f1fe8faf2db255d3d88ea1ba53a3a368e9400c537eebf976a4b6",
+      "seconds": 8.142283924040385,
+      "status": "PASS"
+    },
+    "case-02": {
+      "child_receipt_sha256": "0d56931b104e3ea1311b1f1f8cf2c9a50b5404a891512adcfc9dd293bdccf54a",
+      "peak_child_tree_rss_bytes": 220274688,
+      "receipt_sha256": "d975c2275674363d2e594a979354831c4b5370aac0928082dd1ae86a7b4f1a22",
+      "seconds": 9.053584517911077,
+      "status": "PASS"
+    },
+    "case-03": {
+      "child_receipt_sha256": "2e2dbd03c87b0903dd3b7ad3f3cee98a88c8bc28b01b91cf068d51961e8a5853",
+      "peak_child_tree_rss_bytes": 216293376,
+      "receipt_sha256": "ba27273def0a9cfb9ed9b1994a5798fe1e08b2ccee9a3b11751e665e14927456",
+      "seconds": 6.3294244450517,
+      "status": "FAIL_RETAINED"
+    },
+    "probe-01": {
+      "child_receipt_sha256": "e4b1eb7e844d56a0e6ec1613a5e0a69d5d086a300603a03fc8305ea2d215368b",
+      "peak_child_tree_rss_bytes": 217739264,
+      "receipt_sha256": "5770cb297bab7e6444868ef285f35060844f66d143dfe41c1265484ba26a5cf4",
+      "seconds": 9.068621392012574,
+      "status": "PASS"
+    },
+    "pure-01": {
+      "child_receipt_sha256": "992be9cce923ae6d287e7f53b74d3092e6a523befe598e6480841ede25c65425",
+      "peak_child_tree_rss_bytes": 144302080,
+      "receipt_sha256": "9dbe0420dcb70bff857e2e8f67a684a8537a35d0acd40d01673611ab411f00cb",
+      "seconds": 13.052771124988794,
+      "status": "PASS"
+    },
+    "recover-01": {
+      "child_receipt_sha256": "b7b2e46cdfd1ea0805dee1af9e8683f3da4ab75c4b222b209ef0595ca22ad01d",
+      "peak_child_tree_rss_bytes": 122646528,
+      "receipt_sha256": "ecf1766a0f181551747e6e1357ca98cd4a8182092b5751ecb6d966c8f73605d9",
+      "seconds": 7.356026413035579,
+      "status": "PASS"
+    },
+    "restore-01": {
+      "child_receipt_sha256": "a45945797a912f49c4419baada8904fbc89973a3da79a45dabbb89e8e6486306",
+      "peak_child_tree_rss_bytes": 36356096,
+      "receipt_sha256": "f2df9740669cb75220a9ee8058118eebd1ad8c9af35ae958206172df1fbc1f01",
+      "seconds": 6.012736091972329,
+      "status": "PASS"
+    }
+  },
+  "historical_files": 3206,
+  "http_requests": 0,
+  "metadata_export_note": "Initial tool response limit truncated JSON export; all authoritative receipts remained saved. Re-exported compact metadata only; no finance/test retry.",
+  "new_native_builds": 0,
+  "next_decision": "APPROVAL_REQUIRED_FOR_EXPLICIT_FEE1_BASE_SCHEDULE_AT0_IN_SEPARATE_U07_INPUT_SUCCESSOR_THEN_ONE_NEW_PILOT_NO_RERUN_U04_U05_U06",
+  "next_phase_started": false,
+  "optimizer_attempts": 0,
+  "original_intents": {
+    "after": 62,
+    "before": 59,
+    "financial_retries": 0,
+    "new": 3,
+    "u04_account_reruns": 0
+  },
+  "original_manifest": {
+    "ever_attempted": 5,
+    "other_not_run_unadmitted": 29,
+    "total": 34
+  },
+  "phase": "Q121-16.4",
+  "prior_charged_seconds": 58.929098876193166,
+  "pure": {
+    "boundary": "PASS_CONTRACT_ONLY_BOUNDARY",
+    "by_module": {
+      "tests.tools.test_campaign164_store": 26,
+      "tests.tools.test_cold164_packets": 23,
+      "tests.tools.test_request164_cases": 46,
+      "tests.tools.test_request164_u06": 30,
+      "tests.tools.test_u04_u07_committed": 16,
+      "tests.tools.test_u04_u07_native_oracle": 42,
+      "tests.tools.test_u04_u07_native_packet": 10,
+      "tests.tools.test_u04_u07_successor": 47
+    },
+    "errors": 0,
+    "failed": 0,
+    "skipped": 0,
+    "total": 240
+  },
+  "qualified_rust_pins_preserved": 303,
+  "recovery": {
+    "account_rerun": false,
+    "financial_calls": 0,
+    "native_imports": 0,
+    "oracle": {
+      "actual_event_lineage": [
+        {
+          "available_at": 2,
+          "economic_at": 2,
+          "event_id": 144115188075855870,
+          "operation_ids": [
+            2305843009213694000
+          ],
+          "received_at": 2,
+          "source_id": 9367487224930632000,
+          "source_sequence": 0
+        }
+      ],
+      "case": "U04-cash-20",
+      "causation_scope": "INPUT_CLOCKS_IDS_AND_ACTUAL_COMMIT_JOINS_NOT_UNEXPOSED_PARENT_CAUSE_DAG",
+      "fills": [
+        {
+          "available_at": 2,
+          "command_id": 10000,
+          "economic_at": 2,
+          "fee_counts": 0,
+          "lots": 1,
+          "order_id": 10000,
+          "price_ticks": 10,
+          "received_at": 2,
+          "report_id": 2,
+          "revision": 1,
+          "side": -1
+        }
+      ],
+      "nav": "20",
+      "paid_fee_counts": 0,
+      "posting_rows_checked": 1,
+      "risk_status": "SolventAndLiquid",
+      "schema": "quantbt.q121164.pilot.cold_oracle.v1",
+      "snapshots_checked": 12,
+      "status": "PASS",
+      "terminal_balance_counts": [
+        3000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "terminal_position_lots": -1
+    },
+    "original_receipt_status": "FAIL_RETAINED",
+    "packet_sha256": "351bee43bc7e343b35a73c37795b6b198c3527070ed6411cd293244427fa61fd",
+    "prior_guard_sha256": "17220b42dea549cbcb7ef82f3d7bdc8a24cc93847abc2c236a4cf65923237ee4",
+    "source_entry_sha256": "c41ba42f399755fe5f13985771c58110f2301ac3e41b9e01bd5bea222f239347",
+    "status": "PASS_COLD_RECOVERY_ORIGINAL_FAIL_RETAINED"
+  },
+  "reviewer": {
+    "closed": true,
+    "count": 1,
+    "final_bounded_recheck": "NO_FINDINGS",
+    "pre_execution_findings_fixed": 2
+  },
+  "schema": "quantbt.q121164.committed_recovery_result.v1",
+  "source_pins": 1258,
+  "status": "COLD_RECOVERY_PASS_U05_U06_PASS_U07_INPUT_GAP_FAIL_RETAINED",
+  "u07_gap": {
+    "core_changed": false,
+    "error": {
+      "message": "InvalidInput(\"no currently available effective fee schedule\"); failed_operation=Some(144115188075855873)",
+      "partial_available": true,
+      "seconds": 0.010052668047137558,
+      "type": "ValueError"
+    },
+    "initial_order_at": 1,
+    "input_changed": false,
+    "intended_static_binding_fee_per_lot": "1",
+    "manifest_number": 28,
+    "native_selection": "rust/crates/quantbt-engine/src/orders/execution_v1/effective_rules.rs:select",
+    "only_dynamic_schedule": {
+      "available_at": 6,
+      "effective_at": 6,
+      "fee_per_lot": "2",
+      "revision": 2
+    },
+    "pilot_retried": false,
+    "source": "tools/q121_runtime/request164/u07.py:fee_profile",
+    "status": "MISSING_INITIAL_EFFECTIVE_FEE_SCHEDULE_IN_POSITIVE_FIXTURE",
+    "tolerance_changed": false
+  }
+}

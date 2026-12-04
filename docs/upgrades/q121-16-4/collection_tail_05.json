@@ -1,0 +1,48 @@
+{
+  "schema": "quantbt.q121164.static_tail.v1",
+  "status": "PROSPECTIVE_FINAL_THREE_REQUESTS_SAME_OWNER_BUDGET",
+  "previous_receipts": [
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-01/collection.json",
+      "sha256": "86f2eb2fcf531a6308e1e5d65f42b2543298f1bada38daa9d2c86c906c3a0d5f"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-02/collection.json",
+      "sha256": "a4b839beaf6940ad1053c11b6656fb84dba71d83c3ffe21e95395681981a0652"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-03/collection.json",
+      "sha256": "212577ead4b6648954bb4234611caadd88eb12e4502a4b86ef1ea3a4debc0dd1"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-04/collection.json",
+      "sha256": "7bb846054d1767a1114366b2c4f328ac498ae72462049f4e5b19b19cf53927ec"
+    }
+  ],
+  "reason": "Exact funding law and source-only extended January coverage after the fixed eight-day call window returned no_data; no automatic transport retry, outcome/PnL selection or financial admission.",
+  "objects": [
+    {
+      "id": "actual-funding-specifications",
+      "url": "https://support.deribit.com/api/v2/help_center/en-us/articles/31424939178397.json",
+      "maximum_bytes": 524288,
+      "purpose": "SOURCE_PAYMENT_INTEGRATION_AND_RATE_UNITS"
+    },
+    {
+      "id": "actual-linear-perpetual-convention",
+      "url": "https://support.deribit.com/api/v2/help_center/en-us/articles/31424969384605.json",
+      "maximum_bytes": 524288,
+      "purpose": "LINEAR_QUOTE_AMOUNT_FUNDING_PRODUCT_CONVENTION"
+    },
+    {
+      "id": "call-jan-month-chart",
+      "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-30JAN26-2500-C&start_timestamp=1767254400000&end_timestamp=1769846400000&resolution=60",
+      "maximum_bytes": 262144,
+      "purpose": "PREDECLARED_FULL_JANUARY_SOURCE_COVERAGE_ONLY_SAME_STRIKE_NOT_INDEPENDENT_RETRY"
+    }
+  ],
+  "finance_optimizer_builds": 0,
+  "maximum_rss_bytes": 2147483648,
+  "minimum_disk_reserve_bytes": 5368709120,
+  "retained_lane_bytes": 67108864,
+  "cleanup": "retain source and actual source no_data/volume limitations;inactive scratch only"
+}

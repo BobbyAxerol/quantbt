@@ -1,0 +1,118 @@
+{
+  "manual_preview_not_used_for_qualification": true,
+  "public_simulate_calls_in_canonical_proof": 4,
+  "results": {
+    "b0-public-native": {
+      "actual": {
+        "equity": [
+          1000.0,
+          999.9,
+          999.9,
+          999.9,
+          999.8,
+          999.8
+        ],
+        "fees_quote": 0.2,
+        "fill_count": 2,
+        "fill_timestamps": [
+          "2024-01-01 01:00:00+00:00",
+          "2024-01-01 04:00:00+00:00"
+        ],
+        "positions": [
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ]
+      },
+      "contract": "event_lifecycle_v2_next_bar_close",
+      "expected": {
+        "fees_quote": 0.2,
+        "fill_count": 2,
+        "final_equity_quote": 999.8,
+        "final_position": 0.0
+      },
+      "full_parity_passed": true,
+      "not_certified": [
+        "all callbacks",
+        "all order types",
+        "latency/L2",
+        "new Q121 economics"
+      ],
+      "resolved_backend": "rust",
+      "route": "QuantBTEndpoint.event_driven(input_mode=orders, backend=rust, profile=audit)",
+      "status": "PASS_WITHIN_TINY_STATIC_CONTRACT"
+    },
+    "b1-public-native": {
+      "actual": {
+        "equity": [
+          1000.0,
+          999.9,
+          999.9,
+          999.9,
+          999.8,
+          999.8
+        ],
+        "fees_quote": 0.2,
+        "fill_count": 2,
+        "fill_timestamps": [
+          "2024-01-01 01:00:00+00:00",
+          "2024-01-01 04:00:00+00:00"
+        ],
+        "positions": [
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ]
+      },
+      "contract": "event_lifecycle_v2_next_bar_close",
+      "expected": {
+        "fees_quote": 0.2,
+        "fill_count": 2,
+        "final_equity_quote": 999.8,
+        "final_position": 0.0
+      },
+      "full_parity_passed": true,
+      "not_certified": [
+        "all callbacks",
+        "all order types",
+        "latency/L2",
+        "new Q121 economics"
+      ],
+      "resolved_backend": "rust",
+      "route": "QuantBTEndpoint.event_driven(input_mode=orders, backend=rust, profile=audit)",
+      "status": "PASS_WITHIN_TINY_STATIC_CONTRACT"
+    }
+  },
+  "schema": "quantbt.q121.public_native_smoke.v1",
+  "scope": "one static lifecycle contract, two backends/two import roles; not general promotion"
+}

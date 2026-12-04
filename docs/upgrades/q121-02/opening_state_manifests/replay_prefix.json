@@ -1,0 +1,12 @@
+{
+  "financial_prefix_replay_status": "NOT_IMPLEMENTED_IN_MINI_READER",
+  "mini_reader": "REJECTS_NOT_IMPLEMENTED",
+  "mode": "REPLAY_PREFIX",
+  "required_artifacts": [
+    "artifact_ref",
+    "sha256",
+    "certification_ref"
+  ],
+  "schema": "quantbt.q12102.opening_mode.v1",
+  "schema_status": "SUPPORTED"
+}

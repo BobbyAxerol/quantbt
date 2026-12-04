@@ -1,0 +1,245 @@
+{
+  "a194_mid_download": {
+    "retained_prefix_bytes": 84934656,
+    "status": "DOWNLOAD_FAIL"
+  },
+  "a194b_one_sided": {
+    "elapsed_seconds": 44.971,
+    "first_divergence": {
+      "actual": [
+        [
+          1,
+          "OrderAccepted",
+          10,
+          10
+        ],
+        [
+          2,
+          "OrderRejected",
+          30,
+          30
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "OrderAccepted",
+          10,
+          10
+        ],
+        [
+          1,
+          "OrderFilled",
+          10,
+          10
+        ],
+        [
+          2,
+          "OrderAccepted",
+          30,
+          30
+        ],
+        [
+          2,
+          "OrderFilled",
+          30,
+          30
+        ]
+      ],
+      "field": "lifecycle"
+    },
+    "installed_members": {
+      "click-8.4.2-py3-none-any.whl": 22,
+      "fsspec-2026.2.0-py3-none-any.whl": 61,
+      "msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": 23,
+      "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl": 764,
+      "portion-2.6.2-py3-none-any.whl": 11,
+      "pyarrow-25.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": 753,
+      "uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": 63
+    },
+    "minimum_free_bytes": 5386694656,
+    "status": "DIVERGENCE_RETAINED"
+  },
+  "cleanup": {
+    "a193c_bytes": 18960384,
+    "all_receipts": "PASS_CUSTODY",
+    "nautilus_site_bytes": 759853056,
+    "quantbt_site_bytes": 41357312
+  },
+  "debt": [
+    "Exact one-sided MARKET IOC semantics diverge in unmodified upstream v1.230.0.",
+    "Independent scope review must distinguish the matched two-sided fixture from broader lifecycle and venue claims."
+  ],
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-187-prep/compare_ioc.py": "2042b6402f10a0b2a15637a4b31dcf8976051043e06afa907c08e2b08cf15266",
+    ".maturin/convergence-acceptance/attempt-187-prep/compare_ioc_two_sided.py": "31576786e318a6763e421cf87667380c1686740af3cbc4b98b3ba1d965a552ed",
+    ".maturin/convergence-acceptance/attempt-193-prep/cleanup-a193c.json": "aa703b40a8ad4384120e739c26c84ac0eba65c909ee8b5d40509dd888f795d14",
+    ".maturin/convergence-acceptance/attempt-193-prep/preflight-a193c.json": "b8a3bd948ea99dc0f0c1110b603a33c068bebb65e700099bdaf8a6d9c5ae5d33",
+    ".maturin/convergence-acceptance/attempt-193-prep/retire_example.py": "f4029558bab82243b7a18447ddd6725774707e870e46d1f66dc60492990301d2",
+    ".maturin/convergence-acceptance/attempt-194-prep/resume_a194.py": "54fa04b8d80753e4fab3e2b69cec9c22a0452f23eea3ec1a32bb1abb8e0178df",
+    ".maturin/convergence-acceptance/attempt-194-prep/run_c2_overlap.py": "8300fd9bae0f0fbc9dcecbc5731e1046dc8ae37dde3464744d0bacc12527b21e",
+    ".maturin/convergence-acceptance/attempt-194-prep/run_quantbt_overlap.py": "7ed765cfdd446ab19714ce4c01d69c8e3d52295681f5695a413b1baf5f48bb2f",
+    ".maturin/convergence-acceptance/attempt-194-prep/supervise.py": "86ab23baaae5d4dd9fe06f6a1da550f94b81e972f028ce1f3381257ac0724f67",
+    ".maturin/convergence-acceptance/attempt-194/a194b/cleanup.json": "0041b172f83b9435691f8b7127d4c481ad249843425b72a9089086be58f0a9ee",
+    ".maturin/convergence-acceptance/attempt-194/a194b/comparison.log": "6382acfd4b8722f8cddb20b35ffa0e218348789fa543b4ebb9ee46c3ec9a80ab",
+    ".maturin/convergence-acceptance/attempt-194/a194b/comparison.raw.json": "08f277b5006a24b225198d6d2dd7bc75eaec2517646d9b02dbd89ca5971f31fc",
+    ".maturin/convergence-acceptance/attempt-194/a194b/entry.json": "689a16d775c86c1c8f365a280a0df5cda08cab98b6f6bd954747f95b56fd7cc2",
+    ".maturin/convergence-acceptance/attempt-194/a194b/execution.json": "18f5a7dd0e381a45fa619e6509e5e19c3a58e8c94887a2d49df5a7a75591931d",
+    ".maturin/convergence-acceptance/attempt-194/a194b/transfers.jsonl": "2ee8e41fe2960f5d01755e73af95283269133b7acb4732f7cd9aec00bbb5cd7b",
+    ".maturin/convergence-acceptance/attempt-194/a194c/comparison.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-194/a194c/comparison.raw.json": "b6d2abe413ad28b3e4074d75093efa88fe98f086bb7555e0062258f9afeb8f95",
+    ".maturin/convergence-acceptance/attempt-194/a194c/entry.json": "26cbb2c93fe6c79bc3b9ac120503e6e00c0e68e69136ed66df302711ee31027c",
+    ".maturin/convergence-acceptance/attempt-194/a194c/execution.json": "ce99a20177cbbd456c77cfee77d291f28a940a882e4f07166aed829ead75f257",
+    ".maturin/convergence-acceptance/attempt-194/a194d/cleanup.json": "9713f43fdbe3b183588cba3a900485acc79740c8c8046c4a68765c482182a06a",
+    ".maturin/convergence-acceptance/attempt-194/a194d/direct-result.json": "8eef4e18de66581a2002de977d76410c4da2c967d4cf43d7e9be60f3bd8c409d",
+    ".maturin/convergence-acceptance/attempt-194/a194d/entry.json": "b3e5e0eb722644a4fe3ce5eb56f2a46a2726a25da7e94b292a9a7658eba8dc4e",
+    ".maturin/convergence-acceptance/attempt-194/a194d/execution.json": "798125640954b64613835e02c7edb184bd8316d0e88200a6b8c37a88a22ed037",
+    ".maturin/convergence-acceptance/attempt-194/a194d/install.json": "e46bc23fb42f1a8736296ba49893e399a251a3f8bc6ba850d85e2e56f58e5f59",
+    ".maturin/convergence-acceptance/attempt-194/a194d/probe.json": "163ec6115cdf1a788b276346e5719774de51a85c03455e5ee1ae1b9a931c0074",
+    ".maturin/convergence-acceptance/attempt-194/a194d/probe.log": "92ba9292927f3a3c7812e5b6bafaa9c2f28966137b5ff8a8f7f79c6802840983",
+    ".maturin/convergence-acceptance/attempt-194/a194d/tape.json": "bf9a28a339d487f01ab98e3b650c8574f953ffd0dddff64f6209a910c0460e4f",
+    ".maturin/convergence-acceptance/attempt-194/entry.json": "ef82d4eee6621067e62547d25f04fedf1de28d94c0ae0e6dfcedfc92f4230c73",
+    ".maturin/convergence-acceptance/attempt-194/execution.json": "0b6feb488800fb5fa2217aa79026547236e5b7b6d88c6d05738fb65258af606b"
+  },
+  "official_wheel": {
+    "file": "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+    "included_source": {
+      "market_fill_scope": "determine_market_fills_with_simulation requires initialized bid and ask",
+      "member": "nautilus_trader/backtest/engine.pyx",
+      "sha256": "3df8ff9af614bd47cc8a2f3c3054f1bc64f6a4cb2b8212d30a21cc6715f1eb71"
+    },
+    "sha256": "8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9",
+    "source_commit": "8160730c7c550480b0a439fb11086a4c4de15f0b",
+    "version": "1.230.0"
+  },
+  "retained_archive_sha256": {
+    "click-8.4.2-py3-none-any.whl": "e6f9f66136c816745b9d65817da91d61d957fb16e02e4dcd0552553c5a197b76",
+    "fsspec-2026.2.0-py3-none-any.whl": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+    "msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff",
+    "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl": "8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9",
+    "portion-2.6.2-py3-none-any.whl": "86be115afafa776174dc5eac82afb6496c9fa3684f5b3a844c3139535c51085e",
+    "pyarrow-25.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "5d1dbf24e151042f2fa3c129563f65d66674128868496fb008c4272b16bdf778",
+    "uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "7b5b1ac819a3f946d3b2ee07f09149578ae76066d70b44df3fa990add49a82e4"
+  },
+  "schema": "quantbt.convergence.c2.nautilus_ioc_differential.v1",
+  "scope": "Public modeled linear MARKET IOC, two exact executing quotes, flat initial and terminal position; this fixture provides no venue or margin-tier authority.",
+  "status": "PASS_SCOPED_TWO_SIDED_WITH_REGISTERED_ONE_SIDED_DIVERGENCE",
+  "two_sided": {
+    "auxiliary_fills": [],
+    "depth_facts": [
+      {
+        "auxiliary_lots": 1,
+        "auxiliary_side": "BUY",
+        "auxiliary_ticks": 999,
+        "available_at": 9,
+        "order_id": 1,
+        "source_executable_lots": 1000,
+        "source_executable_ticks": 1000
+      },
+      {
+        "auxiliary_lots": 1,
+        "auxiliary_side": "SELL",
+        "auxiliary_ticks": 1001,
+        "available_at": 29,
+        "order_id": 2,
+        "source_executable_lots": 1000,
+        "source_executable_ticks": 1000
+      }
+    ],
+    "nautilus_status": "MATCHED_ECONOMICS_AUXILIARY_TWO_SIDED",
+    "normalized": {
+      "cash_deltas": [
+        [
+          10,
+          -1800000
+        ],
+        [
+          30,
+          -1800000
+        ]
+      ],
+      "fees": [
+        [
+          1,
+          "USDT",
+          1800000
+        ],
+        [
+          2,
+          "USDT",
+          1800000
+        ]
+      ],
+      "fills": [
+        [
+          1,
+          10,
+          10,
+          1000,
+          1000,
+          "TAKER"
+        ],
+        [
+          2,
+          30,
+          30,
+          -1000,
+          1000,
+          "TAKER"
+        ]
+      ],
+      "flat": {
+        "gross_count": 0,
+        "nav_count": 99996400000,
+        "orders_open": 0,
+        "position_lots": 0
+      },
+      "lifecycle": [
+        [
+          1,
+          "OrderAccepted",
+          10,
+          10
+        ],
+        [
+          1,
+          "OrderFilled",
+          10,
+          10
+        ],
+        [
+          2,
+          "OrderAccepted",
+          30,
+          30
+        ],
+        [
+          2,
+          "OrderFilled",
+          30,
+          30
+        ]
+      ],
+      "submissions": [
+        [
+          1,
+          10,
+          false
+        ],
+        [
+          2,
+          30,
+          true
+        ]
+      ],
+      "wallet": {
+        "available": 99996400000,
+        "reserved": 0
+      }
+    },
+    "quantbt_base_commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "quantbt_full_financial_trace_equal_to_original": true,
+    "quantbt_status": "MATCHED_TWO_SIDED_IOC_SCOPE",
+    "tape_sha256": "bf9a28a339d487f01ab98e3b650c8574f953ffd0dddff64f6209a910c0460e4f"
+  }
+}

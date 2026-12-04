@@ -1,0 +1,279 @@
+{
+  "actual_public_qualified": false,
+  "architecture_pass": true,
+  "builds": 0,
+  "collection_only_nodes": 1356,
+  "compiled_producer_qualified": false,
+  "continuation_pass": 595,
+  "current_unique_nodes": 1359,
+  "final_index_and_closeout_booking_seconds": 10,
+  "financial_invocations": 0,
+  "financial_parity_qualified": false,
+  "first_matrix_fail": 1,
+  "first_matrix_pass": 761,
+  "full_study_qualified": false,
+  "grant_command_cap_seconds": 600,
+  "grant_hardstop": "2026-11-16T12:28:00Z",
+  "host_custody": {
+    "builds": 0,
+    "busy_owners": [],
+    "carry_progress": [
+      {
+        "origin": "2022-01-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-00.json",
+        "sha256": "beac1febedafdc1d6076e854525be1180a2a4da268314b5d5b0bdb9c5eb41f16"
+      },
+      {
+        "origin": "2022-02-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-01.json",
+        "sha256": "e332cf1e6da6888e3edebffd014778d3affb7b05b0a361ccc533d1036ff30e0d"
+      },
+      {
+        "origin": "2022-03-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-02.json",
+        "sha256": "ecf961cf273a5a76c8cc7fcb5ce37fa407afec12fa37ed0d9ff6aa7532f2900f"
+      },
+      {
+        "origin": "2022-04-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-03.json",
+        "sha256": "9529a37db8a4f20d2c160074e3f03a86d7bdfb410d279748516ee83a24df5693"
+      },
+      {
+        "origin": "2022-05-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-04.json",
+        "sha256": "8de2c74289a8d65f6e60af04b47a5df6784cd171990075c612369938373de9fe"
+      },
+      {
+        "origin": "2022-06-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-05.json",
+        "sha256": "662e360bd849b8379c84bee18821db22570949ad3900e133f7259c6241730cec"
+      },
+      {
+        "origin": "2022-07-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-06.json",
+        "sha256": "bf6e31bdbf2feb15b17211256d5a4f4e4e41a776ba8d5f9337776604ecd70dfb"
+      },
+      {
+        "origin": "2022-08-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-07.json",
+        "sha256": "8d02b2b681848ba28b4e7d00ba2b4db21134be730e9399bbe625657873173baf"
+      },
+      {
+        "origin": "2022-09-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-08.json",
+        "sha256": "4a92526eeb10f506b197b72a37f7b35108e0fbd738a5a6fbcc894e0934f9c90b"
+      },
+      {
+        "origin": "2022-10-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-09.json",
+        "sha256": "8446b0b87f6fb416f0954111837c53fb13a6f80dc795f7748f3f871c6acb5474"
+      },
+      {
+        "origin": "2022-11-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-10.json",
+        "sha256": "16f63860acbe20d36b0bd66a64daba8da906da4624c191ab228a30dbc29bfff5"
+      },
+      {
+        "origin": "2022-12-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-11.json",
+        "sha256": "e20347ea955578584b37a88c7ea1e74dd28fc5ea7dec855f6b48140e4b8a6198"
+      },
+      {
+        "origin": "2023-01-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-12.json",
+        "sha256": "c187a79fbb2d91e868d2df5c44f5f747069c8c3b68a986007b7033cd143c92f6"
+      },
+      {
+        "origin": "2023-02-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-13.json",
+        "sha256": "635254f24d52345b3ced215442810ef1207af0992c8279aa1f7b05d8a47a7167"
+      },
+      {
+        "origin": "2023-03-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-14.json",
+        "sha256": "3860dc8600ae77dbab2a75024726d5aa5a0161b0036db785fb5b5fc44942cd1e"
+      },
+      {
+        "origin": "2023-04-01T00:00:00+00:00",
+        "outcomes": 17,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-15.json",
+        "sha256": "f3b8b11b6be6465492f1794bdb47f12e7f368668ee12e0c47db3dd7ddf122924"
+      },
+      {
+        "origin": "2023-05-01T00:00:00+00:00",
+        "outcomes": 17,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-16.json",
+        "sha256": "96af5ba0c7e67238a65a47d8057cc6f821ddf483790e2fd3cf39500a75064dff"
+      }
+    ],
+    "carry_remaining_peak_bytes": 4962799616,
+    "carry_retained_bytes": 1613869056,
+    "carry_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+    "carry_sealed_pins": 7977,
+    "charged_seconds": 220.33352006715722,
+    "cleanup_free_delta": -16384,
+    "elapsed_seconds": 25.37213427806273,
+    "files_removed": 0,
+    "final_free_bytes": 10434166784,
+    "financial_invocations": 0,
+    "free_inodes": 6004352,
+    "host_pids_checked": 166,
+    "host_processes": "    PID    PPID STAT     ELAPSED %CPU   RSS COMMAND\n 444917       1 Rs      03:39:26 85.1 68452 /root/bobby/pool_alpha/quantbt/.venv/bin/python -B -m tools.q121_runtime.carry167_full_lane runtime study-carry-mode4\n 445001  444917 Rs      03:39:12 98.6 582376 /root/bobby/pool_alpha/quantbt/.venv/bin/python -B -m tools.q121_runtime.carry167_full_lane runtime worker study-carry-mode4\n",
+    "jit_invocations": 0,
+    "links_removed": 0,
+    "native_invocations": 0,
+    "owner_lock_mutated": false,
+    "proof_bytes": 37453824,
+    "proof_pins": 6969,
+    "protected_files": 9185,
+    "protected_hashes_unchanged": true,
+    "scope": "SOURCE_COLD_NOT_FINANCIAL_JIT_PUBLIC_OR_PERFORMANCE_QUALIFICATION",
+    "scratch_inventory": [],
+    "source_pins": 2216,
+    "source_pins_unchanged": true,
+    "status": "SCOPED_SOURCE_HOST_CUSTODY_PASS",
+    "worktree_bytes": 111542272
+  },
+  "integration_pass": 3,
+  "jit_invocations": 0,
+  "measured_and_booked_charge_seconds": 220.33352006715722,
+  "native_invocations": 0,
+  "old_497_rerun_for_shared_capture_regression": true,
+  "opening_included": false,
+  "performance_qualified": false,
+  "raw_owner_words": 24,
+  "receipts": {
+    "numba-capture-architecture-01/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-architecture-01/entry.json",
+      "sha256": "1fedbf823f0d3468cb0d6972f082bb5abd453a7be8ec237927906433e89e95a1"
+    },
+    "numba-capture-architecture-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-architecture-01/receipt.json",
+      "sha256": "2e13d4d3935ad00f62da64c656bf52a815298f574d7d7b6809d814d336ebdd3c"
+    },
+    "numba-capture-closeout-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-closeout-01/receipt.json",
+      "sha256": "8313f174dbd6899733c85fbdefae9530c1238e47915648f441d4e8974780b959"
+    },
+    "numba-capture-closeout-fail-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-closeout-fail-01/receipt.json",
+      "sha256": "b2c6b8de7b436de7bedeef98ccf9c6a87c930a06849e62964ef569ff85269391"
+    },
+    "numba-capture-collect-01/boundary.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-01/boundary.json",
+      "sha256": "ba855aed4c081f946c240f0ddacc6e9d6192f45ff945c1acde91ebeeb711f9e7"
+    },
+    "numba-capture-collect-01/commands/pure/test-results.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-01/commands/pure/test-results.json",
+      "sha256": "80c470c9e041acaf2c9fe09e01a448beec70175629789f169afc88e86d9ef3e1"
+    },
+    "numba-capture-collect-01/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-01/entry.json",
+      "sha256": "f29097865d80e1566f82e3c09e017ec557670f8cf6e6c7b2f7bb8c2c817d82da"
+    },
+    "numba-capture-collect-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-01/receipt.json",
+      "sha256": "5460d42a3f9d709fe3b6e7eafff8e011d0585249e8f6b5a4c35498fb58cefe1c"
+    },
+    "numba-capture-collect-02/boundary.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-02/boundary.json",
+      "sha256": "ba855aed4c081f946c240f0ddacc6e9d6192f45ff945c1acde91ebeeb711f9e7"
+    },
+    "numba-capture-collect-02/commands/pure/test-results.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-02/commands/pure/test-results.json",
+      "sha256": "cbf9fea2efcb58ba596f0368b92f148b9744c31eab8cbf1ae3bcbbe8903af5f8"
+    },
+    "numba-capture-collect-02/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-02/entry.json",
+      "sha256": "05e34eb75fcb78840b01068169013c29370c09ab9a4f4c9b09c4a1e4905b73ec"
+    },
+    "numba-capture-collect-02/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-collect-02/receipt.json",
+      "sha256": "2be7517634ea68bc8673ec09bca21e6a125c905319d6ed2edbf5db5d7b5b9fab"
+    },
+    "numba-capture-integration-01/boundary.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-integration-01/boundary.json",
+      "sha256": "9c47cefb80cdfa98f1e7c3f9487048a5176896641c14598fb6d76111d7769e5c"
+    },
+    "numba-capture-integration-01/commands/pure/test-results.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-integration-01/commands/pure/test-results.json",
+      "sha256": "f4b534941d46f756b342b041e6905417ec226b9f514f1f95c92309aafa0b4429"
+    },
+    "numba-capture-integration-01/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-integration-01/entry.json",
+      "sha256": "bdb3335ddbaf4ed827392929eb851772cfb74ed5886b3cdb2cc5728d9fb1a4db"
+    },
+    "numba-capture-integration-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-integration-01/receipt.json",
+      "sha256": "eefb50cade2809eeb99d9d5f781681cf25257561f2d8990f2778d1c5d8f8f15b"
+    },
+    "numba-capture-matrix-01/boundary.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-01/boundary.json",
+      "sha256": "f05fdbb492dd51d438dd799785b2e7b582c7b2c73eb500d0b1c283e9d152cca7"
+    },
+    "numba-capture-matrix-01/commands/pure/test-results.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-01/commands/pure/test-results.json",
+      "sha256": "36815cba24e724512fbc880c439337ffeae1ebebee27bc89341d021c41fb2727"
+    },
+    "numba-capture-matrix-01/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-01/entry.json",
+      "sha256": "1eb23d73173546015167b9579f85a48f48bf7c3109d498aa584fe5f6c9c1e308"
+    },
+    "numba-capture-matrix-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-01/receipt.json",
+      "sha256": "194afd234cec75a8034a62abb680739ea385a49e7bc0f671df68d1602c094fe4"
+    },
+    "numba-capture-matrix-02/boundary.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-02/boundary.json",
+      "sha256": "9c47cefb80cdfa98f1e7c3f9487048a5176896641c14598fb6d76111d7769e5c"
+    },
+    "numba-capture-matrix-02/commands/pure/test-results.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-02/commands/pure/test-results.json",
+      "sha256": "8124ac604a8c411301ab63e80e6eafc367a5764b5a12e1e58274479671779bb6"
+    },
+    "numba-capture-matrix-02/entry.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-02/entry.json",
+      "sha256": "4ccd733084d357a87b08f3f32ca410896301ee95ba1777603988993177272dfc"
+    },
+    "numba-capture-matrix-02/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-matrix-02/receipt.json",
+      "sha256": "be37bb6d45a2f73f83bd5cff92608c3818a69a5d615b65f88fb8752de9f91780"
+    },
+    "numba-capture-prelaunch-fail-01/receipt.json": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/numba-capture-prelaunch-fail-01/receipt.json",
+      "sha256": "74aa772a914025a32583caf8d67919160c4d114fa119072c284e5b3e2bded9a4"
+    }
+  },
+  "remaining_mandatory": [
+    "actual compiled original 12-value/error-prefix parity and disabled cost",
+    "Mode1 original-return writer/independent census/profile",
+    "remaining prepared/event/intrabar/portfolio/package owners",
+    "matched regression/reset/cancel/soak",
+    "Q121-16.8 final artifacts/installed consumers/310 requirements/96 work packages"
+  ],
+  "request_identity_fields": 23,
+  "reused_nodes_not_counted_twice": true,
+  "scoring_unit": "numba_units_executable_calendar_steps_v1",
+  "source_capture_backend_ledger_qualified": true,
+  "source_pins": 2216,
+  "source_pins_unchanged": true,
+  "source_schema": "quantbt.actual_work.numba_units.v1",
+  "status": "SCOPED_SOURCE_COLD_PASS_ACTUAL_JIT_PUBLIC_PENDING",
+  "total_charge_with_final_booking_seconds": 230.33352006715722,
+  "worktree_commit": "7ee8cc546ace7492fad9247da48b6fddeea141aa"
+}

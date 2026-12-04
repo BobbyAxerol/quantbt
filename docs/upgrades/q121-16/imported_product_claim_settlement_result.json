@@ -1,0 +1,290 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "377d983edab31eb91224482aa291f88c70f9166e",
+  "baseline_probe_sha256": "b42f9c83e305061eaf03bbb0de181b4d06b36704ca775962ab0628d8fc40d958",
+  "captures": {
+    "isolated-inputs.bin.gz": {
+      "raw": "97b44fddf1dd2f6d886f679341c3068e6188f89e9a49e82bbec7a6bd4f21179d",
+      "stored": "6a7080705a5e6010daaaec317704eeb97274e839f0dfb83b19b9eebc2ca31ef6"
+    },
+    "isolated-opening.bin.gz": {
+      "raw": "f89bc2d1948a9cd06e73b381a07baa9d6b8e681d5f4a3579c92e40655719a89a",
+      "stored": "0b4b169c63638e57cf0bf1ffb8fde5f252ded385e999d85abd3ed88d5866136a"
+    },
+    "isolated-partial.bin.gz": {
+      "raw": "86e8307b6feef0f66876fdd9a9dfee2c90d4cc046c3d7e763fa5671afd4ca020",
+      "stored": "df0879f7ef9da03ec9c3441a7d14f6ed0fb28e78dff6178c38a68e7601c26de0"
+    },
+    "pooled-cross-inputs.bin.gz": {
+      "raw": "f451eca02faa5c503a306c30a9ad005c8526c14c220df0977c6139d21e2362bb",
+      "stored": "c2ed92ce885b27d465cc6cc56f3dbab6d2963b7eb6be47a3f3a2a7f3a77530ae"
+    },
+    "pooled-cross-opening.bin.gz": {
+      "raw": "3a6fee0c56fe14dc307cc54cfaccf78a22bf0e3dfb58fa9ea0338f3c6473ec62",
+      "stored": "8c3f958dbc4080209b31f6f1aa7ded7a1a1cb77f66f11a111d4816e6487f6bb3"
+    },
+    "pooled-cross-partial.bin.gz": {
+      "raw": "fa278f88457663a02bd93479ce671a5037d3bf0bf61a14a78a94adaff7884bac",
+      "stored": "0887b9c09050dd79d188f203191b29ebebefc0fa8bcbef2d044215e7a7e92e50"
+    }
+  },
+  "checkpoints": {
+    "isolated-opening.bin.gz": {
+      "inherited": 0,
+      "payments": [
+        [
+          2052,
+          0,
+          1,
+          "SettlePayable",
+          2
+        ],
+        [
+          2053,
+          1,
+          1,
+          "SettleReceivable",
+          4
+        ],
+        [
+          2054,
+          1,
+          1,
+          "SettleReceivable",
+          2
+        ]
+      ],
+      "pnl": 78.0,
+      "receipts": [
+        41,
+        42,
+        50,
+        53,
+        55
+      ],
+      "suffix": 2
+    },
+    "isolated-partial.bin.gz": {
+      "inherited": 0,
+      "payments": [
+        [
+          2052,
+          0,
+          1,
+          "SettlePayable",
+          2
+        ],
+        [
+          2053,
+          1,
+          1,
+          "SettleReceivable",
+          4
+        ],
+        [
+          2054,
+          1,
+          1,
+          "SettleReceivable",
+          2
+        ]
+      ],
+      "pnl": 78.0,
+      "receipts": [
+        41,
+        42,
+        50,
+        53,
+        55
+      ],
+      "suffix": 2
+    },
+    "pooled-cross-opening.bin.gz": {
+      "inherited": 0,
+      "payments": [
+        [
+          2052,
+          0,
+          1,
+          "SettlePayable",
+          2
+        ],
+        [
+          2053,
+          1,
+          1,
+          "SettlePayable",
+          4
+        ],
+        [
+          2054,
+          1,
+          1,
+          "SettlePayable",
+          2
+        ]
+      ],
+      "pnl": 62.0,
+      "receipts": [
+        41,
+        42,
+        50,
+        53,
+        55
+      ],
+      "suffix": 2
+    },
+    "pooled-cross-partial.bin.gz": {
+      "inherited": 0,
+      "payments": [
+        [
+          2052,
+          0,
+          1,
+          "SettlePayable",
+          2
+        ],
+        [
+          2053,
+          1,
+          1,
+          "SettlePayable",
+          4
+        ],
+        [
+          2054,
+          1,
+          1,
+          "SettlePayable",
+          2
+        ]
+      ],
+      "pnl": 62.0,
+      "receipts": [
+        41,
+        42,
+        50,
+        53,
+        55
+      ],
+      "suffix": 2
+    },
+    "predecessor": {
+      "packet": {
+        "raw": "f5885b9651eb8c20b6e8f6c2061bef0735a977a652d20c7b2ad2bcd953dc0fdb",
+        "stored": "7273dfbb07fa0074e770efdbbdd0521272f2c4384faac492d0739067ce46e1b3"
+      },
+      "prefix": {
+        "raw": "4287dda9f81b85144f8164befde8679155aa67375bd958a73fb04440f9e7a68e",
+        "stored": "91e488c779099cff531319a4327bd68d0ef632208b6f9447eb536820163c3bc6"
+      }
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2367488,
+    "observed_delta": 2367488,
+    "verified_hashes_twice": 1908
+  },
+  "cleanup_sha256": "35111088ac8b3b9e68dd9c7ed12cbddd30b239f8321d716efa9e3150bff5e996",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-product-claim-settlement-118/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "99ccc24ad2524cba4514ce27bae04d4e995859bd03dba85350d39b9386dc5472"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-product-claim-settlement-118/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "38851260212083eb671c343dde6b127ae4d39933f6858aa0884cc18017ad87b4"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-product-claim-settlement-118/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "38851260212083eb671c343dde6b127ae4d39933f6858aa0884cc18017ad87b4"
+    }
+  },
+  "core_manifest_sha256": "2c60da1cfc4aa686bce60c7d56726347c89d52fe0d8ce74ae3a0ba37b221880f",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "4356b1664ee23902b51575a6fd49afc7f819a1a55893fb7d678a7d2dc47f2919",
+    "passed": 9
+  },
+  "full_inherited_custody_passed": false,
+  "literal_controls": {
+    "continuous_closed_action_pnl": {
+      "opposite_side": 62,
+      "same_side": 78
+    },
+    "conversion_receipts": [
+      53,
+      55
+    ],
+    "last_predecessor_payment_receipt_for_second_handoff": 42,
+    "opening_foreign_claims": {
+      "first_payable": 2,
+      "second_receivable_or_payable": 6
+    },
+    "partial_second_remainder": 2
+  },
+  "mixed_pair": {
+    "adapter": "REFUSED_PREDECESSOR",
+    "direct": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "e9c50f86eb1b783be81a752b0c725d507e25ae58b39f534b474ce29ea6cca6ea",
+    "wheel_sha256": "fad0bf4464aecc5172f8899a53ad33266872ca3c27fbec97a66d5ac1e7394d27"
+  },
+  "native_manifest_sha256": "6c8ceaf11cfb61715cf2e65befba6cf0f35c4f765d0625c29f8f9200deef2725",
+  "open_scope": [
+    "prior pending client receipts across a detached handoff",
+    "imported live products, other obligations and cross-owner fill correction",
+    "general outcome and durable restore, native margin/partial/async/FX/hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_reproduction": {
+    "fixture_sha256": "32cfaadab601361b013cf1c54ff9166d4d2c6e8b366b9849fba9ff32cb7f0cbe",
+    "junit_sha256": "601b0d0cc40c4a36b7655013808301b04df6f07585f939c5335012fd3778e5d7"
+  },
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "7ddd22bcbc7a6862345beac41d863c06f6d78b0b8b6176651bd094a5d929b868",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "9bd84ed1183779c4668141dc0718992e88886e4fa3ec649b8d01a87e7fc02a4c",
+  "status": "SCOPED_IMPORTED_PRODUCT_CLAIM_SETTLEMENT_PASS",
+  "supported_scope": [
+    "sealed closed linear expiry claims across independent recorded V6 owners",
+    "exact opening receivable/payable reconciliation and atomic overpayment refusal",
+    "partial native payments and fresh restore with actual FX and client completion",
+    "multi-hop detached continuation of the unpaid remainder in isolated and pooled cross"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "05f9bfc3c2991c97f11a82ea7c11d945a837de7386a1f3f04d52b98dbe27a7c6",
+      "passed": 78,
+      "previous_overlap": 60
+    },
+    "qualified-source": {
+      "junit_sha256": "05fc1533fdce715d9f12b3600a10170328d4692fef39e015182fd2c4868086d1",
+      "passed": 78,
+      "previous_overlap": 60
+    },
+    "sdist-wheel": {
+      "junit_sha256": "34da4874d0c963facd13c5bdd0b23f64721f58022fb3b7e788cad144bea0513d",
+      "passed": 78,
+      "previous_overlap": 60
+    }
+  },
+  "whole_requested_program_complete": false
+}

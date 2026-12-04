@@ -1,0 +1,19 @@
+{
+  "child_high_water_rss_bytes": 214138880,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/carry_witness.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "a9a7d2232e861c74d3c9da3236fa14aaa45acfa2b78f4111d6327eb430e049e6",
+  "observed_tree_peak_rss_bytes": 209879040,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12105.command.v1",
+  "source_pins_sha256": "ad47364af9ee597b044415985c28b6e2d4b7f2b7b1b5697eb4651335ba5ad841",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 3.107615172979422
+}

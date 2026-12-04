@@ -57,7 +57,7 @@ def _oracle(frame, commands):
             use_funding=True,
             report_level="audit",
             native_backend="python",
-            execution_contract="event_lifecycle_v3_next_open",
+            execution_contract="event_lifecycle_v2_next_bar_close",
         )
     )
     return backend.run_order_commands(
@@ -74,7 +74,7 @@ def _oracle(frame, commands):
         symbols=["BTC"],
         qty_step=0.001,
         min_qty=0.001,
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
     )
 
 
@@ -90,7 +90,7 @@ def test_public_lifecycle_routes_through_one_plan_and_preparation_with_p0_parity
         funding_rate=0.0001,
         native_backend="python",
         report_level="audit",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
         qty_step=0.001,
         min_qty=0.001,
     )

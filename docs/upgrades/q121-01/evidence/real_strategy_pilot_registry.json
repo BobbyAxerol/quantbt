@@ -1,0 +1,180 @@
+{
+  "future_family_pilots": "Q121-12 must register actual public policies/data/behavior coverage; this baseline does not qualify them",
+  "generic_controls": [
+    {
+      "actual_behavior": {
+        "equity": [
+          1000.0,
+          1000.0,
+          997.0,
+          994.0
+        ],
+        "funding_total_quote": 6.0,
+        "hourly_at_daily": [
+          1000.0,
+          1000.0,
+          997.0,
+          994.0
+        ]
+      },
+      "actual_status": "ALREADY_FIXED",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS68-DAILY",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "PortfolioBacktestEngine/backend=native_portfolio"
+    },
+    {
+      "actual_behavior": {
+        "invalid_alias_accepted": true,
+        "valid_equity": [
+          1000.0,
+          1000.0,
+          1001.0,
+          1002.0
+        ],
+        "valid_funding": -2.0,
+        "wrong_alias_equity": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        "wrong_alias_funding": 0.0
+      },
+      "actual_status": "PRESENT",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS68-ALIAS",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "QuantBTEndpoint.arbitrage/funding/native_vectorized"
+    },
+    {
+      "actual_behavior": {
+        "borrow0365_equity": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        "borrow0_equity": [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        "borrow_rate_changes_equity": false,
+        "positions": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            1.0
+          ],
+          [
+            -1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "spot_short_accepted_without_capacity": true
+      },
+      "actual_status": "PRESENT",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS69-SPOT-DEBT",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "QuantBTEndpoint.arbitrage/spot_perp_cash_carry/native_vectorized"
+    },
+    {
+      "actual_behavior": {
+        "executable_currency_cycle": false,
+        "guard": "TriangularArbSpec is schema-validated but requires a specialized arbitrage engine; do not route it through generic package execution"
+      },
+      "actual_status": "PRESENT",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS70-TRIANGLE",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "QuantBTEndpoint.arbitrage/triangular/native_vectorized"
+    },
+    {
+      "actual_behavior": {
+        "fixed_quantity_plan": [
+          1.0,
+          -1.0
+        ],
+        "receipt_reward_execution_certified": false,
+        "reference_delta": 0.020000000000000018
+      },
+      "actual_status": "DOC_GAP",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS71A-RECEIPT",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "build_arbitrage_order_plan/BasisArbitrageSpec; explicitly not a receipt ledger"
+    },
+    {
+      "actual_behavior": {
+        "equity": [
+          100.0,
+          100.0,
+          0.0,
+          0.0
+        ],
+        "liquidated": true
+      },
+      "actual_status": "PRESENT",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS71B-JOINT",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "PortfolioBacktestEngine/native_portfolio; two distinct symbols sharing identical price path"
+    },
+    {
+      "actual_behavior": {
+        "apf_service_exercised": false,
+        "independent_scaled_return_correlation": 1.0,
+        "public_methods": {
+          "alpha_portfolio_fit": false,
+          "apf": false,
+          "arbitrage_support_matrix": true
+        }
+      },
+      "actual_status": "DOC_GAP",
+      "code_ref": "tools/q121_baseline/repros.py",
+      "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+      "id": "ISS72-APF",
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack": "ADP-CORE",
+      "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+      "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+      "route": "QuantBTEndpoint public API inventory; no APF route assumed"
+    }
+  ],
+  "private_alpha_tests_run": 0,
+  "schema": "quantbt.real_strategy_pilot_registry.v1_4"
+}

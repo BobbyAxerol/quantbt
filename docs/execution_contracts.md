@@ -26,7 +26,8 @@ their domain.
 | `intrabar_bracket_v1` | `intrabar_bracket`, `intrabar_bracket_reference` | bar close | next bar open, then high/low path | SL/TP/trailing/reversal | Level 2 now, Level 3+ with parity bundle |
 | `fill_replay_v1` | `fill_replay` | explicit fills supplied | explicit fill tape | alpha-owned | Level 1 accounting replay |
 | `event_lifecycle_v2_next_bar_close` | native-event compatibility routes | command/event driven | market at effective-bar close; legacy OHLC triggers | order-owned, legacy frozen | reproducibility contract |
-| `event_lifecycle_v3_next_open` | `event_driven`, explicit lifecycle, reactive strategy | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | order-owned, ambiguity flagged | Level 2 with Python/Rust parity |
+| `event_lifecycle_v3_next_open` | Historical result and trace readers | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | legacy close-risk ordering, ambiguity flagged | execution and planning raise `EVENT_V3_RETIRED` |
+| `event_lifecycle_v4_chronological` | explicit `ChronologicalOHLCV1` on supported native-event routes | prior close or explicit causal tape | open, declared joint path, close | opening and path risk checks, last-risk/close funding | named Python/Rust controls; explicit opt-in |
 | `nautilus` | `nautilus_validation`, order/package validation | event driven | Nautilus simulation | external engine | Level 4 route when configured |
 
 ## Close Target
@@ -105,13 +106,56 @@ These routes are broader but slower than the narrow intrabar kernel. They are
 the right place for order/package semantics that cannot be reduced to a compact
 single-symbol bracket tape.
 
-V2 is retained under its honest next-bar-close name for historical replay.
-V3 is the causal close-to-next-open contract and requires real open prices.
-The two IDs never alias to each other. Exact clock, gap, stop-limit ambiguity,
-bar-zero, final-bar, and typed lifecycle semantics are maintained in the
-[native-event contract registry](contracts/contract_registry.md).
+V2 remains the compatibility default and fills market orders at the effective
+bar's close. Historical V3 results retain their next-open fills and legacy
+close-risk ordering. New V3 execution and planning requests raise
+`EVENT_V3_RETIRED`.
+
+For supported next-open execution, explicitly select V4 with
+`ChronologicalOHLCV1`, verified `opening_ns` aligned to the close-labeled
+bars, and a joint `OHLC` or `OLHC` path. V4 evaluates opening and intrabar
+maintenance along that path, with a consistent modeled scenario across
+symbols. Its scope is modeled last-price chronology. Exact clock, gap,
+stop-limit ambiguity, bar-zero, final-bar, and typed lifecycle semantics are
+maintained in the [native-event contract registry](contracts/contract_registry.md).
+See the [supported execution matrix](upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md)
+for endpoint, preparation, backend and WFO evidence boundaries.
+
+## Chronological Audit Exports
+
+For supported V4 audit routes, existing `audit_sink="jsonl"` or `"parquet"`
+and `audit_sink_path` export command, lifecycle-event and fill tables. Fill
+metadata comes from the same canonical public fills returned to the caller,
+including tag, campaign/cycle/level, parent and OCO identities. Multiple partial
+fills are retained separately even when they share an order ID; rendering does
+not execute the account again or recompute metrics.
+
+Files are created exclusively. A later write failure may leave completed and
+partial files; it does not erase those files, replace the original exception
+or declare a completed export. Existing account-error custody is unchanged.
+JSONL retains the existing pandas finite-float/millisecond-ISO convention, not
+arbitrary exact-f64 or nanosecond replay. Keep the original typed/native data
+when exact replay is required. Parquet needs a separately installed pandas
+engine. The [actual codec qualification](upgrades/q121-16/EVENT_PARQUET_REPORT.md)
+checks PyArrow25.0.0 and typed roundtrips, separately from final installed-core
+acceptance. Nullable nested integer IDs can lose precision with pandas' default
+Parquet-to-object conversion even when the file stores exact int64 values.
+Use `pd.read_parquet(path, dtype_backend="pyarrow")` or
+`pyarrow.parquet.read_table(path).to_pylist()` when exact identifiers matter;
+do not cast those IDs through float. JSONL and Parquet are not universal
+interchangeable replay encodings. The
+[lineage qualification](upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md)
+distinguishes source/cold rendering from actual installed endpoint acceptance.
 
 ## Certification Levels
+
+The candidate recorded-policy schema2 combines caller-recorded execution facts
+with modeled `ActualFillBracket` commands through the existing financial owner.
+It requires `order_recorded_algorithms_v1`; schema1 remains unchanged. This
+extension is currently [source-qualified only](upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_REPORT.md),
+not an installed/native or venue-attached lifecycle certificate. In particular,
+corrections, nonzero declared spot-base fees, IOC/FOK/post-only and competing
+matching inputs are rejected; callback commands obey the same exclusions.
 
 | Level | Label | Meaning |
 |---:|---|---|

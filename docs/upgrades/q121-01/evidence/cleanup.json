@@ -1,0 +1,35 @@
+{
+  "available_bytes_after": 16360247296,
+  "available_bytes_before": 16353091584,
+  "completed_utc": "2026-11-05T14:56:27.745168+00:00",
+  "deleted_allocated_file_bytes": 6934528,
+  "deleted_apparent_bytes": 6704403,
+  "deleted_file_count": 108,
+  "deleted_paths": [
+    "${CHECKOUT}/.maturin/q121-01/attempt-001/scratch"
+  ],
+  "disk_reserve_bytes": 5368709120,
+  "host_check": {
+    "host_pid1": "1       0 systemd",
+    "host_process_count": 179,
+    "lsof_exit_code": 1,
+    "lsof_open_pid_count": 0,
+    "ps_exit_code": 0,
+    "read_only_host_checks": true,
+    "reviewed_scratch": "${CHECKOUT}/.maturin/q121-01/attempt-001/scratch",
+    "sandbox_pid_view_detected_as_incomplete": true,
+    "services_stopped": [],
+    "status": "HOST_VIEW_AND_OWN_SCRATCH_INACTIVITY_VERIFIED"
+  },
+  "native_builds": 0,
+  "new_environments": 0,
+  "observed_free_byte_delta": 7155712,
+  "primary_env_and_offline_cache_retained": true,
+  "processes_stopped": [],
+  "protected_pin_manifest_sha256": "535956acaac2752e8b5e94a64e4e45609c2d8b8f1b8e2fe8fc3f3d532c09ca37",
+  "protected_pins_verified": 117,
+  "retained_lane_bytes_before_cleanup_receipt": 1949973,
+  "schema": "quantbt.q121.cleanup.v1",
+  "source_artifacts_failures_and_alpha_untouched": true,
+  "status": "PASS_REGISTERED_OWN_SCRATCH_ONLY"
+}

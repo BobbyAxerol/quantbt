@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12110.test_execution_plan.v1",
+  "status": "OWNER_CONTRACT_APPROVED_IMPLEMENTATION_ADMITTED",
+  "approved_base_sha": "c760d54",
+  "execution_allowed_now": ["Q12110 scoped implementation and tiny/property/public regression", "one-owner offline native build when changed Rust requires it", "bounded matched public policy cost measurements"],
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "NONE", "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "scratch_inventory": [".maturin/q121-10/attempt-001/scratch/cargo", ".maturin/q121-10/attempt-001/scratch/pytest", ".maturin/q121-10/attempt-001/scratch/numba", ".maturin/q121-10/attempt-001/scratch/hypothesis", ".maturin/q121-10/attempt-001/scratch/native-import", ".maturin/q121-10/attempt-001/scratch/native-import-v2", ".maturin/q121-10/attempt-001/scratch/native-import-v3", ".maturin/q121-10/attempt-001/scratch/native-import-v4"],
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "owner_approval": {"local_date": "2026-11-06 Asia/Saigon", "semantics": "Explicit approval of both BBO/bracket/OCO/trailing/chase and slicing/TWAP budget questions", "native_venue_promotion": false},
+  "test_ladder": ["independent exact tick/lot/event-order oracle", "Rust parent budgets and deterministic policy decisions", "actual public financial order routes", "client/native frontier and future mutations", "retention/fresh-run/affected regression", "bounded cost and terminal host cleanup"],
+  "cost_protocol": {"warmups": 1, "repeats": 9, "retention": ["score", "compact", "audit"], "preparation": ["fresh_request", "reused_immutable_request"], "universal_speedup_claim": false},
+  "skip_or_not_run_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

@@ -109,7 +109,7 @@ endpoint = QuantBTEndpoint.native_event_strategy(
     native_backend="rust",
     reactive_kernel_mode="single_pass",
     reactive_runtime="numeric_every_bar_v1",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     execution=ExecutionConfig(slippage_bps=1.0),
 )
 
@@ -145,6 +145,11 @@ finally:
 print(result.fold_metrics())
 print(result.fold_table)
 ```
+
+The example uses V2 next-bar-close execution. V3 requests raise
+`EVENT_V3_RETIRED`. The V4 chronological static and callback routes have
+their own capability and clock requirements. W3 support is scoped to its
+documented runtime contracts.
 
 `MyReactiveStrategy` must meet the chosen R1/R2/R3 callback contract in the [Rust native-event contract](native_event_rust_full_contract.md). A mutable strategy instance is task-local: returning it for two tasks fails before scoring. It may expose `quantbt_state_fingerprint()` for audit provenance.
 

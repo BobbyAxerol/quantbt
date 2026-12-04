@@ -149,7 +149,7 @@ def _scalar_and_audit(*, runtime: str, strategy_factory, frame: pd.DataFrame, gi
 
 def _assert_metrics_equal(scalar, audit) -> None:
     from tests.native_event.contract.scalar_report_assertions import assert_scalar_report_parity
-    assert_scalar_report_parity(scalar.metrics, audit, atol=1e-10)
+    assert_scalar_report_parity(scalar.metrics, audit, atol=1e-10, modeled_event_v2=True)
     np.testing.assert_allclose(scalar.final_equity, audit.equity.iloc[-1], rtol=0.0, atol=1e-10)
     np.testing.assert_allclose(
         scalar.final_positions,

@@ -1,0 +1,174 @@
+{
+  "actual_public_work": {
+    "known_new_original_fills": 199,
+    "native_returns": 95,
+    "physical_accounts": 101,
+    "public_owner_constructions": 97,
+    "restore_publications": 8
+  },
+  "automatic_closed_outcomes_inferred_from_equity": false,
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "early_native17": {
+      "all_source_financial_archives_preserved": true,
+      "ci_release_calls": 0,
+      "full_inherited_comparisons_deferred_to_phase_exit": true,
+      "full_inherited_custody_passed": false,
+      "host_pids": 181,
+      "immediate_host_pids": 170,
+      "logical_bytes": 47595641,
+      "native_producers": 0,
+      "new_financial_accounts": 0,
+      "observed_free_delta_bytes": 47620096,
+      "preserved_files": 4885,
+      "protected_scope_comparisons": 2,
+      "removed_files": 6,
+      "retired_consumer_requires_reinstallation": true,
+      "root": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/native-consumer17",
+      "status": "PASS_EXACT_NATIVE17_EXTRACTED_CONSUMER_RETIREMENT",
+      "successor_proof_sha256": "21bfb83c5a941bac83fc433b5aefa2c184043310a8e227eb5fb78d66d6491786"
+    },
+    "early_native17b": {
+      "all_source_financial_archives_preserved": true,
+      "ci_release_calls": 0,
+      "full_inherited_comparisons_deferred_to_phase_exit": true,
+      "full_inherited_custody_passed": false,
+      "host_pids": 168,
+      "immediate_host_pids": 170,
+      "logical_bytes": 47609353,
+      "native_producers": 0,
+      "new_financial_accounts": 0,
+      "observed_free_delta_bytes": 47648768,
+      "preserved_files": 7330,
+      "protected_scope_comparisons": 2,
+      "removed_files": 6,
+      "retired_consumer_requires_reinstallation": true,
+      "root": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/native-consumer17b",
+      "status": "PASS_EXACT_NATIVE17B_EXTRACTED_CONSUMER_RETIREMENT",
+      "successor_proof_sha256": "a7ac7ce123e3dda85837dfe89b54da1581b4bdb9959400f41f76ac63bf54feff"
+    },
+    "exact_archives_and_current_consumers_preserved": true,
+    "final_scratch_cleanup_pending": false,
+    "final_scratch_observed_free_delta_bytes": 360779776,
+    "inactive_scratch_remaining_bytes": 0,
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/exit-custody.json"
+  },
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "0f50196e38f5930109d02db28482a42d3735b1eaea8bbe9d8f82bc1a9ae28d04"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3765a4892c24e8e924de8935951b2dcba65a55ddee4f4e73a7125ae7cf41a346"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3765a4892c24e8e924de8935951b2dcba65a55ddee4f4e73a7125ae7cf41a346"
+    }
+  },
+  "core_producer_pairs": 1,
+  "date": "2026-11-28 UTC",
+  "default_promotion": false,
+  "failed_commands_retained": [
+    "build-native17b-01",
+    "installed-historical-cold-01",
+    "installed-historical-cold-02",
+    "installed-historical-cold-03",
+    "public-source-algorithm-depth-native-01",
+    "public-source-algorithm-tp-client-01",
+    "public-source-depth-fx-market-prefix-01",
+    "public-source-depth-fx-market-suffix-01",
+    "public-source-depth-fx-prefix-01",
+    "public-source-depth-fx-suffix-01",
+    "public-source-handoff-tp-native-01",
+    "public-source-margin-isolated-01",
+    "public-source-package-recovery-client-01",
+    "source-handoff-focus-01",
+    "source-old-native-v2-refusal-01",
+    "source-original-isolated-cold-01",
+    "source-pure-04",
+    "source-pure-collect-03"
+  ],
+  "final_native_observation_unit_tests": 11,
+  "final_native_policy_unit_tests": 37,
+  "full_inherited_custody_passed": false,
+  "general_outcome_restore_margin_partial_async_fx_hedge_complete": false,
+  "historical_cash_posting_links": 459,
+  "historical_exact_stream_reports": 9,
+  "historical_native_checkpoint_views": 153,
+  "historical_package_v5_migration_reports": 18,
+  "historical_passive_books": 51,
+  "host_final_validation_sha256": "ed9e69a574bb050e61ca1fc088d926b2d7c83194ced32c4d17d6d31063da1d5c",
+  "independent_money_oracle": {
+    "financial_executions": 0,
+    "linear_position_fill_checks": 128,
+    "native_returns": 95,
+    "realizing_fill_pnl_checks": 48,
+    "retained_fill_links": 204,
+    "spot_fill_checks": 76,
+    "totals": {
+      "actual_quantity_funding_checks": 9,
+      "borrow_interest_debt_leg_checks": 18,
+      "fill_clock_money_links": 204,
+      "position_fill_checks": 128,
+      "realizing_fill_checks": 48,
+      "reserve_release_net_zero_checks": 333,
+      "spot_fill_checks": 76
+    }
+  },
+  "inherited_comparison_mismatched": [
+    3,
+    3
+  ],
+  "inherited_comparison_missing": [
+    15988,
+    15988
+  ],
+  "legacy_v2_v3_frozen": true,
+  "main_arbitrage_orderbook_ffi_started": false,
+  "main_financial_profiles_per_target": 31,
+  "main_native_returns": 93,
+  "missing_original_returns": [
+    {
+      "known_physical_fills_at_error": 1,
+      "missing_post_append_work_not_inferred": false,
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/originals/source/depth-fx-market-suffix",
+      "terminal_financial_return_missing": true
+    },
+    {
+      "known_physical_fills_at_error": null,
+      "missing_post_append_work_not_inferred": true,
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/originals/source/depth-fx-suffix",
+      "terminal_financial_return_missing": true
+    }
+  ],
+  "native_elf_sha256": "4a5f088fc80af81d10adcd6dd81b31206035576a612fc90bf8b8a10562115ffe",
+  "native_handoff_scope": "STATIC_LONG_SPOT_AND_LONG_SHORT_LINEAR_PERPETUAL_CLIENT_AND_DECLARED_NATIVE_ACK",
+  "native_producers": 3,
+  "native_source_inputs": 544,
+  "native_unit_fixture_initializations_total": 24,
+  "native_unit_original_fills": 0,
+  "native_wheel_sha256": "0ea9c41b20c25c32efd1b733a4dfcf643db020aaca2970de7f873be09be7ae68",
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "non_python_resources": 3,
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "old_rust_missing_boundaries_preserved": true,
+  "passive_new_cash_posting_links": 909,
+  "passive_new_position_posting_links": 126,
+  "pure_per_source_wheel_sdist": 3163,
+  "python_modules": 750,
+  "remaining": [
+    "general imported/correction/funding/product ownership lineage",
+    "shared-owner action authority",
+    "independent strategy hedge/cross margin and general native liquidation",
+    "actual-fill/trailing/adaptive/general conditional handoff",
+    "arbitrary liquidity/async/FX/product compositions and broader durable roots"
+  ],
+  "schema": "quantbt.q12116.live-risk-protection.v1",
+  "source_package_inputs": 753,
+  "source_python_metadata_missing_for_original_underfunded_case": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "total_native_returns": 95,
+  "whole_requested_program_complete": false
+}

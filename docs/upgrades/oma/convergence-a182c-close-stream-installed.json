@@ -1,0 +1,535 @@
+{
+  "schema": "quantbt.convergence.a182c-c11-close-installed.v1",
+  "status": "PASS_SCOPED_C11_PUBLIC_CLOSE_AND_WARM_COLD_INSTALLED",
+  "source": {
+    "checkout": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+    "checkout_tree": "5c1744620b608554d489b260b773e2395bad801b",
+    "runtime": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+    "runtime_tree": "5c1744620b608554d489b260b773e2395bad801b"
+  },
+  "artifacts": {
+    ".maturin/convergence-acceptance/attempt-182/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae",
+    ".maturin/convergence-acceptance/attempt-182/artifacts-core/quantbt_engine-1.2.1.tar.gz": "5b6ee81015ebc0cf296c40968342a35a7f37306df1a64fbf529e9862ad18ae44",
+    ".maturin/convergence-acceptance/attempt-182/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae"
+  },
+  "build_dependency": {
+    "path": ".maturin/convergence-acceptance/attempt-181-builddeps/setuptools-82.0.1-py3-none-any.whl",
+    "sha256": "a59e362652f08dcd477c78bb6e7bd9d80a7995bc73ce773050228a348ce2e5bb",
+    "bytes": 1006223
+  },
+  "native": {
+    "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+  },
+  "scope": "Registered one-instrument one-next-minute modeled cash-spot C1.1 and exact affected 281-ID source roster",
+  "roles": {
+    "direct": {
+      "exact_passed_cases": 281,
+      "separate_process_cases": 2,
+      "installed_record": {
+        "core_members": 846,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 866,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 855,
+            "sha256": "5d916810d449ce5ec77ac7cd7b06163035b80ca1970c35118fcf515559174042"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "cleanup": {
+        "freed_role_allocated_bytes": 43712512,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43712512,
+        "observed_freed_inodes": 917,
+        "retained_files_rehashed": 15,
+        "reviewed_processes": 176,
+        "status": "PASS_CUSTODY"
+      },
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.xml",
+        "sha256": "598a98f472801451d3968c0623f1f5bbe9ba887518d0aa2d58d7b76998b48e89",
+        "bytes": 50433
+      },
+      "origin": {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-origins.json",
+        "sha256": "2572f18bc39bb946a52faa4a60345ee15d05b60e712acf11ecb9add5b764096c",
+        "bytes": 490
+      }
+    },
+    "rebuilt": {
+      "exact_passed_cases": 281,
+      "separate_process_cases": 2,
+      "installed_record": {
+        "core_members": 846,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 866,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 855,
+            "sha256": "1712c5ab1f21971aedb153de379baad17be7edecf52327d7aa37a1523883943b"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "cleanup": {
+        "freed_role_allocated_bytes": 43716608,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43716608,
+        "observed_freed_inodes": 917,
+        "retained_files_rehashed": 26,
+        "reviewed_processes": 185,
+        "status": "PASS_CUSTODY"
+      },
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.xml",
+        "sha256": "3d2a5a1d98c2ee051f0b9fae1dc23d39dcea4e419d9fc925ffd09fe5cba2ce17",
+        "bytes": 50433
+      },
+      "origin": {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-origins.json",
+        "sha256": "e9f8637691442fd4f2f51a55179e9d77b51fc906a147b2e00bcfd31bdfc3986e",
+        "bytes": 493
+      }
+    }
+  },
+  "fidelity": "synthetic",
+  "default_enabled": false,
+  "failure_recovery": {
+    "A182": "Core manifest succeeded. Combined installer interrupted by its guard before tests; raw log and staging cleanup kept.",
+    "A182B": "279 passed and 2 failed on direct. Child imported the wrong core origin. No rebuilt suite was attempted.",
+    "A182C": "Fixed the test-only child launcher to pin role package roots and disable site initialization. Both roles pass with the same artifacts.",
+    "A182B_failed_case_ids": [
+      "test_manifest_and_native_packet_restore_in_a_separate_process[SEQUENTIAL_FEEDBACK]",
+      "test_manifest_and_native_packet_restore_in_a_separate_process[SEALED_BATCH_FEEDBACK]"
+    ]
+  },
+  "input_pins": [
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182/cleanup.json",
+      "sha256": "b9999cb0236956a5fea6e08a7276194f01836a1c260a5ef7a7a499aa02955b11",
+      "bytes": 2870
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-181b/pytest.xml",
+      "sha256": "ddcbe16d9afa1b24be2468661a49a2f91aea8f008dc3f4024d18f82a4fe866f8",
+      "bytes": 50433
+    },
+    {
+      "path": "tests/v3_history_roster.json",
+      "sha256": "08ac71cd75aad4f026e623445cca063c5c5b34541bfab017af681c08e0f65e39",
+      "bytes": 69089
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182c/run.py",
+      "sha256": "1c0e50098ca2d23910c881cf1e173e75309b53e036ff4bd66ffa587c2bf550d0",
+      "bytes": 15045
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182c/worker.py",
+      "sha256": "f3442095772f895f9d88ee20c4087e251ac4ca1d0a32708d5dc08c7031709c59",
+      "bytes": 1535
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182c/selectors.json",
+      "sha256": "3edb63283c99ea853d6301c9427d70b5a83cf70ca16a6f2bff3730ac44bba497",
+      "bytes": 40955
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182c/ADMISSION.md",
+      "sha256": "da16c454b0613fbaa7beef94aacb97070ba2cda70bbff322fd1c2bebe37e9a73",
+      "bytes": 1070
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-045/run-restore.py",
+      "sha256": "65f3eabfb7af28b90be0bc32bcbc1a4320f98ba7c1c5e489f943f45b3c516ecc",
+      "bytes": 13385
+    },
+    {
+      "path": "tests/q12116/test_oma_bar1m_public_close.py",
+      "sha256": "453fb6a0e9dbb308860290a835c3f594530f9bf8a7f624289b27b6dc32981899",
+      "bytes": 8785
+    },
+    {
+      "path": "tests/q12116/test_oma_bar1m_close_stream.py",
+      "sha256": "a6c5fbc26787bbfc852dceb8bd5863748ba0dd69f6b16248f44ae23727a950cd",
+      "bytes": 11769
+    },
+    {
+      "path": "tests/contracts/test_oma_minute_resolution.py",
+      "sha256": "2caef4801232b811db624dbef2fb7a57ccb134ba3042d4ef15b9ef7f4090bf27",
+      "bytes": 10629
+    },
+    {
+      "path": "tests/contracts/test_q121_information_vintages.py",
+      "sha256": "e0f0c724e03462c2fdd8a72b4328312e6ca4c9e5947b9229542d58f7cab2338e",
+      "bytes": 37266
+    },
+    {
+      "path": "tools/q121_runtime/owner.py",
+      "sha256": "12b6b07deba29779b1b632219a5797f34da9f16539e1dd621cbb475764f53018",
+      "bytes": 4104
+    },
+    {
+      "path": "tools/q121_runtime/cleanup.py",
+      "sha256": "2446f9229cca90e09babb2dff689995b92d090d4276e7d9eb5587727b8833de9",
+      "bytes": 10359
+    },
+    {
+      "path": "tools/q121_runtime/runtime_installed.py",
+      "sha256": "33eac2361b198dd9a964bfee72c81633496853b4330b65ff13b007a2520413a9",
+      "bytes": 47636
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182/core-artifacts.json",
+      "sha256": "081363ac576e39d387fd8173ed7cdb008487a62c25e75ab366b7e40ae7fae8fe",
+      "bytes": 99791
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae",
+      "bytes": 2654013
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae",
+      "bytes": 2654013
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-182/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "5b6ee81015ebc0cf296c40968342a35a7f37306df1a64fbf529e9862ad18ae44",
+      "bytes": 2235111
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "bytes": 7962315
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-090/native-artifact.json",
+      "sha256": "0aa3708141e7f502f3d19b210a2ee14635e039c9d68f16660f97c34f35f20900",
+      "bytes": 313
+    }
+  ],
+  "worker_wall_seconds": 35.369,
+  "build_cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-182/cleanup.json",
+    "sha256": "b9999cb0236956a5fea6e08a7276194f01836a1c260a5ef7a7a499aa02955b11",
+    "bytes": 2870
+  },
+  "total_observed_recovered_bytes": 269807616,
+  "total_observed_recovered_inodes": 8780,
+  "raw_evidence": {
+    "attempt-182": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/ADMISSION.md",
+        "sha256": "9f84f0b9fbe586e3218ff749c6d91b1d875fe7bf5876bae49aa5164eaa0872bf",
+        "bytes": 678
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/build.log",
+        "sha256": "bd327f841d6abb9f486abc4b40b4b6353b145dd2161bee32efc2965f624952dc",
+        "bytes": 605337
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/build.time",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/cleanup.json",
+        "sha256": "b9999cb0236956a5fea6e08a7276194f01836a1c260a5ef7a7a499aa02955b11",
+        "bytes": 2870
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/core-artifacts.json",
+        "sha256": "081363ac576e39d387fd8173ed7cdb008487a62c25e75ab366b7e40ae7fae8fe",
+        "bytes": 99791
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/installed-wheel.json",
+        "sha256": "788f676fbfa2a3548ab57d444221c2a413b97085932945ecb1cebc0837544a2a",
+        "bytes": 1148
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/package.py",
+        "sha256": "c5cfe491c1c551df9abade3e9107a7933e2eb5b8593768721200f6bdceb1f8e2",
+        "bytes": 2259
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/source.json",
+        "sha256": "c7e36de45d6f263e2376a54d081c345e61941891f722ea93b7dda993fa12488f",
+        "bytes": 375
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182/worker.py",
+        "sha256": "7499b30049b6bb56a5fd269ed09f8cc4b021af0473c9f70cac7a7ec75b807d84",
+        "bytes": 1238
+      }
+    ],
+    "attempt-182b": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/ADMISSION.md",
+        "sha256": "abbb268a02a075b32d689ea4d6fbf2fd23b51c0d01c5bc664e7d6d99325cb743",
+        "bytes": 728
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-cleanup.json",
+        "sha256": "053ee25fdabc09825a3d370c2b6f17e4884b11c51bf22233e548948c0afedbac",
+        "bytes": 300
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-install.process.json",
+        "sha256": "9f425f040c0f11df0bbb6348ae62d27b0ccafa9f0b8f1e70868043c1473ca23f",
+        "bytes": 1177
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-install.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-install.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-install.time",
+        "sha256": "ddbb1ab4f0add38de1133d4741e7e238b010712d2c21d625008e01fd9a058a55",
+        "bytes": 1403
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct-origins.json",
+        "sha256": "f5c076ea705a48826e6ac7af63620c7e4f80d4ea4306c5d65205276519f219c2",
+        "bytes": 490
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct.process.json",
+        "sha256": "67cfcaad918d6af27ea114977cfd76a7a2743981ed730b5c6af69f52477ec5e3",
+        "bytes": 879
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct.stdout",
+        "sha256": "cc01ae10d3c3c01df905d2ac0b86a80cbb68b449a295eeaa6de341d8dae32241",
+        "bytes": 3143
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct.time",
+        "sha256": "3902853a847e33751452789a64ab169459164627f36afc75798db8a588810401",
+        "bytes": 1212
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/direct.xml",
+        "sha256": "22cc2b2093f509c8b11fa4a0d39f22c163991585f4eb66f2267d0da85eb0d0ac",
+        "bytes": 53881
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/entry.json",
+        "sha256": "ef7fd9ff30943bfdb22e5587b0c4800b8a5e08d2110b407012278ec2dc4bca5b",
+        "bytes": 90174
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/execution.json",
+        "sha256": "079a8b2399cdd6ef38d1c6bf8b9f435d53ad935383d8c1bffa50a191dd5303ea",
+        "bytes": 78
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/run.py",
+        "sha256": "36821179ba527eb64f23dcea56b55ea92443ea47e9609e53e5314406e9c59715",
+        "bytes": 14981
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/selectors.json",
+        "sha256": "3edb63283c99ea853d6301c9427d70b5a83cf70ca16a6f2bff3730ac44bba497",
+        "bytes": 40955
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182b/worker.py",
+        "sha256": "f3442095772f895f9d88ee20c4087e251ac4ca1d0a32708d5dc08c7031709c59",
+        "bytes": 1535
+      }
+    ],
+    "attempt-182c": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/ADMISSION.md",
+        "sha256": "da16c454b0613fbaa7beef94aacb97070ba2cda70bbff322fd1c2bebe37e9a73",
+        "bytes": 1070
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-cleanup.json",
+        "sha256": "749e4886d023e40d6c42018d42a8c074f808b9b69c59330a70153c2cc3325bff",
+        "bytes": 300
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-install.process.json",
+        "sha256": "986248fef33b4a3d8f261ddcb378bbfbc90e73203f66a333f5041b3b1361257b",
+        "bytes": 1177
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-install.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-install.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-install.time",
+        "sha256": "d4349907c07a4673b05f77cd31032f9a10affcf6d5497e71b1247c36701576e7",
+        "bytes": 1404
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct-origins.json",
+        "sha256": "2572f18bc39bb946a52faa4a60345ee15d05b60e712acf11ecb9add5b764096c",
+        "bytes": 490
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.process.json",
+        "sha256": "1ff2a3c2fa24c204ed72d54ec91aef1bdc47d55b6ab986b080f02c24616f30fd",
+        "bytes": 879
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.stdout",
+        "sha256": "e7844bd5c7485e4395a4a2058d592a77ef8ed744f1e46c4cbc7d9500970db166",
+        "bytes": 693
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.time",
+        "sha256": "35d24dfa07a647e9b7746d3686d737192f48cb2abe9de616513389c5b46b89be",
+        "bytes": 1175
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/direct.xml",
+        "sha256": "598a98f472801451d3968c0623f1f5bbe9ba887518d0aa2d58d7b76998b48e89",
+        "bytes": 50433
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/entry.json",
+        "sha256": "7d5139eaefe824b2ef6c1ee5a270121c49638b2e13fc4ed7fd63004788ab99e2",
+        "bytes": 90175
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/execution.json",
+        "sha256": "42ef5381cfb939232113e6f97f31668a1e86477663d36d65567aac944badc25c",
+        "bytes": 2815
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-cleanup.json",
+        "sha256": "1c0db39d5c1c68e718c3b3a14897cf10556c5a1c5c2b4f3ea1d06a5e3cd829b1",
+        "bytes": 300
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-install.process.json",
+        "sha256": "da1c710b263717d220e2a660b8fea604f1d9573315f0086fed5cdc68655530c7",
+        "bytes": 1186
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-install.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-install.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-install.time",
+        "sha256": "57277661529e56a702993bdefe698e49825924e66371550a5ea11cf2a102e6e8",
+        "bytes": 1410
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt-origins.json",
+        "sha256": "e9f8637691442fd4f2f51a55179e9d77b51fc906a147b2e00bcfd31bdfc3986e",
+        "bytes": 493
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.process.json",
+        "sha256": "c00a735c31e9e0e32890b8f2c4144f8cca2d0cfc8389ce8ab27f63ccf636e795",
+        "bytes": 883
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.stdout",
+        "sha256": "36dec3a06d4c899030968708b088f8f4bb051ae09a9c21684d1ff0c39c089cef",
+        "bytes": 695
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.time",
+        "sha256": "8d78144774f94de5281889051b9d6b6cb5c26001eb0302bfca2729472e2eafaf",
+        "bytes": 1177
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/rebuilt.xml",
+        "sha256": "3d2a5a1d98c2ee051f0b9fae1dc23d39dcea4e419d9fc925ffd09fe5cba2ce17",
+        "bytes": 50433
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/run.py",
+        "sha256": "1c0e50098ca2d23910c881cf1e173e75309b53e036ff4bd66ffa587c2bf550d0",
+        "bytes": 15045
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/selectors.json",
+        "sha256": "3edb63283c99ea853d6301c9427d70b5a83cf70ca16a6f2bff3730ac44bba497",
+        "bytes": 40955
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-182c/worker.py",
+        "sha256": "f3442095772f895f9d88ee20c4087e251ac4ca1d0a32708d5dc08c7031709c59",
+        "bytes": 1535
+      }
+    ]
+  },
+  "remaining": [
+    "Exact A047/A125 retained bundle replay on the producer",
+    "Full BAR1M profiles and common sources outside C1.1",
+    "OMA external authority groups"
+  ],
+  "hosted_ci": false
+}

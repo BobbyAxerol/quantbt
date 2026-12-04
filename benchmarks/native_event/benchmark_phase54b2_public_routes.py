@@ -3,7 +3,7 @@
 The benchmark measures the callback-free Rust routes with an explicit and
 truthful promotion distinction:
 
-* E0 static V2/V3 command tapes with explicit Rust, while recording the
+* E0 static V2 next-close command tapes with explicit Rust, while recording the
   current ``auto`` policy observation separately;
 * E3 bounded Native Strategy IR score at the 2,000-bar automatic threshold; and
 * E6 shared-market native IR batch/fold scoring.
@@ -43,6 +43,7 @@ from quantbt import (
     QuantBTEndpoint,
 )
 from quantbt.backends._native_event_rust import probe_native_event_rust_extension
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.core.native_event_parity import assert_native_event_full_parity
 
 
@@ -109,7 +110,7 @@ def _frame(bars: int) -> pd.DataFrame:
 
 
 def _static_commands(index: pd.DatetimeIndex) -> tuple[OrderCommand, ...]:
-    """Build a bounded V3 tape with lifecycle transitions and no randomness."""
+    """Build a bounded next-close tape with lifecycle transitions and no randomness."""
 
     bars = len(index)
     points = np.linspace(1, bars - 2, num=12, dtype=np.int64)
@@ -129,12 +130,13 @@ def _static_commands(index: pd.DatetimeIndex) -> tuple[OrderCommand, ...]:
     return tuple(commands)
 
 
-def _static_endpoint(*, native_backend: str, profile: str = "audit"):
+def _static_endpoint(*, native_backend: str, profile: str = "audit",
+                     execution_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE):
     return QuantBTEndpoint.event_driven(
         input_mode="orders",
         profile=profile,
         backend=native_backend,
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract=execution_contract,
         initial_capital=20_000.0,
         leverage=5.0,
         fee_rate=0.0002,
@@ -143,7 +145,7 @@ def _static_endpoint(*, native_backend: str, profile: str = "audit"):
     )
 
 
-def _ir_backend(*, native_backend: str) -> NativeEventBackend:
+def _ir_backend(*, native_backend: str, execution_contract: str) -> NativeEventBackend:
     return NativeEventBackend(
         NativeEventConfig(
             account=AccountConfig(initial_capital=20_000.0, leverage=5.0, maintenance_ratio=0.005),
@@ -151,13 +153,14 @@ def _ir_backend(*, native_backend: str) -> NativeEventBackend:
             fee_rate=0.0002,
             use_funding=False,
             native_backend=native_backend,
-            execution_contract="event_lifecycle_v3_next_open",
+            execution_contract=execution_contract,
         )
     )
 
 
-def _ir_runner(frame: pd.DataFrame, *, native_backend: str):
-    backend = _ir_backend(native_backend=native_backend)
+def _ir_runner(frame: pd.DataFrame, *, native_backend: str,
+               execution_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE):
+    backend = _ir_backend(native_backend=native_backend, execution_contract=execution_contract)
     program = NativeStrategyIR(
         NativeStrategyKind.GRID_LEVEL,
         "BTC",
@@ -187,20 +190,22 @@ def _route_summary(stats: dict[str, float | int], *, bars: int, extra: dict[str,
     return value
 
 
-def _assert_static_parity(frame: pd.DataFrame, commands: tuple[OrderCommand, ...]) -> dict[str, Any]:
-    auto = _static_endpoint(native_backend="auto").simulate(
+def _assert_static_parity(frame: pd.DataFrame, commands: tuple[OrderCommand, ...], *,
+                          execution_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE) -> dict[str, Any]:
+    auto = _static_endpoint(native_backend="auto", execution_contract=execution_contract).simulate(
         data=frame, order_commands=commands, symbols=["BTC"]
     )
-    rust = _static_endpoint(native_backend="rust").simulate(
+    rust = _static_endpoint(native_backend="rust", execution_contract=execution_contract).simulate(
         data=frame, order_commands=commands, symbols=["BTC"]
     )
-    python = _static_endpoint(native_backend="python").simulate(
+    python = _static_endpoint(native_backend="python", execution_contract=execution_contract).simulate(
         data=frame, order_commands=commands, symbols=["BTC"]
     )
     assert_native_event_full_parity(auto, rust)
     assert_native_event_full_parity(auto, python)
     assert rust.metadata["execution_plan_v1"]["backend"] == "rust"
     return {
+        "execution_contract_id": auto.metadata["execution_contract_id"],
         "canonical_trace_fingerprint": auto.metadata["canonical_trace_fingerprint"],
         "auto_backend": auto.metadata["execution_plan_v1"]["backend"],
         "auto_reason": auto.metadata["native_event_promotion_v1"]["reason"],
@@ -209,10 +214,11 @@ def _assert_static_parity(frame: pd.DataFrame, commands: tuple[OrderCommand, ...
     }
 
 
-def _assert_ir_parity(frame: pd.DataFrame, signal: np.ndarray, matrix: np.ndarray) -> dict[str, Any]:
-    auto = _ir_runner(frame, native_backend="auto")
-    rust = _ir_runner(frame, native_backend="rust")
-    python = _ir_runner(frame, native_backend="python")
+def _assert_ir_parity(frame: pd.DataFrame, signal: np.ndarray, matrix: np.ndarray, *,
+                      execution_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE) -> dict[str, Any]:
+    auto = _ir_runner(frame, native_backend="auto", execution_contract=execution_contract)
+    rust = _ir_runner(frame, native_backend="rust", execution_contract=execution_contract)
+    python = _ir_runner(frame, native_backend="python", execution_contract=execution_contract)
     auto_audit = auto.backtest(signal, report_level="audit")
     rust_audit = rust.backtest(signal, report_level="audit")
     python_audit = python.backtest(signal, report_level="audit")
@@ -223,6 +229,7 @@ def _assert_ir_parity(frame: pd.DataFrame, signal: np.ndarray, matrix: np.ndarra
     np.testing.assert_allclose(auto_batch.final_equity, python_batch.final_equity, rtol=0.0, atol=1e-12)
     assert auto_batch.metadata["execution_plan_v1"]["backend"] == "rust"
     return {
+        "execution_contract_id": auto_audit.metadata["execution_contract_id"],
         "canonical_trace_fingerprint": auto_audit.metadata["canonical_trace_fingerprint"],
         "audit_auto_backend": auto_audit.metadata["execution_plan_v1"]["backend"],
         "audit_auto_reason": auto_audit.metadata["native_event_promotion_v1"]["reason"],

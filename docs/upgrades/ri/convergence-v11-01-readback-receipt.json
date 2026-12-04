@@ -1,0 +1,404 @@
+{
+  "artifact": {
+    "core": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    },
+    "members": 843,
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "budget": {
+    "reserve_bytes": 5368709120,
+    "reserve_inodes": 10000,
+    "rss_bytes": 67108864,
+    "seconds": 30,
+    "workers": 1
+  },
+  "checkout": "7e6cf61d9d1849bd09aeda606af64b87414c6231",
+  "checkout_tree": "64466714a66a066da7eb22521e151a7d1f56f6a3",
+  "claim_scope": "exact reused source/package map plus previous named A088 runtime cases",
+  "final_owner_signoff": "OPEN",
+  "historical": {
+    "definitions": 47,
+    "modules": 29,
+    "operation_names": 31,
+    "requirement_aliases": 40
+  },
+  "inputs": {
+    ".maturin/convergence-acceptance/attempt-012/ri-v11-01-exact-source-map.json": {
+      "bytes": 41057,
+      "sha256": "46a7a11ec1f22bf9d2e9453ee1292181c1187f10feb1d074f3d55065b65aa951"
+    },
+    ".maturin/convergence-acceptance/attempt-042/ri-v11-01-current-source-map.json": {
+      "bytes": 37169,
+      "sha256": "7734d8932dd8109e8a23c4fbb10c8b001a4ee2fc03ab4c5cabf84271ac7ba163"
+    },
+    ".maturin/convergence-acceptance/attempt-088/admission.json": {
+      "bytes": 837133,
+      "sha256": "8bce15ce9cfe6592adb8569317151874f604ee62023a629e5c4e29c8b9c16e7b"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/business/pytest.xml": {
+      "bytes": 9074,
+      "sha256": "f6c278bbca90fdaae5ce38342878876421b90a6cadb213ddd1c4caef92a600cb"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/business/receipt.json": {
+      "bytes": 1199,
+      "sha256": "8e0e310576c9deec6a70dc0af000bcc876505435824c35833a4c65dbd401953b"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/combined.json": {
+      "bytes": 1057,
+      "sha256": "316dcb47e23e834bc3a7936fe2d993b7186833ae88c7451949eaef8158937fb4"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml": {
+      "bytes": 381052,
+      "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/receipt.json": {
+      "bytes": 1205,
+      "sha256": "e06c4ba0a5532b0803e29ec2aabb54ac153449d3567a21355c5fb24238e50457"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/order-controls/pytest.xml": {
+      "bytes": 9294,
+      "sha256": "8fbec1735b2536d26b026d2966143ddd72f002e139f8dcca017f5b08ba6c49b7"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/direct/order-controls/receipt.json": {
+      "bytes": 1223,
+      "sha256": "aba43eacdf55e849246221d0fed662b434c7842b92213d4d68a4286a1a5fb40e"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/business/pytest.xml": {
+      "bytes": 9075,
+      "sha256": "f21b0cc78daf757fb1d03c0c39af806608381fcf990f0ae16c26c8aabae3080d"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/business/receipt.json": {
+      "bytes": 1203,
+      "sha256": "cf07653608329f652b367290dea3a304dd731f7b114b8dd5aa1b46f930a2663b"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/combined.json": {
+      "bytes": 1061,
+      "sha256": "6363eab929e096f3f8424774305e400d2fad6887e98386217286613b3fc6370d"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml": {
+      "bytes": 381052,
+      "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/receipt.json": {
+      "bytes": 1209,
+      "sha256": "2ab1ebdc763afdebe025503b4ac1e33a95a0f596a5d3ba6a8987a82e52f1fcbc"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/order-controls/pytest.xml": {
+      "bytes": 9294,
+      "sha256": "4346d116116063daf4d9063697f429b9eb6039d1b2f1b5eb2722cb4e1588513c"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/rebuilt/order-controls/receipt.json": {
+      "bytes": 1227,
+      "sha256": "50d968124ec47b9c019a28ba5f48b94762494ffc2a89e0203ca2a50d6dfd4eb4"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/business/pytest.xml": {
+      "bytes": 9074,
+      "sha256": "dbe247e978f502b7d5472f1cb6c34f5aef79d8d4e75e5c1f5da6a64ff17dea62"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/business/receipt.json": {
+      "bytes": 1199,
+      "sha256": "15973441afc6c84ef078efd9bfe3656069d8f0a34c5a2f5adf8216c9a25a192c"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/combined.json": {
+      "bytes": 1057,
+      "sha256": "8d1e73e502ea88ec93ba2f6fe56eeeb2fced389d452d3c2779bc31a51349d8a0"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/inherited/pytest.xml": {
+      "bytes": 381052,
+      "sha256": "fd700c06f37c484054ee9d41cd79032581f3f3795417e7ffb409f27497f86683"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/inherited/receipt.json": {
+      "bytes": 1205,
+      "sha256": "349ae5102382d3bdfe17d8bfa8af6596a13d61236e7d4e85adafc0d500b73a5d"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/order-controls/pytest.xml": {
+      "bytes": 9294,
+      "sha256": "04fd5caf4702fe73e8885930319589dbca43c5181621d7dc56bf34122e7bfeeb"
+    },
+    ".maturin/convergence-acceptance/attempt-088/run/source/order-controls/receipt.json": {
+      "bytes": 1223,
+      "sha256": "0df67a00849ff03f34ca7854e2ad1dd0e88f97b84d384ed148c83ab06c488b6d"
+    },
+    ".maturin/convergence-acceptance/attempt-090/abi-direct.json": {
+      "bytes": 8230,
+      "sha256": "c63b6bb3d89627bc086c69357883518a4c24b4da44114c93fc92c85e21e0fa14"
+    },
+    ".maturin/convergence-acceptance/attempt-090/abi-rebuilt.json": {
+      "bytes": 8233,
+      "sha256": "2ccc7ea5db917f993751bf9a3ee9ef49655769b9c5f09b640e4f27fcad7a01a2"
+    },
+    ".maturin/convergence-acceptance/attempt-090/install-direct.json": {
+      "bytes": 673,
+      "sha256": "c4538b82b5ec126287e94ea95c8476b16e02d4e6ecf695eb6e18e6c7b201cbfe"
+    },
+    ".maturin/convergence-acceptance/attempt-090/install-rebuilt.json": {
+      "bytes": 675,
+      "sha256": "3e8df07575ab4f8195c389faeae6b23e04b7e407988373113972b7fcfeeb07a2"
+    },
+    ".maturin/convergence-acceptance/attempt-090/package-qualification.json": {
+      "bytes": 2253,
+      "sha256": "ec439a3d67dbb29c976381417a002a27306b6b2ba2e884afc4581526b0c32483"
+    },
+    ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2643624,
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    },
+    ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1.tar.gz": {
+      "bytes": 2225481,
+      "sha256": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156"
+    },
+    ".maturin/convergence-acceptance/attempt-090/retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2643624,
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    },
+    ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+      "bytes": 7962315,
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+    },
+    ".maturin/convergence-acceptance/attempt-096/ADMISSION.md": {
+      "bytes": 1092,
+      "sha256": "c09af15f5eff934584541bec6e17011a2f33d444c0b16044d264b47f0952d847"
+    },
+    ".maturin/convergence-acceptance/attempt-096/BLOCKERS.md": {
+      "bytes": 3465,
+      "sha256": "defd949b8dbcdc38dfca7f33dc2fa497472546118166e56068be6f0e0e6bb798"
+    },
+    ".maturin/convergence-acceptance/attempt-096/verify_v11_01.py": {
+      "bytes": 9140,
+      "sha256": "29004e066c4ab096472a2826421692c8d45b981459938ffac46773b129d2becf"
+    },
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "bytes": 16022,
+      "sha256": "3b1fc4e3a157653d54d0a011cb88ef7e832eed37c4cc102a5c65e4d5a5341608"
+    },
+    "src/quantbt/core/financial_action_import.py": {
+      "bytes": 24521,
+      "sha256": "9d7f299c5b01e0fa41cb55924cd24d703ff8c464772ba58cd3dd49c49ad9b367"
+    },
+    "src/quantbt/core/financial_action_plan.py": {
+      "bytes": 26149,
+      "sha256": "558b43d19f0858763a386a5c57285e421eb05a16d8591e77853de5838c006277"
+    },
+    "src/quantbt/core/financial_action_receipts.py": {
+      "bytes": 42512,
+      "sha256": "f56b88c60b3b45228bd8643aef0e3751a4a9f6f2bfc05391814d5c88b2a6a2cf"
+    },
+    "src/quantbt/core/financial_fx_knowledge.py": {
+      "bytes": 21934,
+      "sha256": "3ed1980cba48276f245e2a22f086df79ac79d82376e4f7599bb6ffda5ed98eb3"
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "bytes": 23526,
+      "sha256": "f30ae4b88a498f9867891cbb23acf41a117e75b01fb299ecfb32f0675b0fcbba"
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "bytes": 9751,
+      "sha256": "20122c67b7c51fce9240122dea437f79088962afc59920c2ddad0d3f2ea3f784"
+    },
+    "src/quantbt/diagnostics/apf/inference.py": {
+      "bytes": 4821,
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py": {
+      "bytes": 5629,
+      "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py": {
+      "bytes": 14411,
+      "sha256": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f"
+    },
+    "src/quantbt/diagnostics/apf/service.py": {
+      "bytes": 21541,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/assessment.py": {
+      "bytes": 16341,
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py": {
+      "bytes": 18234,
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py": {
+      "bytes": 15841,
+      "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py": {
+      "bytes": 12275,
+      "sha256": "5788c574deebf659c9c0e4384437434a7c995e81ee0239f875fb6e9013937e93"
+    },
+    "src/quantbt/diagnostics/decisions/report.py": {
+      "bytes": 22439,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py": {
+      "bytes": 20724,
+      "sha256": "d788d6c7104a70efce89d17cb8dc4a658f2e6b218447ed1c2ce32dbc3bacb7d5"
+    },
+    "src/quantbt/diagnostics/geometry/regime.py": {
+      "bytes": 8450,
+      "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+    },
+    "src/quantbt/diagnostics/quick_analysis.py": {
+      "bytes": 12227,
+      "sha256": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e"
+    },
+    "src/quantbt/diagnostics/quick_dossier.py": {
+      "bytes": 15211,
+      "sha256": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441"
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py": {
+      "bytes": 7550,
+      "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+    },
+    "src/quantbt/diagnostics/quick_native_cash.py": {
+      "bytes": 13204,
+      "sha256": "2106ccef3937bf3596784e4f1307a0f5ec9950cd36e83dec0d638642bdbba98f"
+    },
+    "src/quantbt/diagnostics/quick_populations.py": {
+      "bytes": 11169,
+      "sha256": "8019a4a7b30a1d144c52eeeebacaee2e7b33476694d6ec5fc580be8e8e88981e"
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py": {
+      "bytes": 5261,
+      "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py": {
+      "bytes": 9749,
+      "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+    },
+    "src/quantbt/diagnostics/regime_vintages.py": {
+      "bytes": 10167,
+      "sha256": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8"
+    },
+    "src/quantbt/endpoint.py": {
+      "bytes": 329389,
+      "sha256": "70192a47a99f5f48b8aa3e0b7a611cf8fe5d1281e9581f079029e0b5b448e41f"
+    },
+    "src/quantbt/mode5/geometry/schema.py": {
+      "bytes": 7746,
+      "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+    },
+    "src/quantbt/mode5/selection/selectors.py": {
+      "bytes": 3855,
+      "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+    },
+    "src/quantbt/preparation/intrabar_profile.py": {
+      "bytes": 3243,
+      "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675"
+    },
+    "src/quantbt/walkforward.py": {
+      "bytes": 270308,
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+    },
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "bytes": 339528,
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    }
+  },
+  "original_reads": 0,
+  "ri_f_looks": 0,
+  "roles": {
+    "direct": {
+      "all_passing_ids": 2264,
+      "historic_map_runtime_ids": [
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+        "tests.diagnostics.test_quick_populations::test_static_reporting_inventory_refuses_original_stream_requests",
+        "tests.liquidity_q12109.test_public_depth::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-strategy]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-strategy]"
+      ],
+      "separate_dynamic_grid_ids": [
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+      ]
+    },
+    "rebuilt": {
+      "all_passing_ids": 2264,
+      "historic_map_runtime_ids": [
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+        "tests.diagnostics.test_quick_populations::test_static_reporting_inventory_refuses_original_stream_requests",
+        "tests.liquidity_q12109.test_public_depth::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-strategy]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-strategy]"
+      ],
+      "separate_dynamic_grid_ids": [
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+      ]
+    },
+    "source": {
+      "all_passing_ids": 2264,
+      "historic_map_runtime_ids": [
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+        "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+        "tests.diagnostics.test_quick_populations::test_static_reporting_inventory_refuses_original_stream_requests",
+        "tests.liquidity_q12109.test_public_depth::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[component-strategy]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-orders]",
+        "tests.liquidity_q12109.test_public_depth::test_delayed_native_bar_availability_refuses_before_import[envelope-strategy]"
+      ],
+      "separate_dynamic_grid_ids": [
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]",
+        "tests.q12116.test_oma_dynamic_grid_ladder::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]"
+      ]
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_executions": 0,
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.ri.v11_01.exact_rebind.v1",
+  "status": "PASS_SCOPED_STATIC_MAP_AND_NAMED_RUNTIME",
+  "supplemental_quick": {
+    "definitions": 5,
+    "modules": 2
+  }
+}

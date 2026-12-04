@@ -1,0 +1,141 @@
+{
+  "schema": "quantbt.q12106.chart_data.v1",
+  "status": "CANONICAL_VIEW_DATA_NOT_RENDERED_DASHBOARD",
+  "rendering_phase": "15/16",
+  "panels": [
+    {
+      "panel": "value_and_settlement",
+      "fields": [
+        "nav",
+        "product_trace_metadata",
+        "product_trace_basis",
+        "product_pending_claims",
+        "position_basis"
+      ],
+      "rule": "Separate mark, fixing, basis reset, pending entitlement and actual paid cash. No interpolation across unavailable fixing."
+    },
+    {
+      "panel": "actual_products_and_hedge",
+      "fields": [
+        "product_profile_metadata",
+        "product_profile_strike",
+        "instrument_units",
+        "position_keys",
+        "position_lots",
+        "product_basis_keys",
+        "product_trade_basis"
+      ],
+      "rule": "Join native instrument identity and unit metadata; keep residual hedge after product expiry."
+    },
+    {
+      "panel": "local_and_shock_risk",
+      "fields": [
+        "product_risk_event_id",
+        "product_risk_as_of",
+        "product_risk_base_nav",
+        "product_risk_metadata",
+        "product_risk_values",
+        "product_risk_valid",
+        "product_scenario_ids",
+        "product_scenario_values",
+        "product_scenario_valid"
+      ],
+      "rule": "Local delta/gamma versus full revaluation; show units and unknown/stale/kink status. Use risk snapshot NAV, not later terminal NAV."
+    }
+  ],
+  "schemas": {
+    "product_trace_metadata": [
+      "event_id",
+      "account_or_minus1",
+      "instrument_or_minus1",
+      "action_code",
+      "fixing_or_settlement_id",
+      "lots_before",
+      "lots_after",
+      "currency_id",
+      "native_count",
+      "claim_remaining_count"
+    ],
+    "product_trace_basis": [
+      "trade_basis",
+      "settlement_basis"
+    ],
+    "product_profile_metadata": [
+      "instrument_id",
+      "kind_code",
+      "quote_currency",
+      "payoff_currency",
+      "last_trade",
+      "fixing_start",
+      "fixing_end",
+      "expiry",
+      "earliest_payment"
+    ],
+    "product_profile_strike": "f64 strike, same order as profile rows",
+    "product_kind_codes": [
+      "linear_future",
+      "inverse_future",
+      "premium_call",
+      "premium_put",
+      "futures_call",
+      "futures_put",
+      "inverse_call",
+      "inverse_put",
+      "inverse_futures_call",
+      "inverse_futures_put"
+    ],
+    "instrument_units": [
+      "instrument_id",
+      "premium_or_mark_currency",
+      "quantity_quantum",
+      "multiplier",
+      "native_product",
+      "price_domain"
+    ],
+    "action_codes": [
+      "definition",
+      "fixing",
+      "variation",
+      "expiry_or_termination",
+      "payment",
+      "halt",
+      "append_adjustment",
+      "risk"
+    ],
+    "product_pending_claims": [
+      "settlement_id",
+      "account",
+      "instrument",
+      "currency",
+      "initial_count",
+      "remaining_signed_count",
+      "earliest_payment",
+      "revision"
+    ],
+    "risk_metadata": [
+      "factor_id",
+      "unit_code",
+      "status_code"
+    ],
+    "factor_units": [
+      "reporting_currency/price_unit",
+      "reporting_currency/absolute_volatility_unit",
+      "reporting_currency/year",
+      "reporting_currency/FX_unit"
+    ],
+    "risk_status": [
+      "OK",
+      "MISSING",
+      "UNAVAILABLE",
+      "STALE",
+      "NONDIFFERENTIABLE"
+    ]
+  },
+  "forbidden": [
+    "Greeks/theta as extra cash income",
+    "Fake fill for settlement",
+    "Spliced independent option/perp equity",
+    "Terminal snapshot alone as CAGR/Sharpe",
+    "All matching routes promoted from this primitive slice"
+  ]
+}

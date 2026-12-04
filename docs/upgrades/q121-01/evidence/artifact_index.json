@@ -1,0 +1,30 @@
+{
+  "excluded_self_reference": true,
+  "raw_private_lane_not_published": true,
+  "schema": "quantbt.q121.public_artifact_index.v1",
+  "sha256": {
+    "acceptance_coverage_matrix.json": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c",
+    "acceptance_data_manifest.json": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7",
+    "baseline_manifest.json": "440b88efb2ead7fbade33d17701103cfb1815b3eee79692a7b29f8c648030579",
+    "benchmark_binding_amendment.json": "a1650e5b4a50a01ec9c6678dfbfa5f1a759ed6a50e9ade8a01cf1fbf14cdb43f",
+    "benchmark_plan.json": "3c2f4e3ea28c953a33917e34007de8c7c33f055f8a0696a38e8423ab7a7fd205",
+    "certification_scope_matrix.json": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0",
+    "cleanup.json": "fd1f5719109a6e4cfe6bc532f787d184cd8b68fc1dbeb60ce7cb406e0113ec59",
+    "existing-quick-plot-dark.png": "8924577a2542d20250224e579602f392b7b9a41ec54ec0cd2c42563bde7c4f66",
+    "existing-quick-plot-light.png": "d684d3a9abcc6a3cb6ab068b866579b4814c992c4571c69bae51b1e38c2f4aa8",
+    "issue_repro_matrix.json": "73f8d7055588b6699637ddea58bea2945eb668ef7d763937d31831daef1cbc2c",
+    "phase-report.json": "cad30348ab4d83064932a59dde5d4e9595a47c27af25379b6785de1a3d3fc12f",
+    "public_native_smoke.json": "9c9e05dab8aa51d7374b5b26d3f1a78a5eee27c50e14da7296712e0b2a9982f8",
+    "real_strategy_pilot_registry.json": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6",
+    "release_capability_matrix.json": "2bb48d3abca362550fb98f6d713b736ff03005e0608b603b654e8b6130194870",
+    "review_summary.json": "7d3b92d674b8b2f2635dd6a86fb9083638aa43ba0eeea4fb5ad664b09e4582d8",
+    "semantic_change_register.json": "9811c47f521aa28ba1c35c92b7e47caae457ba0d9c280d132db45189f1f03490",
+    "source_binding_map.json": "1efeef06df801e8460872b93bd539ba7747cd946fbf059865adb8385fdd05dca",
+    "test_execution_plan.json": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78",
+    "test_results.json": "55f5fb0efcbe09424731c09e7869c0fa3ad9cf69ba32dd8d0710f64443f4855e",
+    "visualization_baseline.json": "558ceaad74ef446095e1c7111ee69b9a1b86914a5a799e24985336cbdae0aa97",
+    "visualization_requirements.json": "1b27c4cc2e502ed994f1cb6cc5b638007c80b3ec0afc2486ffe0d24167702438",
+    "work_package_tracker.json": "5363fcd9e94fa50708ba5ef8017625e2cb060b1375ad7ec664c1045422bfcf36"
+  },
+  "status": "LOCAL_BASELINE_SCOPE_ONLY"
+}

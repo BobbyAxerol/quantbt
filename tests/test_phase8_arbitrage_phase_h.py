@@ -337,7 +337,7 @@ def test_phase_h_inverse_quanto_contract_sizing_fails_explicitly_until_supported
         )
 
 
-def test_phase_h_spot_perp_cash_carry_event_vectorized_parity_with_mock_realistic_data():
+def test_phase_h_spot_perp_requires_native_currency_instead_of_two_linear_pnl_accounts():
     idx = _idx(5)
     closes = {
         "BTC-SPOT": pd.Series([100.0, 100.0, 101.0, 102.0, 102.0], index=idx),
@@ -375,10 +375,8 @@ def test_phase_h_spot_perp_cash_carry_event_vectorized_parity_with_mock_realisti
     signal = pd.Series([0.0, 1.0, 1.0, 1.0, 0.0], index=idx)
     funding = {"BTC-PERP": pd.Series([0.0, 0.0, 0.001, -0.001, 0.0], index=idx)}
 
-    event = _event().run_package_arbitrage(idx, spec, signal, closes, funding_rate=funding)
-    vectorized = _vectorized().run_package_arbitrage(idx, spec, signal, closes, funding_rate=funding)
-
-    np.testing.assert_allclose(event.equity.to_numpy(), vectorized.equity.to_numpy(), atol=1e-10)
-    np.testing.assert_allclose(event.positions.to_numpy(), vectorized.positions.to_numpy(), atol=1e-10)
-    assert event.metadata["carry_report"]["funding_cost"].abs().sum() > 0.0
-    assert event.metadata["package_pnl_report"]["pnl_residual"].abs().max() < 1e-10
+    # Prior equality only compared two linear proxies, not custody/debt finance.
+    # Actual spot/perp golden amounts now live in families_q12112.
+    for backend in (_event(), _vectorized()):
+        with pytest.raises(ValueError, match="ARBITRAGE_NATIVE_CURRENCY_REQUIRED"):
+            backend.run_package_arbitrage(idx, spec, signal, closes, funding_rate=funding)

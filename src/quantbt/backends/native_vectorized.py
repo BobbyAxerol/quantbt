@@ -63,6 +63,7 @@ from ..preparation.native_execution import NativeExecutionPreparationCache
 from ..sizing.fast import scale_signal_notional_matrix
 from ..core.portfolio_validation import validate_gross_cross_account
 from ..sizing.modes import compute_target_units
+from .numba_unit_observation import observe_numba_units_backend, activate_numba_unit
 
 
 @dataclass(frozen=True)
@@ -237,14 +238,19 @@ class NativeVectorizedBackend:
             output_profile=int(output_profile),
             tradable=tradable_mask,
         )
-        typed_output = request.core.execute_typed()
-        execution_metadata = self._rust_target_execution_metadata(
-            typed_output,
-            target_kind=target_kind,
-            request_bytes=int(request.request_bytes),
-            constraints=constraints,
-        )
-        return typed_output, execution_metadata, dict(cache.diagnostics)
+        from ..optimization.legacy_work_capture import direct_identity, legacy_invocation
+        with legacy_invocation(lambda: direct_identity(request)) as work:
+            typed_output = request.core.execute_typed() if work is None else work.call_native(request.core)
+            if work is not None:
+                work.owner_counts(typed_output.fill_count, typed_output.command_count)
+            execution_metadata = self._rust_target_execution_metadata(
+                typed_output,
+                target_kind=target_kind,
+                request_bytes=int(request.request_bytes),
+                constraints=constraints,
+            )
+            cache_metadata = dict(cache.diagnostics)
+        return typed_output, execution_metadata, cache_metadata
 
     @staticmethod
     def _rust_target_execution_metadata(
@@ -624,6 +630,7 @@ class NativeVectorizedBackend:
         result.metadata.update({"static_target_tape": tape.metadata()})
         return result
 
+    @observe_numba_units_backend
     def _run_target_arrays(
         self,
         idx: pd.DatetimeIndex,
@@ -745,9 +752,17 @@ class NativeVectorizedBackend:
                     raise RuntimeError("Rust package attribution requires a native wheel with executed account attribution")
                 attribution = np.asarray(values, dtype=np.float64).reshape(len(idx), len(symbol_list), 4)
         else:
+            numba_unit = activate_numba_unit()
+            if numba_unit is not None:
+                numba_unit.configure(timestamps_ns=idx.as_unit("ns").asi8,
+                    symbols=tuple(symbol_list), qty_step=constraints.qty_step,
+                    output_kind="scalar_score" if _scalar_score_trading_days is not None else "full_result",
+                    trading_days=_scalar_score_trading_days, retain_attribution=_retain_account_attribution,
+                    base_currency=self.config.account.base_currency)
             if _retain_account_attribution:
                 attribution = np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
             target_m = quantize_target_units_matrix(target_m, closes_m, contract_sizes, constraints, check_minima=False)
+            kernel = _engine_units_v2 if numba_unit is None else numba_unit.kernel(_engine_units_v2)
             (
                 equity_arr,
                 pos_arr,
@@ -761,7 +776,7 @@ class NativeVectorizedBackend:
                 liq_flag,
                 liq_idx,
                 liq_reason,
-            ) = _engine_units_v2(
+            ) = kernel(
                 n_bars=len(idx),
                 n_syms=len(symbol_list),
                 highs=highs_m,
@@ -1100,7 +1115,7 @@ class NativeVectorizedBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        basis_funding = self._funding_for_spec(spec, funding_rate)
+        basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1178,7 +1193,7 @@ class NativeVectorizedBackend:
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        stat_funding = self._funding_for_spec(spec, funding_rate)
+        stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         arb_plan = self._apply_atomic_package_margin_policy(
             idx=idx,
             plan=ArbitragePlan(
@@ -1281,7 +1296,7 @@ class NativeVectorizedBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        package_funding = self._funding_for_spec(spec, funding_rate)
+        package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1579,13 +1594,8 @@ class NativeVectorizedBackend:
 
     @staticmethod
     def _funding_for_spec(spec: ArbitrageSpec, funding_rate: Union[float, pd.Series, Dict]):
-        funding_symbols = {leg.symbol for leg in spec.legs if leg.funding_enabled}
-        if isinstance(funding_rate, dict):
-            return {
-                leg.symbol: funding_rate.get(leg.symbol, 0.0) if leg.symbol in funding_symbols else 0.0
-                for leg in spec.legs
-            }
-        return {leg.symbol: funding_rate if leg.symbol in funding_symbols else 0.0 for leg in spec.legs}
+        from .linear_arbitrage_validation import linear_arbitrage_funding
+        return linear_arbitrage_funding(spec, funding_rate)
 
     @staticmethod
     def _stat_arb_roles(spec: StatArbPairSpec) -> Dict[str, str]:

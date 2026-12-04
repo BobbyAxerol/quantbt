@@ -1,0 +1,162 @@
+{
+  "candidate_package_open": true,
+  "cleanup": {
+    "after": {
+      "bytes": 12664758272,
+      "inodes": 5615317
+    },
+    "allocated_file_bytes": 11628544,
+    "before": {
+      "bytes": 12652494848,
+      "inodes": 5614172
+    },
+    "host_processes": 181,
+    "observed_reclaimed_bytes": 12263424,
+    "protected": {
+      "src/quantbt/diagnostics/apf/normalization.py": "4998cc8cd5fc86ecdfd19e2239c6891da7ce660f6d1ab2ff860841c3badaf174",
+      "src/quantbt/metrics/reporting/drawdown.py": "c9971eae467f05ee0155f859b8b3e7a19383bbcd8aa8aa9d89e39e0ddf957b7a",
+      "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+      "tests/apf_q12114/test_literal_cache_serializer.py": "37a03d47ccd98a3fd6fd8229a7a4fcc4f2c77a3f9f6b6f81787d33c0b3886fc9",
+      "tests/apf_q12114/test_prefix_refit_cache.py": "2f3a6c0da2d31d991163432babef4400d0bb638f9a679ea78f2fc2fd288093c2",
+      "tests/diagnostics/test_quick_flow_fx.py": "eac37441ed4b3d3378eca664ce101dafb273333b024e4f9ca7c25588eaa53125",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/additional-baseline-source.json": "1f80a4d0e75ae4c171ed45392ceca5baed8eaa44b82591eccfd2ecc93c8d6542",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/admission.md": "91a07631702e026723a77371fc21fd5ec4c77be90d4f05adfcae21adae5800fd",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline-serializer.log": "cec70a5deeb9a32a5c74c50ca8f78122eac468962814dfd4a548f7461414b462",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline-serializer.xml": "2c64fdf344ca9dd3b8de4f22b4d133aa98a3b96f3e7ab59811c69f18d7b93860",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline-source.json": "5be3a6737c876fe29502e0ad5c34d854305ad3f8810c310957e182979d2ad389",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline.json": "670d427d046d696e514537667384f4aa9204c514ea25e03758df61bb05fca61b",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline.log": "de28c47cbdc628bca5b7b42b331c101c9bf29680752f21e74db1823e40fe77c8",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/cleanup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/cleanup.py": "ef5b26dca924084f5cd4f82addb6e4d38916e43c287f1cc1439adb20405d2ef2",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/green.log": "8541704238d8b1400c730bf8aa1ef50834a470b47d31af77a8936568f18ba5c3",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/green.xml": "8d4db42207f53acd854f01e3c55788b938f42738771e05d49eda4b34efdf0826",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/prior-contract.log": "1bd054835cefbfea5858b742adbcc10016dbf15ce6360f50077aa4893ac4d9e9",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/prior-contract.xml": "85335ba1cb03f9052c8617a19327f326eb8d9ffd4d09ba337d235a3052d51914",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/probe.py": "06827a518512c3670f1aac901e7963a950106d44e77e185aee67191fc0ace59a",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/red.log": "58fe2ec1e7fb61ec99d3ad7d25e6499813ab12f9dd2295b4384fb7ebff1724e7",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/red.xml": "d7d6601f4f304e418774e8ed7a645ef98746987ee82286daa78ac56e26c8388d",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/run-first.sh": "ad9e1f3d46f2f6e096789233a19ac3e346cf07db065a2bc8959e052bbfdb3ec3",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/run.sh": "ccb9a0f9511dab98bf2f6de05adf5fc2cb1abba32d829b16145c29af76f7d4c8",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/strict.json": "670d427d046d696e514537667384f4aa9204c514ea25e03758df61bb05fca61b",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/strict.log": "86b59323832661ee3ba8e63b0cd082664c05ccc8ca239e0aa6bc9938ed281343",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/strict.py": "f09ddf9fcf4f4fa4328233ea8347e48e7eafbc30e3014566d4a3eb65decb4fd4",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/verified.log": "c4c0c9784c141a966d0d0e944dbce24e27373d6f6cff59feae66b6732c96411c",
+      "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/verified.xml": "caf1239a6e5759f6a7b6a4569b2c1a514a728bd5c7143b9a2682b3c7b5abdb77"
+    },
+    "rehashes": 29,
+    "roster": {
+      "dirs": 130,
+      "files": 992,
+      "symlinks": 22
+    },
+    "scratch": "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/scratch",
+    "scratch_left": 0,
+    "source": {
+      "src/quantbt/diagnostics/apf/normalization.py": "4998cc8cd5fc86ecdfd19e2239c6891da7ce660f6d1ab2ff860841c3badaf174",
+      "src/quantbt/metrics/reporting/drawdown.py": "c9971eae467f05ee0155f859b8b3e7a19383bbcd8aa8aa9d89e39e0ddf957b7a",
+      "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+      "tests/apf_q12114/test_literal_cache_serializer.py": "37a03d47ccd98a3fd6fd8229a7a4fcc4f2c77a3f9f6b6f81787d33c0b3886fc9",
+      "tests/apf_q12114/test_prefix_refit_cache.py": "2f3a6c0da2d31d991163432babef4400d0bb638f9a679ea78f2fc2fd288093c2",
+      "tests/diagnostics/test_quick_flow_fx.py": "eac37441ed4b3d3378eca664ce101dafb273333b024e4f9ca7c25588eaa53125"
+    },
+    "status": "PASS_EXACT_SCRATCH_CLEANUP",
+    "tests": {
+      "baseline-serializer": {
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "tests": 1
+      },
+      "green": {
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "tests": 94
+      },
+      "prior-contract": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1
+      },
+      "red": {
+        "errors": 0,
+        "failures": 3,
+        "skipped": 0,
+        "tests": 3
+      },
+      "verified": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 94
+      }
+    }
+  },
+  "financial_executions": 0,
+  "heads": {
+    "oma": "e91b131260cde48a2b4124228a429f6dc38734fd",
+    "q121": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+    "ri": "990fdfe9b9d32f88c08b8bb811597be275afc0b4"
+  },
+  "holdout_looks": 0,
+  "matched_cases": {
+    "deficit-overflow": {
+      "panel": "15ce854c8dccdbc3f7c9345bd553af447539094e71c7a455e6fabd022987a9a5",
+      "physical_drawdown": {
+        "reason": "NUMERIC_OVERFLOW",
+        "status": "UNAVAILABLE",
+        "unit": "ratio",
+        "value": null
+      },
+      "quick": "04276d6a73e2477c216e508567a9fa7be7b132d5fb7bbe760fe8700273f19a4f"
+    },
+    "ordinary-loss": {
+      "panel": "5a9b1ee69fa8440b691989b18dd48e287cb77b494710fce3b88aeee6c12102bd",
+      "physical_drawdown": {
+        "reason": null,
+        "status": "VALID",
+        "unit": "ratio",
+        "value": 1.2
+      },
+      "quick": "49b0ae0899c32ed6289930bc482d10fd7aa670508147cb873e198121b8bbc840"
+    },
+    "positive-overflow": {
+      "panel": "154cebe60c5b93191885cd384ae85f30d4df6014e3dbf22b16fa789a09388261",
+      "physical_drawdown": {
+        "reason": null,
+        "status": "VALID",
+        "unit": "ratio",
+        "value": 1.0
+      },
+      "quick": "91423875840c326a97f18d6a2fd2b5b573a12276ae1ffbbea98a7e2852929a98"
+    },
+    "positive-underflow": {
+      "panel": "092b6d536852744f5536fe142c0e692a82e65b6bd34c531ca6348c7274a3a28d",
+      "physical_drawdown": {
+        "reason": null,
+        "status": "VALID",
+        "unit": "ratio",
+        "value": 1.0
+      },
+      "quick": "ee6bc093296dd801fab70bf83bcece503d21252d0263faf147a5ed8cfba9964a"
+    }
+  },
+  "reproduced_cases": 3,
+  "source_fixture_check": {
+    "isolated_prior_reconciled": true,
+    "preexisting_reproduced": true
+  },
+  "source_tests": 94,
+  "status": "SCOPED_PUBLIC_PHYSICAL_DRAWDOWN_NUMERIC_POLICY_PASS",
+  "verification_hashes": {
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/baseline-serializer.xml": "2c64fdf344ca9dd3b8de4f22b4d133aa98a3b96f3e7ab59811c69f18d7b93860",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/cleanup.json": "3262a9a52baa6a9ac18a89652c8360e78ce33ad9eb91dfe0d659424e1da1b349",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/cleanup.log": "e77afd3ed978cc9f7a76b0a3c08ee6fec4b31e5711eb74d396968ba45d3e5798",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/green.xml": "8d4db42207f53acd854f01e3c55788b938f42738771e05d49eda4b34efdf0826",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/prior-contract.xml": "85335ba1cb03f9052c8617a19327f326eb8d9ffd4d09ba337d235a3052d51914",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/red.xml": "d7d6601f4f304e418774e8ed7a645ef98746987ee82286daa78ac56e26c8388d",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/strict.json": "670d427d046d696e514537667384f4aa9204c514ea25e03758df61bb05fca61b",
+    "upgrade/private/ri/RI-12/full-closure-p04/physical-depth-policy-fix-138/verified.xml": "caf1239a6e5759f6a7b6a4569b2c1a514a728bd5c7143b9a2682b3c7b5abdb77"
+  }
+}

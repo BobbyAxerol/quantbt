@@ -1,0 +1,305 @@
+{
+  "builds": 0,
+  "checkout": "754156f2ede9a4ed4d46634d6151320b49069422",
+  "checkout_tree": "106f1c39176a08ad1bb510a540621092b9be1410",
+  "cleanup": {
+    "observed_free_bytes": 16384,
+    "observed_free_inodes": 4,
+    "receipt": {
+      "path": ".maturin/convergence-acceptance/attempt-156/cleanup.json",
+      "sha256": "7350be207743ef0a1d7ef5274d23ab5cb41e7fb066397d14e060eca9c6c7bc64"
+    },
+    "reviewed_pids": 187
+  },
+  "core_wheel_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+  "hosted_ci": 0,
+  "input_seals": {
+    "path": ".maturin/convergence-acceptance/attempt-156/source-and-artifacts.sha256",
+    "sha256": "42d28d788dd2b655f5ced4c71348f3dad41e44800fcbbfe763cd50ff86a335c2"
+  },
+  "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "new_installations": 0,
+  "optimizer_calls": 0,
+  "original_reads": 0,
+  "q121_selectors": [
+    "tests/q12116/test_public_clause_native.py::test_fixed_public_callback_frontier_and_future_price_mutation",
+    "tests/liquidity_q12109/test_public_depth.py::test_client_bar_observation_cannot_read_final_volume_before_close"
+  ],
+  "release": 0,
+  "retained_evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-156/ADMISSION.md",
+      "sha256": "d33829533de642d0a2e0d7ddb4a939056aa4e7028dc042a4ab270c0f5dfc838d"
+    },
+    "cleanup.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/cleanup.json",
+      "sha256": "7350be207743ef0a1d7ef5274d23ab5cb41e7fb066397d14e060eca9c6c7bc64"
+    },
+    "cleanup.py": {
+      "path": ".maturin/convergence-acceptance/attempt-156/cleanup.py",
+      "sha256": "f392398a605f4ad182b72568e6f5d549d57fb970efdec9705df93dd5c47883d0"
+    },
+    "execution.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/execution.json",
+      "sha256": "91b3df7045a052fc275d443b67c9d97a7ae4ba6970f8c6de3b377ac5262312e3"
+    },
+    "oma-direct.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-direct.json",
+      "sha256": "6299c442f9ec16dca1df01358612a78f3d5d8cacc3f5f25b3da94d4c5dd8afad"
+    },
+    "oma-direct.log": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-direct.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oma-direct.time": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-direct.time",
+      "sha256": "fa0d4589c234dfada59b1d40ae817997a9417e44d70137ea6196e90eb17af89e"
+    },
+    "oma-rebuilt.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-rebuilt.json",
+      "sha256": "bee257c9ff2ac6afddead75614ad57afc6457e85ae3fd68d4eed6808429d6a33"
+    },
+    "oma-rebuilt.log": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-rebuilt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oma-rebuilt.time": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma-rebuilt.time",
+      "sha256": "80a93fb0e303c49fc69f21c4637d4f6fd8137be911337ddf10ac4564b6121b1a"
+    },
+    "oma_sdk15_checks.py": {
+      "path": ".maturin/convergence-acceptance/attempt-156/oma_sdk15_checks.py",
+      "sha256": "f5899d10167bc7d4e41527ac352ae91e3e1eb6252339d4b67c8dfecc4ae05579"
+    },
+    "q121-direct-origins.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-direct-origins.json",
+      "sha256": "853c73d0fe66783b1077f3202a8343a581f9ce5d81913191e6d14092eeab3172"
+    },
+    "q121-direct.log": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-direct.log",
+      "sha256": "a2afc6a85000e6c86d24f1c70b373328d0d333047c7cb25320e5adb72a7f16a3"
+    },
+    "q121-direct.time": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-direct.time",
+      "sha256": "6d550dd78c43b154c8cc743a4a396b36c1a1d1781b34fd10493b5dd0204b763c"
+    },
+    "q121-direct.xml": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-direct.xml",
+      "sha256": "58707ba1f4f28ee7923460eca7a402e1709ddb62bb2154226d2e4bf8cc82c680"
+    },
+    "q121-rebuilt-origins.json": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt-origins.json",
+      "sha256": "b2e7d0289602145f385b35eb041dc995e28faec97c953bc3cf141ee6ea4cb005"
+    },
+    "q121-rebuilt.log": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt.log",
+      "sha256": "d9949c0a34401129242110be47e03b38d10c3d7dec93dc6d96be285b42d058b8"
+    },
+    "q121-rebuilt.time": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt.time",
+      "sha256": "92cfe8b59e19b185b8c2d2ee8a8a54b84cabf06deb6142ec8b5d361bd9a4e0e0"
+    },
+    "q121-rebuilt.xml": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt.xml",
+      "sha256": "abdd6cc82fcba91c4e570ca0e6324bea6f00f00047b2890711acc4eb1b8b45d8"
+    },
+    "q121-selectors.txt": {
+      "path": ".maturin/convergence-acceptance/attempt-156/q121-selectors.txt",
+      "sha256": "66ec43b3cb35b95f4b7b4c54f77f42a3012fd727733d3dd763b747ec4b0d66ef"
+    },
+    "run_q121.py": {
+      "path": ".maturin/convergence-acceptance/attempt-156/run_q121.py",
+      "sha256": "dd0ced397225302c4f1ac584b16a69f840fbf548538cc48811467beba728891a"
+    },
+    "run_witnesses.py": {
+      "path": ".maturin/convergence-acceptance/attempt-156/run_witnesses.py",
+      "sha256": "c01f9ae8466e44c577477e5034fabd455b40bb47a653c46c3750a89808ea6548"
+    },
+    "source-and-artifacts.sha256": {
+      "path": ".maturin/convergence-acceptance/attempt-156/source-and-artifacts.sha256",
+      "sha256": "42d28d788dd2b655f5ced4c71348f3dad41e44800fcbbfe763cd50ff86a335c2"
+    }
+  },
+  "roles": {
+    "direct": {
+      "oma": {
+        "archive": {
+          "archive_identity": "b8c75a5faefae84e8384b033be2559f8563018e671d33b0628295fa972a9a6df",
+          "asof_ns": 31536000000000000,
+          "deposit": 50.0,
+          "financial_replays": 0,
+          "manifest_identity": "234159a0962a88d0939f3e751669bc818271c46389c0a233398c9935366ba293",
+          "physical_funds_growth": 0.6499999999999999,
+          "report_identity": "bdfadf7dd360753080f5074b149477988f78e557a16aef59d7eddbd7457448f0",
+          "source_key": {
+            "producer_id": "q12113",
+            "revision": "1",
+            "run_id": "deposit",
+            "source_namespace": "public_synthetic"
+          },
+          "twr": 0.10000000000000009
+        },
+        "archive_guards": {
+          "execution_calls": 0,
+          "minute_calls": 0,
+          "pre_cutoff_table_reads": 0
+        },
+        "htf": {
+          "bars": 24,
+          "closing_equity": 20015.4566,
+          "command_at": "2024-11-03T08:00:00+00:00",
+          "contract": "event_lifecycle_v4_chronological",
+          "fee": 0.0434,
+          "fill_bar_label": "2024-11-03T09:00:00+00:00",
+          "fill_phase": "OPEN",
+          "open_at_ns": 1730620800000000000,
+          "oracle_runs": 0,
+          "owner": "rust",
+          "path": "OLHC",
+          "positions": 1.0,
+          "price": 108.5,
+          "primary_runs": 1,
+          "qty": 1.0,
+          "replay_count": 0,
+          "snapshots": 24
+        },
+        "receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-156/oma-direct.json",
+          "sha256": "6299c442f9ec16dca1df01358612a78f3d5d8cacc3f5f25b3da94d4c5dd8afad"
+        },
+        "source_verified_members": 843,
+        "successful_checks": 2
+      },
+      "q121": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-156/q121-direct.xml",
+          "sha256": "58707ba1f4f28ee7923460eca7a402e1709ddb62bb2154226d2e4bf8cc82c680"
+        },
+        "origin": {
+          "path": ".maturin/convergence-acceptance/attempt-156/q121-direct-origins.json",
+          "sha256": "853c73d0fe66783b1077f3202a8343a581f9ce5d81913191e6d14092eeab3172"
+        },
+        "successful_cases": 2
+      }
+    },
+    "rebuilt": {
+      "oma": {
+        "archive": {
+          "archive_identity": "b8c75a5faefae84e8384b033be2559f8563018e671d33b0628295fa972a9a6df",
+          "asof_ns": 31536000000000000,
+          "deposit": 50.0,
+          "financial_replays": 0,
+          "manifest_identity": "234159a0962a88d0939f3e751669bc818271c46389c0a233398c9935366ba293",
+          "physical_funds_growth": 0.6499999999999999,
+          "report_identity": "bdfadf7dd360753080f5074b149477988f78e557a16aef59d7eddbd7457448f0",
+          "source_key": {
+            "producer_id": "q12113",
+            "revision": "1",
+            "run_id": "deposit",
+            "source_namespace": "public_synthetic"
+          },
+          "twr": 0.10000000000000009
+        },
+        "archive_guards": {
+          "execution_calls": 0,
+          "minute_calls": 0,
+          "pre_cutoff_table_reads": 0
+        },
+        "htf": {
+          "bars": 24,
+          "closing_equity": 20015.4566,
+          "command_at": "2024-11-03T08:00:00+00:00",
+          "contract": "event_lifecycle_v4_chronological",
+          "fee": 0.0434,
+          "fill_bar_label": "2024-11-03T09:00:00+00:00",
+          "fill_phase": "OPEN",
+          "open_at_ns": 1730620800000000000,
+          "oracle_runs": 0,
+          "owner": "rust",
+          "path": "OLHC",
+          "positions": 1.0,
+          "price": 108.5,
+          "primary_runs": 1,
+          "qty": 1.0,
+          "replay_count": 0,
+          "snapshots": 24
+        },
+        "receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-156/oma-rebuilt.json",
+          "sha256": "bee257c9ff2ac6afddead75614ad57afc6457e85ae3fd68d4eed6808429d6a33"
+        },
+        "source_verified_members": 843,
+        "successful_checks": 2
+      },
+      "q121": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt.xml",
+          "sha256": "abdd6cc82fcba91c4e570ca0e6324bea6f00f00047b2890711acc4eb1b8b45d8"
+        },
+        "origin": {
+          "path": ".maturin/convergence-acceptance/attempt-156/q121-rebuilt-origins.json",
+          "sha256": "b2e7d0289602145f385b35eb041dc995e28faec97c953bc3cf141ee6ea4cb005"
+        },
+        "successful_cases": 2
+      }
+    }
+  },
+  "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+  "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198",
+  "schema": "quantbt.convergence.a156-acc09-sdk15.v1",
+  "scope_limit": "Two Q121 ACC-09 synthetic public routes per role. OMA SDK-15 covers the exact public-synthetic predecessor APF V1 archive and the published Rust V4/OLHC HTF example. These receipts do not close full clauses or adopt the limited release scope.",
+  "separate_a157": {
+    "evidence": {
+      "ADMISSION.md": {
+        "path": ".maturin/convergence-acceptance/attempt-157/ADMISSION.md",
+        "sha256": "5b0ed6d61251fd67dddf482f8a095ad2e6f9c2a806c47cbbfadd341e78724624"
+      },
+      "cleanup.json": {
+        "path": ".maturin/convergence-acceptance/attempt-157/cleanup.json",
+        "sha256": "5f302d7d680fe16ab58fc3cd783bcc97d13364c37b617e4e374fc2e3240340e4"
+      },
+      "execution.json": {
+        "path": ".maturin/convergence-acceptance/attempt-157/execution.json",
+        "sha256": "0c3c663d38ef45b7b4b436034646e5791732c911d4820fcdbeae1e6152c55488"
+      },
+      "reset.log": {
+        "path": ".maturin/convergence-acceptance/attempt-157/reset.log",
+        "sha256": "0e84bf7f9d088f1ef05ae532632895389d40de5b8ea291aca4f6896a7bbc9429"
+      },
+      "reset.time": {
+        "path": ".maturin/convergence-acceptance/attempt-157/reset.time",
+        "sha256": "10ea8e72b708b2b5aabc12c40746ec986c1b0d77dbdf7e76db8946bfe1dcb354"
+      },
+      "reset.xml": {
+        "path": ".maturin/convergence-acceptance/attempt-157/reset.xml",
+        "sha256": "f033e043ae27bdcf485b2e6974f8688f670b95a63d9261601f96d540f93d913d"
+      },
+      "run_reset.py": {
+        "path": ".maturin/convergence-acceptance/attempt-157/run_reset.py",
+        "sha256": "9fbfffe9b57066036b0d2494beba8c6f98127d9d89ccaaf78c9900c02174bb44"
+      },
+      "source-and-artifacts.sha256": {
+        "path": ".maturin/convergence-acceptance/attempt-157/source-and-artifacts.sha256",
+        "sha256": "1cfdb349d37105d748eda03a488d7cce4e4f74580bbe69d642ed228d1d4b8675"
+      }
+    },
+    "expected": {
+      "fresh_equity": 999.9,
+      "initial_margin": 20.0,
+      "liquidated_terminal_equity": 0.0,
+      "reset_positions": [
+        0.0
+      ]
+    },
+    "observed_free_bytes": 16384,
+    "observed_free_inodes": 4,
+    "scope": "Two raw native A107 reset cases on shared version-2 close. Fixture employs equal open and close. A107 historical V3 and its receipt retain their original clock.",
+    "status": "PASS_SCOPED_CURRENT_NATIVE_RESET",
+    "successful_cases": 2,
+    "test_input": {
+      "path": "tests/q12115/test_acceptance_composition.py",
+      "sha256": "97dac3c61614c28c0af76a7ac76d0333b9bdcaec2d33f4597f1a321cc5d5bf81"
+    }
+  },
+  "status": "PASS_SCOPED_INSTALLED_Q121_OMA_WITNESSES"
+}

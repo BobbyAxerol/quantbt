@@ -56,10 +56,14 @@ class RunProfile(str, Enum):
 class MarketLayout(str, Enum):
     ALIGNED_OHLC = "aligned_ohlc"
     ALIGNED_OHLCV = "aligned_ohlcv"
+    POINT_EVENT_STREAM = "point_event_stream"
 
 
 class AccountModelRef(str, Enum):
     LINEAR_QUOTE_SETTLED_GROSS_CROSS = "linear_quote_settled_gross_cross"
+    NATIVE_CURRENCY_CASH_SPOT = "native_currency_cash_spot"
+    NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS = "native_currency_linear_isolated_gross"
+    NATIVE_CURRENCY_LINEAR_SHARED_GROSS_POOL = "native_currency_linear_shared_gross_pool"
 
 
 class MetricMask(IntFlag):

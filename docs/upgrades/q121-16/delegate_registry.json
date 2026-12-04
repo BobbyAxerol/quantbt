@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12116.delegates.v1",
+  "phase": "Q121-16",
+  "delegates": [
+    {"id": "01a1b646-0f2e-7b72-bcff-bbee74b7cc13", "name": "Godel", "scope": "independent APF challenge", "status": "CLOSED"},
+    {"id": "01a1b646-0fdb-7a03-a714-c565c94874af", "name": "Lovelace", "scope": "installed consumer harness", "status": "CLOSED"},
+    {"id": "01a1b646-1057-7811-a460-cb5dd35ef85a", "name": "Ampere", "scope": "bounded issue/requirement evidence review; final readonly compound-test recommendations", "status": "CLOSED"}
+  ],
+  "remaining_delegate_commands": 0,
+  "publication": "NOT_AUTHORIZED"
+}

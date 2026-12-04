@@ -1,0 +1,34 @@
+{
+  "axes": {
+    "data": "quantbt.data_capability_manifest.v1",
+    "instrument": "quantbt.instrument_definition.v1",
+    "legacy_core_abi": "0.5",
+    "legacy_native_api": "0.4",
+    "numeric": "quantbt.numeric_policy.v1",
+    "request": "quantbt.execution_request.q121.v1",
+    "result": "quantbt.execution_result.q121.v1"
+  },
+  "candidate_pair": {
+    "core": "1.2.1",
+    "native": "0.4.4",
+    "owner_approved": true
+  },
+  "downgrade": "REJECT_IF_CAPABILITY_WOULD_BE_LOST",
+  "old_native_new_requests": "REJECT_SCHEMA_HANDSHAKE_REQUIRED",
+  "package_metadata_current": {
+    "core": "1.2.0",
+    "native": "0.4.3"
+  },
+  "publish": "NOT_AUTHORIZED",
+  "readers": [
+    {
+      "schema": "prepared-execution-v2",
+      "status": "LEGACY_SUPPORTED_WITHOUT_Q121_CAPABILITIES"
+    },
+    {
+      "schema": "quantbt.execution_request.q121.v1",
+      "status": "BOUNDARY_NEGOTIATION_ONLY_NATIVE_EXECUTION_NOT_IMPLEMENTED"
+    }
+  ],
+  "schema": "quantbt.q12102.schema_compatibility.v1"
+}

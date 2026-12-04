@@ -1,0 +1,157 @@
+{
+  "admission": {
+    "bytes": 20697,
+    "path": ".maturin/convergence-acceptance/attempt-100/admission.json",
+    "sha256": "de41ed346c675b9b45ae98ec6edd084753cc8e98c4a1588fb79e6096bf308257"
+  },
+  "cleanup": {
+    "observed_free_bytes_delta": 11583488,
+    "observed_free_inodes_delta": 914,
+    "protected_pins": 29,
+    "receipt": {
+      "bytes": 6535,
+      "path": ".maturin/convergence-acceptance/attempt-100/run/cleanup.json",
+      "sha256": "5f67dbba133d588b05c51b4530bb194333d94598552a17f1abafeb83f19d590c"
+    },
+    "status": "PASS"
+  },
+  "commands": {
+    "cold-reader": {
+      "elapsed_seconds": 3.78,
+      "peak_rss_kib": 180092,
+      "receipt": {
+        "bytes": 1003,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/cold-reader.command.json",
+        "sha256": "de1577a213c0e9523f7f574bc5510c4aca2eda5f113a38cdbc631bebee07acfa"
+      }
+    },
+    "install-core-only": {
+      "elapsed_seconds": 0.42,
+      "peak_rss_kib": 33924,
+      "receipt": {
+        "bytes": 1423,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/install-core-only.command.json",
+        "sha256": "8b5d17019e5c15f3150e57ddbc23d3b64cded90facf84014a7e4b31839fd9814"
+      }
+    },
+    "producer-direct": {
+      "elapsed_seconds": 5.007,
+      "peak_rss_kib": 212696,
+      "receipt": {
+        "bytes": 1030,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/producer-direct.command.json",
+        "sha256": "688775e4ff3ed3f41864ed2a68191b6c1c7a70f042b22f1ba2c261173b049216"
+      }
+    },
+    "producer-rebuilt": {
+      "elapsed_seconds": 5.012,
+      "peak_rss_kib": 212824,
+      "receipt": {
+        "bytes": 1034,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/producer-rebuilt.command.json",
+        "sha256": "e21d8a6e51a56c0106196f1635f304828ba6318626acaf0716043b9b446f6c25"
+      }
+    }
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "first_invocation": {
+    "note": {
+      "bytes": 312,
+      "path": ".maturin/convergence-acceptance/attempt-100/first-invocation.log",
+      "sha256": "8f52a125ba3445048b71677fd5190d820a3754a807fed544cb183fff99a39a43"
+    },
+    "status": "REFUSED_BEFORE_RUN"
+  },
+  "predecessor": {
+    "checkpoint": {
+      "bytes": 36356,
+      "path": ".maturin/convergence-acceptance/attempt-048/retained/synthetic-prefix-21.checkpoint",
+      "sha256": "87272a41785e80934076e248078e6dd0d5857ca65e3967e90ab92ed738a1b529"
+    },
+    "elf": "94a554741876966464dbbfd6c8f2f3f4278313e57bbdf03232ffd8434b7eb9bc",
+    "runtime": "312f15e"
+  },
+  "qualification": {
+    "bytes": 5874,
+    "path": ".maturin/convergence-acceptance/attempt-100/run/qualification.json",
+    "sha256": "f3b82984035b6ec9a7a9e93bf037f526f8ff8780d102e84a8ce81f72060167fd"
+  },
+  "role_evidence": {
+    "direct": {
+      "account_manifest": {
+        "bytes": 1903,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/direct/account-directory/manifest.json",
+        "sha256": "366d332887d49f1b2faac8cf92ce5cbc1216e06bd2e006f6dd28da1720cb78b0"
+      },
+      "consumer": {
+        "bytes": 41716,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/direct/cold-reader-authority.json",
+        "sha256": "c82241486e829621c6fde71532e4d2581150a618b4e1145ab20aa71282d1cf5a"
+      },
+      "membership": {
+        "bytes": 19029,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/direct/owned-spot-inventory.json",
+        "sha256": "d8672393e0d4df90626f51f7f77773181013f12a4ae3ee95bd19c411b690fcc0"
+      },
+      "producer": {
+        "bytes": 31240,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/direct/producer-authority.json",
+        "sha256": "ed340ab55eb8e2e0ffd4afa3923772611803a14d3b9bb1874f7d6b0655108b90"
+      }
+    },
+    "rebuilt": {
+      "account_manifest": {
+        "bytes": 1903,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/account-directory/manifest.json",
+        "sha256": "366d332887d49f1b2faac8cf92ce5cbc1216e06bd2e006f6dd28da1720cb78b0"
+      },
+      "consumer": {
+        "bytes": 41717,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/cold-reader-authority.json",
+        "sha256": "4e7796222918756621f3a112ac0be0246180be2d5d20bef94b8695c9f58ac93d"
+      },
+      "membership": {
+        "bytes": 19029,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/owned-spot-inventory.json",
+        "sha256": "d8672393e0d4df90626f51f7f77773181013f12a4ae3ee95bd19c411b690fcc0"
+      },
+      "producer": {
+        "bytes": 31249,
+        "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/producer-authority.json",
+        "sha256": "717f48aa345be26fca011aff8c308ee9d75270a4eaae4b94dcf9343e41aac1a1"
+      }
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.ri_predecessor_archive_readback.v1",
+  "scope": {
+    "consumer_native_import_attempts": 0,
+    "consumer_normalizations": 0,
+    "consumer_simulations": 0,
+    "inherited_fills": 4,
+    "member_fees": [
+      2,
+      2
+    ],
+    "member_nets": [
+      18,
+      -22
+    ],
+    "new_suffix_fills": 0,
+    "original_and_actual_cash": "OPEN_REQUIRES_AUTHORITY",
+    "owner_signoffs": "OPEN",
+    "profile": "synthetic owned-spot",
+    "ready_ns": 25,
+    "refusal_controls": [
+      "early_publication",
+      "missing_current_population_grant",
+      "same_size_tamper_after_snapshot",
+      "wrong_digest"
+    ],
+    "sale_available_ns": 21,
+    "sale_economic_ns": 21,
+    "sale_received_ns": 24
+  },
+  "status": "PASS_SCOPED_CROSS_ARTIFACT_RI_ARCHIVE"
+}

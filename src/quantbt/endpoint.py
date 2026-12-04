@@ -49,6 +49,7 @@ from .core.execution_depth import (
     NautilusExecutionDepthConfig,
     simulate_nautilus_order_package_depth,
 )
+from .core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, reject_retired_event_contract
 from .core.execution_contract import ExecutionContract
 from .core.event_contracts import get_event_clock_contract
 from .core.constraints import build_quantity_constraints
@@ -61,6 +62,7 @@ from .core.intrabar_reference import (
 from .core.intrabar_session import IntrabarSessionTape, SessionExecutionPolicy
 from .core.intrabar_kernel import FillReplayTape, run_fill_replay_kernel, run_intrabar_kernel, run_intrabar_session_kernel
 from .backends.native_intrabar_rust import prepare_rust_intrabar_market, run_rust_intrabar_kernel
+from .backends.native_reactive_window import ReactiveWindowV1
 from .core.fill_replay_v2 import (
     FillReplayTapeV2,
     FundingReplayTapeV2,
@@ -177,7 +179,11 @@ def _resolve_event_driven_kwargs(
         raise ValueError("backend must be one of: auto, python, rust")
 
     resolved = dict(kwargs)
-    profile_options = _NATIVE_EVENT_PROFILE_OPTIONS[profile_value]
+    profile_options = dict(_NATIVE_EVENT_PROFILE_OPTIONS[profile_value])
+    from .core.event_chronology_contract import ChronologicalOHLCV1
+    chronology = isinstance(resolved.get("execution_contract"), ChronologicalOHLCV1)
+    if chronology:
+        profile_options.update(reactive_kernel_mode="single_pass", audit_mode="native_trace")
     for key, value in profile_options.items():
         if key in resolved:
             raise ValueError(
@@ -202,6 +208,10 @@ def _resolve_event_driven_kwargs(
             "backend": public_backend,
         },
     )
+    if chronology:
+        metadata["event_driven_facade"] = dict(input_mode=mode, profile=profile_value.value,
+            backend=public_backend, verification="chronological_single_pass_independent_audit",
+            replay_certified=False)
     resolved["metadata"] = metadata
     return resolved
 
@@ -305,6 +315,7 @@ class EndpointConfig:
     native_backend: Optional[str] = None
     backend_policy: Optional[str] = None
     native_static_abi: str = "0.5"
+    native_order_ambiguity_capture_limit: Optional[int] = None
     target_runtime: str = "numba"
     sizing: str = "signal_notional"
     account: AccountConfig = field(default_factory=lambda: AccountConfig(initial_capital=100_000.0))
@@ -324,6 +335,7 @@ class EndpointConfig:
     min_notional: Optional[Union[float, Dict[str, float]]] = None
     slippage: float = 0.0001
     portfolio_mode: str = "longshort"
+    portfolio_execution: object = None
     betas: Union[float, Dict[str, float], None] = None
     risk_lookback: int = 60
     asset_type: str = "crypto"
@@ -352,8 +364,54 @@ class EndpointConfig:
     strategy_class: object = None
     walkforward_config: Optional[WalkForwardConfig] = None
     wfo_execution_config: Optional["EndpointConfig"] = None
+    wfo_financial_provider: object = None
     walkforward_target_mode: str = "signal_notional"
     metadata: Dict = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        from .core.order_ambiguity import validate_native_order_ambiguity_limit
+        from .core.ohlcv_input_contract import validate_bar_execution_configuration
+
+        reject_retired_event_contract(self.execution_contract)
+        reject_retired_event_contract(self.event_engine_version)
+        validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
+        validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
+        if self.account.liquidation_execution is not None:
+            from .core.liquidation_closeout import require_endpoint_closeout_support
+            require_endpoint_closeout_support(self.account.liquidation_execution,mode=self.mode,
+                backend=self.backend,chronology=self.execution_contract,native_backend=self.native_backend,
+                portfolio_execution=self.portfolio_execution,
+                report_level=self.report_level,audit_sink=self.audit_sink)
+        from .core.nautilus_liquidity import is_native_candle_profile
+        native_candle=is_native_candle_profile(self.execution_contract)
+        if self.backend=='nautilus' and self.execution_contract is not None and not native_candle:
+            raise TypeError('Nautilus execution_contract requires an explicit supported candle profile')
+        if native_candle and (self.backend!='nautilus' or self.mode not in ('orders','nautilus_dca_grid','nautilus_bracket_orders')):
+            raise ValueError('Nautilus candle V1/V2 requires explicit Nautilus orders/structured facade')
+        if self.portfolio_execution is not None:
+            from .core.portfolio_conditional import PortfolioConditionalV1
+            if (type(self.portfolio_execution) is not PortfolioConditionalV1 or self.mode!='portfolio'
+                    or self.backend!='native_event' or self.native_backend not in ('python','rust') or self.portfolio_mode!='longshort'):
+                raise ValueError('PortfolioConditionalV1 requires portfolio longshort/backend=native_event and explicit Python/Rust')
+            from .core.order_group_policy import require_chronological_owner
+            require_chronological_owner(self.portfolio_execution.chronology,self.native_backend,self.reactive_runtime)
+        if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
+            from .core.ohlcv_sequence_notice import warn_legacy_sequence
+            warn_legacy_sequence("dca_ladder_legacy_v1")
+        if self.mode.lower().strip() in {"native_event_dca_grid","nautilus_dca_grid"}:
+            if getattr(self.structured_order_spec,'cycle_policy','static_legacy')!='static_legacy':
+                if native_candle:
+                    if self.structured_order_spec.cycle_policy!='owned_actual_fill_v2':
+                        raise NotImplementedError('native owned candle DCA requires owned_actual_fill_v2')
+                else:
+                    from .core.order_group_policy import require_chronological_owner
+                    require_chronological_owner(self.execution_contract,self.native_backend,self.reactive_runtime)
+                    if self.mode.lower().strip()!='native_event_dca_grid':
+                        raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
+            from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
+            assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
+            if assumptions is not None and assumptions['can_reopen_after_exit']:
+                warnings.warn(assumptions['summary'],ConditionalProtectionWarning,stacklevel=3)
 
     @property
     def v2_fee_rate(self) -> float:
@@ -376,6 +434,7 @@ class PreparedIntrabarRunner:
     session_policy: Optional[SessionExecutionPolicy] = None
     session_tape: Optional[IntrabarSessionTape] = None
     rust_prepared_market: object = None
+    _bound_profile: object = field(default=None, repr=False)
 
     @property
     def market(self) -> PreparedMarketTape:
@@ -383,6 +442,20 @@ class PreparedIntrabarRunner:
 
     def run(self, intent: IntrabarIntentTape, *, report_level: Optional[str] = None) -> BacktestResultV2:
         config = self.endpoint.config
+        from .preparation.intrabar_profile import IntrabarPreparedProfileV2, bind_intrabar_profile_v2
+        bound = getattr(self, "_bound_profile", None)
+        if type(bound) is not IntrabarPreparedProfileV2:
+            raise ValueError("prepared intrabar runner requires fresh V2 financial preparation")
+        actual = bind_intrabar_profile_v2(config=config, market_signature=self.tape.signature,
+            bar_timestamp_semantics=self.tape.bar_timestamp_semantics, symbol=self.symbol,
+            contract=_execution_contract_from_config(config), execution_kwargs=self.endpoint._intrabar_execution_kwargs(self.symbol),
+            contract_size=_scalar_for_symbol(config.contract_size, self.symbol),
+            session_policy=_session_policy_from_config(config), session_tape=self.session_tape)
+        runner_policy = None if self.session_policy is None else self.session_policy.to_metadata()
+        if (actual.encoded != bound.encoded
+                or self.contract.to_metadata() != actual.to_metadata()["execution_contract"]
+                or runner_policy != actual.to_metadata()["session_policy"]):
+            raise ValueError("prepared intrabar financial configuration changed; prepare a fresh runner")
         level = report_level or config.report_level
         kwargs = {
             "tape": self.tape,
@@ -443,7 +516,7 @@ class PreparedIntrabarRunner:
             "symbol": self.symbol,
             "phase": "31F_prepared_intrabar_runner",
             "prepared_runner": True,
-            "profile_metadata": dict(self.profile_metadata),
+            "profile_metadata": bound.to_metadata(),
             "fills_report": kernel.fills_report,
             "positions_report": pd.DataFrame({f"Position_{self.symbol}": kernel.position}, index=idx),
         }
@@ -488,11 +561,19 @@ class PreparedNativeEventStrategyRunner:
     runs: int = 0
     scores: int = 0
 
+    def _execution_config(self) -> EndpointConfig:
+        config = self.endpoint.config
+        prepared_limit = self.profile_metadata.get("native_order_ambiguity_capture_limit")
+        if config.native_order_ambiguity_capture_limit != prepared_limit:
+            raise ValueError("prepared native-event ambiguity capture limit changed; prepare a new runner")
+        _validate_native_order_ambiguity_config(config)
+        return config
+
     def run(self, strategy, *, report_level: Optional[str] = None) -> BacktestResultV2:
         """Run the prepared strategy and return the public BacktestResultV2."""
         if strategy is None:
             raise ValueError("prepared native-event runner requires strategy=...")
-        config = self.endpoint.config
+        config = self._execution_config()
         level = report_level or config.report_level
         result = self.backend.run_strategy(
             datetime_index=self.idx,
@@ -552,11 +633,9 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared native-event window runner requires strategy=...")
-        start = int(start_bar)
-        end = int(end_bar)
-        if not 0 <= start < end <= len(self.idx):
-            raise ValueError("prepared native-event window must satisfy 0 <= start_bar < end_bar <= market bars")
-        config = self.endpoint.config
+        config = self._execution_config()
+        window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
+        start, end = window.start, window.end
         level = report_level or config.report_level
         result = self.backend.run_strategy(
             datetime_index=self.idx,
@@ -622,7 +701,8 @@ class PreparedNativeEventStrategyRunner:
         """
         if strategy is None:
             raise ValueError("prepared native-event score requires strategy=...")
-        config = self.endpoint.config
+        config = self._execution_config()
+        window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
         score = self.backend.run_strategy_score(
             datetime_index=self.idx,
             strategy=strategy,
@@ -651,8 +731,8 @@ class PreparedNativeEventStrategyRunner:
             _prepared_reactive_market_binding=self.reactive_market_binding,
             trading_days=trading_days,
             score_requirements=score_requirements,
-            _start_bar=int(start_bar),
-            _end_bar=None if end_bar is None else int(end_bar),
+            _start_bar=window.start,
+            _end_bar=window.end,
         )
         object.__setattr__(self, "scores", self.scores + 1)
         return replace(
@@ -681,12 +761,14 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared reactive candidate batch requires strategy=...")
+        config = self._execution_config()
+        if config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError("native order ambiguity capture does not support numeric candidate batches")
         if int(candidate_count) <= 0:
             raise ValueError("prepared reactive candidate batch requires candidate_count > 0")
         adapter = PreparedStrategyAdapter.prepare(strategy)
         if adapter.requirements.context_mode != "numeric":
             raise NotImplementedError("reactive candidate batches require numeric StrategyContextRequirements")
-        config = self.endpoint.config
         symbols = list(self.symbols)
         constraints = build_quantity_constraints(
             symbols,
@@ -740,10 +822,12 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared reactive scalar score requires strategy=...")
+        config = self._execution_config()
+        if config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError("native order ambiguity capture does not support numeric scalar sessions")
         adapter = PreparedStrategyAdapter.prepare(strategy)
         if adapter.requirements.context_mode != "numeric":
             raise NotImplementedError("prepared reactive scalar sessions require numeric StrategyContextRequirements")
-        config = self.endpoint.config
         symbols = list(self.symbols)
         constraints = build_quantity_constraints(
             symbols,
@@ -819,6 +903,9 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
+        reject_retired_event_contract(self.config.execution_contract)
+        reject_retired_event_contract(self.config.event_engine_version)
+        _validate_native_order_ambiguity_config(self.config)
         self.result: Optional[Union[BacktestResult, BacktestResultV2]] = None
         self.engine = None
 
@@ -864,6 +951,10 @@ class QuantBTEndpoint:
         qty_step: Optional[Union[float, Dict[str, float]]] = None,
         min_qty: Optional[Union[float, Dict[str, float]]] = None,
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
+        catalog=None,
+        effective_at=None,
+        known_at=None,
+        allow_counterfactual: bool = False,
     ) -> InstrumentRegistryV2:
         """Prepare one canonical V2 venue-rule registry for normalized symbols."""
         return prepare_instrument_registry_v2(
@@ -875,6 +966,10 @@ class QuantBTEndpoint:
             qty_step=qty_step,
             min_qty=min_qty,
             min_notional=min_notional,
+            catalog=catalog,
+            effective_at=effective_at,
+            known_at=known_at,
+            allow_counterfactual=allow_counterfactual,
         )
 
     @classmethod
@@ -884,9 +979,12 @@ class QuantBTEndpoint:
         market: PreparedMarketHandleV2,
         instruments: InstrumentRegistryV2,
         account_contract: str = "linear_gross_cross_v1",
-        timing_contract: str = "event_lifecycle_v3_next_open",
+        timing_contract: str = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         execution_model: Optional[Dict[str, object]] = None,
         metric_contract: str = "standard_daily_v2",
+        catalog=None,
+        boundary_handshake=None,
+        native_module=None,
     ) -> PreparedExecutionPlanV2:
         """Bind matching V2 market/instrument handles before execution."""
         return prepare_execution_plan_v2(
@@ -896,6 +994,9 @@ class QuantBTEndpoint:
             timing_contract=timing_contract,
             execution_model=execution_model,
             metric_contract=metric_contract,
+            catalog=catalog,
+            boundary_handshake=boundary_handshake,
+            native_module=native_module,
         )
 
     def prepare_service_context(
@@ -967,19 +1068,13 @@ class QuantBTEndpoint:
         if session_tape is not None and len(session_tape.session_id) != tape.n_bars:
             raise ValueError("session_tape length must match prepared market tape length")
         symbol = symbol_list[0]
-        profile = {
-            "mode": self.config.mode,
-            "backend": self.config.backend,
-            "account": asdict(self.config.account),
-            "execution": asdict(self.config.execution),
-            "fee_rate": self.config.v2_fee_rate,
-            "contract_size": _scalar_for_symbol(self.config.contract_size, symbol),
-            "intrabar": self._intrabar_execution_kwargs(symbol),
-            "data_signature": tape.signature,
-            "session_policy": None if session_policy is None else session_policy.to_metadata(),
-            "session_tape_signature": None if session_tape is None else session_tape.signature,
-        }
-        profile["prepared_signature"] = _prepared_profile_signature(tape.signature, profile)
+        from .preparation.intrabar_profile import bind_intrabar_profile_v2
+        bound = bind_intrabar_profile_v2(config=self.config, market_signature=tape.signature,
+            bar_timestamp_semantics=tape.bar_timestamp_semantics, symbol=symbol, contract=contract,
+            execution_kwargs=self._intrabar_execution_kwargs(symbol),
+            contract_size=_scalar_for_symbol(self.config.contract_size, symbol),
+            session_policy=session_policy, session_tape=session_tape)
+        profile = bound.to_metadata()
         rust_prepared_market = None
         if str(self.config.mode).lower().strip() == "intrabar_bracket_rust":
             from .preparation.native_execution import NativeExecutionPreparationCache
@@ -1001,6 +1096,7 @@ class QuantBTEndpoint:
             session_policy=session_policy,
             session_tape=session_tape,
             rust_prepared_market=rust_prepared_market,
+            _bound_profile=bound,
         )
 
     def prepare_native_event_strategy(
@@ -1022,6 +1118,7 @@ class QuantBTEndpoint:
         is replayed many times with different strategy parameters.
         """
         config = self.config
+        _validate_native_order_ambiguity_config(config)
         if str(config.backend).lower().strip() not in {"native_event", "auto"}:
             raise ValueError("prepare_native_event_strategy requires backend='native_event' or auto")
         symbol_list = list(symbols or config.symbols or (closes.keys() if closes is not None else []))
@@ -1080,6 +1177,7 @@ class QuantBTEndpoint:
                 native_backend=config.native_backend,
                 backend_policy=config.backend_policy,
                 native_static_abi=config.native_static_abi,
+                native_order_ambiguity_capture_limit=config.native_order_ambiguity_capture_limit,
                 execution_contract=(
                     config.execution_contract
                     if config.execution_contract is not None
@@ -1127,6 +1225,8 @@ class QuantBTEndpoint:
             "bars": int(len(idx)),
             "data_signature": market.signature,
         }
+        if config.native_order_ambiguity_capture_limit is not None:
+            profile["native_order_ambiguity_capture_limit"] = config.native_order_ambiguity_capture_limit
         return PreparedNativeEventStrategyRunner(
             endpoint=self,
             idx=idx,
@@ -1229,9 +1329,9 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(
@@ -1268,9 +1368,9 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(
@@ -1316,14 +1416,14 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         metadata.setdefault("rust_intrabar_explicit", True)
         if audit_detail_limit is not None:
             if int(audit_detail_limit) <= 0:
                 raise ValueError("audit_detail_limit must be > 0 when supplied")
             metadata["intrabar_audit_detail_limit"] = int(audit_detail_limit)
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(
@@ -1336,6 +1436,28 @@ class QuantBTEndpoint:
                 **kwargs,
             )
         )
+
+    @classmethod
+    def intrabar_bracket_chronological(
+        cls, *, path: str, backend: str = "rust", close_on_last_bar: bool = False,
+        report_level: str = "audit", **kwargs,
+    ) -> "QuantBTEndpoint":
+        """Use the corrected declared-path bracket on an existing owner.
+
+        ``path`` must be OHLC or OLHC: this is a modeled path, not observed
+        tick order. The contract includes post-entry-fee admission and ordered
+        maintenance/protection. No terminal flatten occurs unless requested.
+        ``backend`` selects rust, numba or reference explicitly. Multi-TP and
+        automatic net-outcome reporting retain each owner's capability limits.
+        """
+        from .planning.ohlcv_entrypoints import bracket_options
+
+        factories = {"rust": cls.intrabar_bracket_rust, "numba": cls.intrabar_bracket,
+                     "reference": cls.intrabar_bracket_reference}
+        if backend not in factories:
+            raise ValueError("chronological bracket backend must be rust, numba or reference")
+        return factories[backend](report_level=report_level,
+            **bracket_options(path, close_on_last_bar, kwargs))
 
     @classmethod
     def fill_replay(
@@ -1356,10 +1478,19 @@ class QuantBTEndpoint:
         fills were generated. `accounting_backend="numba_v1"` preserves the
         historical single-symbol comparator. `"rust_v2"` selects the typed
         linear gross-cross authority with explicit funding replay support.
+        ``"native_currency_v1"`` accepts only ``financial_request=`` with the
+        typed native-currency/carry contract, not a candle replay or matcher.
         """
         backend = str(accounting_backend).lower().strip()
+        if backend == "native_currency_v1":
+            if kwargs or funding_phase != "after_fills_at_close" or liquidation_fee_rate != 0.0 or invariant_checks is not None:
+                raise ValueError("native_currency_v1 account/fees/clocks belong to financial_request; bar/account factory overrides are unsupported")
+            if report_level not in {"score", "compact", "audit"}:
+                raise ValueError("native_currency_v1 supports score, compact or audit")
+            return cls(_config_from_kwargs(mode="fill_replay", backend="native_event", sizing="explicit_fills",
+                report_level=report_level, metadata={"fill_replay_accounting_backend":backend,"financial_contract":"native_currency_v1"}))
         if backend not in {"numba_v1", "rust_v2"}:
-            raise ValueError("accounting_backend must be numba_v1 or rust_v2")
+            raise ValueError("accounting_backend must be numba_v1, rust_v2 or native_currency_v1")
         phase = str(funding_phase).lower().strip()
         if phase not in {"before_fills_at_close", "after_fills_at_close"}:
             raise ValueError("funding_phase must be before_fills_at_close or after_fills_at_close")
@@ -1426,6 +1557,7 @@ class QuantBTEndpoint:
         input_mode: str = "strategy",
         profile: Union[str, NativeEventProfile] = NativeEventProfile.RESEARCH,
         backend: str = "auto",
+        accounting_backend: Optional[str] = None,
         **kwargs,
     ) -> "QuantBTEndpoint":
         """Create the stable public native-event facade.
@@ -1466,6 +1598,22 @@ class QuantBTEndpoint:
         >>> result = endpoint.simulate(data=data, order_commands=commands)
         """
 
+        if accounting_backend is not None:
+            if accounting_backend != "native_currency_v1" or str(backend).lower().strip() != "rust":
+                raise ValueError("native-currency order opt-in requires accounting_backend='native_currency_v1' and backend='rust'")
+            if kwargs:
+                raise ValueError("native-currency order economics/clocks belong to financial_request; factory account/bar overrides are unsupported")
+            selected_mode = str(input_mode).lower().strip()
+            if selected_mode not in {"strategy", "orders"}:
+                raise ValueError("input_mode must be 'strategy' or 'orders'")
+            selected_profile = _normalize_native_event_profile(profile)
+            level = {NativeEventProfile.RESEARCH: "compact", NativeEventProfile.OPTIMIZE: "score", NativeEventProfile.AUDIT: "audit"}[selected_profile]
+            return cls(_config_from_kwargs(mode="orders" if selected_mode == "orders" else "native_event_strategy",
+                backend="native_event", native_backend="rust", report_level=level,
+                metadata={"financial_contract": "native_currency_v1", "event_accounting_backend": "native_currency_v1",
+                    "financial_order_input_mode": selected_mode,
+                    "event_driven_facade": {"input_mode": selected_mode, "profile": selected_profile.value, "backend": "rust"}}))
+
         resolved = _resolve_event_driven_kwargs(
             input_mode=input_mode,
             profile=profile,
@@ -1477,6 +1625,27 @@ class QuantBTEndpoint:
         return cls.native_event_lifecycle(**resolved)
 
     @classmethod
+    def event_driven_chronological(
+        cls, *, chronology, input_mode: str = "strategy", profile="audit",
+        backend: str = "python", **kwargs,
+    ) -> "QuantBTEndpoint":
+        """Select chronological open or close ingress on the existing facade.
+
+        Supply ``ChronologicalOHLCV1(opening_ns=..., path="OHLC"|"OLHC")``;
+        data timestamps name closes. This uses the existing static/callback
+        account owner, with declared modeled quantity and last-price risk.
+        ``CloseIngressOHLCV1`` selects V5 close ingress after funding/standing
+        orders; new commands cannot consume earlier candle extrema. It currently
+        uses explicit Python or descriptor-qualified Rust on the same owner.
+        Python is the default; Rust is explicit and capability checked. No
+        observed book liquidity or exchange-native execution is inferred.
+        """
+        from .planning.ohlcv_entrypoints import event_options
+
+        return cls.event_driven(input_mode=input_mode, profile=profile, backend=backend,
+                                **event_options(chronology, kwargs))
+
+    @classmethod
     def native_event_lifecycle(cls, **kwargs) -> "QuantBTEndpoint":
         """
         Create an explicit native-event v2 lifecycle endpoint.
@@ -1486,6 +1655,7 @@ class QuantBTEndpoint:
         legacy `orders=[OrderIntent(...)]` is also accepted and converted to
         immediate PLACE commands.
         """
+        reject_retired_event_contract(kwargs.get("event_engine_version"))
         return cls(
             _config_from_kwargs(
                 mode="orders",
@@ -1504,6 +1674,7 @@ class QuantBTEndpoint:
         `initialize(context)`, `on_bar_close(context)`, and `finalize(context)`.
         Commands emitted by callbacks become effective from the next bar.
         """
+        reject_retired_event_contract(kwargs.get("event_engine_version"))
         return cls(
             _config_from_kwargs(
                 mode="native_event_strategy",
@@ -1549,6 +1720,24 @@ class QuantBTEndpoint:
         Required `backtest()` inputs:
         `chain`, `instruments`, and optional `packages`.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            overrides = {name: value for name, value in {
+                "option_config": option_config, "option_execution": option_execution,
+                "option_margin": option_margin, "fee_schedule": fee_schedule,
+                "initial_balances": initial_balances, "conversion_rates": conversion_rates,
+                "settlement_policy": settlement_policy, "external_margin_validator": external_margin_validator,
+                "max_spread_bps": max_spread_bps, "max_source_latency_ns": max_source_latency_ns,
+            }.items() if value is not None}
+            overrides.update({name: value for name, value, default in (
+                ("reporting_currency", reporting_currency, "USD"), ("settle_expired", settle_expired, False),
+                ("allow_future_then_cash_research", allow_future_then_cash_research, False),
+                ("require_venue_exact_margin", require_venue_exact_margin, False),
+                ("liquidate_on_maintenance_breach", liquidate_on_maintenance_breach, True),
+            ) if value != default})
+            return cls(_config_from_kwargs(**family_config_values(kwargs.get("financial_family"),
+                facade="options", backend=backend, default_backend="native_option", kwargs=kwargs,
+                legacy_overrides=overrides)))
         if backend.lower().strip() != "native_option":
             raise ValueError("options endpoint currently supports backend='native_option' only")
         metadata = dict(kwargs.pop("metadata", {}))
@@ -1690,15 +1879,28 @@ class QuantBTEndpoint:
           package-order validation.
         - `StatArbPairSpec`: native event, native vectorized, Nautilus
           package-order validation.
-        - `CalendarSpreadSpec`, `FundingArbitrageSpec`,
-          `SpotPerpCashCarrySpec`, and `IndexBasketArbSpec`: native event and
-          native vectorized package-style execution.
+        - `CalendarSpreadSpec`, `FundingArbitrageSpec`, and
+          `IndexBasketArbSpec`: native event and native vectorized linear
+          package-style execution, with zero borrow/yield.
+
+        Legacy package execution accepts linear legs only. A valid
+        `SpotPerpCashCarrySpec` requires spot and is schema-only on that path:
+        it raises `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`. Native-currency spot
+        execution requires a separate explicit `FamilyExecutionSpec` and
+        `accounting_backend="native_currency_v1"`; legacy specs are not
+        translated and never fall back to a linear spot proxy.
 
         `CrossExchangeArbSpec`, `TriangularArbSpec`, and `OptionsVolArbSpec`
         are schema-validated but intentionally not executable through the
         generic package route because they require specialized account,
         sequence, latency, or Greek-aware engines.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            if "financial_family" in kwargs:
+                raise ValueError("arbitrage native-currency intent uses spec=FamilyExecutionSpec, not a second financial_family")
+            return cls(_config_from_kwargs(**family_config_values(spec, facade="arbitrage",
+                arb_type=arb_type, backend=backend, default_backend="native_event", kwargs=kwargs)))
         metadata = dict(kwargs.pop("metadata", {}))
         metadata["arb_type"] = arb_type
         return cls(
@@ -1718,8 +1920,11 @@ class QuantBTEndpoint:
 
         Services can call this helper to decide which spec/backend pair is safe
         before constructing a run. A status of `supported` means the endpoint
-        can execute the spec. A status of `schema_only` means the dataclass and
-        validation exist, but execution should wait for a specialized engine.
+        can execute the spec within its declared account profile and limits.
+        A status of `schema_only` means the legacy dataclass is not executable
+        through generic packages; `requires` may name a different explicit
+        contract. Specialized and opt-in source-candidate rows do not imply
+        generic execution, installed qualification or venue calibration.
         """
         return {
             "BasisArbitrageSpec": {
@@ -1727,36 +1932,55 @@ class QuantBTEndpoint:
                 "backends": "native_event,native_vectorized,nautilus",
                 "route": "run_basis_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
+            },
+            "FamilyExecutionSpec": {
+                "status": "opt_in_local_source_candidate",
+                "backends": "rust; accounting_backend=native_currency_v1",
+                "route": "existing_native_financial_orders",
+                "sizing": "explicit native lots/currency counts; no legacy spec translation",
+                "limits": "declared modeled profiles only; late funding requires historical entitlement v1 capability; no installed/release certificate",
             },
             "StatArbPairSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized,nautilus",
                 "route": "run_stat_arb_pair_arbitrage",
                 "sizing": "target_gross_notional; optional dynamic hedge_ratios",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
             },
             "CalendarSpreadSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; expiry metadata is not native settlement",
             },
             "FundingArbitrageSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; explicit funding inputs required",
             },
             "SpotPerpCashCarrySpec": {
-                "status": "supported",
-                "backends": "native_event,native_vectorized",
-                "route": "run_package_arbitrage",
-                "sizing": "target_notional_to_base_qty or target_base_qty",
+                "status": "schema_only",
+                "backends": "none",
+                "route": "schema_only",
+                "sizing": "native lots/currency counts require a separate family request",
+                "requires": "FamilyExecutionSpec with accounting_backend='native_currency_v1'",
+                "limits": "ARBITRAGE_NATIVE_CURRENCY_REQUIRED for legacy spot/debt/yield; no implicit legacy-spec translation",
             },
             "IndexBasketArbSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_gross_notional",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; no spot inventory or receipt accounting",
             },
             "CrossExchangeArbSpec": {
                 "status": "schema_only",
@@ -1840,6 +2064,13 @@ class QuantBTEndpoint:
         narrower instrument/order scope than native engines.
         """
         return {
+            "owned_candle_vertices_v1": {
+                "status": "experimental_source_verified_artifacts_pending",
+                "endpoint": "QuantBTEndpoint.orders(backend='nautilus', execution_contract=NautilusCandleExecutionV1(...))",
+                "scope": "synchronous strategy-owned NETTING cycles on predeclared fully financed OHLC/OLHC quote vertices",
+                "order_types": "market, limit, stop_market, stop_limit; actual-fill TP/SL, cancel/replace/amend/cancel_all",
+                "notes": "native1.230.0 source controls; bounded settlement pulses, native fees/currency/lot lattice; no observed-tick, partial-capacity, async, general-margin or installed certificate",
+            },
             "signal_series": {
                 "status": "supported",
                 "endpoint": "QuantBTEndpoint.nautilus_validation(...)",
@@ -1921,6 +2152,12 @@ class QuantBTEndpoint:
         `positions_df.columns` are symbols and `data_dict[symbol]` is an OHLCV
         DataFrame. The endpoint wraps `PortfolioBacktestEngine`.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            overrides = {} if portfolio_mode == "longshort" else {"portfolio_mode": portfolio_mode}
+            return cls(_config_from_kwargs(**family_config_values(kwargs.get("financial_family"),
+                facade="portfolio", backend=backend, default_backend="native_portfolio", kwargs=kwargs,
+                legacy_overrides=overrides)))
         return cls(_config_from_kwargs(mode="portfolio", backend=backend, portfolio_mode=portfolio_mode, **kwargs))
 
     @classmethod
@@ -1957,6 +2194,7 @@ class QuantBTEndpoint:
         optuna_early_stopping: Optional[int] = None,
         random_seed: int = 42,
         execution_endpoint: Optional["QuantBTEndpoint"] = None,
+        financial_wfo_provider=None,
         **kwargs,
     ) -> "QuantBTEndpoint":
         """
@@ -2001,6 +2239,9 @@ class QuantBTEndpoint:
                 route_id="wfo-execution-window-v1", certified=True))
         elif execution_endpoint is not None:
             raise ValueError("execution_endpoint requires an explicit execution WFO target_mode")
+        if financial_wfo_provider is not None and (not execution_route or
+                execution_endpoint.config.metadata.get("financial_contract") != "native_currency_v1"):
+            raise ValueError("financial_wfo_provider requires an explicit native-currency execution endpoint")
         wf_config = kwargs.pop("walkforward_config", None)
         scoring_backend = str(
             optimization_config.get(
@@ -2243,7 +2484,8 @@ class QuantBTEndpoint:
         if execution_route:
             endpoint.config = replace(execution_endpoint.config, mode="walk_forward",
                 strategy_class=strategy_class, walkforward_config=wf_config,
-                walkforward_target_mode=target_mode, wfo_execution_config=execution_endpoint.config)
+                walkforward_target_mode=target_mode, wfo_execution_config=execution_endpoint.config,
+                wfo_financial_provider=financial_wfo_provider)
             from .wfo_execution import validate_execution_route
             validate_execution_route(endpoint.config, wf_config)
         if wf_config.meta_selection is not None:
@@ -2348,6 +2590,13 @@ class QuantBTEndpoint:
         calendar_contract: str = "legacy_v1",
         *,
         meta_history=None,
+        financial_request=None,
+        outcome_plan=None,
+        venue_binding=None,
+        information_view=None,
+        strategy_margin_plan=None,
+        feedback_policy=None,
+        market_inputs=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2379,8 +2628,147 @@ class QuantBTEndpoint:
             multi-symbol signed fills and scheduled funding rows.
         symbols:
             Optional symbol override for this run.
+        venue_binding:
+            Optional exact ``VenueAttachedBindingV1``, ``CashSpotVenueBindingV1``,
+            or ``ConditionalTriggerBindingV1`` for static native-currency orders.
+            The binding records the declared scope and source policy identity.
+        information_view:
+            Optional exact ``InformationViewV1`` on native-currency strategy
+            callbacks only. Each query is bound to received time; supplying a
+            view does not schedule a new observation or authenticate its source.
+        feedback_policy:
+            Optional ``SEQUENTIAL_FEEDBACK`` or ``SEALED_BATCH_FEEDBACK`` on
+            isolated native-currency strategy callbacks. Sequential delivers
+            each eligible order or account report. Sealed delivery publishes
+            the eligible same-clock view before consuming the next timestamp.
+        market_inputs:
+            Optional ``Bar1MCloseInputsV1`` on the native-currency strategy
+            audit route for the synthetic cash-spot close model. On the
+            native-currency static orders audit route, ``PointRiskMarketInputsV1``
+            supplies qualified synthetic mark and FX points for isolated linear risk.
         """
         mode = self.config.mode.lower().strip()
+        reject_retired_event_contract(self.config.execution_contract)
+        reject_retired_event_contract(self.config.event_engine_version)
+        _validate_native_order_ambiguity_config(self.config)
+        if strategy_margin_plan is not None:
+            if any(value is not None for value in (signal, signal_col, positions, orders, strategy,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape,
+                    funding_event_timestamps, funding_event_rates, fill_replay, funding_replay,
+                    underlying, hedge_policy, net_option_delta, settlement_events, conversion_rates,
+                    prepared_cache, prepared_market, prepared_instruments, meta_history, financial_request,
+                    outcome_plan, venue_binding, information_view, feedback_policy, market_inputs)) or calendar_contract != 'legacy_v1':
+                raise ValueError('strategy margin accepts only data, symbols, explicit order_commands and its typed plan')
+            if any(self.config.metadata.get(key) is not None for key in
+                   ('financial_contract', 'event_accounting_backend', 'fill_replay_accounting_backend')):
+                raise ValueError('strategy margin requires the linear bar account contract')
+            from .api.strategy_margin import run_comparison
+            self.result = None
+            self.engine = None
+            self.result = run_comparison(self, plan=strategy_margin_plan, data=data,
+                commands=order_commands, symbols=symbols)
+            return self.result
+        if self.config.native_order_ambiguity_capture_limit is not None:
+            if orders is not None and len(orders):
+                raise NotImplementedError("native order ambiguity capture requires OrderCommand inputs, not OrderIntent")
+            if any(value is not None for value in (signal, signal_col, positions, basket)):
+                raise NotImplementedError("native order ambiguity capture does not support signal or basket inputs")
+        financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
+        financial_orders = (mode != "walk_forward" and
+            self.config.metadata.get("event_accounting_backend") == "native_currency_v1")
+        if venue_binding is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None):
+            raise ValueError("venue_binding requires the static native-currency order route, not family/WFO/bar execution")
+        if information_view is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None
+                or self.config.metadata.get("financial_order_input_mode") != "strategy"):
+            raise ValueError("information_view requires isolated native-currency strategy callbacks, not static/family/WFO/bar execution")
+        if feedback_policy is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None
+                or self.config.metadata.get("financial_order_input_mode") != "strategy"):
+            raise ValueError("feedback_policy requires isolated native-currency strategy callbacks")
+        point_risk_inputs = False
+        if market_inputs is not None:
+            from .contracts.point_risk import PointRiskMarketInputsV1
+
+            point_risk_inputs = type(market_inputs) is PointRiskMarketInputsV1
+            required_input_mode = "orders" if point_risk_inputs else "strategy"
+            if (not financial_orders or self.config.metadata.get("financial_family_spec") is not None
+                    or self.config.metadata.get("financial_order_input_mode") != required_input_mode
+                    or self.config.report_level != "audit"):
+                raise ValueError(f"market_inputs requires isolated native-currency {required_input_mode} audit execution")
+        if financial_orders:
+            if outcome_plan is not None and self.config.metadata.get("financial_family_spec") is not None:
+                raise ValueError("outcome_plan requires a single explicit native request")
+            from .core.financial_action import prepare_financial_action, bind_financial_action
+            if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
+                    funding_event_rates, fill_replay, funding_replay, underlying, hedge_policy, net_option_delta,
+                    settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
+                raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
+            resolution = None
+            command_validator = None
+            if point_risk_inputs:
+                if venue_binding is not None:
+                    raise ValueError("point risk market_inputs supports a synthetic scope without venue_binding")
+                from .planning.point_risk import prepare_point_risk
+
+                resolution = prepare_point_risk(financial_request, market_inputs)
+                financial_request = resolution.request
+            elif market_inputs is not None:
+                if information_view is not None or venue_binding is not None:
+                    raise ValueError("market_inputs owns the parent information and execution data for the modeled route")
+                from .planning.bar1m import prepare_bar1m_close
+                resolution = prepare_bar1m_close(financial_request, market_inputs, feedback_policy=feedback_policy)
+                financial_request, information_view = resolution.request, resolution.information
+                command_validator = resolution.maintenance_command_validator()
+            action_before = prepare_financial_action(outcome_plan, financial_request)
+            from .backends.financial_order_adapter import run_native_financial_orders
+            self.result = None
+            family_spec = self.config.metadata.get("financial_family_spec")
+            if family_spec is not None:
+                from .backends.financial_family_runtime import run_native_family
+                self.result = run_native_family(family_spec, financial_request, strategy=strategy,
+                    facade=mode, input_mode=self.config.metadata["financial_order_input_mode"],
+                    report_level=self.config.report_level)
+            else:
+                self.result = run_native_financial_orders(financial_request, strategy=strategy,
+                    input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level,
+                    venue_binding=venue_binding,
+                    **({"command_validator": command_validator} if command_validator is not None else {}),
+                    **({"information_view": information_view} if information_view is not None else {}),
+                    **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
+            self.result = bind_financial_action(self.result, action_before)
+            if resolution is not None:
+                from types import MappingProxyType
+                self.result = replace(self.result, metadata=MappingProxyType({**self.result.metadata, **resolution.metadata()}))
+            return self.result
+        if financial_request is not None or financial_backend:
+            if mode != "fill_replay" or not financial_backend:
+                raise ValueError("financial_request requires fill_replay(accounting_backend='native_currency_v1')")
+            if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands, strategy,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
+                    funding_event_rates, fill_replay, funding_replay, underlying, hedge_policy, net_option_delta,
+                    settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
+                raise ValueError("financial_request is the sole native-currency execution input; mixed bar/strategy inputs are unsupported")
+            from .backends.financial_replay_adapter import run_native_financial_replay
+            from .core.financial_action import prepare_financial_action, bind_financial_action
+            action_before = prepare_financial_action(outcome_plan, financial_request)
+            self.result = None
+            self.result = run_native_financial_replay(financial_request, report_level=self.config.report_level)
+            self.result = bind_financial_action(self.result, action_before)
+            return self.result
+        if outcome_plan is not None:
+            raise ValueError("outcome_plan requires explicit native-currency financial execution")
+        from .core.ohlcv_input_contract import validate_bar_execution_inputs
+        validate_bar_execution_inputs(mode,dict(signal=signal,signal_col=signal_col,positions=positions,
+            orders=orders,order_commands=order_commands,strategy=strategy,intent=intent,
+            intent_cols=intent_cols,session_tape=session_tape,fill_replay=fill_replay,funding_replay=funding_replay,
+            funding_event_timestamps=funding_event_timestamps,funding_event_rates=funding_event_rates,
+            basket=basket,hedge_ratios=hedge_ratios))
         if meta_history is not None and mode != "walk_forward":
             raise ValueError("META_ROUTE_UNSUPPORTED: meta_history is a walk_forward runtime handle")
         if mode == "options":
@@ -2534,7 +2922,13 @@ class QuantBTEndpoint:
         """
         result = self.backtest(*args, **kwargs)
         if show_order_logs:
-            _print_order_logs(result, mode=order_log_mode, limit=order_log_limit)
+            from .core.strategy_margin_result import StrategyMarginResultV1
+            if isinstance(result, StrategyMarginResultV1):
+                for account in result.accounts:
+                    print(account.account_id)
+                    _print_order_logs(account.result, mode=order_log_mode, limit=order_log_limit)
+            else:
+                _print_order_logs(result, mode=order_log_mode, limit=order_log_limit)
         return result
 
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
@@ -2556,6 +2950,17 @@ class QuantBTEndpoint:
         RuntimeError
             If no backtest has been run yet.
         """
+        from .core.strategy_margin_result import StrategyMarginResultV1
+        if isinstance(self.result, StrategyMarginResultV1):
+            if reporting is not None or scope != 'auto':
+                raise ValueError('select an actual margin account for scoped/custom reporting')
+            return self.result.summary()
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            if self.config.mode == "walk_forward":
+                return self._require_result().full_report(trading_days=trading_days, scope=scope, reporting=reporting)
+            if reporting is not None or scope != "auto":
+                raise ValueError("native-currency financial replay has no qualified performance-return panel")
+            return self._require_result().summary()
         if reporting is not None:
             from .metrics.reporting.public import reporting_metadata
             return reporting_metadata(self._require_result(), reporting, scope=scope)
@@ -2570,6 +2975,17 @@ class QuantBTEndpoint:
         This intentionally mirrors the convenience style of legacy
         `BacktestEngine.analyze()` without forcing a plot.
         """
+        from .core.strategy_margin_result import StrategyMarginResultV1
+        if isinstance(self.result, StrategyMarginResultV1):
+            import json
+            report = self.full_report(scope=scope, reporting=reporting)
+            print(json.dumps(report, indent=2, default=str, allow_nan=False))
+            return report
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            import json
+            rpt = self.full_report(trading_days=trading_days, scope=scope, reporting=reporting)
+            print(json.dumps(rpt, indent=2, allow_nan=False))
+            return rpt
         if reporting is not None:
             from .metrics.reporting.public import format_reporting_report
             rpt = self.full_report(scope=scope, reporting=reporting)
@@ -2579,10 +2995,18 @@ class QuantBTEndpoint:
         print(format_metrics_report(rpt))
         return rpt
 
-    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None):
+    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None,
+                   view=None, preset=None, export=None):
         """
-        Plot cumulative return and drawdown for the latest result.
+        Plot the completed result; explicit view='canonical' returns a domain
+        Figure with optional preset/export, without re-running execution.
         """
+        if view is not None or preset is not None or export is not None:
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._require_result(),view=view,preset=preset,export=export,
+                reporting=reporting,scope=scope,theme=theme,figsize=figsize)
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            raise ValueError("native-currency replay has no qualified performance-return plot; use full_report() and native financial tables")
         if reporting is not None:
             from .metrics.reporting.public import plot_completed_report
             return plot_completed_report(self._require_result(), reporting, scope=scope, theme=theme, figsize=figsize)
@@ -2590,13 +3014,23 @@ class QuantBTEndpoint:
 
         return _quick_plot(self._require_result(), theme=theme, figsize=figsize, scope=scope)
 
-    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto"):
+    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto", *,
+                  view=None, preset=None, export=None, figsize=None):
         """
         Render the full QuantBT tearsheet for the latest result.
         """
+        if view is not None or preset is not None or export is not None:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data, not an unqualified benchmark Series")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._require_result(),view=view,preset=preset,export=export,
+                scope=scope,theme=theme,figsize=figsize or (14,9))
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            raise ValueError("native-currency replay has no qualified performance-return tearsheet")
         from .viz import tearsheet as _tearsheet
 
-        return _tearsheet(self._require_result(), theme=theme, benchmark=benchmark, scope=scope)
+        options = {} if figsize is None else {"figsize":figsize}
+        return _tearsheet(self._require_result(), theme=theme, benchmark=benchmark, scope=scope,**options)
 
     def export_orders(self, path: Union[str, Path]) -> None:
         """
@@ -2809,6 +3243,8 @@ class QuantBTEndpoint:
             symbols=[symbol],
             initial_capital=float(self.config.account.initial_capital),
             leverage=float(self.config.account.leverage),
+            liquidated=bool(oracle.liquidated),
+            liquidation_bar=int(oracle.liquidation_bar),
             fills=oracle.fills,
             fees=oracle.fees,
             funding=oracle.funding,
@@ -2816,6 +3252,10 @@ class QuantBTEndpoint:
             metadata=metadata,
         )
         self.engine = oracle
+        if self.config.report_level == "audit":
+            from .backends.bar_outcome_binding import attach_intrabar_result
+            attach_intrabar_result(result, engine=oracle, tape=tape, account=self.config.account,
+                backend="reference", multiplier=_scalar_for_symbol(self.config.contract_size, symbol))
         self._store_result(result)
         return self.result
 
@@ -2887,6 +3327,10 @@ class QuantBTEndpoint:
             metadata=metadata,
         )
         self.engine = kernel
+        if self.config.report_level == "audit":
+            from .backends.bar_outcome_binding import attach_intrabar_result
+            attach_intrabar_result(result, engine=kernel, tape=tape, account=self.config.account,
+                backend="numba", multiplier=_scalar_for_symbol(self.config.contract_size, symbol))
         self._store_result(result)
         return self.result
 
@@ -3198,6 +3642,14 @@ class QuantBTEndpoint:
     def _run_single(self, data, signal, signal_col, datetime_index, symbols):
         frame, idx, sig = _normalize_single_data(data=data, signal=signal, signal_col=signal_col, datetime_index=datetime_index)
         backend = _resolve_backend(self.config)
+        markers = _intrabar_marker_columns(frame)
+        if backend == "native_vectorized" and markers:
+            warnings.warn(
+                "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
+                f"{markers}; use an explicit intrabar/fill-replay/event contract for those semantics.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
         symbol_list = list(symbols or self.config.symbols or ["DEFAULT"])
         if (
             self.config.mode.lower().strip() == "pct_equity"
@@ -3249,6 +3701,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             target_runtime=self.config.target_runtime,
             account=self.config.account,
             execution=self.config.execution,
@@ -3276,14 +3729,7 @@ class QuantBTEndpoint:
             runtime_budget=self.config.runtime_budget,
             shadow_evidence_dir=self.config.shadow_evidence_dir,
         )
-        markers = _intrabar_marker_columns(frame)
         if backend == "native_vectorized" and markers:
-            warnings.warn(
-                "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
-                f"{markers}; use a future intrabar/fill-replay/event backend for those semantics.",
-                RuntimeWarning,
-                stacklevel=2,
-            )
             self.engine.result.metadata["intrabar_misuse_markers"] = markers
             self.engine.result.metadata["certification_status"] = "uncertified_intrabar_columns_on_close_target"
         self._store_result(self.engine.result)
@@ -3448,6 +3894,13 @@ class QuantBTEndpoint:
             )
         backend = _resolve_backend(self.config)
         event_version = str(self.config.event_engine_version).lower().strip()
+        from .core.nautilus_liquidity import is_native_candle_profile
+        if backend=='nautilus' and is_native_candle_profile(self.config.execution_contract):
+            values=list(symbols or self.config.symbols or ['asset'])
+            result=self._run_nautilus_package_orders(data=frame if isinstance(frame,dict) else {values[0]:frame},
+                orders=order_commands if order_commands is not None else orders,symbols=values,params={})
+            self._store_result(result)
+            return self.result
         if order_commands is not None:
             event_version = "v2"
         self.engine = BacktestEngineV2(
@@ -3457,6 +3910,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             orders=orders,
             order_commands=order_commands,
             event_engine_version=event_version,
@@ -3506,6 +3960,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             strategy=strategy,
             event_engine_version="v2",
             execution_contract=self.config.execution_contract,
@@ -3563,6 +4018,10 @@ class QuantBTEndpoint:
         }
         backend = _resolve_backend(self.config)
         if backend == "native_event":
+            from .core.ohlcv_sequence_notice import structured_dca_protection_assumptions
+            assumptions=structured_dca_protection_assumptions(spec)
+            if assumptions is not None:
+                params['conditional_protection_assumptions_v1']=assumptions
             commands = order_intents_to_lifecycle_commands(plan.orders)
             self.engine = BacktestEngineV2(
                 data=frame,
@@ -3571,6 +4030,7 @@ class QuantBTEndpoint:
                 native_backend=self.config.native_backend,
                 backend_policy=self.config.backend_policy,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
                 order_commands=commands,
                 event_engine_version="v2",
                 execution_contract=self.config.execution_contract,
@@ -3660,6 +4120,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             basket=spec,
             signal=sig,
             closes=close_map,
@@ -3698,6 +4159,8 @@ class QuantBTEndpoint:
                 "Arbitrage endpoint supports BasisArbitrageSpec, StatArbPairSpec, and package-style Phase G specs; "
                 f"got {type(spec).__name__}"
             )
+        from .backends.linear_arbitrage_validation import validate_linear_arbitrage_spec
+        validate_linear_arbitrage_spec(spec)
         backend = _resolve_backend(self.config)
         if backend not in ("native_event", "native_vectorized", "nautilus"):
             raise NotImplementedError("Phase F arbitrage endpoint supports backend='native_event', 'native_vectorized', or 'nautilus'")
@@ -3741,6 +4204,7 @@ class QuantBTEndpoint:
                     native_backend=self.config.native_backend,
                     backend_policy=self.config.backend_policy,
                     native_static_abi=self.config.native_static_abi,
+                    native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
                     runtime_budget=self.config.runtime_budget,
                     shadow_evidence_dir=self.config.shadow_evidence_dir,
                 )
@@ -3903,7 +4367,20 @@ class QuantBTEndpoint:
 
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if target_mode in EXECUTION_ROUTES:
-            result = execute_window(self.config.wfo_execution_config, data, stitched, symbols=symbols)
+            from .optimization.work_lineage import owner, task_scope
+            labels = ()
+            if owner() is not None:
+                labels = tuple(sorted(dict(schedule=wf_config.optimization_schedule,
+                    retention=self.config.wfo_execution_config.report_level,
+                    fold_account_policy=account_policy, target_mode=target_mode).items()))
+            with task_scope("deployment", labels=labels,
+                    generation_ids=getattr(engine, "_work_deployment_generation_ids", ())):
+                result = execute_window(self.config.wfo_execution_config, data, stitched, symbols=symbols)
+            if self.config.wfo_financial_provider is not None:
+                from .backends.financial_wfo_runtime import attach_financial_wfo_result
+                result = attach_financial_wfo_result(result, wf_result, scorer)
+                self.engine, self.result = engine, result
+                return result
         elif target_mode == "portfolio":
             if isinstance(stitched, pd.Series):
                 raise TypeError("portfolio walk_forward target_mode requires DataFrame or {symbol: Series} output")
@@ -3952,6 +4429,7 @@ class QuantBTEndpoint:
                 and str(self.config.target_runtime).lower().strip() == "rust"
                 and str(wf_config.metadata.get("native_prepared_wfo", "off")).lower().strip() == "require"
             )
+            from .optimization.wfo_work_lineage import scalar_deployment_scope
             if native_pct_equity_final:
                 frame, idx, normalized_signal = _normalize_single_data(
                     data=data,
@@ -3959,25 +4437,29 @@ class QuantBTEndpoint:
                     signal_col=None,
                     datetime_index=datetime_index,
                 )
-                result = self._run_pct_equity_transition_native(
-                    frame=frame,
-                    idx=idx,
-                    signal=normalized_signal,
-                    symbols=list(symbols or self.config.symbols or ["DEFAULT"]),
-                )
-                result.metadata["walk_forward_native_final_execution"] = {
-                    "requested": "rust_pct_equity_transition_v1",
-                    "resolved": "rust_pct_equity_transition_v1",
-                    "reason": "target_runtime='rust' and native_prepared_wfo='require'",
-                }
+                with scalar_deployment_scope(engine, schedule=wf_config.optimization_schedule,
+                        target_mode=target_mode, account_policy=account_policy):
+                    result = self._run_pct_equity_transition_native(
+                        frame=frame,
+                        idx=idx,
+                        signal=normalized_signal,
+                        symbols=list(symbols or self.config.symbols or ["DEFAULT"]),
+                    )
+                    result.metadata["walk_forward_native_final_execution"] = {
+                        "requested": "rust_pct_equity_transition_v1",
+                        "resolved": "rust_pct_equity_transition_v1",
+                        "reason": "target_runtime='rust' and native_prepared_wfo='require'",
+                    }
             else:
-                result = self._run_single(
-                    data=data,
-                    signal=stitched,
-                    signal_col=None,
-                    datetime_index=datetime_index,
-                    symbols=symbols,
-                )
+                with scalar_deployment_scope(engine, schedule=wf_config.optimization_schedule,
+                        target_mode=target_mode, account_policy=account_policy):
+                    result = self._run_single(
+                        data=data,
+                        signal=stitched,
+                        signal_col=None,
+                        datetime_index=datetime_index,
+                        symbols=symbols,
+                    )
 
         wf_result.backtest_result = result
         research_audit = wf_result.metadata.get("research_audit")
@@ -4188,6 +4670,30 @@ class QuantBTEndpoint:
         return result
 
     def _run_portfolio(self, data, positions, closes, highs, lows, datetime_index, symbols):
+        if self.config.portfolio_execution is not None:
+            if any(v is not None for v in (closes,highs,lows)):
+                raise ValueError('conditional portfolio requires complete per-symbol OHLCV data')
+            from .api.portfolio_conditional import run_conditional_portfolio
+            return run_conditional_portfolio(self,data,positions,datetime_index,symbols)
+        from .core.ohlcv_sequence_notice import UnorderedOHLCVWarning
+        if isinstance(data,dict):
+            markers={str(symbol):_intrabar_marker_columns(frame) for symbol,frame in data.items()
+                     if isinstance(frame,pd.DataFrame) and _intrabar_marker_columns(frame)}
+            if markers:
+                warnings.warn("Portfolio targets execute at close and do not execute conditional columns "
+                    f"{markers}; use explicit event orders or intrabar intents for TP/SL/limit behavior.",
+                    UnorderedOHLCVWarning,stacklevel=3)
+        if closes is not None:
+            missing_ranges=highs is None or lows is None or any(
+                symbol not in highs or symbol not in lows for symbol in (symbols or closes))
+        elif isinstance(data,dict):
+            missing_ranges=any(isinstance(frame,pd.DataFrame) and not {'high','low'}.issubset(
+                {str(col).lower() for col in frame.columns}) for frame in data.values())
+        else:
+            missing_ranges=data is None
+        if missing_ranges:
+            warnings.warn("Portfolio intrabar risk needs explicit highs/lows; close fallback does not certify "
+                "intrabar liquidation. Supply both ranges for every symbol.",UnorderedOHLCVWarning,stacklevel=3)
         if (self.config.mode == "walk_forward" and self.config.walkforward_config.meta_selection is not None
                 and self.config.walkforward_target_mode == "portfolio"):
             from .optimization.meta_selection.domains.portfolio_contract import validate_portfolio_payload
@@ -4304,6 +4810,23 @@ class QuantBTEndpoint:
 
     def _run_nautilus_package_orders(self, data, orders, symbols, params):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .core.nautilus_liquidity import is_native_candle_profile
+        if is_native_candle_profile(self.config.execution_contract):
+            from .core.portfolio_validation import validate_gross_cross_account
+            validate_gross_cross_account(self.config.account)
+            if self.config.nautilus_depth_config is not None or self.config.use_funding:
+                raise NotImplementedError('native vertex profile requires use_funding=False and no legacy depth preflight')
+            if self.config.execution.slippage_rate!=0. or self.config.fee_rate is not None:
+                raise ValueError('native vertex profile requires zero external slippage and owns native instrument fees')
+            base=self.config.nautilus_config or NautilusBackendConfig()
+            level=str(self.config.report_level).lower()
+            level={'full':'audit','research':'standard','optimizer':'score','scoring':'score'}.get(level,level)
+            if level not in ('audit','standard','score'):raise ValueError('native vertex retention profile unsupported')
+            config=replace(base,execution_profile=self.config.execution_contract,
+                starting_balance=self.config.account.initial_capital,leverage=self.config.account.leverage,
+                trade_notional=0.,sizing_mode='notional',metadata={**base.metadata,'report_level':level})
+            self.engine=NautilusBacktestEngine(config)
+            return self.engine.run_order_packages(data=data,orders=orders,symbols=symbols,params=params)
 
         run_params = dict(params or {})
         run_orders = _annotate_orders_for_depth(orders, run_params)
@@ -4433,6 +4956,13 @@ def _normalize_result_contract(result) -> None:
 
 def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
     metadata = result.metadata
+    from .core.ohlcv_sequence_notice import assumptions_from_result
+    assumptions=assumptions_from_result(result)
+    if assumptions is not None:
+        metadata["ohlcv_execution_assumptions_v1"]=assumptions
+    if (metadata.get("execution_contract_id") in ("event_lifecycle_v4_chronological","event_lifecycle_v5_close_chronological")
+        and "event_driven_facade" in config.metadata):
+        metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)
     _sync_applied_nautilus_config(payload, metadata)
     metadata["run_config"] = payload
@@ -4452,6 +4982,16 @@ def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
     """Keep report run_config aligned with the adapter config that actually ran."""
     if payload.get("backend") != "nautilus":
         return
+    native=metadata.get('nautilus_candle_execution_v1')
+    if native is not None:
+        payload['requested_generic_fees']=payload['fees']
+        payload['fees']=dict(round_trip_fee=None,one_way_fee_rate=None,canonical_one_way_fee_rate=None,
+            explicit_fee_rate=None,legacy_fee_converted=False,applied_fee_source='native_instrument_maker_taker',
+            native_instruments=native['native_fees'])
+        payload['requested_generic_account']=dict(payload['account'])
+        payload['account'].update(maintenance_ratio=None,margin_model='native_instrument_margin')
+        payload['execution']['legacy_slippage_rate']=0.
+        payload['native_candle_execution']=native['profile']
     nautilus = dict(payload.get("nautilus") or {})
     if not nautilus:
         return
@@ -4524,6 +5064,8 @@ def _endpoint_run_config_payload(config: EndpointConfig) -> Dict:
         payload["nautilus"] = _jsonable(
             asdict(config.nautilus_config) if is_dataclass(config.nautilus_config) else vars(config.nautilus_config)
         )
+    if config.native_order_ambiguity_capture_limit is not None:
+        payload["native_order_ambiguity_capture_limit"] = config.native_order_ambiguity_capture_limit
     return payload
 
 
@@ -4563,7 +5105,25 @@ def _fills_to_frame(fills) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def format_metrics_report(report: Dict) -> str:
+def format_metrics_report(report: Dict, *, display_version: str = "closed_outcomes_v1") -> str:
+    """Render completed metrics with an explicit, versioned display policy."""
+    if display_version == "legacy_v1":
+        return _format_metrics_report_legacy_v1(report)
+    if display_version != "closed_outcomes_v1":
+        raise ValueError(f"unknown metrics display_version: {display_version!r}")
+    from .metrics.reporting.closed_display import format_closed_outcomes_section, legacy_population_labels_for_display
+
+    legacy = _format_metrics_report_legacy_v1(legacy_population_labels_for_display(report))
+    section = format_closed_outcomes_section(report.get("closed_outcomes_v1"))
+    assumptions = report.get("ohlcv_execution_assumptions_v1")
+    notice = "" if not assumptions else "\nExecution model: " + assumptions["summary"] + "\n"
+    protection=report.get('conditional_protection_assumptions_v1')
+    if protection:
+        notice += "\nConditional protection: " + protection['summary'] + "\n"
+    return legacy + notice + "\n" + section + "\n"
+
+
+def _format_metrics_report_legacy_v1(report: Dict) -> str:
     """
     Format a metrics dictionary as a legacy-style text report.
 
@@ -4726,6 +5286,32 @@ def _pop_dataclass_kwargs(kwargs: Dict, dataclass_type) -> Dict:
     return out
 
 
+def _validate_native_order_ambiguity_config(config: EndpointConfig) -> None:
+    limit = config.native_order_ambiguity_capture_limit
+    if limit is None:
+        return
+    from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+    validate_native_order_ambiguity_limit(limit)
+    if (config.metadata.get("event_accounting_backend") == "native_currency_v1"
+            or config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
+            or config.wfo_financial_provider is not None):
+        raise NotImplementedError("native order ambiguity capture does not support native-currency accounting")
+    mode = str(config.mode).lower().strip()
+    if mode == "walk_forward":
+        execution = config.wfo_execution_config
+        if execution is None or execution.native_order_ambiguity_capture_limit != limit:
+            raise NotImplementedError("native order ambiguity capture requires a matching event WFO execution config")
+        _validate_native_order_ambiguity_config(execution)
+        return
+    if mode not in {"orders", "native_event_strategy"} or _resolve_backend(config) != "native_event":
+        raise NotImplementedError("native order ambiguity capture requires a native-event command or callback route")
+    if str(config.native_backend or "auto").lower().strip() not in {"auto", "rust"}:
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
+    if str(config.reactive_runtime).lower().strip() != "legacy_python_loop":
+        raise NotImplementedError("native order ambiguity capture does not support numeric co-runtime or IR")
+
+
 def _resolve_backend(config: EndpointConfig) -> str:
     backend = config.backend.lower().strip()
     if backend != "auto":
@@ -4779,6 +5365,10 @@ def _make_walkforward_endpoint_scorer(
     market_datetime_index=None,
     meta_metric_support=False,
 ):
+    if config.wfo_financial_provider is not None:
+        from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
+        return FinancialWfoEndpointScorerV1(config=config, wf_config=wf_config,
+            symbols=symbols, meta_metric_support=meta_metric_support, market_data=market_data)
     return _WalkForwardEndpointScorer(
         config=config,
         target_mode=target_mode,
@@ -5180,19 +5770,21 @@ class _WalkForwardEndpointScorer:
             metrics = self._native_prepared_wfo.score_batch(entries)
             if metrics is not None:
                 return metrics
-        return [
-            self(
-                data=task["data"],
-                output=task["output"],
-                index=task["index"],
-                fold=task["fold"],
-                params=task["params"],
-                context=str(task["context"]),
-                trading_days=int(task["trading_days"]),
-                _quantbt_prepared_window=task.get("_quantbt_prepared_window"),
-            )
-            for task in entries
-        ]
+        from .optimization.work_lineage import physical_task
+        metrics = []
+        for ordinal, task in enumerate(entries):
+            with physical_task(ordinal, allow_unplanned=True):
+                metrics.append(self(
+                    data=task["data"],
+                    output=task["output"],
+                    index=task["index"],
+                    fold=task["fold"],
+                    params=task["params"],
+                    context=str(task["context"]),
+                    trading_days=int(task["trading_days"]),
+                    _quantbt_prepared_window=task.get("_quantbt_prepared_window"),
+                ))
+        return metrics
 
     def __call__(
         self,
@@ -5754,7 +6346,10 @@ def _intrabar_intent_from_endpoint_input(
     signal_col: Optional[str],
     intent_cols: Dict[str, str],
     level_mode: IntrabarLevelMode,
+    multi_tp=None,
 ) -> IntrabarIntentTape:
+    from .core.ohlcv_input_contract import validate_intrabar_intent_columns
+    validate_intrabar_intent_columns(intent_cols)
     signed_signal = None
     if signal is not None:
         signed_signal = _strict_series_values(signal, index, name="signal")
@@ -5789,6 +6384,7 @@ def _intrabar_intent_from_endpoint_input(
         exit_long=_optional_intent_col(frame, index, intent_cols, "exit_long", dtype=bool),
         exit_short=_optional_intent_col(frame, index, intent_cols, "exit_short", dtype=bool),
         level_mode=level_mode,
+        multi_tp=multi_tp,
     )
 
 
@@ -5877,6 +6473,7 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
 
 def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     markers = {
+        "limit", "limit_price", "trigger_price", "stop_value", "take_profit_value",
         "exit_price",
         "exit_type",
         "stop_loss",

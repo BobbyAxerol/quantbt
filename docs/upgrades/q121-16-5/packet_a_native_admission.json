@@ -1,0 +1,259 @@
+{
+  "schema": "quantbt.packet_a.native_admission.v1",
+  "terminal_metadata_check": {
+    "checked_at_utc": "2026-11-13T21:01:34Z",
+    "elapsed_seconds": 0.19230393506586552,
+    "execution_authority": false,
+    "free_bytes": 10782781440,
+    "free_inodes": 6193614,
+    "future_paths_absent": true,
+    "named_source_functions_checked": 17,
+    "protected_references_checked": 10,
+    "rust_input_files_checked": 312,
+    "source_evidence_pins_checked": 1083,
+    "source_roster_counts": "NOT_EXECUTED",
+    "status": "PASS_METADATA_ONLY_ADMISSION_CHECK"
+  },
+  "status": "PREPARATION_COMPLETE_EXECUTION_NOT_AUTHORIZED",
+  "phase_id": "Q121-16.5",
+  "source_commit": "8ccf2d5c4df3aa09d5f80b304df3246167b9be78",
+  "prepared_inventory_at_utc": "2026-11-13T20:51:11Z",
+  "prepared_inventory_at_vietnam": "2026-11-14T03:51:11+07:00",
+  "authority": {
+    "preparation_owner_approved": true,
+    "source_harness_implementation_authorized": false,
+    "rust_tests_authorized": false,
+    "native_build_authorized": false,
+    "native_import_authorized": false,
+    "financial_calls_authorized": false,
+    "previous_deadline_renewed": false,
+    "night_goal_renewed": false,
+    "ci_push_release_authorized": false
+  },
+  "source": {
+    "prior_pins_verified": 1083,
+    "prior_pure_passed": 302,
+    "prior_pure_new": 220,
+    "prior_pure_reused": 82,
+    "original_failed_attempts_retained": 1,
+    "prior_architecture": "PASS",
+    "rust_input_file_count": 312,
+    "rust_input_map_sha256": "efb843b7d78889d966a695afec12d69697bb0d20c6a06ad2fa051da3ea0de864",
+    "rust_input_map_encoding": "UTF-8 json.dumps(path_to_sha256,sort_keys=True,separators=(',',':'))",
+    "historical_runtime_pin_invalidations": 29,
+    "owner_hunk_preserved": "upgrade/implement.md unrelated Documentation link/anchor marker"
+  },
+  "protected": {
+    "rust/Cargo.lock": "78021634003f2cd183545775238aa880ca0db643597a5c17de2d02052fb0f5d9",
+    "rust-toolchain.toml": "7458b2d74495e6fb1c1edeea4d5a793705476431dadb60627187111f91441e13",
+    "rust/native_event/Cargo.toml": "8f2753558c02c1c95cb338fd1ccabadc3260a39d2266ea174e793c8e00eb4e75",
+    "rust/native_event/pyproject.toml": "0580820b8607ecda0bd11bbe2750c055c239ff7d8ba942bb6916a66fe779e03c",
+    ".maturin/q121-16-5/attempt-001/packet-a-source-01/entry.json": "45ece14e52a0a2f9c8592e33411e6cbbc1fcb3dd34d35a1bcd6cb01ece1a3e9f",
+    ".maturin/q121-16-5/attempt-001/packet-a-source-02/entry.json": "6ddafb1a05126d0a5c63c5915623d82dd069ce50336b886caea10b7f1b4b006c",
+    ".maturin/q121-16-5/attempt-001/packet-a-source-02/commands/pure/receipt.json": "47cac49b190c0fa2d89e8ad39e3ce34d49755f983e1767176568b613f7820bdb",
+    ".maturin/q121-16-5/attempt-001/packet-a-source-02/commands/architecture/receipt.json": "95b61e5a70f21b6eb16a40dc1a981c4310d54e8798f4b83fa49bea1250e1714d",
+    ".maturin/q121-16-5/attempt-001/packet-a-source-02/cleanup.json": "131311ba6d249bf2523f7c73da7d12ea3d5ec86d2a6b35a9f4f0172538ab9da0",
+    "docs/upgrades/q121-16-5/PACKET_A_RESPONSE_CONTRACT.md": "9346192b0905aec2e3eba63b7f81b696c201cc775308428f24ae6965bba38080"
+  },
+  "environment_inventory": {
+    "python": "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+    "python_resolved": "/usr/bin/python3.12",
+    "python_version": "3.12.13",
+    "maturin_version": "1.15.0",
+    "pytest_version": "9.1.1",
+    "toolchain_channel": "stable",
+    "actual_rust_versions": "NOT_INVOKED_DURING_PREPARATION",
+    "cargo_launcher": "/root/.cargo/bin/cargo",
+    "rustc_launcher": "/root/.cargo/bin/rustc",
+    "launchers_resolve_to": "/root/.cargo/bin/rustup",
+    "locked_registry_packages": 55,
+    "missing_archive_or_extracted_cache": [],
+    "shared_python_library": "/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0",
+    "shared_python_library_exists": true,
+    "toolchain_resolver_or_link_execution": "NOT_RUN"
+  },
+  "resource_inventory": {
+    "free_bytes": 10782318592,
+    "free_inodes": 6193671,
+    "ram_available_bytes": 5379121152,
+    "phase_nonraw_allocated_bytes": 70967296,
+    "phase_nonraw_unique_file_inodes": 2391,
+    "raw_archive_allocated_bytes": 192135168,
+    "raw_archive_unique_file_inodes": 9,
+    "raw_nonraw_shared_inodes": 0,
+    "phase_scratch_allocated_bytes": 0,
+    "raw_payloads_opened_or_decoded": false,
+    "packet_a_source_01_retained_bytes": 1282048,
+    "packet_a_source_02_retained_bytes": 3108864
+  },
+  "source_test_inventory": {
+    "kind": "NAMED_SOURCE_FUNCTIONS_NOT_COLLECTED_OR_EXECUTED",
+    "added_engine_functions": 12,
+    "added_ffi_functions": 5,
+    "added_functions": 17,
+    "total_functions_in_reviewed_files": 42,
+    "preexisting_algorithm_functions": 25,
+    "collected_this_round": 0,
+    "executed_this_round": 0,
+    "engine": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/business_tests.rs": [
+        "deferred_place_rejection_keeps_tp4_and_free6_without_an_invented_fill",
+        "rejected_cancel_preserves_tp2_and_delayed_corrective_cancel_holds_stop3",
+        "local_price_rejection_cannot_be_relabelled_as_a_later_venue_rejection",
+        "suffix_response_changes_do_not_change_captured_prefix_frontiers",
+        "disabled_plan_retains_native_cancel_latency_and_omitted_frontier_outputs"
+      ],
+      "rust/crates/quantbt-engine/src/orders/execution_v1/business.rs": [
+        "modeled_response_identity_and_clocks_fail_closed"
+      ],
+      "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs": [
+        "stop_expiry_requires_strict_submit_and_inclusive_parent_deadline",
+        "explicit_stop_expiry_is_bounded_by_entry_gtd_without_changing_defaults",
+        "default_protection_gtd_is_parent_deadline_for_every_entry_tif",
+        "expired_stop_report_preserves_working_tp_and_unfilled_protection_obligation",
+        "expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded",
+        "pre_expiry_stop_rejection_still_retries_with_the_same_child_expiry"
+      ]
+    },
+    "ffi": {
+      "rust/native_event/src/order_request/business.rs": [
+        "all_declared_outcomes_lower_without_financial_quantities",
+        "unknown_fidelity_schema_and_boolean_counts_are_rejected_cold"
+      ],
+      "rust/native_event/src/order_request/algorithms.rs": [
+        "missing_and_none_expiry_keep_legacy_parent_gtd",
+        "expiry_parser_preserves_exact_signed_i64_without_clock_conversion",
+        "expiry_parser_rejects_bool_float_string_coercion_and_overflow"
+      ]
+    }
+  },
+  "proposed_next_execution": {
+    "status": "WAITING_SEPARATE_OWNER_APPROVAL",
+    "wall_seconds": 2700,
+    "cumulative_command_seconds": 1800,
+    "per_command_seconds": 900,
+    "exit_reserve_seconds": 60,
+    "workers": 1,
+    "build_jobs": 1,
+    "test_threads": 1,
+    "numeric_threads": 1,
+    "owned_rss_bytes": 2147483648,
+    "minimum_ram_available_bytes": 536870912,
+    "scratch_aggregate_bytes": 4294967296,
+    "new_retained_bytes": 16777216,
+    "whole_phase_nonraw_bytes": 100663296,
+    "disk_reserve_bytes": 5368709120,
+    "disk_entry_required_bytes": 9680453632,
+    "minimum_free_inodes": 10000,
+    "new_wheels": 1,
+    "wheel_bytes": 4194304,
+    "expanded_wheel_bytes": 67108864,
+    "python_financial_execute_or_session_calls": 0,
+    "optimizer_proposals": 0,
+    "automatic_retries": 0,
+    "production_source_repairs": 0
+  },
+  "proposed_paths": {
+    "retained_lane": ".maturin/q121-16-5/attempt-001/packet-a-native-qualification-01",
+    "wheel_directory": ".maturin/q121-16-5/attempt-001/native-wheel-packet-a-v1",
+    "disposable_scratch": [
+      ".maturin/q121-16-5/attempt-001/scratch/packet-a-native-cargo",
+      ".maturin/q121-16-5/attempt-001/scratch/packet-a-native-ffi-tests",
+      ".maturin/q121-16-5/attempt-001/scratch/packet-a-native-import",
+      ".maturin/q121-16-5/attempt-001/scratch/packet-a-native-pytest"
+    ],
+    "existing_at_preparation": false,
+    "ignored": true
+  },
+  "ffi_test_link_recipe": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "only_for": "quantbt-native Rust library test binary",
+    "rustflags": "-C link-arg=/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0",
+    "cargo_encoded_rustflags": "MUST_BE_UNSET",
+    "separate_target": true,
+    "release_build_rustflags": "EMPTY_ORDINARY_FLAGS",
+    "failure_policy": "RETAIN_AND_STOP_NO_FLAG_EXPERIMENT_OR_RETRY"
+  },
+  "compiled_surface": {
+    "expected_descriptor_version_fields": 7,
+    "expected_capabilities": 19,
+    "new_capabilities": [
+      "order_business_responses_v1",
+      "order_report_frontiers_v1",
+      "order_protective_expiry_v1"
+    ],
+    "frontier_getters": [
+      "schema_version",
+      "event_id",
+      "report_id",
+      "at",
+      "microstep",
+      "phase",
+      "actor",
+      "clocks",
+      "dispatch_clocks",
+      "committed_operation_id",
+      "balances",
+      "known_balances",
+      "positions",
+      "known_positions",
+      "orders",
+      "policies",
+      "children",
+      "order_requests",
+      "order_terminals"
+    ],
+    "parent_getters": [
+      "business_responses",
+      "report_frontiers"
+    ],
+    "nonempty_getter_ownership": "DEFERRED_SEPARATELY_ADMITTED_PUBLIC_PACKETS",
+    "public_frontier_factory": "NONE_DO_NOT_ADD_PRODUCTION_FACTORY_FOR_TEST"
+  },
+  "preparation_attempts": [
+    {
+      "id": "cache-metadata-01",
+      "status": "FAILED_METADATA_ONLY",
+      "exception": "TypeError: unsupported operand type(s) for /: str and str",
+      "tool_wall_seconds": 0.050893586,
+      "financial_calls": 0,
+      "source_or_input_modified": false
+    },
+    {
+      "id": "cache-metadata-02",
+      "status": "PASS_READ_ONLY_METADATA",
+      "tool_wall_seconds": 0.294944232,
+      "measured_inventory_seconds": 0.17371090198867023,
+      "financial_calls": 0
+    }
+  ],
+  "reviewer": {
+    "id": "01a1d6ac-5b1a-70d0-9cdb-6874763cce9e",
+    "scope": "READ_ONLY_NAMED_SOURCE_TEST_AND_BOUNDARY_INVENTORY",
+    "status": "CLOSED",
+    "collected_or_executed_tests": 0
+  },
+  "execution_this_preparation": {
+    "production_source_modified": false,
+    "rust_invocations": 0,
+    "native_builds": 0,
+    "native_imports": 0,
+    "pytest_suite_runs": 0,
+    "financial_calls": 0,
+    "optimizer_proposals": 0,
+    "wheel_extractions": 0,
+    "raw_or_checkpoint_decodes": 0,
+    "network_calls": 0,
+    "environments_created": 0,
+    "scratch_created": 0,
+    "deleted_paths": []
+  },
+  "remaining_after_proposed_package": [
+    "exact G01/P04 G02/P05 G03/P06 public accounts",
+    "public suffix/default/retention and nonempty getter ownership",
+    "artifact-bound full-output admission and cold oracles",
+    "Packet B through D and other retained acceptance targets",
+    "strict observed/calibration claims remain BLOCKED",
+    "final artifact/package platform qualification and separately approved remote release gates"
+  ]
+}

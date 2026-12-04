@@ -1,0 +1,13 @@
+{
+  "schema": "quantbt.q12107.chart_fields.v1",
+  "status": "DATA_CONTRACT_NOT_RENDERED_UI_CERTIFICATE",
+  "panels": [
+    {"id": "account_risk", "group_by": ["account", "risk_currency", "as_of"], "series": ["nav", "eligible_collateral", "initial_margin", "maintenance_margin"], "do_not_label": "buying power or realized return"},
+    {"id": "currency_liquidity", "group_by": ["account", "currency", "horizon"], "series": ["available_count", "reserved_count", "locked_count", "due_outflow_count", "shortfall_count"], "unit": "native counts, currency quantum in financial request"},
+    {"id": "risk_views", "series": ["actual", "projected", "adverse"], "annotations": ["infeasible completion", "stale/missing inputs", "remaining commitments"], "rule": "never draw adverse envelope as realized equity or pending hedge as actual exposure"},
+    {"id": "stress", "series": ["scenario nav_loss", "scenario collateral_loss", "scenario loss"], "fidelity": "supplied model, not observed historical path"},
+    {"id": "risk_actions", "series": ["planner disposition", "preview deficit changes", "actual fee cost"], "rule": "planned actions are not fills"}
+  ],
+  "display_conversion": "optional labelled display only; preserve native risk decision units",
+  "layout": "shared Q121 VIS contract, no merged actual/projected legend"
+}

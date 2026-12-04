@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12107.review_reconciliation.v1",
+  "status": "REPRODUCED_AND_FIXED_FINAL_SOURCE_PASS",
+  "findings": [
+    {"id": "R07-01", "red": "independent-review-red", "fix": "Require a principal economic operation; fees/releases are auxiliary", "green": "test_fee_only_rebate_is_not_an_executable_hedge_action", "actual": "RejectedOperation, no ranked action, actual cash unchanged"},
+    {"id": "R07-02", "red": "independent-review-red", "fix": "Shared financial reservation finalization validates physical owner even for zero cash PnL/fee", "green": ["test_auxiliary_reservation_of_other_account_cannot_fund_completion", "test_financial_authority_rejects_foreign_reservation_even_for_zero_cash_fill"], "actual": "InvalidReservation; atomic rejection preserves positions, foreign reserved funds and committed-prefix count"}
+  ],
+  "proof": ".maturin/q121-07/attempt-001/native-final-v3.xml",
+  "native_wheel_sha256": "40bd00866f8f30358fea6692689fba0b0afeb33a2bb242481d14e6625a9c38b0",
+  "old_receipts_unchanged": true,
+  "remaining_review_findings": []
+}

@@ -1,0 +1,19 @@
+{
+  "child_high_water_rss_bytes": 18534400,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/check_module_architecture.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+  "observed_tree_peak_rss_bytes": 16404480,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12106.command.v1",
+  "source_pins_sha256": "0658f7bf7ff25ccdde35fa771fefd2e2ce53f5922fb833113e092335e5597172",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 0.3793336630333215
+}

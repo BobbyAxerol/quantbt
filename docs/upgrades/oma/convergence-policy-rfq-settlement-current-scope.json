@@ -1,0 +1,176 @@
+{
+  "schema": "quantbt.convergence.oma-policy-rfq-settlement-current-scope.v1",
+  "status": "PASS_SCOPED_CURRENT_RUST_POLICY_RFQ_RECOVERY_AND_INSTALLED_LIQ06",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "source_register": {
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb",
+    "bytes": 488656
+  },
+  "receipt_A090": {
+    "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+    "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+    "bytes": 12225
+  },
+  "receipt_A102": {
+    "path": "docs/upgrades/oma/convergence-modeled-package-risk-recovery-receipt.json",
+    "sha256": "cbba0775b546bb3e3342975351452505e5977461fa569d20d25d5f0ad7001db0",
+    "bytes": 9391
+  },
+  "A090_rust_log": {
+    "bytes": 214812,
+    "path": ".maturin/convergence-acceptance/attempt-090/rust-workspace.log",
+    "sha256": "db2045bdb9b5b3218e311a0743c42d188a224aa9b359b844b230d34fd440a984"
+  },
+  "groups": {
+    "2": {
+      "runtime_claim": "Dated modeled borrow capacity, independent margin tiers and debt weighting, both economic and availability eligibility clocks.",
+      "authority_gap": "Credential-free venue/account scope, effective and known vintage, activation, calibrated receipt and approved venue ingress. Current adapter restricts policy execution use to a synthetic scope.",
+      "current_native_witnesses": [
+        {
+          "exact_test": "account::risk::test_planner::borrowing_uses_dated_carry_authority_and_bounded_capacity",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/risk/test_planner.rs",
+            "sha256": "91cf41af30dabdd84ca2b107f384c4c153a5806e6e4035a334a36c480c572a0b",
+            "bytes": 9788
+          },
+          "rust_log_line": 514
+        },
+        {
+          "exact_test": "account::risk::tests::independent_tier_boundaries_and_debt_weight_one",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/risk/tests.rs",
+            "sha256": "a2ddb3e32cb1f03e028865c13328f2101a29308594cf250b6d1544ae98ac4a39",
+            "bytes": 16163
+          },
+          "rust_log_line": 525
+        },
+        {
+          "exact_test": "orders::execution_v1::effective_rules::tests::schedule_requires_both_effective_and_available_frontiers",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/orders/execution_v1/effective_rules_tests.rs",
+            "sha256": "b803c261dd8fbe178295d28fd38665fd1643a037226b358fa40408796a2850e4",
+            "bytes": 19986
+          },
+          "rust_log_line": 689
+        }
+      ],
+      "current_sdk_boundary": {
+        "path": "src/quantbt/adapters/venue_execution.py",
+        "sha256": "63b3aa231289c32639000bf7209179734b961031d23cd1e67bcc0501892f9a5c",
+        "bytes": 26796
+      },
+      "original_owner_disposition": "BLOCKED_DATED_PROFILE_AND_RAW_AUTHORITY",
+      "owner": "Venue/data with OMA policy and Q121 financial owner"
+    },
+    "4": {
+      "runtime_claim": "Book and modeled quote routes keep public depth ownership distinct. Golden package legs 4/6/2 plus independent 1, available cash 968 and reserved 14; typed precommit refusal and restore preserve state.",
+      "authority_gap": "Firm quote and its validity, signed account/leg scope and maker/taker fees, actual fill and settlement evidence, and an authorized exact ingress. Current public PackageQuote fidelity is always modeled.",
+      "current_native_witnesses": [
+        {
+          "exact_test": "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+            "sha256": "8cfdfc7e79fc1a8b5877f870124574efcdc79977f13a83f467f028fdb3c43ac6",
+            "bytes": 12157
+          },
+          "rust_log_line": 202
+        },
+        {
+          "exact_test": "account::carry::orders::packages::atomic_tests::checkpoints_before_and_after_atomic_commit_preserve_outcomes_without_sharing_state",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+            "sha256": "8cfdfc7e79fc1a8b5877f870124574efcdc79977f13a83f467f028fdb3c43ac6",
+            "bytes": 12157
+          },
+          "rust_log_line": 198
+        },
+        {
+          "exact_test": "account::carry::orders::packages::atomic_tests::every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+            "sha256": "8cfdfc7e79fc1a8b5877f870124574efcdc79977f13a83f467f028fdb3c43ac6",
+            "bytes": 12157
+          },
+          "rust_log_line": 199
+        }
+      ],
+      "current_sdk_boundary": {
+        "path": "src/quantbt/core/package_events.py",
+        "sha256": "4308725d9f8c2ba9284ba06d0fbbbb2496d47b4fb7605fc9056a44632a98f691",
+        "bytes": 13879
+      },
+      "original_owner_disposition": "BLOCKED_FIRM_QUOTE_SETTLEMENT_AUTHORITY",
+      "owner": "Q121, venue and OMA"
+    },
+    "6": {
+      "runtime_claim": "Risk planner rejects an offset-hedge reduction with preview maintenance shortfall 45 from actual maintenance 0. Ranks by priority and deficit; recalls/payables counted once.",
+      "authority_gap": "Profile-specific takeover, repayment, conversion/async FX or PM producer plus positive, stalled, residual, revision and restored receipt evidence.",
+      "current_native_witnesses": [
+        {
+          "exact_test": "account::risk::test_planner::reducing_an_offset_hedge_is_rejected_when_joint_maintenance_worsens",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/risk/test_planner.rs",
+            "sha256": "91cf41af30dabdd84ca2b107f384c4c153a5806e6e4035a334a36c480c572a0b",
+            "bytes": 9788
+          },
+          "rust_log_line": 519
+        },
+        {
+          "exact_test": "account::risk::test_planner::ranking_uses_priority_then_deficit_then_currency_then_actual_fees_then_id",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/risk/test_planner.rs",
+            "sha256": "91cf41af30dabdd84ca2b107f384c4c153a5806e6e4035a334a36c480c572a0b",
+            "bytes": 9788
+          },
+          "rust_log_line": 517
+        },
+        {
+          "exact_test": "account::risk::tests::recalls_and_payables_count_once_without_reservation_double_debit",
+          "source": {
+            "path": "rust/crates/quantbt-engine/src/account/risk/tests.rs",
+            "sha256": "a2ddb3e32cb1f03e028865c13328f2101a29308594cf250b6d1544ae98ac4a39",
+            "bytes": 16163
+          },
+          "rust_log_line": 531
+        }
+      ],
+      "original_owner_disposition": "BLOCKED_SPECIAL_SETTLEMENT_PRODUCER_AND_AUTHORITY",
+      "owner": "Q121, venue/data and OMA",
+      "local_installed_liq06_recovery": {
+        "direct": {
+          "junit": {
+            "bytes": 5099,
+            "path": ".maturin/convergence-acceptance/attempt-102/run/direct/tests/report.xml",
+            "sha256": "f71ef4cccb0d1eb9abcaefa4c6a1b6461d50ede121e364bb7ab1bfc061e89f11"
+          },
+          "exact_ids": [
+            "tests.q12116.test_oma_risk_actions::test_unfunded_actual_close_preserves_cash_position_and_fees",
+            "tests.q12116.test_oma_risk_recovery::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]",
+            "tests.q12116.test_oma_risk_recovery::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 5099,
+            "path": ".maturin/convergence-acceptance/attempt-102/run/rebuilt/tests/report.xml",
+            "sha256": "73b760e6611134f8d511be24bfba44464fd7806df187f1993e673e9d7b4d7663"
+          },
+          "exact_ids": [
+            "tests.q12116.test_oma_risk_actions::test_unfunded_actual_close_preserves_cash_position_and_fees",
+            "tests.q12116.test_oma_risk_recovery::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]",
+            "tests.q12116.test_oma_risk_recovery::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]"
+          ]
+        }
+      },
+      "related_res06_scope": "Unfunded close does not erase wallets, position or fees."
+    }
+  },
+  "authority_rows_closed": 0,
+  "authority_rows_open": 23,
+  "new_test_runs": 0,
+  "new_data_reads": 0,
+  "ci_runs": 0
+}

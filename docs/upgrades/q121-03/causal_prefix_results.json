@@ -1,0 +1,18 @@
+{
+  "cases": "23 causal-clock cases plus exact session/FFI tests; generated permutations share a test case, not independent studies",
+  "claims": [
+    "source/cause ordering",
+    "actor availability and logical watermark",
+    "unseen suffix invariance",
+    "late correction vintage",
+    "no forced close at prefix"
+  ],
+  "not_claimed": [
+    "full financial correction postings",
+    "observed intrabar causality",
+    "arbitrary full-WFO resume"
+  ],
+  "schema": "quantbt.q12103.causal_prefix_results.v1",
+  "source_receipt": "evidence/rust-final.json",
+  "status": "PASS_FOUNDATION_SCOPE"
+}

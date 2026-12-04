@@ -1,0 +1,403 @@
+{
+  "administrative_booking_seconds": 60.0,
+  "charged_seconds": 354.679739136016,
+  "cleanup": {
+    "protected": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/cleanup/protected.json",
+      "sha256": "c250ee0efd2e089afd8ff54fa6355d2673c18df65354dc18138d52937315cba5"
+    },
+    "reference": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/cleanup/receipt.json",
+      "sha256": "62eee8259f4318db39d603d5397e3fe44e66edcf78b3ef1e98054307c14951fd"
+    },
+    "result": {
+      "after": {
+        "free_bytes": 12168966144,
+        "free_inodes": 6099834,
+        "global_retained_bytes": 1234104320,
+        "ram_available_bytes": 8463040512,
+        "retained_bytes": 9211904,
+        "scratch_bytes": 4096
+      },
+      "before": {
+        "free_bytes": 12165963776,
+        "free_inodes": 6099087,
+        "global_retained_bytes": 1234100224,
+        "ram_available_bytes": 8488284160,
+        "retained_bytes": 9207808,
+        "scratch_bytes": 3059712
+      },
+      "host_pids_checked": 146,
+      "observed_free_delta_bytes": 3002368,
+      "protected_files": 16216,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 1388544,
+          "files": 338,
+          "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/scratch/pytest",
+          "symlinks": {
+            "pure-controller-v1/23cb8552324d4f2fd5385566/src/provider.py": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-complete-requalification-02/scratch/pytest/pure-controller-v1/23cb8552324d4f2fd5385566/.deps/numeric.py"
+          }
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 26.235026518115774
+    }
+  },
+  "cold_result": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/cold/result.json",
+    "sha256": "33fa80204050d5538100da1230c17c5b0d0a7d56cceb74b459bc86ffb7f60c75"
+  },
+  "commands": {
+    "architecture": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/architecture/custody.json",
+        "sha256": "36a11f711febbc2913e9dc241d2373dba604341f439a0617b41dcafe4eda1feb"
+      },
+      "peak_rss_bytes": 64921600,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/architecture/receipt.json",
+        "sha256": "d32222ae51cebd48b2f311573da3972f20d7ea8252633d7a8709bbefbc22b9b8"
+      },
+      "wall_seconds": 50.65262113302015
+    },
+    "check": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/check/custody.json",
+        "sha256": "e84b5489cc4e8293a8a1c3a02a4c1b7645389ef81a57721f2d8b1402159c725a"
+      },
+      "peak_rss_bytes": 64970752,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/check/receipt.json",
+        "sha256": "75f2acd612807a1d6313b60a6c4a405b1e32194d3166682103ef6cfef8122ce6"
+      },
+      "wall_seconds": 50.36001704307273
+    },
+    "cold": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/cold/custody.json",
+        "sha256": "b57aebc012533261f4e28c525b20eb1f5df3e58df59f71b17a97d747c7631812"
+      },
+      "peak_rss_bytes": 166764544,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/cold/receipt.json",
+        "sha256": "b360c1275a4b9f49f90a055f8b442fff67e2d2118c6b1abd49bc0e4ed7606369"
+      },
+      "wall_seconds": 59.25161831686273
+    },
+    "publish": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/publish/custody.json",
+        "sha256": "acfc7140d6b6b9a43015f9e4166f69fc2c8f60f33920d47a1d43344e95fe4d66"
+      },
+      "peak_rss_bytes": 65015808,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/publish/receipt.json",
+        "sha256": "c2941ac3c686345d0f2d7f605d3165efabe0911212c86cae1801879e08c7a76d"
+      },
+      "wall_seconds": 49.291309396969154
+    },
+    "pure": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/pure/custody.json",
+        "sha256": "efe31362281d194ecbc8566a9eaa588a00e996ef4dc4b017a361602fe65b1e70"
+      },
+      "peak_rss_bytes": 207269888,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/pure/receipt.json",
+        "sha256": "ab5274cfc34df3ead3ca73b957a716d43aae244fe14f31a4de71d9067dbbc4e7"
+      },
+      "wall_seconds": 58.88914672797546
+    }
+  },
+  "consumer": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/check/result.json",
+    "sha256": "96995a2134ba0db6767af028b0d88aad6cedfee81f31c28e90fbcbef6e5dcb7a"
+  },
+  "counts": {
+    "financial_invocations": 0,
+    "is_equal_pairs": 28,
+    "new_preparations": 0,
+    "optimizer_proposals": 0,
+    "preparations": 114,
+    "raw_request_decodes": 0,
+    "unique_request_objects": 86
+  },
+  "current_receipt": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/publish/requalification.json",
+    "publisher_custody_sha256": "acfc7140d6b6b9a43015f9e4166f69fc2c8f60f33920d47a1d43344e95fe4d66",
+    "publisher_receipt_sha256": "c2941ac3c686345d0f2d7f605d3165efabe0911212c86cae1801879e08c7a76d",
+    "sha256": "beffd4d89ce777b04389c16a1d81eeec8a3fe02fb8ea4809a5b164f4bc92d4d9"
+  },
+  "custody_summary": {
+    "all_objects": 146,
+    "current_source_attested": false,
+    "encoded_bytes_read": 20669638,
+    "encoded_bytes_verified": 20569930,
+    "fresh_raw_roundtrip": false,
+    "metadata_decompressed_bytes": 1404843,
+    "metadata_file_bytes": 3992447,
+    "raw_readback_authority": "reuse-of-authenticated-prior-full-decode"
+  },
+  "dependency_summary": {
+    "current_qualification_tools": [
+      "tools/q121_runtime/carry167_complete_preparation.py",
+      "tools/q121_runtime/carry167_preparation_dependencies.py",
+      "tools/q121_runtime/carry167_requalification_lane.py",
+      "tools/q121_runtime/carry167_requalification_receipt.py",
+      "tools/q121_runtime/carry167_requalification_worker.py"
+    ],
+    "dependency_file_bytes_read": 757854105,
+    "exceptions": [
+      {
+        "current_sha256": "84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "4049b31e25c7e82a242c6d5a7e6288f9b9c76826fe02167a8c8ae24e3284b6b4",
+        "path": "src/quantbt/endpoint.py"
+      },
+      {
+        "current_sha256": "7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "3034aa6f39a5fb7c4a117bd3b2fe3e58e130838720545f5cb923c542c7eba99c",
+        "path": "src/quantbt/optimization/wfo_work_lineage.py"
+      },
+      {
+        "current_sha256": "8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "cc19e216a96f3efd99b2a6a7d809dd02c5f0c6bf58c59a625f5a8681ebc91e54",
+        "path": "src/quantbt/optimization/work_capture.py"
+      },
+      {
+        "current_sha256": "d03d2e82095bdde6aca3a95f068356613f37ec09e1583fd5fbe56ecc33f91c62",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "8d8a29f8eb85aba98a78b62c53b5fcd90b570ba8c1a4d31db4b9676374806348",
+        "path": "src/quantbt/optimization/work_lineage.py"
+      },
+      {
+        "current_sha256": "d8b26755f81c1392b96ef16b61a1631d7499663320fce6f6b8e5c152a828b8c4",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "e53c0ebf98f8635de1d89edf2547e771351b0002b2f2a248afda742d4813c52d",
+        "path": "tests/q12116/test_carry167_coordinator.py"
+      },
+      {
+        "current_sha256": "acf9fc2dc317220497d376b857fe0b2f106ea085909b11f96cba2fb87b0ab0ce",
+        "disposition": "AUTHORED_GRANT_FIXTURE_INTEGRATION_ONLY",
+        "historical_sha256": "20362d142a96353aea6bde72d3f986611318cd2785de0daec12bfd705b6c6918",
+        "path": "tests/q12116/test_carry167_full_lane.py"
+      },
+      {
+        "current_sha256": "2fe34f60fa30dab3aa81b4f854b3ee5bbbf72eef06db986122036122242bd561",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "c0495290b5454495efffd151a07b1eb34a42bac69e0bc971421d47105b0563b9",
+        "path": "tools/q121_runtime/carry167_capacity_lane.py"
+      },
+      {
+        "current_sha256": "4831b549db9cc2a0d08dbbe0fc06d28f8ea7eb14dad77e38d5a592faf8712952",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "8f06083fb3829ced7cd496a6c83a47d2d5b738c62c24f417996a83deca9faee8",
+        "path": "tools/q121_runtime/carry167_coordinator.py"
+      },
+      {
+        "current_sha256": "039b50199929953a1a059766f256e91bdc3227645aa6aeac4148045492544c1e",
+        "disposition": "RUNTIME_RECEIPT_INTEGRATION_ONLY",
+        "historical_sha256": "dd9c3e69dabd59b03a4a6611c48692fa9323e948997ea67442915e4888d00fd3",
+        "path": "tools/q121_runtime/carry167_full_lane.py"
+      },
+      {
+        "current_sha256": "1576214166f354c8d005bb33f6542f9cbaa5f1467c56dbf8a345578475053c01",
+        "disposition": "EXACT_OUTPUT_PARTITION_ONLY_PREPARATION_EXCEPTION",
+        "historical_sha256": "0a12ace44b3fc2b9aafef09518940034d986e580b528ffd223fd8f12cfd7f414",
+        "path": "tools/q121_runtime/carry167_study_provenance.py"
+      },
+      {
+        "current_sha256": "31ff55057700de8eb753e68d0534b22f65f78bb255026fa54258af17e6c5b502",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "2d58b8095abbcc66a20e49867926d32bab3a8c70247e664b3e92909f6a876788",
+        "path": "tools/q121_runtime/controller_native/run.py"
+      }
+    ],
+    "historical_pins": 15721,
+    "historical_source_files": 2056,
+    "reviewed_additions": [
+      "src/quantbt/optimization/legacy_work_ledger.py",
+      "src/quantbt/optimization/source_work_plan.py",
+      "tools/q121_runtime/carry167_authority_source.py",
+      "tools/q121_runtime/carry167_capacity_recovery.py",
+      "tools/q121_runtime/carry167_dedup_approved.py",
+      "tools/q121_runtime/carry167_immutable_dedup.py",
+      "tools/q121_runtime/carry167_metadata_cold.py",
+      "tools/q121_runtime/legacy167_whole_source.py"
+    ]
+  },
+  "full_study_admitted": false,
+  "lane": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02",
+  "original_lineage": {
+    "current": 4,
+    "preparation_02": 17,
+    "preparation_03": 93
+  },
+  "peak_rss_bytes": 207269888,
+  "recorded_seconds": 294.679739136016,
+  "remaining": [
+    "whole queue capacity and source/record/output/time admission",
+    "actual full28x128 Carry study and accounting/chronology/economics",
+    "remaining native/Numba/other route producers",
+    "Mode1 matched/reset/cancel/soak",
+    "16.8 final artifacts/310requirements/96workpackages/handoff"
+  ],
+  "schema": "quantbt.q121167.output_preparation_requalification_result.v1",
+  "seal": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/seal.json",
+    "sha256": "664334dfd5f08e77d8a2c6eea7471788d45dd63577620cf1c869bd568a4c4b12"
+  },
+  "source_nodes": [
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_exact_review_and_only_body_integration_keep_original_dependencies",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_changed_request_or_schema_or_reviewed_source_cannot_be_redeclared[src/provider.py]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_changed_request_or_schema_or_reviewed_source_cannot_be_redeclared[.deps/numeric.py]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_changed_request_or_schema_or_reviewed_source_cannot_be_redeclared[src/quantbt/endpoint.py]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_changed_request_or_schema_or_reviewed_source_cannot_be_redeclared[src/quantbt/optimization/source_work_plan.py]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[unknown_addition]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[forged_reviewed_addition]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[missing_addition]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[missing_original]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[unknown_exception]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[wrong_old_hash]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_incomplete_or_forged_source_population_rejected[wrong_current_declaration]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_runtime_integration_cannot_add_imports_globals_other_bodies_or_decorators[import new_edge\\n]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_runtime_integration_cannot_add_imports_globals_other_bodies_or_decorators[MAGIC = 2\\n]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_runtime_integration_cannot_add_imports_globals_other_bodies_or_decorators[def other():\\n    return 3\\n]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_runtime_integration_cannot_add_imports_globals_other_bodies_or_decorators[@new_decorator\\n]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_preimages_must_match_the_original_authority[runtime_preimage]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_preimages_must_match_the_original_authority[grant_test_preimage]",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_runtime_and_test_integration_headers_are_not_body_exceptions",
+    "tests/q12116/test_carry167_preparation_dependencies.py::test_read_capacity_and_symlink_ownership_are_not_waived",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_only_exact_output_partition_assignment_is_admitted",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_whitespace_comments_quotes_and_parentheses_are_only_ast_differences[before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_whitespace_comments_quotes_and_parentheses_are_only_ast_differences[after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_whitespace_comments_quotes_and_parentheses_are_only_ast_differences[both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[\"unchanged\"-\"arbitrary row mutation\"]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[yield table, page_rows, values, marker, include-yield table, 99, values, marker, include]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[        yield table,-        arbitrary_row_operation()\\n        yield table,]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[    def finish(self):\\n        return OUTPUT_KIND-    def finish(self):\\n        return 9]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[def untouched():\\n    return OUTPUT_KIND-def untouched():\\n    return 9]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[def unchanged(self):\\n        return OUTPUT_KIND-def unchanged(self):\\n        return 9]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[import authored_output_dependency-import unexpected_dependency]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[import authored_output_dependency-import authored_output_dependency\\nimport extra_dependency]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[OUTPUT_KIND = \"tiny\"-OUTPUT_KIND = \"changed\"]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[OUTPUT_KIND = \"tiny\"-OUTPUT_KIND = \"tiny\"\\nEXTRA_GLOBAL = 7]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[table: str-table: bytes]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[values=()-values=None]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[include=True-include=False]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[*, include=True-include=True]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[-> object--> list]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[    @rows_hook\\n-    @other_rows_hook\\n]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[    @rows_hook\\n-    @rows_hook\\n    @extra_hook\\n]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[    @rows_hook\\n-]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[class StudySink(BaseSink):-class StudySink(OtherBase):]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[class StudySink(BaseSink):-class StudySink:]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[class StudySink(BaseSink):-@class_hook\\nclass StudySink(BaseSink):]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_every_non_assignment_ast_change_is_rejected[    def rows(-    async def rows(]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table == \"public_meta_snapshots\" else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"private_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\", \"extra\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_wfo_metadata\", \"public_meta_snapshots\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in [\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"] else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table not in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 2 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = True if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else 1]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.other_page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = self.page_rows if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else 1]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[other_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[self.page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows = other_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_current_assignment_requires_exact_target_predicate_members_and_branches[page_rows: int = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[page_rows = 1 if table != \"public_meta_snapshots\" else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[page_rows = 1 if table in {\"public_meta_snapshots\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[page_rows = 2 if table == \"public_meta_snapshots\" else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[page_rows = 1 if table == \"public_meta_snapshots\" else 1]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_historical_assignment_is_not_an_arbitrary_preimage[other_rows = 1 if table == \"public_meta_snapshots\" else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_unchanged_or_reversed_predicate_pair_is_not_the_exception[\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table == \"public_meta_snapshots\" else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n-\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table == \"public_meta_snapshots\" else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_unchanged_or_reversed_predicate_pair_is_not_the_exception[\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n-\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_unchanged_or_reversed_predicate_pair_is_not_the_exception[\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n-\"\"\"Authored source, never execute.\"\"\"\\nimport authored_output_dependency\\n\\nOUTPUT_KIND = \"tiny\"\\n\\nclass Other:\\n    def unchanged(self):\\n        return OUTPUT_KIND\\n\\nclass StudySink(BaseSink):\\n    @rows_hook\\n    def rows(self, table: str, values=(), *, include=True) -> object:\\n        marker = \"unchanged\"\\n        page_rows = 1 if table == \"public_meta_snapshots\" else self.page_rows\\n        yield table, page_rows, values, marker, include\\n\\n    def finish(self):\\n        return OUTPUT_KIND\\n\\ndef untouched():\\n    return OUTPUT_KIND\\n]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[class-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[class-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[class-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[rows-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[rows-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[rows-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[async_rows-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[async_rows-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[async_rows-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[assignment-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[assignment-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[assignment-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[other_assignment-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[other_assignment-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_duplicate_declarations_are_rejected_on_either_side[other_assignment-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class Other:\\n    pass\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class Other:\\n    pass\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class Other:\\n    pass\\n-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    pass\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    pass\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    pass\\n-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def rows(self):\\n        pass\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def rows(self):\\n        pass\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def rows(self):\\n        pass\\n-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[if True:\\n    class StudySink:\\n        def rows(self):\\n            pass\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[if True:\\n    class StudySink:\\n        def rows(self):\\n            pass\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[if True:\\n    class StudySink:\\n        def rows(self):\\n            pass\\n-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def other(self):\\n        def rows(self):\\n            pass\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def other(self):\\n        def rows(self):\\n            pass\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_missing_or_non_top_level_declarations_fail_closed[class StudySink:\\n    def other(self):\\n        def rows(self):\\n            pass\\n-both]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[\\xff-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[\\xff-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[\\x00-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[\\x00-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[class StudySink(:\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[class StudySink(:\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[def rows(\\n-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_malformed_source_bytes_and_syntax_are_rejected[def rows(\\n-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[None-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[None-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[class StudySink: pass-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[class StudySink: pass-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[raw2-before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_source_preimages_require_exact_bytes[raw2-after]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_dependency_verifier_admits_only_reviewed_pinned_output_partition_exception",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_preimage_remains_optional_for_unchanged_existing_fixture",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_changed_output_requires_authenticated_historical_preimage[omitted]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_changed_output_requires_authenticated_historical_preimage[none]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_changed_output_requires_authenticated_historical_preimage[wrong_bytes]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_changed_output_requires_authenticated_historical_preimage[current_bytes]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_changed_output_requires_authenticated_historical_preimage[non_bytes]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[historical_hash]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[current_hash]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[missing_current_pin]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[wrong_current_pin]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[unreviewed]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[duplicate_review]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_output_review_requires_exact_pair_current_pin_and_named_exception[wrong_output_path]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_unreviewed_output_drift_is_rejected_without_a_preimage",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[\"unchanged\"-\"wrong rows body\"]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[    def finish(self):\\n        return OUTPUT_KIND-    def finish(self):\\n        return 7]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[import authored_output_dependency-import new_output_edge]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[include=True-include=False]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows-page_rows = 1 if table in {\"public_meta_snapshots\", \"unreviewed_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_even_fully_reviewed_and_repinned_output_cannot_change_other_ast[page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows-page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows\\n        page_rows = 1 if table in {\"public_meta_snapshots\", \"public_wfo_metadata\", \"public_result_metadata\"} else self.page_rows]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_matching_historical_hash_does_not_waive_the_exact_original_assignment",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_reviewed_and_pinned_malformed_output_is_not_accepted[before]",
+    "tests/q12116/test_carry167_output_preparation_source.py::test_reviewed_and_pinned_malformed_output_is_not_accepted[after]"
+  ],
+  "source_passes": 143,
+  "status": "PASS_CURRENT_114_PREPARATION_OUTPUT_PARTITION_REQUALIFICATION_NO_FINANCE"
+}

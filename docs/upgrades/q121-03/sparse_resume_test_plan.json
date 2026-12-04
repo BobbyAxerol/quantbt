@@ -1,0 +1,10 @@
+{
+  "schema": "quantbt.q12103.sparse_resume_plan.v1",
+  "supported": "opaque in-process FullSession snapshot plus explicitly supplied bounded caller codec",
+  "reused_protocol": "session/transaction.rs MutableBarCheckpoint",
+  "state": ["account", "positions", "orders", "aliases", "arena generations", "lifecycle indexes", "liquidity", "derived cache versions", "bar cursor", "optional causal queue/frontiers", "caller codec bytes"],
+  "boundary_tests": ["every synthetic bar cut", "before funding", "pending clock event", "tentative same-bar retry", "committed fill before output failure"],
+  "forbidden_claims": ["durable crash recovery", "arbitrary Python strategy resume", "automatic full-WFO resume", "future debt/claim/parent-domain checkpoint certification"],
+  "unsupported_policy": "explicit error, no reset-flat or execution-replay substitute",
+  "sparse_fixture": "126 ordered metadata events over 120 simulated days; no financial posting claim"
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "quantbt.convergence.a090-native-parent-and-bar-source-clock-attachment.v1",
+  "status": "PASS_SCOPED_CURRENT_NATIVE_AND_PUBLIC_PREFLIGHT_NO_AUTHORITY_PROMOTION",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "anchors": {
+    "A090": {
+      "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+      "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+      "bytes": 12225
+    },
+    "A013_followup": {
+      "path": "docs/upgrades/convergence-local-followup-receipt.json",
+      "sha256": "8c278314e9611bfeabe012d39c3828f53b1f3728cd39bd4db52c4f777db54db5",
+      "bytes": 10566
+    },
+    "A088_index": {
+      "path": "docs/upgrades/ri/convergence-v11-01-readback-receipt.json",
+      "sha256": "d433b6043bde0d92523ec8003f0237861f49f555dcd479b9dae934a9a273e5a2",
+      "bytes": 23045
+    },
+    "original": {
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+      "bytes": 2914723
+    },
+    "current_data_manifest": {
+      "path": "docs/upgrades/q121-16/convergence-a090-acceptance-data-manifest.json",
+      "sha256": "a3cdaab131caf8411da08ef3aee698e7e96d66d7b5b373ac934cbd322962ac3d",
+      "bytes": 13534
+    },
+    "rust_log": {
+      "bytes": 214812,
+      "path": ".maturin/convergence-acceptance/attempt-090/rust-workspace.log",
+      "sha256": "db2045bdb9b5b3218e311a0743c42d188a224aa9b359b844b230d34fd440a984"
+    }
+  },
+  "ATM-10": {
+    "expected_pointer": "/rows/267/fields/0",
+    "expected_sha256": "6949566a0e84bb6437bce2859038553c66e3741f1939538535e7ed9a61e38231",
+    "current_native_unit_cases": [
+      {
+        "id": "account::carry::orders::packages::parent_tests::actual_client_queued_commit_after_cancel_is_superseded_without_quote_debit",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/parent_tests.rs",
+          "sha256": "6951db28011de055c7e7581aa6d712c8c09519c8d1103ca9183da6f6b4575336",
+          "bytes": 12644
+        },
+        "workspace_log_line": 204
+      },
+      {
+        "id": "account::carry::orders::packages::parent_tests::actual_logical_retry_does_not_change_fills_fees_or_receipt_clocks",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/parent_tests.rs",
+          "sha256": "6951db28011de055c7e7581aa6d712c8c09519c8d1103ca9183da6f6b4575336",
+          "bytes": 12644
+        },
+        "workspace_log_line": 206
+      },
+      {
+        "id": "account::carry::orders::packages::parent_tests::actual_native_partial_cancel_preserves_money_and_quote_consumption",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/parent_tests.rs",
+          "sha256": "6951db28011de055c7e7581aa6d712c8c09519c8d1103ca9183da6f6b4575336",
+          "bytes": 12644
+        },
+        "workspace_log_line": 207
+      },
+      {
+        "id": "account::carry::orders::packages::parent_tests::actual_native_total_replace_only_matches_remaining_target",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/parent_tests.rs",
+          "sha256": "6951db28011de055c7e7581aa6d712c8c09519c8d1103ca9183da6f6b4575336",
+          "bytes": 12644
+        },
+        "workspace_log_line": 208
+      }
+    ],
+    "scope": "Modeled cancel, partial, total-replace and retry. Cancel keeps 3 committed and 7 terminal unfilled; total replacement consumes only remaining authorized quantity.",
+    "historical_public_qualification": {
+      "bytes": 1423,
+      "path": ".maturin/convergence-acceptance/attempt-011/atm10-current/qualification.json",
+      "sha256": "a3164831ab011b5e0ff8414e354fd6ab4d757b50fa72ff531cbbe32509e4f196"
+    },
+    "historical_cold": {
+      "bytes": 87297,
+      "path": ".maturin/convergence-acceptance/attempt-011/q121-atm10-j01-j03-cold-bindings.json",
+      "sha256": "ce70279bbad2516efb1161b740da1868862abfe25701798225043a8ae04e24bf"
+    },
+    "historical_per_case": {
+      "C02": {
+        "path": ".maturin/convergence-acceptance/attempt-011/atm10-current/cases/C02/cold-recovery-result.json",
+        "sha256": "bad6385ee30d81159ea34cc6c2dfb82074b2f27c86aaa7e27e1d83c66f7225b9",
+        "bytes": 1913
+      },
+      "C04": {
+        "path": ".maturin/convergence-acceptance/attempt-011/atm10-current/cases/C04/result.json",
+        "sha256": "c6dd2aae977450819b396864102f02dd8fee069cd31a9692eed20e086dab465c",
+        "bytes": 3842
+      },
+      "C07": {
+        "path": ".maturin/convergence-acceptance/attempt-011/atm10-current/cases/C07/result.json",
+        "sha256": "a5185537a5e61d0785f8d45a19cfac497d07054296d69775c2e591b04ad8f062",
+        "bytes": 3774
+      }
+    },
+    "historical_elf": "86c16a4a0a1fa79d5f016e15217c4756a2530d0f5ef1eca021de2998f388f05f",
+    "remaining": "Exact installed combined C02/C04/C07 and supported live owner release for the C02 fixture on A090. No observed venue exclusivity or calibration.",
+    "whole_requirement_pass": false
+  },
+  "G-DATA-AXES": {
+    "type": "NATIVE_DATA_CLOCK_CONFORMANCE_SYNTHETIC",
+    "current_native_unit_cases": [
+      {
+        "id": "account::carry::stream_checkpoint::tests::durable_validation_uses_retained_bar_source_clocks",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint_tests.rs",
+          "sha256": "7a4ab1f3c023bf703982dedc60c1a2c10740f7de294b1e68e502ceb54f482757",
+          "bytes": 30691
+        },
+        "workspace_log_line": 419
+      },
+      {
+        "id": "account::carry::stream_checkpoint::tests::native_bar_clock_rejects_delayed_source_on_root_and_append",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint_tests.rs",
+          "sha256": "7a4ab1f3c023bf703982dedc60c1a2c10740f7de294b1e68e502ceb54f482757",
+          "bytes": 30691
+        },
+        "workspace_log_line": 423
+      },
+      {
+        "id": "account::carry::stream_checkpoint::tests::native_bar_publication_witness_cannot_enter_as_source_input",
+        "source": {
+          "path": "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint_tests.rs",
+          "sha256": "7a4ab1f3c023bf703982dedc60c1a2c10740f7de294b1e68e502ceb54f482757",
+          "bytes": 30691
+        },
+        "workspace_log_line": 424
+      }
+    ],
+    "current_public_preflight": {
+      "id": "tests.q12116.test_financial_stream_binding::test_source_clock_membership_and_predecessor_are_exact",
+      "roles": {
+        "direct": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml",
+          "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b",
+          "bytes": 381052
+        },
+        "rebuilt": {
+          "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml",
+          "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3",
+          "bytes": 381052
+        }
+      }
+    },
+    "scope": "Close economic 20 refuses availability 21 at root/append/durable validation. Failed append keeps generation zero; valid append advances to one and retains received 25. A publication witness is rejected as a source event.",
+    "remaining": "Observed integration and empirical calibration still need authorized data and scope. Full BAR1M producer remains an independent owner gate.",
+    "whole_data_axes_pass": false
+  },
+  "new_runtime_tests": 0,
+  "private_data_reads": 0,
+  "ci_runs": 0
+}

@@ -1,0 +1,7 @@
+{
+  "publication": "NOT_AUTHORIZED",
+  "qualification": "local_qualification.json",
+  "schema": "quantbt.q12113.latest.v1",
+  "sha256": "cf784fcda0607795b15b2aa2a789e7e8ba16a8a2bde8fa6ae7a610096b4979d5",
+  "status": "LOCAL_SCOPED_PASS"
+}

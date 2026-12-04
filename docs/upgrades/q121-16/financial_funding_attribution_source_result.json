@@ -1,0 +1,20 @@
+{
+  "status": "PASS_FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_NOT_CURRENT_FUNDED_REPORT",
+  "baseline_commit": "bf973b0",
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-funding-attribution-source-01/publication/final-custody.json",
+  "source_fact_attribution_qualified": true,
+  "distinct_current_source_nodes": 832,
+  "new_funding_source_tests": 164,
+  "financial_invocations": 0,
+  "native_imports": 0,
+  "native_builds": 0,
+  "optimizer_proposals": 0,
+  "account_replays": 0,
+  "archived_a09_disposition": "UNAVAILABLE_CARRY_IN_LIFETIME",
+  "actual_public_execution_qualified": false,
+  "official_financial_report_qualified": false,
+  "current_funded_report_qualified": false,
+  "installed_consumers_qualified": false,
+  "whole_phase_complete": false,
+  "ci_release": false
+}

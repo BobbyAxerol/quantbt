@@ -1,0 +1,280 @@
+{
+  "schema": "quantbt.convergence.q121-a119-public-followups.v1",
+  "status": "PASS_SCOPED_A119_BOTH_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "bound_elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "archive": {
+    "path": ".maturin/convergence-acceptance/attempt-119/raw-evidence.tar.xz",
+    "sha256": "873b09ec6e6f3cc258e2222537947d772d6645862f8b90b3614053e9379a0707",
+    "bytes": 116628
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-119/cleanup.json",
+    "sha256": "ed5bfed87d3b80730ba4ffd68cd32ebf3b1700a903dbb55f9f4530fd37ce711a",
+    "bytes": 441
+  },
+  "terminal": {
+    "elapsed_s": 10.57752760220319,
+    "entry_sha256": "2a113b15798faec0d7964328770136a84de72509c03e42a4d6532c3dd46b33bb",
+    "error": null,
+    "status": "PASS_SCOPED_A119_BOTH_A090_ROLES"
+  },
+  "role_origins": {
+    "direct": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/__init__.py",
+    "rebuilt": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/__init__.py"
+  },
+  "case_parity": true,
+  "case_receipts": {
+    "A121-17": {
+      "affected": [
+        "endpoint_weights"
+      ],
+      "caught": "missing-explicit-current-weights",
+      "cli_api_parity": true,
+      "complete_outputs": [
+        {
+          "bytes": {
+            "private.json": 240905,
+            "public.json": 5546,
+            "report.md": 5132
+          },
+          "ordinal": 1,
+          "result_id": "9feae03ae9bc653cda635b9c4fcb48a463e72153c20e6364a458a1e6f0eb0a7f",
+          "work": {
+            "analysis_runs": 1,
+            "cache_evictions": 0,
+            "cache_hits": 0,
+            "financial_replays": 0,
+            "normalizations": 2
+          }
+        },
+        {
+          "bytes": {
+            "private.json": 240915,
+            "public.json": 5556,
+            "report.md": 5136
+          },
+          "ordinal": 2,
+          "result_id": "7e2508112ed87a2c318344421b0a8540c5fc57a4b0001482c9ba55cb6cc6134d",
+          "work": {
+            "analysis_runs": 2,
+            "cache_evictions": 0,
+            "cache_hits": 2,
+            "financial_replays": 0,
+            "normalizations": 2
+          }
+        },
+        {
+          "bytes": {
+            "private.json": 240915,
+            "public.json": 5556,
+            "report.md": 5136
+          },
+          "ordinal": 4,
+          "result_id": "7e2508112ed87a2c318344421b0a8540c5fc57a4b0001482c9ba55cb6cc6134d",
+          "work": {
+            "analysis_runs": 1,
+            "cache_evictions": 0,
+            "cache_hits": 0,
+            "financial_replays": 0,
+            "normalizations": 2
+          }
+        }
+      ],
+      "historical_prior_result_identity": "989d690c17f57f70b97453b4e531ad77bd3adbaffb39d58ee9a8f01bedea6a67",
+      "literals": {
+        "applied_to_canonical_verdict": false,
+        "applied_to_estimator": false,
+        "applied_to_intervals": false,
+        "current": {
+          "schema": "quantbt.apf_endpoint_weights.v1",
+          "weights": {
+            "loss_es": 0.4,
+            "max_drawdown": 0.4,
+            "mean_return": 0.2
+          }
+        },
+        "registered": {
+          "schema": "quantbt.apf_endpoint_weights.v1",
+          "weights": {
+            "loss_es": 0.2,
+            "max_drawdown": 0.2,
+            "mean_return": 0.6
+          }
+        },
+        "scope": "CALLER_DECLARED_ENDPOINT_PRIORITIES_AUDIT_ONLY"
+      },
+      "status": "EXPLORATORY_POST_OUTCOME_REVISION",
+      "work": {
+        "APF_calls": 4,
+        "fit_attempts": 0,
+        "normalizations": 4
+      }
+    },
+    "CASH": {
+      "zero_returns": 64,
+      "pearson": {
+        "n": 64,
+        "reason": "CONSTANT_SERIES",
+        "status": "UNDEFINED",
+        "unit": "ratio",
+        "value": null
+      },
+      "spearman": {
+        "n": 64,
+        "reason": "CONSTANT_SERIES",
+        "status": "UNDEFINED",
+        "unit": "ratio",
+        "value": null
+      },
+      "negative_control": [
+        "correlation-injected"
+      ]
+    },
+    "ENVIRONMENTS": {
+      "caught": "removed-no-stitch-warning",
+      "literal": {
+        "lineages": 1,
+        "separate_segments": 4,
+        "unit_nav": 1
+      }
+    },
+    "METRIC_FLAT_S1": {
+      "caught": [
+        "zero-variance-sharpe-zero"
+      ],
+      "observed": {
+        "closed": [
+          "unavailable",
+          "unavailable"
+        ],
+        "metrics": {
+          "profit_factor": {
+            "contract_identity": "f35ff8bde160fd34f2bdeeb5483ba499e33dbaebe9decec236d89819f4e28e5d",
+            "coverage": {
+              "dropped_rows": 0,
+              "ledger": "unsupported",
+              "producer": "completed account path",
+              "profile": "completed",
+              "reason": "account path cannot certify executed outcome/action ledger completeness",
+              "result_identity": "METRIC_FLAT_S1",
+              "retained_rows": 0
+            },
+            "metric_id": "reporting.period.profit_factor",
+            "reason": "undefined for the declared observation population",
+            "sample_count": 64,
+            "status": "undefined",
+            "unit": "ratio",
+            "value": null
+          },
+          "sharpe": {
+            "contract_identity": "f35ff8bde160fd34f2bdeeb5483ba499e33dbaebe9decec236d89819f4e28e5d",
+            "coverage": {
+              "dropped_rows": 0,
+              "ledger": "unsupported",
+              "producer": "completed account path",
+              "profile": "completed",
+              "reason": "account path cannot certify executed outcome/action ledger completeness",
+              "result_identity": "METRIC_FLAT_S1",
+              "retained_rows": 0
+            },
+            "metric_id": "reporting.period.sharpe",
+            "reason": "undefined for the declared observation population",
+            "sample_count": 64,
+            "status": "undefined",
+            "unit": "ratio",
+            "value": null
+          },
+          "win_rate": {
+            "contract_identity": "f35ff8bde160fd34f2bdeeb5483ba499e33dbaebe9decec236d89819f4e28e5d",
+            "coverage": {
+              "dropped_rows": 0,
+              "ledger": "unsupported",
+              "producer": "completed account path",
+              "profile": "completed",
+              "reason": "account path cannot certify executed outcome/action ledger completeness",
+              "result_identity": "METRIC_FLAT_S1",
+              "retained_rows": 0
+            },
+            "metric_id": "reporting.period.win_rate",
+            "reason": null,
+            "sample_count": 64,
+            "status": "valid",
+            "unit": "ratio",
+            "value": 0.0
+          }
+        },
+        "na_display": true,
+        "no_loss_display": false,
+        "sampling": "observed_daily_utc"
+      }
+    },
+    "OVERLAP": {
+      "caught": "inflated-common-support",
+      "literal": {
+        "joint_observations": 32,
+        "lineages": 1,
+        "temporal_blocks": 4
+      }
+    }
+  },
+  "resources": {
+    "commands": {
+      "direct": {
+        "exit": 0,
+        "fault": null,
+        "gnu_time_peak_rss": 188334080,
+        "live_aggregate_rss": 189493248,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "resource_extrema": {
+          "free": 8258592768,
+          "inodes": 5498415,
+          "ram": 4371021824,
+          "retained": 1380352,
+          "scratch": 1433600,
+          "target": 0
+        },
+        "status": "PASS_COMMAND_EXIT",
+        "timing_sha256": "cae303d6899916b06d412e5904876073cd25d784160fffc5e18697d7ed7a3faa",
+        "wall_s": 4.850295464973897
+      },
+      "rebuilt": {
+        "exit": 0,
+        "fault": null,
+        "gnu_time_peak_rss": 188018688,
+        "live_aggregate_rss": 189112320,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "resource_extrema": {
+          "free": 8257003520,
+          "inodes": 5498324,
+          "ram": 4530806784,
+          "retained": 2764800,
+          "scratch": 2830336,
+          "target": 0
+        },
+        "status": "PASS_COMMAND_EXIT",
+        "timing_sha256": "4e354e9519e302ca52a0146489ffeddc695fb873609acf3eaa117766b1641ad9",
+        "wall_s": 4.933396758046001
+      }
+    },
+    "whole_retained_after_cleanup_bytes": 537137152,
+    "custody": {
+      "archive_sha256": "873b09ec6e6f3cc258e2222537947d772d6645862f8b90b3614053e9379a0707",
+      "checked_host_processes": 173,
+      "execution_status": "PASS_SCOPED_A119_BOTH_A090_ROLES",
+      "free_byte_delta": 2863104,
+      "free_inode_delta": 180,
+      "raw_files_verified": 149,
+      "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-119/scratch",
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "remaining": {
+    "A121-17": "Declared non-null materiality thresholds retain separate historical controls. This fixture proves invariance of the materiality fields and canonical decision, including matching installed CLI and API outputs.",
+    "cash": "Synthetic constant-series metrics leave signed native cash, shared allocations and provenance separate."
+  },
+  "native_imports": 0,
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

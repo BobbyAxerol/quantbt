@@ -1,0 +1,306 @@
+{
+  "data_tuples": [
+    {
+      "empirical_calibration": "NOT_ESTABLISHED",
+      "exact_ids_per_role": [
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-False]",
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-True]",
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-False]",
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-True]",
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-False]",
+        "tests/carry_q12105/test_native_carry.py::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-True]",
+        "tests/carry_q12105/test_native_carry.py::test_rate_change_and_partial_payments_preserve_expense_once",
+        "tests/carry_q12105/test_native_carry.py::test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment"
+      ],
+      "fixture_class": "SYNTHETIC_CONTROL",
+      "fixtures": [
+        {
+          "bytes": 13905,
+          "path": "tests/carry_q12105/test_native_carry.py",
+          "sha256": "4d0b3c1c4f1050d86c6283a44eeb44a9950762c12191fcfd1a1021ef50bba7e8"
+        }
+      ],
+      "id": "ACC-04",
+      "observation_clocks": {
+        "day_ns": 86400000000000,
+        "rule": "Explicit event sequence; economic equals available. Sparse replay through day 120, no market bars."
+      },
+      "observed_integration": "NOT_ESTABLISHED",
+      "oracle": {
+        "capitalized": {
+          "interest_count": 0,
+          "nav": "37.25707513",
+          "principal_count": 11274292487
+        },
+        "installed_call": "quantbt.core.financial_replay.run_financial_replay (typed native batch)",
+        "interest_model": "per-event basis with independent Decimal comparison",
+        "period_days": 120,
+        "rate_change_counts": [
+          11220,
+          0,
+          0,
+          7000,
+          840,
+          0,
+          0
+        ],
+        "rate_per_day": "0.001",
+        "retention": [
+          "score",
+          "compact",
+          "audit"
+        ],
+        "simple": {
+          "interest_count": 1200000000,
+          "nav": 38,
+          "principal_count": 10000000000
+        }
+      },
+      "origin": "Borrow terms/accrual/repayment tape authored by the tested source.",
+      "prior_field_pointer": "/rows/301/fields/0",
+      "route": "typed FinancialReplayRequest -> run_financial_replay -> native batch",
+      "status": "PASS_SCOPED_LITERAL_ASSERTIONS_IN_BOTH_ROLES",
+      "units": {
+        "posting_quantum_daily": "0.00000001",
+        "posting_quantum_other_cases": "0.01",
+        "time": "nanoseconds"
+      }
+    },
+    {
+      "empirical_calibration": "NOT_ESTABLISHED",
+      "exact_ids_per_role": [
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[100.0-0]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[100.0-16]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+      ],
+      "fixture_class": "SYNTHETIC_CONTROL",
+      "fixtures": [
+        {
+          "bytes": 9053,
+          "path": "tests/apf_q12114/test_literal_flow_inception.py",
+          "sha256": "e7e09f17723d777345d88cee29550f121b2856b7a13597512090921e3772a454"
+        }
+      ],
+      "id": "I72-02",
+      "observation_clocks": {
+        "flow_days": [
+          0,
+          16,
+          32
+        ],
+        "panel_as_of_day": 32
+      },
+      "observed_integration": "NOT_ESTABLISHED",
+      "oracle": {
+        "days": [
+          0,
+          16,
+          32
+        ],
+        "investor_changes": [
+          100,
+          -100
+        ],
+        "scope": "installed normalize and pair_diagnostics over 32 synthetic return observations"
+      },
+      "origin": "Deterministic 32-return panel and authored signed investor flow.",
+      "prior_field_pointer": "/rows/81/fields/0",
+      "route": "installed APF normalize and pair_diagnostics",
+      "status": "PASS_SCOPED_LITERAL_ASSERTIONS_IN_BOTH_ROLES",
+      "units": {
+        "association": "Pearson and rank coefficients",
+        "cash": "fixture reporting units",
+        "returns": "dimensionless"
+      }
+    },
+    {
+      "empirical_calibration": "NOT_ESTABLISHED",
+      "exact_ids_per_role": [
+        "tests/apf_q12114/test_literal_eligibility.py::test_explicit_listing_segment_does_not_stitch_prelisting_gap",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]",
+        "tests/apf_q12114/test_literal_eligibility.py::test_unknown_listing_state_still_fails_before_normalization",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]",
+        "tests/apf_q12114/test_literal_flow_inception.py::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]"
+      ],
+      "fixture_class": "SYNTHETIC_CONTROL",
+      "fixtures": [
+        {
+          "bytes": 9053,
+          "path": "tests/apf_q12114/test_literal_flow_inception.py",
+          "sha256": "e7e09f17723d777345d88cee29550f121b2856b7a13597512090921e3772a454"
+        },
+        {
+          "bytes": 3516,
+          "path": "tests/apf_q12114/test_literal_eligibility.py",
+          "sha256": "67694be7cbad5758c5c64f30ce0e136ca61ff54ff1ba8fca79f57c75fe06323a"
+        }
+      ],
+      "id": "API-21",
+      "observation_clocks": {
+        "before_inception_boundary_day": 2,
+        "examples_as_of_day": 4
+      },
+      "observed_integration": "NOT_ESTABLISHED",
+      "oracle": {
+        "scope": "installed normalization and explicit segmentation",
+        "typed_valuation_controls": [
+          "MISSING",
+          "STALE",
+          "UNVALUED",
+          "NOT_LISTED",
+          "ASSUME_LISTED"
+        ]
+      },
+      "origin": "Authored valuation marks, inception and listing segmentation.",
+      "prior_field_pointer": "/rows/122/fields/0",
+      "route": "installed APF normalize, segment clock, and validity",
+      "status": "PASS_SCOPED_LITERAL_ASSERTIONS_IN_BOTH_ROLES",
+      "units": {
+        "mark": "fixture reporting units",
+        "returns": "dimensionless or null",
+        "time": "nanoseconds"
+      }
+    },
+    {
+      "empirical_calibration": "NOT_ESTABLISHED",
+      "exact_ids_per_role": [
+        "tests/apf_q12114/test_composed_identity_risk.py::test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence"
+      ],
+      "fixture_class": "SYNTHETIC_CONTROL",
+      "fixtures": [
+        {
+          "bytes": 10854,
+          "path": "tests/apf_q12114/test_composed_identity_risk.py",
+          "sha256": "b6522ac436bb86d8cdf9060ae587416ee07f875becf50834e36ec2c9048706a6"
+        }
+      ],
+      "id": "A121-08",
+      "observation_clocks": {
+        "as_of_day": 64,
+        "available_day": 65,
+        "delayed_day": 33,
+        "missing_day": 35,
+        "restart_declared_day": 36,
+        "stale_day": 34
+      },
+      "observed_integration": "NOT_ESTABLISHED",
+      "oracle": {
+        "clone_correlation": 1,
+        "common_intervals": 60,
+        "lag_and_rolling_when_incomplete": "BLOCKED",
+        "scope": "public QuantBTDiagnostics.apf (no financial replay)"
+      },
+      "origin": "Byte-stable authored same-lineage daily clone and a modified observation/outage tape.",
+      "prior_field_pointer": "/rows/213/fields/2",
+      "route": "public QuantBTDiagnostics.apf",
+      "status": "PASS_SCOPED_LITERAL_ASSERTIONS_IN_BOTH_ROLES",
+      "units": {
+        "cash": "USD",
+        "returns": "dimensionless",
+        "support": "daily intervals",
+        "time": "nanoseconds"
+      }
+    }
+  ],
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "frozen_original": {
+    "bytes": 9707,
+    "declared_status": null,
+    "path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+    "schema": "quantbt.acceptance_data_manifest.v1_4",
+    "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7"
+  },
+  "historical_final_literal": "final_coverage_overlay.json; installed artifact consumer source hashes",
+  "historical_snapshot": {
+    "bytes": 117109,
+    "declared_status": "SUCCESSOR_INDEX_ONLY_NOT_FINAL_CANDIDATE_CERTIFICATION",
+    "path": "docs/upgrades/q121-16/acceptance_data_manifest.json",
+    "schema": "quantbt.q12116.acceptance_data_successor.v1",
+    "sha256": "8a7d0ae63f9ad19392ef94872c8dcc781b521de7c30ef27451f7611ffa6ae7d5"
+  },
+  "manifest_id": "acceptance_data_manifest",
+  "new_data_reads": 0,
+  "new_test_executions": 0,
+  "outputs": {
+    "named_receipt": {
+      "bytes": 10509,
+      "path": "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json",
+      "sha256": "70b653e3468556a8a37dfbfc4adf11bc2e1d101b3f8ee9b9708e6d0a056aa81a"
+    },
+    "roles": {
+      "direct": {
+        "junit": {
+          "bytes": 4360,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+          "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+        },
+        "oracle_counts": 26,
+        "process": {
+          "bytes": 505,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/commands/direct/receipt.json",
+          "sha256": "a5d6686b09fa586957a54cec0b69ee1fc53552c66328aa7568ced34a149ec800"
+        }
+      },
+      "rebuilt": {
+        "junit": {
+          "bytes": 4360,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+          "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+        },
+        "oracle_counts": 26,
+        "process": {
+          "bytes": 505,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/commands/rebuilt/receipt.json",
+          "sha256": "9bdb84cb855d36bd495ce5841c0e428481457f96bde56079f3b667004312a94e"
+        }
+      }
+    }
+  },
+  "preceding_successor": {
+    "bytes": 2914723,
+    "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+    "pointer": "/manifests/1/current_successor",
+    "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8"
+  },
+  "primary_artifacts": {
+    "native": {
+      "bytes": 7962315,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+    },
+    "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2643624,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    },
+    "retained/core-direct/quantbt_engine-1.2.1.tar.gz": {
+      "bytes": 2225481,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156"
+    },
+    "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "bytes": 2643624,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    }
+  },
+  "remaining_data_gaps": {
+    "G-DATA-AXES": "Observed integration and empirical calibration outside this synthetic attachment.",
+    "G-DATA-FINAL": "Closed for the named tuples only. Other required tuples await exact binding."
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.q121_a090_final_data_binding.v1",
+  "source_oracle_and_proof_status": "Successful literal assertions and negative controls; full native state is not an XML payload.",
+  "status": "PASS_SCOPED_CURRENT_DATA_MANIFEST_FOR_REGISTERED_SYNTHETIC_TUPLES",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "whole_manifest_acceptance": false
+}

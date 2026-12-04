@@ -1,0 +1,31 @@
+{
+  "actual_study_multiplicities_measured": false,
+  "cold_nodes": 9,
+  "combined_seconds": 9.040042467066398,
+  "current_cells": 8,
+  "evidence": {
+    "reconciliation.json": "e1df9e5dc2d07a73b043ba31299e9ee2eee174f335e6f30737e8f944e173c72e",
+    "cleanup/receipt.json": "4927a700ba1db7c381349589bdb3c3a9b64ea152b00613f3344924c97588d936",
+    "commands/architecture/receipt.json": "9d2115185e38974480fbac9d5f42a959f9f6872e2793eac8ee1b41c86fa0ce5d",
+    "commands/diagnostic/receipt.json": "cb5182a55ac3ee6c047c10d7dd598eb745419421f2fa6fdeb0cf34fb9dc29085",
+    "commands/diagnostic/result.json": "0792e18d3dde783007fec9d0f7cb78813bfe53127abe99eb8f1a069d486eacc2",
+    "commands/pure/receipt.json": "82486bbe43fe3c1988dbf756aeb3c826a944c3f3fa69030eb992acfd1e598650",
+    "result.json": "743890d9e5c282f77b4dd3a863595ab99785e26951658d86509ab4484d8745ad",
+    "reuse.json": "3948e6fb56d1a522cd828f8a06530a81c4d8d0bbdbbae95aae15af963a24475b",
+    "seal.json": "bfa5380ed7965bcb09504f0a2d035cd84389e8b8a2445190f04a45a85373db28"
+  },
+  "new_cells": 7,
+  "regression_gate_closed": false,
+  "resources": {
+    "free_bytes": 9731792896,
+    "free_inodes": 6153216,
+    "ram_available_bytes": 7526100992,
+    "retained_bytes": 2486272,
+    "scratch_bytes": 8192
+  },
+  "reused_cells": 1,
+  "root": ".maturin/q121-16-7/attempt-001/mode1-helper-diagnostic-02",
+  "schema": "quantbt.q121167.mode1_helper_diagnostic_index.v1",
+  "source_weighted_helper_delta_ns": -352573.0,
+  "status": "PASS_NUMERIC_HELPER_DIAGNOSIS_REGRESSION_STILL_OPEN"
+}

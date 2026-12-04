@@ -5,19 +5,39 @@ This guide is the release-facing contract for the governed
 [compatibility table](../contracts/generated_product_compatibility.md); the
 generated registry remains the executable source of truth.
 
-## What Is Released
+## Current Candidate
+
+The local Q121 candidate is `quantbt-engine==1.2.1` with
+`quantbt-native==0.4.4`, API0.4/core ABI0.5. Its source, exact artifacts and
+installed consumer scopes are recorded in the
+[current acceptance status](../upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [candidate migration](../upgrades/q121-16/migration.md).
+This document does not establish publication or new remote-platform coverage.
+CI, merge, tags, publication and default promotion require separate authority;
+a version label does not grant the new component capabilities.
+
+The candidate rejects V3 execution and planning requests with
+`EVENT_V3_RETIRED`. The historical promotion matrix below still describes the
+older builds. For supported next-open execution, select
+`ChronologicalOHLCV1` with verified `opening_ns` and an explicit joint OHLC or
+OLHC path. See [OHLCV execution](../ohlcv_execution.md).
+
+## Historical 1.2.0 Handoff
 
 `quantbt-engine` owns the public Python API. Eligible portable routes can run
 without native code; explicit Rust/native-required contracts cannot. The governed
-prepared pair is `quantbt-engine==1.2.0` and `quantbt-native==0.4.3`: supported
+prepared pair for the historical handoff below was
+`quantbt-engine==1.2.0` and `quantbt-native==0.4.3`: supported
 Linux x86_64 / glibc / CPython 3.11-3.13 consumers receive the exact pre-built
 companion through the core's direct platform dependency. No consumer compiles
 Rust during installation.
 
-This pair is preparation-only, not a public-index claim. The published
-predecessor and historical receipts remain `1.1.1 / 0.4.2`. Follow the
-[QMS handoff](../meta_selection/RELEASE_HANDOFF.md) for current qualification,
-default compiled capability and owner-controlled publication.
+That checkpoint was preparation-only, not a public-index claim. Its recorded
+published predecessor was `1.1.1 / 0.4.2`; this is historical context, not a
+fresh check of the public index. The
+[QMS handoff](../meta_selection/RELEASE_HANDOFF.md) retains the earlier
+qualification/default-promotion scope; it is not a certificate for all Q121
+contracts or the final candidate.
 
 The public consumer contract is intentionally ordinary:
 
@@ -45,7 +65,12 @@ entries or treat a repository-root import as installed-wheel proof; use an
 editable install for local development or an isolated candidate wheel for
 consumer verification.
 
-## Runtime Route Matrix
+## Historical Promotion Matrix
+
+This matrix records the bounded automatic-promotion policy of the earlier
+handoff. It does not replace current explicit financial/family/WFO capability
+selection, expand `backend="auto"`, or certify new Q121 economics. Use the
+current migration/acceptance references above for those opt-in routes.
 
 | Workload | `backend="auto"` with matching native wheel | Default elsewhere |
 |---|---|---|

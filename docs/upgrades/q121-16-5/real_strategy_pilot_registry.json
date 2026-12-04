@@ -1,0 +1,39 @@
+{
+  "schema": "quantbt.q121165.real_strategy_pilot_registry.v1",
+  "phase_id": "Q121-16.5",
+  "status": "NO_NEW_PILOT_ADMITTED",
+  "admitted_pilots": [],
+  "public_policy_families": [
+    "BBO",
+    "chase",
+    "visible_slicing",
+    "TWAP",
+    "bracket_OCO",
+    "trailing"
+  ],
+  "proposed_public_route": "QuantBTEndpoint.event_driven(input_mode='orders', backend='rust', accounting_backend='native_currency_v1').simulate(financial_request=...)",
+  "authority": "Existing CarrySessionV1/FinancialAccountV1",
+  "private_alpha_required": false,
+  "purpose": "Execution policy integration, not profitable-alpha or actual venue fill claim",
+  "opening_state": "START_FLAT_BY_DESIGN for independent cells; explicit declared inventory for exit cells; no silent carry across disjoint windows",
+  "proposed_task_slots_per_family_per_window": 20,
+  "proposed_task_slots_total": 720,
+  "task_slots_are_account_run_allowance": false,
+  "parameters_to_seal": [
+    "source_snapshot",
+    "policy_code_hash",
+    "policy_id",
+    "template",
+    "fee_risk_currency_profiles",
+    "locus",
+    "starts_submit_deadline_clocks",
+    "reference_and_staleness",
+    "sizes_and_lot_grid",
+    "recovery_remainder",
+    "exact_output_request",
+    "opening_state",
+    "expected_trace",
+    "account_attempt_ceiling"
+  ],
+  "finance_authorized": false
+}

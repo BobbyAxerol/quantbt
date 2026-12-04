@@ -1,0 +1,49 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-UNSUPPORTED-AND-DOMAIN-POLICIES-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "source": "Hand-authored guard expectations from guide contracts; these statuses describe this independent oracle's narrow scope, not production capabilities.", "guide_sections": ["6.4", "10.6", "16.3", "30.6", "38.4", "Q121-06.A", "Q121-06.F"]},
+  "numeric_contract": {"encoding": "Exact strings, nulls and integer clocks. NaN/Infinity are invalid string inputs, not JSON nonfinite numeric constants.", "units": {"contracts": "CONTRACT", "contract_step": "CONTRACT", "spot": "QUOTE/BASE", "step": "QUOTE/BASE bump, not a quantity lot", "official_fixing": "QUOTE/BASE or absent null", "domain_value": "Unit belongs to the explicitly named product field"}},
+  "clock_contract": {"normal_guard_evaluation": {"economic_second": 0, "known_second": 0, "paid_second": null}, "fixing_cases": "asof_second is the actor's permitted knowledge time. The entitlement may be economically fixed at20 but an observation known21 is not usable at20. No payment or hypothetical posted cash is produced by a guard."},
+  "limitations": [
+    "Oracle rejection is not a claim that QuantBT currently rejects/enables the same convention. Main must bind its own explicit capability statuses and tests later.",
+    "Out of scope: American/early exercise and assignment, physical delivery/inventory/debt transitions, quanto, inverse/coin-settled options and cross-currency option premiums/payoffs without an explicit financial law.",
+    "Also not certified: smooth diffusion/surface Greeks, maturity/volatility bumps, venue rounding/fees/calendars, product/corporate-action transforms, settlement corrections/replay/resume, matching or public-route integration.",
+    "No continuous future is a tradable dated-contract substitute; no missing official fixing is replaced by last close, zero or theoretical execution price.",
+    "No Q121-07+ risk/liquidation/order/package certification, build, CI, release, push or private alpha work is performed."
+  ],
+  "conditional_guide_witness_not_enabled": {
+    "convention": "Physical call exercise, ONLY under the separate supported no-fee physical delivery convention described conditionally in implement.md Q121-06.",
+    "cash_before_quote": "1000",
+    "exercise_cash_debit_quote": "-100",
+    "cash_after_quote": "900",
+    "underlying_received_base": "1",
+    "underlying_mark_quote_per_base": "120",
+    "equity_after_quote": "1020",
+    "status": "CONDITIONAL_ARITHMETIC_ONLY_UNSUPPORTED_BY_THIS_ORACLE",
+    "not_allowed": "Do not reinterpret this physical inventory transition as the enabled cash-settled option profile or a physical-delivery PASS."
+  },
+  "cases": [
+    {"case_id": "supported_cash_linear_european_tuple_only", "kind": "guard", "operation": "profile", "inputs": {"exercise": "EUROPEAN", "delivery": "CASH", "payout": "LINEAR_QUOTE"}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}},
+    {"case_id": "american_requires_exercise_assignment_policy", "kind": "guard", "operation": "profile", "inputs": {"exercise": "AMERICAN", "delivery": "CASH", "payout": "LINEAR_QUOTE"}, "expected": {"status": "REJECTED", "reason": "UNSUPPORTED_ORACLE_CONVENTION"}},
+    {"case_id": "physical_not_implicitly_cash_settled", "kind": "guard", "operation": "profile", "inputs": {"exercise": "EUROPEAN", "delivery": "PHYSICAL", "payout": "LINEAR_QUOTE"}, "expected": {"status": "REJECTED", "reason": "UNSUPPORTED_ORACLE_CONVENTION"}},
+    {"case_id": "quanto_no_linear_fallback", "kind": "guard", "operation": "profile", "inputs": {"exercise": "EUROPEAN", "delivery": "CASH", "payout": "QUANTO"}, "expected": {"status": "REJECTED", "reason": "UNSUPPORTED_ORACLE_CONVENTION"}},
+    {"case_id": "inverse_option_not_inverse_future_formula", "kind": "guard", "operation": "profile", "inputs": {"exercise": "EUROPEAN", "delivery": "CASH", "payout": "INVERSE_OPTION"}, "expected": {"status": "REJECTED", "reason": "UNSUPPORTED_ORACLE_CONVENTION"}},
+    {"case_id": "coin_option_requires_explicit_conversion_and_fee_law", "kind": "guard", "operation": "profile", "inputs": {"exercise": "EUROPEAN", "delivery": "CASH", "payout": "COIN_OPTION"}, "expected": {"status": "REJECTED", "reason": "UNSUPPORTED_ORACLE_CONVENTION"}},
+    {"case_id": "zero_option_mark_is_present_and_valid", "kind": "guard", "operation": "domain", "inputs": {"field": "linear_cash_option_mark_QUOTE_per_BASE", "policy": "NONNEGATIVE", "value": "0"}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}},
+    {"case_id": "negative_unit_option_mark_is_not_short_liability", "kind": "guard", "operation": "domain", "inputs": {"field": "linear_cash_option_unit_mark_QUOTE_per_BASE", "policy": "NONNEGATIVE", "value": "-1"}, "expected": {"status": "REJECTED", "reason": "NONNEGATIVE_REQUIRED"}},
+    {"case_id": "signed_linear_price_negative_valid_when_declared", "kind": "guard", "operation": "domain", "inputs": {"field": "SIGNED_linear_mark_QUOTE_per_BASE", "policy": "SIGNED", "value": "-5"}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}},
+    {"case_id": "signed_linear_price_zero_not_missing", "kind": "guard", "operation": "domain", "inputs": {"field": "SIGNED_linear_mark_QUOTE_per_BASE", "policy": "SIGNED", "value": "0"}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}},
+    {"case_id": "zero_reciprocal_price_rejected", "kind": "guard", "operation": "domain", "inputs": {"field": "inverse_price_QUOTE_per_BASE", "policy": "STRICT_POSITIVE", "value": "0"}, "expected": {"status": "REJECTED", "reason": "STRICT_POSITIVE_REQUIRED"}},
+    {"case_id": "negative_reciprocal_price_rejected", "kind": "guard", "operation": "domain", "inputs": {"field": "inverse_price_QUOTE_per_BASE", "policy": "STRICT_POSITIVE", "value": "-5"}, "expected": {"status": "REJECTED", "reason": "STRICT_POSITIVE_REQUIRED"}},
+    {"case_id": "nan_is_not_zero", "kind": "guard", "operation": "domain", "inputs": {"field": "cash_QUOTE", "policy": "SIGNED", "value": "NaN"}, "expected": {"status": "REJECTED", "reason": "INVALID_EXACT_AMOUNT"}},
+    {"case_id": "infinity_is_not_available_cash", "kind": "guard", "operation": "domain", "inputs": {"field": "cash_QUOTE", "policy": "SIGNED", "value": "Infinity"}, "expected": {"status": "REJECTED", "reason": "INVALID_EXACT_AMOUNT"}},
+    {"case_id": "whole_contract_grid_not_base_quantity", "kind": "guard", "operation": "quantity", "inputs": {"contracts": "2.5", "contract_step": "1"}, "expected": {"status": "REJECTED", "reason": "OFF_CONTRACT_GRID"}},
+    {"case_id": "short_contracts_signed_and_on_grid", "kind": "guard", "operation": "quantity", "inputs": {"contracts": "-2", "contract_step": "1"}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}},
+    {"case_id": "zero_bump_not_a_derivative", "kind": "guard", "operation": "bump", "inputs": {"spot": "100", "step": "0"}, "expected": {"status": "REJECTED", "reason": "STRICT_POSITIVE_REQUIRED"}},
+    {"case_id": "bump_may_not_touch_zero_price", "kind": "guard", "operation": "bump", "inputs": {"spot": "100", "step": "100"}, "expected": {"status": "REJECTED", "reason": "STRICT_POSITIVE_REQUIRED"}},
+    {"case_id": "missing_official_fixing_no_last_close_fallback", "kind": "guard", "operation": "fixing", "inputs": {"official_fixing": null, "last_close": "125", "economic_second": 20, "known_second": 21, "asof_second": 21, "paid_second": null}, "expected": {"status": "REJECTED", "reason": "MISSING_OFFICIAL_FIXING_NO_CLOSE_FALLBACK"}},
+    {"case_id": "future_fixing_not_visible_at_economic_time", "kind": "guard", "operation": "fixing", "inputs": {"official_fixing": "125", "economic_second": 20, "known_second": 21, "asof_second": 20, "paid_second": null}, "expected": {"status": "REJECTED", "reason": "FIXING_NOT_YET_KNOWN"}},
+    {"case_id": "published_fixing_available_but_not_paid", "kind": "guard", "operation": "fixing", "inputs": {"official_fixing": "125", "economic_second": 20, "known_second": 21, "asof_second": 21, "paid_second": null}, "expected": {"status": "ACCEPTED_BY_BOUNDED_ORACLE"}}
+  ]
+}

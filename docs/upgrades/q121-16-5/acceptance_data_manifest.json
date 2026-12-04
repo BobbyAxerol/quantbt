@@ -1,0 +1,140 @@
+{
+  "schema": "quantbt.q121165.acceptance_data_manifest.v1",
+  "phase_id": "Q121-16.5",
+  "status": "INVENTORIED_NOT_NEW_DATA_ADMISSION",
+  "inventory_scope": "Repository handoffs only; no host-wide absence claim",
+  "guide": {
+    "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+    "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "companion": {
+    "path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+    "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"
+  },
+  "existing_pack": {
+    "id": "Q12109_BINANCE_SPOT_ETHUSDT_20261106",
+    "classification": "HISTORICAL_OBSERVED_TAKER_FACTS_MODELED_RECEIPT_REPLAY",
+    "date_utc": "2026-11-06",
+    "window_count": 1,
+    "capture_elapsed_seconds": 14.109791103,
+    "book_events": 131,
+    "snapshot_events": 1,
+    "absolute_events": 130,
+    "receipt_reported_unique_trades": 209,
+    "retained_trade_events": 0,
+    "initial_levels_per_side": 100,
+    "qualified_levels_per_side": 10,
+    "price_tick": "0.01",
+    "price_unit": "USDT/ETH",
+    "quantity_lot": "0.0001",
+    "quantity_unit": "ETH",
+    "sequence_start": 82907117606,
+    "sequence_end": 82907124409,
+    "replay_offset_ns": [
+      1167892239,
+      14069878950
+    ],
+    "replay_offsets_are_exchange_clock": false,
+    "cross_stream_causal_join": "NOT_QUALIFIED",
+    "raw_payloads": "ABSENT_AFTER_APPROVED_Q12109_CLEANUP",
+    "full_normalized_proof": "ABSENT_AFTER_APPROVED_Q12109_CLEANUP",
+    "allowed_reuse": [
+      "Retained book facts and historical taker arithmetic",
+      "Historical BBO/visible-slicing result, same source cell"
+    ],
+    "not_allowed": [
+      "Exact per-trade replay",
+      "Six-window coverage",
+      "Observed gap/reset acceptance",
+      "Actual queue/impact/command latency calibration",
+      "Raw hash implies raw is retained"
+    ]
+  },
+  "evidence": [
+    {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json",
+      "sha256": "6b69e82a1181c9ce2fbffa47a499f6e05d8443f9bcebec696d972428cee7fdf9"
+    },
+    {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/attempt-002/capture.json",
+      "sha256": "f9f4e452fa0af56115822cc243432a30336a45c60759a77815fb8c741a6404a3"
+    },
+    {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json",
+      "sha256": "8f09576782e5110980a3dbc80ed991992e0338a1202919482b43d91a744fc487"
+    },
+    {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+      "sha256": "0541be11cf056a0a2228f1da8cb25c722899907cb4a582a7f0bb0649443a5723"
+    },
+    {
+      "path": ".maturin/q121-10/attempt-001/observed-policy-proof-v2.json",
+      "sha256": "a02c351e6d99475bf78d520771f064ea14419849718619ffb02c382cf2696fcf"
+    }
+  ],
+  "other_pack_disposition": "16.3/16.4 price/funding/definition/fixing packs are not additional L2 windows",
+  "prospective_windows": [
+    {
+      "id": "W1",
+      "start_utc": "2026-11-04T00:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "TRAIN_IF_ELIGIBLE_TARGET"
+    },
+    {
+      "id": "W2",
+      "start_utc": "2026-11-04T12:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "TRAIN_IF_ELIGIBLE_TARGET"
+    },
+    {
+      "id": "W3",
+      "start_utc": "2026-11-05T00:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "TRAIN_IF_ELIGIBLE_TARGET"
+    },
+    {
+      "id": "W4",
+      "start_utc": "2026-11-05T12:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "TRAIN_IF_ELIGIBLE_TARGET"
+    },
+    {
+      "id": "W5",
+      "start_utc": "2026-11-06T00:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "HELD_OUT_IF_ELIGIBLE_TARGET"
+    },
+    {
+      "id": "W6",
+      "start_utc": "2026-11-06T12:00:00Z",
+      "duration_seconds": 180,
+      "status": "PROPOSED_SOURCE_DISCOVERY_SLOT_NOT_ADMITTED",
+      "snapshot": null,
+      "source_digest": null,
+      "fit_role": "HELD_OUT_IF_ELIGIBLE_TARGET"
+    }
+  ],
+  "minimum_acceptance": {
+    "disjoint_windows": 6,
+    "utc_dates": 3,
+    "admitted_tasks_per_claimed_algorithm": 100,
+    "native_fill_events_per_claimed_algorithm": 30
+  },
+  "authorized_acquisition": false,
+  "global_absence_claim": false
+}

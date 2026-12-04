@@ -1,0 +1,58 @@
+{
+  "actual_public_work": {
+    "actual_baseline_fills": 0,
+    "actual_native_books": 8,
+    "financial_replays": 0,
+    "native_original_fills": 6,
+    "native_owner_constructions": 8,
+    "physical_accounts_observed": 16
+  },
+  "changed_native_inputs": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/policy.rs"
+  ],
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "exact_core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a943173ca10bf67af14ef0f7585ca08e8e05747d3b661f49cbc93aca4d45eba0"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-sdist-wheel-recovery/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "29d2d9a2c0e5b31215da34f27f27dad7c259ff2b6e95b1686a9365ca78d7dca5"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "29d2d9a2c0e5b31215da34f27f27dad7c259ff2b6e95b1686a9365ca78d7dca5"
+    }
+  },
+  "exact_core_input_count": 754,
+  "exact_native_elf_sha256": "1110d00081ee27397bad47fcf9c2fd92c9454ad8077e7a24efbb9587bebdd026",
+  "exact_native_wheel_sha256": "614aa9cebb5eb63f6ab32f7c55c11f914a366bfc6641b639cb28f2160ad124ff",
+  "exact_previous_native_sha256": "0ea9c41b20c25c32efd1b733a4dfcf643db020aaca2970de7f873be09be7ae68",
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "independent_cross_margin_complete": false,
+  "legacy_v2_v3_frozen": true,
+  "native_general_liquidation_complete": false,
+  "native_input_count": 544,
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "observed_free_delta_bytes": 416337920,
+  "ohlc_paths": "DECLARED_SIMULATED_PATHS",
+  "original_rust_boundary_missing": true,
+  "retained_failed_commands": [
+    "public-independent-capacity-before-01",
+    "public-stale-fx-before-01"
+  ],
+  "schema": "quantbt.q12116.native-margin-risk-scope.v1",
+  "scoped_native_contract": "live_committed_gross_v2_independent_physical_accounts",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "stale_fx_used_as_collateral": false,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_rust_risk_tests": 92,
+  "terminal_custody_sha256": "c502130c159d5d9faa22e137737b918a01a17df110f73ae233f78542c1286192",
+  "whole_requested_program_complete": false
+}

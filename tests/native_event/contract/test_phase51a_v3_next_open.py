@@ -251,7 +251,7 @@ def test_bar_zero_explicit_command_is_reported_outside_tape_without_fill(backend
             order_type=OrderType.MARKET, qty=1.0, order_id="bar-zero",
         ),
     )
-    result = _run(backend, EVENT_LIFECYCLE_V3_NEXT_OPEN, commands)
+    result = _run(backend, EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, commands)
     assert len(result.fills) == 0
     np.testing.assert_array_equal(result.positions.to_numpy(), 0.0)
     outcomes = result.metadata["command_outcome_report_v1"]
@@ -269,8 +269,8 @@ def test_python_and_rust_command_outcomes_have_identical_canonical_projection() 
         OrderCommand(timestamp=index[2], action="amend", target_order_id="resting", price=89.0),
         OrderCommand(timestamp=index[2], action="cancel", target_order_id="missing"),
     )
-    python = _run("python", EVENT_LIFECYCLE_V3_NEXT_OPEN, commands)
-    rust = _run("rust", EVENT_LIFECYCLE_V3_NEXT_OPEN, commands)
+    python = _run("python", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, commands)
+    rust = _run("rust", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, commands)
     columns = [
         "original_index", "sorted_index", "action", "order_id", "target_order_id",
         "command_outcome_code", "command_outcome", "order_status_code", "order_status",
@@ -308,8 +308,8 @@ def test_python_and_rust_command_outcomes_cover_replace_cancel_all_and_reject() 
         ),
         OrderCommand(timestamp=index[6], action="cancel_all", order_id="all"),
     )
-    python = _run("python", EVENT_LIFECYCLE_V3_NEXT_OPEN, commands, frame=frame)
-    rust = _run("rust", EVENT_LIFECYCLE_V3_NEXT_OPEN, commands, frame=frame)
+    python = _run("python", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, commands, frame=frame)
+    rust = _run("rust", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, commands, frame=frame)
     columns = [
         "original_index", "sorted_index", "action", "order_id", "target_order_id",
         "command_outcome_code", "command_outcome", "order_status_code", "order_status",
@@ -325,11 +325,11 @@ def test_python_and_rust_command_outcomes_cover_replace_cancel_all_and_reject() 
 def test_one_bar_and_empty_tape_boundaries_are_deterministic() -> None:
     index, frame = _market()
     one = frame.iloc[:1]
-    result = _run("python", EVENT_LIFECYCLE_V3_NEXT_OPEN, (), frame=one)
+    result = _run("python", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, (), frame=one)
     assert result.equity.tolist() == [10_000.0]
     assert result.metadata["event_phase_trace_v1"]["phase"].tolist() == ["BAR_ZERO_INITIAL_STATE"]
 
-    backend = _backend("python", EVENT_LIFECYCLE_V3_NEXT_OPEN)
+    backend = _backend("python", EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE)
     with pytest.raises(ValueError, match="at least one market bar"):
         backend.run_order_commands(
             datetime_index=pd.DatetimeIndex([], tz="UTC"),
@@ -345,7 +345,9 @@ def test_one_bar_and_empty_tape_boundaries_are_deterministic() -> None:
 @pytest.mark.parametrize(
     ("backend", "expected"),
     [
-        ("python", (4, 4, 1)),
+        # Four post-initialization bars scan the command slot; the eligible
+        # market order is visited once more from the frozen matching queue.
+        ("python", (4, 5, 1)),
         # Phase 53A's Rust arena indexes count only handles actually visited:
         # no GTD order is due, one market order is matched, and no parent/OCO
         # relationship is traversed. Accounting/output parity is checked above.
@@ -360,8 +362,8 @@ def test_engine_diagnostics_have_exact_tiny_fixture_scan_counts(backend: str, ex
             order_type=OrderType.MARKET, qty=1.0, order_id="scan-count",
         ),
     )
-    without = _run(backend, EVENT_LIFECYCLE_V3_NEXT_OPEN, command, diagnostics=False)
-    with_diagnostics = _run(backend, EVENT_LIFECYCLE_V3_NEXT_OPEN, command, diagnostics=True)
+    without = _run(backend, EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, command, diagnostics=False)
+    with_diagnostics = _run(backend, EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, command, diagnostics=True)
     assert "engine_diagnostics_v1" not in without.metadata
     np.testing.assert_array_equal(without.equity.to_numpy(), with_diagnostics.equity.to_numpy())
     counters = with_diagnostics.metadata["engine_diagnostics_v1"]

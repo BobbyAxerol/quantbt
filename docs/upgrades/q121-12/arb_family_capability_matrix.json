@@ -1,0 +1,134 @@
+{
+  "legacy_linear_scope": "VALID_LINEAR_ONLY_NO_SILENT_SPOT_DEBT_INVERSE_OR_YIELD",
+  "phase_status": "PARTIAL_MANDATORY_LATE_ENTITLEMENT_BLOCKED_OWNER_CONTRACT_PENDING",
+  "status_role": "HISTORICAL_ROUND1; use current_matrix for present qualification",
+  "current_matrix": "arb_family_capability_matrix-current.json",
+  "rows": [
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "basis",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "basis"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "funding",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "funding"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PARTIAL_LATE_ENTITLEMENT_BLOCKED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "spot_perp_cash_carry",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "financed_spot_perp"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "calendar_spread",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "calendar_roll"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "stat_arb_pair",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "stat_pair"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "index_basket",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "basket"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "triangular",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "triangle",
+        "triangle_partial"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "cross_exchange",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "prefunded",
+        "transfer"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "receipt_debt_hedge",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "receipt_distribution",
+        "receipt_rebase",
+        "receipt_share"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "arbitrage",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "european_options_hedge",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "european_option"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "options",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "family": "portfolio",
+      "installed_release": "NOT_QUALIFIED_BY_THIS_SOURCE_LANE",
+      "packets": [
+        "joint_margin"
+      ],
+      "profile": "GENERIC_MODELED_NOT_HISTORICAL_VENUE",
+      "route": "portfolio",
+      "status": "PASS_ON_DECLARED_SYNTHETIC_PACKETS"
+    }
+  ],
+  "schema": "quantbt.q12112.family_matrix.v1"
+}

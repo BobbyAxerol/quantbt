@@ -1,0 +1,13 @@
+{
+  "schema": "quantbt.q12115.retention_amendment.v1",
+  "status": "OWNER_APPROVED",
+  "base_plan_sha256": "1efad678732ce1816881b06f77bef631d120574a80b1990b34f05cc3360676f0",
+  "changed_limit": "retained_bytes",
+  "previous_bytes": 67108864,
+  "approved_bytes": 100663296,
+  "forecast_mib": [75, 85],
+  "reason": "Preserve historical failed JUnit and all original evidence after exact source-pin deduplication; finish the remaining registered measurements and reports.",
+  "unchanged": ["CPU", "RSS", "scratch", "disk reserve", "workloads", "trials", "RNG", "financial contract", "performance gates", "network prohibition", "CI/release authorization"],
+  "historical_guard": "The original 64 MiB guard failure remains FAIL_RETAINED; this amendment applies only to subsequent commands and never certifies old partial measurements.",
+  "publication": "NOT_AUTHORIZED"
+}

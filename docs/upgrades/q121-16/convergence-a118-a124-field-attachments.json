@@ -1,0 +1,425 @@
+{
+  "schema": "quantbt.convergence.q121-continuation-field-attachments.v1",
+  "status": "PASS_SCOPED_16_FIELDS_LINKED_UNIVERSAL_ACC09_ACC12_OPEN",
+  "audited_checkout": "a670204b9fc745d48d47eec1bbfe6ee49e27576b",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "source_register": {
+    "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+    "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+    "bytes": 2914723
+  },
+  "prior_field_join": {
+    "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+    "bytes": 213492
+  },
+  "prior_behavioral_followups": {
+    "path": "docs/upgrades/q121-16/convergence-19-behavioral-followups-status.json",
+    "sha256": "d836184da648f5dd0a382f811ddbbe90ef5f301a71e85cae1ac6bdd57fba972c",
+    "bytes": 29172
+  },
+  "receipts": {
+    "A118": {
+      "path": "docs/upgrades/q121-16/convergence-a118-leg05-leg09-installed.json",
+      "sha256": "ad01910eda785b0bcbdfd0f9bf001c1ffdd650c501250d96724b1a8de7c64e61",
+      "bytes": 6942
+    },
+    "A119": {
+      "path": "docs/upgrades/q121-16/convergence-a119-public-followups.json",
+      "sha256": "0728fb4eddeda53663d835f675fe068a391083d4ca7e37ada29ef5ee93bfab69",
+      "bytes": 9514
+    },
+    "A120": {
+      "path": "docs/upgrades/q121-16/convergence-a120-native-compound.json",
+      "sha256": "3a97d3a9a27f420dd56f72b31b764eea94eb23796847e26225c33714a167113d",
+      "bytes": 4067
+    },
+    "A121B": {
+      "path": "docs/upgrades/oma/convergence-a121-atm10-installed.json",
+      "sha256": "9e64fe7235d388059cb756ca57e4392c471b4a1c6ff2ebc6309a4a9115727013",
+      "bytes": 7316
+    },
+    "A122B": {
+      "path": "docs/upgrades/q121-16/convergence-a122-installed-guards.json",
+      "sha256": "8a08427fa4dd3c5cbb0122f9350dadffb6f1577e676924ef04a426bc9415d2a6",
+      "bytes": 8595
+    },
+    "A123": {
+      "path": "docs/upgrades/q121-16/convergence-a123-risk-callback.json",
+      "sha256": "7dd8acbfa4765910d3ab16266ace9062f314ca93d1d311e995ea7971a6e39ae3",
+      "bytes": 3845
+    },
+    "A124": {
+      "path": "docs/upgrades/q121-16/convergence-a124-leg07-installed.json",
+      "sha256": "8d3623d0c2684f6cc6ce9f60e42767cc439d5072023d37cffdc3c81ea2db3305",
+      "bytes": 9242
+    }
+  },
+  "preserved_census": {
+    "clauses": 310,
+    "expected_fields": 734,
+    "behavioral_followups": 19,
+    "prior_group_counts": {
+      "CURRENT_NAMED_SCOPE": 50,
+      "HISTORICAL_REQUIRES_DEPENDENCY_JOIN": 127,
+      "MISSING_SPECIFIC_WITNESS": 2
+    }
+  },
+  "attached_fields": [
+    {
+      "id": "Q121:LEG-05",
+      "register_pointer": "/rows/250/fields/0",
+      "expected": "Triangle leg3 partial300C:49.5A+288.06C, explicit incomplete/unwind; không coi FX-valued leftover là spendableA.",
+      "historical_followup_pointer": "/followups/15",
+      "lane": "A118",
+      "evidence_pointers": [
+        "/roles/direct/LEG-05",
+        "/roles/rebuilt/LEG-05"
+      ],
+      "scoped_ids": [
+        "LEG-05"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Unwind uses its own route and review.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:LEG-09",
+      "register_pointer": "/rows/254/fields/0",
+      "expected": "Cross-venue concurrent execution có một leg reject/margin breach; không net cash hoặc rollback other venue fills.",
+      "historical_followup_pointer": "/followups/6",
+      "lane": "A118",
+      "evidence_pointers": [
+        "/roles/direct/LEG-09",
+        "/roles/rebuilt/LEG-09"
+      ],
+      "scoped_ids": [
+        "LEG-09 funded and unfunded"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Two independent partitions on the pinned fixture. Broader venue compounds and margin profiles remain separate.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:API-29",
+      "register_pointer": "/rows/130/fields/0",
+      "expected": "Simulated/paper/demo/live được segmented, không tự stitch NAV",
+      "historical_followup_pointer": "/followups/1",
+      "lane": "A119",
+      "evidence_pointers": [
+        "/case_receipts/ENVIRONMENTS"
+      ],
+      "scoped_ids": [
+        "ENVIRONMENTS"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Synthetic archived environments. Observed source identity and production custody separate.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:A121-12",
+      "register_pointer": "/rows/217/fields/2",
+      "expected": "Counts distinguish observations/windows/independent-ish families; no pseudo-replication.",
+      "historical_followup_pointer": "/followups/11",
+      "lane": "A119",
+      "evidence_pointers": [
+        "/case_receipts/OVERLAP"
+      ],
+      "scoped_ids": [
+        "OVERLAP"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Fixed 32 observations, four blocks, one lineage.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:API-14",
+      "register_pointer": "/rows/115/fields/0",
+      "expected": "Constant cash path có corr undefined; không zero-variance Sharpe giả",
+      "historical_followup_pointer": "/followups/18",
+      "lane": "A119",
+      "evidence_pointers": [
+        "/case_receipts/CASH",
+        "/case_receipts/METRIC_FLAT_S1"
+      ],
+      "scoped_ids": [
+        "CASH",
+        "METRIC_FLAT_S1"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Constant-path and facade reports. Signed native cash remains independently scoped.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:A121-17",
+      "register_pointer": "/rows/222/fields/2",
+      "expected": "No automatic no-edge; registered threshold enforced, hindsight revision marked exploratory.",
+      "historical_followup_pointer": "/followups/12",
+      "lane": "A119",
+      "evidence_pointers": [
+        "/case_receipts/A121-17"
+      ],
+      "scoped_ids": [
+        "A121-17"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED_HISTORICAL_THRESHOLDS_SEPARATE",
+      "remaining": "Exploratory weights revision preserved canonical decision and materiality fields. Explicit non-null mandate thresholds have their own historical witness.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-03",
+      "register_pointer": "/rows/232/fields/0",
+      "expected": "Claim/reward đã accrued rồi payout: không tăng delta/yield hai lần; locked/spendable khác custody value.",
+      "historical_followup_pointer": "/followups/3",
+      "lane": "A120",
+      "evidence_pointers": [
+        "/role_receipts/direct/case_ids",
+        "/role_receipts/rebuilt/case_ids",
+        "/execution"
+      ],
+      "scoped_ids": [
+        "CLAIM_ACCRUED",
+        "CLAIM_LOCKED_BLOCK",
+        "CLAIM_PAID",
+        "CLAIM_PAID_RESERVE",
+        "CLAIM_PARTIAL",
+        "CLAIM_PRE",
+        "CLAIM_UNPAID_BLOCK"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Fixed paid-claim scope. Two planned incomplete outcomes retain null NAV.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-05",
+      "register_pointer": "/rows/234/fields/0",
+      "expected": "Inverse coin wallet + native UPL: analytic quote delta và full-revaluation FD reconcile trước/sau settlement.",
+      "historical_followup_pointer": "/followups/4",
+      "lane": "A120",
+      "evidence_pointers": [
+        "/role_receipts/direct/case_ids",
+        "/role_receipts/rebuilt/case_ids",
+        "/execution"
+      ],
+      "scoped_ids": [
+        "INV_POST",
+        "INV_PRE"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Two fixed-state inverse-wallet revaluations.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-06",
+      "register_pointer": "/rows/235/fields/0",
+      "expected": "Central/one-sided FD tại smooth/kink points; h-sensitivity và finite domains được giữ; không rerun policy trong Greek oracle.",
+      "historical_followup_pointer": "/followups/5",
+      "lane": "A120",
+      "evidence_pointers": [
+        "/role_receipts/direct/case_ids",
+        "/role_receipts/rebuilt/case_ids",
+        "/execution"
+      ],
+      "scoped_ids": [
+        "CALL_KINK",
+        "PUT_KINK"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Two policy-frozen one-sided kink checks. Other smooth-point and risk profiles retain independent scope.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:LEG-06",
+      "register_pointer": "/rows/251/fields/0",
+      "expected": "Fee input/output/third currency, quote-size buy, min-notional/lots và zero after rounding: actual next-leg funds đúng.",
+      "historical_followup_pointer": "/followups/16",
+      "lane": "A120",
+      "evidence_pointers": [
+        "/role_receipts/direct/case_ids",
+        "/role_receipts/rebuilt/case_ids",
+        "/execution"
+      ],
+      "scoped_ids": [
+        "input_fee_lots",
+        "minimum_lot_refusal",
+        "minimum_notional_refusal",
+        "output_fee",
+        "quote_fee_inclusive",
+        "third_currency_fee",
+        "zero_after_rounding"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Fee-currency and rounding/minimum controls on actual next-leg funds.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:ATM-10",
+      "register_pointer": "/rows/267/fields/0",
+      "expected": "Parent cancellation/replacement race với atomic matched partials; accepted remaining target/resources không bị reuse hai lần.",
+      "historical_followup_pointer": null,
+      "lane": "A121B",
+      "evidence_pointers": [
+        "/cases",
+        "/successor",
+        "/retained_failed_preflight"
+      ],
+      "scoped_ids": [
+        "C02",
+        "C04",
+        "C07"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "C02/C04/C07 and C02 snapshot lifetime. Direct atomic causation identifiers, full roster and external venue evidence remain separate.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:API-04",
+      "register_pointer": "/rows/105/fields/0",
+      "expected": "Absolute path/symlink traversal/pickle trong archive không được execute hoặc đọc ngoài allowlist",
+      "historical_followup_pointer": null,
+      "lane": "A122B",
+      "evidence_pointers": [
+        "/successor/cases_both_roles",
+        "/successor/terminal/roles",
+        "/prior_failed_control"
+      ],
+      "scoped_ids": [
+        "tests.apf_q12113.test_archive_format_rejection::test_json_positive_control_uses_current_reader_and_same_public_route",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[npz]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[parquet]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[pickle]",
+        "tests.apf_q12113.test_archive_format_rejection::test_pickle_payload_labeled_json_is_not_unpickled",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[../outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[./x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[/tmp/outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[file:///tmp/x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[https://example.invalid/x]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables/../x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables//x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables\\\\x.json]",
+        "tests.apf_q12113.test_sources::test_parent_symlink_swap_at_open_cannot_escape",
+        "tests.apf_q12113.test_sources::test_symlink_root_parent_and_table_parent_are_rejected"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "APF archive format, path and safe JSON readback in registered synthetic directory scope.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:CAU-11",
+      "register_pointer": "/rows/280/fields/0",
+      "expected": "Dynamic refit schedule không biết trước fold end; model namespace đổi không mặc định market-state event; trigger causal.",
+      "historical_followup_pointer": "/followups/14",
+      "lane": "A122B",
+      "evidence_pointers": [
+        "/successor/cases_both_roles",
+        "/successor/terminal/roles",
+        "/prior_failed_control"
+      ],
+      "scoped_ids": [
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[dynamic_refit]",
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[namespace_only]"
+      ],
+      "scope_status": "GUARDED_UNSUPPORTED_SCOPE",
+      "remaining": "Explicit refusals for dynamic_refit and namespace_only. No supported dynamic execution claim.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:R121-05",
+      "register_pointer": "/rows/194/fields/2",
+      "expected": "Raise discard staged batch; success preserves per-command semantics, no new all-or-none.",
+      "historical_followup_pointer": "/followups/8",
+      "lane": "A123",
+      "evidence_pointers": [
+        "/terminal/roles",
+        "/case_ids_both_roles"
+      ],
+      "scoped_ids": [
+        "tests.native_event.test_q12103_ffi::test_q12103_callback_raise_discards_only_unsubmitted_rows_and_preserves_fills"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Reset/fresh equality and poisoned-owner refusal supplement separate A114 compound callback proof.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:R121-09",
+      "register_pointer": "/rows/198/fields/2",
+      "expected": "Incremental equals full-recompute oracle; position-only cache key fails test.",
+      "historical_followup_pointer": null,
+      "lane": "A123",
+      "evidence_pointers": [
+        "/terminal/roles",
+        "/case_ids_both_roles"
+      ],
+      "scoped_ids": [
+        "tests.risk_q12107.test_vintages_and_identity::test_changed_planner_budget_does_not_reuse_exhausted_candidate_report",
+        "tests.risk_q12107.test_vintages_and_identity::test_same_scenario_id_with_changed_content_recomputes_loss",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[commitment]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[due]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[fx]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[interest]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[mark]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[profile_content]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[profile_revision]",
+        "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[reservation]"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Risk and planner cache decisions on bounded initial states. Retention/soak not measured here.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:LEG-07",
+      "register_pointer": "/rows/252/fields/0",
+      "expected": "Four-leg graph có transfer/claim dependency; next leg không consume chưa settled; target currency mismatch explicit.",
+      "historical_followup_pointer": null,
+      "lane": "A124",
+      "evidence_pointers": [
+        "/terminal/roles",
+        "/mismatch_errors"
+      ],
+      "scoped_ids": [
+        "PAID_NOT_RECEIVED",
+        "PRE_SETTLE",
+        "SETTLED_FILL",
+        "TARGET_CURRENCY_MISMATCH"
+      ],
+      "scope_status": "EXACT_CURRENT_SCOPED",
+      "remaining": "Fixed four-leg redemption/claim dependency and currency mismatch. Other instrument profiles and venue transfer outside the registered fixture.",
+      "evidence_class": "CONFORMANCE_SYNTHETIC",
+      "whole_requirement_pass": false
+    }
+  ],
+  "scope_count": {
+    "fields": 16,
+    "registered_lane_units_per_installed_role": 60,
+    "new_test_runs_in_this_readback": 0,
+    "new_full_clause_passes": 0
+  },
+  "open": {
+    "ACC-09": {
+      "pointer": "/rows/306/fields/0",
+      "remaining": "Complete mandatory clauses beyond the named current portions and include affected route/native comparison."
+    },
+    "ACC-12": {
+      "pointer": "/rows/309/fields/0",
+      "remaining": "Owner-reviewed exact scope, observed integration, externally authorized calibration, and workflow evidence are separate."
+    }
+  },
+  "hosted_ci_runs": 0
+}

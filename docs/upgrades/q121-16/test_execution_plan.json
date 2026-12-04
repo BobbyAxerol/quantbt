@@ -1,0 +1,40 @@
+{
+  "schema": "quantbt.q12116.test_execution_plan.v1",
+  "phase": "Q121-16",
+  "authorization": "OWNER_APPROVED_LOCAL_ONLY",
+  "entry_commit": "0128b04",
+  "external_scratch": [
+    "/tmp/quantbt-q12116-attempt-001/consumer-wheel",
+    "/tmp/quantbt-q12116-attempt-001/consumer-sdist",
+    "/tmp/quantbt-q12116-attempt-001/consumer-wheel-final",
+    "/tmp/quantbt-q12116-attempt-001/consumer-sdist-final"
+  ],
+  "internal_scratch_children": [
+    "cargo", "core-build", "sdist-build", "native-import", "pytest", "numba",
+    "hypothesis", "uv-cache", "core-build-v3", "sdist-build-v3"
+  ],
+  "pair": {"core": "1.2.1", "native": "0.4.4"},
+  "limits": {
+    "numeric_threads": 1,
+    "concurrent_build_or_test_owners": 1,
+    "owned_rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296,
+    "retained_bytes": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "forecast_peak_incremental_bytes": 3221225472,
+    "per_command_timeout_seconds": 900
+  },
+  "sequence": [
+    "resource_and_source_admission",
+    "version_registry_handshake_and_independent_challenges",
+    "native_and_core_offline_build",
+    "exact_artifact_privacy_and_member_verification",
+    "outside_checkout_wheel_consumer",
+    "sdist_to_wheel_outside_checkout_consumer",
+    "applicable_regression_and_installed_public_visual_examples",
+    "source_final_traceability_review_and_host_cleanup"
+  ],
+  "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED"
+}

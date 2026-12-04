@@ -37,13 +37,10 @@ def test_original_historical_baselines_are_still_admitted(path):
 
 
 @pytest.mark.parametrize("path", SOURCES)
-def test_current_source_is_exact_final_reviewed_blob(path):
+def test_current_source_matches_reviewed_q121_successor(path):
     entry = SOURCES[path]
-    from tools.m5_12_source_guard import verify_current_source
-    current = verify_current_source()
-    assert current["current_source_qualified"] and current["historical_receipts_unchanged"]
-    assert (guard.ROOT / path).read_bytes() == blob(current["source_commit"], path)
-    guard.assert_protected(path, entry["baseline_sha256"])
+    from tools.q121_runtime.current_source import convergence_profile
+    convergence_profile().assert_member(path, entry["baseline_sha256"])
 
 
 @pytest.mark.parametrize("path", SOURCES)
@@ -71,11 +68,15 @@ def test_unknown_path_has_no_amendment_admission():
 
 
 def test_existing_public_mode5_stripping_is_preserved():
+    from tools.q121_runtime.current_source import profile
+
     path = "src/quantbt/walkforward.py"
-    guard.assert_protected(path, BASELINES[0]["protected_sources"][path])
+    historical = profile()
+    expected = BASELINES[0]["protected_sources"][path]
+    archived = guard.committed_blob(historical.source_commit, path, historical.members[path])
+    guard.assert_protected_bytes(path, expected, archived)
     with pytest.raises(AssertionError, match="unreviewed Mode5 public bytes"):
-        guard.assert_protected_bytes(path, BASELINES[0]["protected_sources"][path],
-                                     (guard.ROOT / path).read_bytes() + b"\n# mutation\n")
+        guard.assert_protected_bytes(path, expected, archived + b"\n# mutation\n")
 
 
 def test_manifest_digest_is_the_pinned_identity():

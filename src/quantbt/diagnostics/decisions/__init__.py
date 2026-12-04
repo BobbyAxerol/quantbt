@@ -2,7 +2,8 @@
 
 from .contracts import (FoldDecisionEvidence, FoldSlot, MetricSupplement, ReportCohort,
                         RetainedAccountReport, RetainedInterval)
+from .forward_evidence import freeze_regime_forward_evidence
 from .report import ResearchDecisionReport
 
 __all__=['FoldDecisionEvidence','FoldSlot','MetricSupplement','ReportCohort',
-         'RetainedAccountReport','RetainedInterval','ResearchDecisionReport']
+         'RetainedAccountReport','RetainedInterval','ResearchDecisionReport','freeze_regime_forward_evidence']

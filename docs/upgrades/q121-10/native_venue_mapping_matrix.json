@@ -1,0 +1,8 @@
+{
+  "generic_native_locus": "EXECUTABLE_MODELED_NOT_VENUE_NATIVE_API",
+  "mapping_status": "NOT_CLAIMED",
+  "missing_evidence": "No new source acquisition authorized; no native venue payload is advertised",
+  "profile_reference": "oco_bracket_profiles.md",
+  "schema": "quantbt.q12110.venue_profiles.v1",
+  "verified_effective_dated_native_attached_profiles": []
+}

@@ -1,0 +1,840 @@
+{
+  "actual_local_execution": {
+    "affected_each_role": [
+      "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+      "tests/diagnostics/test_quick_native_cash.py::test_native_cash_refuses_other_results_manifests_and_account_routes",
+      "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+      "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]",
+      "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+      "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal",
+      "tests/q12116/test_physical_action_durable_receipts.py::test_durable_v6_preserves_owner_correction_and_client_receipts[35-cross]"
+    ],
+    "predecessor_each_role": ".maturin/convergence-acceptance/attempt-197-install-prep/detached_suffix.py::test_a189_owned_spot_checkpoint_restores_without_replaying_prefix",
+    "receipt": "docs/upgrades/oma/convergence-a197c-cor12-installed.json",
+    "roles": [
+      "direct",
+      "rebuilt"
+    ]
+  },
+  "ci_required_when_applicable": [
+    "01",
+    "11",
+    "12",
+    "19",
+    "27",
+    "28",
+    "29"
+  ],
+  "final_release_open": 29,
+  "guide_inputs_sha256": {
+    ".maturin/convergence-acceptance/attempt-197c-installed/selectors.json": "66a4e17f4a301c2dbc45c148036512435637abcd0d822469b3b0e55a3cd113ab",
+    "docs/upgrades/convergence-a178-b6-local-proof-successor.json": "eba0061310c07de559e2e7c8f36fceb9db893983faf7853a10436ee7b68e89d6",
+    "docs/upgrades/convergence-a179-modeled-technical-pre-ci.json": "794e6add4b04a28a0fffa8a13a59b4c859d7966824b45903bdd27d6550ab7dd9",
+    "docs/upgrades/oma/convergence-a197c-cor12-installed.json": "0e3597924172dfc3e35e4e886dd6293a50a134326ded54ef292106ae6f618bda",
+    "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json": "65e1a792abd5cd520f3160a2a9d25d0ae7cc3e10f31388210bf7d60836be4d5b",
+    "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+  },
+  "new_original_or_paper_payload_reads": 0,
+  "prior_receipts_keep_own_runtime": true,
+  "remaining_v11_01_exact_role_rebind": 7,
+  "required_late_receipt_joint_selectors": [
+    "tests/diagnostics/test_regime_provider_vintages.py::test_funding_uses_inclusive_publication_cutoff_and_separate_rate_vintages",
+    "tests/apf_q12114/test_execution_stages.py::test_equal_economic_clock_with_late_receipts_can_support_restated_attribution",
+    "tests/q12116/test_expiry_boundary_handoff.py::test_expiry_state_then_receipt_cross_two_detached_boundaries",
+    "tests/q12116/test_expiry_correction_composition.py::test_learned_after_expiry_correction_and_receipts_cross_two_detached_boundaries"
+  ],
+  "ri10_production": "PLAN_ONLY",
+  "ri_f_looks": 0,
+  "ri_f_outcomes": 0,
+  "rows": [
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Checkout SHA/tree, package source parity and installed native/core consumer logs.",
+      "exact_a197c_component_selectors_each_role": [
+        ".maturin/convergence-acceptance/attempt-197-install-prep/detached_suffix.py::test_a189_owned_spot_checkpoint_restores_without_replaying_prefix"
+      ],
+      "guide_line": 3247,
+      "id": "RI:SIGNOFF-01",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-01/12 and Q121",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/0"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/0"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/0"
+        },
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_FINAL_TUPLE_OPEN"
+      }
+    },
+    {
+      "authorized_modeled_scope": {
+        "original_authority": "OPEN, 0/4 registered Original inputs admitted.",
+        "pointer": "/ri",
+        "receipt": "docs/upgrades/convergence-a179-modeled-technical-pre-ci.json",
+        "scope": "Modeled A01/A04/A06 on A151. A197C only reran the attached A04 bridge."
+      },
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal"
+      ],
+      "guide_line": 3248,
+      "id": "RI:SIGNOFF-02",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-01/02, Q121 and archive custodians",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/1"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/1"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/1"
+        },
+        "classification": "MANDATORY_B6",
+        "status": "BLOCKED_SOURCE_AUTHORITY"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity"
+      ],
+      "guide_line": 3249,
+      "id": "RI:SIGNOFF-03",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-02/03 and market data owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/2"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/2"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/2"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_EXACT_JOIN_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_refuses_other_results_manifests_and_account_routes",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+      ],
+      "guide_line": 3250,
+      "id": "RI:SIGNOFF-04",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-04 and Q121 account/valuation",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/3"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/3"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/3"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3251,
+      "id": "RI:SIGNOFF-05",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-05 and strategy/account owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/4"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/4"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/4"
+        },
+        "classification": "MANDATORY_B6_V11_16",
+        "status": "BLOCKED_ORIGINAL_WITNESS"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3252,
+      "id": "RI:SIGNOFF-06",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-06 and WFO/Mode 5",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/5"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/5"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/5"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3253,
+      "id": "RI:SIGNOFF-07",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-07/08, QMS and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/6"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/6"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/6"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3254,
+      "id": "RI:SIGNOFF-08",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-08/12, WFO and Q121",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/7"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/7"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/7"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ROUTE_AND_WORKLOAD_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain"
+      ],
+      "guide_line": 3255,
+      "id": "RI:SIGNOFF-09",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-09/10, portfolio and Q121",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/8"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/8"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/8"
+        },
+        "classification": "MANDATORY_B6_ALC05_V11_16",
+        "status": "BLOCKED_ORIGINAL_AND_SIGNED_AUTHORITY"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+      ],
+      "guide_line": 3256,
+      "id": "RI:SIGNOFF-10",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-11 and presentation owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/9"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/9"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/9"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_TRANSPORT_DELTA_OPEN"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Native/Rust/ABI and clean-consumer artifacts; attach only executed restore/performance cases.",
+      "exact_a197c_component_selectors_each_role": [
+        "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal",
+        "tests/q12116/test_physical_action_durable_receipts.py::test_durable_v6_preserves_owner_correction_and_client_receipts[35-cross]",
+        ".maturin/convergence-acceptance/attempt-197-install-prep/detached_suffix.py::test_a189_owned_spot_checkpoint_restores_without_replaying_prefix"
+      ],
+      "guide_line": 3257,
+      "id": "RI:SIGNOFF-11",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-12, Q121 and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/10"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/10"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/10"
+        },
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_APPLICABLE_EXIT_OPEN"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Both approved workflow runs, six job/CPython receipts and artifact review for exact SHA/tree.",
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3258,
+      "id": "RI:SIGNOFF-12",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-12 and release owner",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/11"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/11"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/11"
+        },
+        "classification": "MANDATORY_B6",
+        "status": "BLOCKED_ON_APPLIED_AD_AND_AUTHORITY"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3262,
+      "id": "RI:SIGNOFF-13",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-04/05 and original account owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/12"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/12"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/12"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3263,
+      "id": "RI:SIGNOFF-14",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-05/11 and strategy owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/13"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/13"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/13"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ORIGINAL_PILOT_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3264,
+      "id": "RI:SIGNOFF-15",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-06/07 and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/14"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/14"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/14"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ELIGIBLE_BANK_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3265,
+      "id": "RI:SIGNOFF-16",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-07/08 and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/15"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/15"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/15"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_MATCHED_ACTUAL_POLICY_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3266,
+      "id": "RI:SIGNOFF-17",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-09/10 and portfolio owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/16"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/16"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/16"
+        },
+        "classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "status": "BLOCKED_ACTUAL_COHORT_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3267,
+      "id": "RI:SIGNOFF-18",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-11, strategy owners and independent reviewer",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/17"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/17"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/17"
+        },
+        "classification": "PROFILE_CONDITIONAL_SCIENTIFIC_USABILITY",
+        "status": "BLOCKED_AUTHENTICATED_REVIEW_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Canonical producer, typed consumer/case roster and clean installed artifact receipt.",
+      "exact_a197c_component_selectors_each_role": [
+        "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]",
+        "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests/q12116/test_physical_action_durable_receipts.py::test_durable_v6_preserves_owner_correction_and_client_receipts[35-cross]",
+        ".maturin/convergence-acceptance/attempt-197-install-prep/detached_suffix.py::test_a189_owned_spot_checkpoint_restores_without_replaying_prefix"
+      ],
+      "guide_line": 3273,
+      "id": "RI:SIGNOFF-19",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-01/02/04/12 and Q121",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/18"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/18"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/18"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+      ],
+      "guide_line": 3274,
+      "id": "RI:SIGNOFF-20",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-02/03/09/12 and dossier owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/19"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/19"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/19"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ACTUAL_ARCHIVE_AUTHORITY_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3275,
+      "id": "RI:SIGNOFF-21",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-04 and Q121 account owner",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/20"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/20"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/20"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "SCOPED_LOCAL_ACCOUNT_PROFILE_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3276,
+      "id": "RI:SIGNOFF-22",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-06/07 and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/21"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/21"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/21"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ESTIMATOR_SCOPE_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3277,
+      "id": "RI:SIGNOFF-23",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-11, access and data owners, operator and independent reviewer",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/22"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/22"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/22"
+        },
+        "classification": "PROTECTED_RI_F",
+        "status": "ZERO_LOOKS_ZERO_OUTCOMES"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [
+        "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal",
+        "tests/q12116/test_physical_action_durable_receipts.py::test_durable_v6_preserves_owner_correction_and_client_receipts[35-cross]"
+      ],
+      "guide_line": 3278,
+      "id": "RI:SIGNOFF-24",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-05/11 and Q121 evidence owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/23"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/23"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/23"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_ORIGINAL_LIFECYCLE_OPEN"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3279,
+      "id": "RI:SIGNOFF-25",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-07 and portfolio risk owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/24"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/24"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/24"
+        },
+        "classification": "PROFILE_CONDITIONAL",
+        "status": "BLOCKED_ACTUAL_SCENARIO_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+      "evidence_required_for_ci": null,
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3280,
+      "id": "RI:SIGNOFF-26",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-09/10, portfolio and Q121",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/25"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/25"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/25"
+        },
+        "classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "status": "BLOCKED_ORIGINAL_DISPLACEMENT_IF_CLAIMED"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Provider test jobs/raw roster, archive, and exact checkout/artifact hashes.",
+      "exact_a197c_component_selectors_each_role": [],
+      "guide_line": 3281,
+      "id": "RI:SIGNOFF-27",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-02/03/12 and WFO",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/26"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/26"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/26"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_PROVIDER_SCOPE_OPEN"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Exact package/smoke and the slice/dossier cases actually included, with artifact hashes.",
+      "exact_a197c_component_selectors_each_role": [
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+      ],
+      "guide_line": 3282,
+      "id": "RI:SIGNOFF-28",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-11/12 and strategy owners",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/27"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/27"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/27"
+        },
+        "classification": "RETAINED_PROFILE_CONTROLS",
+        "status": "SCOPED_LOCAL_SLICE_AND_TRANSPORT_OPEN"
+      }
+    },
+    {
+      "ci_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+      "evidence_required_for_ci": "Both workflows and six jobs, per-job archive/hash and final review, rollback and release-dossier references.",
+      "exact_a197c_component_selectors_each_role": [
+        "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+        "tests/diagnostics/test_quick_native_cash.py::test_native_cash_refuses_other_results_manifests_and_account_routes",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+        "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]",
+        "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+        "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal",
+        "tests/q12116/test_physical_action_durable_receipts.py::test_durable_v6_preserves_owner_correction_and_client_receipts[35-cross]",
+        ".maturin/convergence-acceptance/attempt-197-install-prep/detached_suffix.py::test_a189_owned_spot_checkpoint_restores_without_replaying_prefix"
+      ],
+      "guide_line": 3283,
+      "id": "RI:SIGNOFF-29",
+      "release_status": "OPEN",
+      "responsible_owners": "RI-12, Q121, WFO and release owner",
+      "source": {
+        "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+        "pointer": "/delivery_checks/28"
+      },
+      "technical_baseline": {
+        "a166": {
+          "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+          "pointer": "/rows/28"
+        },
+        "a178": {
+          "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+          "pointer": "/ri/step58_rows/28"
+        },
+        "classification": "MANDATORY_B6",
+        "status": "LOCAL_COMPONENT_MET_FINAL_TRACEABILITY_OPEN"
+      }
+    }
+  ],
+  "runtime": "7d988319d43bfe89acb04d4cfc233ab69eb85351",
+  "schema": "quantbt.convergence.a197c.ri_step58_evidence_join.v1",
+  "status": "EXACT_LOCAL_COMPONENTS_JOINED_RELEASE_OPEN",
+  "tree": "ef94ad36ae3dd9ab15c650831297bde6939d3543",
+  "verification_commit": "7d988319d43bfe89acb04d4cfc233ab69eb85351"
+}

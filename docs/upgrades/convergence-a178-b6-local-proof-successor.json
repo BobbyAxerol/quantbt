@@ -1,0 +1,818 @@
+{
+  "schema": "quantbt.convergence.a178-b6-local-proof-successor.v1",
+  "status": "LOCAL_EVIDENCE_BOUND_AD_AUTHORITY_OPEN",
+  "checked_checkout": {
+    "commit": "c22c5d5190c7d930253e1e36badcd43581278a8b",
+    "tree": "81463c48c1d4c02ce198d7242d04126021a569e2"
+  },
+  "prior_review_checkout": {
+    "commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+    "tree": "7579923ab4037cf60a5c42720bab1506fc50fee6"
+  },
+  "technical_input_paths_unchanged": [
+    "AGENTS.md",
+    ".github",
+    "src",
+    "rust",
+    "tools",
+    "tests",
+    "examples",
+    "contracts",
+    "pyproject.toml",
+    "MANIFEST.in",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "uv.lock",
+    "rust-toolchain.toml"
+  ],
+  "documentation_delta_paths": [
+    "docs/upgrades/CONVERGENCE_ACCEPTANCE.md",
+    "docs/upgrades/convergence-a172-pre-ci-dossier.json",
+    "docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md",
+    "docs/upgrades/q121-16/convergence-a170-lattice-parent-reserve-a151.json",
+    "docs/upgrades/q121-16/convergence-a173-foreign-debt-detached-a151.json",
+    "docs/upgrades/q121-16/convergence-a174-r06-component-join.json",
+    "docs/upgrades/q121-16/convergence-a175-foreign-debt-a151-rollback.json",
+    "docs/upgrades/q121-16/convergence-a176-paid-expiry-a151-rollback.json",
+    "docs/upgrades/q121-16/convergence-a177-cau05-received-quotes-a151.json",
+    "docs/upgrades/ri/convergence-a171-rerun-partition.json",
+    "upgrade/QUANTBT_THREE_TRACK_CONVERGENCE_NEXT_ACT_V1_VI.md",
+    "upgrade/implement.md"
+  ],
+  "evidence": {
+    "A172": {
+      "path": "docs/upgrades/convergence-a172-pre-ci-dossier.json",
+      "bytes": 16008,
+      "sha256": "33e593c5621dd484b8092f246cbbac22b8d151d242715b859e441f8126b0c9ad"
+    },
+    "A158": {
+      "path": "docs/upgrades/convergence-a158-owner-scope-dispositions.json",
+      "bytes": 7828,
+      "sha256": "c6431776b99d5e525aac35ac6f5b4c0a6c064e168c44917249d0e946a1c79cb3"
+    },
+    "ri_predecessor": {
+      "path": "docs/upgrades/ri/convergence-b6-a166-signoff-successor.json",
+      "bytes": 45386,
+      "sha256": "65e1a792abd5cd520f3160a2a9d25d0ae7cc3e10f31388210bf7d60836be4d5b"
+    },
+    "step58": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json",
+      "bytes": 22262,
+      "sha256": "80187ff03dec8ce4949c84e5bf99cea6eaccadf4d24d1d7bd0006f9e2a10345d"
+    },
+    "int02": {
+      "path": "docs/upgrades/ri/convergence-int02-source-intake.json",
+      "bytes": 10102,
+      "sha256": "1b2bed6563625a2f10859ba4b5e4537fac1229b45ab71b4b25f685f3c2474902"
+    },
+    "A171": {
+      "path": "docs/upgrades/ri/convergence-a171-rerun-partition.json",
+      "bytes": 15768,
+      "sha256": "7b66cf92661255fe78878d6d87bd46bc525051c68c02652ee328439804801cdc"
+    },
+    "A155": {
+      "path": "docs/upgrades/ri/convergence-a155-v11-01-installed-readback.json",
+      "bytes": 11481,
+      "sha256": "7476bc7d0293b0dfabe6deb6132a7708a9524265f8080443e864fff62028b6d4"
+    },
+    "OMA_modeled": {
+      "path": "docs/upgrades/oma/convergence-b6-final-scope-review.json",
+      "bytes": 240863,
+      "sha256": "e269f22ffc194dea01479eef042fde79235d249b70326d52b75f6c3af9630fd3"
+    },
+    "A161": {
+      "path": "docs/upgrades/oma/convergence-a161-sealed-feedback-rollback.json",
+      "bytes": 8619,
+      "sha256": "cd699415e3ac02361ef48d0b76124796b9fd574d121f745a0c6b8d284a6a87b0"
+    },
+    "A162": {
+      "path": "docs/upgrades/oma/convergence-a162-fixed-fact-rollback.json",
+      "bytes": 58478,
+      "sha256": "f007f23e457ede2b6735ea5eabbd7daf9ba781b15f994e6ca3a2cc4e75f870de"
+    },
+    "A173": {
+      "path": "docs/upgrades/q121-16/convergence-a173-foreign-debt-detached-a151.json",
+      "bytes": 17487,
+      "sha256": "92d386287f1c5eaa08c19382e1d8a0368f123d3dfd953dce7d4fd9ab4ef4b564"
+    },
+    "A174": {
+      "path": "docs/upgrades/q121-16/convergence-a174-r06-component-join.json",
+      "bytes": 8838,
+      "sha256": "d5e4e0ce39fcde69a21e0c41070ceb3a0b4007d31cf7c6cd12d3e504b313ebc2"
+    },
+    "A175": {
+      "path": "docs/upgrades/q121-16/convergence-a175-foreign-debt-a151-rollback.json",
+      "bytes": 40662,
+      "sha256": "946f146f9148df73a594d2e038d85aadbd5008d240568a93a078e7a881a10d7b"
+    },
+    "A176": {
+      "path": "docs/upgrades/q121-16/convergence-a176-paid-expiry-a151-rollback.json",
+      "bytes": 73759,
+      "sha256": "3955d434590e331cba8c57b538d582cc98c899d984fd86676105f1807be8377a"
+    },
+    "A177": {
+      "path": "docs/upgrades/q121-16/convergence-a177-cau05-received-quotes-a151.json",
+      "bytes": 13950,
+      "sha256": "78dc92e2eca53ab3962588e646b3e006e0f2372d3d5cdc1db76873a8b581729c"
+    },
+    "R07": {
+      "path": "docs/upgrades/q121-16/convergence-r07-resource-dispositions.json",
+      "bytes": 17899,
+      "sha256": "663308509863caec316962e471bdab568cfe732d9effb6e6a4a0d73ef224931b"
+    }
+  },
+  "runtime_raw_rechecked": [
+    {
+      "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-ri-reader-exact.xml",
+      "bytes": 32914,
+      "sha256": "fa762a658ad3ec241b8136414a5dd57e5dc3afb60a2878807a42e57c4a9125de"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-ri-native-exact.xml",
+      "bytes": 49493,
+      "sha256": "2a5f13f54722685425430bc29cff5249b8ccc2a80c004bff58f98116b4592b6c"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+      "bytes": 32914,
+      "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+      "bytes": 43111,
+      "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-152/direct.xml",
+      "bytes": 6278,
+      "sha256": "96d909a52c6678d2d8151557fcacbfa4824a2a1d123bf5ce9de60bc050319f0a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-ri-reader-exact.xml",
+      "bytes": 32914,
+      "sha256": "d639605fd25d74eeb49b7916e14a740b1a388d8c966fc7dd8847a01cd51f0b76"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-ri-native-exact.xml",
+      "bytes": 49493,
+      "sha256": "a81699c08713f2840d32675599eb87b33092380aedb05dc0a5604b62b2f7c755"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+      "bytes": 32914,
+      "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+      "bytes": 43111,
+      "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-152/rebuilt.xml",
+      "bytes": 6278,
+      "sha256": "14bd3cd047e0df71efaa6cc44358afbb05b931abd5b23774d330cc330d70d52a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-171/source-origin.json",
+      "bytes": 271,
+      "sha256": "9089afdef8f3477f9f2c9139e04ffec365e49042e8328166641194aa1dd6ed0f"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-171/source.log",
+      "bytes": 180,
+      "sha256": "4cb139710410777eed3e85a62399d4670bb73f2dfb36c7eb167651224a711a29"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-171/source.time",
+      "bytes": 946,
+      "sha256": "77c774edf344700023686e7ae9610c4742a147e8f7d425e64651007e5df28da1"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-171/source.xml",
+      "bytes": 20934,
+      "sha256": "93014fd0afa78040df7e08a2af28f698aafd2eac456795af4f3adff6724bce16"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-173/entry.json",
+      "bytes": 37605,
+      "sha256": "2177c8db0b7c81759d8f3767e49c07c1ac9563e45a4b060a01dc20f144e71176"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-173/execution.json",
+      "bytes": 3250,
+      "sha256": "f3a467cffa4a2e347f3a3953c7aeeda7f4a8a46d769f121be62b4feb4da1c7da"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-173/seal.py",
+      "bytes": 6232,
+      "sha256": "340472f6ac38c104e7e42805463a8b51256e2c512d0f2cc1ce17f46b7a77f68e"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-175/entry.json",
+      "bytes": 47713,
+      "sha256": "c69d4fa0b4429a2021005dd1395aecaca13df7277b9d085e2a6e3af5496d5f3f"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-175/execution.json",
+      "bytes": 9932,
+      "sha256": "34a6b4dc801f9f0ffc1b821522798d50e99e857f5c9bf8200b0f31077e7c3db7"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-175/seal.py",
+      "bytes": 8992,
+      "sha256": "d3e96af6a3cc0493cf89b3300be057fe3f6783394944b19cfcce85ddea61b6f9"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-176/entry.json",
+      "bytes": 26957,
+      "sha256": "b9958c44b0e51787fe0207006127151286c2424419fb9070f097903d6516e3ae"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-176/execution.json",
+      "bytes": 10256,
+      "sha256": "60e87085baa4281825926abac94b097a2ac2a3db503eaecfc85b9f230e83f182"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-176/seal.py",
+      "bytes": 11342,
+      "sha256": "3bc6d125c97735d95420383ea5ad7d4e0c471ba6d2fd95efb1636e1afbf18177"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-177/direct.xml",
+      "bytes": 397,
+      "sha256": "4608be2d7778d4f09893e9a95577fcd117c6f13b620bfe0de7510ada6dd7e7d3"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-177/rebuilt.xml",
+      "bytes": 397,
+      "sha256": "29d37f63559d4335a9c1ef142cb8861e4e8b1e09a0ce5ecf588803d863f046b9"
+    }
+  ],
+  "artifacts": {
+    "core": [
+      {
+        "path": ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "bytes": 2644317,
+        "sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "bytes": 2226987,
+        "sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "bytes": 2644317,
+        "sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+      }
+    ],
+    "native": {
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "bytes": 7962315,
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+    },
+    "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c"
+  },
+  "ri": {
+    "step58_rows": [
+      {
+        "id": "RI:SIGNOFF-01",
+        "step58_pointer": "/delivery_checks/0",
+        "guide_line": 3247,
+        "predecessor_pointer": "/rows/0",
+        "ad_classification": "MANDATORY_B6",
+        "ad_status": "LOCAL_COMPONENT_MET_FINAL_TUPLE_OPEN",
+        "new_local_attachments": [
+          "A171",
+          "A172"
+        ],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-02",
+        "step58_pointer": "/delivery_checks/1",
+        "guide_line": 3248,
+        "predecessor_pointer": "/rows/1",
+        "ad_classification": "MANDATORY_B6",
+        "ad_status": "BLOCKED_SOURCE_AUTHORITY",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-03",
+        "step58_pointer": "/delivery_checks/2",
+        "guide_line": 3249,
+        "predecessor_pointer": "/rows/2",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_EXACT_JOIN_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-04",
+        "step58_pointer": "/delivery_checks/3",
+        "guide_line": 3250,
+        "predecessor_pointer": "/rows/3",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-05",
+        "step58_pointer": "/delivery_checks/4",
+        "guide_line": 3251,
+        "predecessor_pointer": "/rows/4",
+        "ad_classification": "MANDATORY_B6_V11_16",
+        "ad_status": "BLOCKED_ORIGINAL_WITNESS",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-06",
+        "step58_pointer": "/delivery_checks/5",
+        "guide_line": 3252,
+        "predecessor_pointer": "/rows/5",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-07",
+        "step58_pointer": "/delivery_checks/6",
+        "guide_line": 3253,
+        "predecessor_pointer": "/rows/6",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "SCOPED_LOCAL_ADMITTED_WORKLOAD_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-08",
+        "step58_pointer": "/delivery_checks/7",
+        "guide_line": 3254,
+        "predecessor_pointer": "/rows/7",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_ROUTE_AND_WORKLOAD_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-09",
+        "step58_pointer": "/delivery_checks/8",
+        "guide_line": 3255,
+        "predecessor_pointer": "/rows/8",
+        "ad_classification": "MANDATORY_B6_ALC05_V11_16",
+        "ad_status": "BLOCKED_ORIGINAL_AND_SIGNED_AUTHORITY",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-10",
+        "step58_pointer": "/delivery_checks/9",
+        "guide_line": 3256,
+        "predecessor_pointer": "/rows/9",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_TRANSPORT_DELTA_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-11",
+        "step58_pointer": "/delivery_checks/10",
+        "guide_line": 3257,
+        "predecessor_pointer": "/rows/10",
+        "ad_classification": "MANDATORY_B6",
+        "ad_status": "LOCAL_COMPONENT_MET_APPLICABLE_EXIT_OPEN",
+        "new_local_attachments": [
+          "A171",
+          "A172",
+          "A173",
+          "A175",
+          "A176",
+          "A177"
+        ],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-12",
+        "step58_pointer": "/delivery_checks/11",
+        "guide_line": 3258,
+        "predecessor_pointer": "/rows/11",
+        "ad_classification": "MANDATORY_B6",
+        "ad_status": "BLOCKED_ON_APPLIED_AD_AND_AUTHORITY",
+        "new_local_attachments": [],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-13",
+        "step58_pointer": "/delivery_checks/12",
+        "guide_line": 3262,
+        "predecessor_pointer": "/rows/12",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-14",
+        "step58_pointer": "/delivery_checks/13",
+        "guide_line": 3263,
+        "predecessor_pointer": "/rows/13",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "BLOCKED_ORIGINAL_PILOT_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-15",
+        "step58_pointer": "/delivery_checks/14",
+        "guide_line": 3264,
+        "predecessor_pointer": "/rows/14",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "BLOCKED_ELIGIBLE_BANK_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-16",
+        "step58_pointer": "/delivery_checks/15",
+        "guide_line": 3265,
+        "predecessor_pointer": "/rows/15",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "BLOCKED_MATCHED_ACTUAL_POLICY_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-17",
+        "step58_pointer": "/delivery_checks/16",
+        "guide_line": 3266,
+        "predecessor_pointer": "/rows/16",
+        "ad_classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "ad_status": "BLOCKED_ACTUAL_COHORT_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-18",
+        "step58_pointer": "/delivery_checks/17",
+        "guide_line": 3267,
+        "predecessor_pointer": "/rows/17",
+        "ad_classification": "PROFILE_CONDITIONAL_SCIENTIFIC_USABILITY",
+        "ad_status": "BLOCKED_AUTHENTICATED_REVIEW_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-19",
+        "step58_pointer": "/delivery_checks/18",
+        "guide_line": 3273,
+        "predecessor_pointer": "/rows/18",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_ACTUAL_AUTHORITY_OPEN",
+        "new_local_attachments": [],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-20",
+        "step58_pointer": "/delivery_checks/19",
+        "guide_line": 3274,
+        "predecessor_pointer": "/rows/19",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_ACTUAL_ARCHIVE_AUTHORITY_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-21",
+        "step58_pointer": "/delivery_checks/20",
+        "guide_line": 3275,
+        "predecessor_pointer": "/rows/20",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "SCOPED_LOCAL_ACCOUNT_PROFILE_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-22",
+        "step58_pointer": "/delivery_checks/21",
+        "guide_line": 3276,
+        "predecessor_pointer": "/rows/21",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "BLOCKED_ESTIMATOR_SCOPE_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-23",
+        "step58_pointer": "/delivery_checks/22",
+        "guide_line": 3277,
+        "predecessor_pointer": "/rows/22",
+        "ad_classification": "PROTECTED_RI_F",
+        "ad_status": "ZERO_LOOKS_ZERO_OUTCOMES",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-24",
+        "step58_pointer": "/delivery_checks/23",
+        "guide_line": 3278,
+        "predecessor_pointer": "/rows/23",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_ORIGINAL_LIFECYCLE_OPEN",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-25",
+        "step58_pointer": "/delivery_checks/24",
+        "guide_line": 3279,
+        "predecessor_pointer": "/rows/24",
+        "ad_classification": "PROFILE_CONDITIONAL",
+        "ad_status": "BLOCKED_ACTUAL_SCENARIO_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-26",
+        "step58_pointer": "/delivery_checks/25",
+        "guide_line": 3280,
+        "predecessor_pointer": "/rows/25",
+        "ad_classification": "PROFILE_CONDITIONAL_ALC05_LINK",
+        "ad_status": "BLOCKED_ORIGINAL_DISPLACEMENT_IF_CLAIMED",
+        "new_local_attachments": [],
+        "e_status": "NO_SEPARATE_STEP58_E_DEPENDENCY",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-27",
+        "step58_pointer": "/delivery_checks/26",
+        "guide_line": 3281,
+        "predecessor_pointer": "/rows/26",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_PROVIDER_SCOPE_OPEN",
+        "new_local_attachments": [],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-28",
+        "step58_pointer": "/delivery_checks/27",
+        "guide_line": 3282,
+        "predecessor_pointer": "/rows/27",
+        "ad_classification": "RETAINED_PROFILE_CONTROLS",
+        "ad_status": "SCOPED_LOCAL_SLICE_AND_TRANSPORT_OPEN",
+        "new_local_attachments": [],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      },
+      {
+        "id": "RI:SIGNOFF-29",
+        "step58_pointer": "/delivery_checks/28",
+        "guide_line": 3283,
+        "predecessor_pointer": "/rows/28",
+        "ad_classification": "MANDATORY_B6",
+        "ad_status": "LOCAL_COMPONENT_MET_FINAL_TRACEABILITY_OPEN",
+        "new_local_attachments": [
+          "A171",
+          "A172",
+          "A173",
+          "A175",
+          "A176",
+          "A177"
+        ],
+        "e_status": "PENDING_EXACT_RUN_WHERE_APPLICABLE",
+        "release_status": "OPEN"
+      }
+    ],
+    "attachments_scope": {
+      "A171": "130 source-only tests. Each installed role has 4 affected tests on A151 and 497 predecessor A090 routes.",
+      "A172": "Local registry, input and artifact review. V11-01 readback 9/9 per A151 role stays tied to A096/A155.",
+      "A173": "Eight named A151 /79 recorded V6 foreign-debt cold continuations.",
+      "A175": "Four A151 exports and four A090 readers for the exact /79 foreign-debt rollback.",
+      "A176": "Four A151 exports and four A090 readers for the two exact /148 paid-expiry profiles.",
+      "A177": "Named CAU-05 public native receipt clock on each A151 role. Scope is one synthetic two-symbol fixture."
+    },
+    "source_int02": {
+      "status": "PENDING_AUTHORITY",
+      "received": 0,
+      "required": 4,
+      "source_ids": [
+        "A01",
+        "A04",
+        "A06",
+        "Regime Lab"
+      ],
+      "payload_reads": 0
+    },
+    "ri_f_looks": 0,
+    "ri_f_outcomes_read": 0,
+    "ri10_production": "PLAN_ONLY",
+    "pending_e_rows_where_applicable": [
+      "01",
+      "11",
+      "12",
+      "19",
+      "27",
+      "28",
+      "29"
+    ],
+    "release_open": 29
+  },
+  "oma": {
+    "carried_review": "A172 exact modeled review inherited by unchanged technical inputs; final candidate and owner binding still open.",
+    "retained_cases": {
+      "A161": "Named sealed feedback profile at two cuts.",
+      "A162": "A162C minute-peak and late-mark fixed facts."
+    },
+    "excluded_public_claims": [
+      "C1.1",
+      "full BAR1M"
+    ],
+    "bar1m_default": "OFF",
+    "authority_ids": 23,
+    "authority_groups": 10
+  },
+  "q121": {
+    "r04": "UNKNOWN pending original first-shadow public return/RNG/144-slot work ledger or qualifying owner scope disposition.",
+    "r05": "INCONCLUSIVE_BENCHMARK under A158; speed and same-work claims excluded.",
+    "r06": "A174 component evidence; live full-result and render keep separate workload approval if claimed.",
+    "r07_components": {
+      "RC01": {
+        "prior_pointer": "/rows/RC01",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Six direct target and static-DCA lifetime calls bypass the changed chronological facade. The original cohort and method counts stay distinct."
+      },
+      "RC02": {
+        "prior_pointer": "/rows/RC02",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Prepared-owner numeric path uses explicit V2 wire code 2. Keep the original repetition cohort and GC uncertainty."
+      },
+      "RC03": {
+        "prior_pointer": "/rows/RC03",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Prepared-owner bridge uses same-close. Finite bridge controls keep the original RSS and allocations scope."
+      },
+      "RC04": {
+        "prior_pointer": "/rows/RC04",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Signal defaults to V2 and target uses same-close. Historical capture-off and frontier checks only."
+      },
+      "RC05": {
+        "prior_pointer": "/rows/RC05",
+        "prior_disposition": "SCOPED_CURRENT_LIFECYCLE_CORROBORATION_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+        "current_applicability": "Explicit V3 reactive and process-public positives are historical. Retain separate V2 static, finite reset/refusal and V2 score controls. Constructor remains null and killed-worker terminal UNKNOWN."
+      },
+      "RC06": {
+        "prior_pointer": "/rows/RC06",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Direct legacy portfolio wrapper lifetimes bypass the bar facade. Keep the original two lifetime scenarios."
+      },
+      "RC07": {
+        "prior_pointer": "/rows/RC07",
+        "prior_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DIRECT",
+        "current_applicability": "A094 direct intrabar route bypasses the changed facade. Direct runtime receipts and rebuilt byte/ABI evidence stay distinct."
+      },
+      "RC08": {
+        "prior_pointer": "/rows/RC08",
+        "prior_disposition": "HISTORICAL_SCOPE_RETAINED",
+        "current_applicability": "Compiled-owner lifetimes and finite routing keep their original direct engine proof."
+      },
+      "RC09": {
+        "prior_pointer": "/rows/RC09",
+        "prior_disposition": "SCOPED_CURRENT_STATIC_REPORT_AND_FINITE_ACCRUAL_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+        "current_applicability": "Native financial requests avoid V3 clock selection. A151 changes the financial reporter clock validator. Keep historical resource/report scope and use A166 only for its named A151 FX reporter."
+      },
+      "RC10": {
+        "prior_pointer": "/rows/RC10",
+        "prior_disposition": "PASS_SCOPED_CURRENT_NATIVE_SIX_CUTS_AND_INSTALLED_PACKETS",
+        "current_applicability": "A103 Rust cuts and A090 packet reads use the same ELF. A173/A175/A176 add the named installed continuation and rollback profiles."
+      },
+      "RC11": {
+        "prior_pointer": "/rows/RC11",
+        "prior_disposition": "PASS_SCOPED_CURRENT_CACHE_ATTRIBUTION_COMPATIBILITY",
+        "current_applicability": "Finite APF archive/cache and sink checks bypass changed clock selection. Keep the initial StudySink budget failure and later complete run."
+      },
+      "RC12": {
+        "prior_pointer": "/rows/RC12",
+        "prior_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DEPENDENT_SCOPE",
+        "current_applicability": "Carry the individual receipts. A094 closes only the RC07 audit leaf. Whole plateau and missing branches stay open."
+      }
+    },
+    "r07_rechecked_pins": [
+      {
+        "path": "docs/upgrades/q121-16/required_work_certificate_reviewed.json",
+        "bytes": 84102,
+        "sha256": "86a6db08b97bdbb7c1f56b54a908f7fa0a479e3395ff6bc529badf3e6d2748d5"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+        "bytes": 213492,
+        "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d"
+      },
+      {
+        "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+        "bytes": 12225,
+        "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence_current_resource_receipt.json",
+        "bytes": 3962,
+        "sha256": "ee1b93d9e568bd6da2be603dcf8839ae89648b5c7505dc1b03cf770478ca54b6"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence-current-rc10-composition-receipt.json",
+        "bytes": 8891,
+        "sha256": "d7c4e983edd5daca7cba42b649655949661d157a0e2274c079b18725c12dc58f"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json",
+        "bytes": 4598,
+        "sha256": "b59de6461045a8d7de850c708069f19788799fa01bb84d33e3a8967a6640bd40"
+      },
+      {
+        "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+        "bytes": 5253,
+        "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json",
+        "bytes": 3005,
+        "sha256": "6a161470280178205f1825915f2c0d837ac486997a21a40689d8892bc064ba36"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json",
+        "bytes": 10509,
+        "sha256": "70b653e3468556a8a37dfbfc4adf11bc2e1d101b3f8ee9b9708e6d0a056aa81a"
+      },
+      {
+        "path": "docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json",
+        "bytes": 4288,
+        "sha256": "fa4948930079fbaf07210dd95620bd895a6c8c320bbb2c60d3bc1f1eb8320f3b"
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-093/summary.json",
+        "bytes": 24290,
+        "sha256": "e9e745fbd2284331b707110cf9afc5153fbdbc9f8a5cba899221e95d16c5bd98"
+      },
+      {
+        "path": ".maturin/convergence-acceptance/attempt-093/cleanup-receipt.json",
+        "bytes": 40496,
+        "sha256": "56a027f76f6099ffb93afcc4febb5ce4f0dd05c9652b57674492def79bf02457"
+      }
+    ],
+    "whole_r07_final_resource_plateau": false
+  },
+  "gate_e": {
+    "status": "PENDING_APPLICABLE_AD_EXITS_AND_SEPARATE_APPROVAL",
+    "expected_commit": null,
+    "expected_tree": null,
+    "hosted_runs": 0
+  },
+  "execution": {
+    "kind": "Static metadata and artifact readback",
+    "initial_preflight": {
+      "status": "STATIC_HARNESS_FAILURE",
+      "reason": "The system interpreter lacks hashlib.file_digest. No output or scratch was created; switched to the pinned Python 3.12 tool environment."
+    },
+    "scratch_paths_created": [],
+    "cleanup_paths": [],
+    "new_runtime_executions": 0,
+    "retained_ceiling_bytes": 1048576,
+    "wall_seconds_before_write": 0.421,
+    "capacity_before": {
+      "free_bytes": 5867872256,
+      "free_inodes": 5477348
+    }
+  }
+}

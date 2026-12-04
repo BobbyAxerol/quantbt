@@ -1,0 +1,134 @@
+{
+  "schema": "quantbt.convergence.oma-a181-bar1m-close-continuation.v1",
+  "status": "PASS_SCOPED_SOURCE_PUBLIC_CLOSE_AND_WARM_COLD",
+  "source_base_commit_tree": [
+    "2213689c106d866e175f84d18fd8e451e910c040",
+    "f7064792e1a111244ab877185d694815bf7b98f6"
+  ],
+  "changed_sources": {
+    "src/quantbt/planning/bar1m.py": "0d3dabf10e54f0b3039eeb89a799205f70af42e8435d4dca47518b98e211df76",
+    "tests/q12116/test_oma_bar1m_public_close.py": "453fb6a0e9dbb308860290a835c3f594530f9bf8a7f624289b27b6dc32981899",
+    "src/quantbt/backends/bar1m_stream_adapter.py": "21f57e5db2110032d90dda13b58ba99ce6e8a7f38c183f7a9d08c447be717c21",
+    "tests/q12116/test_oma_bar1m_close_stream.py": "2f1a81e841272f3b65c200225fba746fa00c67d660a6a95cfa839b4bcf267033"
+  },
+  "pinned_native_wheel": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "native_elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "oracle": {
+    "policies": [
+      "SEQUENTIAL_FEEDBACK",
+      "SEALED_BATCH_FEEDBACK"
+    ],
+    "cutoffs": [
+      "C2+20 before next minute",
+      "C3+19 after fill before receipt"
+    ],
+    "plan_binding": "fingerprint, approved outer manifest digest, request provenance, QBTFC002 SHA, root/current native identities and exact restored caller bytes",
+    "terminal": "3 lots at 101, client receipt C3+20, quote 19697, NAV 19997 on the positive arm; zero duplicate suffix fills",
+    "scope_details": "Six composed arms on source, with warm and fresh owners at both cutoff generations. Two detached positive-arm processes prove JSON manifest handoff and the same core/ELF. Future parent and execution mutations preserve the authorized client prefix."
+  },
+  "runs": {
+    "181": {
+      "count": 278,
+      "public_full_run_cases": 17,
+      "stream_cases": 9,
+      "detached_process_cases": 0,
+      "peak_pytest_rss_kib": 206016,
+      "cleanup": {
+        "status": "PASS_CUSTODY",
+        "host_processes_reviewed": 185,
+        "removed": ".maturin/convergence-acceptance/attempt-181/scratch",
+        "allocated_bytes": 32206848,
+        "observed_free_bytes_delta": 32206848,
+        "observed_free_inodes_delta": 21,
+        "retained_items_rehashed": 6
+      },
+      "references": [
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/cleanup.json",
+          "sha256": "0456067c2cb5aefa87677b3177e380ca62797a6b39829ced28684febd7b43ecd",
+          "bytes": 273
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/entry.json",
+          "sha256": "e4ef8d67d5c984faadb24db566d88f4fe2d694c0907177418e17adba2ca4bc45",
+          "bytes": 1032
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/install.log",
+          "sha256": "dbe63191302662befc3b58736a7381ede485145c199ed791d93c8a5503207ed8",
+          "bytes": 385
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/pytest.log",
+          "sha256": "b58677fa309be4c684ba2f4c9972c3f477d06fa3090cf51a9a99c327c9a71f5a",
+          "bytes": 625
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/pytest.time",
+          "sha256": "47c607dbb3e113ceb93bf554f49b86ee743fba28e3038ffe07ed9e3ef1987b21",
+          "bytes": 1818
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181/pytest.xml",
+          "sha256": "e3896ecd6e5e60c201dcc5064561fcf09ed92e68c56aa989856926b44b0d4297",
+          "bytes": 49941
+        }
+      ]
+    },
+    "181b": {
+      "count": 281,
+      "public_full_run_cases": 18,
+      "stream_cases": 11,
+      "detached_process_cases": 2,
+      "peak_pytest_rss_kib": 205236,
+      "cleanup": {
+        "status": "PASS_CUSTODY",
+        "host_processes_reviewed": 185,
+        "removed": ".maturin/convergence-acceptance/attempt-181b/scratch",
+        "allocated_bytes": 32210944,
+        "observed_free_bytes_delta": 32210944,
+        "observed_free_inodes_delta": 21,
+        "retained_items_rehashed": 6
+      },
+      "references": [
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/cleanup.json",
+          "sha256": "6e85e087128c9314fbae50bcd4d908920f8b85a7351b128387c55ad9ff79a856",
+          "bytes": 274
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/entry.json",
+          "sha256": "6e36b7fdcc58fe785d455fd99f4234675ead674e360aedec9fd247d659ec5358",
+          "bytes": 1152
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/install.log",
+          "sha256": "cecbfdc0e2f770e9ad5f5b46c1b3648b9a1798fc8e3530cba291db5800c983db",
+          "bytes": 385
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/pytest.log",
+          "sha256": "f9e11ff7d36d329a98c4448eb17493ebed2a8e0b0a822abfab062776bc8981f3",
+          "bytes": 627
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/pytest.time",
+          "sha256": "08424838f6222644c15b04e4069c464bb9d526f407c788387391be3b1cccd9f9",
+          "bytes": 1824
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-181b/pytest.xml",
+          "sha256": "ddcbe16d9afa1b24be2468661a49a2f91aea8f008dc3f4024d18f82a4fe866f8",
+          "bytes": 50433
+        }
+      ]
+    }
+  },
+  "builds": 0,
+  "hosted_ci": false,
+  "remaining": [
+    "installed wheel qualification",
+    "full BAR1M profiles",
+    "authority-group evidence"
+  ]
+}

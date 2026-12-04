@@ -1,0 +1,103 @@
+{
+  "actual_output_bound": "HOLD_OUTPUT_BOUND",
+  "actual_source_cases": "SIX_HELD",
+  "baseline": "f357512",
+  "cases": 393,
+  "cleanup": {
+    "after": {
+      "free_bytes": 12448735232,
+      "free_inodes": 6204041,
+      "phase_nonraw_bytes": 32862208,
+      "ram_available_bytes": 7615270912,
+      "retained_bytes": 4075520,
+      "scratch_bytes": 0
+    },
+    "before": {
+      "free_bytes": 12441419776,
+      "free_inodes": 6202257,
+      "phase_nonraw_bytes": 32862208,
+      "ram_available_bytes": 7643095040,
+      "retained_bytes": 4075520,
+      "scratch_bytes": 3989504
+    },
+    "busy_pids": [],
+    "historical_payload_integrity": "STAT_ONLY_NO_FRESH_BYTE_HASH_OR_DECODE",
+    "host_pids_checked": 171,
+    "observed_free_delta_bytes": 7315456,
+    "protected_evidence_files": 142,
+    "protected_source_files": 1164,
+    "removed_logical_bytes": 3989504,
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/fx-output-source-01"
+    ],
+    "status": "PASS"
+  },
+  "delegates_closed": [
+    "01a1ccc9-b2e2-7fd0-ab31-7d214d445a11",
+    "01a1ccc9-b395-7840-bcef-29f60dc01c48",
+    "01a1ccca-c808-7320-af7e-e0839deb06b2",
+    "01a1ccd2-f451-7102-beb5-c3a95d118ba9"
+  ],
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/fx-output-source-01/03/entry.json": "5eb7298b5ad3f5d7a86f10a9fe3f870ccd05a1caa35da7d4b2dff74143743d64",
+    ".maturin/q121-16-5/attempt-001/fx-output-source-01/03/receipt.json": "0e6594010f7562e08bee59db264e8631dd07e236ce68d90c0f724203e0563041",
+    ".maturin/q121-16-5/attempt-001/fx-output-source-01/03/result.json": "21aa7d7b2a6d5ff1daa5971205fdfc6347f99190641a4dfaeecc6346812325a7",
+    ".maturin/q121-16-5/attempt-001/fx-output-source-01/cleanup.json": "86428d0d51d35bb464057ea0daa517770c0f81a355eb247bed3a88a430ae65f1"
+  },
+  "final_round": "03",
+  "financial_calls": 0,
+  "native_build": "NOT_RUN",
+  "native_imports": 0,
+  "network_requests": 0,
+  "old_decompression_upper_debit": 1806944841,
+  "old_normalized_charged_seconds": 556.9901464398718,
+  "pure_parameter_cases_by_file": {
+    "tests/liquidity_q121165/test_fxoutput_bound.py": 56,
+    "tests/liquidity_q121165/test_fxoutput_guard.py": 4,
+    "tests/liquidity_q121165/test_fxoutput_ledger.py": 47,
+    "tests/liquidity_q121165/test_fxoutput_transport.py": 111,
+    "tests/liquidity_q121165/test_limited_adapter.py": 36,
+    "tests/liquidity_q121165/test_limited_packets.py": 55,
+    "tests/test_q121_financial_transport_contract.py": 84
+  },
+  "real_payload_opens": 0,
+  "rounds": {
+    "01": {
+      "cumulative_pure_seconds": 14.472289048018865,
+      "elapsed_seconds": 14.47228754509706,
+      "failure": null,
+      "log_sha256": "891f57d882398f47682d2d8862f0dd740d90b7d853d671b7333280ca3b40d413",
+      "peak_sampled_owned_rss_bytes": 243437568,
+      "returncode": 1,
+      "status": "FAIL_RETAINED"
+    },
+    "02": {
+      "cumulative_pure_seconds": 28.66224823705852,
+      "elapsed_seconds": 14.18995907495264,
+      "failure": null,
+      "log_sha256": "f2da58434dd937c358faae66080398136959e49d6c3536ba27012114f49f26c1",
+      "peak_sampled_owned_rss_bytes": 238055424,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    "03": {
+      "cumulative_pure_seconds": 43.12020502006635,
+      "elapsed_seconds": 14.457955974037759,
+      "failure": null,
+      "log_sha256": "b9c6e1b8602013815a364eec5666118d283a7bd050e41fe208ed7874dd9d2ed5",
+      "peak_sampled_owned_rss_bytes": 240611328,
+      "returncode": 0,
+      "status": "PASS"
+    }
+  },
+  "rust_test_functions_written": 16,
+  "rust_tests": "NOT_RUN",
+  "schema": "quantbt.q121165.fx_output_source_result.v1",
+  "source_review": {
+    "native_qualification": false,
+    "status": "NO_REMAINING_ACTIONABLE_FINDING_IN_NARROWED_STATIC_REVIEW"
+  },
+  "status": "SOURCE_IMPLEMENTED_PURE_PASS_NATIVE_NOT_RUN",
+  "strict_source_admission": "0/6",
+  "subtests": 9
+}

@@ -1,0 +1,2269 @@
+{
+  "schema": "quantbt.q12116.real_strategy_pilot_successor.v1",
+  "status": "SUCCESSOR_INDEX_ONLY_NOT_FINAL_CANDIDATE_CERTIFICATION",
+  "captured_utc": "2026-11-07T14:20:40.376Z",
+  "candidate_pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "final_candidate_overlay": null,
+  "evidence_policy": "Original manifests/statuses remain immutable. Hashes resolve local evidence; fixture existence or source definitions are not executed PASS. Parent owns final artifact/test/installed overlay.",
+  "tests_builds_network_by_indexer": {
+    "tests": 0,
+    "builds": 0,
+    "network": false
+  },
+  "prior_five_manifests": [
+    "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+    "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+    "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+    "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+    "docs/upgrades/q121-01/evidence/certification_scope_matrix.json"
+  ],
+  "companion_index": "docs/upgrades/q121-16/acceptance_closure_v1_4.json",
+  "private_alpha_runs_by_indexer": 0,
+  "profitability_is_acceptance_gate": false,
+  "entries": [
+    {
+      "phase": "Q121-01",
+      "source": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+      "kind": "HISTORICAL_GENERIC_BASELINE_CONTROLS",
+      "declared_registry": {
+        "future_family_pilots": "Q121-12 must register actual public policies/data/behavior coverage; this baseline does not qualify them",
+        "generic_controls": [
+          {
+            "actual_behavior": {
+              "equity": [
+                1000,
+                1000,
+                997,
+                994
+              ],
+              "funding_total_quote": 6,
+              "hourly_at_daily": [
+                1000,
+                1000,
+                997,
+                994
+              ]
+            },
+            "actual_status": "ALREADY_FIXED",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS68-DAILY",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "PortfolioBacktestEngine/backend=native_portfolio"
+          },
+          {
+            "actual_behavior": {
+              "invalid_alias_accepted": true,
+              "valid_equity": [
+                1000,
+                1000,
+                1001,
+                1002
+              ],
+              "valid_funding": -2,
+              "wrong_alias_equity": [
+                1000,
+                1000,
+                1000,
+                1000
+              ],
+              "wrong_alias_funding": 0
+            },
+            "actual_status": "PRESENT",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS68-ALIAS",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "QuantBTEndpoint.arbitrage/funding/native_vectorized"
+          },
+          {
+            "actual_behavior": {
+              "borrow0365_equity": [
+                1000,
+                1000,
+                1000,
+                1000
+              ],
+              "borrow0_equity": [
+                1000,
+                1000,
+                1000,
+                1000
+              ],
+              "borrow_rate_changes_equity": false,
+              "positions": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "spot_short_accepted_without_capacity": true
+            },
+            "actual_status": "PRESENT",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS69-SPOT-DEBT",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "QuantBTEndpoint.arbitrage/spot_perp_cash_carry/native_vectorized"
+          },
+          {
+            "actual_behavior": {
+              "executable_currency_cycle": false,
+              "guard": "TriangularArbSpec is schema-validated but requires a specialized arbitrage engine; do not route it through generic package execution"
+            },
+            "actual_status": "PRESENT",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS70-TRIANGLE",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "QuantBTEndpoint.arbitrage/triangular/native_vectorized"
+          },
+          {
+            "actual_behavior": {
+              "fixed_quantity_plan": [
+                1,
+                -1
+              ],
+              "receipt_reward_execution_certified": false,
+              "reference_delta": 0.020000000000000018
+            },
+            "actual_status": "DOC_GAP",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS71A-RECEIPT",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "build_arbitrage_order_plan/BasisArbitrageSpec; explicitly not a receipt ledger"
+          },
+          {
+            "actual_behavior": {
+              "equity": [
+                100,
+                100,
+                0,
+                0
+              ],
+              "liquidated": true
+            },
+            "actual_status": "PRESENT",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS71B-JOINT",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "PortfolioBacktestEngine/native_portfolio; two distinct symbols sharing identical price path"
+          },
+          {
+            "actual_behavior": {
+              "apf_service_exercised": false,
+              "independent_scaled_return_correlation": 1,
+              "public_methods": {
+                "alpha_portfolio_fit": false,
+                "apf": false,
+                "arbitrage_support_matrix": true
+              }
+            },
+            "actual_status": "DOC_GAP",
+            "code_ref": "tools/q121_baseline/repros.py",
+            "code_sha256": "e7d7b34b57df6b8cfba2b92f7963480e0deefd4bd6f921463fa1fbfbe20c8d75",
+            "id": "ISS72-APF",
+            "opening_state": "START_FLAT_BY_DESIGN",
+            "pack": "ADP-CORE",
+            "policy_type": "GENERIC_POLICY_CONTROL_NOT_PRIVATE_ALPHA",
+            "qualification": "BASELINE_OBSERVATION_NOT_FAMILY_PROMOTION",
+            "route": "QuantBTEndpoint public API inventory; no APF route assumed"
+          }
+        ],
+        "private_alpha_tests_run": 0,
+        "schema": "quantbt.real_strategy_pilot_registry.v1_4"
+      },
+      "references": [
+        "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json"
+      ]
+    },
+    {
+      "phase": "Q121-02",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-02/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": {
+        "reason": "No private alpha or new financial study authorized for this contract phase",
+        "rows": [],
+        "schema": "quantbt.q12102.pilot_registry.v1"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [],
+      "references": [
+        "docs/upgrades/q121-02/real_strategy_pilot_registry.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-03",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-03/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": {
+        "schema": "quantbt.q12103.pilot_registry.v1",
+        "policy": "GENERIC_POLICY_PILOT_NOT_USER_ALPHA_OR_PROFITABILITY_VALIDATION",
+        "pilots": [
+          {
+            "id": "STATEFUL_GRID_BOUNDARY",
+            "test": "tests/test_phase62_reactive_numeric_coruntime.py",
+            "contract": "completed-bar decisions, v3 next-open, actual feedback, Python/bridge/co-runtime/static replay comparators"
+          },
+          {
+            "id": "SPARSE_BLOCK_CANDIDATES",
+            "test": "tests/test_phase63_sparse_block_reactive.py",
+            "contract": "declared wakes and invalidation; independent candidate account"
+          },
+          {
+            "id": "TRANSACTIONAL_FEEDBACK",
+            "test": "tests/mode5/test_transactional_feedback.py",
+            "contract": "tentative same-bar feedback, explicit native checkpoint retry, actual engine fills"
+          },
+          {
+            "id": "FIXED_PUBLIC_COST",
+            "tool": "tools/q121_runtime/probe.py",
+            "contract": "100k bars, fixed public policies, no optimizer or alpha-edge claim"
+          }
+        ],
+        "release_family_real_alpha_gate": "Q121-12_AND_Q121-16_NOT_REPLACED_BY_THESE_SYNTHETIC_POLICIES"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        "tests/test_phase62_reactive_numeric_coruntime.py",
+        "tests/test_phase63_sparse_block_reactive.py",
+        "tests/mode5/test_transactional_feedback.py"
+      ],
+      "references": [
+        "docs/upgrades/q121-03/real_strategy_pilot_registry.json",
+        "tests/test_phase62_reactive_numeric_coruntime.py",
+        "tests/test_phase63_sparse_block_reactive.py",
+        "tests/mode5/test_transactional_feedback.py",
+        "tools/q121_runtime/probe.py"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-04",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-04/real_strategy_pilot_registry.json"
+      ],
+      "classification": "FINANCIAL_FOUNDATION_NOT_ALPHA_ECONOMICS",
+      "declared_registry": {
+        "schema": "quantbt.q12104.pilot_registry.v1",
+        "scope": "FINANCIAL_FOUNDATION_NOT_ALPHA_ECONOMICS",
+        "private_alphas_accessed": false,
+        "optimizer_studies": 0,
+        "observed_venue_pilots": 0,
+        "pilots": [
+          {
+            "id": "PUBLIC_SYNTHETIC_FIXED_FINANCIAL_PACKET",
+            "route": "quantbt.core.financial_replay.run_financial_replay",
+            "witness": "tests/accounting_q12104/test_native_generated_reconciliation.py",
+            "status": "QUALIFIED_FINANCIAL_ONLY",
+            "contains": [
+              "native debt",
+              "spot",
+              "linear actual hedge",
+              "premium position",
+              "marked claim/payment",
+              "actual fee"
+            ]
+          },
+          {
+            "id": "PUBLIC_FIXED_ACCOUNT_COST",
+            "route": "Rust q121_account_witness",
+            "witness": "evidence/fixed-account-cost.json",
+            "status": "QUALIFIED_BOUNDED_COST_ONLY",
+            "contains": [
+              "10000 operations/run",
+              "16 physical accounts",
+              "16 currencies",
+              "cached/full valuation equality"
+            ]
+          }
+        ],
+        "later_owners": {
+          "Q121-12": "Arbitrage-family and actual public strategy pilots",
+          "Q121-15": "Cross-route/WFO performance and rendering",
+          "Q121-16": "Final installed/release qualification"
+        }
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        "tests/accounting_q12104/test_native_generated_reconciliation.py"
+      ],
+      "references": [
+        "docs/upgrades/q121-04/real_strategy_pilot_registry.json",
+        "tests/accounting_q12104/test_native_generated_reconciliation.py",
+        "docs/upgrades/q121-04/evidence/fixed-account-cost.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-05",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-05/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": {
+        "actual_public_synthetic_controls": "evidence/native-qualified.json",
+        "later_dependency": "12/15/16 qualify families/economic routes/data fidelity; never substitute a unit oracle for a market study",
+        "rows": [],
+        "schema": "quantbt.q12105.pilots.v1",
+        "status": "NO_PRIVATE_ALPHA_OR_OBSERVED_VENUE_PILOT_AUTHORIZED_OR_RUN"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [],
+      "references": [
+        "docs/upgrades/q121-05/real_strategy_pilot_registry.json",
+        "docs/upgrades/q121-05/evidence/native-qualified.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-06",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-06/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": {
+        "schema": "quantbt.q12106.pilots.v1",
+        "status": "NO_PRIVATE_ALPHA_OR_OBSERVED_VENUE_PILOT_AUTHORIZED_OR_RUN",
+        "rows": [],
+        "planned_public_controls": "Synthetic actual native replay and existing options functional regression",
+        "later_dependency": "12/15/16 family/data/strategy installed qualification; synthetic test is not a historical economic pilot"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [],
+      "references": [
+        "docs/upgrades/q121-06/real_strategy_pilot_registry.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-07",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-07/real_strategy_pilot_registry.json"
+      ],
+      "classification": "FIXED_SNAPSHOT_DOMAIN_CONTROLS",
+      "declared_registry": {
+        "schema": "quantbt.q12107.pilot_registry.v1",
+        "role": "FIXED_SNAPSHOT_DOMAIN_CONTROLS",
+        "private_alpha_or_optimizer_runs": 0,
+        "pilots": [
+          "common-path opposite legs plus basis shock",
+          "inverse wallet/debt fixed-state shocks",
+          "short option with offset hedge",
+          "cross-account currency recall with positive global NAV",
+          "pending hedge and adverse completion packets"
+        ],
+        "profitability_condition": "NOT_APPLICABLE",
+        "observed_venue_pilot": "NOT_CLAIMED"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [],
+      "references": [
+        "docs/upgrades/q121-07/real_strategy_pilot_registry.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-08",
+      "standard_registry_present": false,
+      "source_refs": [
+        "docs/upgrades/q121-08/phase-report.json",
+        "docs/upgrades/q121-08/public_order_binding_report.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": null,
+      "alternatives": [
+        {
+          "source": "docs/upgrades/q121-08/phase-report.json",
+          "status": "PHASE_REVIEW_READY",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        },
+        {
+          "source": "docs/upgrades/q121-08/public_order_binding_report.json",
+          "status": "LOCAL_SCOPED_PASS",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        }
+      ],
+      "actual_fixture_or_policy_refs": [
+        ".maturin/q121-08/attempt-001/order-public-cost-values.json",
+        ".maturin/q121-08/attempt-001/order-public-cost-analysis.json",
+        "tests/orders_q12108",
+        "tests/accounting_q12104",
+        "tests/carry_q12105",
+        "tests/products_q12106",
+        "tests/risk_q12107",
+        "tests/test_phase62_reactive_numeric_coruntime.py",
+        "tests/test_phase63_sparse_block_reactive.py",
+        "tests/native_event/test_rust_r1_single_symbol.py",
+        "tests/test_phase69_rust_intrabar_authority.py",
+        "tests/contracts/test_q121_runtime_owner.py",
+        "tests/contracts/test_q121_order_cost_reporting.py",
+        ".maturin/q121-08/attempt-001/matched-public-cost-007/receipt.json"
+      ],
+      "references": [
+        "docs/upgrades/q121-08/phase-report.json",
+        "docs/upgrades/q121-08/public_order_binding_report.json",
+        ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/partial-hedge.json",
+        ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/definition-cancel.json",
+        ".maturin/q121-08/attempt-001/leg_fill_feedback_traces/partial-hedge-reference.json",
+        ".maturin/q121-08/attempt-001/fee_liquidity_role_tests.json",
+        ".maturin/q121-08/attempt-001/order_atomicity_scope_tests.json",
+        ".maturin/q121-08/attempt-001/order-public-cost-values.json",
+        ".maturin/q121-08/attempt-001/order-public-cost-analysis.json",
+        "tools/check_module_architecture.py",
+        "tools/check_docs_links.py",
+        "docs/upgrades/q121-08/phase-report.md",
+        "docs/upgrades/q121-08/public-order-contract.md",
+        "docs/upgrades/q121-08/effective-rule-contract.md",
+        "docs/upgrades/q121-08/compatibility_notes.md",
+        "docs/upgrades/q121-08/order_transition_tables.md",
+        "docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md",
+        "upgrade/implement.md",
+        "tools/q121_runtime/order_evidence.py",
+        "tools/q121_runtime/pytest_runner.py",
+        "tests/orders_q12108",
+        "tests/accounting_q12104",
+        "tests/carry_q12105",
+        "tests/products_q12106",
+        "tests/risk_q12107",
+        "tests/test_phase62_reactive_numeric_coruntime.py",
+        "tests/test_phase63_sparse_block_reactive.py",
+        "tests/native_event/test_rust_r1_single_symbol.py",
+        "tests/test_phase69_rust_intrabar_authority.py",
+        "tests/contracts/test_q121_runtime_owner.py",
+        "tests/contracts/test_q121_order_cost_reporting.py",
+        ".maturin/q121-08/attempt-001/final-public-regression-008.xml",
+        "tools/q121_runtime/order_measure.py",
+        "rust/native_event/Cargo.toml",
+        ".maturin/q121-08/attempt-001/native-wheel-v7",
+        "rust/Cargo.toml",
+        ".maturin/q121-08/attempt-001/matched-public-cost-007/receipt.json",
+        ".maturin/q121-08/attempt-001/native-order-ffi-check-001/receipt.json",
+        ".maturin/q121-08/attempt-001/public-final-review-probe-006/receipt.json",
+        ".maturin/q121-08/attempt-001/public-financial-orders-001/receipt.json",
+        ".maturin/q121-08/attempt-001/public-legacy-acceptance-001/receipt.json",
+        ".maturin/q121-08/attempt-001/public-liquidity-identity-closure-005/receipt.json",
+        ".maturin/q121-08/attempt-001/public-liquidity-identity-repro-001/receipt.json",
+        ".maturin/q121-08/attempt-001/public-review-witnesses-repro-005/receipt.json",
+        ".maturin/q121-08/attempt-001/rust-account-receipts-001/receipt.json",
+        ".maturin/q121-08/attempt-001/rust-integrated-order-001/receipt.json",
+        ".maturin/q121-08/attempt-001/rust-order-rules-checkpoint-001/receipt.json",
+        ".maturin/q121-08/attempt-001/rust-order-session-001/receipt.json",
+        ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-002/receipt.json",
+        ".maturin/q121-08/attempt-001/native-wheel-v7/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+        "docs/upgrades/q121-08/fee_liquidity_role_tests.json",
+        "docs/upgrades/q121-08/order_atomicity_scope_tests.json",
+        ".maturin/q121-08/attempt-001/rust-model-clock-closure-001/command.log",
+        ".maturin/q121-08/attempt-001/phase-report-attempt-001.json",
+        ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-001/receipt.json",
+        ".maturin/q121-08/attempt-001/final-public-regression-008/receipt.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-09",
+      "standard_registry_present": false,
+      "source_refs": [
+        "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+        "docs/upgrades/q121-09/fidelity_bridge_report.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": null,
+      "alternatives": [
+        {
+          "source": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+          "status": "OBSERVED_TAKER_SOURCE_AND_FINANCIAL_LOCAL_PASS",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        },
+        {
+          "source": "docs/upgrades/q121-09/fidelity_bridge_report.json",
+          "status": "LOCAL_FINANCIAL_AND_CONTRACT_QUALIFIED_NOT_VENUE_MODEL_CALIBRATION",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        }
+      ],
+      "actual_fixture_or_policy_refs": [
+        "tests/liquidity_q12109/test_public_depth.py",
+        "tests/orders_q12108/test_public_financial_orders.py",
+        ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+        ".maturin/q121-09/attempt-001/public-cost-v2.json",
+        ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json",
+        ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json"
+      ],
+      "references": [
+        "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+        "docs/upgrades/q121-09/fidelity_bridge_report.json",
+        "tests/liquidity_q12109/test_public_depth.py",
+        "tests/orders_q12108/test_public_financial_orders.py",
+        ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+        ".maturin/q121-09/attempt-001/public-cost-v2.json",
+        ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json",
+        ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-10",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-10/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": {
+        "budget": "1 warmup + 9 repeats x 6 policies x 3 retention x 2 input-preparation = 36 cells",
+        "not_alpha_economics": true,
+        "private_strategy_runs": 0,
+        "public_policy_pilots": [
+          "bbo",
+          "chase",
+          "iceberg",
+          "twap",
+          "bracket",
+          "trailing"
+        ],
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json",
+          "sha256": "06aeee15cb603144ea79c576dd1cd344a5219de66e61b73420875516d1211ba1"
+        },
+        "required_branches": "actual fills except deliberate incomplete post-only chase with actual commands",
+        "schema": "quantbt.q12110.pilot_registry.v1",
+        "source": {
+          "path": "tools/q121_runtime/algorithm_measure.py",
+          "sha256": "4b09a6c114ecca9197bd34bd2acb7bb8b44a021bd00f4102ae05e6c209b5402d"
+        }
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json"
+      ],
+      "references": [
+        "docs/upgrades/q121-10/real_strategy_pilot_registry.json",
+        ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json",
+        "tools/q121_runtime/algorithm_measure.py"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-11",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-11/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_POLICY_PILOT_NOT_PRIVATE_ALPHA_VALIDATION",
+      "declared_registry": {
+        "schema": "quantbt.q12111.pilot_registry.v1",
+        "status": "EXECUTED_GENERIC_POLICY_PILOTS",
+        "pilot_kind": "GENERIC_POLICY_PILOT_NOT_PRIVATE_ALPHA_VALIDATION",
+        "public_packets": [
+          "triangle3_fee",
+          "triangle3_leftover",
+          "hedge_partial_cancel_pending",
+          "hedge_partial_cancel_effective",
+          "hedge_100day_sparse",
+          "firm_rfq_partial",
+          "joint_risk_accepted",
+          "joint_risk_rejected",
+          "financed5leg",
+          "redemption4leg",
+          "declared_risk_recovery"
+        ],
+        "public_route": "QuantBTEndpoint.event_driven(input_mode=orders, backend=rust, accounting_backend=native_currency_v1).simulate(financial_request=request)",
+        "financial_ownership": "existing CarrySessionV1/FinancialAccountV1",
+        "packet_manifest": ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+        "tests": ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+        "cost": ".maturin/q121-11/attempt-001/package-cost-v5.json",
+        "measured_cost_protocol": "3 warmups plus15 fresh-account measured repeats for each of3 tiny public workloads",
+        "no_profitability_gate": true,
+        "private_alpha_runs": 0,
+        "observed_native_quote_pilot": "NOT_CERTIFIED"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+        ".maturin/q121-11/attempt-001/package-cost-v5.json"
+      ],
+      "references": [
+        "docs/upgrades/q121-11/real_strategy_pilot_registry.json",
+        ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+        ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+        ".maturin/q121-11/attempt-001/package-cost-v5.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-12",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-12/real_strategy_pilot_registry.json"
+      ],
+      "classification": "GENERIC_POLICY_PILOT_NOT_PRIVATE_ALPHA_VALIDATION",
+      "declared_registry": {
+        "schema": "quantbt.q12112.pilot_registry.v1",
+        "status": "EXECUTED_DECLARED_GENERIC_POLICY_SCOPE",
+        "classification": "GENERIC_POLICY_PILOT_NOT_PRIVATE_ALPHA_VALIDATION",
+        "families": [
+          "funding",
+          "basis",
+          "spot_perp",
+          "calendar",
+          "stat_pair",
+          "basket",
+          "triangle",
+          "prefunded_cross_venue",
+          "receipt_debt_hedge",
+          "european_options_hedge"
+        ],
+        "scope": "native currency/event/product contract; source/code/params/input/actual route pinned before run",
+        "each_requires": "literal oracle plus distinct behavioral pilot with actual fills/carry/lifecycle",
+        "actual_packets": 16,
+        "current_manifest": ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+        "current_qualification": "late_entitlement_qualification.json",
+        "private_alpha_runs": 0,
+        "profitability_gate": false
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json"
+      ],
+      "references": [
+        "docs/upgrades/q121-12/real_strategy_pilot_registry.json",
+        ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+        "docs/upgrades/q121-12/late_entitlement_qualification.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-13",
+      "standard_registry_present": true,
+      "source_refs": [
+        "docs/upgrades/q121-13/real_strategy_pilot_registry.json"
+      ],
+      "classification": "READ_ONLY_ARTIFACT_PILOT_NOT_AN_ALPHA_RUN",
+      "declared_registry": {
+        "classification": "READ_ONLY_ARTIFACT_PILOT_NOT_AN_ALPHA_RUN",
+        "example": "folder_and_frames_examples.py",
+        "financial_invocations": 0,
+        "installed_receipt": {
+          "path": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+          "sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5"
+        },
+        "private_alpha": false,
+        "profitability_claim": false,
+        "schema": "quantbt.q12113.pilots.v1"
+      },
+      "alternatives": [],
+      "actual_fixture_or_policy_refs": [
+        "docs/upgrades/q121-13/folder_and_frames_examples.py"
+      ],
+      "references": [
+        "docs/upgrades/q121-13/real_strategy_pilot_registry.json",
+        "docs/upgrades/q121-13/folder_and_frames_examples.py",
+        ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-14",
+      "standard_registry_present": false,
+      "source_refs": [
+        "docs/upgrades/q121-14/local_qualification.json",
+        "docs/upgrades/q121-14/apf_dossier_view_manifest.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": null,
+      "alternatives": [
+        {
+          "source": "docs/upgrades/q121-14/local_qualification.json",
+          "status": "LOCAL_SCOPED_PASS",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        },
+        {
+          "source": "docs/upgrades/q121-14/apf_dossier_view_manifest.json",
+          "status": null,
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        }
+      ],
+      "actual_fixture_or_policy_refs": [
+        ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json",
+        ".maturin/q121-14/attempt-001/public-cost-384/receipt.json",
+        "tests/metrics/test_boundaries.py"
+      ],
+      "references": [
+        "docs/upgrades/q121-14/local_qualification.json",
+        "docs/upgrades/q121-14/apf_dossier_view_manifest.json",
+        ".maturin/q121-14/attempt-001/contribution-dark.png",
+        ".maturin/q121-14/attempt-001/contribution-light.png",
+        ".maturin/q121-14/attempt-001/positioning-dark.png",
+        ".maturin/q121-14/attempt-001/positioning-light.png",
+        ".maturin/q121-14/attempt-001/public-report/COMMITTED",
+        ".maturin/q121-14/attempt-001/public-report/marginal_allocation_surface.parquet",
+        ".maturin/q121-14/attempt-001/public-report/report.json",
+        ".maturin/q121-14/attempt-001/public-report/report.md",
+        ".maturin/q121-12/attempt-001/late-native-build/receipt.json",
+        ".maturin/q121-12/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+        "tools/q121_runtime/apf14_closeout.py",
+        "tools/q121_runtime/apf14_regression.py",
+        ".maturin/q121-14/attempt-001/api-inventory-final/receipt.json",
+        ".maturin/q121-14/attempt-001/architecture-final/receipt.json",
+        ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json",
+        ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json",
+        ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json",
+        ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json",
+        ".maturin/q121-14/attempt-001/public-cost-384/receipt.json",
+        "tests/metrics/test_boundaries.py"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    },
+    {
+      "phase": "Q121-15",
+      "standard_registry_present": false,
+      "source_refs": [
+        "docs/upgrades/q121-15/test_execution_plan.json",
+        "docs/upgrades/q121-15/public_capability_resolution.json"
+      ],
+      "classification": "GENERIC_OR_READ_ONLY_CONTEXT_NOT_PRIVATE_ALPHA_CERTIFICATION",
+      "declared_registry": null,
+      "alternatives": [
+        {
+          "source": "docs/upgrades/q121-15/test_execution_plan.json",
+          "status": "OWNER_APPROVED_REGISTERED_BEFORE_OPTIMIZATION",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        },
+        {
+          "source": "docs/upgrades/q121-15/public_capability_resolution.json",
+          "status": "SOURCE_CONTRACT_MAP_NOT_INSTALLED_RELEASE_CERTIFICATE",
+          "kind": "PHASE_CONTROL_OR_ARTIFACT_CONTEXT_NOT_USER_ALPHA_REGISTRY"
+        }
+      ],
+      "actual_fixture_or_policy_refs": [
+        "tests/test_phase74_public_wfo_native.py"
+      ],
+      "references": [
+        "docs/upgrades/q121-15/test_execution_plan.json",
+        "docs/upgrades/q121-15/public_capability_resolution.json",
+        "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+        "docs/upgrades/q121-01/evidence/benchmark_plan.json",
+        "docs/upgrades/q121-15/source_authority_changes_v4.json",
+        "tests/test_phase74_public_wfo_native.py"
+      ],
+      "status": "INDEXED_NOT_CLOSED",
+      "private_alpha_certification": "NOT_CLAIMED",
+      "scope_limit": "Generic policy/read-only controls do not certify user alpha, economic superiority or venue calibration."
+    }
+  ],
+  "current_family_packets": {
+    "source": "docs/upgrades/q121-12/economic_family_fixture_results-current.json",
+    "classification": "GENERIC_PUBLIC_SYNTHETIC_POLICY_NOT_PRIVATE_ALPHA",
+    "qualification": "docs/upgrades/q121-12/late_entitlement_qualification.json",
+    "packets": [
+      {
+        "actual_fills": 4,
+        "expected_nav": 991.8,
+        "family": "basis",
+        "first_divergence": null,
+        "id": "basis",
+        "nav": 991.8,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basis.json",
+        "sha256": "5b0141e4d17523cee4f7f27726ba2a0cb599f16709a79fdaf2dd95d0136dea3d"
+      },
+      {
+        "actual_fills": 4,
+        "expected_nav": 992,
+        "family": "funding",
+        "first_divergence": null,
+        "id": "funding",
+        "nav": 992,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+        "sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099"
+      },
+      {
+        "actual_fills": 4,
+        "expected_nav": 988,
+        "family": "spot_perp_cash_carry",
+        "first_divergence": null,
+        "id": "financed_spot_perp",
+        "nav": 988,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/financed_spot_perp.json",
+        "sha256": "ae443a2031a734850d2d5a7430e369ec4a49652a4f6c7ed27b4615de12626558"
+      },
+      {
+        "actual_fills": 4,
+        "expected_nav": 1007,
+        "family": "calendar_spread",
+        "first_divergence": null,
+        "id": "calendar_roll",
+        "nav": 1007,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/calendar_roll.json",
+        "sha256": "4b57a4cac8a456bf50770d9137a2c49da34678e8f81224f5217e8b7f31ae56b6"
+      },
+      {
+        "actual_fills": 2,
+        "expected_nav": 997,
+        "family": "stat_arb_pair",
+        "first_divergence": null,
+        "id": "stat_pair",
+        "nav": 997,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/stat_pair.json",
+        "sha256": "b938a91971cfdfc8812ee94ea77876a4f6684ab3c0cd72883de38e653d008f23"
+      },
+      {
+        "actual_fills": 2,
+        "expected_nav": 149.2,
+        "family": "index_basket",
+        "first_divergence": null,
+        "id": "basket",
+        "nav": 149.2,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basket.json",
+        "sha256": "1dde212704cecd21a547492610087e48472311ac462a70383c8f8b1450eb5513"
+      },
+      {
+        "actual_fills": 3,
+        "expected_nav": 97.0299,
+        "family": "triangular",
+        "first_divergence": null,
+        "id": "triangle",
+        "nav": 97.0299,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle.json",
+        "sha256": "f842a09dd586dff25db9616f91fb6b268c868673c8e9a2fa0c0d118d5edb4b69"
+      },
+      {
+        "actual_fills": 3,
+        "expected_nav": 97.51,
+        "family": "triangular",
+        "first_divergence": null,
+        "id": "triangle_partial",
+        "nav": 97.50999999999999,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle_partial.json",
+        "sha256": "40933a61de27c958b4571d43d3bdda5d4088e3d527ec6e655846f659be8aa5fc"
+      },
+      {
+        "actual_fills": 2,
+        "expected_nav": 1199.96,
+        "family": "cross_exchange",
+        "first_divergence": null,
+        "id": "prefunded",
+        "nav": 1199.96,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/prefunded.json",
+        "sha256": "fa0964de057154fd3df1ac9c414587cc14a19b712a475ca1f0a44759bb9adcfa"
+      },
+      {
+        "actual_fills": 2,
+        "expected_nav": 1004,
+        "family": "cross_exchange",
+        "first_divergence": null,
+        "id": "transfer",
+        "nav": 1004,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/transfer.json",
+        "sha256": "4f26c7c6e2ebcd1dc01f9af2929e32d48bb8a901ec979e5bdad24b292fe36fda"
+      },
+      {
+        "actual_fills": 5,
+        "expected_nav": 1045.846,
+        "family": "receipt_debt_hedge",
+        "first_divergence": null,
+        "id": "receipt_distribution",
+        "nav": 1045.846,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_distribution.json",
+        "sha256": "684c7929e5d733f456d523bb5c1e01905c897a7b01b13bd074cfad72528f882d"
+      },
+      {
+        "actual_fills": 5,
+        "expected_nav": 1045.846,
+        "family": "receipt_debt_hedge",
+        "first_divergence": null,
+        "id": "receipt_rebase",
+        "nav": 1045.846,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_rebase.json",
+        "sha256": "bfadc5292b27a1de721148ca48a207e4eb1fc861b993ec9dbcd81fd1013db9bc"
+      },
+      {
+        "actual_fills": 5,
+        "expected_nav": 1045.846,
+        "family": "receipt_debt_hedge",
+        "first_divergence": null,
+        "id": "receipt_share",
+        "nav": 1045.846,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_share.json",
+        "sha256": "0a82d21955c28b704df5234969aa3814a76848088cf0abf5a869060bacc53594"
+      },
+      {
+        "actual_fills": 2,
+        "expected_nav": 999.8,
+        "family": "european_options_hedge",
+        "first_divergence": null,
+        "id": "european_option",
+        "nav": 999.8,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/european_option.json",
+        "sha256": "9cb370273195d3a3862e0e715b94b311b42fec3604050270bb28c4fa6a5ac341"
+      },
+      {
+        "actual_fills": 3,
+        "expected_nav": 999.7,
+        "family": "portfolio",
+        "first_divergence": null,
+        "id": "joint_margin",
+        "nav": 999.7,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/joint_margin.json",
+        "sha256": "c6be927cc37a2ffaf57f2bc6836216dcfad1bb20dfa07d2a7bbb93ad4b54a0ae"
+      },
+      {
+        "actual_fills": 4,
+        "expected_nav": 992,
+        "family": "spot_perp_cash_carry",
+        "first_divergence": null,
+        "id": "funding_after_exit",
+        "nav": 992,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding_after_exit.json",
+        "sha256": "57b22a956076b00541b7f73735a31ffe9bda11bc6ecb9256cbb18e664d1be710"
+      }
+    ],
+    "historical_partial": "docs/upgrades/q121-12/family_pilot_behavior_coverage.json",
+    "historical_limit": "Round1 late-entitlement block superseded within declared modeled scope; old witness remains historical."
+  },
+  "residuals": [
+    "Required real-use/observed pilots need exact receipts or explicit owner scope disposition; generic fixtures are not private-alpha credentials.",
+    "Per-pilot current route/code/params/data and behavioral coverage are not inferred from family/packet counts.",
+    "Zero events or rejection branches certify only the stated guard, not positive completion."
+  ],
+  "references": {
+    "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json": {
+      "path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+      "kind": "FILE",
+      "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7",
+      "bytes": 9707,
+      "dependencies": [
+        {
+          "path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+          "recorded_sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+          "hash_matches": true
+        }
+      ]
+    },
+    "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json": {
+      "path": "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+      "kind": "FILE",
+      "sha256": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c",
+      "bytes": 492872
+    },
+    "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6",
+      "bytes": 5922
+    },
+    "docs/upgrades/q121-01/evidence/test_execution_plan.json": {
+      "path": "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+      "kind": "FILE",
+      "sha256": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78",
+      "bytes": 1689,
+      "recorded_status": "Q121_01_REGISTERED_FUTURE_PHASES_NOT_RUN"
+    },
+    "docs/upgrades/q121-01/evidence/certification_scope_matrix.json": {
+      "path": "docs/upgrades/q121-01/evidence/certification_scope_matrix.json",
+      "kind": "FILE",
+      "sha256": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0",
+      "bytes": 5447
+    },
+    "docs/upgrades/q121-02/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-02/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "be4a2e0cb5fb8d750e39c7e44d267c7df75c4212161c682231d8546d59cdd186",
+      "bytes": 155
+    },
+    "docs/upgrades/q121-03/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-03/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "130f9779fcf78e81fc1e2880f0368b2a453c52c6d43fe4467a10c81bdb90d950",
+      "bytes": 984
+    },
+    "tests/test_phase62_reactive_numeric_coruntime.py": {
+      "path": "tests/test_phase62_reactive_numeric_coruntime.py",
+      "kind": "FILE",
+      "sha256": "253a857d51510f67a335c98c13ad876d049ac46f2138cfa8943285306769695a",
+      "bytes": 19932
+    },
+    "tests/test_phase63_sparse_block_reactive.py": {
+      "path": "tests/test_phase63_sparse_block_reactive.py",
+      "kind": "FILE",
+      "sha256": "7b9c42d7fbbc29a1b3d1fc24d2d9bb3b78d0fae7e5daf2b16c33d5bd48dc7a56",
+      "bytes": 23709
+    },
+    "tests/mode5/test_transactional_feedback.py": {
+      "path": "tests/mode5/test_transactional_feedback.py",
+      "kind": "FILE",
+      "sha256": "c0d63fef581c1249abb55b821c91b8a296e589097f06c183283fa2ba5cdb0d92",
+      "bytes": 36336
+    },
+    "tools/q121_runtime/probe.py": {
+      "path": "tools/q121_runtime/probe.py",
+      "kind": "FILE",
+      "sha256": "5a0db1cbf0abd671cb64670cbb30d2bdef9e2c87b0efd7344c68c9d678b5c99d",
+      "bytes": 9202
+    },
+    "docs/upgrades/q121-04/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-04/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "cb9573eec84c88492583b0e9d75bd8e244c4ba643ac1d2b807e1e56fb1094708",
+      "bytes": 1041
+    },
+    "tests/accounting_q12104/test_native_generated_reconciliation.py": {
+      "path": "tests/accounting_q12104/test_native_generated_reconciliation.py",
+      "kind": "FILE",
+      "sha256": "6bde9f11773677bf620d62a5ca5cfdf14abfbf34b58c7a02de09b15b96919b93",
+      "bytes": 4960
+    },
+    "docs/upgrades/q121-04/evidence/fixed-account-cost.json": {
+      "path": "docs/upgrades/q121-04/evidence/fixed-account-cost.json",
+      "kind": "FILE",
+      "sha256": "20519ec52f1fc7fe9a123fbc8a2ab23f8bbc6781ca1c4981fe869ab1e6b7b843",
+      "bytes": 1353
+    },
+    "docs/upgrades/q121-05/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-05/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "49a6e8589af962197362c0e87bc1963f720198e7cfc69b9ee2f7e4c3f125fd55",
+      "bytes": 335,
+      "recorded_status": "NO_PRIVATE_ALPHA_OR_OBSERVED_VENUE_PILOT_AUTHORIZED_OR_RUN"
+    },
+    "docs/upgrades/q121-05/evidence/native-qualified.json": {
+      "path": "docs/upgrades/q121-05/evidence/native-qualified.json",
+      "kind": "FILE",
+      "sha256": "5d885fef367c0903fe5a153400a8f23dc5a4516cc49f207d5ed0f0fedbd9d797",
+      "bytes": 809,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "docs/upgrades/q121-06/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-06/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "87ef595730068e2165862d87f08ce2d0657929f8898c6dd01b04eb83051845d9",
+      "bytes": 367,
+      "recorded_status": "NO_PRIVATE_ALPHA_OR_OBSERVED_VENUE_PILOT_AUTHORIZED_OR_RUN"
+    },
+    "docs/upgrades/q121-07/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-07/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "dd248c7de26ae4dd37dac2b987787d91c90b8d478226632adaeec3eaf0f80b64",
+      "bytes": 465
+    },
+    "docs/upgrades/q121-08/phase-report.json": {
+      "path": "docs/upgrades/q121-08/phase-report.json",
+      "kind": "FILE",
+      "sha256": "16e7680458770fbadd886a7e9ed17f9236ba2ffdab21ed52376f840aa25e36a8",
+      "bytes": 22296,
+      "recorded_status": "PHASE_REVIEW_READY"
+    },
+    "docs/upgrades/q121-08/public_order_binding_report.json": {
+      "path": "docs/upgrades/q121-08/public_order_binding_report.json",
+      "kind": "FILE",
+      "sha256": "7bf8478a976503091caf37f1ec41ba7b25835417ef6b1a233b0eac8625add34e",
+      "bytes": 797,
+      "recorded_status": "LOCAL_SCOPED_PASS"
+    },
+    ".maturin/q121-08/attempt-001/order-public-cost-values.json": {
+      "path": ".maturin/q121-08/attempt-001/order-public-cost-values.json",
+      "kind": "FILE",
+      "sha256": "2b4a3b1e52dfaeed3e31a304abbc009fc6bd6cc0151933dc3ae251e8f7f4deaa",
+      "bytes": 8847
+    },
+    ".maturin/q121-08/attempt-001/order-public-cost-analysis.json": {
+      "path": ".maturin/q121-08/attempt-001/order-public-cost-analysis.json",
+      "kind": "FILE",
+      "sha256": "e9a67f79488d4ec1c02909f59256e0e8e91e6b6ad6e082f4ebec5bde637575a3",
+      "bytes": 1901
+    },
+    "tests/orders_q12108": {
+      "path": "tests/orders_q12108",
+      "kind": "DIRECTORY",
+      "sha256": "defa66717c5a75db28dc2e7c439ee715bbbc75425f69ee8d737e0dab77cfff91",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": "tests/orders_q12108/test_legacy_acceptance.py",
+          "sha256": "400005c4f3583b751d0a7cb936a79935f767cd1bfdf9945b2cdbc69109ca2f39"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_account_receipts.py",
+          "sha256": "97d71664168205ca4e79c39492e8a6d1e38f550aa28105fed28c1bd294950047"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_effective_rules.py",
+          "sha256": "2ab8c3b454b613d7e212165a9a1ef66b5340e58dfff641cff5119770e1ba911f"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_financial_orders.py",
+          "sha256": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_liquidity_identity.py",
+          "sha256": "53b853a3a75085db937551df38104d85bd1b3387e01d8dd4ce384abffdddb90f"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_order_boundary.py",
+          "sha256": "7c006229a012b6d3de6d5600890398b872af1141aaf0841537bed66b5b1070b4"
+        },
+        {
+          "path": "tests/orders_q12108/test_public_review_witnesses.py",
+          "sha256": "2977f3816337831d7820a3e36214447f0688daf6dabc90a53e35b934449af4f7"
+        },
+        {
+          "path": "tests/orders_q12108/test_request_contracts.py",
+          "sha256": "6adb2d6a4cbaefb4e5af1b68f0d30bd9a47cc8ee66f52180e85101b02ca108ab"
+        }
+      ]
+    },
+    "tests/accounting_q12104": {
+      "path": "tests/accounting_q12104",
+      "kind": "DIRECTORY",
+      "sha256": "744cb1baa835ae7c084b8a3c6e5be6a18982136d02a7ba0500fffc133804489e",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": "tests/accounting_q12104/fixtures/debt_fx.json",
+          "sha256": "e533a91f5ec9e17059d476ccc714f97858bb70f1401f655929842ada466e5b84"
+        },
+        {
+          "path": "tests/accounting_q12104/fixtures/linear_replay.json",
+          "sha256": "e83fe0ea0940c9004e8a47709130827a79f34777a66ad4cba790e5d92c7ec80f"
+        },
+        {
+          "path": "tests/accounting_q12104/fixtures/scoped_capital.json",
+          "sha256": "0dc456a978612df4b99f7bd89b085889e47c09943298b6491de2bed71fc5d4bb"
+        },
+        {
+          "path": "tests/accounting_q12104/fixtures/spot_reservations.json",
+          "sha256": "6d34ff31ffc515775fcbebe055cbfc3d227102e0c1861003581f7e23bd9f85cb"
+        },
+        {
+          "path": "tests/accounting_q12104/reference_oracle.py",
+          "sha256": "4a337cb9bc4f703c1a81b678d38250affc68b0d926d294722e53c4e00cd5cb3b"
+        },
+        {
+          "path": "tests/accounting_q12104/test_native_generated_reconciliation.py",
+          "sha256": "6bde9f11773677bf620d62a5ca5cfdf14abfbf34b58c7a02de09b15b96919b93"
+        },
+        {
+          "path": "tests/accounting_q12104/test_native_hardening.py",
+          "sha256": "1aee4f9c6f6d424fd7b81124491600c022b52abfda7fc678770b754d8f8b9e17"
+        },
+        {
+          "path": "tests/accounting_q12104/test_native_oracles.py",
+          "sha256": "8e523547ece581ca468dc34b7e03b3c098b68c8e71d3189fa949e3c732d2cdd4"
+        },
+        {
+          "path": "tests/accounting_q12104/test_native_transfers_exposure.py",
+          "sha256": "949dc4e3c024178751db38453044b6496a742ca752eed2cd886672254ea7a91e"
+        }
+      ]
+    },
+    "tests/carry_q12105": {
+      "path": "tests/carry_q12105",
+      "kind": "DIRECTORY",
+      "sha256": "b1b999d224fa36d6a15d5745202705bc0581e9970f7efd885f92eb5a9c3e18fc",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": "tests/carry_q12105/__init__.py",
+          "sha256": "cffcd16d254d0930cb335f7a5c03e234fe8b48026668bc81aae515a37caa7399"
+        },
+        {
+          "path": "tests/carry_q12105/fixtures/debt_sparse.json",
+          "sha256": "18df60057808cbc6db3e5cf3fccd6a238343e2393530b7e9695ae5b65bfe7897"
+        },
+        {
+          "path": "tests/carry_q12105/fixtures/funding.json",
+          "sha256": "9d3ccc1fbc8bbc00845045e2826a99130fd02d69df40dfa0f46c918dc89c90a2"
+        },
+        {
+          "path": "tests/carry_q12105/fixtures/pending_operations.json",
+          "sha256": "7c81b5028ab6ca05d72c7b734de02568173912a6be6281de8db65c9d47a147dd"
+        },
+        {
+          "path": "tests/carry_q12105/fixtures/yield_forms.json",
+          "sha256": "eaad8cf6cf21c67f2b275b064d91741574378281a445f9c00a8c738c64fac8cc"
+        },
+        {
+          "path": "tests/carry_q12105/reference_oracle.py",
+          "sha256": "9d6fb9fa24ec1442cae41840bbc2e5e4ca80b36fe88e4c25c14f7a6120107226"
+        },
+        {
+          "path": "tests/carry_q12105/test_native_carry.py",
+          "sha256": "4d0b3c1c4f1050d86c6283a44eeb44a9950762c12191fcfd1a1021ef50bba7e8"
+        }
+      ]
+    },
+    "tests/products_q12106": {
+      "path": "tests/products_q12106",
+      "kind": "DIRECTORY",
+      "sha256": "2755abb06faf568034730b40ff099bcf2c1a4dd6667b9aa57cda8eb95bf4e517",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": "tests/products_q12106/__init__.py",
+          "sha256": "e383be255955f90558fba7a9394151d3e51cd2f4be7307259c90479202f3082c"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/european_cash_options.json",
+          "sha256": "684e534c1dc588ea8825cddb41d3e56b761d8d7377789d787badf846c148d954"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/fees_fx_quantity_units.json",
+          "sha256": "b75405b0422c1440ea6175772286516e616ecef6dfe90fd3a95fa2ab74412663"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/greeks_and_kink_policies.json",
+          "sha256": "8352948785cd2eac1f6eeaf6c967a726b9498dd5342bb4e10db804a7fa0177f0"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/inverse_full_value.json",
+          "sha256": "45993b46313e80de274f31904b8e0186388363c6a8b3533dfe0ba48bc2bf3d6b"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/inverse_option_payoff.json",
+          "sha256": "5fd1c2a13e589befd5b9e661990e97a4531dd7dd7b2c3bc9a3e19ac0eb80bc65"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/linear_settlement.json",
+          "sha256": "782277672b7db19eea2585372db68754bdb3e5e7707e9a5cfaea283439944b1d"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/mixed_expiry_hedge.json",
+          "sha256": "a2ee187694772e667e5bfaf693d2f26b67b58e6523ad443f65a261df9fd38888"
+        },
+        {
+          "path": "tests/products_q12106/fixtures/unsupported_conventions.json",
+          "sha256": "f7bef9698e8344eeeb89b631325e0c90f70725293da1f06df984e5ce18b0a3fd"
+        },
+        {
+          "path": "tests/products_q12106/reference_oracle.py",
+          "sha256": "e8e4bc00ae8842726481eff6ed2644561c68bffc7eda332dbe0113d50f10a834"
+        },
+        {
+          "path": "tests/products_q12106/test_hand_oracles.py",
+          "sha256": "c278ef6072b4fa145cec5ded3c264498538c68dfaa45e20b5d986f3dd2aee935"
+        },
+        {
+          "path": "tests/products_q12106/test_public_product_runtime.py",
+          "sha256": "1a2dab9ee9c2786c93bbe00a453efd96bce27fab87f3d2e2d83d658be5bd464b"
+        },
+        {
+          "path": "tests/products_q12106/test_public_risk.py",
+          "sha256": "b764d16d2812f1d2f6f31623199b77081237d9a3659dafe2e862757dc22cdd7c"
+        },
+        {
+          "path": "tests/products_q12106/test_review_regressions.py",
+          "sha256": "2f42d127a1b45fddfcf011dc7c0e0bb0c349b93197b11803c3dd59bd760042f3"
+        }
+      ]
+    },
+    "tests/risk_q12107": {
+      "path": "tests/risk_q12107",
+      "kind": "DIRECTORY",
+      "sha256": "037c4ca96a678d8e3fee7b1290597105b0d40fdb381312a8a0f4f018a8bfccf1",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": "tests/risk_q12107/__init__.py",
+          "sha256": "e34363fcfca70e528e94ed6cf9a7de568ada31839b773ea22a2d054e6a0d2bbb"
+        },
+        {
+          "path": "tests/risk_q12107/EXPECTED_CALCULATIONS.txt",
+          "sha256": "ab6315c8550d800f42ca5d4cf96801a5e8e4369c188ca413b173f2ddd4751db9"
+        },
+        {
+          "path": "tests/risk_q12107/goldens.py",
+          "sha256": "b573420d43d6bbd07caac5d47ff7d63aceab3a8a96bcc4ce676983ef2db3b1f0"
+        },
+        {
+          "path": "tests/risk_q12107/support.py",
+          "sha256": "6737fdd0d40620c6266e624f4621bee421574eaa9321d5ebb89c993eb1488829"
+        },
+        {
+          "path": "tests/risk_q12107/test_collateral.py",
+          "sha256": "cca45bc3451e41d6f5c4cffe16e10774fb5443be64e86f2456315e8ef4f051c4"
+        },
+        {
+          "path": "tests/risk_q12107/test_factor_bands.py",
+          "sha256": "e8fcbefda48f1c2f413f58cacf0cda951e8870765fcb56cc2aacdbe0917bc229"
+        },
+        {
+          "path": "tests/risk_q12107/test_liquidity_and_carry.py",
+          "sha256": "ade39696f37061fef1a9e8d27ec82505c74df803edf3c9d8db71c739dc8c67e8"
+        },
+        {
+          "path": "tests/risk_q12107/test_planner.py",
+          "sha256": "a2509604f5a4b0191ec41f23e398fb3f60f2c00463a36861b0438ec99d57d4ba"
+        },
+        {
+          "path": "tests/risk_q12107/test_public_safety.py",
+          "sha256": "00d667009758ccb923ae59ffab8ead3799ea7df8a957e269126376cb24697180"
+        },
+        {
+          "path": "tests/risk_q12107/test_review_boundaries.py",
+          "sha256": "582288234da05ae4b84a54022d352151d1fb70d5f9dff29d33a586d62a9398ab"
+        },
+        {
+          "path": "tests/risk_q12107/test_scenarios_and_paths.py",
+          "sha256": "1328caa92e93c3e4ba3682bb674f65de4b026c2350d58cfd90ede473ba9a246f"
+        },
+        {
+          "path": "tests/risk_q12107/test_validation.py",
+          "sha256": "8f91a1ab3445b87ba2969e17f437d8cf58ecd92020e87a684bf5019858328079"
+        },
+        {
+          "path": "tests/risk_q12107/test_vintages_and_identity.py",
+          "sha256": "d9bcbabe4756a2412a5a91493764f45a85e39c2b675c67efcd124d004b603f36"
+        }
+      ]
+    },
+    "tests/native_event/test_rust_r1_single_symbol.py": {
+      "path": "tests/native_event/test_rust_r1_single_symbol.py",
+      "kind": "FILE",
+      "sha256": "3a58068d191624b6bd8b6a4f88cd2d6f0a0be4386e7fa7c4033cbf5f4591d7c3",
+      "bytes": 13309
+    },
+    "tests/test_phase69_rust_intrabar_authority.py": {
+      "path": "tests/test_phase69_rust_intrabar_authority.py",
+      "kind": "FILE",
+      "sha256": "ba83aa50b140b9bc542b4afe23536299d3c868724ac607c0b74dfef2408e1295",
+      "bytes": 14963
+    },
+    "tests/contracts/test_q121_runtime_owner.py": {
+      "path": "tests/contracts/test_q121_runtime_owner.py",
+      "kind": "FILE",
+      "sha256": "922111891270ec30b5b3234a314194634de5e8e6e5c96bd752bbcd5c8efca44c",
+      "bytes": 11238
+    },
+    "tests/contracts/test_q121_order_cost_reporting.py": {
+      "path": "tests/contracts/test_q121_order_cost_reporting.py",
+      "kind": "FILE",
+      "sha256": "2cdb2a7a3799d892386e4fa19d242c83486cd4f96219caefd2cb08952abc8ab1",
+      "bytes": 1660
+    },
+    ".maturin/q121-08/attempt-001/matched-public-cost-007/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/matched-public-cost-007/receipt.json",
+      "kind": "FILE",
+      "sha256": "e927d6d98dd3027228c14b5cd1e12f81c2e2181948d35ee34e651574f1f93f35",
+      "bytes": 764,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/partial-hedge.json": {
+      "path": ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/partial-hedge.json",
+      "kind": "FILE",
+      "sha256": "ce365bc484c732ecb3f1fa729a3ae194162b5e7c62aa3e12fba1b8fa39523b9f",
+      "bytes": 36542,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/definition-cancel.json": {
+      "path": ".maturin/q121-08/attempt-001/actual_feedback_golden_traces/definition-cancel.json",
+      "kind": "FILE",
+      "sha256": "f163afba40084d5bc45469650ea12ca9c60c825d999cff9736ab03ff0292442b",
+      "bytes": 30570,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-08/attempt-001/leg_fill_feedback_traces/partial-hedge-reference.json": {
+      "path": ".maturin/q121-08/attempt-001/leg_fill_feedback_traces/partial-hedge-reference.json",
+      "kind": "FILE",
+      "sha256": "330d8a958a463abb0634aa2048c1a69a352460af9b4b6ec14123fbd1bf6fd662",
+      "bytes": 277
+    },
+    ".maturin/q121-08/attempt-001/fee_liquidity_role_tests.json": {
+      "path": ".maturin/q121-08/attempt-001/fee_liquidity_role_tests.json",
+      "kind": "FILE",
+      "sha256": "6b859fba3248be55473753ce96770aa2fa1063ec5538eb78ec135b2972c8f3c1",
+      "bytes": 27371,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-08/attempt-001/order_atomicity_scope_tests.json": {
+      "path": ".maturin/q121-08/attempt-001/order_atomicity_scope_tests.json",
+      "kind": "FILE",
+      "sha256": "e13f555a490d9ff650a53130b11116d5af42db8eddbb09df54759e1c84cefde1",
+      "bytes": 25656,
+      "recorded_status": "PASS"
+    },
+    "tools/check_module_architecture.py": {
+      "path": "tools/check_module_architecture.py",
+      "kind": "FILE",
+      "sha256": "021136f532a820cee3cdbafcda09ecc9537d731868ad48fa6324460ac1caa7e0",
+      "bytes": 3808
+    },
+    "tools/check_docs_links.py": {
+      "path": "tools/check_docs_links.py",
+      "kind": "FILE",
+      "sha256": "6a5fa572831076940f352ccccdb08e4d89e19a8d4082a727df2495d313c645f1",
+      "bytes": 4773
+    },
+    "docs/upgrades/q121-08/phase-report.md": {
+      "path": "docs/upgrades/q121-08/phase-report.md",
+      "kind": "FILE",
+      "sha256": "fb5ac34bca6df93fbf3916c96ce8bfc880b19d1e1726300747805806ad166a1b",
+      "bytes": 11305
+    },
+    "docs/upgrades/q121-08/public-order-contract.md": {
+      "path": "docs/upgrades/q121-08/public-order-contract.md",
+      "kind": "FILE",
+      "sha256": "a701fa0944eca17e0d6e01738576343e863ef92a68e97b88394d2de851f84a5c",
+      "bytes": 6798
+    },
+    "docs/upgrades/q121-08/effective-rule-contract.md": {
+      "path": "docs/upgrades/q121-08/effective-rule-contract.md",
+      "kind": "FILE",
+      "sha256": "d2a599daab38535486ab4342e0738dc83e3e9f82d19eccbf3dd6ca8de8b03938",
+      "bytes": 11502
+    },
+    "docs/upgrades/q121-08/compatibility_notes.md": {
+      "path": "docs/upgrades/q121-08/compatibility_notes.md",
+      "kind": "FILE",
+      "sha256": "db2c6071b56289b1ef3f107b8ab04540753f564f0954e6a030040ca232bee051",
+      "bytes": 5171
+    },
+    "docs/upgrades/q121-08/order_transition_tables.md": {
+      "path": "docs/upgrades/q121-08/order_transition_tables.md",
+      "kind": "FILE",
+      "sha256": "eb0d8a47066225bf73b099f945668c2cfdaa1375505d39240f8c31a4099bcbbb",
+      "bytes": 7552
+    },
+    "docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md": {
+      "path": "docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md",
+      "kind": "FILE",
+      "sha256": "702a3505c8a86db86568db10192f5375c6822129e2236aa6edce0c4acb9927e1",
+      "bytes": 10705
+    },
+    "upgrade/implement.md": {
+      "path": "upgrade/implement.md",
+      "kind": "FILE",
+      "sha256": "d63aaccc71dcbc021069f45e9fa82e11e44be3bb63877c67bce01afaeac9a0e1",
+      "bytes": 2711864
+    },
+    "tools/q121_runtime/order_evidence.py": {
+      "path": "tools/q121_runtime/order_evidence.py",
+      "kind": "FILE",
+      "sha256": "f0307f3bcfbf9a870899d36d139929068224122854a2fbd4a394d2edba96e78f",
+      "bytes": 7931
+    },
+    "tools/q121_runtime/pytest_runner.py": {
+      "path": "tools/q121_runtime/pytest_runner.py",
+      "kind": "FILE",
+      "sha256": "8d707ded6c99798e3d0849a5531e39096d2c2456059faa1c84ef87d989c15f7d",
+      "bytes": 4956
+    },
+    ".maturin/q121-08/attempt-001/final-public-regression-008.xml": {
+      "path": ".maturin/q121-08/attempt-001/final-public-regression-008.xml",
+      "kind": "FILE",
+      "sha256": "2cc6c6f588d684972a68d10d3a0ce8c6c807c9f52fefca6191871425eada9b8b",
+      "bytes": 109728
+    },
+    "tools/q121_runtime/order_measure.py": {
+      "path": "tools/q121_runtime/order_measure.py",
+      "kind": "FILE",
+      "sha256": "56492029735472444727fee1997ca2a5bcb218112702a791f2fe490aad5cb023",
+      "bytes": 6456
+    },
+    "rust/native_event/Cargo.toml": {
+      "path": "rust/native_event/Cargo.toml",
+      "kind": "FILE",
+      "sha256": "65d32578545f66cc708bc1c2782e069920587df6d99d6385a75b71a5aec513df",
+      "bytes": 822
+    },
+    ".maturin/q121-08/attempt-001/native-wheel-v7": {
+      "path": ".maturin/q121-08/attempt-001/native-wheel-v7",
+      "kind": "DIRECTORY",
+      "sha256": "a1cb561fb5df9176cd6783e48c75c9ee232f5f3eeff3bba4d0da578ba366fbb4",
+      "digest_basis": "SORTED_MEMBER_PATH_SHA256_JSON",
+      "members": [
+        {
+          "path": ".maturin/q121-08/attempt-001/native-wheel-v7/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+          "sha256": "f86c3b30f8418286e32063878dcd90aeca38814f8a9485e60b06997d62b7f9b7"
+        }
+      ]
+    },
+    "rust/Cargo.toml": {
+      "path": "rust/Cargo.toml",
+      "kind": "FILE",
+      "sha256": "f229e80fca44c127bbf2bf5c0a27d1916a991fe58afe9d56f6a18036e0c44e06",
+      "bytes": 546
+    },
+    ".maturin/q121-08/attempt-001/native-order-ffi-check-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/native-order-ffi-check-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "6f7f57f221a2d973483e100434241c893329f584b1e0090e59074d1408ca7a8b",
+      "bytes": 781,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/public-final-review-probe-006/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-final-review-probe-006/receipt.json",
+      "kind": "FILE",
+      "sha256": "ba07c1289584aec27da4f6714931db5eb91b2939e5b7de8490111ba0fba27ea5",
+      "bytes": 894,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/public-financial-orders-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-financial-orders-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "c03eb849864e9ade125abdc0982ad8b7a4f77b23859d44c2c9ac72895f693b52",
+      "bytes": 885,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/public-legacy-acceptance-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-legacy-acceptance-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "756741cf640bef3070734706564e95af449a479658b75000bce3a761976058b5",
+      "bytes": 880,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/public-liquidity-identity-closure-005/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-liquidity-identity-closure-005/receipt.json",
+      "kind": "FILE",
+      "sha256": "4e9931407eabd58fd51d0b71216eee3cca9377f7f5e923e44c818efa09131763",
+      "bytes": 835,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/public-liquidity-identity-repro-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-liquidity-identity-repro-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "65ba1368f4cfe2147acd40406b7550a831a898c19ef133f3b289a6330ff3fdec",
+      "bytes": 835,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/public-review-witnesses-repro-005/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/public-review-witnesses-repro-005/receipt.json",
+      "kind": "FILE",
+      "sha256": "7b2d3d25a7618490f9905e5628ca1ba05091d82bee55d3b8676aaf12bcf12a64",
+      "bytes": 833,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 1
+    },
+    ".maturin/q121-08/attempt-001/rust-account-receipts-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-account-receipts-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "191023b764c202a1c93d65d4eae8f37df07fb6aa7f1fffb6d1538eb760b054e5",
+      "bytes": 811,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/rust-integrated-order-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-integrated-order-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "cbcc468a5aa04b5a1fb8061e64f9a6a49c349849ab69877eabaa1147e78bf0fa",
+      "bytes": 837,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/rust-order-rules-checkpoint-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-order-rules-checkpoint-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "232cadce22c6190579a150be4f1c516a4fac830c5a702e4ae63bffedd0f0afce",
+      "bytes": 836,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/rust-order-session-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-order-session-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "2cbd46e92e182d48fe3606b0c98ebef45de03c6c8c20f08e59cc28c49973422f",
+      "bytes": 795,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-002/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-002/receipt.json",
+      "kind": "FILE",
+      "sha256": "6a7516cf82ff0de18a24aa9056f5e8376ffee5a656ab4b7c3bc3b3526411bcbc",
+      "bytes": 941,
+      "recorded_status": "FAIL_RETAINED",
+      "recorded_exit_code": 101
+    },
+    ".maturin/q121-08/attempt-001/native-wheel-v7/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl": {
+      "path": ".maturin/q121-08/attempt-001/native-wheel-v7/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+      "kind": "FILE",
+      "sha256": "f86c3b30f8418286e32063878dcd90aeca38814f8a9485e60b06997d62b7f9b7",
+      "bytes": 1908344
+    },
+    "docs/upgrades/q121-08/fee_liquidity_role_tests.json": {
+      "path": "docs/upgrades/q121-08/fee_liquidity_role_tests.json",
+      "kind": "FILE",
+      "sha256": "6b859fba3248be55473753ce96770aa2fa1063ec5538eb78ec135b2972c8f3c1",
+      "bytes": 27371,
+      "recorded_status": "PASS"
+    },
+    "docs/upgrades/q121-08/order_atomicity_scope_tests.json": {
+      "path": "docs/upgrades/q121-08/order_atomicity_scope_tests.json",
+      "kind": "FILE",
+      "sha256": "e13f555a490d9ff650a53130b11116d5af42db8eddbb09df54759e1c84cefde1",
+      "bytes": 25656,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-08/attempt-001/rust-model-clock-closure-001/command.log": {
+      "path": ".maturin/q121-08/attempt-001/rust-model-clock-closure-001/command.log",
+      "kind": "FILE",
+      "sha256": "bcacb3ce367af1f08c63e3e3d996ab256679412a49f7a8104fbd216ad9a66623",
+      "bytes": 30380
+    },
+    ".maturin/q121-08/attempt-001/phase-report-attempt-001.json": {
+      "path": ".maturin/q121-08/attempt-001/phase-report-attempt-001.json",
+      "kind": "FILE",
+      "sha256": "d7061345e8d64f00d78b2d1b9ca08ca417a18bddb65b94f5e6d5e6cb29ba75ab",
+      "bytes": 22956,
+      "recorded_status": "PHASE_REVIEW_READY"
+    },
+    ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-001/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/rust-split-fee-reserve-repro-001/receipt.json",
+      "kind": "FILE",
+      "sha256": "a7fa8474383e7bdda700f7da51e71648c053b604efcc45bc1891fbc26711f237",
+      "bytes": 898,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-08/attempt-001/final-public-regression-008/receipt.json": {
+      "path": ".maturin/q121-08/attempt-001/final-public-regression-008/receipt.json",
+      "kind": "FILE",
+      "sha256": "83a2bbb93054f1dd8a9de737417b51b21802743e31bb7acfbc570b26dac67410",
+      "bytes": 1358,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "docs/upgrades/q121-09/observed_mini_slice_qualification.json": {
+      "path": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+      "kind": "FILE",
+      "sha256": "e5e82c56c85292d66b0e47fdcebce29a1ee4b19ae66594a7bc3286df5a1979f7",
+      "bytes": 2062,
+      "recorded_status": "OBSERVED_TAKER_SOURCE_AND_FINANCIAL_LOCAL_PASS"
+    },
+    "docs/upgrades/q121-09/fidelity_bridge_report.json": {
+      "path": "docs/upgrades/q121-09/fidelity_bridge_report.json",
+      "kind": "FILE",
+      "sha256": "8ccb955a7c6cc6e03973b635f00f5e6dd0c13050c5e5565bb152102b32930106",
+      "bytes": 2150,
+      "recorded_status": "LOCAL_FINANCIAL_AND_CONTRACT_QUALIFIED_NOT_VENUE_MODEL_CALIBRATION"
+    },
+    "tests/liquidity_q12109/test_public_depth.py": {
+      "path": "tests/liquidity_q12109/test_public_depth.py",
+      "kind": "FILE",
+      "sha256": "47ad9dce1958d35fee62543cad1c43bc3632c80139e8a15bcfdca18e5d578350",
+      "bytes": 20413
+    },
+    "tests/orders_q12108/test_public_financial_orders.py": {
+      "path": "tests/orders_q12108/test_public_financial_orders.py",
+      "kind": "FILE",
+      "sha256": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+      "bytes": 10898
+    },
+    ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json": {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+      "kind": "FILE",
+      "sha256": "0541be11cf056a0a2228f1da8cb25c722899907cb4a582a7f0bb0649443a5723",
+      "bytes": 513117,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-09/attempt-001/public-cost-v2.json": {
+      "path": ".maturin/q121-09/attempt-001/public-cost-v2.json",
+      "kind": "FILE",
+      "sha256": "aebc537467a423dfd1f22b543e8fa2e8d20745d9aedf99388f441fe6a6df4a0f",
+      "bytes": 16216,
+      "recorded_status": "PASS"
+    },
+    ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json": {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json",
+      "kind": "FILE",
+      "sha256": "6b69e82a1181c9ce2fbffa47a499f6e05d8443f9bcebec696d972428cee7fdf9",
+      "bytes": 5697,
+      "recorded_status": "NORMALIZED_TAKER_BOOK_ONLY_NOT_FINANCIAL_PASS"
+    },
+    ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json": {
+      "path": ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json",
+      "kind": "FILE",
+      "sha256": "8f09576782e5110980a3dbc80ed991992e0338a1202919482b43d91a744fc487",
+      "bytes": 512743,
+      "recorded_status": "PASS"
+    },
+    "docs/upgrades/q121-10/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-10/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "a27be904191665b3ff9faebedb2d9029ca7b3d9d9faee097cc7942790c507cec",
+      "bytes": 756
+    },
+    ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json": {
+      "path": ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json",
+      "kind": "FILE",
+      "sha256": "06aeee15cb603144ea79c576dd1cd344a5219de66e61b73420875516d1211ba1",
+      "bytes": 801,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "tools/q121_runtime/algorithm_measure.py": {
+      "path": "tools/q121_runtime/algorithm_measure.py",
+      "kind": "FILE",
+      "sha256": "4b09a6c114ecca9197bd34bd2acb7bb8b44a021bd00f4102ae05e6c209b5402d",
+      "bytes": 9070
+    },
+    "docs/upgrades/q121-11/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-11/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "a9a4696edc5c8a9177f5e6628d38cff604a78e90ce9ef688786471577fde51e5",
+      "bytes": 1117,
+      "recorded_status": "EXECUTED_GENERIC_POLICY_PILOTS"
+    },
+    ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json": {
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+      "kind": "FILE",
+      "sha256": "e902150d3f99fde3844fa9cd4c0ac6578aeb8c3c717d21c4c2a3acecaf9f1e61",
+      "bytes": 2135
+    },
+    ".maturin/q121-11/attempt-001/public-certified/receipt.json": {
+      "path": ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+      "kind": "FILE",
+      "sha256": "f38a19344f9914d2431cfa5b0cf0439bd88c4ffd1eebdbf65d521e6386313f25",
+      "bytes": 867,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-11/attempt-001/package-cost-v5.json": {
+      "path": ".maturin/q121-11/attempt-001/package-cost-v5.json",
+      "kind": "FILE",
+      "sha256": "852a0821776a49fc348364773b49b518d154696535f50f2c0c426f6e69aa175f",
+      "bytes": 22411
+    },
+    "docs/upgrades/q121-12/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-12/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "5c8a97d5ff283f6150b76b7ec6fa3665cceac0f65e87bb7d6ee8d4314dd7e307",
+      "bytes": 740,
+      "recorded_status": "EXECUTED_DECLARED_GENERIC_POLICY_SCOPE"
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+      "kind": "FILE",
+      "sha256": "dfb250510858878b3fb0401db9e8fd504b80914f99d611e58223c269b64fc42b",
+      "bytes": 24376,
+      "recorded_status": "PASS_ON_TESTED_PACKETS_NOT_WHOLE_PHASE_CLOSURE",
+      "dependencies": [
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basis.json",
+          "recorded_sha256": "5b0141e4d17523cee4f7f27726ba2a0cb599f16709a79fdaf2dd95d0136dea3d",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+          "recorded_sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/financed_spot_perp.json",
+          "recorded_sha256": "ae443a2031a734850d2d5a7430e369ec4a49652a4f6c7ed27b4615de12626558",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/calendar_roll.json",
+          "recorded_sha256": "4b57a4cac8a456bf50770d9137a2c49da34678e8f81224f5217e8b7f31ae56b6",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/stat_pair.json",
+          "recorded_sha256": "b938a91971cfdfc8812ee94ea77876a4f6684ab3c0cd72883de38e653d008f23",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basket.json",
+          "recorded_sha256": "1dde212704cecd21a547492610087e48472311ac462a70383c8f8b1450eb5513",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle.json",
+          "recorded_sha256": "f842a09dd586dff25db9616f91fb6b268c868673c8e9a2fa0c0d118d5edb4b69",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle_partial.json",
+          "recorded_sha256": "40933a61de27c958b4571d43d3bdda5d4088e3d527ec6e655846f659be8aa5fc",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/prefunded.json",
+          "recorded_sha256": "fa0964de057154fd3df1ac9c414587cc14a19b712a475ca1f0a44759bb9adcfa",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/transfer.json",
+          "recorded_sha256": "4f26c7c6e2ebcd1dc01f9af2929e32d48bb8a901ec979e5bdad24b292fe36fda",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_distribution.json",
+          "recorded_sha256": "684c7929e5d733f456d523bb5c1e01905c897a7b01b13bd074cfad72528f882d",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_rebase.json",
+          "recorded_sha256": "bfadc5292b27a1de721148ca48a207e4eb1fc861b993ec9dbcd81fd1013db9bc",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_share.json",
+          "recorded_sha256": "0a82d21955c28b704df5234969aa3814a76848088cf0abf5a869060bacc53594",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/european_option.json",
+          "recorded_sha256": "9cb370273195d3a3862e0e715b94b311b42fec3604050270bb28c4fa6a5ac341",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/joint_margin.json",
+          "recorded_sha256": "c6be927cc37a2ffaf57f2bc6836216dcfad1bb20dfa07d2a7bbb93ad4b54a0ae",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding_after_exit.json",
+          "recorded_sha256": "57b22a956076b00541b7f73735a31ffe9bda11bc6ecb9256cbb18e664d1be710",
+          "hash_matches": true
+        }
+      ]
+    },
+    "docs/upgrades/q121-12/late_entitlement_qualification.json": {
+      "path": "docs/upgrades/q121-12/late_entitlement_qualification.json",
+      "kind": "FILE",
+      "sha256": "f9aa899b2b492d3e1783d344cf60f70df3dce551796f5b935dd1189da5084f4b",
+      "bytes": 6044,
+      "recorded_status": "PASS_DECLARED_GENERIC_MODELED_LOCAL_SCOPE"
+    },
+    "docs/upgrades/q121-13/real_strategy_pilot_registry.json": {
+      "path": "docs/upgrades/q121-13/real_strategy_pilot_registry.json",
+      "kind": "FILE",
+      "sha256": "8e74366e8ace4c50ba7af594bf814bdf3959be4894a045d97ac4df2aa779d521",
+      "bytes": 428
+    },
+    ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json": {
+      "path": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+      "kind": "FILE",
+      "sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5",
+      "bytes": 777,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "docs/upgrades/q121-13/folder_and_frames_examples.py": {
+      "path": "docs/upgrades/q121-13/folder_and_frames_examples.py",
+      "kind": "FILE",
+      "sha256": "6e96e9e845b4f084e0b3f211806d03f282216ec06e997d988c9611cfd263218e",
+      "bytes": 3884
+    },
+    "docs/upgrades/q121-14/local_qualification.json": {
+      "path": "docs/upgrades/q121-14/local_qualification.json",
+      "kind": "FILE",
+      "sha256": "aa3da2d7e648d37188982a402abca41cab202fcdade7c24e15d7e16b0c7c46a6",
+      "bytes": 9836,
+      "recorded_status": "LOCAL_SCOPED_PASS",
+      "dependencies": [
+        {
+          "path": ".maturin/q121-14/attempt-001/api-inventory-final/receipt.json",
+          "recorded_sha256": "f945aee7e9ff18113c80d5a1eb83dd757540240bed6eb91334c9e9524e7a127f",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/architecture-final/receipt.json",
+          "recorded_sha256": "642cfcadc3841a772382c45845c2ec64ed40c0dfc04e4c8126362e959d009568",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json",
+          "recorded_sha256": "0506665cbd0e9dc0dbae2e65f5e3d48e80263b928365863195a9da661ff456f2",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json",
+          "recorded_sha256": "8eb0721e5bdc5988ce2bd76d421a10642c51413ae74cf036a1e37c7e0557c739",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json",
+          "recorded_sha256": "bd3b9466bdda4da6e9f582335a85a847543ddbe2409afd289d171f814cb07fea",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json",
+          "recorded_sha256": "f6e65928c882e3992d08acce83bb76039fe113999811821636e7335b66e05de1",
+          "hash_matches": true
+        },
+        {
+          "path": ".maturin/q121-14/attempt-001/public-cost-384/receipt.json",
+          "recorded_sha256": "7231541a303c823cbc0e49ec38f768c50026fe61323bae4ebf3d926a48a1ff9e",
+          "hash_matches": true
+        }
+      ]
+    },
+    "docs/upgrades/q121-14/apf_dossier_view_manifest.json": {
+      "path": "docs/upgrades/q121-14/apf_dossier_view_manifest.json",
+      "kind": "FILE",
+      "sha256": "988053f3e8c3b0585ef6dfd7496c5fd1556ae152fb4b832e7b41c9b5fa309782",
+      "bytes": 1466
+    },
+    ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json",
+      "kind": "FILE",
+      "sha256": "f6e65928c882e3992d08acce83bb76039fe113999811821636e7335b66e05de1",
+      "bytes": 779,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-14/attempt-001/public-cost-384/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/public-cost-384/receipt.json",
+      "kind": "FILE",
+      "sha256": "7231541a303c823cbc0e49ec38f768c50026fe61323bae4ebf3d926a48a1ff9e",
+      "bytes": 777,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "tests/metrics/test_boundaries.py": {
+      "path": "tests/metrics/test_boundaries.py",
+      "kind": "FILE",
+      "sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+      "bytes": 6374
+    },
+    ".maturin/q121-14/attempt-001/contribution-dark.png": {
+      "path": ".maturin/q121-14/attempt-001/contribution-dark.png",
+      "kind": "FILE",
+      "sha256": "9890e2e4c0df263c6f74f95ec1abd9d8a7ee370696aeb9b37e81f33b76ae5a89",
+      "bytes": 249214
+    },
+    ".maturin/q121-14/attempt-001/contribution-light.png": {
+      "path": ".maturin/q121-14/attempt-001/contribution-light.png",
+      "kind": "FILE",
+      "sha256": "db193fe603107ff6d479a9e71145118f389b91b4ad5699a3dcfcb71395b90c57",
+      "bytes": 251503
+    },
+    ".maturin/q121-14/attempt-001/positioning-dark.png": {
+      "path": ".maturin/q121-14/attempt-001/positioning-dark.png",
+      "kind": "FILE",
+      "sha256": "395a6ce9f5e6f2948b566f3e0422edc970da03d7ad69227ede3851304ab81459",
+      "bytes": 75092
+    },
+    ".maturin/q121-14/attempt-001/positioning-light.png": {
+      "path": ".maturin/q121-14/attempt-001/positioning-light.png",
+      "kind": "FILE",
+      "sha256": "0409035aff310a539b95fd0b136e58d1a0b3593a1a6a21808fe8bf93197e4b4c",
+      "bytes": 75512
+    },
+    ".maturin/q121-14/attempt-001/public-report/COMMITTED": {
+      "path": ".maturin/q121-14/attempt-001/public-report/COMMITTED",
+      "kind": "FILE",
+      "sha256": "4151ec3a1695cf1998cb81052232f10fc856674e38dc1c703b2794f5c21b6871",
+      "bytes": 266
+    },
+    ".maturin/q121-14/attempt-001/public-report/marginal_allocation_surface.parquet": {
+      "path": ".maturin/q121-14/attempt-001/public-report/marginal_allocation_surface.parquet",
+      "kind": "FILE",
+      "sha256": "ddfa41c18a9db09c05cf0a329dae077eac3910ce22f9b480b1cbb7c276dd358a",
+      "bytes": 4027
+    },
+    ".maturin/q121-14/attempt-001/public-report/report.json": {
+      "path": ".maturin/q121-14/attempt-001/public-report/report.json",
+      "kind": "FILE",
+      "sha256": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+      "bytes": 2586854
+    },
+    ".maturin/q121-14/attempt-001/public-report/report.md": {
+      "path": ".maturin/q121-14/attempt-001/public-report/report.md",
+      "kind": "FILE",
+      "sha256": "3647d47869ab5e978acb77c4120ee09490252829ba04e7658257363caa8ee568",
+      "bytes": 2901
+    },
+    ".maturin/q121-12/attempt-001/late-native-build/receipt.json": {
+      "path": ".maturin/q121-12/attempt-001/late-native-build/receipt.json",
+      "kind": "FILE",
+      "sha256": "10a942b70b190422b77f0615f4ed358222e1e5c0abf108bf20e86fed806f36d8",
+      "bytes": 938,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-12/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl": {
+      "path": ".maturin/q121-12/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+      "kind": "FILE",
+      "sha256": "a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024",
+      "bytes": 2340422
+    },
+    "tools/q121_runtime/apf14_closeout.py": {
+      "path": "tools/q121_runtime/apf14_closeout.py",
+      "kind": "FILE",
+      "sha256": "46f92b3e521e4d67e8b945bc6896d45a98e7b2780fcdd529e195838fa128a273",
+      "bytes": 20502
+    },
+    "tools/q121_runtime/apf14_regression.py": {
+      "path": "tools/q121_runtime/apf14_regression.py",
+      "kind": "FILE",
+      "sha256": "dee1d67717628524745ace1eb135f581b34d194e84d23459e6ec3b35518dffb8",
+      "bytes": 1627
+    },
+    ".maturin/q121-14/attempt-001/api-inventory-final/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/api-inventory-final/receipt.json",
+      "kind": "FILE",
+      "sha256": "f945aee7e9ff18113c80d5a1eb83dd757540240bed6eb91334c9e9524e7a127f",
+      "bytes": 769,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-14/attempt-001/architecture-final/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/architecture-final/receipt.json",
+      "kind": "FILE",
+      "sha256": "642cfcadc3841a772382c45845c2ec64ed40c0dfc04e4c8126362e959d009568",
+      "bytes": 750,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json",
+      "kind": "FILE",
+      "sha256": "0506665cbd0e9dc0dbae2e65f5e3d48e80263b928365863195a9da661ff456f2",
+      "bytes": 807,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json",
+      "kind": "FILE",
+      "sha256": "8eb0721e5bdc5988ce2bd76d421a10642c51413ae74cf036a1e37c7e0557c739",
+      "bytes": 1090,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json": {
+      "path": ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json",
+      "kind": "FILE",
+      "sha256": "bd3b9466bdda4da6e9f582335a85a847543ddbe2409afd289d171f814cb07fea",
+      "bytes": 754,
+      "recorded_status": "PASS",
+      "recorded_exit_code": 0
+    },
+    "docs/upgrades/q121-15/test_execution_plan.json": {
+      "path": "docs/upgrades/q121-15/test_execution_plan.json",
+      "kind": "FILE",
+      "sha256": "1efad678732ce1816881b06f77bef631d120574a80b1990b34f05cc3360676f0",
+      "bytes": 3458,
+      "recorded_status": "OWNER_APPROVED_REGISTERED_BEFORE_OPTIMIZATION"
+    },
+    "docs/upgrades/q121-15/public_capability_resolution.json": {
+      "path": "docs/upgrades/q121-15/public_capability_resolution.json",
+      "kind": "FILE",
+      "sha256": "db1f19887e00423825a73c5502b6375fb86b91de4f1fd65b1ba224fab50becf2",
+      "bytes": 5642,
+      "recorded_status": "SOURCE_CONTRACT_MAP_NOT_INSTALLED_RELEASE_CERTIFICATE"
+    },
+    "tests/test_phase74_public_wfo_native.py": {
+      "path": "tests/test_phase74_public_wfo_native.py",
+      "kind": "FILE",
+      "sha256": "4bc394ea2582252415733c59ea8d2d995eb545a14fc9568a4660d2da57fe5bba",
+      "bytes": 27780
+    },
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": {
+      "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+      "kind": "FILE",
+      "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+      "bytes": 569485
+    },
+    "docs/upgrades/q121-01/evidence/benchmark_plan.json": {
+      "path": "docs/upgrades/q121-01/evidence/benchmark_plan.json",
+      "kind": "FILE",
+      "sha256": "3c2f4e3ea28c953a33917e34007de8c7c33f055f8a0696a38e8423ab7a7fd205",
+      "bytes": 5443,
+      "recorded_status": "REGISTERED_BEFORE_FINANCIAL_PATCH"
+    },
+    "docs/upgrades/q121-15/source_authority_changes_v4.json": {
+      "path": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+      "kind": "FILE",
+      "sha256": "d6c1fcc3f55ee629ab9668b8c1eda9689d13acb36de2cabfcc703b7d3919e574",
+      "bytes": 9150
+    },
+    "docs/upgrades/q121-12/economic_family_fixture_results-current.json": {
+      "path": "docs/upgrades/q121-12/economic_family_fixture_results-current.json",
+      "kind": "FILE",
+      "sha256": "5f6d50f64973d40d84fdc7b2f80e7ea2f3f7c68f6417705befe58e76ecd87686",
+      "bytes": 8080,
+      "recorded_status": "PASS_DECLARED_GENERIC_MODELED_LOCAL_SCOPE"
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/basis.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basis.json",
+      "kind": "FILE",
+      "sha256": "5b0141e4d17523cee4f7f27726ba2a0cb599f16709a79fdaf2dd95d0136dea3d",
+      "bytes": 7473
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+      "kind": "FILE",
+      "sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099",
+      "bytes": 7482
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/financed_spot_perp.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/financed_spot_perp.json",
+      "kind": "FILE",
+      "sha256": "ae443a2031a734850d2d5a7430e369ec4a49652a4f6c7ed27b4615de12626558",
+      "bytes": 7946
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/calendar_roll.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/calendar_roll.json",
+      "kind": "FILE",
+      "sha256": "4b57a4cac8a456bf50770d9137a2c49da34678e8f81224f5217e8b7f31ae56b6",
+      "bytes": 9236
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/stat_pair.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/stat_pair.json",
+      "kind": "FILE",
+      "sha256": "b938a91971cfdfc8812ee94ea77876a4f6684ab3c0cd72883de38e653d008f23",
+      "bytes": 5390
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/basket.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/basket.json",
+      "kind": "FILE",
+      "sha256": "1dde212704cecd21a547492610087e48472311ac462a70383c8f8b1450eb5513",
+      "bytes": 8308
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/triangle.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle.json",
+      "kind": "FILE",
+      "sha256": "f842a09dd586dff25db9616f91fb6b268c868673c8e9a2fa0c0d118d5edb4b69",
+      "bytes": 12470
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/triangle_partial.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle_partial.json",
+      "kind": "FILE",
+      "sha256": "40933a61de27c958b4571d43d3bdda5d4088e3d527ec6e655846f659be8aa5fc",
+      "bytes": 12520
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/prefunded.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/prefunded.json",
+      "kind": "FILE",
+      "sha256": "fa0964de057154fd3df1ac9c414587cc14a19b712a475ca1f0a44759bb9adcfa",
+      "bytes": 12206
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/transfer.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/transfer.json",
+      "kind": "FILE",
+      "sha256": "4f26c7c6e2ebcd1dc01f9af2929e32d48bb8a901ec979e5bdad24b292fe36fda",
+      "bytes": 9381
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_distribution.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_distribution.json",
+      "kind": "FILE",
+      "sha256": "684c7929e5d733f456d523bb5c1e01905c897a7b01b13bd074cfad72528f882d",
+      "bytes": 29580
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_rebase.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_rebase.json",
+      "kind": "FILE",
+      "sha256": "bfadc5292b27a1de721148ca48a207e4eb1fc861b993ec9dbcd81fd1013db9bc",
+      "bytes": 29374
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_share.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/receipt_share.json",
+      "kind": "FILE",
+      "sha256": "0a82d21955c28b704df5234969aa3814a76848088cf0abf5a869060bacc53594",
+      "bytes": 29469
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/european_option.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/european_option.json",
+      "kind": "FILE",
+      "sha256": "9cb370273195d3a3862e0e715b94b311b42fec3604050270bb28c4fa6a5ac341",
+      "bytes": 11593
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/joint_margin.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/joint_margin.json",
+      "kind": "FILE",
+      "sha256": "c6be927cc37a2ffaf57f2bc6836216dcfad1bb20dfa07d2a7bbb93ad4b54a0ae",
+      "bytes": 22035
+    },
+    ".maturin/q121-12/attempt-001/family-evidence-v3/funding_after_exit.json": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding_after_exit.json",
+      "kind": "FILE",
+      "sha256": "57b22a956076b00541b7f73735a31ffe9bda11bc6ecb9256cbb18e664d1be710",
+      "bytes": 7524
+    },
+    "docs/upgrades/q121-12/family_pilot_behavior_coverage.json": {
+      "path": "docs/upgrades/q121-12/family_pilot_behavior_coverage.json",
+      "kind": "FILE",
+      "sha256": "31c54a5b7a201389f26f74f5a3c1082f8e44e5941a512bd25b98d6f79902e7b1",
+      "bytes": 7264
+    }
+  },
+  "excluded_mutable_coordination_paths": [
+    {
+      "path": ".maturin/q121-runtime-owner.lock",
+      "reason": "Runtime coordination state is not immutable acceptance evidence and is not path-hashed as a receipt."
+    }
+  ],
+  "source_reference_followup_utc": "2026-11-07T14:26:35.123Z"
+}

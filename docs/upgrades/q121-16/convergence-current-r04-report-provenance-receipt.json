@@ -1,0 +1,120 @@
+{
+  "A104": {
+    "admission": {
+      "bytes": 126218,
+      "path": ".maturin/convergence-acceptance/attempt-104/entry.json",
+      "sha256": "6205705a8183d942e2ea1b7d3222f727ca28fecfed96a0ffc276e1ec947d97b2"
+    },
+    "bridge": {
+      "bytes": 2669,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/case/financial.json",
+      "sha256": "ed8fab3caa4187446894cb3649310db1ee7c2912fc541ba3fe4405c6a5e79c31"
+    },
+    "cause": "Historical oracle expected metric record 4 to lack provenance",
+    "cleanup": {
+      "bytes": 409,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/cleanup-receipt.json",
+      "sha256": "cf4336341039fa5fc4d2f9db33ec7e7b1513dd658d4f5ce658c7486d717a3ea9"
+    },
+    "control_log": {
+      "bytes": 1262,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/commands/control/command.log",
+      "sha256": "86cf1fb5b84237b3199aeaa66325dddecc4d6dd0be1a797a6dc5382b448f22f6"
+    },
+    "execution": {
+      "bytes": 7199,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/execution-receipt.json",
+      "sha256": "0bb83e7af1e3dc2a478bbc79b9796b10968b6f94a179419fc0226baae405c62a"
+    },
+    "ledger": {
+      "bytes": 16060,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/case/ledger.json",
+      "sha256": "afc1b138f4f6974838eb212e72cde3fb157e5c4d67a3e18a6e1b1d33e18e301b"
+    },
+    "native": {
+      "bytes": 1062,
+      "path": ".maturin/convergence-acceptance/attempt-104/run/case/native/manifest.json",
+      "sha256": "68fd8dabfc0454361606512c8f4f80977cb4cc8738ecb7c5deb78c3ee92c989a"
+    },
+    "status": "FAIL_RETAINED"
+  },
+  "A105": {
+    "admission": {
+      "bytes": 134281,
+      "path": ".maturin/convergence-acceptance/attempt-105/entry.json",
+      "sha256": "4457531039df04b2149149c48a5c5d9bc36793a2358a5a33d497b9dc42647e34"
+    },
+    "cleanup": {
+      "bytes": 396,
+      "path": ".maturin/convergence-acceptance/attempt-105/run/cleanup-receipt.json",
+      "sha256": "6835bb20cdf696c954f4f603d8f35a962d620987a3b1f45a33e4761bdcfd216f"
+    },
+    "cleanup_free_bytes_delta": 4096,
+    "cleanup_free_inodes_delta": 1,
+    "cleanup_hashes": 712,
+    "cold": {
+      "bytes": 1223,
+      "path": ".maturin/convergence-acceptance/attempt-105/run/cold.json",
+      "sha256": "65ce482908dbab4d081853b3a2c4d6bcc4f1dd11a714be880f1b08d05e29ca62"
+    },
+    "execution": {
+      "bytes": 1415,
+      "path": ".maturin/convergence-acceptance/attempt-105/run/execution-receipt.json",
+      "sha256": "a7fda2346e16b719a6a5a2ea85010ba608e42042e162ebeeab49522aca7f744d"
+    },
+    "status": "PASS_CURRENT_STATIC_FINANCIAL_METRIC_ORIGINAL_REPORT_COLD_A104"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.q121_r04_static_metric_original_report.v1",
+  "scope": {
+    "accounting": {
+      "daily_nav": [
+        1001.0,
+        999.0,
+        1003.0
+      ],
+      "daily_returns": [
+        0.001,
+        -0.001998001998001998,
+        0.004004004004004004
+      ],
+      "max_drawdown": 0.001998001998001998,
+      "opening_nav": 1000.0,
+      "original_fill_count": 0,
+      "raw_sharpe": 6.378931543498444,
+      "status": "PASS_LITERAL_FINANCIAL_METRIC_ORACLE",
+      "terminal_nav": 1003.0,
+      "total_return": 0.003
+    },
+    "cold_native_crossings": 0,
+    "direct_native_crossings": 1,
+    "disposition": {
+      "R04": "PASS_SCOPED_ONE_CURRENT_STATIC_REPORT_PROVENANCE",
+      "R04_FULL": "OPEN",
+      "R05": "INCONCLUSIVE"
+    },
+    "metric_work": {
+      "additional_native_crossings": 0,
+      "bound_metric_records": 4,
+      "invocation": 1,
+      "observed_native_invocations": 1,
+      "post_task_report_has_original_source": true,
+      "request": "ec3b08670d8a1e158fcbae404bf8aef69b0c75910edac55f7eadd47950c2f5ab",
+      "span": 2,
+      "task": 1,
+      "unbound_metric_records": 0
+    },
+    "native_execution_role": "direct",
+    "native_scored_bars": "NOT_APPLICABLE",
+    "new_metric_remeasurement": false,
+    "optimizer_proposals": 0,
+    "original_request_byte_identity": true,
+    "public_route": "FinancialWfoWindowV1 through execute_window for one static selected replay",
+    "rebuilt_role": "INSTALLED_MEMBERS_ONLY",
+    "report_4_provenance": "Kept from the original measured physical account after its task closed",
+    "report_provenance_commit": "9a918e612f5ebf4e8c975d2f29a44a542a05daf4"
+  },
+  "status": "PASS_CURRENT_STATIC_FINANCIAL_METRIC_ORIGINAL_REPORT_COLD_A104"
+}

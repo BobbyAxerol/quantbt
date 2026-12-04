@@ -2,11 +2,11 @@
 #![allow(dead_code)]
 
 pub const PRODUCT_CONTRACT_REGISTRY_FINGERPRINT: &str =
-    "13611bc1d511d011a3c08d3e9ff97896f8de26dd2324db55fd4c9c7fb52c6f37";
+    "c1f915bb7e54678ac8990060ca31809b8d09de69d945ae4a577efe27c58c86d0";
 pub const LIFECYCLE_REGISTRY_FINGERPRINT: &str =
     "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d";
-pub const CORE_PACKAGE_VERSION: &str = "1.2.0";
-pub const NATIVE_PACKAGE_VERSION: &str = "0.4.3";
+pub const CORE_PACKAGE_VERSION: &str = "1.2.1";
+pub const NATIVE_PACKAGE_VERSION: &str = "0.4.4";
 pub const NATIVE_API_VERSION: &str = "0.4";
 pub const SEMANTIC_DESCRIPTOR_VERSION: &str = "native-event-semantics-v1";
 pub const CORE_PROTOCOL_MIN: i64 = 1;
@@ -41,6 +41,11 @@ pub const NATIVE_EXTENSION_CAPABILITIES: &[&str] = &[
     "native_event_v2_cancel_all_oco",
     "native_event_v2_tif_expiry",
     "native_event_v2_relationships",
+    "native_event_parent_outcomes_v1",
+    "native_event_chronological_step_v1",
+    "native_event_chronological_order_views_v1",
+    "native_event_chronological_order_journal_v1",
+    "native_event_chronological_batch_v1",
     "native_event_v2_quantity_preflight",
     "event_contract_registry_v1",
     "event_lifecycle_v2_next_bar_close",

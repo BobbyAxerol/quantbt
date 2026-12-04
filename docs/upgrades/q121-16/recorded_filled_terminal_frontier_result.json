@@ -1,0 +1,68 @@
+{
+  "affected_native": {
+    "sdist-wheel": 121,
+    "source": 121,
+    "wheel": 121
+  },
+  "ambiguous_cash_operation": 260,
+  "ambiguous_prior_closed_metrics": [
+    2,
+    9,
+    4,
+    1.0
+  ],
+  "ambiguous_rejected_cash": [
+    100,
+    105
+  ],
+  "ambiguous_rejected_lots": [
+    1,
+    0
+  ],
+  "bust_available_at": 8,
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "e015df8b3abd80caa2ad05dcb261453f4c611df4ae25d86fd8987d9ad2e600fd",
+  "closed_economic_at": 5,
+  "core_artifact_manifest_sha256": "52f3dc279a8bdb3966d49faec22eaeb348a4074aad827e52b8ef1f044a6161e8",
+  "earlier_valid_closed_metrics": [
+    2,
+    9,
+    4,
+    1.0
+  ],
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "margin_modes": [
+    "isolated",
+    "pooled cross"
+  ],
+  "native_wheel_sha256": "11710a4da5d79bad5dfe3964a711e2af4f87fe48790af5a214935546115b9ffb",
+  "original_packets_sha256": "7b2a989deec44e1c4d87476540177a1bf3e2fed20ef7833f7374ca7bd29ca545",
+  "original_readback_sha256": "799f796ee099574bf447fc82d0e68687f5220c357d824dd40fae735e6ce43ef0",
+  "predecessor_native_with_current_core": "REFUSED_BEFORE_DIRECT_OR_STREAM_EXECUTION",
+  "processed_valid_suffix_fills": 0,
+  "report_available_at": 14,
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "software_gate_receipts": {
+    "build-core-terminal-frontier-01": "fd84d8856131ab52d8fbddd2eb5aa052a223bedb66245e5f0e6362fd25dd2abe",
+    "build-native-terminal-frontier-01": "40c21000df39d5e4b6eaf6953ec7419024eb0e3c27a2f50be76cab38c2f390e9",
+    "focused-sdist-wheel-01": "bc757dc4b33b7cd1f902fb62a1fc22611542b1bbe8a95b4f0f968319a9a472bb",
+    "focused-source-01": "57162eebf4364ffb6ba10178f5317c21c17c49216279e21f14d3e96191206df8",
+    "focused-wheel-01": "e817aee54d6547044b61c4841fcdd2985984006b7dc0f4d319cb42d4407c04c5",
+    "native-terminal-frontier-rust-02": "a17aa51e09bc64a15cfc3b01a76f8a03760502cf4cb16b18d1662da1ac547e89",
+    "public-cold-sdist-wheel-02": "e615bbdb3a32c1604e7bbe271323b9691f58119220fc446628e8f0c46ff6ade0",
+    "public-cold-source-02": "0a607a4ddf90e36c2718642f2732f4fdd75e8bdbef50038c448975cb44cb82b5",
+    "public-cold-wheel-02": "c3bf3ca2c5f3f010f095d478cd1a32707529b9259ee3c6a93f95ddf14dc15b86",
+    "public-mixed-pair-01": "cbfdea6fa3293813d3efd48739e4ca63745c994e351dd7f21c5d5e07a99c8172",
+    "public-terminal-smoke-01": "3bf7f8fecaf740526e49d48e332578be2dba7cbca14c56e99e979b29c37333b0",
+    "strict-terminal-source-01": "2050c96c7fd5f2ce0793a71b5ca3d392fabeb71bbf08d9a11cc47855cb792a9c"
+  },
+  "status": "SCOPED_NATIVE_RECORDED_FILLED_TERMINAL_FRONTIER_PASS",
+  "strict_pure_source": 3319,
+  "tested_predecessor_checkpoints_per_role": 8,
+  "whole_requested_program_complete": false
+}

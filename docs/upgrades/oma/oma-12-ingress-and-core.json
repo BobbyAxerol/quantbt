@@ -1,0 +1,203 @@
+{
+  "core": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/admission.json",
+      "sha256": "385fb182a5e17cc817c6ccebc2159ae213b71f0bff7a6c627163be8c57124629"
+    },
+    "artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      }
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/cleanup.json",
+      "sha256": "239d25a62424e633d5e071a2c056c3f43b9ed9307feaba6f90d92aff9ae31199"
+    },
+    "direct_and_sdist_built_identical": true,
+    "elapsed_seconds": 13.85,
+    "exact_member_manifest": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json",
+      "sha256": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3"
+    },
+    "installation": "WAITING_EXACT_CORE_NATIVE_PAIRING",
+    "members": 837,
+    "observed_freed_bytes": 50163712,
+    "offline_toolchain_inputs_rehashed": 439,
+    "record_and_metadata_parity": true,
+    "rss_bytes": 74960896,
+    "worker_count": 1
+  },
+  "guard": {
+    "actual_after": {
+      "isolated:complete": {
+        "bare": {
+          "admitted": true
+        },
+        "typed": {
+          "admitted": true
+        }
+      },
+      "isolated:order_bundle": {
+        "bare": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      },
+      "isolated:risk_plan": {
+        "bare": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      },
+      "pooled_cross:complete": {
+        "bare": {
+          "admitted": true
+        },
+        "typed": {
+          "admitted": true
+        }
+      },
+      "pooled_cross:order_bundle": {
+        "bare": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      },
+      "pooled_cross:risk_plan": {
+        "bare": {
+          "admitted": false,
+          "reason": "cross gross order margin requires live V2 ordinary or depth orders"
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "cross gross order margin requires live V2 ordinary or depth orders"
+        }
+      }
+    },
+    "actual_before": {
+      "isolated:order_bundle": {
+        "bare": {
+          "admitted": true
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      },
+      "isolated:risk_plan": {
+        "bare": {
+          "admitted": true
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      },
+      "pooled_cross:order_bundle": {
+        "bare": {
+          "admitted": true
+        },
+        "typed": {
+          "admitted": false,
+          "reason": "product expiry retirement requires recorded gross order risk authority"
+        }
+      }
+    },
+    "closure_test": "test_product_order_expiry.py::test_missing_retirement_authority_is_refused_at_every_ingress",
+    "expected": "Refuse retirement without recorded gross order risk authority before native selection, preserving cross-gross refusal precedence.",
+    "gap": "OMA-12/working-order-expiry/bare-ingress-authority",
+    "group": 10,
+    "matrix": "Two margin scopes × two omissions × bare, typed and mapping",
+    "owner": "Q121 producer",
+    "preimage": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/expiry-ingress-baseline.log",
+      "sha256": "40397d0db17f72c044a40f58c5f78dbc6b947ee8e5542ee89a037242cfa93e09"
+    },
+    "producer_adoption": "AWAITING_Q121_OWNER_REVIEW",
+    "repaired": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/expiry-ingress-repaired.log",
+      "sha256": "be2189005e29d87772f8a4be76d79ce06d097ace90bdcd6409160572220ab68e"
+    },
+    "source_expiry_after": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/admission.json",
+        "sha256": "2d8aad2956ca2754605885729c4a374dd89a40d65085339428966b7160db7c82"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/cleanup.json",
+        "sha256": "4f37ed97e4977a125dcc8da18680e764c9ffb1335a0fd888ff4df722e166afd6"
+      },
+      "freed_bytes_observed": 30027776,
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/journal.jsonl",
+        "sha256": "b5ba21a5012dcb15a523b2433663ecfcc26750d8952f1701a8962b4649be9161"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/source.xml",
+        "sha256": "c4299c9a9aa4a46aeb04f9c82c404b7945790342619702bfab9939162e122ded"
+      },
+      "passed": 25,
+      "roster": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-4/nodes.json",
+        "sha256": "dd293ba2ff8acbfbb37255a94275590e2b372d7b4240a47930c414eb9e0e3bcc"
+      }
+    },
+    "source_smoke_before": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/admission.json",
+        "sha256": "4f57531785b70ab7d19747f8a96e78b2105d97d33c3cb51ae1c60ed1762f7bd4"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/cleanup.json",
+        "sha256": "e152149bd49639affa5b4b5bcf0254a5bf62baf5f5200d069cea969c97fce5e7"
+      },
+      "freed_bytes_observed": 30412800,
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/journal.jsonl",
+        "sha256": "e9b72ccfd2a2b1be79ca46940df13c3ec1cd64602219c359cf01ad9eedecba77"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/source.xml",
+        "sha256": "b8e8abd3bd0faaf2c3235fd467b284da8fe901ebfbaed56cdd862ac16d52d5ac"
+      },
+      "passed": 139,
+      "roster": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-3/nodes.json",
+        "sha256": "54a7b95b194cd81b792e094911e596a3578d2493243cbec0d210c493f9a961fd"
+      }
+    },
+    "untouched_rust_source_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f"
+  },
+  "native": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/native-artifact.json",
+    "sha256": "e3ada6d4f1e31e37c3d78e810ca0ec27fc3bf780ec2376a1eddc06e6485ba43b"
+  },
+  "schema": "quantbt.oma.phase12.ingress-and-offline-core.v1",
+  "source_candidate": {
+    "base": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+    "commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0"
+  },
+  "status": "LOCAL_AUTHORITY_REPAIR_AND_ARTIFACTS_VERIFIED_INSTALLED_GATE_OPEN"
+}

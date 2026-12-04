@@ -1,0 +1,61 @@
+{
+  "baseline": "9a918e6",
+  "ci_release": false,
+  "cold_financial_accounts": 0,
+  "cold_result": {
+    "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/cold.json",
+    "sha256": "4abc4544db2a9b632410471f35199c7366f8e04b2c5cf806acfd94e5f8bca241"
+  },
+  "financial_accounts": 5,
+  "generic_required_population_qualified": false,
+  "installed_core_qualified": false,
+  "lane": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01",
+  "metric_records": 13,
+  "native_builds": 0,
+  "optimizer_proposals": 0,
+  "original_receipts": {
+    "architecture-s2": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/architecture-s2/receipt.json",
+      "sha256": "2957229898e0663f15bda5276c525c57c7670ed55d1fbadc60f653269ec5050f"
+    },
+    "cold-s2": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/cold-s2/receipt.json",
+      "sha256": "c4fb61ad93e0f7a3b3b7d1325d95b5d868b6b57150f9745bdb1faeb4c32e66b8"
+    },
+    "control": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/control/receipt.json",
+      "sha256": "82b440fdfce25dee874ebe7b46817e02928339a8558d31ea83c97c5f70d7b8d1"
+    },
+    "pure-s2": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/pure-s2/receipt.json",
+      "sha256": "1b94603770e4d2b439c06d834762a32fc9cdda18c7edf0be96da86d758a1a967"
+    },
+    "stage": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/stage/receipt.json",
+      "sha256": "becb750917966d722ad82b2c2642f659ed58b475eb3435208630ce92e509a817"
+    },
+    "surface": {
+      "path": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/commands/surface/receipt.json",
+      "sha256": "e9d0f8aefbb7ed49b12748374c28bbe880c874eaa7bcee925103efa1d2cdfa4b"
+    }
+  },
+  "original_supervisor_status": "FAIL_RETAINED_NO_RETRY",
+  "overlapping_historical_pass_executions": 33,
+  "protected_delta": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/publication/final-protected-delta.json",
+  "public_calls": 1,
+  "publisher_nodes_expected": 5,
+  "remaining": [
+    "remaining approved16.7/P0-P3 requirement/dependency/performance joins",
+    "final affected artifact and installed consumers in16.8"
+  ],
+  "report_reads_after_task": 3,
+  "retained_custody_failure": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/publication/custody-attempt-01.json",
+  "return_inputs": 208,
+  "schema": "quantbt.q121167.financial_original_public_wfo.v1",
+  "source_clock_qualified": true,
+  "source_nodes": 18,
+  "status": "PASS_COLD_RECOVERED_ACTUAL_CALLER_REQUIRES_HOST_CUSTODY",
+  "terminal_receipt": ".maturin/q121-16-7/attempt-001/financial-original-public-wfo-01/publication/final-custody.json",
+  "unchanged_wheel_sha256": "315fd984ec4b5c9bf869c65d21dbf182e22f2cd2d4d25e30edc33d8512af3fee",
+  "whole_phase_complete": false
+}

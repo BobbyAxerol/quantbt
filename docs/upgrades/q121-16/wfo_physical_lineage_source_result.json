@@ -1,0 +1,45 @@
+{
+  "architecture": "PASS",
+  "cleanup": {
+    ".maturin/q121-16-7/attempt-001/physical-lineage-source-01": "496ca899f07d1196b32730f86b58d757096a4d588e5cfab4f6699284ee4d73f7",
+    ".maturin/q121-16-7/attempt-001/physical-lineage-source-02": "e6b28260732d0cd7e0e26137304a818c893df67849ab4d3fbdac4889db9a9a41",
+    ".maturin/q121-16-7/attempt-001/physical-lineage-source-03": "1bc2f08fdbe6691242ac3503682380fc13f76bceda24b9e9b6cba7384e27836e"
+  },
+  "distinct_current_nodes": 795,
+  "evidence": {
+    "commands/architecture/receipt.json": "b2c64264aa69f39c488b40750b0cd3b5cda5297e7fc341aa6a769272a6de7062",
+    "commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    "commands/pure/receipt.json": "fa421ed614e6e7bcb215ab7ca612866d1739ae7bca080fa9c3f0f83b111e6658",
+    "commands/pure/test-results.json": "876822c9603c2de4c926fc5080f50772eabab430165c213077c567d257514979",
+    "seal.json": "cf7fa117ad54bc90d91255cfbb8a20d8a38359b09f5307e43dcbe33227605f38"
+  },
+  "evidence_result_sha256": "3541932ead5687549429d2cf48d444ddf72ff69f8b832a6e7e30a507be9928da",
+  "financial_invocations": 0,
+  "fresh_nodes": 35,
+  "native_builds": 0,
+  "optimizer_proposals": 0,
+  "peak_rss_bytes": 218959872,
+  "peak_scratch_bytes": 315392,
+  "remaining": [
+    "current exact-wheel public WFO lineage proof",
+    "legacy owners and batch association",
+    "six-counter whole-ledger reconciliation",
+    "Mode1 regression and matched timings",
+    "current full Carry study",
+    "resource soak",
+    "16.8 final source/artifacts/installed consumers"
+  ],
+  "resources": {
+    "free_bytes": 9670033408,
+    "free_inodes": 6150268,
+    "ram_available_bytes": 7761555456,
+    "retained_bytes": 13979648,
+    "scratch_bytes": 12288
+  },
+  "reused_nodes": 760,
+  "root": ".maturin/q121-16-7/attempt-001/physical-lineage-source-03",
+  "schema": "quantbt.q121167.physical_lineage_source_result.v1",
+  "source_command_wall_seconds": 20.712519518099725,
+  "source_physical_lineage_scope": "FINANCIAL_WFO_WITH_EXPLICIT_GENERATION_TASK_AND_SOURCE_SPAN_BINDINGS",
+  "status": "PASS_FINANCIAL_WFO_PLANNER_AND_COLD_LINEAGE_NOT_NATIVE_OR_FULL_STUDY"
+}

@@ -1,0 +1,4390 @@
+{
+  "cases": {
+    "long-post-entry": {
+      "candidate": {
+        "chart": {
+          "1734187500": [
+            "101444.46000000",
+            "101536.00000000",
+            "101428.01000000",
+            "101434.30000000",
+            "150.01246000",
+            "23388"
+          ],
+          "1734188400": [
+            "101434.30000000",
+            "101599.37000000",
+            "101342.71000000",
+            "101591.80000000",
+            "96.52809000",
+            "26172"
+          ],
+          "1734189300": [
+            "101591.80000000",
+            "101742.43000000",
+            "101532.00000000",
+            "101577.45000000",
+            "115.47892000",
+            "28202"
+          ]
+        },
+        "entry": 101534.94,
+        "leg": 2,
+        "market": "spot",
+        "order_signal_bar": 1734188400,
+        "preset": "spot_half1R",
+        "side": "long",
+        "source_strategy_exit": "TP",
+        "source_strategy_same_bar_exit": true,
+        "stamp": 1734189300,
+        "stop": 101296.34000000001,
+        "tf": "15m",
+        "tp": 101736.06999999999,
+        "zone_known_bar": 1734188400
+      },
+      "chronological_trade_oracle": {
+        "chart_close_second": 1734190200,
+        "chart_open_second": 1734189300,
+        "count": 11466,
+        "entry": [
+          3327101362,
+          1734189338113,
+          "101534.50000000"
+        ],
+        "first": [
+          3327100788,
+          1734189300321,
+          "101591.80000000"
+        ],
+        "last": [
+          3327112253,
+          1734190199955,
+          "101577.45000000"
+        ],
+        "minute_counts": {
+          "1734189300": 665,
+          "1734189360": 576,
+          "1734189420": 935,
+          "1734189480": 647,
+          "1734189540": 529,
+          "1734189600": 452,
+          "1734189660": 801,
+          "1734189720": 1236,
+          "1734189780": 1460,
+          "1734189840": 842,
+          "1734189900": 842,
+          "1734189960": 472,
+          "1734190020": 878,
+          "1734190080": 690,
+          "1734190140": 441
+        },
+        "oracle": "first actual trade on the marketable side of each eligible limit; modeled qualification after entry",
+        "tp_after": [
+          3327106326,
+          1734189766170,
+          "101736.09000000"
+        ],
+        "tp_before": null
+      },
+      "matched_public_results": {
+        "v3-chart": {
+          "contract": "event_lifecycle_v3_next_open",
+          "fills": [
+            [
+              1734190200000000000,
+              "entry",
+              0.01,
+              101534.94,
+              0.40613976
+            ],
+            [
+              1734190200000000000,
+              "tp",
+              -0.01,
+              101736.06999999999,
+              0.40694428
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "1.19821595999990004",
+            "ending_position": "0.00",
+            "fee": "0.81308403999999996",
+            "net_closed": "1.19821595999990004"
+          },
+          "outcome": {
+            "metrics": {},
+            "reason": "typed executed-outcome source authority unavailable",
+            "status": "unavailable"
+          }
+        },
+        "v4-OHLC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734190200000000000,
+              "entry",
+              0.01,
+              101534.94,
+              0.40613976
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "0.0189602400",
+            "ending_position": "0.01",
+            "fee": "0.40613976",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40613976
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.42509999999994763
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-OLHC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734190200000000000,
+              "entry",
+              0.01,
+              101534.94,
+              0.40613976
+            ],
+            [
+              1734190200000000000,
+              "tp",
+              -0.01,
+              101736.06999999999,
+              0.40694428
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "1.19821595999990004",
+            "ending_position": "0.00",
+            "fee": "0.81308403999999996",
+            "net_closed": "1.19821595999990004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.81308404
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "avg_profit": [
+                "valid",
+                1.1982159599999012
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                1.1982159599999012
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                1.1982159599999012
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "net_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-prints": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734189338113000001,
+              "entry",
+              0.01,
+              101534.5,
+              0.40613800000000005
+            ],
+            [
+              1734189766170000001,
+              "tp",
+              -0.01,
+              101736.09,
+              0.40694436
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "1.20281764000000",
+            "ending_position": "0.00",
+            "fee": "0.81308236000000",
+            "net_closed": "1.20281764000000"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.8130823600000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "avg_profit": [
+                "valid",
+                1.202817639999965
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                1.202817639999965
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                1.202817639999965
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "net_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OHLC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734190200000000000,
+              "entry",
+              0.01,
+              101534.94,
+              0.40613976
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "0.0189602400",
+            "ending_position": "0.01",
+            "fee": "0.40613976",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40613976
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.42509999999994763
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OLHC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734190200000000000,
+              "entry",
+              0.01,
+              101534.94,
+              0.40613976
+            ],
+            [
+              1734190200000000000,
+              "tp",
+              -0.01,
+              101736.06999999999,
+              0.40694428
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "1.19821595999990004",
+            "ending_position": "0.00",
+            "fee": "0.81308403999999996",
+            "net_closed": "1.19821595999990004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.81308404
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "avg_profit": [
+                "valid",
+                1.1982159599999012
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                1.1982159599999012
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                1.1982159599999012
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "net_pnl": [
+                "valid",
+                1.1982159599999012
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-prints": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734189338113000001,
+              "entry",
+              0.01,
+              101534.5,
+              0.40613800000000005
+            ],
+            [
+              1734189766170000001,
+              "tp",
+              -0.01,
+              101736.09,
+              0.40694436
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "1.20281764000000",
+            "ending_position": "0.00",
+            "fee": "0.81308236000000",
+            "net_closed": "1.20281764000000"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.8130823600000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "avg_profit": [
+                "valid",
+                1.202817639999965
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                1.202817639999965
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                1.202817639999965
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "net_pnl": [
+                "valid",
+                1.202817639999965
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        }
+      }
+    },
+    "short-post-entry": {
+      "candidate": {
+        "chart": {
+          "1733842800": [
+            "97837.80",
+            "98138.60",
+            "97519.10",
+            "97671.50",
+            "4206.011",
+            "84373"
+          ],
+          "1733843700": [
+            "97671.50",
+            "97788.70",
+            "96800.00",
+            "96825.80",
+            "5944.837",
+            "107483"
+          ],
+          "1733844600": [
+            "96825.90",
+            "97193.50",
+            "96224.60",
+            "96530.00",
+            "8540.723",
+            "162135"
+          ]
+        },
+        "entry": 96976.2,
+        "leg": 2,
+        "market": "perp",
+        "order_signal_bar": 1733843700,
+        "preset": "perp_half05R",
+        "side": "short",
+        "source_strategy_exit": "TP",
+        "source_strategy_same_bar_exit": true,
+        "stamp": 1733844600,
+        "stop": 98320.70000000001,
+        "tf": "15m",
+        "tp": 96387.87499999999,
+        "zone_known_bar": 1733843700
+      },
+      "chronological_trade_oracle": {
+        "chart_close_second": 1733845500,
+        "chart_open_second": 1733844600,
+        "count": 162135,
+        "entry": [
+          5704907436,
+          1733844764562,
+          "96976.5"
+        ],
+        "first": [
+          5704864411,
+          1733844600023,
+          "96825.9"
+        ],
+        "last": [
+          5705026557,
+          1733845499975,
+          "96530.0"
+        ],
+        "minute_counts": {
+          "1733844600": 21420,
+          "1733844660": 13610,
+          "1733844720": 11053,
+          "1733844780": 7276,
+          "1733844840": 9008,
+          "1733844900": 7081,
+          "1733844960": 5727,
+          "1733845020": 6523,
+          "1733845080": 6958,
+          "1733845140": 19674,
+          "1733845200": 11040,
+          "1733845260": 11560,
+          "1733845320": 12910,
+          "1733845380": 8860,
+          "1733845440": 9435
+        },
+        "oracle": "first actual trade on the marketable side of each eligible limit; modeled qualification after entry",
+        "source_id_policy": "strict ascending, minute OHLC/volume/trade count reconciled",
+        "tp_after": [
+          5704966439,
+          1733845185862,
+          "96387.8"
+        ],
+        "tp_before": null
+      },
+      "matched_public_results": {
+        "v3-chart": {
+          "contract": "event_lifecycle_v3_next_open",
+          "fills": [
+            [
+              1733845500000000000,
+              "entry",
+              -0.01,
+              96976.2,
+              0.3879048
+            ],
+            [
+              1733845500000000000,
+              "tp",
+              0.01,
+              96387.87499999999,
+              0.38555149999999994
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.10979370000010004",
+            "ending_position": "0.00",
+            "fee": "0.77345629999999996",
+            "net_closed": "5.10979370000010004"
+          },
+          "outcome": {
+            "metrics": {},
+            "reason": "typed executed-outcome source authority unavailable",
+            "status": "unavailable"
+          }
+        },
+        "v4-OHLC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1733845500000000000,
+              "entry",
+              -0.01,
+              96976.2,
+              0.3879048
+            ],
+            [
+              1733845500000000000,
+              "tp",
+              0.01,
+              96387.87499999999,
+              0.38555149999999994
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.10979370000010004",
+            "ending_position": "0.00",
+            "fee": "0.77345629999999996",
+            "net_closed": "5.10979370000010004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7734562999999999
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "avg_profit": [
+                "valid",
+                5.109793700000116
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                5.109793700000116
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                5.109793700000116
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "net_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-OLHC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1733845500000000000,
+              "entry",
+              -0.01,
+              96976.2,
+              0.3879048
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "4.0740952",
+            "ending_position": "-0.01",
+            "fee": "0.3879048",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.3879048
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                4.461999999999971
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-prints": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1733844764562000001,
+              "entry",
+              -0.01,
+              96976.5,
+              0.38790600000000003
+            ],
+            [
+              1733845185862000001,
+              "tp",
+              0.01,
+              96387.8,
+              0.38555120000000004
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.1135428",
+            "ending_position": "0.00",
+            "fee": "0.7734572",
+            "net_closed": "5.1135428"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7734572000000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "avg_profit": [
+                "valid",
+                5.113542799999971
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                5.113542799999971
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                5.113542799999971
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "net_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OHLC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1733845500000000000,
+              "entry",
+              -0.01,
+              96976.2,
+              0.3879048
+            ],
+            [
+              1733845500000000000,
+              "tp",
+              0.01,
+              96387.87499999999,
+              0.38555149999999994
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.10979370000010004",
+            "ending_position": "0.00",
+            "fee": "0.77345629999999996",
+            "net_closed": "5.10979370000010004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7734562999999999
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "avg_profit": [
+                "valid",
+                5.109793700000116
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                5.109793700000116
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                5.109793700000116
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "net_pnl": [
+                "valid",
+                5.109793700000116
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OLHC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1733845500000000000,
+              "entry",
+              -0.01,
+              96976.2,
+              0.3879048
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "4.0740952",
+            "ending_position": "-0.01",
+            "fee": "0.3879048",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.3879048
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                4.461999999999971
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-prints": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1733844764562000001,
+              "entry",
+              -0.01,
+              96976.5,
+              0.38790600000000003
+            ],
+            [
+              1733845185862000001,
+              "tp",
+              0.01,
+              96387.8,
+              0.38555120000000004
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.1135428",
+            "ending_position": "0.00",
+            "fee": "0.7734572",
+            "net_closed": "5.1135428"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7734572000000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "avg_profit": [
+                "valid",
+                5.113542799999971
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                5.113542799999971
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                5.113542799999971
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "net_pnl": [
+                "valid",
+                5.113542799999971
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        }
+      }
+    },
+    "short-pre-entry": {
+      "candidate": {
+        "chart": {
+          "1734033600": [
+            "99455.10",
+            "99923.60",
+            "99433.10",
+            "99794.10",
+            "2860.541",
+            "60121"
+          ],
+          "1734034500": [
+            "99794.20",
+            "99873.00",
+            "99428.60",
+            "99530.50",
+            "2350.325",
+            "46585"
+          ],
+          "1734035400": [
+            "99530.50",
+            "100440.40",
+            "99530.50",
+            "100205.60",
+            "4787.399",
+            "72074"
+          ]
+        },
+        "entry": 100140.0,
+        "leg": 2,
+        "market": "perp",
+        "order_signal_bar": 1734034500,
+        "preset": "perp_half05R",
+        "side": "short",
+        "source_strategy_exit": "TP",
+        "source_strategy_same_bar_exit": true,
+        "stamp": 1734035400,
+        "stop": 101737.6,
+        "tf": "15m",
+        "tp": 99571.5625,
+        "zone_known_bar": 1734031800
+      },
+      "chronological_trade_oracle": {
+        "chart_close_second": 1734036300,
+        "chart_open_second": 1734035400,
+        "count": 72074,
+        "entry": [
+          5715508743,
+          1734035865633,
+          "100140.0"
+        ],
+        "first": [
+          5715483109,
+          1734035400138,
+          "99530.5"
+        ],
+        "last": [
+          5715555194,
+          1734036299903,
+          "100205.6"
+        ],
+        "minute_counts": {
+          "1734035400": 3444,
+          "1734035460": 2241,
+          "1734035520": 2371,
+          "1734035580": 3353,
+          "1734035640": 1748,
+          "1734035700": 2993,
+          "1734035760": 2521,
+          "1734035820": 13812,
+          "1734035880": 8908,
+          "1734035940": 4703,
+          "1734036000": 3746,
+          "1734036060": 4253,
+          "1734036120": 5329,
+          "1734036180": 3560,
+          "1734036240": 9092
+        },
+        "oracle": "first actual trade on the marketable side of each eligible limit; modeled qualification after entry",
+        "source_id_policy": "strict ascending, minute OHLC/volume/trade count reconciled",
+        "tp_after": null,
+        "tp_before": [
+          5715483109,
+          1734035400138,
+          "99530.5"
+        ]
+      },
+      "matched_public_results": {
+        "v3-chart": {
+          "contract": "event_lifecycle_v3_next_open",
+          "fills": [
+            [
+              1734036300000000000,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ],
+            [
+              1734036300000000000,
+              "tp",
+              0.01,
+              99530.5,
+              0.39812200000000003
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "5.29631800",
+            "ending_position": "0.00",
+            "fee": "0.79868200",
+            "net_closed": "5.29631800"
+          },
+          "outcome": {
+            "metrics": {},
+            "reason": "typed executed-outcome source authority unavailable",
+            "status": "unavailable"
+          }
+        },
+        "v4-OHLC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734036300000000000,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ],
+            [
+              1734036300000000000,
+              "tp",
+              0.01,
+              99571.5625,
+              0.39828625000000006
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "4.8855287500",
+            "ending_position": "0.00",
+            "fee": "0.7988462500",
+            "net_closed": "4.8855287500"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7988462500000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "avg_profit": [
+                "valid",
+                4.88552875
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                4.88552875
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                4.88552875
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "net_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-OLHC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734036300000000000,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40056
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                -0.6560000000000582
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-prints": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734035865633000001,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40056
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                -0.6560000000000582
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OHLC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734036300000000000,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ],
+            [
+              1734036300000000000,
+              "tp",
+              0.01,
+              99571.5625,
+              0.39828625000000006
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "4.8855287500",
+            "ending_position": "0.00",
+            "fee": "0.7988462500",
+            "net_closed": "4.8855287500"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.7988462500000001
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "avg_profit": [
+                "valid",
+                4.88552875
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                4.88552875
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                4.88552875
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "net_pnl": [
+                "valid",
+                4.88552875
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OLHC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734036300000000000,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40056
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                -0.6560000000000582
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-prints": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734035865633000001,
+              "entry",
+              -0.01,
+              100140.0,
+              0.40056
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40056
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                -0.6560000000000582
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        }
+      }
+    },
+    "spot-short-pre-entry": {
+      "candidate": {
+        "chart": {
+          "1734204000": [
+            "100987.14000000",
+            "101071.99000000",
+            "100959.12000000",
+            "101066.86000000",
+            "44.39283000",
+            "15885"
+          ],
+          "1734204300": [
+            "101066.86000000",
+            "101175.59000000",
+            "101053.54000000",
+            "101175.58000000",
+            "27.39178000",
+            "7197"
+          ],
+          "1734204600": [
+            "101175.58000000",
+            "101411.77000000",
+            "101152.00000000",
+            "101305.83000000",
+            "103.30357000",
+            "17648"
+          ]
+        },
+        "entry": 101337.15,
+        "leg": 2,
+        "market": "spot",
+        "order_signal_bar": 1734204300,
+        "preset": "spot_half1R",
+        "side": "short",
+        "source_strategy_exit": "TP",
+        "source_strategy_same_bar_exit": true,
+        "stamp": 1734204600,
+        "stop": 101536.01,
+        "tf": "5m",
+        "tp": 101172.00499999999,
+        "zone_known_bar": 1734197100
+      },
+      "chronological_trade_oracle": {
+        "chart_close_second": 1734204900,
+        "chart_open_second": 1734204600,
+        "count": 6694,
+        "entry": [
+          3327356076,
+          1734204643774,
+          "101337.48000000"
+        ],
+        "first": [
+          3327354577,
+          1734204600284,
+          "101175.58000000"
+        ],
+        "last": [
+          3327361270,
+          1734204899923,
+          "101305.83000000"
+        ],
+        "minute_counts": {
+          "1734204600": 2973,
+          "1734204660": 1073,
+          "1734204720": 1375,
+          "1734204780": 589,
+          "1734204840": 684
+        },
+        "oracle": "first actual trade on the marketable side of each eligible limit; modeled qualification after entry",
+        "tp_after": null,
+        "tp_before": [
+          3327354639,
+          1734204607145,
+          "101170.43000000"
+        ]
+      },
+      "matched_public_results": {
+        "v3-chart": {
+          "contract": "event_lifecycle_v3_next_open",
+          "fills": [
+            [
+              1734204900000000000,
+              "entry",
+              -0.01,
+              101337.15,
+              0.4053486
+            ],
+            [
+              1734204900000000000,
+              "tp",
+              0.01,
+              101172.00499999999,
+              0.40468802
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "0.84141338000010004",
+            "ending_position": "0.00",
+            "fee": "0.81003661999999996",
+            "net_closed": "0.84141338000010004"
+          },
+          "outcome": {
+            "metrics": {},
+            "reason": "typed executed-outcome source authority unavailable",
+            "status": "unavailable"
+          }
+        },
+        "v4-OHLC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734204900000000000,
+              "entry",
+              -0.01,
+              101337.15,
+              0.4053486
+            ],
+            [
+              1734204900000000000,
+              "tp",
+              0.01,
+              101172.00499999999,
+              0.40468802
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "0.84141338000010004",
+            "ending_position": "0.00",
+            "fee": "0.81003661999999996",
+            "net_closed": "0.84141338000010004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.81003662
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "avg_profit": [
+                "valid",
+                0.8414133800000407
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                0.8414133800000407
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                0.8414133800000407
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "net_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-OLHC": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734204900000000000,
+              "entry",
+              -0.01,
+              101337.15,
+              0.4053486
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-0.0921486000",
+            "ending_position": "-0.01",
+            "fee": "0.40534860",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.4053486
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.3131999999999243
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v4-prints": {
+          "contract": "event_lifecycle_v4_chronological",
+          "fills": [
+            [
+              1734204643774000001,
+              "entry",
+              -0.01,
+              101337.48,
+              0.40534992
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-0.08884992000000",
+            "ending_position": "-0.01",
+            "fee": "0.40534992000000",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40534992
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.3164999999999418
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OHLC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734204900000000000,
+              "entry",
+              -0.01,
+              101337.15,
+              0.4053486
+            ],
+            [
+              1734204900000000000,
+              "tp",
+              0.01,
+              101172.00499999999,
+              0.40468802
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "0.84141338000010004",
+            "ending_position": "0.00",
+            "fee": "0.81003661999999996",
+            "net_closed": "0.84141338000010004"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.81003662
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "unavailable",
+                null
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "avg_profit": [
+                "valid",
+                0.8414133800000407
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                1.0
+              ],
+              "expected_payoff": [
+                "valid",
+                0.8414133800000407
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "valid",
+                0.8414133800000407
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                1.0
+              ],
+              "mean_holding_bars": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "net_pnl": [
+                "valid",
+                0.8414133800000407
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                0.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.0
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "no_loss",
+                null
+              ],
+              "top_profit_concentration": [
+                "valid",
+                1.0
+              ],
+              "win_count": [
+                "valid",
+                1.0
+              ],
+              "win_rate": [
+                "valid",
+                1.0
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-OLHC": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734204900000000000,
+              "entry",
+              -0.01,
+              101337.15,
+              0.4053486
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-0.0921486000",
+            "ending_position": "-0.01",
+            "fee": "0.40534860",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.4053486
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.3131999999999243
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        },
+        "v5-prints": {
+          "contract": "event_lifecycle_v5_close_chronological",
+          "fills": [
+            [
+              1734204643774000001,
+              "entry",
+              -0.01,
+              101337.48,
+              0.40534992
+            ]
+          ],
+          "money": {
+            "ending_mark_pnl": "-0.08884992000000",
+            "ending_position": "-0.01",
+            "fee": "0.40534992000000",
+            "net_closed": "0"
+          },
+          "outcome": {
+            "metrics": {
+              "allocated_fee": [
+                "valid",
+                0.0
+              ],
+              "allocated_funding_cost": [
+                "valid",
+                0.0
+              ],
+              "allocated_slippage_cost": [
+                "valid",
+                0.0
+              ],
+              "avg_loss": [
+                "undefined",
+                null
+              ],
+              "avg_pnl": [
+                "undefined",
+                null
+              ],
+              "avg_profit": [
+                "undefined",
+                null
+              ],
+              "breakeven_count": [
+                "valid",
+                0.0
+              ],
+              "closed_count": [
+                "valid",
+                0.0
+              ],
+              "expected_payoff": [
+                "undefined",
+                null
+              ],
+              "largest_loss": [
+                "undefined",
+                null
+              ],
+              "largest_win": [
+                "undefined",
+                null
+              ],
+              "loss_count": [
+                "valid",
+                0.0
+              ],
+              "max_loss_streak": [
+                "valid",
+                0.0
+              ],
+              "max_win_streak": [
+                "valid",
+                0.0
+              ],
+              "mean_holding_bars": [
+                "unavailable",
+                null
+              ],
+              "mean_holding_days": [
+                "unavailable",
+                null
+              ],
+              "mean_mae_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_mfe_net_pnl": [
+                "unavailable",
+                null
+              ],
+              "mean_r_multiple": [
+                "unavailable",
+                null
+              ],
+              "mean_return": [
+                "unavailable",
+                null
+              ],
+              "median_pnl": [
+                "undefined",
+                null
+              ],
+              "net_pnl": [
+                "valid",
+                0.0
+              ],
+              "open_at_observation_end_count": [
+                "valid",
+                1.0
+              ],
+              "open_realized_net_pnl": [
+                "valid",
+                -0.40534992
+              ],
+              "open_unrealized_pnl": [
+                "valid",
+                0.3164999999999418
+              ],
+              "payoff_ratio": [
+                "undefined",
+                null
+              ],
+              "profit_factor": [
+                "undefined",
+                null
+              ],
+              "top_profit_concentration": [
+                "undefined",
+                null
+              ],
+              "win_count": [
+                "valid",
+                0.0
+              ],
+              "win_rate": [
+                "undefined",
+                null
+              ]
+            },
+            "reason": null,
+            "status": "available"
+          }
+        }
+      }
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "ci_release_calls": 0,
+    "disk_delta_bytes": 74821632,
+    "free_bytes": 6380212224,
+    "inspected_host_pids": 174,
+    "removed": {
+      "evidence/__pycache__/market.cpython-312.pyc": {
+        "blocks": 24,
+        "bytes": 11274
+      },
+      "market/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-12.zip": {
+        "blocks": 41728,
+        "bytes": 21364087
+      },
+      "market/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-10.zip": {
+        "blocks": 104368,
+        "bytes": 53430490
+      }
+    },
+    "retained_original_market_zips": 16,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "cleanup_sha256": "0754e0b8f3a83ee69d6f1619a4f6f768b3dc036540f127e66f8e6840869f94ef",
+  "cold_sha256": "db23a4e27efdf08fb12a9a150a1126e1c803b7f6033d1edb3b08e7914c7617a1",
+  "core_parent": "0bdf92bb6220b0c87f00e7d183fc1b48260b04fb",
+  "exact_artifacts": {
+    "native-wheel": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "sdist": "72845ec9e4cfdf71ba6af3f8d1415083f13b5360510ef87a7a2b73a26c124e1c",
+    "sdist-wheel": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7",
+    "wheel": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7"
+  },
+  "fee_rate_oneway": ".0004",
+  "financial_replays": 0,
+  "fixed_size_btc": ".01",
+  "general_status": "OPEN",
+  "historic_snapshot_reproduced": false,
+  "profile": "same original ICT V13 signal levels and equal-size matcher controls on replacement Binance inputs",
+  "public_original_and_migrated_caller_calls": 24,
+  "public_static_calls": 168,
+  "raw_market_archives": [
+    {
+      "bytes": 74139,
+      "path": "spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-10.zip",
+      "sha256": "d11abc2332f47c20113ad5ec2bb21a9c4820b00a5fd848d147c513659c921385",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-10.zip"
+    },
+    {
+      "bytes": 16179,
+      "path": "spot/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12-10.zip",
+      "sha256": "8cde91ff3efd6169c6c0d027e1af8a4bcdf61ba065e0f0a61da6e6b202d55081",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12-10.zip"
+    },
+    {
+      "bytes": 5756,
+      "path": "spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12-10.zip",
+      "sha256": "4ecea7c16c2f7d089b3decf7efefc52708e582299ba5d4414158b6b1e823919f",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12-10.zip"
+    },
+    {
+      "bytes": 474874,
+      "path": "spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip",
+      "sha256": "0a2f70744f9244a066ab4ced934a725d85b247e917cfe22ada218435c1573301",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip"
+    },
+    {
+      "bytes": 167250,
+      "path": "spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12.zip",
+      "sha256": "f7df52b68d68c03936b886f6fa056027959e307310d27c05175fd74382e5ec9d",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12.zip"
+    },
+    {
+      "bytes": 53430490,
+      "path": "spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-10.zip",
+      "sha256": "aa1f068243d9af60531ff52629e49dd1d127a1bd2db5b1e98fdf1090267ee4d3",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-10.zip"
+    },
+    {
+      "bytes": 64449,
+      "path": "futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-10.zip",
+      "sha256": "134d1fa700bc18c5cd84e1f850dbdc716b6b7e4afcc9adadf764f63dfe6dad04",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-10.zip"
+    },
+    {
+      "bytes": 14291,
+      "path": "futures/um/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12-10.zip",
+      "sha256": "d10946ce4c4641018277e5cb22326069a8e5f3e5f5cc6e38fbf1d94d0d8ecca8",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12-10.zip"
+    },
+    {
+      "bytes": 5251,
+      "path": "futures/um/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12-10.zip",
+      "sha256": "43670490701df82a333c62d1ea11b368485350de85f455c88243e69a9190ad3d",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12-10.zip"
+    },
+    {
+      "bytes": 414182,
+      "path": "futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip",
+      "sha256": "261ced4d4a389f680ae730c53ba82b42f97f656b630352713e2d7fd738f57b8c",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip"
+    },
+    {
+      "bytes": 146336,
+      "path": "futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12.zip",
+      "sha256": "717d3e617fdc6f5c486c16d2f2c0e3e0929fd9158f75827bc603c003ad709544",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2024-12.zip"
+    },
+    {
+      "bytes": 29680026,
+      "path": "futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-10.zip",
+      "sha256": "a40497c0a1f0dae48ccacb13ae3abf5f549c395d3428a0c7961dd66d5f032d8c",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-10.zip"
+    },
+    {
+      "bytes": 69400,
+      "path": "spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-14.zip",
+      "sha256": "59135573a98f454330b38a3c8f3d5003f580547f4e9074e40018b40af27b83c7",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-14.zip"
+    },
+    {
+      "bytes": 16194850,
+      "path": "spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-14.zip",
+      "sha256": "01793b9071d6ded2bf1b16ce8eed7bc0b94fc9aee0945781707757ee2f4a3fad",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-14.zip"
+    },
+    {
+      "bytes": 63560,
+      "path": "futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-12.zip",
+      "sha256": "dd63d130e1452ae4f1e66cd4b4ece04a9ced6f0980dfe1cbce555ec308d21ca7",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-12-12.zip"
+    },
+    {
+      "bytes": 21364087,
+      "path": "futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-12.zip",
+      "sha256": "0b57114165fdc0892812ccbdb6534318896aea1897bfc6b2b8329260cd82e82f",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-12.zip"
+    },
+    {
+      "bytes": 48127162,
+      "path": "futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-10.zip",
+      "sha256": "73dce62e5eb72a783507a249d92618a4bb03b1f7852393f3eac3a8a543f8a65a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-10.zip"
+    },
+    {
+      "bytes": 34800429,
+      "path": "futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-12.zip",
+      "sha256": "bbc5f5748e21f93003f24fead4f14837b724f78d81c93a87fe2e0ef452c34762",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-12.zip"
+    }
+  ],
+  "retained_fills": 308,
+  "retained_marks": 768,
+  "source_caller_sha256": "463fa0b0173e9e6ee9bbb9dffea7bbde38a61b8afd1e7c86712f18e9679bb449",
+  "source_signal_sha256": "55990e62484b0f80acb04611ea6a4bde529078687d51cc634c3540b8da40b033",
+  "source_strategy_sha256": "d5ec0becc80fdc82801f5366cbdd93a6b80524419f9c73286c72e19f79340054",
+  "static_bracket_callback_ownership": {
+    "short-pre-entry-v3-chart-python": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ],
+        [
+          1734036300000000000,
+          "tp",
+          0.01,
+          99530.5,
+          0.39812200000000003
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "5.29631800",
+        "ending_position": "0.00",
+        "fee": "0.79868200",
+        "net_closed": "5.29631800"
+      },
+      "original_complete_public_saved": true,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v3-chart-rust": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ],
+        [
+          1734036300000000000,
+          "tp",
+          0.01,
+          99530.5,
+          0.39812200000000003
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "5.29631800",
+        "ending_position": "0.00",
+        "fee": "0.79868200",
+        "net_closed": "5.29631800"
+      },
+      "original_complete_public_saved": true,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v4-OHLC-python": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": true,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v4-OHLC-python-owned": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ],
+        [
+          1734036300000000000,
+          "tp",
+          0.01,
+          99571.5625,
+          0.39828625000000006
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "4.8855287500",
+        "ending_position": "0.00",
+        "fee": "0.7988462500",
+        "net_closed": "4.8855287500"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "explicit parent and OCO"
+    },
+    "short-pre-entry-v4-OHLC-rust": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v4-OHLC-rust-owned": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ],
+        [
+          1734036300000000000,
+          "tp",
+          0.01,
+          99571.5625,
+          0.39828625000000006
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "4.8855287500",
+        "ending_position": "0.00",
+        "fee": "0.7988462500",
+        "net_closed": "4.8855287500"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "explicit parent and OCO"
+    },
+    "short-pre-entry-v4-OLHC-python": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v4-OLHC-python-owned": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "explicit parent and OCO"
+    },
+    "short-pre-entry-v4-OLHC-rust": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "legacy independent reduce-only"
+    },
+    "short-pre-entry-v4-OLHC-rust-owned": {
+      "fills": [
+        [
+          1734036300000000000,
+          "entry",
+          -0.01,
+          100140.0,
+          0.40056
+        ]
+      ],
+      "money": {
+        "ending_mark_pnl": "-1.0565600",
+        "ending_position": "-0.01",
+        "fee": "0.4005600",
+        "net_closed": "0"
+      },
+      "original_complete_public_saved": false,
+      "ownership": "explicit parent and OCO"
+    }
+  },
+  "status": "SCOPED_ICT_V13_REPLACEMENT_MARKET_MATCHER_READBACK_PASS",
+  "whole_requested_program_complete": false
+}

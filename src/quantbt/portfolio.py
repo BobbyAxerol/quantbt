@@ -43,6 +43,7 @@ from .metrics.performance import full_report
 from .core.types import BacktestResult
 from .core.engine import _engine_portfolio
 from .sizing.modes import compute_target_units
+from .backends.numba_portfolio_observation import observe_numba_portfolio_backend, activate_numba_portfolio
 
 
 class MultiSymbolPortfolio:
@@ -295,8 +296,10 @@ class MultiSymbolPortfolio:
         for s in self.symbols:
             self._scaled[s] = pos_df[s]
 
+    @observe_numba_portfolio_backend
     def run(self) -> BacktestResult:
         """Simulate and return BacktestResult."""
+        portfolio_work = activate_numba_portfolio()
         idx  = self._idx
         n    = len(idx)
         m    = len(self.symbols)
@@ -330,6 +333,13 @@ class MultiSymbolPortfolio:
         target_m = quantize_target_units_matrix(target_m, closes_m, cs_arr, qc, check_minima=False)
         attribution = np.zeros((n, m, 4), dtype=np.float64)
         funding_paid = np.zeros(n, dtype=np.float64)
+        if portfolio_work is not None:
+            portfolio_work.configure(timestamps_ns=idx.as_unit('ns').asi8, symbols=tuple(self.symbols),
+                output_kind='full_result', trading_days=None, base_currency=None,
+                report_level='legacy_full', asset_type=self.asset_type,
+                sizing_mode=self.hedge_type, portfolio_mode=self.mode, caller_contract='legacy_portfolio_v1')
+        kernel = (_engine_portfolio if portfolio_work is None else
+                  portfolio_work.kernel(_engine_portfolio, kind='fixed'))
 
         (
             eq_arr,
@@ -340,7 +350,7 @@ class MultiSymbolPortfolio:
             turn_arr,
             liq_flag,
             liq_idx,
-        ) = _engine_portfolio(
+        ) = kernel(
             n_bars         = n,
             n_syms         = m,
             highs          = highs_m,
@@ -627,9 +637,15 @@ class MultiSymbolPortfolio:
             print(f"  {key:<{col_width}}  {val}")
         print()
 
-    def analyze(self, theme: str = "dark", figsize: tuple = (14, 6)) -> None:
+    def analyze(self, theme: str = "dark", figsize: tuple = (14, 6), *,
+                view=None, preset=None, export=None):
+        if view is not None or preset is not None or export is not None:
+            if self._result is None:
+                raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import quick_plot
-
         self.print_metrics()
         quick_plot(self.result, theme=theme, figsize=figsize)
 
@@ -638,15 +654,25 @@ class MultiSymbolPortfolio:
         theme:     str   = "dark",
         figsize:   tuple = (16, 20),
         benchmark: Optional[pd.Series] = None,
-    ) -> None:
+        *, view=None, preset=None, export=None,
+    ):
+        domain = view is not None or preset is not None or export is not None
+        if domain and self._result is None:
+            raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+        if domain:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import tearsheet as _tearsheet
-
-        _tearsheet(
-            self.result,
+        return _tearsheet(
+            self._result if domain else self.result,
             theme        = theme,
             figsize      = figsize,
             trading_days = self.trading_days,
             benchmark    = benchmark,
+            view=view, preset=preset, export=export,
         )
 
     def hitrate_per_symbol(self) -> Dict[str, Tuple[float, float]]:

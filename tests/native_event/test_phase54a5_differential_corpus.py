@@ -33,6 +33,7 @@ from quantbt import (
     TimeInForce,
 )
 from quantbt.backends._native_event_rust import RustFullRunner
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.core.execution_trace import compare_canonical_traces
 from quantbt.core.native_event_parity import assert_native_event_full_parity
 from quantbt.core.package_execution_contracts import (
@@ -100,7 +101,21 @@ SCALAR_FIELDS = (
 def _corpus_cases() -> list[dict]:
     payload = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
     assert payload["schema_version"] == "quantbt-native-execution-differential-corpus-v1"
-    return list(payload["cases"])
+    historical = payload["cases"]
+    # Keep the next-open cases available on the retained V3 artifact. These
+    # parity checks also exercise all four representations under next-close.
+    current = [
+        {
+            **case,
+            "id": f"{case['id']}-next-close",
+            "account": {
+                **case["account"],
+                "event_contract": EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
+            },
+        }
+        for case in historical
+    ]
+    return [*historical, *current]
 
 
 def _market(case: dict):

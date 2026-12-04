@@ -1,0 +1,233 @@
+{
+  "schema": "quantbt.ri.phase2.custody_continuity.v1",
+  "status": "INHERITED_GAP_PINS_VERIFIED_RECOVERY_OPEN",
+  "baseline": {
+    "ri": "3451403014ef83d272851463a23869b75131cc4f",
+    "q121": "5769c1e8d3d9916a9386fd337d10de88c75503b0",
+    "prior_q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+    "admission_patch_sha256": "99b0fd9f91ee6abc69b26836a8698cf1d69f894266f0dcacee9223fb2d928e6c"
+  },
+  "scan_rows": 15991,
+  "historical_scan_agreement": true,
+  "prior_verified_layers": 553,
+  "successor_layers": [
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/publication-delta.json",
+      "sha256": "25bdfb5b54a63f6f81e0b63240fc1d339657c61fd8c08c19400ed980ff37b66c",
+      "added_paths": 350,
+      "changed_paths": 14,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/publication-delta.json",
+      "sha256": "b405f610c96a553a69b37ce08e6769290634466a122461a1f2ffea166aa499a5",
+      "added_paths": 457,
+      "changed_paths": 8,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/publication-delta.json",
+      "sha256": "cc4c8db138036bd5c29b5c8ebf5eb5ac7206c23ab4adff3e84fef6f0492bbefd",
+      "added_paths": 239,
+      "changed_paths": 11,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/publication-delta.json",
+      "sha256": "cddecb467544173b60937f113f09ca2374f2051348c8ca0c3fe89df9ce254e87",
+      "added_paths": 235,
+      "changed_paths": 10,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-imported-root-restore-77/publication-delta.json",
+      "sha256": "7d0caabeaef1702abd897bea8eddbff78714ed21828031840e294450bf8ff535",
+      "added_paths": 259,
+      "changed_paths": 14,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-borrowed-spot-reduction-76/publication-delta.json",
+      "sha256": "91f31d4b57f6d1fdf7898236a17217dd4a2e9a3863fd504c3fc7c026b8b96619",
+      "added_paths": 339,
+      "changed_paths": 22,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-revised-spot-reduction-75/publication-delta.json",
+      "sha256": "6ea6d6eb2be360c2f492e66b0ff90105fc8dd1ac0ec0741fd0db452dd2274ec4",
+      "added_paths": 246,
+      "changed_paths": 17,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-recorded-spot-reduction-74/publication-delta.json",
+      "sha256": "3de2032978432429ab9f3216ae288d9a897fdfff08f2eb7cc6681ff1fab18eac",
+      "added_paths": 225,
+      "changed_paths": 12,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-recorded-terminal-correction-73/publication-delta.json",
+      "sha256": "b097dd67dda574f1f3b1842bfead1c925dc39d328e94c289d31a95285edd7ef0",
+      "added_paths": 538,
+      "changed_paths": 18,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-imported-product-lifecycle-72/publication-delta.json",
+      "sha256": "9c7a1f3518d1ac8bd2387e2a85bef0c1c9797bc67dda4cea3f1b99ac9cf2c175",
+      "added_paths": 246,
+      "changed_paths": 8,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-recorded-checkpoint-integrity-71/publication-delta.json",
+      "sha256": "9ead3bc64e6b570dcd6b07e09a2e32b95e3e9d361c6a7fa47538f4172e80d40a",
+      "added_paths": 228,
+      "changed_paths": 13,
+      "removed_paths": 0
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-recorded-reduce-only-70/publication-delta.json",
+      "sha256": "019d6dacc740cc05e40890a01becc8c6186833e0a1e54a160ef62e6bed1fdf50",
+      "added_paths": 501,
+      "changed_paths": 10,
+      "removed_paths": 0
+    }
+  ],
+  "known_gap_metadata_events": [],
+  "matching_current_expected_sha256": 15991,
+  "protected_current_total": 536099,
+  "missing": 15988,
+  "changed": 3,
+  "remaining_guide": {
+    "workspace_path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+    "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+    "recovered": false
+  },
+  "workstation": {
+    "missing": 15987,
+    "changed": 3,
+    "contents_opened": 0,
+    "changed_path_with_distinct_historical_observed_hashes": 1
+  },
+  "recovered_paths": 0,
+  "signed_dispositions": 0,
+  "scoped_metadata": true,
+  "independent_outcomes_opened": 0,
+  "independent_looks": 0,
+  "process_peak_rss_bytes": 245587968,
+  "metadata_pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-originals.json": {
+      "bytes": 21129,
+      "sha256": "480a336d303d6beb2a6753454c15641fea54ac79081da6eabd63fa51f07499d9"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-81.json": {
+      "bytes": 362204,
+      "sha256": "52bfc1ff865dfee19227b278370f4860b0d1e8b20952bf4685f9a05073473911"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": {
+      "bytes": 38140,
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23"
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": {
+      "bytes": 876258,
+      "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6"
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": {
+      "bytes": 876255,
+      "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-native-partial-cancel-69/exit-custody.json": {
+      "bytes": 1795,
+      "sha256": "4a51d3e8804bc5d17c950053e6306703ebe400944cd0bee666d6960ddf4bddf3"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/exit-custody.json": {
+      "bytes": 1837,
+      "sha256": "3da48439337b19179ec4ef28eef180d8c734ffc354d30caba7f35b2e5ed4c4b0"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-late-product-restatement-81/publication-delta.json": {
+      "bytes": 84419,
+      "sha256": "25bdfb5b54a63f6f81e0b63240fc1d339657c61fd8c08c19400ed980ff37b66c"
+    },
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/publication-delta.json": {
+      "bytes": 107197,
+      "sha256": "b405f610c96a553a69b37ce08e6769290634466a122461a1f2ffea166aa499a5"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/publication-delta.json": {
+      "bytes": 59659,
+      "sha256": "cc4c8db138036bd5c29b5c8ebf5eb5ac7206c23ab4adff3e84fef6f0492bbefd"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/publication-delta.json": {
+      "bytes": 56118,
+      "sha256": "cddecb467544173b60937f113f09ca2374f2051348c8ca0c3fe89df9ce254e87"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-root-restore-77/publication-delta.json": {
+      "bytes": 65136,
+      "sha256": "7d0caabeaef1702abd897bea8eddbff78714ed21828031840e294450bf8ff535"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-borrowed-spot-reduction-76/publication-delta.json": {
+      "bytes": 88360,
+      "sha256": "91f31d4b57f6d1fdf7898236a17217dd4a2e9a3863fd504c3fc7c026b8b96619"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-revised-spot-reduction-75/publication-delta.json": {
+      "bytes": 64728,
+      "sha256": "6ea6d6eb2be360c2f492e66b0ff90105fc8dd1ac0ec0741fd0db452dd2274ec4"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-recorded-spot-reduction-74/publication-delta.json": {
+      "bytes": 57293,
+      "sha256": "3de2032978432429ab9f3216ae288d9a897fdfff08f2eb7cc6681ff1fab18eac"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-recorded-terminal-correction-73/publication-delta.json": {
+      "bytes": 139742,
+      "sha256": "b097dd67dda574f1f3b1842bfead1c925dc39d328e94c289d31a95285edd7ef0"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-product-lifecycle-72/publication-delta.json": {
+      "bytes": 60866,
+      "sha256": "9c7a1f3518d1ac8bd2387e2a85bef0c1c9797bc67dda4cea3f1b99ac9cf2c175"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-recorded-checkpoint-integrity-71/publication-delta.json": {
+      "bytes": 59847,
+      "sha256": "9ead3bc64e6b570dcd6b07e09a2e32b95e3e9d361c6a7fa47538f4172e80d40a"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-recorded-reduce-only-70/publication-delta.json": {
+      "bytes": 118564,
+      "sha256": "019d6dacc740cc05e40890a01becc8c6186833e0a1e54a160ef62e6bed1fdf50"
+    },
+    ".maturin/q121-16-8/attempt-002/physical-action-native-partial-cancel-69/publication-delta.json": {
+      "bytes": 80344,
+      "sha256": "5f8c9e16e4cc8a532a9fbe811c990c8a583d4abb190a13fe60cc04ba03cb8042"
+    },
+    "upgrade/local/ri-v1.2/tools/q121_runtime/protected_custody.py": {
+      "bytes": 2563,
+      "sha256": "c7275bccb827d455f61d0637a0241aa8f8049182bc44e23376c8642a1e8c8412"
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": {
+      "bytes": 3537,
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_NO_SCRATCH_CREATED",
+    "remaining_scratch_bytes": 0,
+    "free_bytes": 6241443840,
+    "free_inodes": 5643200,
+    "retained_verification_bytes": 18446
+  },
+  "retained_checks": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/admission-plan.patch": "16f4f8ba76357fa4646e1f8c6a967ae63248d9960f8f618df369ad2709bf4fae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/command-02.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/command.log": "5303e444d79955dedc38ce35199ac4eb2950d101311bdd4a7b0a6e2770d54d0e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/reconcile.py": "a16d89e699c0811c923f5cf339659837193881781e078d7689e91017580da0c4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/reconciliation-02.json": "407ebf8beb43afc550231c9c040fc8a8f0dfd1065e894fa5b9889e2408ee3c5f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/reconciliation.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/timing-02.log": "37b6abf757e2131ada765e9cc0db28b7be6abdb595272441c7e4d631224f71f7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-continuity-81/timing.log": "800e5268e53b63d9d64ce6aa2f5f589e125d18970909cd8b4be284e60320870d"
+  },
+  "first_preflight_failure": "The first verifier confused the historical status label with the separately recorded observed digest. The verified pass checks both fields.",
+  "next_owner_evidence": {
+    "guide": "Restore the exact registered V1 preimage or give a permitted signed custody disposition tied to its path and expected digest.",
+    "workstation": "Provide exact originals or a signed disposition identifying the expected hash, the affected path and the approved authority for the disposition."
+  }
+}

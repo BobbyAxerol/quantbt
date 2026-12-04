@@ -1,0 +1,258 @@
+{
+  "architecture_execution_gate": "NOT_RUN_PREDECESSOR_FAILED",
+  "baseline_unchanged_pins": 1164,
+  "candidate": {
+    "path": ".maturin/q121-16-5/attempt-001/native-candidate-fx-v1.json",
+    "record_verified_members": 6,
+    "staging_removed": true,
+    "wheel": ".maturin/q121-16-5/attempt-001/native-wheel-fx-v1/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "charged_seconds_before_final_static": 391.8178232482169,
+  "cleanup": {
+    "after_free_bytes": 12405903360,
+    "before_free_bytes": 10431795200,
+    "busy_owners": [],
+    "cumulative_command_seconds": 361.3326217092108,
+    "error": null,
+    "host_pids_checked": 147,
+    "observed_free_bytes_delta": 1974108160,
+    "preserved_historical_payloads": "STAT_IDENTITY_ONLY_NO_PAYLOAD_OPEN",
+    "protected_files": 1418,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/fx-native-cargo",
+      ".maturin/q121-16-5/attempt-001/scratch/fx-native-import",
+      ".maturin/q121-16-5/attempt-001/scratch/fx-native-pytest"
+    ],
+    "resources": {
+      "free_bytes": 12405903360,
+      "free_inodes": 6203878,
+      "phase_nonraw_bytes": 36478976,
+      "ram_available_bytes": 7777550336,
+      "retained_bytes": 942080,
+      "scratch_bytes": 0
+    },
+    "scope": "OPERATIONAL_ONLY_NOT_NATIVE_OR_MARKET_PASS",
+    "scratch_absent": true,
+    "seconds": 1.3280752140562981,
+    "services_stopped": 0,
+    "status": "PASS"
+  },
+  "cold_metadata_seconds": 0.4852015390060842,
+  "commands": {
+    "fx": {
+      "errors": 1,
+      "failures": 0,
+      "junit_cases": 1,
+      "log_sha256": "3e700da6955b7ecda6f41d7488a8fb83bd49e39a65b4c1051c8492a51b636d0e",
+      "receipt_sha256": "c656bc44fcf1c6ee29c0bf68edcd1aa47ef5ddff90c1ffa6df40a598dee1ccee",
+      "sampled_tree_rss_bytes": 250167296,
+      "seconds": 3.3564783029723912,
+      "skips": 0,
+      "status": "FAIL_RETAINED"
+    },
+    "identity": {
+      "log_sha256": "bd954bf6ee0ce8a8c0e273ab7d5f6ea41ba70c06c42be567b2848d321f9aa82e",
+      "receipt_sha256": "593392b7134c02cfa79c95fd668d93a4c257c589cd511d8444845e3a97d87684",
+      "sampled_tree_rss_bytes": 239583232,
+      "seconds": 3.04575323802419,
+      "status": "PASS"
+    },
+    "native-build": {
+      "log_sha256": "5184af2bdcca8f88c620410aab8cf2efcafbe2d3b0a9789cc9c04222f1b0cd3c",
+      "receipt_sha256": "85e6cddc40f4694b489aea06d5e46f830ffa4b20b9e58dedd42ff6ce74f9ae5c",
+      "sampled_tree_rss_bytes": 1042677760,
+      "seconds": 230.448329364066,
+      "status": "PASS"
+    },
+    "pure": {
+      "errors": 0,
+      "failures": 0,
+      "junit_cases": 42,
+      "log_sha256": "0a39d2138506810c4697e6cca0f9e850e38f1392f2787c8dc23191ffc11b1557",
+      "receipt_sha256": "8a89a45ead7a2f4aee3c2dc534bc782178b2c11ff51a0904be6a385cc562f399",
+      "sampled_tree_rss_bytes": 80740352,
+      "seconds": 2.0512625570409,
+      "skips": 0,
+      "status": "PASS"
+    },
+    "rust-dependents": {
+      "log_sha256": "e6747b82f63709e507b582124fccb77096c7db3baf9e3176f3d679ef2992e358",
+      "passed": 82,
+      "receipt_sha256": "2ff399e0c6ce3433f3f6ee64ee39709c1557cdef64fd1469faaefb60565d4668",
+      "sampled_tree_rss_bytes": 493563904,
+      "seconds": 17.723377490998246,
+      "status": "PASS"
+    },
+    "rust-engine": {
+      "log_sha256": "abdba20da14a2c80262bcdf533184fe48905a8e4d6d11d231d1edc476cda1012",
+      "passed": 580,
+      "receipt_sha256": "ca7e2863ca59b2a7ee01a3e756c46a03bfa7636ca3b4bac772c9f4e3dd0ea87f",
+      "sampled_tree_rss_bytes": 1272578048,
+      "seconds": 101.71634358901065,
+      "status": "PASS"
+    },
+    "stage": {
+      "log_sha256": "badc02f609368cce1d59a34c3fbb8ec4f6d17368d73eca265fb044b8ffecc790",
+      "receipt_sha256": "f04863f8ce04195a66430d47a6d3f381b1b6e8c3a24b3eca84bc83bb9f47dd61",
+      "sampled_tree_rss_bytes": 52838400,
+      "seconds": 1.028693986008875,
+      "status": "PASS"
+    }
+  },
+  "compatibility_regression": "NOT_RUN_PREDECESSOR_FAILED",
+  "coverage_limits": [
+    "positive financial public checkpoint/reset/fork unavailable",
+    "public internal package-version maps unavailable",
+    "full uint64 carry ingress not certified",
+    "six source cases HELD",
+    "actual complete output bounds UNKNOWN/HOLD"
+  ],
+  "cumulative_execution_and_cleanup_seconds": 361.3326217092108,
+  "delegates_closed": [
+    "01a1cd35-9bab-7ee1-8b24-0f7c36ff81cc",
+    "01a1cd35-9c63-79a0-a9f2-b7955552672f",
+    "01a1cd3b-d36b-7752-a0a7-4c6ae6326679"
+  ],
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/collected.json": "20769333652338c0e8345686ce7d2f497d869d6f1524b478b2cdee8a816563b5",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/command.log": "3e700da6955b7ecda6f41d7488a8fb83bd49e39a65b4c1051c8492a51b636d0e",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/entry.json": "d437ec71b59cc61e1b1a71a352ba825d8d2ec8608b84c3ecea19bd83c7589e5e",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/environment.json": "3a20ee4072aee69ecd74ba387fc84732b4da886fd039c3b209341b8517388628",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/identity.json": "90ef14048550e64e12566006c6cd8ab1197dd215ce9b80c88c18d5c256e027d0",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/junit.xml": "ab452438fb4b84ce10244bde34e9fba36c1a76a9aae9b19158831e7259b3c280",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/receipt.json": "c656bc44fcf1c6ee29c0bf68edcd1aa47ef5ddff90c1ffa6df40a598dee1ccee",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/fx/test-results.json": "72424c24351d91700e83a80372f441a56dfe2287c343b3a30c8c618bceebba6f",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/command.log": "bd954bf6ee0ce8a8c0e273ab7d5f6ea41ba70c06c42be567b2848d321f9aa82e",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/entry.json": "1162f214267c3f465b87aa2f09208aa18270a3d90574ec8a706dd9eb6260aab2",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/environment.json": "3a20ee4072aee69ecd74ba387fc84732b4da886fd039c3b209341b8517388628",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/identity.json": "90ef14048550e64e12566006c6cd8ab1197dd215ce9b80c88c18d5c256e027d0",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/receipt.json": "593392b7134c02cfa79c95fd668d93a4c257c589cd511d8444845e3a97d87684",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/identity/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/native-build/command.log": "5184af2bdcca8f88c620410aab8cf2efcafbe2d3b0a9789cc9c04222f1b0cd3c",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/native-build/entry.json": "ef082ef0a20da5822248ace3f3c0522ee07d05725d1b1273d70b31de88222e58",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/native-build/environment.json": "a1af8aecfefb803e4f042fed13eb680b151a0f7b021fc8d40daac0f2ea802754",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/native-build/receipt.json": "85e6cddc40f4694b489aea06d5e46f830ffa4b20b9e58dedd42ff6ce74f9ae5c",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/native-build/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/command.log": "0a39d2138506810c4697e6cca0f9e850e38f1392f2787c8dc23191ffc11b1557",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/entry.json": "bfb3b4046e3c11eceaa59cd6ee6329cd01bf456850bf39ccb3310886af481bf5",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/environment.json": "a1af8aecfefb803e4f042fed13eb680b151a0f7b021fc8d40daac0f2ea802754",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/junit.xml": "f02a30d22037519864564d98632321d77272973e65d5f758e8b20b3de785901a",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/receipt.json": "8a89a45ead7a2f4aee3c2dc534bc782178b2c11ff51a0904be6a385cc562f399",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/pure/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-dependents/command.log": "e6747b82f63709e507b582124fccb77096c7db3baf9e3176f3d679ef2992e358",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-dependents/entry.json": "8dd5f558dec51a08fe69e8e94b84cbf5625e1d15e10d8c33dac1efb366ac4342",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-dependents/environment.json": "a1af8aecfefb803e4f042fed13eb680b151a0f7b021fc8d40daac0f2ea802754",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-dependents/receipt.json": "2ff399e0c6ce3433f3f6ee64ee39709c1557cdef64fd1469faaefb60565d4668",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-dependents/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log": "abdba20da14a2c80262bcdf533184fe48905a8e4d6d11d231d1edc476cda1012",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/entry.json": "07cbc050b3bda1aa72d8195b80041164cc5ea844412c0d842ec0cfda3ff4f305",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/environment.json": "a1af8aecfefb803e4f042fed13eb680b151a0f7b021fc8d40daac0f2ea802754",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/receipt.json": "ca7e2863ca59b2a7ee01a3e756c46a03bfa7636ca3b4bac772c9f4e3dd0ea87f",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/stage/command.log": "badc02f609368cce1d59a34c3fbb8ec4f6d17368d73eca265fb044b8ffecc790",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/stage/entry.json": "3725796aa8951b582dcdbb578843ad9e0af91083e526cf7bfd01cb68f5b592a9",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/stage/environment.json": "a1af8aecfefb803e4f042fed13eb680b151a0f7b021fc8d40daac0f2ea802754",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/stage/receipt.json": "f04863f8ce04195a66430d47a6d3f381b1b6e8c3a24b3eca84bc83bb9f47dd61",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/stage/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc"
+  },
+  "external_metadata_charge_seconds": 30.0,
+  "fx_public": {
+    "account_calls": 0,
+    "auto_retry": false,
+    "cause": "relative fixture import in a non-package test directory",
+    "collected_not_executed_cases": 24,
+    "completed_cases": 0,
+    "error": "ImportError: attempted relative import with no known parent package",
+    "module": "tests/liquidity_q121165/test_fxnative165_packages.py",
+    "planned_attempts": 44,
+    "planned_cases": 43,
+    "production_issue_reproduced": false,
+    "status": "COLLECTION_ERROR_NOT_EXECUTED"
+  },
+  "identity": {
+    "core_origin": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+    "descriptor": {
+      "core_abi": "0.5",
+      "data_schema": "quantbt.data_capability_manifest.v1",
+      "instrument_schema": "quantbt.instrument_definition.v1",
+      "native_api": "0.4",
+      "numeric_policy": "quantbt.numeric_policy.v1",
+      "request_schema": "quantbt.execution_request.q121.v1",
+      "required_capabilities": [
+        "financial_envelope_v1",
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "order_recorded_reports_v1",
+        "financial_observations_v1",
+        "order_effective_rules_v1",
+        "liquidity_execution_v1",
+        "order_algorithms_v1",
+        "package_execution_v1",
+        "historical_funding_entitlement_v1",
+        "order_risk_observations_v1",
+        "financial_observation_budget_v2",
+        "financial_fx_invalidation_v1"
+      ],
+      "result_schema": "quantbt.execution_result.q121.v1"
+    },
+    "extension": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/scratch/fx-native-import/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "market_pilots": 0,
+  "network": 0,
+  "phase": "Q121-16.5_OPEN",
+  "preparation_commit": "8c326a9",
+  "resources": {
+    "free_bytes": 12405448704,
+    "free_inodes": 6203853,
+    "phase_nonraw_bytes": 36483072,
+    "ram_available_bytes": 7776071680,
+    "retained_bytes": 946176,
+    "scratch_bytes": 0
+  },
+  "retained_payload_opens_or_decodes": 0,
+  "runtime_baseline": "bde7438",
+  "rust_named_fx_witnesses": {
+    "count": 16,
+    "included_in_engine_total": true,
+    "status": "PASS"
+  },
+  "schema": "quantbt.q121165.fx_native_qualification_result.v1",
+  "seal_sha256": "a5ba88e8d7b66a4367feec31116583839dd1b6bfb579eb814f9800e7a07e7e1c",
+  "source_pins": 1374,
+  "status": "FAIL_RETAINED_PUBLIC_COLLECTION",
+  "terminal_static_verification": {
+    "aggregate_charged_seconds": 392.72121739620343,
+    "doc_pins": {
+      "docs/BUILD_TEST_CLEANUP.md": "948cc2ba269b83bc796405c011f4a047749b2db650225ac7c98569f3dbd82c95",
+      "docs/maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md": "23c2ac74e6f7348971541a60f86690bc70d4caaa6cf405a72d23827013a3a086",
+      "docs/upgrades/q121-16-5/FX_NATIVE_COLLECTION_SUCCESSOR_PROPOSAL.md": "89c2675ff2b7d6b9a97da6b53136ab233465596385840c92801a67675a29da12",
+      "docs/upgrades/q121-16-5/FX_NATIVE_EXECUTION_REGISTRATION.md": "46fe9f98688005a85b8e30214af3019038dd13aefa0a0509c0739c96e82fbc5e",
+      "docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_REPORT.md": "e9fe46625b4bb0f991372bf1c3340c8306c3c670611d6a6027a0792fa2455ce1",
+      "docs/upgrades/q121-16-5/README.md": "e96fedd00f6343fbcd625bbfd52f49db7ab46bf90631a39fcf7ff830cabd298c",
+      "upgrade/implement.md": "f168749fee644689c860aff07ab902519de0c63b96a1d430fc853280d74d4d9b"
+    },
+    "elapsed_seconds": 0.9033941479865462,
+    "native_or_account_calls": 0,
+    "receipt_path": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/static-exit.json",
+    "receipt_sha256": "9c9e56a1ecc69cef95277d92f84cefd6ac9dd3c902273e8f67f0df4c382673c9",
+    "resources": {
+      "free_bytes": 12405243904,
+      "free_inodes": 6203848,
+      "phase_nonraw_bytes": 36499456,
+      "ram_available_bytes": 7772209152,
+      "retained_bytes": 962560,
+      "scratch_bytes": 0
+    },
+    "scope": "POST_FAILURE_DOCUMENTATION_CUSTODY_ONLY_NOT_DOMAIN_GATE_RESUMPTION",
+    "source_seal_unchanged": true,
+    "status": "PASS"
+  }
+}

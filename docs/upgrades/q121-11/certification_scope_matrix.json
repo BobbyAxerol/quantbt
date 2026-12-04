@@ -1,0 +1,15 @@
+{
+  "schema": "quantbt.q12111.three_axes.v1",
+  "contract_conformance": "LOCAL_GENERIC_MODELED_PASS",
+  "observed_data_integration": "NOT_ADMITTED_NO_NEW_DATA_AUTHORIZATION",
+  "empirical_model_calibration": "NOT_CERTIFIED",
+  "modeled_native_spread_rfq": "PASS_EXPLICIT_SYNTHETIC_PROFILE_ONLY",
+  "venue_native_payload": "NOT_CLAIMED",
+  "family_integration": "Q12112_NOT_RUN",
+  "installed_remote_release": "Q12115_16_NOT_RUN_NOT_AUTHORIZED",
+  "in_scope_correctness": "NO_KNOWN_UNRESOLVED_DEFECT_ON_QUALIFIED_CONTRACTS",
+  "broader_legacy_regression": "TWO_OPTIONAL_NAUTILUS_OPTIONS_FAILURES_REPRODUCED_ON_BASELINE_NOT_PASS",
+  "legacy_findings": "docs/upgrades/q121-11/out_of_scope_findings.md",
+  "source_versions": {"core": "1.2.0", "native": "0.4.3", "classification": "PRIVATE_SOURCE_CANDIDATE_NOT_PUBLISHED_CAPABILITY"},
+  "future_approved_pair": {"core": "1.2.1", "native": "0.4.4", "activation": "NOT_PERFORMED"}
+}

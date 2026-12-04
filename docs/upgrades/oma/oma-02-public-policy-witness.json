@@ -1,0 +1,31 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate": "2881eeb",
+  "capsule_sha256": {
+    "admission.json": "89a39532e59493f0458ec8f005b1661f94a6007ab33f70bd98b20c93381fcceb",
+    "cleanup.json": "8f19be1182fbd756ae174c510520209d0c1b7b70482837d7fd6c1e20bc8961e4",
+    "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+    "collect.log": "8f33e42625407261a52bc4c1783266caf5a311c6879754c482f4a0574743953c",
+    "collect.time": "a74041492d961e4bb4af34d0a2c4eced4dc51b8df523a10ed1945218ad073886",
+    "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "install.time": "da38af14574bf1fbf82f2e1bd35233867978e10ebd0d7e4a61e47ad24723b915",
+    "journal.jsonl": "492f42010dc31df20c8f7fdb4731835af5ae9b5dc4619a495a6c18a8470d7d89",
+    "nodes.json": "1c0352727fa217be913398a09e10ac98fc286f84f2f33594ea2c0bc501103d3b",
+    "source.log": "cff4254fb71956a0e22aed7ca960df74f01c93cd4c50a5a6029b5de2c2915a63",
+    "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+    "source.time": "7ead9d888cd37fb7c6f0ce29239e42521d92f3576596e629553a7c91a068521b",
+    "source.xml": "73e29c5cb0cb0a922514fa39147df87480fa5ce60651d4f6dd89674c8ae5b8db"
+  },
+  "cleanup": {
+    "host_pids_checked": 184,
+    "observed_free_bytes_delta": 28532736,
+    "retained": 30,
+    "scratch_absent": true
+  },
+  "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-6",
+  "nodes": [
+    "tests/q12116/test_oma_venue_policy.py::test_public_order_simulation_preserves_policy_and_actual_fill[okx_swap-OKXSwapExecutionAdapter-10]",
+    "tests/q12116/test_oma_venue_policy.py::test_public_order_simulation_preserves_policy_and_actual_fill[binance_usdm-BinanceUsdMExecutionAdapter-0.01]"
+  ],
+  "status": "PASS_SOURCE_PUBLIC_POLICY_FILL_WITNESSES"
+}

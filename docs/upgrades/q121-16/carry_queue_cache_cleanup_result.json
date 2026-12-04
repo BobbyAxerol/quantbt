@@ -1,0 +1,99 @@
+{
+  "builds": 0,
+  "charged_seconds": 860.1096464658622,
+  "cleanup": {
+    "after": {
+      "combined_retained_bytes": 28356608,
+      "free_bytes": 12287045632,
+      "free_inodes": 6103643,
+      "global_retained_bytes": 1262465024,
+      "ram_available_bytes": 8449347584,
+      "retained_bytes": 10862592,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "combined_retained_bytes": 28352512,
+      "free_bytes": 12286971904,
+      "free_inodes": 6103566,
+      "global_retained_bytes": 1262460928,
+      "ram_available_bytes": 8448647168,
+      "retained_bytes": 10858496,
+      "scratch_bytes": 331776
+    },
+    "host_pids_checked": 148,
+    "observed_free_delta_bytes": 73728,
+    "protected_files": 15993,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 118784,
+        "files": 30,
+        "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/scratch/pytest",
+        "symlinks": {
+          "pure-controller-v1/2253014480a1e260402b70b5/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-queue-capacity-03/scratch/pytest/pure-controller-v1/2253014480a1e260402b70b5/.pytest_cache",
+          "pure-controller-v1/55b28e44c9f1d7f20c31d315/.pytest_cache/link": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-queue-capacity-03/scratch/pytest/pure-controller-v1/55b28e44c9f1d7f20c31d315/.pytest_cache/a",
+          "pure-controller-v1/bfe7cb695ad9aea746656475/owner.lock": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-queue-capacity-03/scratch/pytest/pure-controller-v1/bfe7cb695ad9aea746656475/real.lock"
+        }
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 26.991040675900877
+  },
+  "command_cap_seconds": 900,
+  "current_receipt": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-02/commands/publish/requalification.json",
+    "publisher_custody_sha256": "acfc7140d6b6b9a43015f9e4166f69fc2c8f60f33920d47a1d43344e95fe4d66",
+    "publisher_receipt_sha256": "c2941ac3c686345d0f2d7f605d3165efabe0911212c86cae1801879e08c7a76d",
+    "sha256": "beffd4d89ce777b04389c16a1d81eeec8a3fe02fb8ea4809a5b164f4bc92d4d9"
+  },
+  "financial_calls": 0,
+  "held": 12,
+  "last_link_allocated_bytes": 171659264,
+  "native_calls": 0,
+  "new_source_nodes": 32,
+  "observed_retirement_free_delta_bytes": 175435776,
+  "queue_scenario_required_free_bytes": 12348030976,
+  "queue_scenario_shortfall_bytes": 60985344,
+  "queue_status": "NOT_ADMITTED",
+  "references": {
+    "architecture": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-02/commands/architecture/custody.json",
+      "sha256": "6331fdab0ce273c4a477e563dec7282b3d1ca7f7caea2cdd593db23438577331"
+    },
+    "check": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/commands/check/result.json",
+      "sha256": "1434c9f66b7715585e9aab1580d9df6f966af72aa3997f478108c42954b82854"
+    },
+    "cleanup": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/cleanup/receipt.json",
+      "sha256": "bf4f1ace24ab0891a651435c47cdcbe5ef9f98ca54515a032c68ab3751106a34"
+    },
+    "inventory": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-02/commands/cache-inventory/custody.json",
+      "sha256": "8531e784a1bb362595b29b093b665b0b075d867e52903a85c53101bebc69d6b7"
+    },
+    "pure": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/commands/pure/test-results.json",
+      "sha256": "4a9eba0843b18d1bf2100fae1b6363ef38eb6b067242b04166cfaa187cd136f7"
+    },
+    "retirement": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/cache-retirement/cleanup/receipt.json",
+      "sha256": "d1e2610d501d370e7381e9369633d7f76a29af972d946b88a13ef78bc3bcef11"
+    },
+    "seal": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-queue-capacity-03/seal.json",
+      "sha256": "510971132b0b5c627b06b3895193250bac650a1985dd7c079f71aac5c631f413"
+    }
+  },
+  "regular_files": 3383,
+  "retained_failures": [
+    "inventory_wrapper_protocol_name",
+    "nested_cleanup_nonterminal_debit"
+  ],
+  "reused_architecture": true,
+  "roots": 51,
+  "status": "PASS_FINITE_REPRODUCIBLE_CACHE_CLEANUP_NOT_STUDY",
+  "unique_inodes": 3308
+}

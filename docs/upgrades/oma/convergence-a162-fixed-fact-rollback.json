@@ -1,0 +1,1112 @@
+{
+  "budget": {
+    "additional_retained_mib": 2,
+    "elapsed_seconds": 24.76,
+    "limit_rss_mib": 512,
+    "limit_scratch_mib": 128,
+    "limit_seconds": 120,
+    "minimum_free_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "peak_rss_kib": 263532,
+    "workers": 1
+  },
+  "checkout": "7971248f9b51259b64c7194e426b317d212a4781",
+  "cleanup": {
+    "observed_free_bytes": 43716608,
+    "observed_free_inodes": 923
+  },
+  "earlier_failures": [
+    {
+      "reason": "Missing fixture dependency import path in isolated worker, after valid offline install.",
+      "run": "A162"
+    },
+    {
+      "reason": "Strict equality failed for the result identity across distinct account owner allocation sequences, despite matching minute-peak economics. The result identity binds the admitted stream and audit header account owners. A162C isolates both readers with the same restore-only sequence. Both first failures remain retained.",
+      "run": "A162B"
+    }
+  ],
+  "fixtures": [
+    "tests/q12116/test_oma_sdk_population.py::test_minute_mark_history_retains_its_earlier_peak_after_cold_restore",
+    "tests/q12116/test_oma_sdk_population.py::test_finalized_stream_fixed_fact_preserves_pinned_grid_and_late_mark"
+  ],
+  "goal": "q121-ri-oma-pre-ci-a-d",
+  "operations": {
+    "final_predecessor_restores": 2,
+    "fresh_installs": 1,
+    "hosted_ci": 0,
+    "new_checkpoint_packets": 2,
+    "original_reads": 0,
+    "release": 0
+  },
+  "predecessor_readback": {
+    "cases": {
+      "late-mark": {
+        "packet": {
+          "bytes": 4764,
+          "name": "late-mark.bin",
+          "sha256": "f34bc2a1a94044612ce34029034617545d52a90b15c1dff0c15d834d4f725040"
+        },
+        "request": {
+          "caller_schema": "oma.sdk.fixed-fact-late-mark.v1",
+          "caller_state_sha256": "0c887fb504eb7a9f44c3713bee802d2473f8faf9a57aeb89cd5dae2e51c886b7",
+          "root_sha256": "ad0766fdf219dff8945accd2590b6b644264f6b4ff1c1f663aa69db0ddd247c2",
+          "suffix_sha256": "dabb1365245c51694159f7e2e8c5ef84bbeac3394ac3ed34264e868081465712"
+        },
+        "result": {
+          "admitted_stream": {
+            "account_generation": 0,
+            "account_owner": 6,
+            "admissions": [
+              {
+                "before_json": "{\"closing_ns\":60000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":60000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":0,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":null,\"previous_input_identity\":null,\"profile_revision\":0,\"request_identity\":\"ad6f94a7c5180280193d5497a7fe71eef8e6f33b1d5d44e22230ea4fc7518bec\",\"role\":\"BEFORE_ORIGINAL_EXECUTION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "207dc362bca19bf709a231976424f74a09691ddab244f984de086913a6d04b69",
+                "carry_events": null,
+                "duplicate_inputs": null,
+                "financial_events": null,
+                "generation": 0,
+                "horizon": 60000000000,
+                "input_identity": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+                "sealed_through": null
+              },
+              {
+                "before_json": "{\"closing_ns\":120000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":120000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":1,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":\"207dc362bca19bf709a231976424f74a09691ddab244f984de086913a6d04b69\",\"previous_input_identity\":\"9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0\",\"profile_revision\":0,\"request_identity\":\"86c284da849f161898e2553a2bffdba736c975b426e546a1c35888b5d9406c93\",\"role\":\"BEFORE_SUFFIX_ADMISSION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "498360c68d8b3843ba741b02a3b2801d1d2d734a776c251732aabbd5ce39f155",
+                "carry_events": 1,
+                "duplicate_inputs": 0,
+                "financial_events": 0,
+                "generation": 1,
+                "horizon": 120000000000,
+                "input_identity": "ab8d2f4e043d94e9e02443ccceb6800a5e77496d6f33cfe4c083603f7a1b62ea",
+                "sealed_through": 60000000000
+              }
+            ],
+            "chunk_complete": true,
+            "execution_source": "native",
+            "finalized": true,
+            "frontier": 120000000000,
+            "root_identity": "45116040ca652b4c5a01c77dbaa6796f824d709b552d981a811fa538a6a9bd22",
+            "schema": "quantbt.financial_input_stream.v2"
+          },
+          "drawdown_depth": null,
+          "economic_nav": [
+            1000.0,
+            null,
+            990.0
+          ],
+          "executed_result_identity": "85ee2977685b64888a245734c107416092cd2ab74bab13097cba025fd20e51f6",
+          "native_audit_header": {
+            "account_generation": 0,
+            "account_owner": 6,
+            "capture_status": "COMPLETE",
+            "carry_account_generation": 0,
+            "carry_account_owner": 6,
+            "declared_opening_at": 0,
+            "financial_status": "COMPLETE",
+            "groups": {
+              "account": {
+                "reason": null,
+                "status": "COMPLETE"
+              },
+              "carry_package": {
+                "reason": null,
+                "status": "COMPLETE"
+              }
+            },
+            "last_available_at": null,
+            "last_committed_operation": null,
+            "original_nonzero_fill_count": 0,
+            "page_limits": {
+              "maximum_page_cells": 4096,
+              "page_rows": 64
+            },
+            "profile_revision": 0,
+            "requested_as_of": 120000000000,
+            "schema": "quantbt.financial-audit.v1",
+            "schema_version": 1,
+            "scope": "retained_committed_facts_only_not_action_completion",
+            "sections": {
+              "account.capital_flows": 0,
+              "account.cash_postings": 0,
+              "account.discrepancies": 0,
+              "account.fees": 0,
+              "account.opening_balances": 1,
+              "account.opening_positions": 1,
+              "account.opening_reservation_resources": 0,
+              "account.opening_reservations": 0,
+              "account.opening_transfer_claims": 0,
+              "account.operations": 0,
+              "account.plan_accounts": 1,
+              "account.plan_currencies": 1,
+              "account.plan_instruments": 1,
+              "account.position_postings": 0,
+              "account.resources": 0,
+              "account.terminal_balances": 1,
+              "account.terminal_positions": 1,
+              "account.terminal_reservation_resources": 0,
+              "account.terminal_reservations": 0,
+              "account.terminal_transfer_claims": 0,
+              "carry.borrow": 0,
+              "carry.claims": 0,
+              "carry.entitlements": 0,
+              "carry.estimates": 0,
+              "carry.execution": 1,
+              "carry.execution_links": 0,
+              "carry.frontier": 1,
+              "carry.funding_payments": 0,
+              "carry.products": 1,
+              "carry.products.claims": 0,
+              "carry.products.closed": 0,
+              "carry.products.fixings": 0,
+              "carry.products.halted": 0,
+              "carry.products.managed": 0,
+              "carry.products.position_changed_at": 0,
+              "carry.products.profiles": 0,
+              "carry.products.risk": 0,
+              "carry.products.risk_factors": 0,
+              "carry.products.risk_scenarios": 0,
+              "carry.products.trade_basis": 0,
+              "carry.redemptions": 0,
+              "carry.share_ratios": 0,
+              "carry.withdrawals": 0,
+              "package.events": 0,
+              "package.headers": 0,
+              "package.nodes": 0,
+              "package.orders": 0,
+              "package.received_account_reports": 0,
+              "package.received_reports": 0
+            }
+          },
+          "observation_buffers": {
+            "clocks": {
+              "dtype": "int64",
+              "sha256": "cda4bcaf2e1bee5b4d6463df1a4d00de82e03606508ae1682a87e3e5fbad44e3",
+              "shape": [
+                3,
+                4
+              ]
+            },
+            "identities": {
+              "dtype": "uint64",
+              "sha256": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+              "shape": [
+                3,
+                3
+              ]
+            },
+            "nav": {
+              "dtype": "float64",
+              "sha256": "3ada0c93885c090f675308b66ce14a64ad121fbe3375fd86a52bb007e7cb2fb4",
+              "shape": [
+                3
+              ]
+            },
+            "price_clocks": {
+              "dtype": "int64",
+              "sha256": "ed23ea0956939191955e709e46580fd5bffcf74e3b41257075e2485084d051a8",
+              "shape": [
+                6,
+                3
+              ]
+            },
+            "price_revisions": {
+              "dtype": "uint64",
+              "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+              "shape": [
+                6
+              ]
+            },
+            "valid": {
+              "dtype": "bool",
+              "sha256": "85f90dfea1d8027e1463e5ca971a250110a20df0119d204a74220bc63516d15b",
+              "shape": [
+                3
+              ]
+            }
+          },
+          "refusal_no_state_change": "financial stream: changed immutable observation/risk/audit/execution policy",
+          "sampled_at": [
+            0,
+            60000000000,
+            120000000000
+          ],
+          "status": "UNAVAILABLE",
+          "unit_nav": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "minute-peak": {
+        "packet": {
+          "bytes": 5147,
+          "name": "minute-peak.bin",
+          "sha256": "1364e31d800613128bba876268ae9bda5bfb2d151e00209e69aaea01ab7ad32d"
+        },
+        "request": {
+          "caller_schema": "oma.sdk.minute-mark-history.v1",
+          "caller_state_sha256": "c0e724b355783f96d1453aecc269df73691f5e6c451e5d89c9fef2c263a55b64",
+          "root_sha256": "57df4d7209f9fb19fa4cadb83dd99329d16657294e8768d0feefea6b7701a066",
+          "suffix_sha256": "515812a244d54a7973ad45a7bf9149e8ca82d5715538d51259e1cad752d7b874"
+        },
+        "result": {
+          "admitted_stream": {
+            "account_generation": 0,
+            "account_owner": 3,
+            "admissions": [
+              {
+                "before_json": "{\"closing_ns\":60000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":60000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":0,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":null,\"previous_input_identity\":null,\"profile_revision\":0,\"request_identity\":\"4b74ba3a71238d793a7a595c2dff7da2b61b6120c8faf672bf3240a23a4caf00\",\"role\":\"BEFORE_ORIGINAL_EXECUTION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "64e5c75f5b3541d189c55360bec60530670bd127a799f4759cd70c0c083a6cc8",
+                "carry_events": null,
+                "duplicate_inputs": null,
+                "financial_events": null,
+                "generation": 0,
+                "horizon": 60000000000,
+                "input_identity": "8d718b9541b47769f845c650c0c50aa983009138e99cfc9ea496b9f29abfa862",
+                "sealed_through": null
+              },
+              {
+                "before_json": "{\"closing_ns\":240000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":240000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":1,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":\"64e5c75f5b3541d189c55360bec60530670bd127a799f4759cd70c0c083a6cc8\",\"previous_input_identity\":\"8d718b9541b47769f845c650c0c50aa983009138e99cfc9ea496b9f29abfa862\",\"profile_revision\":0,\"request_identity\":\"27231d67c29b4b5ab2fbda172387fb8b1b9ed34e595710b00f399b7014ff828b\",\"role\":\"BEFORE_SUFFIX_ADMISSION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "f5451240f32147ec18bbd8b088c1a4e37d4b5fc50bfe0252f8a29d07c9125db5",
+                "carry_events": 3,
+                "duplicate_inputs": 0,
+                "financial_events": 0,
+                "generation": 1,
+                "horizon": 240000000000,
+                "input_identity": "1ecd675921645346378d1ecb9ac090bd092b0b588b56f93b5ad776382b1d2966",
+                "sealed_through": 60000000000
+              }
+            ],
+            "chunk_complete": true,
+            "execution_source": "native",
+            "finalized": true,
+            "frontier": 240000000000,
+            "root_identity": "25bc439364f1ca074c6609734641559b08bdae928622f7ec024c03f1d9846590",
+            "schema": "quantbt.financial_input_stream.v2"
+          },
+          "drawdown_depth": 0.25,
+          "economic_nav": [
+            100.0,
+            120.0,
+            108.0,
+            90.0,
+            110.0,
+            110.0
+          ],
+          "executed_result_identity": "07157ef48483f049b3be8dba2fef655adc6f76e56f3cec200a7fd6f5264dde14",
+          "native_audit_header": {
+            "account_generation": 0,
+            "account_owner": 3,
+            "capture_status": "COMPLETE",
+            "carry_account_generation": 0,
+            "carry_account_owner": 3,
+            "declared_opening_at": 0,
+            "financial_status": "COMPLETE",
+            "groups": {
+              "account": {
+                "reason": null,
+                "status": "COMPLETE"
+              },
+              "carry_package": {
+                "reason": null,
+                "status": "COMPLETE"
+              }
+            },
+            "last_available_at": null,
+            "last_committed_operation": null,
+            "original_nonzero_fill_count": 0,
+            "page_limits": {
+              "maximum_page_cells": 4096,
+              "page_rows": 64
+            },
+            "profile_revision": 0,
+            "requested_as_of": 240000000000,
+            "schema": "quantbt.financial-audit.v1",
+            "schema_version": 1,
+            "scope": "retained_committed_facts_only_not_action_completion",
+            "sections": {
+              "account.capital_flows": 0,
+              "account.cash_postings": 0,
+              "account.discrepancies": 0,
+              "account.fees": 0,
+              "account.opening_balances": 1,
+              "account.opening_positions": 1,
+              "account.opening_reservation_resources": 0,
+              "account.opening_reservations": 0,
+              "account.opening_transfer_claims": 0,
+              "account.operations": 0,
+              "account.plan_accounts": 1,
+              "account.plan_currencies": 1,
+              "account.plan_instruments": 1,
+              "account.position_postings": 0,
+              "account.resources": 0,
+              "account.terminal_balances": 1,
+              "account.terminal_positions": 1,
+              "account.terminal_reservation_resources": 0,
+              "account.terminal_reservations": 0,
+              "account.terminal_transfer_claims": 0,
+              "carry.borrow": 0,
+              "carry.claims": 0,
+              "carry.entitlements": 0,
+              "carry.estimates": 0,
+              "carry.execution": 1,
+              "carry.execution_links": 0,
+              "carry.frontier": 1,
+              "carry.funding_payments": 0,
+              "carry.products": 1,
+              "carry.products.claims": 0,
+              "carry.products.closed": 0,
+              "carry.products.fixings": 0,
+              "carry.products.halted": 0,
+              "carry.products.managed": 0,
+              "carry.products.position_changed_at": 0,
+              "carry.products.profiles": 0,
+              "carry.products.risk": 0,
+              "carry.products.risk_factors": 0,
+              "carry.products.risk_scenarios": 0,
+              "carry.products.trade_basis": 0,
+              "carry.redemptions": 0,
+              "carry.share_ratios": 0,
+              "carry.withdrawals": 0,
+              "package.events": 0,
+              "package.headers": 0,
+              "package.nodes": 0,
+              "package.orders": 0,
+              "package.received_account_reports": 0,
+              "package.received_reports": 0
+            }
+          },
+          "observation_buffers": {
+            "clocks": {
+              "dtype": "int64",
+              "sha256": "1febc54feccf7e2b9332c544d5f90f466f2f0b626108df24aefeb1bbf25ae1a7",
+              "shape": [
+                6,
+                4
+              ]
+            },
+            "identities": {
+              "dtype": "uint64",
+              "sha256": "1be12f620eaf7f0be91118f8cd0d1db4eb8610b089ba262f5e6c5d0263da70e4",
+              "shape": [
+                6,
+                3
+              ]
+            },
+            "nav": {
+              "dtype": "float64",
+              "sha256": "fc11113117ada00fb9d9f0a8330e905e6d59503bde4a4e71d29f8b2660727708",
+              "shape": [
+                6
+              ]
+            },
+            "price_clocks": {
+              "dtype": "int64",
+              "sha256": "6652b3350d82b24e2b22f6133ed39b012044dc313360c910d94f712b4260b807",
+              "shape": [
+                12,
+                3
+              ]
+            },
+            "price_revisions": {
+              "dtype": "uint64",
+              "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+              "shape": [
+                12
+              ]
+            },
+            "valid": {
+              "dtype": "bool",
+              "sha256": "dfea2964b5deedea7b1ef077de529c3959e6788bdbb3441e70c77a1ae875bb48",
+              "shape": [
+                6
+              ]
+            }
+          },
+          "refusal_no_state_change": null,
+          "sampled_at": [
+            0,
+            60000000000,
+            120000000000,
+            180000000000,
+            240000000000,
+            240000000000
+          ],
+          "status": "VALID",
+          "unit_nav": [
+            100.0,
+            120.0,
+            108.0,
+            90.0,
+            110.0,
+            110.0
+          ]
+        }
+      }
+    },
+    "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/__init__.py",
+    "core_sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+    "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "explicit_fresh_root_runs": 0,
+    "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "native_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "role": "rollback",
+    "status": "PASS_SCOPED"
+  },
+  "predecessor_runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "route": "NativeFinancialStreamSessionV2.restore/append then fixed_fact_valuation on a bound audited request chain",
+  "runs": [
+    {
+      "cleanup": {
+        "observed_free_bytes": 43675648,
+        "observed_free_inodes": 913,
+        "reviewed_pids": 188
+      },
+      "elapsed": 4.17,
+      "evidence": {
+        "ADMISSION.md": {
+          "bytes": 1011,
+          "path": ".maturin/convergence-acceptance/attempt-162/ADMISSION.md",
+          "sha256": "87c3427035c408ffbc453efbeb3bdfc594b978bfcf8dfa691b8f424d4ee7cf9e"
+        },
+        "cleanup.json": {
+          "bytes": 1218,
+          "path": ".maturin/convergence-acceptance/attempt-162/cleanup.json",
+          "sha256": "87d7791cdc90801857177dc7deafe907fcef3434695dfcd976dad9d213d21722"
+        },
+        "cleanup.py": {
+          "bytes": 2218,
+          "path": ".maturin/convergence-acceptance/attempt-162/cleanup.py",
+          "sha256": "bba877d0a77956022cb03b872ce666fd93bda31d22a9017cc29c9e0a8dfccf8d"
+        },
+        "execution.json": {
+          "bytes": 2261,
+          "path": ".maturin/convergence-acceptance/attempt-162/execution.json",
+          "sha256": "0e931c5b60dccec8d1638d04fa6e98a5b8fc4579f149be285311a14c6ef04fcf"
+        },
+        "inputs.sha256": {
+          "bytes": 1089,
+          "path": ".maturin/convergence-acceptance/attempt-162/inputs.sha256",
+          "sha256": "66c9421c6c29e717b64d5563e63ae182c62270d5cfd77f82626add30693cd71b"
+        },
+        "install.log": {
+          "bytes": 0,
+          "path": ".maturin/convergence-acceptance/attempt-162/install.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "install.time": {
+          "bytes": 35,
+          "path": ".maturin/convergence-acceptance/attempt-162/install.time",
+          "sha256": "dc3b657d54b2ee9355544d2f4cabbbcd0cc4d510da799737090d1a7be6401922"
+        },
+        "run.py": {
+          "bytes": 3865,
+          "path": ".maturin/convergence-acceptance/attempt-162/run.py",
+          "sha256": "b5098203ce6cfb67b7faac16bdd9f185c26e27e0d9f2cff1d18bf89f90326acc"
+        },
+        "worker.py": {
+          "bytes": 8445,
+          "path": ".maturin/convergence-acceptance/attempt-162/worker.py",
+          "sha256": "ca5d2856bdf94d2dd54552eea24b875ec781432986e0c0375f79c9cd2fe2e7cb"
+        },
+        "writer.log": {
+          "bytes": 713,
+          "path": ".maturin/convergence-acceptance/attempt-162/writer.log",
+          "sha256": "894d2d055b8bb0766aec07316bb177196dcfccb52e90d550287c3b666f54d9bd"
+        },
+        "writer.time": {
+          "bytes": 74,
+          "path": ".maturin/convergence-acceptance/attempt-162/writer.time",
+          "sha256": "e64cb5f7428cdb1a91a120938ac2d67ce10447dba6a981ea1a21e7d272fd037f"
+        }
+      },
+      "lane": ".maturin/convergence-acceptance/attempt-162",
+      "peak_rss_kib": 177544,
+      "sampled_scratch_high_water": 43458560,
+      "status": "FAIL_RETAINED"
+    },
+    {
+      "cleanup": {
+        "observed_free_bytes": 20480,
+        "observed_free_inodes": 5,
+        "reviewed_pids": 188
+      },
+      "elapsed": 10.26,
+      "evidence": {
+        "ADMISSION.md": {
+          "bytes": 1255,
+          "path": ".maturin/convergence-acceptance/attempt-162b/ADMISSION.md",
+          "sha256": "aa3f4c5844ad0ddd04e72c5d83700dfc208f58bada0dddce8a43da0a7a9756ad"
+        },
+        "cleanup.json": {
+          "bytes": 1483,
+          "path": ".maturin/convergence-acceptance/attempt-162b/cleanup.json",
+          "sha256": "bb713d94eae41b63c7ede8d491244600a8cda4793e8c9f9ef4969e54b04d2ec0"
+        },
+        "cleanup.py": {
+          "bytes": 2221,
+          "path": ".maturin/convergence-acceptance/attempt-162b/cleanup.py",
+          "sha256": "62fae1cf799d6620acaf1d1673ddf64d50c66682d01fd8a2d57300bcd38c76d5"
+        },
+        "execution.json": {
+          "bytes": 1780,
+          "path": ".maturin/convergence-acceptance/attempt-162b/execution.json",
+          "sha256": "c4ab6a75e9dc8e20a983220e32b56cb70b3ba7359bba3207288acdfb5d89aff0"
+        },
+        "inputs.sha256": {
+          "bytes": 1565,
+          "path": ".maturin/convergence-acceptance/attempt-162b/inputs.sha256",
+          "sha256": "b166f97d69d67c4346ad22fc77bb33b9720c42d4366fdcf2483a277c9eafc49c"
+        },
+        "late-mark.bin": {
+          "bytes": 4764,
+          "path": ".maturin/convergence-acceptance/attempt-162b/late-mark.bin",
+          "sha256": "f34bc2a1a94044612ce34029034617545d52a90b15c1dff0c15d834d4f725040"
+        },
+        "minute-peak.bin": {
+          "bytes": 5147,
+          "path": ".maturin/convergence-acceptance/attempt-162b/minute-peak.bin",
+          "sha256": "1364e31d800613128bba876268ae9bda5bfb2d151e00209e69aaea01ab7ad32d"
+        },
+        "rollback.log": {
+          "bytes": 712,
+          "path": ".maturin/convergence-acceptance/attempt-162b/rollback.log",
+          "sha256": "e769e349fa0ddd4ae3033cf55a500e290dc43e174a03041f87a5dfe6f821a063"
+        },
+        "rollback.time": {
+          "bytes": 74,
+          "path": ".maturin/convergence-acceptance/attempt-162b/rollback.time",
+          "sha256": "0ca4d20c6a13975135e108701b5a6c23213793038e8b1e04bedffe6a84597237"
+        },
+        "run.py": {
+          "bytes": 3629,
+          "path": ".maturin/convergence-acceptance/attempt-162b/run.py",
+          "sha256": "d9408e6d325c78f3994472e7152dfb963b8ac64175e2cce40b02cd394b1510c0"
+        },
+        "worker.py": {
+          "bytes": 8497,
+          "path": ".maturin/convergence-acceptance/attempt-162b/worker.py",
+          "sha256": "928af09a20ddddccc5e8fdc10ce05be1a5bfb63a1eb103a94c8e89cb5dc691e1"
+        },
+        "writer.json": {
+          "bytes": 3083,
+          "path": ".maturin/convergence-acceptance/attempt-162b/writer.json",
+          "sha256": "36d2ef51ba419a68c8a7acf51860e65f621d61c55a7ba0cc62065f1edbdd8858"
+        },
+        "writer.log": {
+          "bytes": 750,
+          "path": ".maturin/convergence-acceptance/attempt-162b/writer.log",
+          "sha256": "394261690f225c1a100044c797ecaebb242a5ae0309cafe5842b71546df728f3"
+        },
+        "writer.time": {
+          "bytes": 36,
+          "path": ".maturin/convergence-acceptance/attempt-162b/writer.time",
+          "sha256": "55d670287e28685b8a5c95133a5699c7a675c79d393c7d17eda4390ed66f0cbc"
+        }
+      },
+      "lane": ".maturin/convergence-acceptance/attempt-162b",
+      "peak_rss_kib": 261192,
+      "sampled_scratch_high_water": 0,
+      "status": "FAIL_RETAINED"
+    },
+    {
+      "cleanup": {
+        "observed_free_bytes": 20480,
+        "observed_free_inodes": 5,
+        "reviewed_pids": 188
+      },
+      "elapsed": 10.33,
+      "evidence": {
+        "ADMISSION.md": {
+          "bytes": 1888,
+          "path": ".maturin/convergence-acceptance/attempt-162c/ADMISSION.md",
+          "sha256": "bdb6dd7d24524a75dcaee7b37d25b9b17171da7be427f3aac4d5a4c1a52995a7"
+        },
+        "cleanup.json": {
+          "bytes": 1392,
+          "path": ".maturin/convergence-acceptance/attempt-162c/cleanup.json",
+          "sha256": "23340a30c95185a14cc93276934df10bc686025ff1c7ac734650f6bf1fefe2ca"
+        },
+        "cleanup.py": {
+          "bytes": 2221,
+          "path": ".maturin/convergence-acceptance/attempt-162c/cleanup.py",
+          "sha256": "f229d969dd64e498943820173f6cfd36f0149bfdd7f45b4fea36405574ed9705"
+        },
+        "execution.json": {
+          "bytes": 1778,
+          "path": ".maturin/convergence-acceptance/attempt-162c/execution.json",
+          "sha256": "c46a992969c2ef74a22a8b5a6a67cf02bbec15f808e2ef86cba846838a008ec9"
+        },
+        "inputs.sha256": {
+          "bytes": 2190,
+          "path": ".maturin/convergence-acceptance/attempt-162c/inputs.sha256",
+          "sha256": "f3e2c5ac25e59e14c07e74412696313a7dc5cd9ed3c6c46e7482f5dd653e749b"
+        },
+        "rollback.json": {
+          "bytes": 22437,
+          "path": ".maturin/convergence-acceptance/attempt-162c/rollback.json",
+          "sha256": "9310fc2a074d345638e41dfd9b140870a6ba4e704b72e96f0fc768fb2e96e271"
+        },
+        "rollback.log": {
+          "bytes": 226,
+          "path": ".maturin/convergence-acceptance/attempt-162c/rollback.log",
+          "sha256": "9c5aa820eb8e613ca142cbdf8e14d0ef4be292de0839f55379707ed03c5b72d2"
+        },
+        "rollback.time": {
+          "bytes": 36,
+          "path": ".maturin/convergence-acceptance/attempt-162c/rollback.time",
+          "sha256": "e31345b3a8ceea81ecfb5e0ec6c57467e3d0edc925ba42cdb0b7ee870c8e08ff"
+        },
+        "run.py": {
+          "bytes": 3629,
+          "path": ".maturin/convergence-acceptance/attempt-162c/run.py",
+          "sha256": "57698a44fae60a81e662eed487da39132d8c1e5ae00808ebf26114445940646e"
+        },
+        "worker.py": {
+          "bytes": 8852,
+          "path": ".maturin/convergence-acceptance/attempt-162c/worker.py",
+          "sha256": "5fc7431b89220c2773c997a56fadeccd462d29871cd04cb15f292c779ac1c4d4"
+        },
+        "writer.json": {
+          "bytes": 22421,
+          "path": ".maturin/convergence-acceptance/attempt-162c/writer.json",
+          "sha256": "edf97805c0c36f7df0939931b14164001dc26f441cee6c06f791fa6e0320db2e"
+        },
+        "writer.log": {
+          "bytes": 226,
+          "path": ".maturin/convergence-acceptance/attempt-162c/writer.log",
+          "sha256": "9c5aa820eb8e613ca142cbdf8e14d0ef4be292de0839f55379707ed03c5b72d2"
+        },
+        "writer.time": {
+          "bytes": 36,
+          "path": ".maturin/convergence-acceptance/attempt-162c/writer.time",
+          "sha256": "3e986999841b99b56091a8ff396fb258859b866aa301809b35eb29eac3e5396f"
+        }
+      },
+      "lane": ".maturin/convergence-acceptance/attempt-162c",
+      "peak_rss_kib": 263532,
+      "sampled_scratch_high_water": 0,
+      "status": "PASS_SCOPED"
+    }
+  ],
+  "schema": "quantbt.convergence.a162-fixed-fact-rollback.v1",
+  "scope": "Exact minute-peak and late-mark synthetic cases. A162B writer seals packets. A162C reopens identical packets on both artifacts and matches the complete raw case dictionaries, including native admitted stream, audit header, exact result identity, six observation-buffer seals, quantities, clocks and refusals. No normalization in the terminal comparison.",
+  "status": "PASS_SCOPED_A151_TO_A090_FIXED_FACT_ROLLBACK",
+  "tree": "f5b74c54f426766c2d6a3e75b6947879e4753413",
+  "writer_readback": {
+    "cases": {
+      "late-mark": {
+        "packet": {
+          "bytes": 4764,
+          "name": "late-mark.bin",
+          "sha256": "f34bc2a1a94044612ce34029034617545d52a90b15c1dff0c15d834d4f725040"
+        },
+        "request": {
+          "caller_schema": "oma.sdk.fixed-fact-late-mark.v1",
+          "caller_state_sha256": "0c887fb504eb7a9f44c3713bee802d2473f8faf9a57aeb89cd5dae2e51c886b7",
+          "root_sha256": "ad0766fdf219dff8945accd2590b6b644264f6b4ff1c1f663aa69db0ddd247c2",
+          "suffix_sha256": "dabb1365245c51694159f7e2e8c5ef84bbeac3394ac3ed34264e868081465712"
+        },
+        "result": {
+          "admitted_stream": {
+            "account_generation": 0,
+            "account_owner": 6,
+            "admissions": [
+              {
+                "before_json": "{\"closing_ns\":60000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":60000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":0,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":null,\"previous_input_identity\":null,\"profile_revision\":0,\"request_identity\":\"ad6f94a7c5180280193d5497a7fe71eef8e6f33b1d5d44e22230ea4fc7518bec\",\"role\":\"BEFORE_ORIGINAL_EXECUTION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "207dc362bca19bf709a231976424f74a09691ddab244f984de086913a6d04b69",
+                "carry_events": null,
+                "duplicate_inputs": null,
+                "financial_events": null,
+                "generation": 0,
+                "horizon": 60000000000,
+                "input_identity": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+                "sealed_through": null
+              },
+              {
+                "before_json": "{\"closing_ns\":120000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":120000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":1,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":\"207dc362bca19bf709a231976424f74a09691ddab244f984de086913a6d04b69\",\"previous_input_identity\":\"9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0\",\"profile_revision\":0,\"request_identity\":\"86c284da849f161898e2553a2bffdba736c975b426e546a1c35888b5d9406c93\",\"role\":\"BEFORE_SUFFIX_ADMISSION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "498360c68d8b3843ba741b02a3b2801d1d2d734a776c251732aabbd5ce39f155",
+                "carry_events": 1,
+                "duplicate_inputs": 0,
+                "financial_events": 0,
+                "generation": 1,
+                "horizon": 120000000000,
+                "input_identity": "ab8d2f4e043d94e9e02443ccceb6800a5e77496d6f33cfe4c083603f7a1b62ea",
+                "sealed_through": 60000000000
+              }
+            ],
+            "chunk_complete": true,
+            "execution_source": "native",
+            "finalized": true,
+            "frontier": 120000000000,
+            "root_identity": "45116040ca652b4c5a01c77dbaa6796f824d709b552d981a811fa538a6a9bd22",
+            "schema": "quantbt.financial_input_stream.v2"
+          },
+          "drawdown_depth": null,
+          "economic_nav": [
+            1000.0,
+            null,
+            990.0
+          ],
+          "executed_result_identity": "85ee2977685b64888a245734c107416092cd2ab74bab13097cba025fd20e51f6",
+          "native_audit_header": {
+            "account_generation": 0,
+            "account_owner": 6,
+            "capture_status": "COMPLETE",
+            "carry_account_generation": 0,
+            "carry_account_owner": 6,
+            "declared_opening_at": 0,
+            "financial_status": "COMPLETE",
+            "groups": {
+              "account": {
+                "reason": null,
+                "status": "COMPLETE"
+              },
+              "carry_package": {
+                "reason": null,
+                "status": "COMPLETE"
+              }
+            },
+            "last_available_at": null,
+            "last_committed_operation": null,
+            "original_nonzero_fill_count": 0,
+            "page_limits": {
+              "maximum_page_cells": 4096,
+              "page_rows": 64
+            },
+            "profile_revision": 0,
+            "requested_as_of": 120000000000,
+            "schema": "quantbt.financial-audit.v1",
+            "schema_version": 1,
+            "scope": "retained_committed_facts_only_not_action_completion",
+            "sections": {
+              "account.capital_flows": 0,
+              "account.cash_postings": 0,
+              "account.discrepancies": 0,
+              "account.fees": 0,
+              "account.opening_balances": 1,
+              "account.opening_positions": 1,
+              "account.opening_reservation_resources": 0,
+              "account.opening_reservations": 0,
+              "account.opening_transfer_claims": 0,
+              "account.operations": 0,
+              "account.plan_accounts": 1,
+              "account.plan_currencies": 1,
+              "account.plan_instruments": 1,
+              "account.position_postings": 0,
+              "account.resources": 0,
+              "account.terminal_balances": 1,
+              "account.terminal_positions": 1,
+              "account.terminal_reservation_resources": 0,
+              "account.terminal_reservations": 0,
+              "account.terminal_transfer_claims": 0,
+              "carry.borrow": 0,
+              "carry.claims": 0,
+              "carry.entitlements": 0,
+              "carry.estimates": 0,
+              "carry.execution": 1,
+              "carry.execution_links": 0,
+              "carry.frontier": 1,
+              "carry.funding_payments": 0,
+              "carry.products": 1,
+              "carry.products.claims": 0,
+              "carry.products.closed": 0,
+              "carry.products.fixings": 0,
+              "carry.products.halted": 0,
+              "carry.products.managed": 0,
+              "carry.products.position_changed_at": 0,
+              "carry.products.profiles": 0,
+              "carry.products.risk": 0,
+              "carry.products.risk_factors": 0,
+              "carry.products.risk_scenarios": 0,
+              "carry.products.trade_basis": 0,
+              "carry.redemptions": 0,
+              "carry.share_ratios": 0,
+              "carry.withdrawals": 0,
+              "package.events": 0,
+              "package.headers": 0,
+              "package.nodes": 0,
+              "package.orders": 0,
+              "package.received_account_reports": 0,
+              "package.received_reports": 0
+            }
+          },
+          "observation_buffers": {
+            "clocks": {
+              "dtype": "int64",
+              "sha256": "cda4bcaf2e1bee5b4d6463df1a4d00de82e03606508ae1682a87e3e5fbad44e3",
+              "shape": [
+                3,
+                4
+              ]
+            },
+            "identities": {
+              "dtype": "uint64",
+              "sha256": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+              "shape": [
+                3,
+                3
+              ]
+            },
+            "nav": {
+              "dtype": "float64",
+              "sha256": "3ada0c93885c090f675308b66ce14a64ad121fbe3375fd86a52bb007e7cb2fb4",
+              "shape": [
+                3
+              ]
+            },
+            "price_clocks": {
+              "dtype": "int64",
+              "sha256": "ed23ea0956939191955e709e46580fd5bffcf74e3b41257075e2485084d051a8",
+              "shape": [
+                6,
+                3
+              ]
+            },
+            "price_revisions": {
+              "dtype": "uint64",
+              "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+              "shape": [
+                6
+              ]
+            },
+            "valid": {
+              "dtype": "bool",
+              "sha256": "85f90dfea1d8027e1463e5ca971a250110a20df0119d204a74220bc63516d15b",
+              "shape": [
+                3
+              ]
+            }
+          },
+          "refusal_no_state_change": "financial stream: changed immutable observation/risk/audit/execution policy",
+          "sampled_at": [
+            0,
+            60000000000,
+            120000000000
+          ],
+          "status": "UNAVAILABLE",
+          "unit_nav": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "minute-peak": {
+        "packet": {
+          "bytes": 5147,
+          "name": "minute-peak.bin",
+          "sha256": "1364e31d800613128bba876268ae9bda5bfb2d151e00209e69aaea01ab7ad32d"
+        },
+        "request": {
+          "caller_schema": "oma.sdk.minute-mark-history.v1",
+          "caller_state_sha256": "c0e724b355783f96d1453aecc269df73691f5e6c451e5d89c9fef2c263a55b64",
+          "root_sha256": "57df4d7209f9fb19fa4cadb83dd99329d16657294e8768d0feefea6b7701a066",
+          "suffix_sha256": "515812a244d54a7973ad45a7bf9149e8ca82d5715538d51259e1cad752d7b874"
+        },
+        "result": {
+          "admitted_stream": {
+            "account_generation": 0,
+            "account_owner": 3,
+            "admissions": [
+              {
+                "before_json": "{\"closing_ns\":60000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":60000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":0,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":null,\"previous_input_identity\":null,\"profile_revision\":0,\"request_identity\":\"4b74ba3a71238d793a7a595c2dff7da2b61b6120c8faf672bf3240a23a4caf00\",\"role\":\"BEFORE_ORIGINAL_EXECUTION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "64e5c75f5b3541d189c55360bec60530670bd127a799f4759cd70c0c083a6cc8",
+                "carry_events": null,
+                "duplicate_inputs": null,
+                "financial_events": null,
+                "generation": 0,
+                "horizon": 60000000000,
+                "input_identity": "8d718b9541b47769f845c650c0c50aa983009138e99cfc9ea496b9f29abfa862",
+                "sealed_through": null
+              },
+              {
+                "before_json": "{\"closing_ns\":240000000000,\"context_json\":\"{\\\"backend\\\":\\\"rust\\\",\\\"bar_clock\\\":\\\"NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS\\\",\\\"carry_schema\\\":1,\\\"correction_policy\\\":\\\"retain_observed_entitlement_v1\\\",\\\"currency_units\\\":[[0,\\\"1\\\",\\\"half_even\\\"]],\\\"engine_id\\\":\\\"native_currency_financial_events_v1\\\",\\\"financial_contract\\\":\\\"native_currency_v1\\\",\\\"financial_transport_capabilities\\\":[\\\"financial_account_v1\\\",\\\"financial_carry_v1\\\",\\\"financial_envelope_v1\\\",\\\"financial_observations_v1\\\",\\\"financial_outcome_audit_v1\\\"],\\\"financial_transport_fingerprint\\\":\\\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\\\",\\\"financial_transport_request_schema\\\":\\\"quantbt.execution_request.q121.v1\\\",\\\"financial_transport_schema\\\":1,\\\"funding_entitlement_policy\\\":\\\"declared_timely_snapshot_phase_v1\\\",\\\"instrument_units\\\":[[0,0,\\\"1\\\",\\\"1\\\",\\\"linear\\\",\\\"positive\\\"]],\\\"matching_certified\\\":false,\\\"performance_status\\\":\\\"UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL\\\",\\\"product_schema\\\":null,\\\"reporting_numeraire\\\":\\\"currency:0\\\",\\\"retention\\\":\\\"audit\\\",\\\"risk_configuration_json\\\":null,\\\"risk_execution_status\\\":\\\"NOT_REQUESTED\\\",\\\"risk_schema\\\":null,\\\"valuation_asof_ns\\\":240000000000}\",\"execution_source\":\"native\",\"financial_clocks\":[],\"generation\":1,\"observation_requested\":true,\"opening_ns\":0,\"previous_before_sha256\":\"64e5c75f5b3541d189c55360bec60530670bd127a799f4759cd70c0c083a6cc8\",\"previous_input_identity\":\"8d718b9541b47769f845c650c0c50aa983009138e99cfc9ea496b9f29abfa862\",\"profile_revision\":0,\"request_identity\":\"27231d67c29b4b5ab2fbda172387fb8b1b9ed34e595710b00f399b7014ff828b\",\"role\":\"BEFORE_SUFFIX_ADMISSION\",\"schema\":\"quantbt.financial.stream_before.v2\",\"transport_identity\":\"80265277f45c9d14b62337577a6d9939d20f5c28933d4a282dbcb9e85d441eef\"}",
+                "before_sha256": "f5451240f32147ec18bbd8b088c1a4e37d4b5fc50bfe0252f8a29d07c9125db5",
+                "carry_events": 3,
+                "duplicate_inputs": 0,
+                "financial_events": 0,
+                "generation": 1,
+                "horizon": 240000000000,
+                "input_identity": "1ecd675921645346378d1ecb9ac090bd092b0b588b56f93b5ad776382b1d2966",
+                "sealed_through": 60000000000
+              }
+            ],
+            "chunk_complete": true,
+            "execution_source": "native",
+            "finalized": true,
+            "frontier": 240000000000,
+            "root_identity": "25bc439364f1ca074c6609734641559b08bdae928622f7ec024c03f1d9846590",
+            "schema": "quantbt.financial_input_stream.v2"
+          },
+          "drawdown_depth": 0.25,
+          "economic_nav": [
+            100.0,
+            120.0,
+            108.0,
+            90.0,
+            110.0,
+            110.0
+          ],
+          "executed_result_identity": "07157ef48483f049b3be8dba2fef655adc6f76e56f3cec200a7fd6f5264dde14",
+          "native_audit_header": {
+            "account_generation": 0,
+            "account_owner": 3,
+            "capture_status": "COMPLETE",
+            "carry_account_generation": 0,
+            "carry_account_owner": 3,
+            "declared_opening_at": 0,
+            "financial_status": "COMPLETE",
+            "groups": {
+              "account": {
+                "reason": null,
+                "status": "COMPLETE"
+              },
+              "carry_package": {
+                "reason": null,
+                "status": "COMPLETE"
+              }
+            },
+            "last_available_at": null,
+            "last_committed_operation": null,
+            "original_nonzero_fill_count": 0,
+            "page_limits": {
+              "maximum_page_cells": 4096,
+              "page_rows": 64
+            },
+            "profile_revision": 0,
+            "requested_as_of": 240000000000,
+            "schema": "quantbt.financial-audit.v1",
+            "schema_version": 1,
+            "scope": "retained_committed_facts_only_not_action_completion",
+            "sections": {
+              "account.capital_flows": 0,
+              "account.cash_postings": 0,
+              "account.discrepancies": 0,
+              "account.fees": 0,
+              "account.opening_balances": 1,
+              "account.opening_positions": 1,
+              "account.opening_reservation_resources": 0,
+              "account.opening_reservations": 0,
+              "account.opening_transfer_claims": 0,
+              "account.operations": 0,
+              "account.plan_accounts": 1,
+              "account.plan_currencies": 1,
+              "account.plan_instruments": 1,
+              "account.position_postings": 0,
+              "account.resources": 0,
+              "account.terminal_balances": 1,
+              "account.terminal_positions": 1,
+              "account.terminal_reservation_resources": 0,
+              "account.terminal_reservations": 0,
+              "account.terminal_transfer_claims": 0,
+              "carry.borrow": 0,
+              "carry.claims": 0,
+              "carry.entitlements": 0,
+              "carry.estimates": 0,
+              "carry.execution": 1,
+              "carry.execution_links": 0,
+              "carry.frontier": 1,
+              "carry.funding_payments": 0,
+              "carry.products": 1,
+              "carry.products.claims": 0,
+              "carry.products.closed": 0,
+              "carry.products.fixings": 0,
+              "carry.products.halted": 0,
+              "carry.products.managed": 0,
+              "carry.products.position_changed_at": 0,
+              "carry.products.profiles": 0,
+              "carry.products.risk": 0,
+              "carry.products.risk_factors": 0,
+              "carry.products.risk_scenarios": 0,
+              "carry.products.trade_basis": 0,
+              "carry.redemptions": 0,
+              "carry.share_ratios": 0,
+              "carry.withdrawals": 0,
+              "package.events": 0,
+              "package.headers": 0,
+              "package.nodes": 0,
+              "package.orders": 0,
+              "package.received_account_reports": 0,
+              "package.received_reports": 0
+            }
+          },
+          "observation_buffers": {
+            "clocks": {
+              "dtype": "int64",
+              "sha256": "1febc54feccf7e2b9332c544d5f90f466f2f0b626108df24aefeb1bbf25ae1a7",
+              "shape": [
+                6,
+                4
+              ]
+            },
+            "identities": {
+              "dtype": "uint64",
+              "sha256": "1be12f620eaf7f0be91118f8cd0d1db4eb8610b089ba262f5e6c5d0263da70e4",
+              "shape": [
+                6,
+                3
+              ]
+            },
+            "nav": {
+              "dtype": "float64",
+              "sha256": "fc11113117ada00fb9d9f0a8330e905e6d59503bde4a4e71d29f8b2660727708",
+              "shape": [
+                6
+              ]
+            },
+            "price_clocks": {
+              "dtype": "int64",
+              "sha256": "6652b3350d82b24e2b22f6133ed39b012044dc313360c910d94f712b4260b807",
+              "shape": [
+                12,
+                3
+              ]
+            },
+            "price_revisions": {
+              "dtype": "uint64",
+              "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+              "shape": [
+                12
+              ]
+            },
+            "valid": {
+              "dtype": "bool",
+              "sha256": "dfea2964b5deedea7b1ef077de529c3959e6788bdbb3441e70c77a1ae875bb48",
+              "shape": [
+                6
+              ]
+            }
+          },
+          "refusal_no_state_change": null,
+          "sampled_at": [
+            0,
+            60000000000,
+            120000000000,
+            180000000000,
+            240000000000,
+            240000000000
+          ],
+          "status": "VALID",
+          "unit_nav": [
+            100.0,
+            120.0,
+            108.0,
+            90.0,
+            110.0,
+            110.0
+          ]
+        }
+      }
+    },
+    "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-162/scratch/site/quantbt/__init__.py",
+    "core_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "explicit_fresh_root_runs": 0,
+    "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-162/scratch/site/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "native_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "role": "writer",
+    "status": "PASS_SCOPED"
+  },
+  "writer_runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10"
+}

@@ -1,0 +1,109 @@
+{
+  "approval": "oma-02-05-foundation",
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate": "d8e1d6f7b4db02aacb93f2d339bdc13045239f71",
+  "contract_order": "Q121 owns native account, order, risk and checkpoint; OMA owns scoped profile and oracle; RI owns consuming evidence",
+  "deferred": {
+    "nautilus": "OMA-12 original comparator remains BLOCKED_SOURCE/PROFILE",
+    "next": "OMA-06 requires its own phase approval",
+    "original_grid": "OMA-08 D0 remains BLOCKED_SOURCE/DATA",
+    "venue_authority": "OMA-01/venue-reference and per-phase exact tuple gaps retain their owners"
+  },
+  "final_roles": {
+    "direct": {
+      "core_sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531",
+      "elapsed_seconds": 71.5,
+      "junit_sha256": "424f2d96777384efd3d70c1d59b1d8830140e65236a5f5b52acff7ed2525b44a",
+      "log_sha256": "4059f0b5cc2e5d0927c62b0677adc7a835b0fbf2ca38f27ca70673c624ae134e",
+      "origins_sha256": "7bb0a9e522ac3cb58b8c3e8f9dfd1ff56f981e71f9b99ac006514b1300c0dcd5",
+      "passed": 1417,
+      "peak_rss_bytes": 466960384,
+      "status": "PASS",
+      "verified_module_origins": 398
+    },
+    "rebuilt": {
+      "core_sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531",
+      "elapsed_seconds": 71.34,
+      "junit_sha256": "f20b76614f45999d5dd8ec565dcf02e4d7966cd748ee74953ae93404635ac8ee",
+      "log_sha256": "dbc7630aa6c57b6a7e6aaf151f2b326086ecc87ae4a4b8509a973313ed76e6bd",
+      "origins_sha256": "80e1318d7f4fde69c70867c4c9ad5093ba0b750da50c336cf122a845ef9d309c",
+      "passed": 1417,
+      "peak_rss_bytes": 466567168,
+      "status": "PASS",
+      "verified_module_origins": 398
+    },
+    "source": {
+      "elapsed_seconds": 72.51,
+      "junit_sha256": "4511e46ba49b216172f83738ece3279e48f3a174da14f473215b3728f6894bab",
+      "log_sha256": "60ea921eceedbb025d39ba1aff315c535c9e959b23c1635e018658aade600848",
+      "passed": 1417,
+      "peak_rss_bytes": 457867264,
+      "status": "PASS"
+    }
+  },
+  "free_after": {
+    "bytes": 14989107200,
+    "inodes": 5643591
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase_receipts": {
+    "OMA-02": {
+      "path": "docs/upgrades/oma/oma-02-closeout.json",
+      "sha256": "7756d3d00a637b6cf70e4b4936f587b02b5ea49f45965b7929253238679fa11c"
+    },
+    "OMA-03": {
+      "path": "docs/upgrades/oma/oma-03-closeout.json",
+      "sha256": "23f8877948d7c85dc7e8ff13446057e8b53e24140bbc13a8100ea17185575064"
+    },
+    "OMA-04": {
+      "path": "docs/upgrades/oma/oma-04-closeout.json",
+      "sha256": "07f881c012ec7628aaf3b73738b8c372b2d8c4ea25689a5e2ef1fb235013df48"
+    },
+    "OMA-05": {
+      "path": "docs/upgrades/oma/oma-05-closeout.json",
+      "sha256": "14a661578b307dda50f22159af42736fa91c8320fae7e751899930a934eca92d"
+    },
+    "base": {
+      "path": "docs/upgrades/oma/oma-02-05-foundation-112.json",
+      "sha256": "2e73fe729294c322c15e28cf49746b84d5209acb7405e6bb31616c9d999b4931"
+    }
+  },
+  "retained_allocated_bytes": {
+    "baseline": 815104,
+    "oma-02": 47378432,
+    "oma-03": 10498048,
+    "oma-04": 2433024,
+    "oma-05": 10641408
+  },
+  "retained_total_bytes": 71766016,
+  "roster_pin": {
+    "expected": 1417,
+    "path": "upgrade/local/oma-02-05-goal/oma-05/attempt-6/nodes.json",
+    "sha256": "f6c389b6a337e354c07d250b0ce25825d7d86a8e20684727f3a7a5ab947929f3"
+  },
+  "schema": "quantbt.oma.foundation-goal-closeout.v1",
+  "scratch_absent": true,
+  "sibling_refs": {
+    "Q121": {
+      "head": "377d983edab31eb91224482aa291f88c70f9166e",
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "overlap": [
+        "upgrade/implement.md"
+      ]
+    },
+    "RI": {
+      "head": "9f40cf7caf550c6560105d6beedd2ef8401b7176",
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "overlap": [
+        ".gitattributes",
+        "upgrade/implement.md"
+      ]
+    }
+  },
+  "status": "COMPLETE_QUALIFIED_LOCAL_SYNTHETIC",
+  "verified_archive_files": 120
+}

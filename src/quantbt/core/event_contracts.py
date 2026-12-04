@@ -9,8 +9,15 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from enum import IntEnum
+from numbers import Integral
 import warnings
 from typing import Mapping, Optional
+from .event_chronology_contract import (
+    ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    CHRONOLOGY_BUNDLE_FINGERPRINT, chronology_clock_spec,
+)
+from .close_ingress import (CloseIngressOHLCV1,EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL,
+    close_ingress_clock_spec,CLOSE_INGRESS_BUNDLE_FINGERPRINT)
 
 from .generated_native_event_contracts import (
     COMMAND_OUTCOME_CODES,
@@ -178,9 +185,48 @@ def _contracts_by_id() -> dict[str, EventClockContract]:
 EVENT_CLOCK_CONTRACTS = _contracts_by_id()
 
 
+@dataclass(frozen=True, slots=True)
+class _ImmutablePolicy(Mapping):
+    entries: tuple[tuple[str, str], ...]
+
+    def __getitem__(self, key):
+        for name, value in self.entries:
+            if name == key:
+                return value
+        raise KeyError(key)
+
+    def __iter__(self):
+        return (key for key, _ in self.entries)
+
+    def __len__(self):
+        return len(self.entries)
+
+
+_chronology_spec = chronology_clock_spec()
+_chronology_spec["fill_policy"] = _ImmutablePolicy(tuple(sorted(_chronology_spec["fill_policy"].items())))
+_CHRONOLOGICAL_CLOCK = EventClockContract(**_chronology_spec, registry_fingerprint=CHRONOLOGY_BUNDLE_FINGERPRINT)
+_close_spec=close_ingress_clock_spec()
+_close_spec['fill_policy']=_ImmutablePolicy(tuple(sorted(_close_spec['fill_policy'].items())))
+_CLOSE_INGRESS_CLOCK=EventClockContract(**_close_spec,registry_fingerprint=CLOSE_INGRESS_BUNDLE_FINGERPRINT)
+
+
 def get_event_clock_contract(contract: str | int | EventClockContract) -> EventClockContract:
+    if isinstance(contract,CloseIngressOHLCV1):return _CLOSE_INGRESS_CLOCK
+    if isinstance(contract, ChronologicalOHLCV1):
+        return _CHRONOLOGICAL_CLOCK
     if isinstance(contract, EventClockContract):
+        if contract.contract_id==EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL:
+            if contract.to_metadata()!=_CLOSE_INGRESS_CLOCK.to_metadata():
+                raise ValueError('close ingress clock differs from its immutable versioned bundle')
+            return _CLOSE_INGRESS_CLOCK
+        if contract.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            if contract.to_metadata() != _CHRONOLOGICAL_CLOCK.to_metadata():
+                raise ValueError("chronological clock differs from its immutable versioned bundle")
+            return _CHRONOLOGICAL_CLOCK
         return contract
+    if contract == 4 or contract == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+        return _CHRONOLOGICAL_CLOCK
+    if contract==5 or contract==EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL:return _CLOSE_INGRESS_CLOCK
     if isinstance(contract, int):
         try:
             contract = CONTRACT_IDS_BY_CODE[int(contract)]
@@ -190,6 +236,11 @@ def get_event_clock_contract(contract: str | int | EventClockContract) -> EventC
     aliases = NATIVE_EVENT_CONTRACT_REGISTRY["aliases"]
     if key in aliases:
         message = NATIVE_EVENT_CONTRACT_REGISTRY["deprecations"].get(key)
+        if key == "event_lifecycle":
+            message = (
+                "Use event_lifecycle_v2_next_bar_close for close reproduction or "
+                "ChronologicalOHLCV1 with explicit clocks and path for V4."
+            )
         if message:
             warnings.warn(message, DeprecationWarning, stacklevel=2)
         key = aliases[key]
@@ -197,6 +248,36 @@ def get_event_clock_contract(contract: str | int | EventClockContract) -> EventC
         return EVENT_CLOCK_CONTRACTS[key]
     except KeyError as exc:
         raise KeyError(f"unknown native-event contract {contract!r}") from exc
+
+
+def reject_retired_event_contract(contract: object) -> None:
+    """Refuse fresh V3 execution while keeping its archived clock decodable."""
+    if isinstance(contract, EventClockContract):
+        identifier = contract.contract_id
+        if contract.contract_code == CONTRACT_CODES[EVENT_LIFECYCLE_V3_NEXT_OPEN]:
+            identifier = EVENT_LIFECYCLE_V3_NEXT_OPEN
+    else:
+        identifier = getattr(contract, "engine_id", contract)
+    retired = (
+        isinstance(identifier, str)
+        and identifier.strip().lower() in {
+            EVENT_LIFECYCLE_V3_NEXT_OPEN, "event_v3", "lifecycle_v3", "v3", "3",
+        }
+    ) or (
+        isinstance(identifier, Integral) and identifier == CONTRACT_CODES[EVENT_LIFECYCLE_V3_NEXT_OPEN]
+    )
+    if retired:
+        raise ValueError(
+            "EVENT_V3_RETIRED: event_lifecycle_v3_next_open is retired for execution. "
+            "Use QuantBTEndpoint.event_driven_chronological with "
+            "ChronologicalOHLCV1(opening_ns=..., path='OHLC' or 'OLHC'). "
+            "Supply verified UTC opening clocks and an explicit modeled path."
+        )
+
+
+def require_active_event_clock_contract(contract) -> EventClockContract:
+    reject_retired_event_contract(contract)
+    return get_event_clock_contract(contract)
 
 
 def lifecycle_transitions() -> tuple[LifecycleTransition, ...]:
@@ -270,6 +351,8 @@ def decide_bar_fill(
     if slippage < 0.0:
         raise ValueError("slippage must be >= 0")
     clock = get_event_clock_contract(contract)
+    if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+        raise NotImplementedError("chronological V4 requires the ordered point/path owner, not a whole-bar fill decision")
     if clock.contract_id == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
         return _decide_v2_legacy(order, bar, slippage)
     if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:

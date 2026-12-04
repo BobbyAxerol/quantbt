@@ -1,0 +1,15 @@
+{
+  "schema": "quantbt.q12109.tiny_oracles.v1",
+  "classification": "PUBLIC_SYNTHETIC_CONTRACT_FACTS_NOT_OBSERVED_MARKET",
+  "units": {"price_quantum": "1", "base_quantity_quantum": "1", "quote_quantum": "1"},
+  "cases": [
+    {"name": "fok_two_levels", "asks": [[100, 3], [101, 2]], "buy_lots": 5, "capital": 20000, "mark": 100, "fees": 0, "expected_fills": [[100, 3], [101, 2]], "expected_nav": 19998},
+    {"name": "fok_one_lot_short", "asks": [[100, 3], [101, 2]], "buy_lots": 6, "capital": 20000, "expected_fills": [], "expected_consumption": 0, "expected_reserve": 0, "expected_nav": 20000},
+    {"name": "actual_fee_minimum_each_level", "asks": [[100, 3], [101, 2]], "buy_lots": 5, "minimum_fee_each_fill": 1, "expected_total_fee": 2, "expected_nav": 19996},
+    {"name": "shared_passive_print", "external_ahead": 5, "own_fifo": [2, 3], "sell_print": 9, "expected_grants": [2, 2], "remaining_second_order": 1},
+    {"name": "unchanged_snapshot", "displayed": 10, "consumed": 6, "new_displayed": 10, "expected_consumed": 6, "expected_available": 4},
+    {"name": "quote_dust", "price": 100, "quote_budget": 250, "expected_lots": 2, "expected_terminal_quote_remainder": 50},
+    {"name": "bar_participation", "volume_lots": 11, "participation_ppm": 333333, "expected_shared_capacity": 3, "eligibility": "strictly before close; no future observation"}
+  ],
+  "executable_sources": ["tests/liquidity_q12109/test_public_depth.py", "tests/liquidity_q12109/test_public_overlay_property.py", "rust/crates/quantbt-engine/src/orders/liquidity_v1/tests"]
+}

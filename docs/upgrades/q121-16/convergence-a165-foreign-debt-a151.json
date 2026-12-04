@@ -1,0 +1,306 @@
+{
+  "actual_low_level_invocation_counters": "NOT_CAPTURED",
+  "artifacts": {
+    "canonical_sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+    "core_wheel_sha256_each_role": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "asserted_literals": {
+    "native_accrued_interest": 4,
+    "native_paid_interest": 4,
+    "native_principal_borrowed": 20,
+    "native_principal_repaid": 20,
+    "reported_net_count": {
+      "Alpha": 111,
+      "Beta": -99
+    },
+    "reported_net_total": 12,
+    "reporting_interest_at_accrual": 8,
+    "reporting_interest_at_payment": 4,
+    "scoped_opening_counts": {
+      "available": 890,
+      "debt": 72,
+      "equity": 818
+    },
+    "single_rounding_scope": {
+      "available": 436,
+      "debt": 24,
+      "equity": 412
+    },
+    "stale_quote_error_type": "OutcomeUnavailable",
+    "stale_quote_message": "FX fixing observation is stale at actual dispatch",
+    "terminal_receipts_ns": {
+      "Alpha": 36,
+      "Beta": 33
+    },
+    "terminal_suffix_fills": 0
+  },
+  "benchmark_calls": 0,
+  "budget": {
+    "limits": {
+      "free_bytes": 5368709120,
+      "free_inodes": 10000,
+      "pytest_role_seconds": 65,
+      "retained_bytes": 524288,
+      "rss_kib": 524288,
+      "scratch_bytes": 134217728,
+      "seconds": 150
+    },
+    "measured_owner_wall_seconds": 54.578,
+    "measured_worker_tree_seconds": 51.507,
+    "peak_allocated_scratch_bytes": 81211392,
+    "peak_rss_kib": 209808,
+    "retained_allocated_bytes": 114688,
+    "single_measured_worker": true
+  },
+  "build_count": 0,
+  "cleanup": {
+    "observed_free_bytes_recovered": 87355392,
+    "observed_free_inodes_recovered": 1828,
+    "outstanding_scratch_roots": 0,
+    "status": "PASS_CUSTODY"
+  },
+  "distinct_ids": 4,
+  "evidence": {
+    "admission": {
+      "bytes": 1491,
+      "path": ".maturin/convergence-acceptance/attempt-165/ADMISSION.md",
+      "sha256": "85d49b4de08da0688352d66aae899be487688c41c0f6d091582bc4a99938b6db"
+    },
+    "detached_a145": {
+      "bytes": 9960,
+      "path": "docs/upgrades/q121-16/convergence-a145-foreign-debt-detached-compatibility.json",
+      "sha256": "d9950d870563836d834eb3f280a3a76cba80f670f8a86222cbdab1e6ed175501"
+    },
+    "execution": {
+      "bytes": 2807,
+      "path": ".maturin/convergence-acceptance/attempt-165/execution.json",
+      "sha256": "e5ff98fd335cb2029af0c3154d82d4228441688b732793e444bd068700018f97"
+    },
+    "fixture": {
+      "bytes": 6300,
+      "path": "tests/q12116/test_physical_imported_foreign_debt_restore.py",
+      "sha256": "717ac11922b6d63e274eda5188b6b3e22ab4dbc063aa36a137f2954bd67173db"
+    },
+    "frozen_entry": {
+      "bytes": 7962,
+      "path": ".maturin/convergence-acceptance/attempt-165/entry.json",
+      "sha256": "a02436639d91f2663f9cefdae927bc03a79d03046af6a69ec255951879ea16a0"
+    },
+    "original_a144b": {
+      "bytes": 6189,
+      "path": "docs/upgrades/q121-16/convergence-a144b-foreign-debt-causal-fx.json",
+      "sha256": "80bb39813a78bd0ab60b58160b7b54b162f184718a21e39eeca3f2dbf9251b1a"
+    }
+  },
+  "hosted_ci": 0,
+  "new_data_reads": 0,
+  "optimization_calls": 0,
+  "release": false,
+  "roles": {
+    "direct": {
+      "cleanup": {
+        "bytes": 300,
+        "path": ".maturin/convergence-acceptance/attempt-165/direct-cleanup.json",
+        "sha256": "9e230c32a2d74863f880373e53bef6757771dde3a3361e2ab88b9f5601c2c18a"
+      },
+      "installed_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "4f7508bce2f9dfd7de2ea011aa36b263c411d562846078b6b537a85ff1a23e96"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "junit": {
+        "bytes": 963,
+        "path": ".maturin/convergence-acceptance/attempt-165/direct.xml",
+        "sha256": "0fd39c853cec5640dee0db931dcbc12260b2060b2cad55a02ce1254e823924c8"
+      },
+      "origins": {
+        "bytes": 499,
+        "path": ".maturin/convergence-acceptance/attempt-165/direct-origins.json",
+        "sha256": "f9706cb69ce522a8fea096180789c8451b2323edcd26bf79f8bcf67796266a61"
+      },
+      "prior_a144b_junit": {
+        "bytes": 964,
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/direct.xml",
+        "sha256": "bf63107b4571c44c38d654da1e9f0027ff19364a98193758e01224cbbc0cf428"
+      },
+      "processes": {
+        "direct": {
+          "process.json": {
+            "bytes": 865,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct.process.json",
+            "sha256": "78799076ddbebb8b839d4369c0f9aa896965ca40db9af34527c51b5cb9247e86"
+          },
+          "stderr": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 99,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct.stdout",
+            "sha256": "5fe118b691d389ca5a17c6568c3f4a41883ce213a78f2e872145b602d2b3761e"
+          },
+          "time": {
+            "bytes": 1166,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct.time",
+            "sha256": "5996de43f4f459ecc170a8c97cac4bb22aa1e44e77972fd224c50bd7aeaf3114"
+          }
+        },
+        "direct-install": {
+          "process.json": {
+            "bytes": 1175,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct-install.process.json",
+            "sha256": "b6247f5132f51efd53b6e149730fe46b647ae10bec4fd81fbd52b85f49aa8724"
+          },
+          "stderr": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct-install.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct-install.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "bytes": 1401,
+            "path": ".maturin/convergence-acceptance/attempt-165/direct-install.time",
+            "sha256": "efc0f0c8d9b9151fc3a299b4328c6e563fc7c91cce69aa05fd7baccf4317e0f9"
+          }
+        }
+      },
+      "successful_checks": 4
+    },
+    "rebuilt": {
+      "cleanup": {
+        "bytes": 300,
+        "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-cleanup.json",
+        "sha256": "c7ebfa845ac157d10ea30155d48b3e7923e6bd000270e1efc747cb015e118d74"
+      },
+      "installed_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "b42772bc8f61a92a01ad6616fe0c02a6a0adbb44be4ff4f0b04fa028546d9b4a"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "junit": {
+        "bytes": 963,
+        "path": ".maturin/convergence-acceptance/attempt-165/rebuilt.xml",
+        "sha256": "ee5e1ebbd54ca647207391f80e8d71dc5b12416fb0922e90976fda4c4f589719"
+      },
+      "origins": {
+        "bytes": 502,
+        "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-origins.json",
+        "sha256": "24af2bbe0da8954761476951495fd2c15bbd0f1266bb82021a5165a7fca542a5"
+      },
+      "prior_a144b_junit": {
+        "bytes": 964,
+        "path": ".maturin/convergence-acceptance/attempt-144b/run/rebuilt.xml",
+        "sha256": "4699500f06e1a0c2deb53c26f1ab26d01836f94bcb7b9d103813a81da648840b"
+      },
+      "processes": {
+        "rebuilt": {
+          "process.json": {
+            "bytes": 869,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt.process.json",
+            "sha256": "61695bc0108735f3ef34786a095266de7685316342cc0ca835c5a0930ebd1ae0"
+          },
+          "stderr": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 99,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt.stdout",
+            "sha256": "9f5b3280dee8fabe83e3e74c736aeea38b686268f62bfc04fcbc456c9d18ed5c"
+          },
+          "time": {
+            "bytes": 1169,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt.time",
+            "sha256": "fa2e32e5628015b6ead3f44d5085201e69d80eb24feccbf60d85c78c0a761eb7"
+          }
+        },
+        "rebuilt-install": {
+          "process.json": {
+            "bytes": 1184,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-install.process.json",
+            "sha256": "be4ccd53dc5047fd8c01fc30fffdabf125109363076dbc1f376ce23b17b76d66"
+          },
+          "stderr": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-install.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-install.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "time": {
+            "bytes": 1409,
+            "path": ".maturin/convergence-acceptance/attempt-165/rebuilt-install.time",
+            "sha256": "c574869a43f0122dd1a7ea1e8f6760cbb1673a90d7fe68597ad0e411de4690ff"
+          }
+        }
+      },
+      "successful_checks": 4
+    }
+  },
+  "schema": "quantbt.convergence.a165-q121-foreign-debt-causal-fx.v1",
+  "scope": {
+    "complete_p2": false,
+    "evidence_axis": "CONTRACT_CONFORMANCE",
+    "limitation": "In-process restore compatibility. A145 detached restores remain separately pinned to A090. No custodian FX or account rights established.",
+    "phase": "Q121 16.7 P2 and 16.8 W01/W02",
+    "profile": "Existing priced synthetic V6 foreign currency debt under isolated and pooled cross gross margin",
+    "route": "Recorded-report imported NativeFinancialStreamSessionV2 with owned action history and fixed-point FX basis",
+    "whole_acc09": false,
+    "whole_acc12": false
+  },
+  "selectors": [
+    "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_foreign_principal_and_interest_keep_original_fixings_across_restore[isolated]",
+    "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_foreign_principal_and_interest_keep_original_fixings_across_restore[cross]",
+    "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_stale_foreign_quote_does_not_reprice_accrued_interest_from_the_future",
+    "tests/q12116/test_physical_imported_foreign_debt_restore.py::test_scope_rounds_each_owners_net_foreign_cash_without_rounding_the_debt_twice"
+  ],
+  "source": {
+    "checkout": "dcf490cc17bbef53452ce6e3ebb03f1510bd46cc",
+    "checkout_tree": "584044c45895b6f3d9674f3d48db7333b9da0cb7",
+    "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "status": "PASS_SCOPED_A151_ADOPTED_RECORDED_V6_AUDIT",
+  "successful_checks_across_roles": 8
+}

@@ -1,0 +1,313 @@
+{
+  "binding": {
+    "artifact": {
+      "files": {
+        "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+        "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "280a2733c3284cef5d07f1b58142f8fd45e76f35868d3b33ac04546d39a7fe18"
+      },
+      "schema": "quantbt.q12110.native_candidate.v1",
+      "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+      "site_packages_modified": false,
+      "wheel": ".maturin/q121-10/attempt-001/native-wheel-v3/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+      "wheel_sha256": "2cb1d34641d554ba0f74ba16015e2ff3fcaa770f26a4edbe9779889fe855effa"
+    },
+    "gates": {
+      "architecture": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/architecture-002/receipt.json",
+          "sha256": "e7a6faed4d6559f1b9a803df09c8c8a033abf724df120eb4766b1a368dd636e2"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 19206144,
+          "command": [
+            "/root/bobby/pool_alpha/.venv/bin/python",
+            "-c",
+            "import ast,runpy\nfrom pathlib import Path\nfor p in Path(\"tools/q121_runtime\").glob(\"*.py\"):\n ast.parse(p.read_text(),filename=str(p))\nprint(\"qualification tools AST: PASS\",flush=True)\nrunpy.run_path(\"tools/check_module_architecture.py\",run_name=\"__main__\")"
+          ],
+          "exit_code": 0,
+          "log_sha256": "8d97b3799016af5845fe4f635fbf14b1deeb15820cee62b225b4a2b146b1a1c4",
+          "observed_scratch_peak_bytes": 699392000,
+          "observed_tree_peak_rss_bytes": 16740352,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "4d7cb40715d9fc7bd2585127c52c1a8f288cc259f3f980d1c7659dcf162079fe",
+          "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 0.5525568170123734
+        }
+      },
+      "cost": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json",
+          "sha256": "06aeee15cb603144ea79c576dd1cd344a5219de66e61b73420875516d1211ba1"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 209825792,
+          "command": [
+            "/root/bobby/pool_alpha/.venv/bin/python",
+            "-m",
+            "tools.q121_runtime.algorithm_measure",
+            "--name",
+            "policy-cost-v2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "77e15e73db29851f2831088331ca59ca28661c869b481e66e85e7c44662ffc57",
+          "observed_scratch_peak_bytes": 699392000,
+          "observed_tree_peak_rss_bytes": 209825792,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "4d7cb40715d9fc7bd2585127c52c1a8f288cc259f3f980d1c7659dcf162079fe",
+          "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 2.793403479969129
+        }
+      },
+      "native": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/native-wheel-003/receipt.json",
+          "sha256": "d7d7dab4d4e4380b0d4c72657b2f25a56b720f8cb79c0d2548f3fe3ee74d64c4"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 920559616,
+          "command": [
+            "/root/bobby/pool_alpha/.venv/bin/maturin",
+            "build",
+            "--manifest-path",
+            "rust/native_event/Cargo.toml",
+            "--release",
+            "--locked",
+            "--offline",
+            "--interpreter",
+            "/root/bobby/pool_alpha/.venv/bin/python",
+            "--out",
+            ".maturin/q121-10/attempt-001/native-wheel-v3"
+          ],
+          "exit_code": 0,
+          "log_sha256": "a55596f508050a0de79365bff26a8aa372120627ac6a40e3b757230391cbacb4",
+          "observed_scratch_peak_bytes": 704622592,
+          "observed_tree_peak_rss_bytes": 966664192,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "6627e97b7862a7f1046a6226fa9692500d4f756b1109290f520c1fed01cfea24",
+          "source_scope": "RUST_ONLY",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 183.82154146302491
+        }
+      },
+      "observed": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/observed-policies-002/receipt.json",
+          "sha256": "7e9af362bed5d2f335762c6ace60a2142cda4f31b597c2eef1c0d8ef36d5311e"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 213995520,
+          "command": [
+            "/root/bobby/pool_alpha/.venv/bin/python",
+            "-m",
+            "tools.q121_runtime.algorithm_observed",
+            "--name",
+            "observed-policy-proof-v2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "b300df147d47b0466357dceb541c596da8d2a744b36ba26fa2e3ba17c5f83860",
+          "observed_scratch_peak_bytes": 699392000,
+          "observed_tree_peak_rss_bytes": 208019456,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "4d7cb40715d9fc7bd2585127c52c1a8f288cc259f3f980d1c7659dcf162079fe",
+          "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 2.598125492047984
+        }
+      },
+      "public": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json",
+          "sha256": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 324501504,
+          "command": [
+            "env",
+            "Q12108_LEGACY_BACKENDS=python,rust",
+            "/root/bobby/pool_alpha/.venv/bin/python",
+            "-m",
+            "tools.q121_runtime.pytest_runner",
+            "-q",
+            "tests/algorithms_q12110",
+            "tests/liquidity_q12109",
+            "tests/orders_q12108",
+            "tests/accounting_q12104",
+            "tests/carry_q12105",
+            "tests/products_q12106",
+            "tests/risk_q12107",
+            "tests/test_phase62_reactive_numeric_coruntime.py",
+            "tests/test_phase63_sparse_block_reactive.py",
+            "tests/native_event/test_rust_r1_single_symbol.py",
+            "tests/test_phase69_rust_intrabar_authority.py",
+            "tests/contracts/test_q121_runtime_owner.py",
+            "tests/contracts/test_q121_order_cost_reporting.py",
+            "--junitxml=.maturin/q121-10/attempt-001/final-public-regression-002/junit.xml"
+          ],
+          "exit_code": 0,
+          "log_sha256": "33c5190b5c22fdcb8ed7780d865b125e1b234f3f5b8089bf13c1f5ca8042c597",
+          "observed_scratch_peak_bytes": 699392000,
+          "observed_tree_peak_rss_bytes": 345661440,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "4d7cb40715d9fc7bd2585127c52c1a8f288cc259f3f980d1c7659dcf162079fe",
+          "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 20.603927641990595
+        }
+      },
+      "rust": {
+        "receipt": {
+          "path": ".maturin/q121-10/attempt-001/rust-oracles-007/receipt.json",
+          "sha256": "35430bdb88f54306fb6ab4f8be061ceb01f74841263d6075c608f0ebcf392ad2"
+        },
+        "result": {
+          "child_high_water_rss_bytes": 37945344,
+          "command": [
+            "cargo",
+            "test",
+            "--manifest-path",
+            "rust/Cargo.toml",
+            "--locked",
+            "--offline",
+            "-p",
+            "quantbt-engine",
+            "--lib",
+            "--test",
+            "q121_algorithm_execution",
+            "--test",
+            "q121_order_identity",
+            "--test",
+            "q121_order_rules",
+            "--test",
+            "q121_order_execution",
+            "--test",
+            "q121_order_projection",
+            "--test",
+            "q121_order_recorded"
+          ],
+          "exit_code": 0,
+          "log_sha256": "cf12c5beb8b8085a9b250a3ceb2637141ae13cc8e92857ebb009b7f97792a7f0",
+          "observed_scratch_peak_bytes": 690515968,
+          "observed_tree_peak_rss_bytes": 67760128,
+          "publication": "NOT_AUTHORIZED",
+          "rust_test_threads": "1",
+          "schema": "quantbt.q12110.command.v1",
+          "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+          "source_pins_sha256": "6627e97b7862a7f1046a6226fa9692500d4f756b1109290f520c1fed01cfea24",
+          "source_scope": "RUST_ONLY",
+          "source_unchanged": true,
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 3.474560312984977
+        }
+      }
+    },
+    "scope": "LOCAL_SOURCE_PLUS_UNPACKED_CPYTHON312_CANDIDATE_NOT_INSTALLED_RELEASE",
+    "tests": {
+      "distinct_test_count_not_inherited_requirement_count": true,
+      "public": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1637
+      },
+      "rust_ignored": 0,
+      "rust_passed": 356
+    }
+  },
+  "policies": [
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "bbo",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "chase",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "iceberg",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "twap",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "bracket",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "implicit_market_escalation": false,
+      "loci": [
+        "client_received",
+        "native_modeled_local"
+      ],
+      "policy": "trailing",
+      "status": "EXECUTABLE_GENERIC_MODELED",
+      "venue_native_mapping": "NOT_CLAIMED"
+    }
+  ],
+  "schema": "quantbt.q12110.policy_catalog.v1"
+}

@@ -1,0 +1,32 @@
+{
+  "actual_renderers": [
+    {
+      "line": 51,
+      "path": "src/quantbt/viz/plots.py",
+      "sha256": "68ce68eea6e2bfb51cd4c2ee035f04b08c03fb00036491dfd456f5c845911f81",
+      "symbol": "def quick_plot("
+    },
+    {
+      "line": 8,
+      "path": "src/quantbt/metrics/reporting/plot.py",
+      "sha256": "4eb9ae842a9e613e79aef92dcec12475d09e7bf94b402fe3fcb372526cc2ed5c",
+      "symbol": "def plot_reporting_account("
+    }
+  ],
+  "all_other_workload_fields_unchanged": true,
+  "corrected_binding_id": "reporting_renderer",
+  "measurement_claim": false,
+  "previous_binding_id": "diagnostics",
+  "public_entry": {
+    "line": 2582,
+    "path": "src/quantbt/endpoint.py",
+    "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+    "symbol": "def quick_plot("
+  },
+  "schema": "quantbt.q121.benchmark_binding_amendment.v1",
+  "status": "FROZEN_PLAN_BINDING_CORRECTED_NO_MEASUREMENT",
+  "supersedes_plan_sha256": "3c2f4e3ea28c953a33917e34007de8c7c33f055f8a0696a38e8423ab7a7fd205",
+  "why": "Read-only visual review found diagnostics is not the renderer. Keep original plan receipt and use this explicit mapping for future execution.",
+  "workload_id": "plot_report",
+  "workload_status": "NOT_MEASURED"
+}

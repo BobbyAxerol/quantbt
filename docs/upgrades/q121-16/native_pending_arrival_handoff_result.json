@@ -1,0 +1,496 @@
+{
+  "architecture": "PASS",
+  "base_commit": "fb8e8ba1f18f919281372f1dccddf766a82881fa",
+  "baseline": {
+    "core": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+    "elf": "f8588ae8af4eeb2088004a81c6b33a3250c9d1c34c7c07d0a4571cc48ab80e3d",
+    "rows": {
+      "False/10": {
+        "cash": [
+          126,
+          0,
+          0,
+          0
+        ],
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ],
+          [
+            103,
+            0,
+            11,
+            -1,
+            "50"
+          ]
+        ],
+        "order": 103,
+        "receipts": [
+          7,
+          8,
+          9,
+          10,
+          14
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint",
+        "submitted": [
+          0,
+          0,
+          "Submitted",
+          "Submit"
+        ]
+      },
+      "False/3": {
+        "cash": [
+          217,
+          0,
+          0,
+          0
+        ],
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ]
+        ],
+        "order": 101,
+        "receipts": [
+          7,
+          8
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint",
+        "submitted": [
+          0,
+          0,
+          "Submitted",
+          "Submit"
+        ]
+      },
+      "True/10": {
+        "cash": [
+          126,
+          0,
+          0,
+          0
+        ],
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ],
+          [
+            103,
+            0,
+            11,
+            -1,
+            "50"
+          ]
+        ],
+        "order": 103,
+        "receipts": [
+          7,
+          8,
+          9,
+          10,
+          14
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint",
+        "submitted": [
+          0,
+          0,
+          "Submitted",
+          "Submit"
+        ]
+      },
+      "True/3": {
+        "cash": [
+          217,
+          0,
+          0,
+          0
+        ],
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            4,
+            "100"
+          ],
+          [
+            102,
+            1,
+            7,
+            -1,
+            "100"
+          ]
+        ],
+        "order": 101,
+        "receipts": [
+          7,
+          8
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint",
+        "submitted": [
+          0,
+          0,
+          "Submitted",
+          "Submit"
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "8d33f692b3bf14b5ed7a99df791665fa099584eefd57c81e580e215ce2c61b28",
+    "direct_wheel": 663,
+    "focused": 27,
+    "new": 8
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+    "host_processes": 183,
+    "native_wheel_sha256": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf",
+    "observed_reclaimed_bytes": 303603712,
+    "preserved_hashes": 635,
+    "scratch": "/tmp/quantbt-modeled-action-native-w3t0fml5",
+    "scratch_bytes": 303194112,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "acf41dc2e23669f67b3941124861c60e4512268cacd1977f1367b89b2caa2243",
+      "cases": {
+        "native": {
+          "cut": 3,
+          "packet": "f783c81cc48576cb8022016a729aa51cbdef1dcfdbb26017266a0ba93bfa76b6"
+        },
+        "recorded_reports": {
+          "cut": 4,
+          "packet": "058cc8d10b9d049c5af2beddb08c36fae518c29c9736aa0b0212467a75dc9ef0"
+        }
+      },
+      "core_sha256": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+      "native_elf_sha256": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+      "pid": 9
+    },
+    "restore": {
+      "archive": "acf41dc2e23669f67b3941124861c60e4512268cacd1977f1367b89b2caa2243",
+      "cases": {
+        "native": {
+          "cash": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                217,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                10,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                46,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ]
+          ],
+          "metrics": null,
+          "received": [
+            7,
+            8
+          ]
+        },
+        "recorded_reports": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                108,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "fills": [
+            [
+              10,
+              0,
+              8,
+              -1,
+              "110"
+            ],
+            [
+              20,
+              1,
+              12,
+              -1,
+              "95"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 0.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": 0.0,
+            "avg_profit": 8.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 0.0,
+            "largest_loss": -8.0,
+            "largest_win": 8.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 2.604166666666667e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 0.0,
+            "net_pnl": 0.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.0,
+            "profit_factor": 1.0,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "received": [
+            7,
+            8,
+            13,
+            14,
+            31
+          ]
+        }
+      },
+      "core_sha256": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+      "native_elf_sha256": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+      "pid": 13
+    }
+  },
+  "cold_restore_count": 2,
+  "compatibility": {
+    "cases": {
+      "isolated-accepted": {
+        "booked": [
+          [
+            103,
+            0,
+            13,
+            -1,
+            "49"
+          ]
+        ],
+        "cash": [
+          125,
+          0,
+          0,
+          0
+        ],
+        "restored": 2,
+        "suffix_fills": 0
+      },
+      "pooled-rejected": {
+        "booked": [],
+        "cash": [
+          177,
+          0,
+          0,
+          0
+        ],
+        "restored": 2,
+        "suffix_fills": 0
+      }
+    },
+    "core": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+    "current_elf": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+    "original": "6f1aca8b4691f6abb98e3675fbbe28f9209e5ee7988b8be14b66f251f2d821b3",
+    "original_elf": "f8588ae8af4eeb2088004a81c6b33a3250c9d1c34c7c07d0a4571cc48ab80e3d",
+    "scratch_absent": true
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "a08f657f00cbe4d5461e1fbb8396bcd79d79c03c51dbdf91710733f29751b767",
+      "sdist-wheel": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72",
+      "wheel": "ad243569bbc136b490756d5ed25ecef8cc94f32b665d25522399ff0d32cc6b72"
+    },
+    "build_manifest_sha256": "9d257da0bfbae3b8b735413a98d7926722a028b4f6114a8899cd91b87810eccd",
+    "reused": true
+  },
+  "expiry": {
+    "cases": {
+      "False": {
+        "accepted_receipt": 7,
+        "expired_receipt": 9,
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            1,
+            "100"
+          ]
+        ]
+      },
+      "True": {
+        "accepted_receipt": 7,
+        "expired_receipt": 9,
+        "fills": [
+          [
+            101,
+            0,
+            5,
+            1,
+            "100"
+          ]
+        ]
+      }
+    },
+    "native_elf": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+    "scratch_absent": true
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "c7b58ae6bf3a274213c61fad0ca62d8e72d1399c542687c6e83b780a6a796711",
+    "smoke_seconds": 6.507199946790934
+  },
+  "native": {
+    "build_receipt_sha256": "7bab0dfd1cfb26ecf730a624aff581964ac5af9bebdec2549ade704b2094ad9e",
+    "elf_sha256": "fab40c522e1bf814062d7efb9e8bb1c6aac77be0fb951e4c82b9f5e977c7f6ef",
+    "wheel_sha256": "d28f3f0be7530c3cfae5addc2b0c723d3d9432e283db46c9f751f22cfc8904cf"
+  },
+  "retained_beyond_cut_refusal_sha256": "06097eee7634023fce6f98373c7a04b163e3bd68d90a65ca0b297eb37f67e145",
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "48c9e1230035e3d8935f63e222d1ad936eab0287ecf3c7db62e7de17124c57c7",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-modeled-action-native-w3t0fml5",
+    "/tmp/quantbt-wheel-join-hfmc5l3m",
+    "/tmp/quantbt-pending-arrival-baseline-22yd4pr6",
+    "/tmp/quantbt-pending-arrival-baseline-ms836870",
+    "/tmp/quantbt-pending-arrival-tests-n7rg9s_3",
+    "/tmp/quantbt-pending-arrival-cold-7bzyz6kp",
+    "/tmp/quantbt-pending-arrival-tests-dv26acwz",
+    "/tmp/quantbt-pending-arrival-compat-t6nluzx9",
+    "/tmp/quantbt-pending-arrival-compat-634mv9zu",
+    "/tmp/quantbt-cumulative-handoff-1yt611zl",
+    "/tmp/quantbt-modeled-action-rust-svn1evu3"
+  ],
+  "status": "SCOPED_NATIVE_PENDING_ARRIVAL_HANDOFF_PASS",
+  "whole_requested_program_complete": false
+}

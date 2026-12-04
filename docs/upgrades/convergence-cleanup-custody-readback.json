@@ -1,0 +1,192 @@
+{
+  "schema": "quantbt.convergence.cross-owner-cleanup-custody.v1",
+  "status": "PASS_SCOPED_RECEIPT_READBACK_NO_DELETION",
+  "checkout": "66096504b5f936843bb34150bcdf9559feb2bf9a",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "historical_receipts": {
+    "q121_148": {
+      "path": ".maturin/q121-16-8/attempt-002/native-paid-expiry-148/candidate-cleanup.json",
+      "sha256": "8af678760ab78c534e307444eb88611b0658b2632e90e9f0de84c4f3ae9c4b74",
+      "bytes": 390
+    },
+    "q121_retirement_guard": {
+      "path": ".maturin/q121-16-8/attempt-002/convergence-retirement-guard/candidate-cleanup.json",
+      "sha256": "05b7bf8a8a297c2feb808e759db23cc601cd40ea06d082d4ae68010e09678250",
+      "bytes": 437
+    },
+    "ri_145": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-145-expiry/attempt-001/cleanup-receipt.json",
+      "sha256": "bb872477bb7e0d42833e9fd49444625557a8a82dd9124321f95e3562df5ca474",
+      "bytes": 22628
+    },
+    "oma_122": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-63/cleanup.json",
+      "sha256": "fe0ce82744a347502f25ea9438e9bc3a1d5776a22b739e8f15814e60dad56bbe",
+      "bytes": 38940
+    },
+    "convergence_a090": {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/cleanup-receipt.json",
+      "sha256": "173e4dc1f26f82cb5c1f4b9d3c05c5d254306e2c25174ad46628f656576050bf",
+      "bytes": 315130
+    }
+  },
+  "current_receipts": {
+    "A118": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-118/run/cleanup-receipt.json",
+        "sha256": "532fd634979c3afc125a8bafc76f8d447efd52c9383ac1263f648d457bbdee7c",
+        "bytes": 435
+      },
+      "execution_status": "PASS_SCOPED_A118_LEG05_LEG09_BOTH_ROLES",
+      "free_bytes_delta": 12288,
+      "free_inodes_delta": 3
+    },
+    "A119": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-119/cleanup.json",
+        "sha256": "ed5bfed87d3b80730ba4ffd68cd32ebf3b1700a903dbb55f9f4530fd37ce711a",
+        "bytes": 441
+      },
+      "execution_status": "PASS_SCOPED_A119_BOTH_A090_ROLES",
+      "free_bytes_delta": 2863104,
+      "free_inodes_delta": 180
+    },
+    "A120": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-120/run/cleanup-receipt.json",
+        "sha256": "0a9db5bbafc582f001c7e68b4e0a7802a9d8f51e5ef7f107664d7c7b01286fed",
+        "bytes": 459
+      },
+      "execution_status": "PASS_SCOPED_A090_HDA03_HDA05_HDA06_LEG06_18_CASES_BOTH_ROLES",
+      "free_bytes_delta": 28672,
+      "free_inodes_delta": 3
+    },
+    "A121": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-121/evidence/cleanup-receipt.json",
+        "sha256": "dd1afd6025095e9ee45f95cec84f4672881d97ca3410871263023e5843bcbb21",
+        "bytes": 408
+      },
+      "execution_status": "FAIL_RETAINED",
+      "free_bytes_delta": 16384,
+      "free_inodes_delta": 4
+    },
+    "A121B": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-121b/evidence/cleanup-receipt.json",
+        "sha256": "2d51a6b4dd97eea02e69036aeb4918407741cb703b9dc925cb388a60a326d902",
+        "bytes": 443
+      },
+      "execution_status": "PASS_SCOPED_A090_ATM10_C02_C04_C07_BOTH_ROLES",
+      "free_bytes_delta": 16384,
+      "free_inodes_delta": 4
+    },
+    "A122": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-122/cleanup.json",
+        "sha256": "4670da3b48ced9f01e890bb536195bec1d5a448cf845ffc2ccb1c826c0291c5d",
+        "bytes": 419
+      },
+      "execution_status": "FAIL_RETAINED",
+      "free_bytes_delta": 491520,
+      "free_inodes_delta": 115
+    },
+    "A122B": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-122b/cleanup.json",
+        "sha256": "791d261e21232517e58fc6dd4c94bf2a0f74f1633615b29164401f7f08fb2424",
+        "bytes": 463
+      },
+      "execution_status": "PASS_SCOPED_API04_AND_CAU11_GUARD_A122B_BOTH_A090_ROLES",
+      "free_bytes_delta": 946176,
+      "free_inodes_delta": 225
+    },
+    "A123": {
+      "receipt": {
+        "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-123/cleanup.json",
+        "sha256": "f680c8b5dc386518f3154099114c84aa9e89f6d4d51788d84573a80ea781e650",
+        "bytes": 462
+      },
+      "execution_status": "PASS_SCOPED_R12109_RISK_AND_R12105_RESET_BOTH_A090_ROLES",
+      "free_bytes_delta": 106496,
+      "free_inodes_delta": 21
+    }
+  },
+  "protected_oma_detached_worktrees": [
+    {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate",
+      "commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+      "tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0"
+    },
+    {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate",
+      "commit": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+      "tree": "8ddb4f7d33a42276ad1a77e153ad380fba9f4ac4"
+    },
+    {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-52/scratch/candidate",
+      "commit": "d1d58647669e9f0355010cf0a87fb837ab3f0c88",
+      "tree": "5df276565e1bf8e251d1d2585a42619948e54b1a"
+    },
+    {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-53/scratch/candidate",
+      "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+      "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+    }
+  ],
+  "preserved_convergence_scratch_named_roots": [
+    {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-043/scratch",
+      "top_level_entries": [
+        "target"
+      ],
+      "disposition": "PRESERVE_PENDING_LANE_OWNER_CUSTODY"
+    },
+    {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-060/scratch",
+      "top_level_entries": [
+        "numba-direct",
+        "numba-rebuilt",
+        "pytest-direct-affected",
+        "pytest-direct-affected-replay-inherited",
+        "pytest-rebuilt-affected",
+        "site-direct",
+        "site-rebuilt",
+        "tmp"
+      ],
+      "disposition": "PRESERVE_PENDING_LANE_OWNER_CUSTODY"
+    },
+    {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-070/scratch",
+      "top_level_entries": [
+        "site-direct",
+        "site-rebuilt"
+      ],
+      "disposition": "PRESERVE_PENDING_LANE_OWNER_CUSTODY"
+    },
+    {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-084/scratch",
+      "top_level_entries": [
+        "NOTES.md",
+        "stream_checkpoint_a069_draft.rs"
+      ],
+      "disposition": "PRESERVE_PENDING_LANE_OWNER_CUSTODY"
+    },
+    {
+      "path": "upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch",
+      "top_level_entries": [
+        "site-direct",
+        "site-rebuilt"
+      ],
+      "disposition": "PRESERVE_PENDING_LANE_OWNER_CUSTODY"
+    }
+  ],
+  "actual_retained_lane_bytes_excluding_registered_scratch": 542302208,
+  "local_increment_from_prior_512_mib_bytes": 5431296,
+  "available_bytes_at_read": 8222167040,
+  "available_inodes_at_read": 5497366,
+  "new_deletions": 0,
+  "new_test_commands": 0,
+  "scope": "Source and custody readback only. Historical free-space samples represent distinct lane observations. Physical reclamation on this readback is zero. Current failed execution statuses are preserved with their custody receipts.",
+  "remaining": "Preserve approved offline environment, runtime test sites, evidence staging, archives and detached source. Any later removal requires each lane's owned reproducible inactive scratch inventory and a new receipt."
+}

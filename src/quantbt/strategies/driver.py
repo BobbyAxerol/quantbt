@@ -165,15 +165,25 @@ class PreparedStrategyAdapter:
         fn = self._callback(callback)
         if fn is None:
             return ()
-        self.callback_count += 1
+        from ..optimization.work_capture import current_capture, work_span
+
         if self.requirements.context_mode == "numeric":
             session.generation += 1
             view = StrategyContextView(session, bar, self.requirements, session.generation)
             self.writer.reset()
             try:
-                started = perf_counter_ns()
-                result = fn(view, self.writer)
-                self.callback_ns += perf_counter_ns() - started
+                if current_capture() is None:
+                    started = perf_counter_ns()
+                    self.callback_count += 1
+                    result = fn(view, self.writer)
+                    self.callback_ns += perf_counter_ns() - started
+                else:
+                    with work_span("user_callback", "PreparedStrategyAdapter.call",
+                                   labels=(("callback", callback), ("context_mode", "numeric"))):
+                        started = perf_counter_ns()
+                        self.callback_count += 1
+                        result = fn(view, self.writer)
+                        self.callback_ns += perf_counter_ns() - started
                 if result is not None:
                     raise TypeError("numeric strategy callbacks must write to CommandWriter and return None")
                 batch = self.writer.finish()
@@ -198,9 +208,18 @@ class PreparedStrategyAdapter:
                 view.invalidate()
         callback_context = context if context is not None else session.context(bar)
         try:
-            started = perf_counter_ns()
-            result = fn(callback_context)
-            self.callback_ns += perf_counter_ns() - started
+            if current_capture() is None:
+                started = perf_counter_ns()
+                self.callback_count += 1
+                result = fn(callback_context)
+                self.callback_ns += perf_counter_ns() - started
+            else:
+                with work_span("user_callback", "PreparedStrategyAdapter.call",
+                               labels=(("callback", callback), ("context_mode", "compatibility"))):
+                    started = perf_counter_ns()
+                    self.callback_count += 1
+                    result = fn(callback_context)
+                    self.callback_ns += perf_counter_ns() - started
         except Exception as exc:
             if hasattr(session, "poisoned"):
                 session.poisoned = True
@@ -215,7 +234,8 @@ class PreparedStrategyAdapter:
             return ()
         commands = tuple(result)
         self.legacy_command_objects += len(commands)
-        return commands
+        from ..core.owned_protection import expand_owned_brackets
+        return expand_owned_brackets(commands)
 
     @property
     def diagnostics(self) -> dict[str, object]:

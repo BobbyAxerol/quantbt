@@ -26,6 +26,7 @@ from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
 from ..preparation.native_execution import NativeExecutionPreparationCache
 from ._native_event_rust import RustFullAuditResult
+from ._native_market_work import execute_market_request
 
 
 _OUTPUT_PROFILES = {
@@ -230,12 +231,7 @@ def run_portfolio_target_market(
         external_id_start=int(external_id_start),
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_shared_portfolio_target_market(
@@ -349,12 +345,7 @@ def run_shared_portfolio_target_market(
         equity_fraction=equity_fraction_values,
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_atomic_package_market(
@@ -443,12 +434,7 @@ def run_atomic_package_market(
         max_staleness_ns=int(max_staleness_ns),
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_bounded_package_market(
@@ -548,12 +534,7 @@ def run_bounded_package_market(
         venue_sequence=venue_sequence,
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_bounded_package_market_scenarios(
@@ -650,12 +631,7 @@ def run_bounded_package_market_scenarios(
         quantity_ratios=quantity_ratios,
         fill_fractions=fill_fractions,
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution, scenarios=True)
 
 
 def _v2_market_registry_inputs(
@@ -694,6 +670,7 @@ def run_portfolio_target_market_v2(
     cache: NativeExecutionPreparationCache | None = None,
 ) -> RustNativeMarketExecution:
     """Run target units using one canonical V2 market/instrument source."""
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_portfolio_target_market(
         timestamps_ns=view.timestamps_ns,
@@ -742,6 +719,7 @@ def run_shared_portfolio_target_market_v2(
 ) -> RustNativeMarketExecution:
     """Run a planned shared-account portfolio from canonical V2 inputs."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_shared_portfolio_target_market(
         timestamps_ns=view.timestamps_ns,
@@ -795,6 +773,7 @@ def run_atomic_package_market_v2(
     cache: NativeExecutionPreparationCache | None = None,
 ) -> RustNativeMarketExecution:
     """Run an atomic market package from the same V2 source-of-truth pair."""
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     symbol_ids_array = np.ascontiguousarray(np.asarray(symbol_ids, dtype=np.uint32))
     return run_atomic_package_market(
@@ -842,6 +821,7 @@ def run_bounded_package_market_v2(
 ) -> RustNativeMarketExecution:
     """Run a bounded package from the canonical V2 market/instrument pair."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_bounded_package_market(
         timestamps_ns=view.timestamps_ns,
@@ -876,6 +856,7 @@ def run_bounded_package_market_scenarios_v2(
 ) -> RustNativeMarketExecution:
     """Run scalar package scenarios from the canonical V2 source pair."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_bounded_package_market_scenarios(
         timestamps_ns=view.timestamps_ns,

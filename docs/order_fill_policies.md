@@ -2,6 +2,18 @@
 
 QuantBT separates signal sizing from order execution.
 
+## Candidate Native Package Coordination
+
+The Q121-11 opt-in source candidate uses
+`FinancialReplayRequest.order_bundle.package_bundle` on the existing native
+financial `event_driven` route. It coordinates trade/carry nodes and actual
+available resources in one account authority; it does not change legacy fill
+defaults. See the [package contract](upgrades/q121-11/package_graph_spec.md) and
+[atomic/RFQ boundaries](upgrades/q121-11/atomic_transaction_boundaries.md).
+Modeled firm quotes are not observed venue RFQ/native-spread certification.
+This is not an announcement that the published native wheel supports the new
+schema; capability checking rejects older wheels rather than silently falling back.
+
 ## Legacy Single-Symbol Engine
 
 `BacktestEngine` converts `Position` into target units according to
@@ -74,3 +86,24 @@ Example level semantics:
 
 Safety orders are detected from `High`/`Low` and filled at their grid trigger
 price. Multiple levels can fill in the same bar.
+
+## Typed Financial Parent Policies (Q121-10 Candidate)
+
+This is a separate opt-in event/currency contract, not a change to the legacy
+bar rules above. `OrderExecutionBundle.algorithm_bundle` accepts versioned BBO,
+chase, bracket/OCO, trailing, visible slicing and TWAP tasks on the existing
+`event_driven(accounting_backend="native_currency_v1")` financial-order route.
+It requires the candidate native algorithm-schema capability; older wheels
+reject explicitly. This source capability is not yet a published release claim.
+
+Partial fills, working/pending quantities and fees come from the same financial
+owner as ordinary typed orders. Client received facts differ from generic
+modeled native-local facts. Stop triggers use explicit ordered Last/Mark/Index
+observations, not inferred candle extrema. Deadline/max attempts do not silently
+market a remainder. Visible slicing is not a hidden-reserve queue; generic
+native locus is not a verified venue-native API.
+
+See [runnable examples and limits](upgrades/q121-10/policy_examples.md),
+[protection/OCO profiles](upgrades/q121-10/oco_bracket_profiles.md) and
+[canonical result fields](upgrades/q121-10/view-data-spec.md). Installed artifact,
+renderer and release certification remain separate downstream gates.

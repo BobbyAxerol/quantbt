@@ -1,0 +1,55 @@
+{
+  "schema": "quantbt.q121164.admission_readback.v1",
+  "status": "PASS_READ_ONLY_INTAKE_NOT_FINANCIAL_PHASE_EXIT",
+  "checks": {
+    "authoritative_guide_and_companion_read": true,
+    "guide_and_companion_hash_bound": true,
+    "original_310_row_projection_hash_bound": true,
+    "all_74_primary_cards_mapped_once": true,
+    "duplicate_or_missing_cards": 0,
+    "live_source_family_identifiers_checked_without_import": 11,
+    "public_facade_definitions_checked_without_import": ["arbitrage", "options", "portfolio", "event_driven"],
+    "retained_archive_checksum_pairs_checked": 156,
+    "closing_only_archive_and_checksum_checked": 1,
+    "raw_archive_missing_or_hash_mismatched": 0,
+    "legacy_market_csvs_checked": 2,
+    "hourly_rows_per_legacy_csv": 37968,
+    "non_hourly_transitions_or_invalid_ohlc_rows": 0,
+    "active_q121163_source_members_checked": 1648,
+    "active_q121163_source_members_changed": 0,
+    "scoped_markdown_links_and_anchors": "PASS",
+    "git_diff_whitespace": "PASS"
+  },
+  "work": {
+    "core_imports": 0,
+    "new_financial_runs": 0,
+    "new_optimizer_attempts": 0,
+    "new_model_fits": 0,
+    "new_test_cases_executed": 0,
+    "new_http_requests": 0,
+    "new_downloaded_bytes": 0,
+    "native_builds_or_installed_consumers": 0
+  },
+  "cleanup": {
+    "status": "NO_REPRODUCIBLE_SCRATCH_CREATED_NO_DELETION",
+    "deleted_paths": [],
+    "active_q121163_staging_preserved": true,
+    "existing_sources_market_data_artifacts_and_receipts_preserved": true,
+    "phase_terminal_cleanup": "NOT_YET_APPLICABLE_PHASE_EXECUTION_NOT_STARTED"
+  },
+  "owner_decisions": {
+    "q121164_phase": "APPROVED",
+    "hybrid_profile": "APPROVED_WITH_MANDATORY_PRODUCT_PRICE_FIXING_CLOCK_REQUIREMENTS",
+    "public_discovery": "APPROVED_AFTER_Q121163_CLOSEOUT_MAX32_REQUESTS_16MIB_NO_BULK_NO_CREDENTIALS",
+    "new_recipe_data_pilot_execution": "FUTURE_CONCRETE_ADMISSION_REQUIRED"
+  },
+  "limitations": [
+    "Raw custody and OHLC sanity are not campaign or historical-profile qualification.",
+    "No phase-specific financial/accounting/mutation or performance test has run.",
+    "Reviewed local absence is not global unavailability.",
+    "Cross-phase APF consumer clauses remain required; original cards and receipts are unchanged."
+  ],
+  "q121164_phase_exit": "OPEN",
+  "later_phase_execution": "NOT_STARTED",
+  "publication": "NOT_AUTHORIZED"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12104.certification_scope.v1",
+  "capability_promoted": false,
+  "axes": [
+    {"axis": "mathematical_financial_conformance", "status": "QUALIFIED_SCOPED_NATIVE_REQUEST", "evidence": "phase-report.json", "limit": "Exact supplied native-currency postings; linear and signed-premium valuation; bounded cash/credit/reservation admission; no venue matching certificate."},
+    {"axis": "observation_data_coverage", "status": "SYNTHETIC_ONLY_NO_OBSERVED_VENUE_CLAIM", "evidence": "acceptance_data_manifest.json", "limit": "No observed depth, order queue, fill-probability, provider or live-account calibration."},
+    {"axis": "economic_model_calibration", "status": "NOT_EVALUATED", "evidence": "real_strategy_pilot_registry.json", "limit": "No strategy edge, funding forecast, borrow rate or liquidation calibration is inferred from algebra."},
+    {"axis": "public_route_and_release", "status": "NOT_PROMOTED_NOT_RUN", "evidence": "phase-report.json", "limit": "Legacy public defaults unchanged; Q121-12/15/16 certify their actual public/lifecycle/installed integrations later."}
+  ],
+  "full_chain_gate": "NOT_RUN_DEPENDENT_PHASES",
+  "known_unresolved_in_scope_correctness_findings": []
+}

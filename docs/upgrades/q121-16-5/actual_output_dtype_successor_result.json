@@ -1,0 +1,185 @@
+{
+  "baseline": "23278ab",
+  "budget": {
+    "carried_upper_seconds": 34.467906382866204,
+    "cleanup_command_observed_wall_seconds": 0.930604074,
+    "cleanup_static_metadata_allowance_charged_seconds": 30,
+    "future_successor_must_carry_this_upper_debit": true,
+    "grant_total_seconds": 600,
+    "payload_decode_calls": 0,
+    "registered_command_seconds_before_cleanup": 40.608864041860215,
+    "source_account_calls": 0,
+    "status": "BUDGET_UPPER_DEBIT_RETAINED_NOT_ELAPSED_BENCHMARK",
+    "total_charged_upper_seconds": 70.60886404186022
+  },
+  "cleanup": {
+    "busy": [],
+    "charged_seconds_before_cleanup": 40.608864041860215,
+    "historical_payload_integrity": "STAT_ONLY_NO_PAYLOAD_OPEN",
+    "host_pids_checked": 157,
+    "observed_free_delta_bytes": 819200,
+    "protected_evidence_files": 11,
+    "removed_logical_bytes": 450560,
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/actual-output-dtype-successor-01"
+    ],
+    "resources": {
+      "available_ram_bytes": 7192875008,
+      "free_bytes": 12216152064,
+      "free_inodes": 6203244,
+      "limits_passed": true,
+      "phase_nonraw_bytes": 46731264,
+      "retained_bytes": 1134592,
+      "scratch_bytes": 0
+    },
+    "source_pins": 1208,
+    "status": "PASS"
+  },
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/budget-exit.json": "e756f5e91144c585d4bdbc8d73fdae9439bc6a72156b8611029cc04110e6a5e9",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/cleanup.json": "ea4d1c6454a6391be8b941671cf2efce5255feebeb55a777a05fb29cfb8cea5f",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/command.log": "17543659ca18a37ced09de7942eda7aa7b18d6f643b63a5eaee8cd2490791ae4",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/intent.json": "1eadd2df620d57f439a7954179269250ff22ecdb2bb8f3c24b3d5359305fc0ec",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/junit.xml": "9f7a41ca78aee0238f7eb9114effe1dcd5ac8c22d534d990bc29cb842b41db49",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/receipt.json": "9fae17d7fe7aea6d95c9742da4aab83d5949806506179386c7a8d24bd9cf48a0",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/collect/result.json": "e032367c2b136f3b26fcf7227df8a55277e3c9dd81e7604ba0e9849cd155cdb8",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/entry.json": "bf911eb923e25f05a882a96c9157153416236c1f44c9054e89c45d48e8cedf16",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/command.log": "30188a247b32040b97ed6f481437032bab499e71f0767d3af19eab1470ef8a6d",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/intent.json": "247ec2bda8a3764ad7622f96e054c603b41deb3f93dc1cc16b98223af1e352e0",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/junit.xml": "76052295e2df03a3130415786c78d638849e4bc3fa536a02ef366b3559ed5d01",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/receipt.json": "a710da6a6c8646ec4666c7cce9d5f06cf307c10fe407b7b195f596968d8f7e51",
+    ".maturin/q121-16-5/attempt-001/actual-output-dtype-successor-01/tests/result.json": "8db427b432d821311e56f544fcaa652cb94da96d43e8e959bf59fc533d1f2dbd"
+  },
+  "execution": {
+    "checkpoint_decodes": 0,
+    "financial_calls": 0,
+    "native_builds": 0,
+    "native_imports": 0,
+    "network": 0,
+    "phase166": false,
+    "retained_payload_opens": 0
+  },
+  "first_divergence": {
+    "accounting_defect_reproduced": false,
+    "actual": "PermissionError overwriting synthetic published mode0444 COMMIT",
+    "dtype_failure_fixed": true,
+    "nodeid": "tests/liquidity_q121165/test_actual_wire.py::test_closed_commit_seal_is_required_and_caller_pinned[wrong]",
+    "scope": "FIXTURE_SETUP_BEFORE_WRONG_HASH_READER_ASSERTION",
+    "source_or_test_modified_after_failure": false
+  },
+  "full_output_bounds": "UNKNOWN_HOLD_SIX_SOURCE_CASES_NOT_RUN",
+  "historical_stat_identities": 886,
+  "old_ledgers": {
+    "bounded_control_cap": 64,
+    "bounded_controls": 45,
+    "broad_regression_account_count": "NOT_INSTRUMENTED",
+    "decompression_upper_debit": 1806944841,
+    "native_qualification_seconds": 622.4191604533698,
+    "normalized_read_seconds": 556.9901464398718
+  },
+  "performance": {
+    "command_seconds": 5.703705242951401,
+    "peak_sampled_owned_rss_bytes": 82612224,
+    "preparation_seconds": 0.437252416042611,
+    "scope": "QUALIFICATION_COST_NOT_MATCHED_SPEEDUP"
+  },
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/budget-exit.json": "0fe7bb5849ddf3166f339695ea7b4d1013c3eef799272c5df0b680e46bbb7ac2",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/cleanup.json": "0d3f2729ccbae29430e83e338db1013f14dd99aaa51a29964dffe62cbe5d5e7e",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/command.log": "f552f27a7be74fcc04d08e90f308dc01ab7a6bbfd44e29b012e4c5e464fb9c68",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/intent.json": "63f639a0976911cd1423719c0dffaa28f0d28c49246b8ae30c822f814b37c167",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/junit.xml": "7a7988dbb0c5280ee1aa3629c4c541fef682ff7db08752d997bc6b9610de4215",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/receipt.json": "91a9b79a3d4b3318484f699c5b7471e5b5280d821cecc29e5c5694064bc80629",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/collect/result.json": "20981409750d42b5233096ba9cb2bf02015f3f5a0048e816e79618bc5655078a",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/entry.json": "0ae1d9aef62b22be7ed2e75c43b8f0500fb0954a13517176cbba3d185e3a811e",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/final-metadata.json": "06a7ef4c955c8998553cf7f314dfa83047dc4705f494ba1456db5f5089e07873",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/command.log": "d774dff3b400453f27dba2a589659b045269cc21210ef4a65832310e5cd41d6f",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/intent.json": "53898d2fd55dd9e36b894fe6731506a1a60d328337505b512a90d64c4f62298f",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/junit.xml": "e83e46f8a6db781040c48e3a0e070aa023760e8fece0d2451458c8570bb4b379",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/receipt.json": "f909c8e70b7dfb811808995bbf86508fd5083cecbefe82d65f6cb42ecd1f15ff",
+    ".maturin/q121-16-5/attempt-001/actual-output-source-01/tests/result.json": "98b30f09a72cb36b025ca25f6febfcd65928aaea3d4b02b1d5547e47460c40be",
+    "docs/upgrades/q121-16-5/actual_output_source_result.json": "76c203e43ed0eecb8a8cf9b1e1132d857967b2345def8aba0a5a65c9aeb1a76d"
+  },
+  "production_rust_roster_unchanged": true,
+  "resources_at_metadata": {
+    "available_ram_bytes": 7194447872,
+    "free_bytes": 12219564032,
+    "free_inodes": 6203215,
+    "limits_passed": true,
+    "phase_nonraw_bytes": 46739456,
+    "retained_bytes": 1142784,
+    "scratch_bytes": 0
+  },
+  "reviewers_closed": [
+    "01a1cfb3-8223-7ad1-86c9-6a83a8a9f4f3"
+  ],
+  "schema": "quantbt.q121165.actual_output_dtype_successor_result.v1",
+  "source_pins": 1208,
+  "source_pins_after_failure_unchanged": true,
+  "source_seal_sha256": "bf911eb923e25f05a882a96c9157153416236c1f44c9054e89c45d48e8cedf16",
+  "status": "DTYPE_WITNESSES_PASS_FULL_PURE_FAIL_RETAINED",
+  "tests": {
+    "architecture": "NOT_RUN_PREREQUISITE_PURE_FAIL",
+    "collected": 375,
+    "dtype_cases_passed": [
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_layout_rejects_runtime_dtype_instead_of_casting[float64]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[dtype21]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[int64-<i8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_layout_rejects_runtime_dtype_instead_of_casting[dtype4]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[object]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[int32]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[dtype20]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[complex128]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[U8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[float32]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[i8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[>u4]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_layout_rejects_runtime_dtype_instead_of_casting[>i8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[dtype19]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[bool-|b1]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[datetime64[ns]]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_layout_rejects_runtime_dtype_instead_of_casting[object]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[uint32-<u4]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[uint8-|u1]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[=i8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[<i1]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[>f8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_roster_still_rejects_wrong_primitive_even_when_named_dtype_is_valid",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_layout_rejects_runtime_dtype_instead_of_casting[uint64]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[uint64-<u8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[>u8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[bool_]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[O]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[dtype18]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[float64-<f8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_named_dtype_normalizes_layout_identity_without_casting[int8-|i1]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[None]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[>i8]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_dtype_boundary_rejects_unregistered_declarations[S8]"
+    ],
+    "failed": [
+      "tests/liquidity_q121165/test_actual_wire.py::test_closed_commit_seal_is_required_and_caller_pinned[wrong]"
+    ],
+    "getter_class_cases_passed": [
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[FinancialReplayOutputCore]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[AlgorithmExecutionCore]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[OrderExecutionOutputCore]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[PackageExecutionCore]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[FinancialObservationOutputCore]",
+      "tests/liquidity_q121165/test_actual_wire.py::test_every_declared_getter_and_callable_is_visited_in_synthetic_objects[LiquidityExecutionCore]"
+    ],
+    "new_harness_cases_not_run": 8,
+    "not_run": 207,
+    "passed_by_file": {
+      "tests/liquidity_q121165/test_actual_fx_lowering.py": 22,
+      "tests/liquidity_q121165/test_actual_source_audit.py": 58,
+      "tests/liquidity_q121165/test_actual_wire.py": 87
+    },
+    "primary_passed": 167,
+    "retry": false,
+    "skipped": 0,
+    "subtests_passed": 7
+  }
+}

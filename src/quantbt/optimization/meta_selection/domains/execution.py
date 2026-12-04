@@ -84,8 +84,21 @@ class ExecutionDomainAdapter(DomainAdapter):
         scorer = owner.engine.scorer
 
         def evaluate(candidate):
-            with isolated_observer_rng(task.resolved_fold_seed + candidate.native_trial_id + 1):
+            from ...work_lineage import owner, task_scope
+            from ...wfo_work_lineage import generation_ids
+            labels = ()
+            if owner() is not None:
+                labels = tuple(sorted(dict(candidate_id=candidate.candidate_id,
+                    fold_id=int(fold.fold_id), native_trial_id=int(candidate.native_trial_id),
+                    stage=EvaluationStage.POST_SEAL_FORWARD.value,
+                    data_cutoff_ns=int(pd.Timestamp(task.data_cutoff).value),
+                    decision_sealed_at_ns=int(pd.Timestamp(task.decision_sealed_at).value),
+                    retention=scorer.score_config.report_level).items()))
+            with task_scope("observer_forward", labels=labels) as work, \
+                    isolated_observer_rng(task.resolved_fold_seed + candidate.native_trial_id + 1):
                 output = auxiliary._call_strategy(data, dict(candidate.effective_params), fold).slice(fold.test_index)
+                if work is not None:
+                    work.bind_generations(generation_ids(auxiliary))
                 prefix = ({s: f.loc[:fold.test_end] for s, f in data.items()}
                           if isinstance(data, dict) else data.loc[:fold.test_end])
                 witness = scorer._meta_witness

@@ -1,0 +1,1260 @@
+{
+  "amend_adapter_decisions": {
+    "ADMITTED_BEFORE_OWNER": 72,
+    "MISSING_NATIVE_CAPABILITY": 48,
+    "REFUSED_AUTHORED_BINDING": 32
+  },
+  "amend_boundary_decisions": {
+    "ACCEPTED": 36,
+    "MISSING_NATIVE_CAPABILITY": 32
+  },
+  "authority_preflight_counts": {
+    "component.ACCEPTED_WITHOUT_AUTHORITY": 102,
+    "component.REFUSED": 34,
+    "mapping.REFUSED": 136,
+    "product.REFUSED": 136,
+    "typed.REFUSED": 136
+  },
+  "authority_preflight_open": true,
+  "candidate": "c386fd1416c43077709354139e771b3ea09a75a0",
+  "cleanup": {
+    "host_available_bytes_at_exit": 13157031936,
+    "observed_tmpfs_reclaimed_bytes": 1510866944,
+    "scratch_roots_remaining": 0,
+    "stages": {
+      "ingress": [
+        {
+          "receipt_sha256": "758c49120582862fd411bc71072717403df9570b7d59fe014a2059b980e04944",
+          "tmpfs_reclaimed_bytes": 41791488
+        },
+        {
+          "receipt_sha256": "d4b34be2bc6a37c417f0d1bc17d6cdeb53382cde4ddd8bf99118e0de02a289b8",
+          "tmpfs_reclaimed_bytes": 40083456
+        },
+        {
+          "receipt_sha256": "d5a6c3bd15d02892f11f2aa6fa5970df2827d62a9e6663aefe3256342fa632f9",
+          "tmpfs_reclaimed_bytes": 41476096
+        },
+        {
+          "receipt_sha256": "115c9ae2fb226b78e4b6ce12d0eebfc5a4bc91c54de11c067db1a42c43a9bb73",
+          "tmpfs_reclaimed_bytes": 41472000
+        },
+        {
+          "receipt_sha256": "744e0fbf4851efce4217fc0252a4eeee1e986664eb0236fada213e3620cc59a4",
+          "tmpfs_reclaimed_bytes": 40239104
+        },
+        {
+          "receipt_sha256": "91050637a970f580a8bcef3d5fde1d120315570205c7a2d5c31b5ba1686b0608",
+          "tmpfs_reclaimed_bytes": 41201664
+        },
+        {
+          "receipt_sha256": "40bbc613386283762dabde7a663ed79e559922f7bfbde85841b5b69ab75c51bf",
+          "tmpfs_reclaimed_bytes": 41185280
+        },
+        {
+          "receipt_sha256": "14c841ee45a18eb5be2a3290d4f1cac47eb32bee9110174cd856efe5eb2fba30",
+          "tmpfs_reclaimed_bytes": 41779200
+        },
+        {
+          "receipt_sha256": "bbe597f5e7d70f84856fa6c8aa0a7d40766f6877161d1888a3e8bddd09f1795f",
+          "tmpfs_reclaimed_bytes": 41463808
+        },
+        {
+          "receipt_sha256": "e20e34ad006a27cf7cfdd0e7e5500d7a3eaf61f72b163037f956d58329099ef7",
+          "tmpfs_reclaimed_bytes": 39968768
+        },
+        {
+          "receipt_sha256": "ac66cd3b87ccc25d94bade4099b2ac68041b6f56fb04cdd9b3e0be69a2b43320",
+          "tmpfs_reclaimed_bytes": 41754624
+        },
+        {
+          "receipt_sha256": "4c7a2c3b4771cef3be95b89bde8b90e6bb093c7048410ddab60b046ccfb3f3fc",
+          "tmpfs_reclaimed_bytes": 41365504
+        },
+        {
+          "receipt_sha256": "a00aa2a819eed438da22ad0b06d1ba110b01e66ff04cc795f639db707b88d9f8",
+          "tmpfs_reclaimed_bytes": 40480768
+        },
+        {
+          "receipt_sha256": "de82011d565dbca19a52c76cf01e41dc05ac9519303acd34a09ebdd531fa53f5",
+          "tmpfs_reclaimed_bytes": 40386560
+        },
+        {
+          "receipt_sha256": "aa5ce42177a1c1a30c24bef62a54dafec962f810a09643f9baf2ba3074a532bb",
+          "tmpfs_reclaimed_bytes": 41287680
+        },
+        {
+          "receipt_sha256": "5a6a153d726f8f79b6a9d13677820a17dd3a3c6ac2347746191d7d586b19fc7b",
+          "tmpfs_reclaimed_bytes": 40681472
+        },
+        {
+          "receipt_sha256": "b7e69f77b1de78f3fe9102d1c38a00fbf7b2e7d432735a465b7843dd805d1f64",
+          "tmpfs_reclaimed_bytes": 40960000
+        },
+        {
+          "receipt_sha256": "0f9d59f1e0f0eec03bf4e6cd397c0e93d71c4e75c52c728bfe9c60227d299403",
+          "tmpfs_reclaimed_bytes": 41791488
+        },
+        {
+          "receipt_sha256": "9a144670fe6f45df98501bc36735b3fd0a684f9eb6a93988ac24722e92352e22",
+          "tmpfs_reclaimed_bytes": 40083456
+        },
+        {
+          "receipt_sha256": "df581da58beebd67f2e612ca9443afae14f12e922ba0385c1779349bfa298c40",
+          "tmpfs_reclaimed_bytes": 41476096
+        },
+        {
+          "receipt_sha256": "a9074d39c4c977ee1be40976e0d78e75d462a4c870d8905b337764e05d7a1cf7",
+          "tmpfs_reclaimed_bytes": 41472000
+        },
+        {
+          "receipt_sha256": "58e261b181b2787c2fd6cc668694d13058bd576cee327ba5c7b78659a2085056",
+          "tmpfs_reclaimed_bytes": 40239104
+        },
+        {
+          "receipt_sha256": "ebbc3672a173b59179551dee1a130176e98ece015232ecc652058d680fbe0ec6",
+          "tmpfs_reclaimed_bytes": 41201664
+        },
+        {
+          "receipt_sha256": "f67b43b85e0d7b0ef3c272e010d8e4152d48fd63db1d15648b1be2d34468116f",
+          "tmpfs_reclaimed_bytes": 41185280
+        },
+        {
+          "receipt_sha256": "7eeda8180cbc30e611531527888eac47508558d3a15ef708d583e4bb7c5b118f",
+          "tmpfs_reclaimed_bytes": 41779200
+        },
+        {
+          "receipt_sha256": "40f74682cfed0f42334a1d997303a0571066a0e549f1b38d0256d0f49992532b",
+          "tmpfs_reclaimed_bytes": 41463808
+        },
+        {
+          "receipt_sha256": "984335b97b353454c5eb3936ca608c39c2d518a3a95620bba3655670d9f70560",
+          "tmpfs_reclaimed_bytes": 39968768
+        },
+        {
+          "receipt_sha256": "61b2d2756ed2cd5b50d98da2382ed85604b6703027f16ab04a9f9bdfbffc8f9f",
+          "tmpfs_reclaimed_bytes": 41754624
+        },
+        {
+          "receipt_sha256": "59871814def4bf4bbf69fe5f00a484abc0e497bcb6fd4cd0c3ed7e8e187374d7",
+          "tmpfs_reclaimed_bytes": 41365504
+        },
+        {
+          "receipt_sha256": "69dabd8fedd8f7a9b4ae0ee00961a58b44106d43fd59a53853b8f5adcb7fc06a",
+          "tmpfs_reclaimed_bytes": 40480768
+        },
+        {
+          "receipt_sha256": "428339f713c8b9f9e4a4a244e8618a86500f43624cf2e9e7798513e85e814430",
+          "tmpfs_reclaimed_bytes": 40386560
+        },
+        {
+          "receipt_sha256": "9b18b8ff7ff342b1aecd0913f391f0704739c59278952dc540827b521d6c77e5",
+          "tmpfs_reclaimed_bytes": 41287680
+        },
+        {
+          "receipt_sha256": "8a448ce1443f841bfadbfb5ad8781186e6a335ec5d5d7d467531857040ebd9c8",
+          "tmpfs_reclaimed_bytes": 40681472
+        },
+        {
+          "receipt_sha256": "9f4a2875f33fb1930949368cfc67c493d783aeb8872796087e94f2f6bd9b3ec4",
+          "tmpfs_reclaimed_bytes": 40960000
+        }
+      ],
+      "reader": [
+        {
+          "receipt_sha256": "0c055b07071cea6691c0dcacd3668456512f57fc97790d55dacb0c180f85bea0",
+          "tmpfs_reclaimed_bytes": 9789440
+        },
+        {
+          "receipt_sha256": "4bfbab0b36ff22e005902e53e778a36dc52ffc786ca6cd2c25a9bc7662ec9643",
+          "tmpfs_reclaimed_bytes": 20893696
+        },
+        {
+          "receipt_sha256": "17d52bf554896bab6ccbff07e5a9df43049b80515bcc048ae0e9f425026fe259",
+          "tmpfs_reclaimed_bytes": 20893696
+        }
+      ],
+      "sdist": [
+        {
+          "receipt_sha256": "f5ef23d2f05232b2d273dbd2995b84994052abda55f079287cff85b23ec2cf56",
+          "tmpfs_reclaimed_bytes": 13062144
+        }
+      ],
+      "static": [
+        {
+          "receipt_sha256": "b87894886a1c18ce9a1cb3795736345c997f988c1d6728322e4690552a30097e",
+          "tmpfs_reclaimed_bytes": 4931584
+        }
+      ],
+      "wheels": [
+        {
+          "receipt_sha256": "7ef0d088ed59eb25c5db9f2f048cad30411dbf5d0b8cae4f9dbb02c046ed30a5",
+          "tmpfs_reclaimed_bytes": 23986176
+        },
+        {
+          "receipt_sha256": "9382d9900b993244cb06e29f961a881005c39b84a336a703c81e63e179b34dca",
+          "tmpfs_reclaimed_bytes": 22155264
+        }
+      ]
+    }
+  },
+  "cross_track_oma_binding_readback": {
+    "closeout_commit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "closeout_path": "docs/upgrades/oma/oma-11-closeout.json",
+    "closeout_sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7",
+    "combined_runtime_pending": true,
+    "cutoff_case": "test_cutoff_denominators_quantity_and_all_origin_economics",
+    "denied_access_cases": [
+      "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-independent_validation]",
+      "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[cold-selection]",
+      "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-independent_validation]",
+      "tests.diagnostics.test_regime_opportunity_access::test_retained_opportunities_require_current_diagnostic_purpose[warm-selection]"
+    ],
+    "git_receipt": "docs/upgrades/oma/oma-11-evidence/ri_apf_binding_receipt.json",
+    "git_receipt_sha256": "27fc4535b46c095ed15e0c791757cc93e934a9a4419fd4596a8951042d4322de",
+    "matching_ri_hashes": {
+      "src/quantbt/diagnostics/apf/service.py": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d",
+      "src/quantbt/diagnostics/regime_opportunity.py": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92",
+      "tests/diagnostics/test_regime_opportunity.py": "776190c1c1466423b718ecd9718d39840eabcccfb90628c1f6097ae974d4ec45",
+      "tests/diagnostics/test_regime_opportunity_access.py": "df179beb2243981a49b9a33ca3f7a4d88e2c3df86c58b476d85b24688a22b16e"
+    },
+    "oma11_local_roles": {
+      "direct": 472,
+      "rebuilt": 472,
+      "source": 473
+    },
+    "oma12_scoped_installed": {
+      "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+      "commit": "5fb85047ac56f45611c1a9efc0334092c36a42e8",
+      "open_gates": [
+        "Independent signoff",
+        "Checkpoint cross-generation and rollback",
+        "Full signed result readback and representative actual/venue/profile gates"
+      ],
+      "receipt": "docs/upgrades/oma/oma-12-installed-parity.json",
+      "role_cases": {
+        "direct": 547,
+        "rebuilt": 547,
+        "source": 548
+      },
+      "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b",
+      "verified_case_coverage": {
+        "direct": {
+          "expiry_guard": 12,
+          "opportunity_cutoff": 1
+        },
+        "rebuilt": {
+          "expiry_guard": 12,
+          "opportunity_cutoff": 1
+        },
+        "source": {
+          "expiry_guard": 12,
+          "opportunity_cutoff": 1
+        }
+      }
+    },
+    "oma12_source": {
+      "authority_owner": "Q121 producer",
+      "candidate": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+      "checkpoint_compatibility": "UNVERIFIED",
+      "commit": "6772c5d89b481b6129f7961fea76b82962ab8bcc",
+      "receipt": "docs/upgrades/oma/oma-12-source-composition.json",
+      "receipt_sha256": "b4fd8f24b1844305e548acbf2112b0df3f499cb1099efd39a060e19b3f3d1944",
+      "runtime_verified": false,
+      "tree": "9287eaacaad0df2b7b9ae738d313daafc6fea5e4"
+    },
+    "oma_commit": "beecf9d85fdee83dc8659c37ba950c59a4daab75",
+    "previous_ri_candidate": "3ed4cf2c8495b8c853bcd4863b09c592b2a46039",
+    "previous_ri_receipt_sha256": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+    "reader_roles": [
+      "source",
+      "direct",
+      "rebuilt"
+    ],
+    "same_capital_original_gate": "EXACT_ORIGINAL_AUTHORITY_REQUIRED"
+  },
+  "current_and_predecessor_invalid_expiry_component_admissions": 12,
+  "custody_index_paths": 543319,
+  "distributions": {
+    "direct": {
+      "bytes": 2598022,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aea501fca187250e7b1f3805b160bd17b2d18cf35726be4c3b97c223f3e2dd80"
+    },
+    "rebuilt": {
+      "bytes": 2598022,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aea501fca187250e7b1f3805b160bd17b2d18cf35726be4c3b97c223f3e2dd80"
+    },
+    "sdist": {
+      "bytes": 2186466,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "fde3ac203edf4f7073b5031248bf6a1b83d4c03596eae8a84e65d26e160c2568"
+    }
+  },
+  "failed_static_attempt": {
+    "failed_candidate": "c386fd1416c43077709354139e771b3ea09a75a0",
+    "outer_log_sha256": "f58ca243307b5a70260071d29f446ab018748cf2987042727c3179b5d8b154b2",
+    "remaining_scratch": 0,
+    "status": "FAILED_EXPECTED_FIXTURE_LINEAGE_CHECK"
+  },
+  "fixture_delta": {
+    "after": "024896de16b41b27f8ac35582e1b9a91a154b9692343189383dc660705991d5f",
+    "before": "b05cc9ab20ee38874a97602ebd7262028604b4fcaba9bea58664ebc7a99d94be",
+    "path": "tests/test_order_business_contract.py"
+  },
+  "fixture_files": 50,
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "historical_source_profile_open": true,
+  "holdout_looks": 0,
+  "inherited_cases": 281,
+  "native": {
+    "elf_sha256": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-amend-business-ack-132/native74/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "158a6650d480fea4ff9c49f6aed56f42d309b3e1c045c019ed0592224c035def"
+  },
+  "native_pairs": {
+    "direct-amend-current": {
+      "amend_boundary": {
+        "adapter_profiles": {
+          "isolated": {
+            "decisions": {
+              "before_effect": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "before_receipt": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "declared_rejection": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          },
+          "pooled-cross": {
+            "decisions": {
+              "before_effect": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "before_receipt": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "declared_rejection": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          }
+        },
+        "amend_roster": "ACCEPTED",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+      "native": "158a6650d480fea4ff9c49f6aed56f42d309b3e1c045c019ed0592224c035def",
+      "sha256": "25584dfe2ed4cf6501f76d2dd9402e02e8952af113395705c5f3b7d7b6f9d39d"
+    },
+    "direct-batch-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "25403d358aaa86a99b86cfca08a54b51072007251ae210492d2fda97ce55f4af",
+      "native": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2",
+      "sha256": "881d7cd184d648d5977a33718afbb125aff63324d76565993cda1442321edbd2"
+    },
+    "direct-business-frontier-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "native": "8b6858b4f89d67939665e7df1490c6b3a11ee6f47d795c393499dd2878588528",
+      "sha256": "fbfc7acab5ba87a95a4bcd92737ea58d184cb91053cf455c2c5bc5b9674e9234"
+    },
+    "direct-claim-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "native": "ef025b61d97b6f8a822688215760a2ca384ca49bac9bcdae6f29c60f98954b87",
+      "sha256": "07647d452b76f393ec7ec658612c08371b75bad0346e84a6114ff0ef978cc71f"
+    },
+    "direct-claim-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "e9c50f86eb1b783be81a752b0c725d507e25ae58b39f534b474ce29ea6cca6ea",
+      "native": "fad0bf4464aecc5172f8899a53ad33266872ca3c27fbec97a66d5ac1e7394d27",
+      "sha256": "3473493bcc3ef6de1dd35221a442b0cf5a6f5b83aef32accc24543d9b1d035de"
+    },
+    "direct-completed-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+      "native": "b1d07a80ac5c33f5300b557fa2f7ccec2f41734150e5173bd949ec573d6cafda",
+      "sha256": "a59658b702ff9a4a608d11960ed216b847d243798f41670dae9d60ad22fc8571"
+    },
+    "direct-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "3413a0663247c7cb49e7b51776058362bb00ddd6e950d5f24853d90714d0788d",
+      "native": "fd04607b0a8bc4b407399048b7246c6208cc8f6a0aee68db555f03464a7bc7f0",
+      "sha256": "9174e99a63ab1b5d69d2f339c7b28413c921ceced5f5d86dbab77525c3da258c"
+    },
+    "direct-current": {
+      "amend_boundary": {
+        "adapter_profiles": {
+          "isolated": {
+            "decisions": {
+              "before_effect": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "before_receipt": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "declared_rejection": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          },
+          "pooled-cross": {
+            "decisions": {
+              "before_effect": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "before_receipt": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "declared_rejection": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          }
+        },
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "26d183acb01350d190830af00ebba54a7cd9813c39b33aadcd7b344893a4f64a",
+      "native": "54d1c169e5bc3199b4b4fa021c1aa226e683abde742c86ffdfbf1b97eac08205",
+      "sha256": "690b16125c57a007cba08d2120948e88eb4a9cb353520892367c55cee819fe9e"
+    },
+    "direct-direct-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "native": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65",
+      "sha256": "232595dd59087228e25c43de72422fc4fe73d4dfa2eb141a6d1f60c6fd41d5c6"
+    },
+    "direct-legacy": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "native": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+      "sha256": "ab3796717b651b03650ccfa43fef68b00e9e74ff89c57a813852439eca402a45"
+    },
+    "direct-maintenance-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "43bd42edd109801a806a1e6599ce249bf74eeda9e81261f6bfb3e897904442be",
+      "native": "994a72f1cf51a4b47dea25715f88cc4383c10497555fafba9795a875e7c8314b",
+      "sha256": "ea85d8c380d12fa6cabc342f5e5ea229e2e09dcc831b3a9b897eec817d440a12"
+    },
+    "direct-position-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+      "native": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c",
+      "sha256": "6c5f0c0fd78512961e81c1ff0fa1338e31f257f34a0621ce2fe9a1e919bd6105"
+    },
+    "direct-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2afcd4dd7fc9cb9e3ed423d3384f0098fa26fa558b93b83bf6657e2062649c9f",
+      "native": "31b035b764e26c7d76b576846d65dd60636919ba041159acfa1560a9c36c5d41",
+      "sha256": "b0674e74296393b6339bd570e4e2c20ea507e5a14dd40ad32d30938d759e81dc"
+    },
+    "direct-product-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "bba53ad729128227e3b54fb1b4c0a2be28ac7b30afea11637427597cc73c802d",
+      "native": "21045776cd4e09f96ba62c0f6e6558eb0651740d365bd96a32be93c143176e3a",
+      "sha256": "f1cbb78b2149ab3d5a657fa257be26c616f7a86d2ecda8e1eeaf98cb37d46a13"
+    },
+    "direct-settlement-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3",
+      "native": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98",
+      "sha256": "427cf0235916de57c5c93a2a9b075b7631cafc9e26f09d3687d6f4d8c65ad227"
+    },
+    "direct-terminal-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "f621a627294cd1ef5c91ab398c94c1c906eaa26b861f0ca2619bfe5597f642bd",
+      "native": "0b8ad82d2dcc249a88833eb634573b8340ffd97ab5a639ce6ab60014974e2478",
+      "sha256": "ac01ff6addce403752ec4bc33e48edccedc9272ca06a54db3b6db722edac1e91"
+    },
+    "direct-working-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "79693973fcae9d6d2b0068418e884063733eb06d5dccb282c9dbf21bc54bf53f",
+      "native": "ced1592c1adeeb19b5b2f044a75923f8c4508deff1af0b1020a40107f6841ff9",
+      "sha256": "248db6bb3e4122371dc84edafe74a907cf62586f8dfc23f6ec3470d455e2b5cc"
+    },
+    "rebuilt-amend-current": {
+      "amend_boundary": {
+        "adapter_profiles": {
+          "isolated": {
+            "decisions": {
+              "before_effect": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "before_receipt": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "declared_rejection": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          },
+          "pooled-cross": {
+            "decisions": {
+              "before_effect": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "before_receipt": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "declared_rejection": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          }
+        },
+        "amend_roster": "ACCEPTED",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+      "native": "158a6650d480fea4ff9c49f6aed56f42d309b3e1c045c019ed0592224c035def",
+      "sha256": "960512f59b5233312ef89ccd1e121e3bf2984280fa3adbc57807d7dafd812d36"
+    },
+    "rebuilt-batch-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "25403d358aaa86a99b86cfca08a54b51072007251ae210492d2fda97ce55f4af",
+      "native": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2",
+      "sha256": "0882302b05e7293ec35f5dd8c2145739018d3c1a48b4dc93d90210c7a40ad4f4"
+    },
+    "rebuilt-business-frontier-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "native": "8b6858b4f89d67939665e7df1490c6b3a11ee6f47d795c393499dd2878588528",
+      "sha256": "6322874b6d39956c42dbd5636b27dfad381603959786c2a7944536e8c79f2a49"
+    },
+    "rebuilt-claim-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "native": "ef025b61d97b6f8a822688215760a2ca384ca49bac9bcdae6f29c60f98954b87",
+      "sha256": "f181fb704c6a75f208ec2139431aaa19923a56dfb1b649a12d26cd178f5089a7"
+    },
+    "rebuilt-claim-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "e9c50f86eb1b783be81a752b0c725d507e25ae58b39f534b474ce29ea6cca6ea",
+      "native": "fad0bf4464aecc5172f8899a53ad33266872ca3c27fbec97a66d5ac1e7394d27",
+      "sha256": "f60c5f1ee427179a211b14ba97ff2d73e183189821b69a312d0d818221c321e1"
+    },
+    "rebuilt-completed-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+      "native": "b1d07a80ac5c33f5300b557fa2f7ccec2f41734150e5173bd949ec573d6cafda",
+      "sha256": "bb11c6a60adf54d5277e64f9ce3d51b93b0654946674515ef9bd14a57ccd298b"
+    },
+    "rebuilt-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "3413a0663247c7cb49e7b51776058362bb00ddd6e950d5f24853d90714d0788d",
+      "native": "fd04607b0a8bc4b407399048b7246c6208cc8f6a0aee68db555f03464a7bc7f0",
+      "sha256": "0e6a8ecb6854601e62cdc7ba14fd684c184edcff46f2d3f9c941404110dda7b2"
+    },
+    "rebuilt-current": {
+      "amend_boundary": {
+        "adapter_profiles": {
+          "isolated": {
+            "decisions": {
+              "before_effect": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "before_receipt": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "declared_rejection": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          },
+          "pooled-cross": {
+            "decisions": {
+              "before_effect": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "before_receipt": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "declared_rejection": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              },
+              "default": {
+                "bare": "ADMITTED_BEFORE_OWNER",
+                "mapping": "ADMITTED_BEFORE_OWNER",
+                "typed": "ADMITTED_BEFORE_OWNER"
+              },
+              "received": {
+                "bare": "MISSING_NATIVE_CAPABILITY",
+                "mapping": "MISSING_NATIVE_CAPABILITY",
+                "typed": "MISSING_NATIVE_CAPABILITY"
+              }
+            },
+            "invalid": {
+              "early_decision": "REFUSED_AUTHORED_BINDING",
+              "wrong_order": "REFUSED_AUTHORED_BINDING",
+              "wrong_outcome": "REFUSED_AUTHORED_BINDING",
+              "wrong_revision": "REFUSED_AUTHORED_BINDING"
+            }
+          }
+        },
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "26d183acb01350d190830af00ebba54a7cd9813c39b33aadcd7b344893a4f64a",
+      "native": "54d1c169e5bc3199b4b4fa021c1aa226e683abde742c86ffdfbf1b97eac08205",
+      "sha256": "cc5d19a5ae2a588f80adf9fc194350a28683ff81a56584570bfab3894a890f26"
+    },
+    "rebuilt-direct-correction-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "native": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65",
+      "sha256": "da186ea6b37897354a6029b5ff403f72e51bb7a15ecef338abe0d230abc83b1b"
+    },
+    "rebuilt-legacy": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "native": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+      "sha256": "8dee5c9a8b46d7c06aed3684175b187434029848202ed274d3d87c51e0a4b922"
+    },
+    "rebuilt-maintenance-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "43bd42edd109801a806a1e6599ce249bf74eeda9e81261f6bfb3e897904442be",
+      "native": "994a72f1cf51a4b47dea25715f88cc4383c10497555fafba9795a875e7c8314b",
+      "sha256": "0c85c79001162fc0722c8443c79ee755a6a28330ee71512a6dc4c0eb0aaf9cec"
+    },
+    "rebuilt-position-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+      "native": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c",
+      "sha256": "fb02fbde61206340738be1c1f8f690e8c0379e278ff314277f127106044a5b91"
+    },
+    "rebuilt-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "2afcd4dd7fc9cb9e3ed423d3384f0098fa26fa558b93b83bf6657e2062649c9f",
+      "native": "31b035b764e26c7d76b576846d65dd60636919ba041159acfa1560a9c36c5d41",
+      "sha256": "3cdfad8edd7f4c326a3257fef552cceb5ceca398cc9e377e7b9eb4bd45d378e0"
+    },
+    "rebuilt-product-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "bba53ad729128227e3b54fb1b4c0a2be28ac7b30afea11637427597cc73c802d",
+      "native": "21045776cd4e09f96ba62c0f6e6558eb0651740d365bd96a32be93c143176e3a",
+      "sha256": "bf5fa351d615a61c7869a1c58f95c9ba7aa22221a593125a968af9a29b8c33d2"
+    },
+    "rebuilt-settlement-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3",
+      "native": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98",
+      "sha256": "2b964886784de574742cdb143661ef7eb86578f2f61daf4a247b8398b00ab347"
+    },
+    "rebuilt-terminal-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "f621a627294cd1ef5c91ab398c94c1c906eaa26b861f0ca2619bfe5597f642bd",
+      "native": "0b8ad82d2dcc249a88833eb634573b8340ffd97ab5a639ce6ab60014974e2478",
+      "sha256": "d5372cf27319a38d43548c713fb2e5d74b711290a6b7cddfa3493f3cc796e79e"
+    },
+    "rebuilt-working-predecessor": {
+      "amend_boundary": {
+        "adapter_profiles": null,
+        "amend_roster": "MISSING_NATIVE_CAPABILITY",
+        "capability": "order_business_amend_responses_v1",
+        "empty_roster": "ACCEPTED",
+        "financial_dispatches": 0
+      },
+      "elf": "79693973fcae9d6d2b0068418e884063733eb06d5dccb282c9dbf21bc54bf53f",
+      "native": "ced1592c1adeeb19b5b2f044a75923f8c4508deff1af0b1020a40107f6841ff9",
+      "sha256": "347f303aaa89653981f63921517ae18367a059b679ee814d816c9a1fca6383aa"
+    }
+  },
+  "new_financial_executions": 0,
+  "oma_checkpoint_and_reader": {
+    "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "native_cash_authority_open": true,
+    "reader_cases_per_role": {
+      "direct": 185,
+      "rebuilt": 185,
+      "source": 185
+    },
+    "reader_publication": "0e9b142d55214a6844f7dbd8f6b207e1d6d0df5d",
+    "ri_final_rollback_open": true,
+    "rollback_publication": "b79f0bbb5049145edce7dd2b74b9f35d2d916e1c",
+    "scoped_same_generation": 9
+  },
+  "owner_core_added": [],
+  "owner_core_changes": [
+    "src/quantbt/backends/_order_business_reporting.py",
+    "src/quantbt/core/financial_transport.py",
+    "src/quantbt/core/order_business.py"
+  ],
+  "owner_depth_profile_cases": 20,
+  "owner_rust_changes": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/business.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/business.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "rust/native_event/src/order_output/frontiers.rs",
+    "rust/native_event/src/order_request/business.rs"
+  ],
+  "owner_wide_custody_open": true,
+  "pack_sha256": "703532e1e57d45860457766a892d221a026ad09254e2fa23a3320e753c030c54",
+  "parents": [
+    "130087e76c53e982961832c9b7590c7a3ac7714b",
+    "3d82bb7ce4502b0eec5baa9da582f4c2aebc944d"
+  ],
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/modeled-amend-business-ack-132/native74/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "158a6650d480fea4ff9c49f6aed56f42d309b3e1c045c019ed0592224c035def",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/direct.xml": "a2c9b90f2cbbd7501ac16656d5cdbf509318537eb9fcdf863b3971029a842eb6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/rebuilt.xml": "5b5a29b6a7e0780d2d078362e71a7ba7dc91969ef1e7f42705045dc6707425c9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/source.xml": "8eb71f67b185bee3173a3116335ba0dc11c0ea2a62ceb5a8e41fe0ec743aa101",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.json": "3ad0170b1547da13642d33b26982888916e89cb34bb463d38c28ee264c5daea3",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.json": "0969fd37997072c86398c10c6b75f15188b0d3220cfbbcdaeae717560c05a90c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json": "85305e17fa20fb8c95e0c09d67bf27422d1fd977c1c5253fdbc29f832a774774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-maintenance-business-ack-131.json": "798cb4155ac4d294a9b7e004e0b1e1291c70ac6040b711f0daffb02fa20bc210",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.json": "7028ae45c1c098f8ed234aab563c0d3ca093f119338352cace5b85185872ddf3",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.json": "8b7b2d37c7f3839b4f1b13e1227b1738784c10353f7652a3cec98d29b004504c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-131-maintenance-business-ack.json": "e31bedb6fe246642fd84d1bd6ab08c3f7cb6647ad3d72ae472e683a2fab85f5b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-253-static-maintenance-business-ack-131/retained-control/synchronization.json": "f0677055cd0bac62796b8eb4541aeab0102139b215ddfe8472f6366f4834d73d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-255-wheels-maintenance-business-ack-131/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "588da40ba31c44af101dd11052a2e343a640d2d4c87bd08916f179941f25f772",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-255-wheels-maintenance-business-ack-131/retained-control/direct.json": "d3dba4ca3ccfd6c874d468119b13e88d42f72d1ac232d3580dd7c218b3ed43cf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-256-reader-maintenance-business-ack-131/retained-control/restore.json": "e026915f89beb84ab4b6e32a8b3b1683ebdd13e4279956dd5d0b82d0a3737aa2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-256-reader-maintenance-business-ack-131/retained-control/source.json": "2bc4514f92a69cd1b8d86ada23ae72211f3789df6fa416a57b0e8ee6c6cd4389",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-batch-predecessor.json": "e121178e3044e9054dd3ecb257bc94a5c87175533f560b81e828972c57d32d74",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-business-frontier-predecessor.json": "f730db192b6bcf471f620666d862711eecf716e85634f38eda7e3915b6829a35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-claim-correction-predecessor.json": "7112c35ded7531c92c5a91836abe4fd0e27908d5f88c86de08d0976f7923f53f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-claim-predecessor.json": "281daf8e3dcccfb558f3fbe8c3226760f176fb1512c200cde61c2b1db69b2bae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-completed-predecessor.json": "da63cfe96a30931d73e42ee403ef09f4d781f71d5b5df7500a244c01a06edd4f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-correction-predecessor.json": "db4506400785cc2f3e2a869fb4dfd53aa50077c2408149a8ed0c34e045c6a735",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-current.json": "e06c27954b9e0e8550a64d32112ed98c044c6dc6fd5c467673d1621bd25a168d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-direct-correction-predecessor.json": "69990906a0179c320674a0efb2d15baa8a962f95bb484adb71ead02c1fb54cc2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-legacy.json": "cd78ce28864ec272596913de98f28304c4d456163b9da6ae3925a5c5e282ad16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-maintenance-predecessor.json": "110138cb2b9d815f6ca60c63cd42ef9b6159d11962c94a89770cb1f13b6668ed",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-position-predecessor.json": "01d46a9125a03c1b0c31a09957bfb3565a1710cd6ce8b371a363eb76d824f762",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-predecessor.json": "6e6f79d7c75d91804e648e356abbeabce95d3b57ac1feda9d9ca933421a22387",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-product-predecessor.json": "e421a721615b39da9cc1ab1848e4be4feb8c5bbd74b9c5ae85e356d847c410a2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-settlement-predecessor.json": "6da0e651b412666bd3e86d36c52f0a8b0163a162d26b41d242284847be25df2f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-terminal-predecessor.json": "556d5ff7c4e2d3c6813e803e1a33acb213c88de829b636c7bec11641fbe25caa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/direct-working-predecessor.json": "260beb0953e65359cb9e4cb43cd87ce06b54688694d9977df7e8a2ff357000d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-batch-predecessor.json": "b297de6d907e44b82534784b4c58366e28a7b836757d08d69c95de82187e41ec",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-business-frontier-predecessor.json": "6290c7b26b5047c6160d86bd651fee3b7e17b1af51b59f46d30fbedfa302f8ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-claim-correction-predecessor.json": "ba7dbfaffac0e3888e8e9973a0a3f9ec4299a56d077902f8a4816da3186630d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-claim-predecessor.json": "1583baca765eae8dcd289629a7f4d973b9a9b02f9e63cf284ee5b10e6cca5ce2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-completed-predecessor.json": "b76302f63432e1fc4911c6ccdaabc404d623f27a4b02cf533ba99306ee091be7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-correction-predecessor.json": "a545fc1c9513f14e9c6d8d41a45442d9511e018b04451bab304521caf418c6a3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-current.json": "d7331e3d97caa0ad19b7e73f5ec9c2cac87169aab395de2ffc6dff16e0a9acd1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-direct-correction-predecessor.json": "b3cb29fb2d55f467b3479267559730f68fb208b487e0e3640bd7518b0935c5cd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-legacy.json": "efaad4000e5e10a60f30c465a85d8d2019f9f751cdeb6606b663d5063e204cc4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-maintenance-predecessor.json": "f7fd6beef6480c4834fd18adf9178f6afb5f5cdacf084a625ca4bdc1df0df8a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-position-predecessor.json": "16ed72c7a8e2fc9b4bf5f6019638c46fd10c355093100dabf3d3e6567a116e64",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-predecessor.json": "1ceb4fc2fd8a318e13cc9104c9474ec47a1a09a42782659452f24438012329a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-product-predecessor.json": "ea1da3e94f226e282af536304c93611f7d3eb9350b8a3b3da6d512339bf43837",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-settlement-predecessor.json": "22ef268c7fce9fb4697541583928802fdf70e23f32b552847c154c9f7dc46aae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-terminal-predecessor.json": "f9510c5a22746dc3907e65b9a12112019018c50722b5ede5e9660ea1fe69ec43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-257-ingress-maintenance-business-ack-131/retained-control/rebuilt-working-predecessor.json": "654ae64cdf947f6e723ae4c23fe3a17282fee125827307349aff3cbe5f1c33ac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132-first-fixture-mismatch/retained-control/synchronization.json": "65ed27a41af714368dc2490226958e69a4a6fa290f255dd054087e1f56b51a9f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/admission.json": "3621f2f7310200579bb1cf8943bfb8acfad94d4d91b7fe222ff240d72a59510f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/journal.jsonl": "dffca17a0892bdcc9cef66f450c8037055b7ab80a63341f5003554dbfae9fedb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/retained-control/candidate-parent-relative.pack": "703532e1e57d45860457766a892d221a026ad09254e2fa23a3320e753c030c54",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/retained-control/candidate_pack.json": "21f8581785433dc587f623098560e717a95efb4ddca995266acbfed6f9ad61f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/retained-control/fixture-identities.json": "272c86ada9c3b81f9f4510c14e34717147bf9f42f641fe561feb8041fb5ae84f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/retained-control/retire-composition.json": "b87894886a1c18ce9a1cb3795736345c997f988c1d6728322e4690552a30097e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/retained-control/synchronization.json": "65ed27a41af714368dc2490226958e69a4a6fa290f255dd054087e1f56b51a9f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-258-static-modeled-amend-business-ack-132/verified.json": "41c59f3210f1f074f0472297f1366092748815805d3e406e846f399d7219854b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/admission.json": "8c393230a52c73319bddaea98117dad55c6614a3afb67ff0252005fc6d3e8645",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/artifacts/quantbt_engine-1.2.1.tar.gz": "fde3ac203edf4f7073b5031248bf6a1b83d4c03596eae8a84e65d26e160c2568",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/journal.jsonl": "8b0fe59a167a9073f4c7d0a2323f4856a5c3a4ec034d9bb1742bf448c8802cf5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/retained-control/retire-package.json": "f5ef23d2f05232b2d273dbd2995b84994052abda55f079287cff85b23ec2cf56",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-259-sdist-modeled-amend-business-ack-132/retained-control/sdist.json": "b4eb7f8ee6c92b4e851d868961b7f5a494e5926a994e5891fd8566dbf4e2e762",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/admission.json": "6e2cb3776e1c8ca1bc91b198ede198a538fbe3be11fb8d54b0a93ec81dca4530",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "aea501fca187250e7b1f3805b160bd17b2d18cf35726be4c3b97c223f3e2dd80",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "aea501fca187250e7b1f3805b160bd17b2d18cf35726be4c3b97c223f3e2dd80",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/journal.jsonl": "951b2273c407197826aa1ccaa874ce3a389a632cf3333867822a5211414e0c39",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/retained-control/direct.json": "056fce082ac7b34ca532f1df309d5b57f07016084f9a2a79e06246c84b5d21ca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/retained-control/rebuilt.json": "d61e460f5d54e63f75fbd21f4f919cce09e04d4fa547b11878730394d2aeb8c1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/retained-control/retire-direct.json": "7ef0d088ed59eb25c5db9f2f048cad30411dbf5d0b8cae4f9dbb02c046ed30a5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-260-wheels-modeled-amend-business-ack-132/retained-control/retire-rebuilt.json": "9382d9900b993244cb06e29f961a881005c39b84a336a703c81e63e179b34dca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/admission.json": "73d589f6a267f490334bdcb568b653b5ad9980683f9146b5879f4facc525c499",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/journal.jsonl": "cbfdec4a3a59c445e2220ff3e234912d87d0e6c7cefb56216b0bd62e53a3b201",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/cleanup-direct.json": "4bfbab0b36ff22e005902e53e778a36dc52ffc786ca6cd2c25a9bc7662ec9643",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt.json": "17d52bf554896bab6ccbff07e5a9df43049b80515bcc048ae0e9f425026fe259",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/cleanup-source.json": "0c055b07071cea6691c0dcacd3668456512f57fc97790d55dacb0c180f85bea0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/cleanup-terminal.json": "4ab4a1ac216b9732f92fea56e1036b5a90910393a1b4a59c878714eb6529f259",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/direct.json": "a8468632137e33dc7c9a29dc07ef0ab0dd2c5f24a3d8cc30fc8408c8343a078f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/readers-direct.xml": "6e69684ccd31ae7ce9fdd570f58abf12ab6fe9dc36dc23753859d5890f89643a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/readers-rebuilt.xml": "49bc3393138d4d7c1592b961196c89fbc1d7a968f93bbb4043e20993b6e4c917",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/readers-source.xml": "5c6b0f3f2a61f7c1d9c7e6c965dc3d0bfd4c90a656badec3b8401ee8af9c8d25",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/rebuilt.json": "eb3f35ca394b6e443c60b4f2046db1d4f4680de1a4460a8761f6b84b8d5b6767",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/restore.json": "c662b4b85ad5e64f61c60f0077c38765f7dab61633ba6208b2c87f7541b927aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-261-reader-modeled-amend-business-ack-132/retained-control/source.json": "3ec0980ab72a4386198d52cada25d8eb3d2aa05cef5bf7ba8525aa2ac5e1f777",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/admission.json": "bc62a0ea7bf6dd25b74cdf5b9716e3010f71843b413a578a57f8762b08bb638e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/journal.jsonl": "4ceac8fba94022343d22f702c72ab80e39ff5c61cea19560261d52d4666910ba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-amend-current.json": "758c49120582862fd411bc71072717403df9570b7d59fe014a2059b980e04944",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-batch-predecessor.json": "d4b34be2bc6a37c417f0d1bc17d6cdeb53382cde4ddd8bf99118e0de02a289b8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-business-frontier-predecessor.json": "d5a6c3bd15d02892f11f2aa6fa5970df2827d62a9e6663aefe3256342fa632f9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-claim-correction-predecessor.json": "115c9ae2fb226b78e4b6ce12d0eebfc5a4bc91c54de11c067db1a42c43a9bb73",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-claim-predecessor.json": "744e0fbf4851efce4217fc0252a4eeee1e986664eb0236fada213e3620cc59a4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-completed-predecessor.json": "91050637a970f580a8bcef3d5fde1d120315570205c7a2d5c31b5ba1686b0608",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-correction-predecessor.json": "40bbc613386283762dabde7a663ed79e559922f7bfbde85841b5b69ab75c51bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-current.json": "14c841ee45a18eb5be2a3290d4f1cac47eb32bee9110174cd856efe5eb2fba30",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-direct-correction-predecessor.json": "bbe597f5e7d70f84856fa6c8aa0a7d40766f6877161d1888a3e8bddd09f1795f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-legacy.json": "e20e34ad006a27cf7cfdd0e7e5500d7a3eaf61f72b163037f956d58329099ef7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-maintenance-predecessor.json": "ac66cd3b87ccc25d94bade4099b2ac68041b6f56fb04cdd9b3e0be69a2b43320",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-position-predecessor.json": "4c7a2c3b4771cef3be95b89bde8b90e6bb093c7048410ddab60b046ccfb3f3fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-predecessor.json": "a00aa2a819eed438da22ad0b06d1ba110b01e66ff04cc795f639db707b88d9f8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-product-predecessor.json": "de82011d565dbca19a52c76cf01e41dc05ac9519303acd34a09ebdd531fa53f5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-settlement-predecessor.json": "aa5ce42177a1c1a30c24bef62a54dafec962f810a09643f9baf2ba3074a532bb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-terminal-predecessor.json": "5a6a153d726f8f79b6a9d13677820a17dd3a3c6ac2347746191d7d586b19fc7b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-direct-working-predecessor.json": "b7e69f77b1de78f3fe9102d1c38a00fbf7b2e7d432735a465b7843dd805d1f64",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-amend-current.json": "0f9d59f1e0f0eec03bf4e6cd397c0e93d71c4e75c52c728bfe9c60227d299403",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-batch-predecessor.json": "9a144670fe6f45df98501bc36735b3fd0a684f9eb6a93988ac24722e92352e22",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-business-frontier-predecessor.json": "df581da58beebd67f2e612ca9443afae14f12e922ba0385c1779349bfa298c40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-claim-correction-predecessor.json": "a9074d39c4c977ee1be40976e0d78e75d462a4c870d8905b337764e05d7a1cf7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-claim-predecessor.json": "58e261b181b2787c2fd6cc668694d13058bd576cee327ba5c7b78659a2085056",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-completed-predecessor.json": "ebbc3672a173b59179551dee1a130176e98ece015232ecc652058d680fbe0ec6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-correction-predecessor.json": "f67b43b85e0d7b0ef3c272e010d8e4152d48fd63db1d15648b1be2d34468116f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-current.json": "7eeda8180cbc30e611531527888eac47508558d3a15ef708d583e4bb7c5b118f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-direct-correction-predecessor.json": "40f74682cfed0f42334a1d997303a0571066a0e549f1b38d0256d0f49992532b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-legacy.json": "984335b97b353454c5eb3936ca608c39c2d518a3a95620bba3655670d9f70560",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-maintenance-predecessor.json": "61b2d2756ed2cd5b50d98da2382ed85604b6703027f16ab04a9f9bdfbffc8f9f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-position-predecessor.json": "59871814def4bf4bbf69fe5f00a484abc0e497bcb6fd4cd0c3ed7e8e187374d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-predecessor.json": "69dabd8fedd8f7a9b4ae0ee00961a58b44106d43fd59a53853b8f5adcb7fc06a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-product-predecessor.json": "428339f713c8b9f9e4a4a244e8618a86500f43624cf2e9e7798513e85e814430",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-settlement-predecessor.json": "9b18b8ff7ff342b1aecd0913f391f0704739c59278952dc540827b521d6c77e5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-terminal-predecessor.json": "8a448ce1443f841bfadbfb5ad8781186e6a335ec5d5d7d467531857040ebd9c8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/cleanup-rebuilt-working-predecessor.json": "9f4a2875f33fb1930949368cfc67c493d783aeb8872796087e94f2f6bd9b3ec4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-amend-current.json": "25584dfe2ed4cf6501f76d2dd9402e02e8952af113395705c5f3b7d7b6f9d39d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-batch-predecessor.json": "881d7cd184d648d5977a33718afbb125aff63324d76565993cda1442321edbd2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-business-frontier-predecessor.json": "fbfc7acab5ba87a95a4bcd92737ea58d184cb91053cf455c2c5bc5b9674e9234",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-claim-correction-predecessor.json": "07647d452b76f393ec7ec658612c08371b75bad0346e84a6114ff0ef978cc71f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-claim-predecessor.json": "3473493bcc3ef6de1dd35221a442b0cf5a6f5b83aef32accc24543d9b1d035de",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-completed-predecessor.json": "a59658b702ff9a4a608d11960ed216b847d243798f41670dae9d60ad22fc8571",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-correction-predecessor.json": "9174e99a63ab1b5d69d2f339c7b28413c921ceced5f5d86dbab77525c3da258c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-current.json": "690b16125c57a007cba08d2120948e88eb4a9cb353520892367c55cee819fe9e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-direct-correction-predecessor.json": "232595dd59087228e25c43de72422fc4fe73d4dfa2eb141a6d1f60c6fd41d5c6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-legacy.json": "ab3796717b651b03650ccfa43fef68b00e9e74ff89c57a813852439eca402a45",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-maintenance-predecessor.json": "ea85d8c380d12fa6cabc342f5e5ea229e2e09dcc831b3a9b897eec817d440a12",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-position-predecessor.json": "6c5f0c0fd78512961e81c1ff0fa1338e31f257f34a0621ce2fe9a1e919bd6105",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-predecessor.json": "b0674e74296393b6339bd570e4e2c20ea507e5a14dd40ad32d30938d759e81dc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-product-predecessor.json": "f1cbb78b2149ab3d5a657fa257be26c616f7a86d2ecda8e1eeaf98cb37d46a13",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-settlement-predecessor.json": "427cf0235916de57c5c93a2a9b075b7631cafc9e26f09d3687d6f4d8c65ad227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-terminal-predecessor.json": "ac01ff6addce403752ec4bc33e48edccedc9272ca06a54db3b6db722edac1e91",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/direct-working-predecessor.json": "248db6bb3e4122371dc84edafe74a907cf62586f8dfc23f6ec3470d455e2b5cc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-amend-current.json": "960512f59b5233312ef89ccd1e121e3bf2984280fa3adbc57807d7dafd812d36",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-batch-predecessor.json": "0882302b05e7293ec35f5dd8c2145739018d3c1a48b4dc93d90210c7a40ad4f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-business-frontier-predecessor.json": "6322874b6d39956c42dbd5636b27dfad381603959786c2a7944536e8c79f2a49",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-claim-correction-predecessor.json": "f181fb704c6a75f208ec2139431aaa19923a56dfb1b649a12d26cd178f5089a7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-claim-predecessor.json": "f60c5f1ee427179a211b14ba97ff2d73e183189821b69a312d0d818221c321e1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-completed-predecessor.json": "bb11c6a60adf54d5277e64f9ce3d51b93b0654946674515ef9bd14a57ccd298b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-correction-predecessor.json": "0e6a8ecb6854601e62cdc7ba14fd684c184edcff46f2d3f9c941404110dda7b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-current.json": "cc5d19a5ae2a588f80adf9fc194350a28683ff81a56584570bfab3894a890f26",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-direct-correction-predecessor.json": "da186ea6b37897354a6029b5ff403f72e51bb7a15ecef338abe0d230abc83b1b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-legacy.json": "8dee5c9a8b46d7c06aed3684175b187434029848202ed274d3d87c51e0a4b922",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-maintenance-predecessor.json": "0c85c79001162fc0722c8443c79ee755a6a28330ee71512a6dc4c0eb0aaf9cec",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-position-predecessor.json": "fb02fbde61206340738be1c1f8f690e8c0379e278ff314277f127106044a5b91",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-predecessor.json": "3cdfad8edd7f4c326a3257fef552cceb5ceca398cc9e377e7b9eb4bd45d378e0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-product-predecessor.json": "bf5fa351d615a61c7869a1c58f95c9ba7aa22221a593125a968af9a29b8c33d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-settlement-predecessor.json": "2b964886784de574742cdb143661ef7eb86578f2f61daf4a247b8398b00ab347",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-terminal-predecessor.json": "d5372cf27319a38d43548c713fb2e5d74b711290a6b7cddfa3493f3cc796e79e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/retained-control/rebuilt-working-predecessor.json": "347f303aaa89653981f63921517ae18367a059b679ee814d816c9a1fca6383aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-262-ingress-modeled-amend-business-ack-132/run.py": "7bb63c65a064fb4f99324c614805a539039b9724b7a31e88756c1839eb395815",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-258-static-modeled-amend-business-ack-132.first-fixture-mismatch.outer.log": "f58ca243307b5a70260071d29f446ab018748cf2987042727c3179b5d8b154b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-258-static-modeled-amend-business-ack-132.outer.log": "90c866b0ce4c6a9f2ef7c49a11d22284ac63fd12544bc6e3898c6f93fa22043b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-259-sdist-modeled-amend-business-ack-132.outer.log": "6a9f9d51645fc2ff9853fbb1df7ce9d9a9c24961263662956c823c76cd66dcd1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-260-wheels-modeled-amend-business-ack-132.outer.log": "081dd839afd86adb542f0ba08c380ed6b51158e68731585b88ace8ec487b4bc9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-261-reader-modeled-amend-business-ack-132.outer.log": "c668da262ced54fef4ea01527f37be32e87d029e66dfeed88182020765987c87",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/attempt-262-ingress-modeled-amend-business-ack-132.outer.log": "30a254f89d9ae8256279b7775598dc6e3cebd990919d73100d720600a1aecefe",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/execute.sh": "226ea7ed353f802ed21ac09b363fba22d50cabeff202f8485b6b62b16bdb756f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/ingress.sh": "3123ec795384c00c095a634bd909551af6ed267e05d76460d41416ab734cbe17",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/modeled_amend_ingress.py": "be402d5c39f9352349560ae164ec96ad4a826a8cc621060c71384f7d8b33ae4c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/prepare-ingress.py": "5add73a7669279fb4c78d486d7102d844a166335b3242caf231403fb704f3b3d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/prepare.py": "98094aa1be51b0d9a31e0a3e5846a484511aa80dcec282680cac45ec30de5a16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/record.py": "e583066288b1794e553f56a94da25a92e3a7a4d6cfe3102c7a2d355877a4c7ba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/verification-admission.md": "22e2b965b1450ed8da6ecc78baf27f5b7653e90d7506d2c0c2dd6c1bf730670d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-modeled-amend-business-ack-132/verify.py": "21552baea6d3f756608fd926c0656cee90c2afe11f515bd028fcfa5dc7d13a87"
+  },
+  "portable_oma_expiry_guard": {
+    "adopted_release_gate_open": true,
+    "former_false_admissions_eliminated": 84,
+    "producer": "a85dfe040a0f2481ff52554eab58925e77985329",
+    "status": "OMA_GUARD_PORTABLE_ON_Q121_129_BEFORE_PRODUCER_ADOPTION"
+  },
+  "prior_installed_candidate": "01960984e22e1a3c62fbd573afb0284fb8ec99b4",
+  "producer": "130087e76c53e982961832c9b7590c7a3ac7714b",
+  "producer_at_exit": "130087e76c53e982961832c9b7590c7a3ac7714b",
+  "raw_opening_scope_closed": true,
+  "reader_cases_per_role": 281,
+  "ri": "3d82bb7ce4502b0eec5baa9da582f4c2aebc944d",
+  "roles": {
+    "direct": {
+      "cases": 281,
+      "junit_sha256": "6e69684ccd31ae7ce9fdd570f58abf12ab6fe9dc36dc23753859d5890f89643a",
+      "native_imports": 0
+    },
+    "rebuilt": {
+      "cases": 281,
+      "junit_sha256": "49bc3393138d4d7c1592b961196c89fbc1d7a968f93bbb4043e20993b6e4c917",
+      "native_imports": 0
+    },
+    "source": {
+      "cases": 281,
+      "junit_sha256": "5c6b0f3f2a61f7c1d9c7e6c965dc3d0bfd4c90a656badec3b8401ee8af9c8d25",
+      "native_imports": 0
+    }
+  },
+  "status": "SCOPED_MODELED_AMEND_BUSINESS_ACK_132_INSTALLED_OPEN_GATES",
+  "tree": "5f719f89f9cd665e526be3c4de05dced9f4aa33f",
+  "verifier_output_sha256": "2c0d95ed5ad23d3cc6782591ba5505876ac30f4e3d0bf0304fd408f84f1f86ce"
+}

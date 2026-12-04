@@ -1,0 +1,126 @@
+{
+  "a198_runtime": "cab1ba0d7b0f99c52eb50a051c80753502804cb3",
+  "base_commit_tree": [
+    "98626c9492795e8967486e87466dbd3b57731e60",
+    "858c165d95917d7f053e2651f9d0225d42f6c70d"
+  ],
+  "cleanup": {
+    "inventory": [
+      "cache",
+      "mpl",
+      "native",
+      "numba",
+      "tmp",
+      "uv"
+    ],
+    "observed_free_bytes": 32825344,
+    "observed_free_inodes": 29,
+    "pids": 175,
+    "pinned_files": 7,
+    "source_matches_tested_overlay": true,
+    "status": "PASS_CUSTODY"
+  },
+  "elf_sha256": "baa0d29e802ace4be27638d2bf91a772e3a5f07e980d686d61ec649022fa532e",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-199-source/cleanup.json": "fa668e32ed7e062b0ee624951d458788d55d9d1ea0f5f10ee1d3743d51907f62",
+    ".maturin/convergence-acceptance/attempt-199-source/entry.json": "e53df6232fd30f9e289b5f14aedde7ed9b10e1bc0e0d3cc013023181217ade62",
+    ".maturin/convergence-acceptance/attempt-199-source/install.log": "197f539291e2ba8d261e5935b23b0b16161a63173626644fb2e8110021a5f8ec",
+    ".maturin/convergence-acceptance/attempt-199-source/pytest.log": "2cf5b3d1148d573088055fe5c42d89ccaa940475333088953a9366aadaa4bf30",
+    ".maturin/convergence-acceptance/attempt-199-source/pytest.time": "5a0156b2fd93a83a22285a3fd23076611007938f0a530a574432ded72d112904",
+    ".maturin/convergence-acceptance/attempt-199-source/pytest.xml": "717cdd24e839ea7c64047cee852337befddffb9321a78b4d2df131b3897bf7ee",
+    ".maturin/convergence-acceptance/attempt-199-source/retained/sealed_batch_feedback.json": "6a284e429941edead83d18489ceafc96b2bf9aad62dede0d4d83140a2a5a2781",
+    ".maturin/convergence-acceptance/attempt-199-source/retained/sequential_feedback.json": "d86ff531c1f906bac409761c193b3c0e4bf7e1645f7875000c50ef277f8d5b49",
+    "docs/upgrades/oma/convergence-a198-native-lifecycle-installed.json": "40f51c4a31e1bb7ab9c4f8b4a1373ede77586354ff8eae998dff14b1d67e8262",
+    "docs/upgrades/oma/convergence-a198-native-lifecycle-source.json": "b2fcc8ca6f76482bcc012118baa9678c4955249c983666f89e3731edfbccfe77"
+  },
+  "native_wheel_sha256": "1e78144174dc953ef8aff9135f0fac006d1f7dbce3bc37754bc9fd67bef5f01e",
+  "passed": 84,
+  "production_runtime_delta": false,
+  "registered_oracles": {
+    "cash_spot_two_declared_paths": {
+      "quote_pnl": [
+        -40,
+        20
+      ],
+      "terminal_nav": [
+        19960,
+        20020
+      ],
+      "width": 60
+    },
+    "static_isolated_funding": {
+      "cutoffs": [
+        6,
+        9
+      ],
+      "depth_four": {
+        "closing_lots": 4,
+        "ending_cash": 124,
+        "fee": 2,
+        "health": [
+          10,
+          4.86,
+          0
+        ],
+        "quote": 82,
+        "remaining_lots": 6
+      },
+      "depth_zero": {
+        "closing_lots": 0,
+        "ending_cash": 198,
+        "health": [
+          8,
+          8.1,
+          0
+        ],
+        "remaining_lots": 10
+      },
+      "fill_receipt": 10,
+      "health_before": [
+        10,
+        8.1,
+        0
+      ],
+      "mark": 81,
+      "payment": -2
+    }
+  },
+  "remaining": "Installed checks and full public fine-data risk composition, named profile extensions and paper/live evidence gate.",
+  "scenarios": {
+    "SEALED_BATCH_FEEDBACK": {
+      "arms": {
+        "OHLC": "41e45b637082fd69851ad92526499546ee3ddcdd1fe7dbf4b1fb4d807d61409b",
+        "OLHC": "218019172dcd254e5c958a412634c9cbb1980820cd4383c6842518e6d4ee0fb8"
+      },
+      "path": ".maturin/convergence-acceptance/attempt-199-source/retained/sealed_batch_feedback.json",
+      "sha256": "6a284e429941edead83d18489ceafc96b2bf9aad62dede0d4d83140a2a5a2781"
+    },
+    "SEQUENTIAL_FEEDBACK": {
+      "arms": {
+        "OHLC": "7605c50aff37e614f3fff600d0d92a58cc5bf99654777794dec7708c3ed3d55e",
+        "OLHC": "85f89fe7b65ca4871a8cd220bfe776ea6c4eb8114a7120f4abec5f52bc08a4e0"
+      },
+      "path": ".maturin/convergence-acceptance/attempt-199-source/retained/sequential_feedback.json",
+      "sha256": "d86ff531c1f906bac409761c193b3c0e4bf7e1645f7875000c50ef277f8d5b49"
+    }
+  },
+  "schema": "quantbt.convergence.a199.native_risk_and_path_scenarios.v1",
+  "scope": "Cash-spot modeled paths, native static margin/perpetual, and recorded dated product controls in their own admission profiles.",
+  "source_overlay_sha256": {
+    "tests/q12116/test_oma_bar1m_scenario_pair.py": "6714b843dbb4571287d0942cb7730c8217749ef428821ba204ea1fdf1e419295",
+    "tests/q12116/test_oma_joint_funding_risk.py": "d99318bc59475415b6a80bcf74957389d0d193ee664250f76fbfba23f7c255d7"
+  },
+  "source_selectors": [
+    "tests/q12116/test_oma_joint_funding_risk.py",
+    "tests/q12116/test_oma_bar1m_scenario_pair.py",
+    "tests/q12116/test_oma_bar1m_modeled_path.py::test_first_touch_posts_native_fee_and_preserves_loser_reserve",
+    "tests/q12116/test_oma_bar1m_modeled_suffix.py::test_an_earlier_modeled_sell_can_fund_later_cash_admission",
+    "tests/q12116/test_oma_risk_actions.py",
+    "tests/q12116/test_oma_ordinary_margin.py",
+    "tests/q12116/test_native_maintenance_price_grid.py",
+    "tests/carry_q12105/test_venue_order_quota.py",
+    "tests/risk_q12107/test_venue_maintenance.py",
+    "tests/q12116/test_physical_action_product_funding.py"
+  ],
+  "status": "PASS_SCOPED_SOURCE"
+}

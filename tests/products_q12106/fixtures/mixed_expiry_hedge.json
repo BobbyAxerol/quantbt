@@ -1,0 +1,38 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-MIXED-EXPIRY-HEDGE-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "source": "Hand-calculated shared-account European cash call plus actual filled linear-perp hedge. No independent equity curves or private strategy.", "guide_sections": ["10.6", "16.1", "16.5", "16.6", "30.3", "30.5", "38.4", "Q121-06.W06"]},
+  "numeric_contract": {"encoding": "Exact decimal/rational strings; objects are field witnesses, arrays ordered.", "rounding": "IDEAL_EXACT_NO_QUANTIZATION", "units": {"wallet": "QUOTE in ONE account", "option_contracts": "CONTRACT, multiplier1 BASE/contract", "option_value": "QUOTE", "strike": "QUOTE/BASE", "half_move": "QUOTE/BASE frozen terminal displacement, not volatility", "hedge_base": "BASE from actual filled linear contracts, multiplier1", "hedge_upl": "QUOTE", "signed_claim": "QUOTE", "nav": "QUOTE", "local_delta": "QUOTE/(QUOTE/BASE) = BASE"}},
+  "convention": {"option_instrument_id": "SYNTH-CALL-20300131-K100-CASH", "hedge_instrument_id": "SYNTH-LINEAR-PERP", "financial_model": "PREMIUM_PAID", "cash_accounts": ["synthetic-shared-account"], "underlying_factor": "SYNTH-BASE-QUOTE-INDEX", "pre_expiry_option_value": "Same declared zero-rate two-state model as greeks_and_kink_policies.json, H20, K100: C100=10, delta0.5.", "funding": "0 explicitly supplied", "fees": "0 explicitly supplied", "hedge_policy": "No strategy is run. Actual filled short0.5 is an opening fact; expiry never sets it to a target or flattens it."},
+  "clock_contract": {
+    "premium": {"economic_second": 0, "known_second": 0, "paid_second": 0, "amount_quote": "-10"},
+    "hedge_fill": {"economic_second": 0, "known_second": 0, "paid_second": null, "price_quote_per_base": "100", "contracts": "-0.5", "contract_step": "0.1"},
+    "last_trading_second": 18,
+    "fixing_window_start_second": 19,
+    "fixing_window_end_and_expiry_second": 20,
+    "stage_times": {
+      "before_expiry": {"economic_second": 10, "known_second": 10, "paid_second": null},
+      "expired_fixing_not_known": {"economic_second": 20, "known_second": 20, "paid_second": null, "underlying_mark_role": "Observed index mark125 is known20 and values the hedge only; it is not an official option fixing."},
+      "expiry_recognized": {"economic_second": 20, "known_second": 21, "paid_second": null, "hedge_mark_role": "Separate permitted hedge mark125 known21, not an automatic reuse of the official option fixing."},
+      "expiry_paid": {"economic_second": 25, "known_second": 25, "paid_second": 25, "hedge_mark_role": "Separate hedge mark125 known25; held unchanged in this synthetic path."},
+      "later_no_unwind": {"economic_second": 30, "known_second": 30, "paid_second": null}
+    }
+  },
+  "limitations": ["No native/public account integration, matching, margin/collateral offset, liquidity or liquidation is certified.", "Before fixing publication, unknown option entitlement is retained and NAV is null. The known hedge mark does not supply missing option settlement data.", "Post-fixing cash receivable has zero local spot delta under this fixed-QUOTE profile; the surviving actual hedge has delta-0.5. No roll/unwind fill is invented.", "Local pre-expiry delta0 is not a full-chain or finite-shock risk-free claim."],
+  "cases": [
+    {
+      "case_id": "cash_call_expiry_keeps_actual_perp_short",
+      "kind": "mixed",
+      "inputs": {"wallet_after_premium": "990", "opening_spot": "100", "strike": "100", "half_move": "20", "hedge_base": "-0.5", "hedge_basis": "100", "expiry_underlying_mark": "125", "fixing": "125", "recognition_hedge_mark": "125", "payment_hedge_mark": "125", "later_spot": "130"},
+      "hand_calculation": "One initial1000 pays premium10, leaving990. At100 option10 and hedgeUPL0 ->NAV1000/delta0. At official125 payoff25 and hedgeUPL=-0.5*25=-12.5 ->NAV1002.5. Recognition:990+claim25-12.5; payment:1015-12.5, sameNAV. Later130 without unwind:1015-15=1000, residual hedge delta-0.5 remains.",
+      "expected": {"rows": [
+        {"stage": "before_expiry", "wallet": "990", "option_contracts": "1", "option_value": "10", "hedge_base": "-0.5", "hedge_upl": "0", "signed_claim": "0", "nav": "1000", "local_delta": "0"},
+        {"stage": "expired_fixing_not_known", "wallet": "990", "option_contracts": "0", "option_value": null, "hedge_base": "-0.5", "hedge_upl": "-12.5", "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "990", "option_contracts": "0", "option_value": "0", "hedge_base": "-0.5", "hedge_upl": "-12.5", "signed_claim": "25", "nav": "1002.5", "local_delta": "-0.5"},
+        {"stage": "expiry_paid", "wallet": "1015", "option_contracts": "0", "option_value": "0", "hedge_base": "-0.5", "hedge_upl": "-12.5", "signed_claim": "0", "nav": "1002.5", "local_delta": "-0.5"},
+        {"stage": "later_no_unwind", "wallet": "1015", "option_contracts": "0", "option_value": "0", "hedge_base": "-0.5", "hedge_upl": "-15", "signed_claim": "0", "nav": "1000", "local_delta": "-0.5"}
+      ]}
+    }
+  ]
+}

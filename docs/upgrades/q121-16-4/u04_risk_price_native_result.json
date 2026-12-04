@@ -1,0 +1,60 @@
+{
+  "schema": "q121164_risk_price_native_v1",
+  "status": "FAIL_RETAINED",
+  "candidate_role": "HELD_NOT_ADMITTED_FOR_PILOT_OR_RELEASE",
+  "phase": "Q121-16.4",
+  "phase_open": true,
+  "rust_engine": {"passed": 555, "failed": 0},
+  "rust_dependents": {"passed": 82, "failed": 0},
+  "initial_rust_attempt_retained": {"passed": 431, "failed": 9},
+  "current_owner_controls": {"passed": 28, "failed": 0},
+  "earlier_owner_runs_not_new_coverage": [20, 26],
+  "new_public_cases": {"passed": 10, "failed": 0, "synthetic_accounts": 12},
+  "broad_native_regression": {"passed": 2352, "failed": 1, "errors": 0, "skipped": 0, "remainder": "NOT_RUN_STOP_AT_FIRST_FAILURE"},
+  "compatibility_failure": {
+    "case": "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment[cash_positive-score]",
+    "expected_quote_cash_count": 99200,
+    "actual_quote_cash_count": 100590,
+    "source_diagnosis": "SINGLE_PRICE_LINEAR_FEE_GUARD_BLOCKS_EXISTING_HEDGE",
+    "full_packet_retained_for_failed_invocation": false,
+    "oracle_changed": false
+  },
+  "artifact": {
+    "native_version": "0.4.4",
+    "native_api": "0.4",
+    "core_abi": "0.5",
+    "platform_scope": "LOCAL_CPYTHON312_LINUX_ONLY",
+    "wheel": ".maturin/q121-16-4/attempt-001/native-wheel-risk-price/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256_at_staging": "74a8643bb806cb0405e0da034ed361ea50048f74247b9f55c4682ce174883022",
+    "extension_sha256": "31839d6ae420a00808bef0d79267a297aa1aa8627be5544607ef3f68e599a3e0",
+    "rust_manifest_sha256": "d9069589112b1da8a2d1786c1940a7b3ac5a0ee985ce999806f7b70ae3c969f6",
+    "rust_pins": 301,
+    "record_members_verified": 6,
+    "end_of_build_output_seal": "NOT_CERTIFIED_NOT_BACKFILLED",
+    "fresh_sealed_build_required": true
+  },
+  "cleanup": {
+    "status": "PASS_OPERATIONAL_ONLY",
+    "host_pids": 158,
+    "protected_files": 8958,
+    "hash_mismatches": 0,
+    "roots_absent": true,
+    "observed_free_bytes_increase": 1949536256,
+    "retained_bytes": 130506752,
+    "services_stopped": 0,
+    "environments_removed": 0
+  },
+  "resources": {
+    "observed_owned_peak_rss_bytes": 1263554560,
+    "observed_scratch_peak_bytes": 1951039488,
+    "command_seconds": 537.2365256058984,
+    "cleanup_seconds": 6.092157915933058,
+    "external_metadata_charge_seconds": 30,
+    "aggregate_charged_seconds": 573.3286835218314
+  },
+  "new_market_pilot_intents": 0,
+  "original_unspent_pilots_held": 4,
+  "other_native_cases_unadmitted": 29,
+  "later_phase_started": false,
+  "ci_push_release": false
+}

@@ -1,0 +1,41 @@
+{
+  "affected_dependency_policy": "explicit route/contract/profile graph, no whole-study optimizer rerun",
+  "benchmark_plan_ref": "benchmark_plan.json",
+  "build_or_dependency_install": false,
+  "commands": [
+    "$QBT_PYTHON -B -m tools.q121_baseline.capture --output NEW_IGNORED_LANE",
+    "$QBT_PYTHON -B -m pytest -q tests/upgrade/test_q121_baseline.py",
+    "$QBT_PYTHON -B -m pytest -q tests/test_portfolio_account_review_fixes.py -k 'funding_daily or gapped_funding or opposite_side_execution_fees or partial_reduction'",
+    "$QBT_PYTHON -B -m pytest -q tests/test_phase30c_native_event_endpoint_lifecycle.py -k 'accepts_order_commands or converts_legacy_intents or bracket_uses_parent'"
+  ],
+  "evidence_count_policy": "pytest cases, actual financial invocations and requirement rows counted separately",
+  "host_profile": "baseline_manifest.json",
+  "limits": {
+    "cpu_threads": 1,
+    "disk_reserve_bytes": 5368709120,
+    "financial_workers": 1,
+    "per_case_timeout_seconds": 60,
+    "retained_bytes": 33554432,
+    "scratch_bytes": 67108864,
+    "suite_timeout_seconds": 600,
+    "working_rss_bytes": 1073741824
+  },
+  "network_in_test_run": false,
+  "phase": "Q121-01",
+  "phase16_only": [
+    "fresh wheel/sdist installation",
+    "CPython3.11-3.13 Ubuntu22.04/24.04 matrix",
+    "release artifact certification"
+  ],
+  "schema": "quantbt.test_execution_plan.v1_4",
+  "seed": 731,
+  "skip_counts_as_pass": false,
+  "source_baseline": "626805e88da14c92057f2db113c6766a923ea40f",
+  "status": "Q121_01_REGISTERED_FUTURE_PHASES_NOT_RUN",
+  "suite_classes": [
+    "TINY_DOMAIN",
+    "MANIFEST_MUTATIONS",
+    "BOUNDED_EXISTING_REGRESSIONS"
+  ],
+  "timeout_is_pass": false
+}

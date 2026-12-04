@@ -1,0 +1,783 @@
+{
+  "admission_sha256": "6c04d7076d23b548d0b2e588c34daf0affd427c7fe3e737f7eb4c25f35aa2680",
+  "architecture": "PASS",
+  "base_commit": "074d060e540f80a7f8f59e2e1aae4513611fdf5a",
+  "baseline": {
+    "core": "a7f6ee59390a1860ece7daf9f0b27a027244110273ad7cdac5add4414592ac5b",
+    "elf": "da9613a25ccc380b6ad1036ab7e393732b187f8162f13d7d553a4a31dcb969a0",
+    "rows": {
+      "batch/False/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              91,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 6.0,
+        "funding": 0.0,
+        "net": 2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "batch/True/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              111,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              91,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 6.0,
+        "funding": 0.0,
+        "net": 2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "group/False/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              90,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              105,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 6.0,
+        "funding": 0.0,
+        "net": -5.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "group/True/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              90,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              105,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 6.0,
+        "funding": 0.0,
+        "net": -5.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "product/False/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 10.0,
+        "funding": 11.0,
+        "net": 78.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "product/False/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 10.0,
+        "funding": -1.0,
+        "net": 62.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "product/True/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 10.0,
+        "funding": 11.0,
+        "net": 78.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "product/True/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 10.0,
+        "funding": -1.0,
+        "net": 62.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "adc46d9d1df2f26eed792066d5fef37eb327deb11649ce286c5ba2a6382f4152",
+    "direct_wheel": 732,
+    "focused": 34,
+    "new": 10
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+    "host_processes": 171,
+    "native_wheel_sha256": "d85f504818cd25032514f5a704ad1b3679d6e435aeffc3ae8cb0317c2f3fdff7",
+    "observed_reclaimed_bytes": 307732480,
+    "preserved_hashes": 663,
+    "scratch": "/tmp/quantbt-modeled-action-native-pdkkrcll",
+    "scratch_bytes": 304930816,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "e9c3ff057af7b352fca71f751c00d153e843a83ffa9886c448a9d80c8d1c428b",
+      "cases": {
+        "group": {
+          "cutoff": 13,
+          "packet": "8cfceaa133f65deaf66576debd5a6aa3c2565f14594d8a875b65437a2937a79a",
+          "scheduled": [
+            304,
+            350
+          ]
+        },
+        "product": {
+          "cutoff": 19,
+          "packet": "32c1aaf9b95542b80e5ccc6b068fb802434b8d72858a43f82c4f32a5cd1fecb6",
+          "scheduled": [
+            350,
+            351,
+            2050,
+            2051
+          ]
+        }
+      },
+      "core_sha256": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+      "native_elf_sha256": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+      "pid": 13
+    },
+    "restore": {
+      "archive": "e9c3ff057af7b352fca71f751c00d153e843a83ffa9886c448a9d80c8d1c428b",
+      "cases": {
+        "group": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                90,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                105,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": null,
+          "clock": [
+            [
+              350,
+              350,
+              0,
+              12,
+              14,
+              32,
+              0,
+              "Exchange"
+            ],
+            [
+              304,
+              304,
+              0,
+              16,
+              16,
+              22,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 6.0,
+            "allocated_funding_cost": 0.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -10.0,
+            "avg_pnl": -2.5,
+            "avg_profit": 5.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -2.5,
+            "largest_loss": -10.0,
+            "largest_win": 5.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9930555555555557e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -2.5,
+            "net_pnl": -5.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.5,
+            "profit_factor": 0.5,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 1
+        },
+        "product": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1091,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              -10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": -1.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -109.0,
+            "avg_pnl": 31.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 31.0,
+            "largest_loss": -109.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 31.0,
+            "net_pnl": 62.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.5688073394495412,
+            "profit_factor": 1.5688073394495412,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        }
+      },
+      "core_sha256": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+      "native_elf_sha256": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+      "pid": 14
+    }
+  },
+  "cold_restore_count": 2,
+  "compatibility": {
+    "cases": {
+      "incremental": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              105,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "restored": 1,
+        "suffix_fills": 3
+      },
+      "restatement": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              105,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "restored": 1,
+        "suffix_fills": 1
+      }
+    },
+    "core": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+    "current_elf": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+    "original": "318773e1e9196c0c7e193cbd35c395e2dadd02cca8469cc4080928ae725e5d22",
+    "original_elf": "da9613a25ccc380b6ad1036ab7e393732b187f8162f13d7d553a4a31dcb969a0",
+    "pid": 15,
+    "scratch_absent": true
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "fd9b08a0a076a1bbfcb1093a018778db25ec800ed86bac5ecc94b6b3fe6c82e3",
+      "sdist-wheel": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+      "wheel": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137"
+    },
+    "build_manifest_sha256": "fe8fc3a8f3aeca3c5c35c670578fe3f2cdf5d0513dda9e28ae30fb650236622e",
+    "reused": false
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "ffebe1f0d4507eb0f7c4a860b61064172e39868d344a10b142be15e1f8341d01",
+    "smoke_seconds": 6.943566703237593
+  },
+  "native": {
+    "build_receipt_sha256": "f1d3e612590c3a74c47860a214e52619eff27f81db32dadd1092358a2cca1798",
+    "elf_sha256": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+    "wheel_sha256": "d85f504818cd25032514f5a704ad1b3679d6e435aeffc3ae8cb0317c2f3fdff7"
+  },
+  "preserved_failure_sha256": {
+    "baseline-fixture-arity/baseline.log": "a40437ade49716ae41452aecb05c274185ab64b0693f195b3c7e8bde5f05265b",
+    "clock-frontier-oracle/native84-source.log": "4534720294a3e842d0f2853cbf6e1d613975ce401b72558164599d3294110dad",
+    "cold-inclusive-cut-oracle/cold.log": "f4bfca52f1a07cb7aa1288c66daa2f5dcc4591b10e876f687e2c72d4ff64c400",
+    "fx-operation-oracle/native84-source.log": "4b4fd58779d920d52bc9d022aaf46c0f534f2c3b3970863a16262bd599ab859c",
+    "poisoned-audit-oracle/native84-source.log": "2223df5a64be8bec7d449fbbf6eb20cb8d8b07f711de5a935f056d9b34402443"
+  },
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "fdf20a47416dbc2d3900f066397dcc07169fb60509035ac718a69ba500b76e0f",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-modeled-action-native-pdkkrcll",
+    "/tmp/quantbt-wheel-join-2ino_6kj",
+    "/tmp/quantbt-modeled-fx-core-2a6f6rbg",
+    "/tmp/quantbt-cumulative-handoff-zvlo5to6",
+    "/tmp/quantbt-atomic-corrections-cold-7_l2ga_m",
+    "/tmp/quantbt-modeled-action-rust-vrprb7bs",
+    "/tmp/quantbt-recorded-atomic-baseline-ionlsmj7",
+    "/tmp/quantbt-atomic-corrections-cold-4w9g8d1w",
+    "/tmp/quantbt-recorded-atomic-baseline-_a1xamio",
+    "/tmp/quantbt-atomic-correction-tests-rj758ghi",
+    "/tmp/quantbt-atomic-correction-tests-gggbqsav",
+    "/tmp/quantbt-atomic-correction-tests-lyh79298",
+    "/tmp/quantbt-atomic-correction-tests-4_3rtwsv"
+  ],
+  "status": "SCOPED_NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_PASS",
+  "whole_requested_program_complete": false
+}

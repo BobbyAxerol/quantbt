@@ -1,0 +1,421 @@
+{
+  "schema": "quantbt.q12115.acceptance_coverage.v1",
+  "status": "SOURCE_COVERAGE_REVIEW_PERFORMANCE_AND_CLOSEOUT_PENDING",
+  "review_date_utc": "2026-11-07",
+  "current_reconciliation": {
+    "policy": "Original review findings below remain historical; these main-lane executed dispositions supersede only their stated missing slices, not full or installed capability claims.",
+    "H01": {"status": "SOURCE_COMPOSITION_PASS", "proof": ".maturin/q121-15/attempt-001/acceptance-final-reconciliation/receipt.json", "scope": "Legacy dict/typed adapters liquidate, reset, then match a fresh tiny run; equity999.9, initial margin20 and position1; no old liquidation state retained."},
+    "H02": {"status": "SOURCE_DECLARED_CONTRACT_PASS", "proof": ".maturin/q121-15/attempt-001/acceptance-final-reconciliation/receipt.json", "scope": "Fresh strategies on reused immutable preparation match; fee/slippage shocks change actual policy decisions and early positions. Existing template-content mutation and foreign-owner rejection remain required. Not an arbitrary user-cache certificate."},
+    "H03": {"status": "SOURCE_SYNCHRONOUS_SINK_PASS", "proof": ".maturin/q121-15/attempt-001/acceptance-composition-current/receipt.json", "scope": "Blocked sink cannot complete/commit a chunk before return; sink failure stays failed; saturation/idempotence/cancel-prefix existing test rerun. No fsync/crash-durability/OS-OOM survival is promised."},
+    "H04": {"status": "MEASUREMENTS_COMPLETE_PERFORMANCE_OWNER_REVIEW", "scope": "All17 warm rows have20 pairs and all17 cold rows have5samples/arm; APF sizes384/2048 complete. Seven warm comparisons PASS,27 INCONCLUSIVE; no threshold waived. Terminal cleanup has a separate receipt."},
+    "H05": {"status": "CURRENT_SOURCE_HANDSHAKE_PASS", "proof": ".maturin/q121-15/attempt-001/q121-data-handshake-current/receipt.json", "scope": "Independent schema/API/ABI mismatch and fake-version capability escalation guards; actual published-old-extension-specific case deselected in the private candidate run, not counted PASS. Current installed pair belongs Q12116."},
+    "H06": {"status": "EXPLICIT_PUBLIC_SCOPE_LIMIT", "scope": "Generic callback supports on_bar_close, not a built-in bar-open callback or funding-forecast signal service. Existing causal-clock/pre-close visibility and final-assessment-only data controls retain their narrower proofs. No generic forecast-signal claim."},
+    "H07": {"status": "BUILTIN_DYNAMIC_REFIT_NOT_SUPPORTED", "proof": ".maturin/q121-15/attempt-001/acceptance-final-reconciliation/receipt.json", "scope": "dynamic_refit/namespace_only are rejected as built-in WFO schedules. Fixed schedule and mature Ridge proofs do not certify a new trigger API or arbitrary external model code."},
+    "H08": {"status": "CURRENT_SOURCE_DATA_LAYER_PASS", "proof": ".maturin/q121-15/attempt-001/q121-data-handshake-current/receipt.json", "scope": "321 numeric/data/profile/handshake tests; manifests, row hashes, units, exact UTC/availability, path budgets and assessment roles. No new observed calibration."}
+  },
+  "review_method": "Read-only inspection of guide, current test definitions, retained command receipts, source-pin manifests and selected individual JUnit cases. No tests, imports, builds, benchmarks or hash verifier were run by this documentation task.",
+  "authority": {
+    "guide": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+    "sections": ["Q121-15.C", "Q121-15.F", "Q121-15.I", "20.9", "20.10", "34 supplementary R121/A121 register", "40.6", "41.6", "42.7"],
+    "source_manifest": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+    "registration": "docs/upgrades/q121-15/test_execution_plan.json",
+    "retention_amendment": "docs/upgrades/q121-15/retention_amendment_v2.json",
+    "route_map": "docs/upgrades/q121-15/public_capability_resolution.json",
+    "causal_map": "docs/upgrades/q121-15/wfo_causal_no_regression.json",
+    "route_conformance": "docs/upgrades/q121-15/ecosystem_route_conformance.json"
+  },
+  "claim_boundaries": {
+    "phase_exit": "NOT_CERTIFIED_BY_THIS_MAP",
+    "installed_candidate": "Q12116_NOT_RUN_NOT_AUTHORIZED",
+    "approved_future_pair": "quantbt-engine 1.2.1 / quantbt-native 0.4.4; not activated or released by this document",
+    "selected_private_native_receipt": ".maturin/q121-15/attempt-001/native-candidate-v2.json",
+    "selected_private_native_wheel_sha256": "8dedbb1051c03a45d963a888eddf4f0a4f449e41a137fca05db4e3f6199b4f6c",
+    "private_filename_limit": "A private 0.4.3-named wheel identified by hash is not the published native 0.4.3 or a certified public 0.4.4 artifact.",
+    "native_currency_wfo": "OWNER_APPROVED_NOT_SUPPORTED: WFO_NATIVE_CURRENCY_UNSUPPORTED before strategy, optimizer or execution; no NAV-history scorer or continuity adapter is inferred from terminal NAV.",
+    "observed_venue_or_alpha_edge": "NOT_ESTABLISHED_BY_THESE_SYNTHETIC_SOURCE_CONTROLS",
+    "performance": "PENDING_COMPLETION_AND_OWNER_DISPOSITION; unavailable actual counters keep the overall same-work result INCONCLUSIVE even when latency-only intervals are available.",
+    "account_continuity": "Candidate evaluations reset; eligible generic deployment uses its continuous original account; W3 remains reset-flat per segment. Sampler continuation and in-process session checkpoints are not full-WFO crash recovery.",
+    "counts": "Requirement rows overlap. Suite counts, parametrizations and repeated measurements are not summed into independent studies or a blanket requirements-PASS count.",
+    "source_identity": "Each receipt certifies only its captured pins. Current source test names are locators, not automatic recertification of a later binary or edits made after that receipt. Historical foundations require affected-owner reconciliation before reuse."
+  },
+  "status_definitions": {
+    "SCOPED_SOURCE_WITNESS": "Named executed source cases support only the stated contract; not installed, universal or release qualification.",
+    "PARTIAL_SOURCE_COVERAGE": "A relevant witness exists but one or more named parts of the guide requirement lack current mapped qualification.",
+    "CASE_WITNESSES_IN_FAILED_COMMAND": "Specified JUnit cases passed; their parent command remains FAIL_RETAINED and is not a group PASS.",
+    "MEASUREMENTS_PENDING": "Registered measurements or final aggregation/disposition remain incomplete.",
+    "NOT_RUN_NOT_AUTHORIZED": "No current execution is certified and this task does not authorize one."
+  },
+  "proofs": {
+    "public5": {
+      "receipt": ".maturin/q121-15/attempt-001/public-final-source-v5/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/public-final-source-v5/junit.xml",
+      "pins": ".maturin/q121-15/attempt-001/public-final-source-v5/source-pins.json",
+      "command_status": "PASS",
+      "cases": {"passed": 128},
+      "limit": "Captured source tests/q12115, including actual public result rendering; later-added harness tests are not retroactively included."
+    },
+    "native": {
+      "receipt": ".maturin/q121-15/attempt-001/native-regression-final/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/native-regression-final/junit.xml",
+      "pins": ".maturin/q121-15/attempt-001/native-regression-final/source-pins.json",
+      "command_status": "PASS",
+      "cases": {"passed": 1197, "skipped": 2},
+      "limit": "tests/native_event, tests/families_q12112 and tests/packages_q12111. Two historical placeholders remain unexecuted. Test names containing installed do not establish an outside-checkout candidate installation."
+    },
+    "boundaries": {
+      "receipt": ".maturin/q121-15/attempt-001/current-financial-boundaries/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/current-financial-boundaries/junit.xml",
+      "pins": ".maturin/q121-15/attempt-001/current-financial-boundaries/source-pins.json",
+      "command_status": "PASS",
+      "cases": {"passed": 198},
+      "limit": "Independent financial oracles/generated reconciliation, risk-input mutation, depth/gap/reset, parent algorithms and actual clock/thread telemetry."
+    },
+    "event_mature": {
+      "receipt": ".maturin/q121-15/attempt-001/mature-event-meta-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/mature-event-meta-current/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 40},
+      "limit": "Generic callback and command Python/Rust plus W3 numeric; actual mature fit/rank at 2022-04-30, not every route at all three later cutoffs."
+    },
+    "v3_mature": {
+      "receipt": ".maturin/q121-15/attempt-001/mature-v3-meta-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/mature-v3-meta-current/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 12},
+      "limit": "Generic v3-next-open Python/Rust mature fit/rank and mutation at 2022-04-30."
+    },
+    "scalar_mature": {
+      "receipt": ".maturin/q121-15/attempt-001/mature-scalar-meta-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/mature-scalar-meta-current/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 127, "skipped": 3},
+      "limit": "signal_notional/notional/unit/pct_equity/DCA at 2022/2023/2024-04-30; three inapplicable same-close scalar comparisons are not PASS."
+    },
+    "package_mature": {
+      "receipt": ".maturin/q121-15/attempt-001/mature-package-meta-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/mature-package-meta-current/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 92, "skipped": 12},
+      "limit": "Portfolio/basket/arbitrage/delivery-roll at three cutoffs; twelve inapplicable scalar comparisons stay SKIPPED, original-account checks executed."
+    },
+    "intrabar_mature": {
+      "receipt": ".maturin/q121-15/attempt-001/mature-intrabar-meta-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/mature-intrabar-meta-current/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 23, "skipped": 3},
+      "limit": "Original intrabar account at three cutoffs; three inapplicable scalar comparisons remain SKIPPED."
+    },
+    "wfo_failed": {
+      "receipt": ".maturin/q121-15/attempt-001/wfo-regression-v2/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/wfo-regression-v2/junit.xml",
+      "pins": ".maturin/q121-15/attempt-001/wfo-regression-v2/source-pins.json",
+      "command_status": "FAIL_RETAINED",
+      "cases": {"passed": 313, "failed": 1},
+      "limit": "Use only named passing cases. The process-path failure remains in the original command; corrected process coverage is a separate proof."
+    },
+    "safe_process": {
+      "receipt": ".maturin/q121-15/attempt-001/producer-review-and-safe-process/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/producer-review-and-safe-process/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 22},
+      "limit": "Includes the corrected actual four-sampler process matrix and producer projection cases; does not rewrite wfo-regression-v2."
+    },
+    "reporting_failed": {
+      "receipt": ".maturin/q121-15/attempt-001/reporting-regression-current/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/reporting-regression-current/junit.xml",
+      "pins": ".maturin/q121-15/attempt-001/reporting-regression-current/source-pins.json",
+      "command_status": "FAIL_RETAINED",
+      "limit": "Interrupted command with retained historical source-lock/fixture failures. Named APF cases have passing JUnit entries, not a full reporting-group PASS. The later renderer has separate public5 evidence."
+    },
+    "interrupt": {
+      "receipt": ".maturin/q121-15/attempt-001/benchmark-interrupt-regression/receipt.json",
+      "junit": ".maturin/q121-15/attempt-001/benchmark-interrupt-regression/junit.xml",
+      "command_status": "PASS",
+      "cases": {"passed": 2},
+      "limit": "Controller cancellation escapes selector EINTR retry; not an OS-OOM or slow durable-audit proof."
+    },
+    "historical_clock": {
+      "receipt": "docs/upgrades/q121-03/evidence/rust-final.json",
+      "coverage": "docs/upgrades/q121-03/acceptance_coverage_matrix.json",
+      "command_status": "HISTORICAL_PASS_FOUNDATION_ONLY",
+      "limit": "Q121-03 source identity, not the Q121-15 native artifact. Its causal-clock and session-safety cases cannot silently certify later financial domains, dynamic ML refit or a later binary."
+    }
+  },
+  "benchmark_evidence": {
+    "status": "MEASUREMENTS_PENDING",
+    "registration": "docs/upgrades/q121-15/test_execution_plan.json",
+    "completed_examples": [
+      ".maturin/q121-15/attempt-001/public15-benchmarks/warm-generic-low-complete/aggregation.json",
+      ".maturin/q121-15/attempt-001/public15-benchmarks/warm-fast-final/summary.json",
+      ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+      ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo12-final/summary.json"
+    ],
+    "retained_incomplete_example": ".maturin/q121-15/attempt-001/warm-wfo34-final/receipt.json",
+    "limits": [
+      "Main measurements continue independently of this document; these paths are a checkpoint inventory, not a claim that all registered rows or cold runs are complete.",
+      "Three warmups and twenty alternating paired triplets; five fresh-process cold samples are separate. No cross-source/harness pooling or selection of the best rerun.",
+      "p50 <= 1.05, p95 <= 1.10 and RSS <= 1.10 are frozen. Confidence intervals crossing a gate remain INCONCLUSIVE.",
+      "A successful measurement command is not a passing performance gate. Unavailable actual fill/work totals remain null and the overall same-work comparison INCONCLUSIVE.",
+      "Static-command point estimates can be slower even where intervals are inconclusive. Faster callback results do not offset them.",
+      "Matched WFO timing uses 4096 daily bars, 16 TPE attempts, global schedules, prepared/reuse off; Mode 2 uses its declared proxy. It is not a mature-meta/per-fold-causal latency certificate.",
+      "The approved 96 MiB retention amendment applies prospectively; the old 64 MiB interrupted receipt remains FAIL_RETAINED."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "T65", "requirement": "Score/compact/audit retain the same financial result and decisions for identical inputs/seed.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "public5"],
+      "tests": ["tests/native_event/test_phase48e_reuse.py::test_phase53a_score_compact_and_audit_profiles_preserve_accounting", "tests/native_event/test_phase54a5_differential_corpus.py::test_typed_profiles_are_one_pass_and_do_not_force_audit_replay", "tests/accounting_q12104/test_native_generated_reconciliation.py::test_fixed_seed_cash_debt_claim_prefixes_reconcile_exactly", "tests/q12115/test_observed_counters.py::test_actual_fill_total_survives_retention_without_extra_replay"],
+      "scope_and_limits": "Typed profiles, generated cash/debt/claim prefixes and actual native fill totals. Retained fill rows are not the total; no assertion covers every future product/profile."
+    },
+    {
+      "id": "T68", "requirement": "A tiny run after a large/churn/exception/liquidation run equals a fresh session.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native"],
+      "tests": ["tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_runner_reset_window_and_outputs_have_no_cross_scenario_state", "tests/native_event/test_q12103_legacy_status.py::test_q12103_legacy_mutation_failure_preserves_fills_pending_orders_and_uncertainty", "tests/native_event/test_q12103_ffi.py::test_q12103_reset_rotates_tokens_and_escaped_tokens_cannot_cancel_reuse"],
+      "scope_and_limits": "Reset, exception poisoning/recovery and token isolation execute. A direct liquidation-then-tiny same-runner witness was not located in these current receipts; separate liquidation and fresh-reset tests do not prove that composition.", "open_items": ["H01"]
+    },
+    {
+      "id": "T69", "requirement": "Distinguish fresh candidate/fold accounts from carried deployment; do not stitch reset curves into a continuous account.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "event_mature", "package_mature", "intrabar_mature", "wfo_failed"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance", "tests/meta_selection/test_e07_mature.py::test_e07_current_multifold_account_rebuild", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_full_multifold_continuous_original_account", "tests/mode5/test_continuous_event_runtime.py::test_selected_query_final_and_direct_original_accounts_match"],
+      "scope_and_limits": "Original-account rebuilding and explicit fresh-evaluation versus final-continuous metadata. W3 numeric remains segmented reset-flat, not continuous carry."
+    },
+    {
+      "id": "T70", "requirement": "Changed fees/impact or reactive economics invalidate caches, or have an explicit equivalence proof.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "public5", "reporting_failed"],
+      "tests": ["tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs", "tests/q12115/test_apf_work_reuse.py::test_source_mutation_invalidates_cached_result_not_just_manifest_names", "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands"],
+      "scope_and_limits": "Exact market/template/fee identity and capital-sensitive fresh policy are witnessed. They do not themselves demonstrate a changed impact-model or arbitrary stateful strategy recompiles its command tape.", "open_items": ["H02"]
+    },
+    {
+      "id": "T71", "requirement": "Full/interrupted audit writer exposes backpressure/partial status and cannot report success before required flush.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["public5", "reporting_failed", "interrupt"],
+      "tests": ["tests/q12115/test_domain_views.py::test_export_failure_never_publishes_partial_destination", "tests/q12115/test_domain_views.py::test_atomic_publication_occurs_only_after_complete_render", "tests/apf_q12113/test_boundaries_and_rights.py::test_export_failure_never_leaves_a_successful_commit", "tests/test_perf_06_research_audit.py::test_perf06_writer_is_bounded_idempotent_and_reports_fault_or_cancel_prefixes"],
+      "scope_and_limits": "Plot/APF publication failures and controller cancellation are not an audit-queue saturation/slow-consumer flush certificate. The named audit-writer test exists, but no Q121-15 execution of it was located.", "open_items": ["H03"]
+    },
+    {
+      "id": "T72", "requirement": "Matched workload/fidelity/retention/economics, actual work counters and uncertainty for performance comparison.",
+      "status": "MEASUREMENTS_PENDING", "proofs": ["public5"],
+      "tests": ["tests/q12115/test_evidence_hash.py::test_temporal_hash_retains_unit_timezone_missing_and_single_tick_mutations", "tests/q12115/test_evidence_hash.py::test_same_bar_round_trip_is_not_rejected_as_inactive", "tests/q12115/test_observed_counters.py::test_actual_fill_total_survives_retention_without_extra_replay"],
+      "scope_and_limits": "See benchmark_evidence. Financial hashes and available actual counters are separate checks; missing historical totals are not inferred from positions or retained rows. Final warm/cold/APF/resource synthesis remains with the main task.", "open_items": ["H04"]
+    },
+    {
+      "id": "T73", "requirement": "Public facade/helper equivalence must exercise the actual public route under the same contract.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "native", "boundaries"],
+      "tests": ["tests/q12115/test_actual_route_rendering.py::test_actual_public_route_to_canonical_artists", "tests/q12115/test_actual_route_rendering.py::test_actual_public_apf_result_to_canonical_artists", "tests/q12115/test_actual_route_rendering.py::test_actual_diagnostics_first_mode5_decision_to_canonical_artists", "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner"],
+      "scope_and_limits": "Actual scalar/portfolio/intrabar/options/financial/event/WFO/APF producers feed canonical views. Financial family traces have separate native oracles. Target/shared-portfolio/bounded-package helper timings are labeled helper timings, not generic facade or different-fidelity parity."
+    },
+    {
+      "id": "T74", "requirement": "Install the exact candidate core/native pair outside checkout and verify canonical import origins.",
+      "status": "NOT_RUN_NOT_AUTHORIZED", "proofs": [], "tests": [],
+      "scope_and_limits": "Q121-16 installed-artifact gate is unapproved/NOT_RUN. B0 historical installed comparator and source tests named installed do not certify the current candidate."
+    },
+    {
+      "id": "T75", "requirement": "Unsupported explicit Rust requests fail before work without silent fallback.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "public5"],
+      "tests": ["tests/native_event/test_rust_r0_fallback.py::test_native_event_explicit_rust_fails_clearly_when_extension_is_absent", "tests/native_event/test_rust_r0_fallback.py::test_native_event_version_mismatch_is_never_silently_accepted", "tests/algorithms_q12110/test_q12110_boundaries.py::test_missing_new_native_capability_is_a_guard_not_a_callback_fallback", "tests/q12115/test_wfo_contracts.py::test_native_currency_execution_wfo_requires_actionable_guard"],
+      "scope_and_limits": "Includes the owner-approved NOT_SUPPORTED native_currency_v1 financial-request/WFO tuple. Guard success proves rejection, never execution capability."
+    },
+    {
+      "id": "R121-01", "requirement": "Negotiate core/native/result/command versions independently; reject deliberate mismatches.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native"],
+      "tests": ["tests/native_event/contract/test_phase51b_capability_wheel.py::test_explicit_rust_semantic_mismatch_fails_before_execution", "tests/native_event/test_phase54a5_typed_execution_request.py::test_typed_request_rejects_unknown_contract_and_bad_flat_tape_before_execution", "tests/contracts/test_q121_identity_profiles.py::test_handshake_versions_are_independent", "tests/contracts/test_q121_identity_profiles.py::test_public_plan_checks_native_handshake_before_execution"],
+      "scope_and_limits": "Current legacy semantic/request guards execute. Q121 versioned-handshake matrix lives in tests/contracts but no current Q121-15 receipt for that matrix was located; installed pair remains phase16.", "open_items": ["H05"]
+    },
+    {
+      "id": "R121-03", "requirement": "Scenario outcomes/trace stay deterministic under supported worker counts and task ordering.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "safe_process", "wfo_failed", "historical_clock"],
+      "tests": ["tests/native_event/contract/test_phase53b_native_drivers.py::test_native_ir_batch_has_single_run_parity_and_worker_count_determinism", "tests/meta_selection/test_c03_schedulers.py::test_c03_t02_actual_safe_process_matrix", "rust/crates/quantbt-engine/src/session/causal_clock_tests.rs::generated_worker_arrival_and_provider_alias_permutations_have_exact_oracle_order"],
+      "scope_and_limits": "Native IR worker-count and corrected sampler-process controls execute; causal-clock permutation proof is a historical foundation only. Fixed-batch and sequential adaptive schedules retain different declared observation orders."
+    },
+    {
+      "id": "R121-07", "requirement": "Fresh versus reused session has no stale account, order, cursor, eligibility or RNG state.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native"],
+      "tests": ["tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_runner_reset_window_and_outputs_have_no_cross_scenario_state", "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_reset_rerun_matches_fresh_and_result_survives_reset", "tests/native_event/test_q12103_legacy_status.py::test_q12103_legacy_mutation_failure_preserves_fills_pending_orders_and_uncertainty"],
+      "scope_and_limits": "Current reset/exception/output ownership checks are not a direct liquidation-then-tiny composition or a durable full-WFO resume proof.", "open_items": ["H01"]
+    },
+    {
+      "id": "R121-09", "requirement": "Risk cache invalidates on mark, FX, debt accrual, reservations and profile; reused equals fresh recomputation.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["boundaries"],
+      "tests": ["tests/risk_q12107/test_vintages_and_identity.py::test_single_input_mutation_matches_fresh_full_recomputation", "tests/risk_q12107/test_vintages_and_identity.py::test_same_scenario_id_with_changed_content_recomputes_loss", "tests/risk_q12107/test_vintages_and_identity.py::test_changed_planner_budget_does_not_reuse_exhausted_candidate_report"],
+      "scope_and_limits": "Explicit profile revision/content, mark, FX, interest, reservation, due and commitment mutations; not a claim of unimplemented venue margin rules."
+    },
+    {
+      "id": "R121-12", "requirement": "Retention profiles preserve financial outcomes and required safety counters, including invalid events.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "public5"],
+      "tests": ["tests/native_event/test_phase54a5_differential_corpus.py::test_typed_profiles_are_one_pass_and_do_not_force_audit_replay", "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_numeric_constraint_preflight_matches_python_and_keeps_drop_audit", "tests/accounting_q12104/test_native_oracles.py::test_native_retention_owned_buffers_and_failure_prefix", "tests/q12115/test_observed_counters.py::test_actual_fill_total_survives_retention_without_extra_replay"],
+      "scope_and_limits": "Supported invalid commands, failure prefixes, typed SoA output and actual totals. No audit materialization/replay is added to score to invent absent detail."
+    },
+    {
+      "id": "R121-13", "requirement": "WFO preserves roles, pruning/cutoffs, sampler order, selected-audit values and full trial lineage.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "wfo_failed", "safe_process", "event_mature", "v3_mature", "scalar_mature", "package_mature", "intrabar_mature"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance", "tests/q12115/test_wfo_contracts.py::test_causal_public_wfo_future_mutation_preserves_completed_prefix", "tests/meta_selection/test_c04_financial_replay.py::test_c04_t05_current_is_endpoint_metrics_account_and_winner_exact", "tests/mode5/test_public_calibration.py::test_actual_public_selection_and_replay", "tests/meta_selection/test_e08_v3_mature.py::test_v3_all_raw_measurements"],
+      "scope_and_limits": "Six focused Mode1/4/5 schedule combinations, existing broader five-mode/sampler cases and real mature fit/rank are distinct witnesses. Global/full-development is not causal deployment. Native-currency financial-request WFO is explicitly unsupported."
+    },
+    {
+      "id": "R121-14", "requirement": "Prepared paths avoid repeated avoidable ingestion/report work, with actual counters and matched timing.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "public5"],
+      "tests": ["tests/native_event/contract/test_phase53b_native_drivers.py::test_native_ir_batch_has_single_run_parity_and_worker_count_determinism", "tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_cache_clear_does_not_invalidate_detached_output_and_static_ir_boundary_is_o1", "tests/q12115/test_apf_work_reuse.py::test_cache_hit_revalidates_source_and_avoids_repeat_normalization_without_budget_increase", "tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance"],
+      "scope_and_limits": "Prepared market/batch boundaries, native scored rows and authorized APF cache hits have direct controls. They do not fill missing actual counters on every historical public comparator; final cost/RSS synthesis remains pending.", "open_items": ["H04"]
+    },
+    {
+      "id": "R121-16", "requirement": "Resource, archive, cancellation and worker failures retain bounded truthful incomplete results; commit follows required artifacts.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "public5", "interrupt", "reporting_failed"],
+      "tests": ["tests/native_event/test_q12103_ffi.py::test_q12103_final_callback_cancellation_cannot_publish_success", "tests/native_event/test_q12103_ffi.py::test_q12103_deadline_after_last_callback_is_incomplete", "tests/q12115/test_benchmark_interrupt.py::test_controller_interrupt_escapes_selector_instead_of_retrying", "tests/q12115/test_domain_layout.py::test_late_page_render_failure_publishes_no_files", "tests/apf_q12113/test_sources.py::test_incomplete_commit_and_changed_commit_are_rejected", "tests/test_perf_06_research_audit.py::test_perf06_writer_is_bounded_idempotent_and_reports_fault_or_cancel_prefixes"],
+      "scope_and_limits": "Actual cancellation/deadline/export guards execute; audit-writer saturation lacks a mapped current receipt. OS-OOM survival, worker crash during required durable flush and full final cleanup are not certified by a bounded controller interruption.", "open_items": ["H03", "H04"]
+    },
+    {
+      "id": "A121-19", "requirement": "Nonlinear joint shared-margin/liquidity/reactive replay differs from standalone return mixtures and drives executable claims.",
+      "status": "CASE_WITNESSES_IN_FAILED_COMMAND", "proofs": ["reporting_failed", "native", "boundaries"],
+      "tests": ["tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves", "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands", "tests/packages_q12111/test_joint_risk_atomic.py::test_joint_atomic_offset_passes_while_independent_openings_fail", "tests/algorithms_q12110/test_q12110_boundaries.py::test_two_native_parents_share_one_depleted_book_and_one_financial_account"],
+      "scope_and_limits": "Named APF JUnit cases passed in a failed/interrupted parent command. Shared-liquidity control: joint one fill/NAV9900 versus independent two fills/summed NAV9800; changed capital causes fresh-policy two versus zero fills. This does not certify an impact model or real-venue calibration."
+    },
+    {
+      "id": "A121-24", "requirement": "Export/chart/report access cannot mutate source, change score/QBTS formulas or perform capital/live writes.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "reporting_failed"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_cold_reporting_reauthorizes_without_work_or_mutation", "tests/q12115/test_actual_route_rendering.py::test_actual_public_apf_result_to_canonical_artists", "tests/q12115/test_public_plots.py::test_authorized_research_view_projects_existing_reducer_and_denies_changed_rights", "tests/apf_q12114/test_research.py::test_report_is_immutable_and_export_tables_reconcile", "tests/apf_q12114/test_source_contract.py::test_no_replay_occurs_when_only_return_analysis_is_requested"],
+      "scope_and_limits": "Public plots consume retained data with finance/fit/reduction calls forbidden; cutoff/role/manifest denial and RNG preservation execute. APF export/reduction cases are individual witnesses, not a parent reporting-suite PASS or an installed folder/portal equivalence certificate."
+    },
+    {
+      "id": "CAU-01", "requirement": "Unseen suffix mutation preserves eligible decision prefixes and RNG; exclude forced terminal-close comparisons.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "event_mature", "v3_mature", "scalar_mature", "package_mature", "intrabar_mature", "boundaries"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_causal_public_wfo_future_mutation_preserves_completed_prefix", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m01_future_ohlcv_funding_real_active_runner", "tests/meta_selection/test_e07_mature.py::test_e07_mature_future_ohlcv_funding_excluded", "tests/meta_selection/test_e08_v3_mature.py::test_v3_future_mutation_does_not_change_selection", "tests/algorithms_q12110/test_q12110_boundaries.py::test_unseen_suffix_mutation_does_not_change_native_policy_command_prefix"],
+      "scope_and_limits": "Actual prefix decisions, measurements and parent commands under declared clocks; no causal relabeling of Mode5 full-development or retrospective global selection."
+    },
+    {
+      "id": "CAU-02", "requirement": "Bar-open callbacks cannot read final H/L/C/V and closed-bar signals respect earliest eligible phase.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "boundaries", "historical_clock"],
+      "tests": ["tests/native_event/contract/test_phase51a_v3_next_open.py::test_v3_market_uses_actual_open_in_python_and_rust", "tests/native_event/contract/test_phase51a_v3_next_open.py::test_public_event_driven_facade_routes_v3_and_emits_diagnostics", "tests/liquidity_q12109/test_public_depth.py::test_client_bar_observation_cannot_read_final_volume_before_close", "rust/crates/quantbt-engine/src/session/causal_clock_tests.rs::observations_do_not_leak_late_reports_corrections_or_completed_bar_fields"],
+      "scope_and_limits": "Current next-open execution and L2/bar-volume controls plus a historical observation-clock foundation. A direct current generic bar-open getter mutation covering final H/L/C/V was not located; execution at open alone is insufficient.", "open_items": ["H06"]
+    },
+    {
+      "id": "CAU-06", "requirement": "Estimated versus final funding respects economic/publication frontiers; no early final-rate signal access.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "event_mature", "v3_mature"],
+      "tests": ["tests/families_q12112/test_funding_calendar.py::test_w01_predicted_rate_is_not_cash_and_delayed_receipt_uses_actual_two", "tests/families_q12112/test_late_entitlement.py::test_funding_before_fill_at_same_economic_timestamp_even_when_published_late", "tests/families_q12112/test_late_entitlement.py::test_future_fill_revision_and_payment_rate_do_not_change_prefix", "tests/meta_selection/test_e07_mature.py::test_e07_mature_future_ohlcv_funding_excluded"],
+      "scope_and_limits": "Funding posting, late entitlement, actual lots and unavailable future values are checked. An explicit strategy signal-getter experiment swapping final funding publication while holding estimates fixed is not mapped; do not equate cash-posting parity to full signal-vintage certification.", "open_items": ["H06"]
+    },
+    {
+      "id": "CAU-08", "requirement": "Fitted preprocessing/calibration uses only its cutoff; later data cannot change an earlier artifact.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "scalar_mature", "package_mature", "intrabar_mature", "event_mature", "v3_mature"],
+      "tests": ["tests/families_q12112/test_funding_calendar.py::test_w02_future_ratio_vintage_cannot_change_frozen_entry_decisions", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m02_fitted_future_artifact_fail_closed", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m03_labels_published_during_search_do_not_enter_frozen_fit", "tests/meta_selection/test_e08_v3_mature.py::test_v3_late_unavailable_labels_and_future_model"],
+      "scope_and_limits": "Declared Ridge fit/preprocessing rights and strategy-owned ratio vintages, not every possible fitted volatility surface, impact model or arbitrary external ML pipeline."
+    },
+    {
+      "id": "CAU-09", "requirement": "Selected/fit-ready parameters cannot activate before availability; an initial incumbent must already be eligible.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["wfo_failed", "event_mature", "v3_mature", "public5"],
+      "tests": ["tests/meta_selection/test_qms05_public.py::test_q5_t06_readiness_does_not_backdate_or_shift", "tests/meta_selection/test_qms05_public.py::test_q5_t06_strategy_frontier_is_closed_until_actual_seal", "tests/meta_selection/test_e08_v3_mature.py::test_mature_v3_actual_params_and_account", "tests/q12115/test_actual_route_rendering.py::test_actual_diagnostics_first_mode5_decision_to_canonical_artists"],
+      "scope_and_limits": "Named passing WFO cases and mature decision_sealed_at < first_forward_action_at witness. Full-development decisions are displayed at their real availability, never backdated to the historical account start."
+    },
+    {
+      "id": "CAU-10", "requirement": "Exclude immature/overlapping future-target labels using their actual availability and interval contract.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["scalar_mature", "package_mature", "intrabar_mature", "event_mature", "v3_mature"],
+      "tests": ["tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m02_future_labels_and_candidate_archive_excluded", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m03_labels_published_during_search_do_not_enter_frozen_fit", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_m05_equal_availability_without_proven_publication_is_excluded", "tests/meta_selection/test_e07_mature.py::test_e07_unavailable_history_and_future_models_are_rejected"],
+      "scope_and_limits": "The existing matured-origin meta-label contract, actual fit/rank and frozen search snapshot. This is not a generic purge/embargo certificate for arbitrary overlapping supervised targets."
+    },
+    {
+      "id": "CAU-11", "requirement": "Dynamic refit cannot foresee fold end; model namespace changes alone do not become market-state events.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["public5", "historical_clock"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_causal_public_wfo_future_mutation_preserves_completed_prefix", "rust/crates/quantbt-engine/src/session/causal_clock_tests.rs::future_effective_announcement_precedes_physical_boundaries_without_early_execution"],
+      "scope_and_limits": "Fixed declared causal schedules and physical activation frontiers are witnessed. No direct dynamic-refit/namespace-only mutation fixture was located. Clock metadata and fixed schedule prefix invariance do not close that broader requirement.", "open_items": ["H07"]
+    },
+    {
+      "id": "CAU-13", "requirement": "Changed economics/profile/strategy state invalidate cache; no future/foreign-policy command reuse.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "boundaries", "public5", "reporting_failed"],
+      "tests": ["tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs", "tests/risk_q12107/test_vintages_and_identity.py::test_single_input_mutation_matches_fresh_full_recomputation", "tests/q12115/test_apf_work_reuse.py::test_source_mutation_invalidates_cached_result_not_just_manifest_names", "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands"],
+      "scope_and_limits": "Current market/fee/risk/APF identity and fresh capital-sensitive policy controls; no blanket proof for cached outputs of an arbitrary impact-dependent/stateful strategy.", "open_items": ["H02"]
+    },
+    {
+      "id": "CAU-14", "requirement": "RNG and semantic event identities do not depend on unseen suffix or worker scheduling, including supported continuation.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "safe_process", "wfo_failed", "event_mature", "v3_mature", "historical_clock"],
+      "tests": ["tests/native_event/contract/test_phase53b_native_drivers.py::test_native_ir_batch_has_single_run_parity_and_worker_count_determinism", "tests/meta_selection/test_c03_schedulers.py::test_c03_t02_actual_safe_process_matrix", "tests/meta_selection/test_c04_continuation.py::test_c04_t01_exact_sampler_trajectory_and_winner", "tests/meta_selection/test_c04_checkpoint_safety.py::test_c04_t01_fresh_process_continuation_without_evaluator_during_restore", "tests/meta_selection/test_e07_mature.py::test_e07_off_shadow_exact_search_rng_accounts"],
+      "scope_and_limits": "Existing sampler continuation, supported batch semantics and policy RNG. Different adaptive schedulers are not asserted to produce the same proposal sequence; no seed-only full-WFO financial restore claim."
+    },
+    {
+      "id": "ECO-01", "requirement": "Supported public facades use actual lowering and declared financial ownership, not helper-only certificates.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "native", "boundaries"],
+      "tests": ["tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner", "tests/q12115/test_actual_route_rendering.py::test_actual_public_route_to_canonical_artists", "tests/algorithms_q12110/test_q12110_boundaries.py::test_two_native_parents_share_one_depleted_book_and_one_financial_account"],
+      "scope_and_limits": "Actual route conformance in ecosystem_route_conformance.json. Plot correctness is not an execution oracle; matched family/account tests provide separate finance witnesses."
+    },
+    {
+      "id": "ECO-02", "requirement": "Exogenous target/vectorized and event routes agree only for matched timing/cost/carry/constraints; no simplified unsupported orders.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "public5"],
+      "tests": ["tests/native_event/contract/test_phase54b3_portfolio_package_promotion.py::test_portfolio_target_market_matches_python_event_oracle_and_has_no_replay", "tests/native_event/test_rust_batched_full_tape.py::test_rust_batched_matches_python_v2_for_certified_tape", "tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance"],
+      "scope_and_limits": "Direct two-symbol close target-units versus Python event-order control matches equity, actual positions, fees and six fills, with identical costs and funding disabled. Score/compact/audit totals also agree. This bounded helper/event comparison is not next-open, funding-on, arbitrary facade policy or detailed-order fidelity parity."
+    },
+    {
+      "id": "ECO-03", "requirement": "Python callbacks receive eligible actual feedback; native parent algorithms preserve decisions/wakes and safe FFI views.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "event_mature", "v3_mature"],
+      "tests": ["tests/native_event/test_q12103_ffi.py::test_q12103_callback_raise_discards_only_unsubmitted_rows_and_preserves_fills", "tests/native_event/test_q12103_ffi.py::test_q12103_escaped_batch_arrays_are_owned_immutable_across_reset_and_drop", "tests/native_event/test_q12103_context_snapshot.py::test_generic_context_has_owned_immutable_visible_row_after_copy_or_pickle", "tests/algorithms_q12110/test_q12110_boundaries.py::test_cold_actual_completion_does_not_leak_through_actor_known_task_projection", "tests/algorithms_q12110/test_q12110_boundaries.py::test_definition_cancellation_wakes_native_protection_without_another_market_tick"],
+      "scope_and_limits": "Generic Python policy remains Python; numeric/W3 and venue-native parent decision clocks remain distinct. No arbitrary Python-to-Rust compilation or real-exchange queue claim."
+    },
+    {
+      "id": "ECO-05", "requirement": "Version/schema mismatches fail typed preflight; installed artifacts use canonical imports outside checkout.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "boundaries"],
+      "tests": ["tests/native_event/contract/test_phase51b_capability_wheel.py::test_explicit_rust_semantic_mismatch_fails_before_execution", "tests/algorithms_q12110/test_q12110_boundaries.py::test_missing_new_native_capability_is_a_guard_not_a_callback_fallback", "tests/contracts/test_q121_identity_profiles.py::test_handshake_versions_are_independent"],
+      "scope_and_limits": "Legacy mismatch/capability guards have current source evidence; Q121-specific handshake coverage needs reconciliation. Installed candidate portion is Q121-16 NOT_RUN_NOT_AUTHORIZED, not waived by source import-path checks.", "open_items": ["H05"]
+    },
+    {
+      "id": "ECO-06", "requirement": "Mode1/4/5 preserve data roles, pruning/cutoffs, selected-audit metrics and full trial lineage.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "wfo_failed", "safe_process", "event_mature", "v3_mature", "scalar_mature", "package_mature", "intrabar_mature"],
+      "tests": ["tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance", "tests/meta_selection/test_c03_schedulers.py::test_c03_t04_constraints_actual_is_and_early_rejection", "tests/mode5/test_public_calibration.py::test_actual_public_selection_and_replay", "tests/meta_selection/test_pre_e06_02_conformance.py::test_pre02_original_raw_is_forward_and_final_account"],
+      "scope_and_limits": "Focused six-schedule controls use two attempts and test semantics, not economics. Broader sampler and mature-meta proofs are separate. No native-currency financial-request/WFO support is implied."
+    },
+    {
+      "id": "ECO-07", "requirement": "Reuse existing diagnostics/samplers, invalidate changed economics, and do not alter recipes to pass timing gates.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["public5", "wfo_failed", "safe_process", "native"],
+      "tests": ["tests/q12115/test_actual_route_rendering.py::test_actual_diagnostics_first_mode5_decision_to_canonical_artists", "tests/meta_selection/test_c03_schedulers.py::test_c03_t01_actual_four_recipes_and_same_schedule_seed", "tests/meta_selection/test_c03_schedulers.py::test_c03_t02_actual_safe_process_matrix", "tests/mode5/test_public_calibration.py::test_stale_binding_rejected_before_strategy", "tests/native_event/test_phase54a5_prepared_cache_boundary.py::test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs"],
+      "scope_and_limits": "Existing objective/selector/sampler ownership and exact frozen benchmark recipe. Does not establish a sampler is economically best, or cure the unresolved reactive impact/state cache coverage in H02."
+    },
+    {
+      "id": "ECO-08", "requirement": "Data Layer manifests, UTC units and profile availability agree across loader adapters without live engine/evaluator network calls.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["boundaries", "native"],
+      "tests": ["tests/liquidity_q12109/test_public_depth.py::test_received_source_only_view_future_mutation_and_delayed_book_receipt", "tests/families_q12112/test_funding_calendar.py::test_w02_future_fixing_cannot_be_used_before_publication", "tests/contracts/test_q121_data.py::test_adp_core_consumer_bytes_and_existing_market_preparation", "tests/contracts/test_q121_data.py::test_utc_ns_half_open_boundaries_and_warmup_are_exact", "tests/contracts/test_q121_data.py::test_no_import_pickle_or_network_dispatch_from_json"],
+      "scope_and_limits": "Current synthetic availability/depth controls and offline execution policy do not replace a current manifest/loader-equivalence receipt. Earlier observed Q121-09 slice is an independent historical scope, not final-source calibration.", "open_items": ["H08"]
+    },
+    {
+      "id": "ACC-05", "requirement": "One-shot versus checkpoint preserves full financial/decision state at difficult boundaries within supported snapshot contracts.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "wfo_failed", "historical_clock"],
+      "tests": ["tests/native_event/test_q12103_checkpoint.py::test_native_checkpoint_resumes_without_replaying_or_terminal_flatten", "tests/native_event/test_q12103_checkpoint.py::test_native_checkpoint_rejects_dirty_target_wrong_codec_and_tentative_state", "tests/meta_selection/test_c04_checkpoint_safety.py::test_c04_t01_fresh_process_continuation_without_evaluator_during_restore", "rust/crates/quantbt-engine/tests/q121_session_safety.rs::fresh_resume_preserves_inventory_funding_and_driver_bytes_at_every_boundary"],
+      "scope_and_limits": "Current opaque in-process NativeFeedback checkpoint with certified synthetic driver and separate exact sampler continuation; Rust safety trace is historical. Not durable arbitrary strategy serialization, full native-currency product-state restore or full-WFO crash recovery."
+    },
+    {
+      "id": "ACC-06", "requirement": "Truncated prefixes do not force close and appended suffix does not duplicate opening capital or carry postings.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "public5"],
+      "tests": ["tests/native_event/test_q12103_checkpoint.py::test_native_checkpoint_resumes_without_replaying_or_terminal_flatten", "tests/accounting_q12104/test_native_generated_reconciliation.py::test_fixed_seed_cash_debt_claim_prefixes_reconcile_exactly", "tests/families_q12112/test_late_entitlement.py::test_duplicate_payment_and_correction_deliveries_never_post_twice", "tests/q12115/test_domain_views.py::test_native_terminal_facts_are_not_a_nav_history_and_units_stay_partitioned"],
+      "scope_and_limits": "Supported session/prefix posting contract and read-only reporting; terminal financial facts are not fabricated into an equity curve. This does not extend checkpoint support to every new financial request."
+    },
+    {
+      "id": "ACC-07", "requirement": "Short score/compact/audit pilots retain the same finances/decisions and required totals/status.",
+      "status": "SCOPED_SOURCE_WITNESS", "proofs": ["native", "boundaries", "public5"],
+      "tests": ["tests/native_event/test_phase48e_reuse.py::test_phase53a_score_compact_and_audit_profiles_preserve_accounting", "tests/accounting_q12104/test_native_generated_reconciliation.py::test_fixed_seed_cash_debt_claim_prefixes_reconcile_exactly", "tests/q12115/test_observed_counters.py::test_actual_fill_total_survives_retention_without_extra_replay", "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics"],
+      "scope_and_limits": "Supported synthetic typed/family pilots; missing historical comparator totals remain unavailable and cannot turn a T72 performance row into PASS."
+    },
+    {
+      "id": "ACC-08", "requirement": "Deadline/OOM/slow audit/cancellation yield bounded truthful partial receipts, not premature success.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["native", "public5", "interrupt", "reporting_failed"],
+      "tests": ["tests/native_event/test_q12103_ffi.py::test_q12103_deadline_after_last_callback_is_incomplete", "tests/native_event/test_q12103_ffi.py::test_q12103_final_callback_cancellation_cannot_publish_success", "tests/q12115/test_benchmark_interrupt.py::test_controller_interrupt_escapes_selector_instead_of_retrying", "tests/q12115/test_domain_views.py::test_export_failure_never_publishes_partial_destination", "tests/test_perf_06_research_audit.py::test_perf06_writer_is_bounded_idempotent_and_reports_fault_or_cancel_prefixes"],
+      "scope_and_limits": "Recorded resource guard failures remain FAIL_RETAINED; cancellation/deadline and atomic export controls run. OS-OOM/slow required-audit flush and terminal phase cleanup are not certified by these tests.", "open_items": ["H03", "H04"]
+    },
+    {
+      "id": "ACC-11", "requirement": "Changed economics/data/profile/adapter invalidates affected evidence; qualify current source and final installed artifacts separately.",
+      "status": "PARTIAL_SOURCE_COVERAGE", "proofs": ["public5", "native", "boundaries"],
+      "tests": ["tests/q12115/test_source_scope.py::test_current_source_has_explicit_exact_disposition", "tests/q12115/test_source_scope.py::test_forged_manifest_cannot_authorize_changed_bytes", "tests/q12115/test_source_scope.py::test_source_outside_explicit_scope_is_not_accepted", "tests/q12115/test_apf_work_reuse.py::test_source_mutation_invalidates_cached_result_not_just_manifest_names", "tests/risk_q12107/test_vintages_and_identity.py::test_single_input_mutation_matches_fresh_full_recomputation"],
+      "scope_and_limits": "Current exact production manifest and source-bound private-native regression are successor evidence, not an assertion that all financial bytes stayed unchanged. Historical failed receipts stay unchanged; final installed pair is Q121-16 NOT_RUN_NOT_AUTHORIZED."
+    }
+  ],
+  "actionable_omissions": [
+    {"id": "H01", "requirements": ["T68", "R121-07"], "kind": "CURRENT_COMPOSITION_WITNESS_NOT_LOCATED", "action": "Map an existing executed liquidation-then-tiny same-runner oracle if available; otherwise main should register a focused reset composition check before claiming this whole row. Do not infer it from independent liquidation and reset tests."},
+    {"id": "H02", "requirements": ["T70", "CAU-13"], "kind": "REACTIVE_ECONOMICS_CACHE_SCOPE_GAP", "action": "Reconcile or test the declared cache identity for fee/impact/state-sensitive policy generation, or explicitly limit the supported cache contract. Market/template identity and a capital-sensitive fresh-policy control alone do not prove arbitrary reactive command reuse safe."},
+    {"id": "H03", "requirements": ["T71", "R121-16", "ACC-08"], "kind": "AUDIT_FAILURE_CURRENT_PROOF_GAP", "action": "The existing bounded/fault/cancel audit-writer test needs a mapped current receipt. Separately map or test required flush under a slow/full/interrupted sink, or retain that part as NOT_EVALUATED. No OS-OOM or worker-crash survival claim follows from controller timeout/cancellation."},
+    {"id": "H04", "requirements": ["T72", "R121-14", "R121-16", "ACC-08"], "kind": "KNOWN_MAIN_TASK_COMPLETION_PENDING", "action": "Finish registered final-source warm/cold/APF measurements, resource/memory synthesis, uncertainty and cleanup. Keep null actual counters INCONCLUSIVE and seek explicit owner disposition for unmet/inconclusive gates; do not relax them or use a different route to offset a regression."},
+    {"id": "H05", "requirements": ["R121-01", "ECO-05"], "kind": "Q121_HANDSHAKE_RECONCILIATION_NOT_LOCATED", "action": "Bind the Q121-specific independent version/schema mismatch tests to a current receipt, or document a valid exact-owner reuse from Q121-02. Legacy semantic descriptor guards are narrower; current installed candidate proof remains unapproved Q121-16 work."},
+    {"id": "H06", "requirements": ["CAU-02", "CAU-06"], "kind": "ACTOR_SIGNAL_FRONTIER_WITNESS_NOT_LOCATED", "action": "Map a current actual generic callback/getter control for final H/L/C/V and final-versus-estimated funding visibility. If only the narrower existing clock/financial-posting contracts are supported, state that explicitly rather than labeling the complete requirement PASS."},
+    {"id": "H07", "requirements": ["CAU-11"], "kind": "DYNAMIC_REFIT_DIRECT_WITNESS_NOT_LOCATED", "action": "Establish whether dynamic refit/namespace-only triggers are a supported exposed contract. Map a direct causal trigger/unknown-fold-end test if so; otherwise declare that scope unqualified or unsupported. Fixed schedules and causal-clock metadata do not certify it."},
+    {"id": "H08", "requirements": ["ECO-08"], "kind": "DATA_LAYER_CURRENT_REUSE_NOT_RECONCILED", "action": "Bind existing manifest/unit/UTC/profile/loader-adapter tests to current affected owners or a targeted current receipt; no data download is required for this documentation gap. Preserve the historical observed-slice boundaries and do not promote synthetic fixtures to observed calibration."}
+  ],
+  "excluded_promotions": [
+    "No phase exit, performance exception, default/feature activation, installed16, CI, release or publication approval is issued here.",
+    "No skipped, deselected, unsupported, failed, interrupted or unexecuted requirement becomes PASS.",
+    "No source-proof count is a count of independent studies, all 310 guide requirements, private-alpha economics or general venue fidelity.",
+    "The two documentation files do not launch or interfere with the main source-pinned serial measurement lane."
+  ]
+}

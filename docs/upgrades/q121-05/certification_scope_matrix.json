@@ -1,0 +1,16 @@
+{
+  "axes": {
+    "causality": "QUALIFIED_LOCAL_CLOCK_AND_VALID_FUTURE_MUTATION",
+    "financial": "QUALIFIED_DECLARED_LOCAL_PRIMITIVE_PROFILE",
+    "historical_source_certificate": "FAIL_RETAINED_DEFERRED_GATE16",
+    "installed_release_manylinux_matrix": "NOT_RUN",
+    "mixed_carry_matching": "NOT_QUALIFIED",
+    "observed_venue_fidelity": "NOT_EVALUATED",
+    "public_route": "QUALIFIED_FINANCIAL_REPLAY_AND_LEGACY_FUNDING_ONLY",
+    "source": "PINNED_LOCAL_CURRENT_CANDIDATE",
+    "whole_wfo_new_economics": "NOT_QUALIFIED"
+  },
+  "capability": "EXPLICIT_NATIVE_EXPERIMENTAL_NO_AUTO_PROMOTION",
+  "functional_test_exclusion": "QMS06 test_q6_t04_source_lock_allows_only_reviewed_additive_witness; not a PASS",
+  "schema": "quantbt.q12105.certification_scope.v1"
+}

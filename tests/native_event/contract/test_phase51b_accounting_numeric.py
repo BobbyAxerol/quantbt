@@ -21,7 +21,7 @@ from quantbt import (
     compile_instrument_table,
     quantize_order_value,
 )
-from quantbt.core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 
 
 def _market(periods: int = 12):
@@ -48,7 +48,7 @@ def _run(backend: str, commands, *, contract_size=1.0, use_funding=False, fundin
             use_funding=use_funding,
             report_level="audit",
             native_backend=backend,
-            execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN,
+            execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         )
     )
     return engine.run_order_commands(
@@ -135,7 +135,7 @@ def test_multisymbol_gross_net_and_python_rust_accounting_parity():
                 account=AccountConfig(initial_capital=20_000.0, leverage=5.0),
                 execution=ExecutionConfig(), fee_rate=0.0002,
                 report_level="audit", native_backend=backend,
-                execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN,
+                execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
             )
         )
         return engine.run_order_commands(
@@ -171,7 +171,7 @@ def test_legacy_zero_equity_liquidation_has_explicit_terminal_attribution():
             account=AccountConfig(initial_capital=1_000.0, leverage=10.0, maintenance_ratio=0.005),
             execution=ExecutionConfig(), fee_rate=0.0,
             report_level="audit", native_backend="python",
-            execution_contract=EVENT_LIFECYCLE_V3_NEXT_OPEN,
+            execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         )
     )
     result = engine.run_order_commands(

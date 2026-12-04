@@ -1,0 +1,11 @@
+{
+  "contract_conformance": "PASS_DECLARED_GENERIC_MODELED_LOCAL_SCOPE",
+  "current_qualification": "late_entitlement_qualification.json",
+  "historical_partial": "local_qualification.json",
+  "empirical_calibration": "NOT_CERTIFIED",
+  "facade_integration": "PASS_ON_TESTED_EXPLICIT_TYPED_REQUESTS",
+  "installed_render_remote": "Q12115_16_NOT_RUN",
+  "observed_integration": "NOT_ADMITTED_NO_QUALIFIED_FAMILY_PACK",
+  "release": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12112.three_axes.v1"
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "quantbt.ri.phase11.installed_recovery_rehearsal.v1",
+  "status": "SCOPED_SYNTHETIC_REHEARSAL_PASS_INDEPENDENT_ADMISSION_OPEN",
+  "source": {
+    "ri": "e9b3898bd4793ba05ece6bfb30b837b67682669a",
+    "q121": "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+    "candidate": "084eda9790557daa77526ec9929cbad45c09fd6f",
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+      "bytes": 2556432
+    },
+    "protocol_id": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05",
+    "protocol_sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+  },
+  "budget": {
+    "peak_bytes": 25165824,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 268435456,
+    "timeout_seconds": 90
+  },
+  "clock_and_use_scope": "Synthetic operator restoration before any source is opened",
+  "verification": {
+    "status": "PASS_SYNTHETIC_OPERATOR_RESTORE_PRESERVES_SPENT_STATE",
+    "checks": {
+      "empty_replacement": "REFUSE_MISSING_AUTHORITY",
+      "resealed_changed_claim": "REFUSE_CHANGED_AUTHORITY",
+      "exact_restore": "EXACT_SPENT_CLAIM",
+      "restored_ledger_run": "REFUSE_DUPLICATE_BEFORE_ARCHIVE",
+      "restored_ledger_readback": "SPENT_MISSING_TERMINAL"
+    },
+    "fixture_claim_sha256": "7c4f29f502f4f4612a43bb6ac91edb994bf601083da4c8de66a7b1d09faaf613",
+    "fixture_claim_id": "f35c371cda85f74839b4730abdc59d976509533186b9ca224cbb2c6b4ccab959",
+    "synthetic_bookings": 1,
+    "source_open_attempts_intercepted": 1,
+    "opened_outcome_archives": 0,
+    "executed_arms": 0,
+    "independent_looks": 0,
+    "independent_bytes_read": 0,
+    "real_owner_authority_bound": false,
+    "exact_fixture_plan": "5452c05f230763078ee52b2a5cf5073aca0cc482f53b4eede8d9dc4c39b922f3",
+    "exact_fixture_rights": "6e8a94252bc75895320b53c4ecc1af238c7e9df06aeb495b7543284643decc03",
+    "peak_rss_bytes": 184471552
+  },
+  "owner_lifecycle": "Real authoritative binding requires the authenticated operator and data owner",
+  "remaining_external_bindings": [
+    "evaluation_manifest_id",
+    "evaluation_source_sha256",
+    "covered_utc_interval",
+    "registered_origins",
+    "cutoff_utc",
+    "untouched_attestation_id",
+    "current_grant_id",
+    "permitted_development_manifests_and_eligible_revisions",
+    "independent_reviewer",
+    "reviewer_admission_id"
+  ],
+  "custody": {
+    "status": "PASS",
+    "before": {
+      "bytes": 6354214912,
+      "inodes": 5643018
+    },
+    "after": {
+      "bytes": 6365351936,
+      "inodes": 5643901
+    },
+    "observed_free_bytes": 11137024,
+    "allocated_scratch_bytes": 11132928,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 18,
+    "process_entries": 172,
+    "retained_bytes": 20782
+  },
+  "refs": {
+    "claim": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/retained/exact-synthetic-start.json",
+      "sha256": "7c4f29f502f4f4612a43bb6ac91edb994bf601083da4c8de66a7b1d09faaf613"
+    },
+    "fixture": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/rehearse.py",
+      "sha256": "f15cc24f4a2bfa9759ce9217a0044eacd433068698a327f8f18e124f0d19ffe2"
+    },
+    "controls": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/retained/operating-controls.json",
+      "sha256": "d28dfca7c46262992c9b3c94c8b38409ce2ebe461cbc037c140296348725b13f"
+    },
+    "cleanup": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/cleanup.json",
+      "sha256": "1641ba7c71fe45048b33d17a66e502a5aaf257e7fc222d56fe6aec45fb8de875"
+    }
+  },
+  "logs": {
+    "offline-install": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/logs/offline-install.log",
+      "sha256": "75c0e49e87b679a9b373b0f22fb3abf32a8cc30e4432225135ec7033b4e448be"
+    },
+    "synthetic-recovery": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/recovery-exact-80/logs/synthetic-recovery.log",
+      "sha256": "af86c14908dcd0d3ed52b74a00eef0395c9fccf9b87bcd4af3ba2a3ea49f938c"
+    }
+  },
+  "independent_outcomes_read": 0,
+  "independent_looks_booked": 0
+}

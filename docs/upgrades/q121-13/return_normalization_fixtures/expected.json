@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12113.independent_expected.v1",
+  "status": "REGISTERED_EXPECTED_NOT_EXECUTION_RECEIPT",
+  "cases": [
+    {"id": "deposit", "opening": 100, "pre_flow": 100, "deposit": 50, "post_flow": 150, "terminal": 165, "unit_nav_start": 1, "unit_nav_end": 1.1, "twr": 0.1, "one_year_cagr": 0.1, "physical_funds_growth": 0.65},
+    {"id": "withdrawal", "opening": 100, "pre_flow": 100, "withdrawal": 50, "post_flow": 50, "terminal": 50, "twr": 0, "investment_dd": 0, "physical_funds_dd": 0.5},
+    {"id": "held_unit_no_new_fill", "opening": 1000, "cash": 900, "held_value_start": 100, "held_value_end": 110, "terminal": 1010, "twr": 0.01},
+    {"id": "negative_nav", "opening": 100, "terminal": -50, "simple_return": -1.5, "investment_dd": 1.5, "log_return": null, "log_reason": "NONPOSITIVE_GROSS_RETURN", "cagr": null},
+    {"id": "depeg", "native_opening": 100, "native_terminal": 100, "fx_start": 1, "fx_end": 0.9, "twr_reporting": -0.1},
+    {"id": "capital_aggregation_prerequisite", "sleeve_returns": [0.5, -0.5], "lagged_weights": [0.5, 0.5], "simple_portfolio": 0, "scope": "Q12113_ALGEBRA_CONTROL_NOT_Q12114_CONTRIBUTION_CERTIFICATE"}
+  ]
+}

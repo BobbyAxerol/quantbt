@@ -1,0 +1,1070 @@
+{
+  "admission_only": false,
+  "audit_mode": "native_trace",
+  "bars": 100000,
+  "identities": {
+    "B0": {
+      "core_import": "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/quantbt/__init__.py",
+      "native_import": "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/_quantbt_native/__init__.py",
+      "ready": "B0"
+    },
+    "candidate": {
+      "core_import": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+      "native_import": "/root/bobby/pool_alpha/quantbt/.maturin/q121-03/attempt-001/scratch/native-import-v3/_quantbt_native/__init__.py",
+      "ready": "candidate"
+    }
+  },
+  "kernel_mode": "single_pass",
+  "paired_repetitions": 20,
+  "samples": {
+    "generic_callback": {
+      "B0": [
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277098496,
+          "wall_ns": 14519929301,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 14565333534,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 13911327662,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 13914048879,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 14203074046,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 14765994175,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 14337705745,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 14000327194,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 13584742957,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 12740537562,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 277999616,
+          "wall_ns": 13877074621,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 14036792456,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 13906842235,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 14262026036,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 14556462103,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 15092551427,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 14514186667,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 13643670400,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 14608806071,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 278175744,
+          "wall_ns": 15971400228,
+          "workload": "generic_callback"
+        }
+      ],
+      "candidate": [
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15189489736,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16346756315,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16377458807,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15698611653,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16101171484,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16899080456,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16462183040,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 17295551441,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15813811702,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15598796053,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15994983582,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 14805660559,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 14763509843,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16046897001,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16290845504,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15191322940,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15939791175,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 16023277722,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15998948632,
+          "workload": "generic_callback"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 4000040,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 284323840,
+          "wall_ns": 15660943600,
+          "workload": "generic_callback"
+        }
+      ]
+    },
+    "numeric_every_bar": {
+      "B0": [
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 300515328,
+          "wall_ns": 304194400,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 385624868,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 455667506,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 524045997,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 313810906,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 313015280,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 396101622,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 301326336,
+          "wall_ns": 309959554,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302100480,
+          "wall_ns": 325318930,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 310549077,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 308815574,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 279548306,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 310407162,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 322204928,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 372941950,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 342713330,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 330725852,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 313535887,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 305833335,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 302321664,
+          "wall_ns": 333731560,
+          "workload": "numeric_every_bar"
+        }
+      ],
+      "candidate": [
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 305729536,
+          "wall_ns": 312456496,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 305729536,
+          "wall_ns": 301514117,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 305729536,
+          "wall_ns": 305518427,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 305729536,
+          "wall_ns": 312403696,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 428403208,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 302744861,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 281813876,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 303198144,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 276290169,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 313278988,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 301810118,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 283755009,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 288062421,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 321558438,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 329305377,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 297556461,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 292200468,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 320950921,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 336044435,
+          "workload": "numeric_every_bar"
+        },
+        {
+          "callbacks": 100000,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "7c98554649d856b588d40b64782df4f6c37295facd4fadbe43c7abd349c0e0e1",
+          "peak_rss_bytes": 307351552,
+          "wall_ns": 367218467,
+          "workload": "numeric_every_bar"
+        }
+      ]
+    },
+    "static_commands": {
+      "B0": [
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 317775872,
+          "wall_ns": 288320352,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 317775872,
+          "wall_ns": 201685163,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 317775872,
+          "wall_ns": 193947648,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318046208,
+          "wall_ns": 211816742,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318046208,
+          "wall_ns": 256575849,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318046208,
+          "wall_ns": 184027642,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318046208,
+          "wall_ns": 317681043,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 190323400,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 220954549,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 207717254,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 211625016,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 194392406,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 194229529,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 206429154,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 199346078,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 318738432,
+          "wall_ns": 206519728,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 321691648,
+          "wall_ns": 203734102,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 321691648,
+          "wall_ns": 199366682,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 321691648,
+          "wall_ns": 301686501,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 321691648,
+          "wall_ns": 249792924,
+          "workload": "static_commands"
+        }
+      ],
+      "candidate": [
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 322703360,
+          "wall_ns": 306299237,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 322703360,
+          "wall_ns": 239711573,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 221403966,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 218047302,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 204932800,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 243159540,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 343775716,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 227582694,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 224739881,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 206635666,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 201132230,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 211559993,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 261492914,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 263643739,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 215434511,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 215701552,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 199163155,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 245290693,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 219628678,
+          "workload": "static_commands"
+        },
+        {
+          "callbacks": 0,
+          "context_market_snapshot_copy_bytes": 0,
+          "financial_sha256": "96acb788648880375723d1bd7f650175b564801e58d0c7af7e8170362782975e",
+          "peak_rss_bytes": 330002432,
+          "wall_ns": 225409600,
+          "workload": "static_commands"
+        }
+      ]
+    }
+  },
+  "schema": "quantbt.q12103.fixed_control_cost.v1",
+  "scope": "FIXED_PUBLIC_CONTROLS_NOT_ALL_WORKLOAD_OR_WFO_SPEEDUP",
+  "summary": {
+    "generic_callback": {
+      "callbacks_equal": true,
+      "default_budget": "NOT_MET",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.0221014812851548,
+        "p50_ms": 1.1239704804070396,
+        "p95_ms": 1.1177558127962546
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 278175744,
+          "p50_ms": 14232.550040999999,
+          "p95_ms": 15136.493867050001
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 284323840,
+          "p50_ms": 15996.966107,
+          "p95_ms": 16918.90400525
+        }
+      }
+    },
+    "numeric_every_bar": {
+      "callbacks_equal": true,
+      "default_budget": "PASS",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.016637537427685,
+        "p50_ms": 0.9570776991064658,
+        "p95_ms": 0.8065533620900004
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 302321664,
+          "p50_ms": 318.007917,
+          "p95_ms": 459.08643055000005
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 307351552,
+          "p50_ms": 304.35828549999997,
+          "p95_ms": 370.27770405
+        }
+      }
+    },
+    "static_commands": {
+      "callbacks_equal": true,
+      "default_budget": "NOT_MET",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.025834627823474,
+        "p50_ms": 1.0803851673825333,
+        "p95_ms": 1.01880030335834
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 321691648,
+          "p50_ms": 206.474441,
+          "p95_ms": 302.4862281
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 330002432,
+          "p50_ms": 223.0719235,
+          "p95_ms": 308.17306095000004
+        }
+      }
+    }
+  },
+  "warmups": 3
+}

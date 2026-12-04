@@ -1,0 +1,171 @@
+{
+  "actual_legacy_funding_completion": {
+    "before": 14,
+    "native_restore_identity_changed": false,
+    "restored": 24
+  },
+  "base_commit": "80c12213609aed12819b221fc2f3b96227717774",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "b7116cd624cbf8a52a540077b79714a6ab7d5726c4cd1fd4b9575a9afd84242d",
+  "cold_capture": {
+    "core_wheel_sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "pid": 1468660,
+    "role": "wheel",
+    "rows": {
+      "isolated": {
+        "actual_receipts": [
+          49
+        ],
+        "completions": [
+          14,
+          49
+        ],
+        "new_position_fills": 0,
+        "packet": {
+          "raw_sha256": "1d187dffa769db0aecf7becbab0dc924ba15664e0a6b2d16eb807512d666e8f3",
+          "stored_sha256": "274752adcaf788abe1ae3d8edba5147ca7e09aae1f1064ba615c8261bc52419c"
+        },
+        "prefix": {
+          "raw_sha256": "a18848e986fe28df488622d706e3c8e8fdf55a0f04d3f064ad1720a6a2796cba",
+          "stored_sha256": "a2f7feffb81dc2af8e03c6f75e828979e57a4fd97aef703af25c66564917793e"
+        },
+        "prefix_identity": "eaab85656fee4e6f96fd42690ae8e9e08e8251d223d89b9998f7732c08662a7c",
+        "receipt_history_identity": "028695143421bf60f9c023fe357693c59517762fb73a909e756a2d35582b26bd",
+        "scoped": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0
+        ],
+        "terminal_available": [
+          108,
+          92
+        ]
+      },
+      "pooled-cross": {
+        "actual_receipts": [
+          49
+        ],
+        "completions": [
+          14,
+          49
+        ],
+        "new_position_fills": 0,
+        "packet": {
+          "raw_sha256": "80156952e82333c4d16119e312cfa781542ea730cc0e1608a4e732d37560b61f",
+          "stored_sha256": "bab6f211cb682b5ce9f0333bb42b7ef55a568fedfd01cdbf7dffd96b1c7a9a79"
+        },
+        "prefix": {
+          "raw_sha256": "839748ee0f851575b70b42bce92ff195683670ff5ed21b6f05a5a867bc2dc9e6",
+          "stored_sha256": "50af31feb0f3a916389a5ac33021345df22467dfae1d54b6358e9a6fce760227"
+        },
+        "prefix_identity": "1a0fc57a24b15d9663bf304d2989b28b99094858e59d0c80068d8a9887aab532",
+        "receipt_history_identity": "7b69d532539ea378025ab53b4efb79a7c6b53c39f8d850323cafc92b61351a87",
+        "scoped": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0
+        ],
+        "terminal_available": [
+          108,
+          92
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "cold_restore": {
+    "core_wheel_sha256": "05f6139e8cc0465d536568322732f5ef46611d89f1435acf8dfbbd9464b15c06",
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "pid": 1468952,
+    "role": "sdist-wheel",
+    "rows": {
+      "isolated": {
+        "actual_receipts": [
+          49
+        ],
+        "completions": [
+          24,
+          49
+        ],
+        "new_position_fills": 0,
+        "packet": {
+          "raw_sha256": "1d187dffa769db0aecf7becbab0dc924ba15664e0a6b2d16eb807512d666e8f3",
+          "stored_sha256": "274752adcaf788abe1ae3d8edba5147ca7e09aae1f1064ba615c8261bc52419c"
+        },
+        "prefix": {
+          "raw_sha256": "a18848e986fe28df488622d706e3c8e8fdf55a0f04d3f064ad1720a6a2796cba",
+          "stored_sha256": "a2f7feffb81dc2af8e03c6f75e828979e57a4fd97aef703af25c66564917793e"
+        },
+        "prefix_identity": "eaab85656fee4e6f96fd42690ae8e9e08e8251d223d89b9998f7732c08662a7c",
+        "receipt_history_identity": "028695143421bf60f9c023fe357693c59517762fb73a909e756a2d35582b26bd",
+        "scoped": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "terminal_available": [
+          108,
+          92
+        ]
+      },
+      "pooled-cross": {
+        "actual_receipts": [
+          49
+        ],
+        "completions": [
+          24,
+          49
+        ],
+        "new_position_fills": 0,
+        "packet": {
+          "raw_sha256": "80156952e82333c4d16119e312cfa781542ea730cc0e1608a4e732d37560b61f",
+          "stored_sha256": "bab6f211cb682b5ce9f0333bb42b7ef55a568fedfd01cdbf7dffd96b1c7a9a79"
+        },
+        "prefix": {
+          "raw_sha256": "839748ee0f851575b70b42bce92ff195683670ff5ed21b6f05a5a867bc2dc9e6",
+          "stored_sha256": "50af31feb0f3a916389a5ac33021345df22467dfae1d54b6358e9a6fce760227"
+        },
+        "prefix_identity": "1a0fc57a24b15d9663bf304d2989b28b99094858e59d0c80068d8a9887aab532",
+        "receipt_history_identity": "7b69d532539ea378025ab53b4efb79a7c6b53c39f8d850323cafc92b61351a87",
+        "scoped": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "terminal_available": [
+          108,
+          92
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "core_sdist_sha256": "50ec9eb011dde8c22a7f1423cbf1b3947e8cb427b07b7c254a01bcd3943a6ff2",
+  "core_wheel_sha256": "05f6139e8cc0465d536568322732f5ef46611d89f1435acf8dfbbd9464b15c06",
+  "junit_sha256": {
+    "direct-wheel": "5b5faa1214f30d8a20849e51071acb91f1a0a7ff1dcd1d90c8a641f9fecc8fc4",
+    "green": "664531ca2bed2d04ef409fed8f5082d633b5dad2286e1c84e8876b7318c2884e",
+    "sdist-wheel": "1d3ac9ade4fee442df4fac56d87133ccf05cc7c165e4086c31b3d6f2fc03823e"
+  },
+  "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_tests": {
+    "failed": 4,
+    "junit_sha256": "9bc3e30eee93d731f0978f69fdb11b38aaf76541d192eec69e1d9edc8941736a",
+    "passed": 4
+  },
+  "qualified_tests": {
+    "direct-wheel": 10,
+    "green": 94,
+    "sdist-wheel": 10
+  },
+  "status": "SCOPED_IMPORTED_NATIVE_V6_FUNDING_DISCHARGE_PASS",
+  "whole_requested_program_complete": false
+}

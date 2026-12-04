@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12107.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "approval": "Q121-07 then08 then09, sequential gates; no10 or remote/release",
+  "baseline_commit": "f636efa",
+  "entry_observations": {"available_disk_bytes": 16076746752, "free_inodes": 6224870, "ram_available_bytes": 8150335488},
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "contract": "docs/adr/ADR-Q121-007-risk-liquidity-and-planning.md",
+  "numeric_contract": {"counts_ids_times": "exact", "risk_currency_analytics": "abs1e-8+rel1e-12", "fd": "unchanged Q121-06 three-step contract"},
+  "suite_order": ["single-owner crash/contention controls", "independent risk/collateral/liquidity goldens", "native snapshot/preview/planner/cache controls", "one-call public financial replay risk bundle", "affected financial/carry/product/order regression", "stable/churn snapshot cost and host-verified cleanup"],
+  "benchmark": {"warmups": 3, "measured_repetitions": 20, "scope": "matched fixed financial snapshots, stable and event churn; no WFO or venue speed claim"},
+  "scratch_inventory": [".maturin/q121-07/attempt-001/scratch/cargo", ".maturin/q121-07/attempt-001/scratch/pytest", ".maturin/q121-07/attempt-001/scratch/numba", ".maturin/q121-07/attempt-001/scratch/hypothesis", ".maturin/q121-07/attempt-001/scratch/native-import", ".maturin/q121-07/attempt-001/scratch/native-import-v2", ".maturin/q121-07/attempt-001/scratch/native-import-v3", ".maturin/q121-07/attempt-001/scratch/native-import-v4"],
+  "retain": ["source and unrelated owner hunk", "all failure/pass logs and exact artifacts", "private evidence and existing environment/offline dependencies"],
+  "inherited_non_pass": ["historical QMS source certificate", "two legacy optional Nautilus surrogate validators", "Q12103 generic/static cost NOT_MET"],
+  "cleanup": "exact inactive ignored scratch only; host PID/maps/FD checks and protected hashes",
+  "skip_or_failure_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

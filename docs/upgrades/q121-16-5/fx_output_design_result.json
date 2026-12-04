@@ -1,0 +1,106 @@
+{
+  "actual_case_output_bytes": null,
+  "checked_oracles": {
+    "byte_limits": {
+      "actual_case_output_bytes": null,
+      "bytes_per_depth_row": 66,
+      "full_bound_status": "HOLD_OUTPUT_BOUND",
+      "generic_depth_bytes": 4325376,
+      "max_arrays": 256,
+      "max_header_bytes": 262144,
+      "max_packet_bytes": 4194304,
+      "reserve_bytes": 9175040,
+      "retained_levels_generic_cap": 65536
+    },
+    "cash_only": {
+      "base": 0,
+      "cash": 1000,
+      "fx": null,
+      "valid_nav": 1000
+    },
+    "fee_postings": {
+      "base_lots": 1,
+      "fee_count": 4,
+      "fee_rate": "0.0004",
+      "final_base_count": 1,
+      "final_quote_count": 89996,
+      "opening_quote_count": 100000,
+      "postings": [
+        {
+          "after": 90000,
+          "before": 100000,
+          "bucket": 0,
+          "currency": 0,
+          "operation": 123
+        },
+        {
+          "after": 1,
+          "before": 0,
+          "bucket": 0,
+          "currency": 1,
+          "operation": 123
+        },
+        {
+          "after": 89996,
+          "before": 90000,
+          "bucket": 0,
+          "currency": 0,
+          "operation": 123
+        }
+      ],
+      "price_quote": 100,
+      "principal_count": 10000,
+      "quote_quantum": "0.01"
+    },
+    "funded_inventory": {
+      "base": 5,
+      "cash": 500,
+      "fx": 100,
+      "revoked_nav": null,
+      "valid_nav": 1000
+    }
+  },
+  "cleanup": {
+    "reclaimed_bytes_claimed": 0,
+    "removed_paths": [],
+    "status": "METADATA_ONLY_NO_SCRATCH_OR_REMOVAL"
+  },
+  "current_full_output_bound": "HOLD_OUTPUT_BOUND",
+  "elapsed_metadata_seconds": 0.03472273808438331,
+  "financial_calls": 0,
+  "fx_cases": 17,
+  "historical_charged_command_seconds": 556.9901464398718,
+  "historical_decompression_upper_debit": 1806944841,
+  "historical_source_cases": "SIX_HELD_UNCHANGED",
+  "ledger_cases": 3,
+  "native_imports": 0,
+  "native_runtime_tests": "NOT_RUN",
+  "output_cases": 8,
+  "payload_open_calls": 0,
+  "peak_self_rss_bytes": 19562496,
+  "pins_manifest_sha256": "e89457d1a2255230c2df09d66b65f850130d5d89e7017c1c9af23c3121dfe00f",
+  "planned_runtime_cases": 28,
+  "predecessor_result_sha256": "8b26ad072ae77c37f8ab0d2df8ff1bf9b241ece9f9d6b776a4bbb581286e7f67",
+  "resources_after": {
+    "design_allocated_bytes": 53248,
+    "free_bytes": 12488765440,
+    "free_inodes": 6204231,
+    "phase_nonraw_bytes": 28778496,
+    "ram_available_bytes": 6938660864
+  },
+  "resources_before": {
+    "design_allocated_bytes": 40960,
+    "free_bytes": 12488781824,
+    "free_inodes": 6204234,
+    "phase_nonraw_bytes": 28766208,
+    "ram_available_bytes": 6942093312
+  },
+  "reviewer_closed": "01a1cc88-a2bd-7ec3-a6b4-ec82cbc9b709",
+  "runtime_implemented": false,
+  "schema": "quantbt.q121165.fx_output_design_result.v1",
+  "scratch_inventory": [],
+  "source_decode_calls": 0,
+  "source_metadata_pins": 29,
+  "status": "DESIGN_METADATA_AND_ARITHMETIC_PASS_IMPLEMENTATION_NOT_RUN",
+  "tests_of_financial_runtime": 0
+}

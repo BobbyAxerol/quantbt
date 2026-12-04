@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "reporting_fee_same_valid_observation": 2,
+    "reporting_fee_wrong_source": 10,
+    "terminal_native_cash": [
+      1269,
+      0,
+      1104,
+      0
+    ]
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "8079b296da5d6795a1dde4f0fecf669ccec41311200015d6ce6406285449ce01",
+  "core_artifact_manifest_sha256": "559775c19b9cd9a676f633b4cb5a7272edda83f3b82a37412e94a8e23c4ceed4",
+  "current": {
+    "allocated_fee": 14,
+    "closed_net": -27,
+    "funding": 14,
+    "reporting_fee": 2,
+    "win_rate": 0.5
+  },
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "2ff584370a85beef0711a6d6e0e34ab15099e1d0de46a3f31a49329a3b1990a1",
+  "original_readback_sha256": "965deaf27efdc9fbcc5622ec423f5db51fe4e1c55318e41d9cdab92b53e50a32",
+  "per_role": {
+    "affected_native": 61,
+    "older_packets_requiring_reopen": 8,
+    "restored_current_packets": 4
+  },
+  "rust_ignored": 12,
+  "rust_product": 47,
+  "rust_unit": 1035,
+  "software_gate_receipts": {
+    "build-core-import-fx-source-01": "52afcfe4854e0758680d2ec549d391b48959e56a0736d69c5fd727d18b36dd4c",
+    "build-native-import-fx-source-01": "eb5a4c4eb6413714759716d9259d4716a83cb5d8d192f89443666be33b72685c",
+    "focused-sdist-wheel-01": "6bf0bbc42a63ceec78d957d9d5cd9aa260b2bace06482d983ab21eef973810b5",
+    "focused-source-02": "6bf0bbc42a63ceec78d957d9d5cd9aa260b2bace06482d983ab21eef973810b5",
+    "focused-wheel-01": "6bf0bbc42a63ceec78d957d9d5cd9aa260b2bace06482d983ab21eef973810b5",
+    "native-fx-source-rust-01": "4d9f9bcc3ee524aa08a9e338482b85ec0afe8aa93838be9d616196a3916be278",
+    "public-cold-capture-01": "b3fa8145cc01d9f2fba9315996eab5d9f8472377a9ff770201535f497ff1303b",
+    "public-cold-old-01": "b3fa8145cc01d9f2fba9315996eab5d9f8472377a9ff770201535f497ff1303b",
+    "public-cold-sdist-wheel-01": "b3fa8145cc01d9f2fba9315996eab5d9f8472377a9ff770201535f497ff1303b",
+    "public-cold-source-01": "b3fa8145cc01d9f2fba9315996eab5d9f8472377a9ff770201535f497ff1303b",
+    "public-cold-wheel-01": "b3fa8145cc01d9f2fba9315996eab5d9f8472377a9ff770201535f497ff1303b",
+    "strict-recorded-integrity-source-01": "f6642175e69832c3dfa7644ed9ef7d98f87fa8d1d43d431483e9ac75720c6c39"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_FX_SOURCE_CONTINUITY_PASS",
+  "strict_pure_source": 3319,
+  "whole_requested_program_complete": false
+}

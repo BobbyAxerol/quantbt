@@ -568,7 +568,11 @@ def test_endpoint_show_metrics_uses_legacy_text_format(capsys):
     assert report["num_trades"] == report["position_state_count"] == 3
     assert "expectancy_pct" in report
     assert output == format_metrics_report(report) + "\n"
-    lines = output.strip("\n").splitlines()
+    legacy_text = format_metrics_report(report, display_version="legacy_v1")
+    assert output.startswith(legacy_text + "\n")
+    assert "Closed Position Episodes (Net)" in output
+    assert "typed executed-outcome source authority unavailable" in output
+    lines = legacy_text.strip("\n").splitlines()
     assert all(line.startswith("  ") for line in lines)
     fields = dict(re.split(r"\s{2,}", line.strip(), maxsplit=1) for line in lines)
     assert len(fields) == len(lines) == 19
@@ -593,7 +597,7 @@ def test_endpoint_show_metrics_uses_legacy_text_format(capsys):
     for key in ("metric_population", "period_expected_return_pct", "position_state_count"):
         legacy.pop(key)
     legacy_fields = dict(re.split(r"\s{2,}", line.strip(), maxsplit=1)
-        for line in format_metrics_report(legacy).strip("\n").splitlines())
+        for line in format_metrics_report(legacy, display_version="legacy_v1").strip("\n").splitlines())
     assert legacy_fields["Initial Capital"] == fields["Initial Capital"]
     assert legacy_fields["Final Equity"] == fields["Final Equity"]
     assert {"Max DD Duration", "Avg Loss", "Expectancy", "Number of Trades"} <= legacy_fields.keys()

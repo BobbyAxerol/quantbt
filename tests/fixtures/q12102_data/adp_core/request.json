@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.data_capability_request.v1",
+  "interval": {"start_ns":1704067200000000000,"end_ns":1704067320000000000},
+  "opening_state_mode": "START_FLAT_BY_DESIGN",
+  "requirements": [
+    {"instrument_id":"inst-z","kind":"ohlcv","unit":"quote_per_base;volume=base","role":"trade_price","max_staleness_ns":59999999999,"representation":"bar","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-a","kind":"ohlcv","unit":"quote_per_base;volume=base","role":"trade_price","max_staleness_ns":59999999999,"representation":"bar","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"fx","unit":"report_per_quote","role":"conversion","max_staleness_ns":119999999999,"representation":"point","clock_role":"valuation","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"fill","unit":"base_qty","role":"realized_fill","max_staleness_ns":119999999999,"representation":"point","clock_role":"financial_assessment","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"fee","unit":"decimal_rate","role":"taker_fee_rate","max_staleness_ns":119999999999,"representation":"point","profile_id":"fee-v1","rate_basis":"PER_FILL_NOTIONAL_DECIMAL","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"debt","unit":"base_qty","role":"principal","max_staleness_ns":119999999999,"representation":"point","clock_role":"financial_assessment","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"claim","unit":"base_qty","role":"pending_claim","max_staleness_ns":119999999999,"representation":"point","clock_role":"financial_assessment","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"lifecycle","unit":"state_code","role":"tradable","max_staleness_ns":119999999999,"representation":"point","profile_id":"lifecycle-v1","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"risk_profile","unit":"quote_qty","role":"synthetic_limit","max_staleness_ns":119999999999,"representation":"point","profile_id":"risk-v1","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"borrow_rate","unit":"decimal_rate","role":"borrow_rate","max_staleness_ns":119999999999,"representation":"point","profile_id":"borrow-v1","rate_basis":"PER_DAY_DECIMAL","allowed_observations":["synthetic"]},
+    {"instrument_id":"inst-z","kind":"borrow_capacity","unit":"base_qty","role":"borrow_capacity","max_staleness_ns":119999999999,"representation":"point","profile_id":"borrow-v1","allowed_observations":["synthetic"]}
+  ]
+}

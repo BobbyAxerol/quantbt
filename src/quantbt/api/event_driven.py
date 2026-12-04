@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import os
 from typing import Sequence
 
-from ..backends.native_event import NativeEventBackend, NativeEventConfig
-from ..core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN, get_event_clock_contract
+from ..backends.native_event import NativeEventBackend, NativeEventConfig, _CHRONOLOGY_RUST_CAPABILITIES
+from ..core.event_contracts import require_active_event_clock_contract
+from ..core.event_chronology_contract import ChronologicalOHLCV1, CHRONOLOGICAL_CONTRACT_IDS
+from ..core.constraints import QuantityConstraints
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
 from ..core.orders import OrderCommand
@@ -77,6 +80,7 @@ def execute_native_event_lifecycle(
     calendar_contract: str = "legacy_v1",
     runtime_budget: RuntimeBudgetV1 | None = None,
     shadow_evidence_dir: str | None = None,
+    native_order_ambiguity_capture_limit: int | None = None,
 ) -> NativeEventLifecycleOutcome:
     """Execute the P1 static-command compatibility route.
 
@@ -85,6 +89,21 @@ def execute_native_event_lifecycle(
     trace, and metadata behavior stay exact while P1 ownership migrates.
     """
 
+    from ..core.order_ambiguity import (
+        native_order_ambiguity_request_metadata,
+        validate_native_order_ambiguity_limit,
+    )
+
+    validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+    from ..core.liquidation_closeout import require_closeout_support
+    require_closeout_support(account.liquidation_execution,
+        chronology=execution_contract,native_backend=native_backend)
+    from ..core.owned_protection import expand_owned_brackets
+    commands=expand_owned_brackets(commands)
+    if (native_order_ambiguity_capture_limit is not None
+            and str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            not in {"auto", "rust"}):
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
     requested_calendar_contract = str(calendar_contract).lower().strip()
     if requested_calendar_contract not in {"legacy_v1", "exact_v2"}:
         raise ValueError("calendar_contract must be legacy_v1 or exact_v2")
@@ -93,10 +112,16 @@ def execute_native_event_lifecycle(
     # misleading legacy label on a no-relabel execution.
     resolved_calendar_contract = "exact_v2" if market_handle is not None else requested_calendar_contract
     symbol_values = tuple(symbols)
-    clock = get_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
+    clock = require_active_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
+    chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else None
+    if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+        if chronology is None:
+            raise ValueError("V4 requires a ChronologicalOHLCV1 request")
+        if str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip() == "replay_certified":
+            raise NotImplementedError("chronological V4 does not support replay-certified execution")
     requested_backend = str(native_backend or "auto").lower().strip()
     # Declare the complete static-command capability shape for every backend
-    # request.  Stage-B ``auto`` must validate the same V2/V3 contract as an
+    # request. Stage-B ``auto`` must validate the same contract as an
     # explicit Rust request before it can promote a route.
     required = (
         "native_event_v2_full_contract",
@@ -108,12 +133,8 @@ def execute_native_event_lifecycle(
         "native_event_v2_relationships",
         "native_event_v2_quantity_preflight",
     )
-    if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-        required += (
-            "event_contract_registry_v1",
-            "event_lifecycle_v3_next_open",
-            "bar_fill_reason_v1",
-        )
+    if chronology is not None:
+        required += _CHRONOLOGY_RUST_CAPABILITIES + ("native_event_chronological_batch_v1",)
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",
@@ -134,8 +155,16 @@ def execute_native_event_lifecycle(
         # sessions set this false and retain scalar counters only.
         public_result=True,
         required_capabilities=required,
+        metadata=(
+            (() if chronology is None else (("chronology_profile_fingerprint", chronology.fingerprint),))
+            + (() if account.liquidation_execution is None else
+               (("liquidation_execution_fingerprint",account.liquidation_execution.identity),))
+            + tuple(native_order_ambiguity_request_metadata(native_order_ambiguity_capture_limit).items())
+        ),
     )
     plan = resolve_execution_plan(request)
+    if native_order_ambiguity_capture_limit is not None and plan.backend.value != "rust":
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
     preparation = prepare_native_event_lifecycle(
         plan=plan,
         datetime_index=datetime_index,
@@ -162,6 +191,7 @@ def execute_native_event_lifecycle(
         market_handle=market_handle,
         instrument_registry=instrument_registry,
         calendar_contract=resolved_calendar_contract,
+        chronology=chronology,
     )
     engine = NativeEventBackend(
         NativeEventConfig(
@@ -174,8 +204,9 @@ def execute_native_event_lifecycle(
             audit_sink_path=audit_sink_path,
             native_backend=plan.backend.value,
             backend_policy=plan.backend_policy,
-            execution_contract=clock,
+            execution_contract=chronology or clock,
             native_static_abi=native_static_abi,
+            native_order_ambiguity_capture_limit=native_order_ambiguity_capture_limit,
             diagnostics=diagnostics,
             runtime_budget=runtime_budget or RuntimeBudgetV1(),
             shadow_evidence_dir=shadow_evidence_dir,
@@ -192,6 +223,10 @@ def execute_native_event_lifecycle(
         _prepared_contract_sizes=preparation.prepared.instruments.table.contract_size,
         _prepared_leverages=preparation.prepared.instruments.leverages,
         _prepared_fee_rates=preparation.prepared.instruments.fee_rates,
+        _prepared_quantity_constraints=(None if chronology is None else QuantityConstraints(
+            symbols=symbol_values, qty_step=preparation.prepared.instruments.table.qty_step,
+            min_qty=preparation.prepared.instruments.table.min_qty,
+            min_notional=preparation.prepared.instruments.table.min_notional)),
         funding_rate=funding_rate,
         contract_size=contract_size,
         leverage=leverage,
@@ -209,7 +244,7 @@ def execute_native_event_lifecycle(
         report_level=profile.value,
         audit_sink=audit_sink,
         audit_sink_path=audit_sink_path,
-        execution_contract=clock,
+        execution_contract=chronology or clock,
         diagnostics_enabled=diagnostics,
     )
     result.metadata.update(

@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12103.acceptance_data.v1",
+  "inputs": [
+    {"id": "CLOCK_GOLDENS", "kind": "public synthetic Rust typed events", "source": "rust/crates/quantbt-engine/src/session/causal_clock_tests.rs", "scope": "ordering/actor knowledge only; no financial postings"},
+    {"id": "SPARSE_120D", "kind": "126 synthetic events", "source": "rust/crates/quantbt-engine/src/session/causal_clock_tests.rs", "scope": "no candles needed to preserve scheduled events; accrual math remains05"},
+    {"id": "SESSION_CONTROL", "kind": "hand-computable fixed bars/orders", "source": "rust/crates/quantbt-engine/tests/q121_session_safety.rs", "scope": "existing linear bar account and in-process checkpoints"},
+    {"id": "FFI_CONTROL", "kind": "public synthetic numeric/callback fixtures", "source": "tests/native_event/test_q12103_ffi.py", "scope": "ownership/staging/failure and bounded thread behavior"},
+    {"id": "PREVIOUS_MINI_PACK", "kind": "pinned Q121-02 data/units ingress", "source": "docs/upgrades/q121-02/acceptance_data_manifest.json", "scope": "reused contract evidence, not new full-chain execution"}
+  ],
+  "opening_state": "start-flat by fixture design or certified opaque in-process session checkpoint",
+  "private_alpha_or_market_copied": false,
+  "network_or_data_acquisition": false,
+  "observed_venue_data_qualification": "NOT_CLAIMED"
+}

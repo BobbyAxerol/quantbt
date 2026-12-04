@@ -1,0 +1,225 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate": "9d98e0bf06454ead8aa6376082adfb3e0e044610",
+  "cleanup": {
+    "available_after": {
+      "bytes": 15042502656,
+      "inodes": 5644157
+    },
+    "available_before": {
+      "bytes": 14897836032,
+      "inodes": 5640605
+    },
+    "host_pids_checked": 174,
+    "observed_free_bytes_delta": 144666624,
+    "observed_free_inodes_delta": 3552,
+    "protected_files": 888,
+    "retained_allocated_bytes": 1490944,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "core_source_reuse": {
+    "artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-03/attempt-8/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "eca43faa3c7fc8ef57d3cb501a84117bb5e50a60954e97046fee7deae034b160"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-03/attempt-8/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-03/attempt-8/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91"
+      }
+    },
+    "build_source_files": 783,
+    "manifest": {
+      "path": "upgrade/local/oma-02-05-goal/oma-03/attempt-8/producer/core-artifacts.json",
+      "sha256": "d0a4aa41f5fdde7ba3d90768ed48f3517d0710084d832fb95363a3c9ee2a04b9"
+    },
+    "status": "PASS_EXACT_BUILD_INPUTS_AND_ARTIFACTS"
+  },
+  "elapsed_seconds": 228.29,
+  "evidence_root": "upgrade/local/oma-02-05-goal/oma-04/attempt-7",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "next_phase": "OMA-05",
+  "peak_rss_bytes": 463560704,
+  "peak_scratch_bytes": 144662528,
+  "phase": "OMA-04",
+  "phase_nodes": 197,
+  "remaining": [
+    {
+      "actual": "Synthetic one-way constant-rate isolated and pooled gross controls and profile transition guards",
+      "closing_test": "MAR-03 dated hedge/control and MAR-07 tier-boundary deductions",
+      "contract": "Exact dated OKX and Binance margin mode, direction, leverage tier, deduction, and account activation",
+      "destination": "OMA-04",
+      "exit_effect": "Blocks venue-specific tier and hedge certification",
+      "expected": "Historical source and account-effective rules with native tier/side oracles",
+      "guide": [
+        "MAR-03",
+        "MAR-07",
+        "COR-04"
+      ],
+      "id": "OMA-04/venue-ordinary/exact-tier-and-hedge",
+      "next_input": "Dated profile authority and explicit compatible tier/position-side producer",
+      "owner": "OMA venue policy and Q121 native order risk owners",
+      "status": "BLOCKED_PROFILE/DATA",
+      "why": "No exact venue tuple authorization or dated account evidence in frozen inputs"
+    },
+    {
+      "actual": "Native bounded fixed-completion contract rejects later unsafe reservation with typed reason",
+      "closing_test": "MAR-08 concurrent acceptance, both partial orders and no reversal",
+      "contract": "Two overlapping reactive reduce-only commitments requiring conditional resizing",
+      "destination": "OMA-06/07",
+      "exit_effect": "Blocks simultaneous clipping; bounded fixed completion safe rejection passed",
+      "expected": "Qualified path-dependent clipping policy if venue admits both",
+      "guide": [
+        "MAR-08",
+        "INT-07"
+      ],
+      "id": "OMA-04/reduce-only/path-dependent-clip",
+      "next_input": "Approved conditional completion policy on current positions and first-fill frontier",
+      "owner": "Q121 completion owner and OMA conditional policy owner",
+      "status": "BLOCKED_SOURCE",
+      "why": "Fixed declared completion semantics require every subset to be a strict close"
+    },
+    {
+      "actual": "Native ordinary partial recovery with residual and full actual fees",
+      "closing_test": "Exact dated recovery and partial obligations under LIQ-01",
+      "contract": "Venue-native liquidation tiers, penalties, history and outcome channel",
+      "destination": "OMA-10",
+      "exit_effect": "Blocks wider venue liquidation claims",
+      "expected": "Dated account and channel liquidation oracles",
+      "guide": [
+        "LIQ-01",
+        "COR-13"
+      ],
+      "id": "OMA-04/recovery/exact-liquidation",
+      "next_input": "Venue account evidence and declared channel",
+      "owner": "OMA liquidation profile and Q121 native producer owners",
+      "status": "BLOCKED_PROFILE/DATA",
+      "why": "Exact venue channel authorization and evidence pending"
+    }
+  ],
+  "roles": {
+    "direct": {
+      "core_sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91",
+      "elapsed_seconds": 69.75,
+      "junit_sha256": "84210762ed4f6448909b1d4ff65206dc4bf29b2a3b7081e24487fb25b386b854",
+      "log_sha256": "1a54823ac86470d40f6ba6a0567f9c91c586ea5200099a00af974c0af509fc53",
+      "origins_sha256": "62d766acb8c6def1a3dc4ed438a9b9a77c0fbd60d0999f0e3ee04ca75c4c4f1a",
+      "passed": 1155,
+      "peak_rss_bytes": 463560704,
+      "status": "PASS",
+      "verified_module_origins": 391
+    },
+    "rebuilt": {
+      "core_sha256": "b5b0e3b15467148dc68f6b5a5a4c0c75d174601a5a307ff091a5b24df7fa5e91",
+      "elapsed_seconds": 78.64,
+      "junit_sha256": "de448332e47608072530d39358f2162609f7da4824da5df5c5e58747759a5510",
+      "log_sha256": "ba93da8df09112b9c6656ab6347adeda3d35d7b09c7c581f17a54458abebb08d",
+      "origins_sha256": "3144d00b1017a893288b1da6d6f2a205098d0cf683e5e2ae5120fcd907f57988",
+      "passed": 1155,
+      "peak_rss_bytes": 455049216,
+      "status": "PASS",
+      "verified_module_origins": 391
+    },
+    "source": {
+      "elapsed_seconds": 70.52,
+      "junit_sha256": "5400d189be2fc7d0264ff9f5560af8bce3ba6512432d3ad4a7caeac7630894f9",
+      "log_sha256": "80e9d446761e9ec2146d765ae244e92acb5bad8206a524f00ec926224d83dfcb",
+      "passed": 1155,
+      "peak_rss_bytes": 459059200,
+      "status": "PASS"
+    }
+  },
+  "roster_pin": {
+    "expected": 1155,
+    "path": "upgrade/local/oma-02-05-goal/oma-04/attempt-7/nodes.json",
+    "sha256": "eb8a8b3478d543d6882ac9abae587e632d330ef3b6a9b79950fe728ff08427f4"
+  },
+  "schema": "quantbt.oma.phase-closeout.v1",
+  "seals": {
+    "admission.json": "4bf783baabd3cc1ff3500ba6f3c7a4120630d5de3ec63a9f7b7a469db3ca856a",
+    "cleanup.json": "417cd64dcbf942da9589499bb02043c933cdcadcd1da06c5a86192c1b62dd870",
+    "journal.jsonl": "f83944d24612ada5f7beea682b1519d21c43fa257ffffa80ac56e30b247716f9",
+    "reuse.json": "c859d57409491b9a1508f2c73ff9807e35b4809a16431994c54ed33034ee59b8"
+  },
+  "siblings": {
+    "Q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+    "RI": "bf9bca60db01ca55e23b0effe03a73b8cad022dd"
+  },
+  "status": "CLOSED_QUALIFIED_LOCAL_SYNTHETIC",
+  "work_packages": {
+    "W1": {
+      "evidence": "One-way, isolated and pooled gross controls and coin-denominated inverse; exact historical hedge deferred.",
+      "ids": [
+        "MAR-02",
+        "MAR-03",
+        "MAR-06"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    },
+    "W2": {
+      "evidence": "Funded capacity, independent order loss and posted fee, with constant rate synthetic profile; exact dynamic venue tier deferred.",
+      "ids": [
+        "MAR-01",
+        "MAR-04",
+        "MAR-05",
+        "MAR-07"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    },
+    "W3": {
+      "evidence": "Actual revisioned native admission and zero postings when funded or rejected without fills; guarded and inherited transaction controls.",
+      "ids": [
+        "MAR-01",
+        "SDK-11",
+        "INT-01",
+        "INT-07"
+      ],
+      "status": "VERIFIED_EXISTING"
+    },
+    "W4": {
+      "evidence": "Both actual non-reducing fill orders and current-physical reduce-only controls, concurrent fixed completion fail closed.",
+      "ids": [
+        "MAR-08",
+        "INT-07",
+        "INT-09"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    },
+    "W5": {
+      "evidence": "Working requirement, cancel effectiveness, actual partial fills, grid, revisions, recorded resource group and cold restore.",
+      "ids": [
+        "EX1-04",
+        "COR-03",
+        "COR-13",
+        "SDK-03"
+      ],
+      "status": "VERIFIED_EXISTING"
+    },
+    "W6": {
+      "evidence": "Actual available price frontier before action and separately received feedback between explicit coarse periodic observations.",
+      "ids": [
+        "COR-01",
+        "EX1-04",
+        "SDK-11"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    },
+    "W7": {
+      "evidence": "Actual maintenance IOC with recognized fees and residual deficit, with qualified scoped live V2 market repricing.",
+      "ids": [
+        "COR-04",
+        "LIQ-01"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    }
+  }
+}

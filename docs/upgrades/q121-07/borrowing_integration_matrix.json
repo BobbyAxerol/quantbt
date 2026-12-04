@@ -1,0 +1,10 @@
+{
+  "schema": "quantbt.q12107.borrowing_integration.v1",
+  "rows": [
+    {"layer": "05", "scope": "bounded native credit/accrual/recall/repayment lifecycle", "status": "REVALIDATED_CURRENT_SOURCE"},
+    {"layer": "07", "scope": "collateral-sensitive preview; actual carry terms authoritative; currency liquidity/recall obligations", "status": "LOCAL_CONFORMANCE_PASS"},
+    {"layer": "08/11/12", "scope": "actual matching-driven borrowing, forced conversion, repayment and liquidation actions", "status": "INTEGRATION_PENDING"}
+  ],
+  "guards": ["missing/stale/future terms", "capacity and static principal limit", "recall disallows new borrow", "borrow cannot increase initial collateral deficit", "global NAV does not fund absent currency"],
+  "no_automatic_cash_or_credit": true
+}

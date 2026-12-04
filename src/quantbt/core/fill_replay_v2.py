@@ -256,6 +256,10 @@ def run_fill_replay_v2_native(
         )
     phase = _normalize_choice(funding_phase, _FUNDING_PHASE_CODES, "funding_phase")
     profile = _normalize_choice(output_profile, _OUTPUT_PROFILE_CODES, "output_profile")
+    if profile == _OUTPUT_PROFILE_CODES["audit"] and (
+        not isinstance(account.base_currency, str) or not account.base_currency.strip()
+    ):
+        raise FillReplayV2Error("audit executed outcomes require an explicit base_currency")
     n_symbols = tape.n_symbols
     contract_sizes_array = _contract_array(contract_sizes, n_symbols, "contract_sizes")
     leverages_array = _contract_array(leverages, n_symbols, "leverages")
@@ -292,10 +296,15 @@ def run_fill_replay_v2_native(
             invariant_checks=bool(invariant_checks),
         )
     )
-    return _adapt_payload(tape=tape, payload=payload)
+    try:
+        return _adapt_payload(tape=tape, payload=payload, account=account)
+    except BaseException as error:
+        error.quantbt_native_fill_replay_output = payload
+        error.quantbt_execution_complete = True
+        raise
 
 
-def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any]) -> NativeFillReplayV2Result:
+def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], account=None) -> NativeFillReplayV2Result:
     profile = str(payload["output_profile"])
     score = {
         key: payload[key]
@@ -382,7 +391,7 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any]) -> N
     trace = _trace_from_payload(payload) if profile == "audit" else None
     if trace is not None and trace.fingerprint() != score["trace_fingerprint"]:
         raise RuntimeError("Rust FillReplay V2 canonical trace fingerprint mismatch at the Python boundary")
-    return NativeFillReplayV2Result(
+    result = NativeFillReplayV2Result(
         profile=profile,
         score=score,
         equity=pd.Series(np.asarray(payload["equity"], dtype=np.float64), index=index, name="equity"),
@@ -396,6 +405,12 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any]) -> N
         canonical_trace=trace,
         metadata=metadata,
     )
+    if account is not None:
+        from .outcome_source import build_fill_replay_outcome_source
+        source = build_fill_replay_outcome_source(result=result, tape=tape, account=account)
+        if source is not None:
+            metadata["executed_outcome_source_v1"] = source
+    return result
 
 
 def _trace_from_payload(payload: Mapping[str, Any]) -> CanonicalTraceV2:

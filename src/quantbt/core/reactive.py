@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderCommand
+from .context_snapshot import seal_context_market
 from .schema import OrderSide
 from ..errors import EngineErrorContext, StrategyCallbackError
 
@@ -73,6 +74,7 @@ class NativeActiveOrderSnapshot:
     campaign_id: Optional[str] = None
     cycle_id: Optional[str] = None
     level_id: Optional[str] = None
+    policy_disabled: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,12 +161,25 @@ class NativeStrategyContext:
     liquidated: bool
     symbols: Tuple[str, ...] = field(default_factory=tuple)
     size_order: Callable[..., float] = field(default=lambda **_: 0.0, repr=False, compare=False)
+    strategy_positions: Mapping[str, Mapping[str,float]] = field(default_factory=dict)
+    strategy_inventory: Mapping = field(default_factory=dict)
     _timestamp_is_ns: bool = field(default=False, repr=False, compare=False)
     _timestamp_materialization_counter: MutableSequence[int] | None = field(
         default=None,
         repr=False,
         compare=False,
     )
+
+    def __post_init__(self) -> None:
+        seal_context_market(self)
+
+    def __getstate__(self):
+        return self.__dict__.copy()
+
+    def __setstate__(self, state) -> None:
+        for name, value in state.items():
+            object.__setattr__(self, name, value)
+        seal_context_market(self)
 
     @classmethod
     def from_timestamp_ns(

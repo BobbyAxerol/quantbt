@@ -1,0 +1,48 @@
+{
+  "schema": "q12104.reference.v1",
+  "evidence_status": "HAND_EXPECTATIONS_TESTS_NOT_RUN",
+  "units": {"USD": "USD", "quantity": "signed contracts", "multiplier": "BASE per contract", "price": "USD per BASE", "basis": "USD per BASE", "upl": "USD", "funding_amount": "signed USD cash receipt; negative means payment"},
+  "posting_quantum": {"USD": "0.01"},
+  "numeric_contract": "Weighted-average cost basis; pro-rata depletion of all entry cohorts. Every native money posting is an exact cent multiple. Fees are actual supplied USD costs. No linear notional cash exchange, settlement, risk admission, automatic liquidation or matching is inferred.",
+  "cases": [
+    {
+      "case_id": "linear_multiplier_scale_reduce_reverse",
+      "reporting_asset": "USD",
+      "opening": {"assets": {"USD": "1000"}},
+      "linear_instruments": {"LINEAR_X": {"multiplier": "10", "settlement_asset": "USD"}},
+      "marks": {"LINEAR_X": "100"},
+      "opening_expected": {"nav": "1000", "positions": {"LINEAR_X": {"quantity": "0", "basis": "0", "upl": "0", "realized": "0"}}, "fill_count": 0},
+      "hand_calculation": "Buy 2@100 and 2@120 gives 4 contracts at basis110; 10 BASE/contract. Sell2@130 realizes 2*10*(130-110)=400 USD and leaves 2@110. Sell3@90 closes remaining long for -400 and opens short1@90; cumulative realized0. At mark80 UPL=(-1)*10*(80-90)=100; cover1@80 realizes100. Five USD1 fees leave final wallet1000+100-5=1095. Gross notional never debits wallet.",
+      "events": [
+        {"operation_id": "open-2-at-100", "source_event_id": "linear-fill-1", "timestamp_ns": 100, "sequence": 0, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "2", "price": "100", "fee_asset": "USD", "fee_amount": "1", "expected": {"assets": {"USD": "999"}, "fees": {"USD": "1"}, "positions": {"LINEAR_X": {"quantity": "2", "basis": "100", "upl": "0", "realized": "0"}}, "nav": "999", "fill_count": 1}},
+        {"operation_id": "mark-120", "timestamp_ns": 200, "sequence": 0, "kind": "mark", "instrument": "LINEAR_X", "price": "120", "expected": {"assets": {"USD": "999"}, "positions": {"LINEAR_X": {"upl": "400"}}, "nav": "1399", "fill_count": 1}},
+        {"operation_id": "add-2-at-120", "source_event_id": "linear-fill-2", "timestamp_ns": 200, "sequence": 1, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "2", "price": "120", "fee_asset": "USD", "fee_amount": "1", "expected": {"assets": {"USD": "998"}, "fees": {"USD": "2"}, "positions": {"LINEAR_X": {"quantity": "4", "basis": "110", "upl": "400", "realized": "0"}}, "nav": "1398", "fill_count": 2}},
+        {"operation_id": "mark-130", "timestamp_ns": 300, "sequence": 0, "kind": "mark", "instrument": "LINEAR_X", "price": "130", "expected": {"positions": {"LINEAR_X": {"upl": "800"}}, "nav": "1798", "fill_count": 2}},
+        {"operation_id": "reduce-2-at-130", "source_event_id": "linear-fill-3", "timestamp_ns": 300, "sequence": 1, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "-2", "price": "130", "fee_asset": "USD", "fee_amount": "1", "expected": {"assets": {"USD": "1397"}, "fees": {"USD": "3"}, "realized": {"USD": "400"}, "positions": {"LINEAR_X": {"quantity": "2", "basis": "110", "upl": "400", "realized": "400"}}, "nav": "1797", "fill_count": 3}},
+        {"operation_id": "mark-90", "timestamp_ns": 400, "sequence": 0, "kind": "mark", "instrument": "LINEAR_X", "price": "90", "expected": {"positions": {"LINEAR_X": {"quantity": "2", "basis": "110", "upl": "-400"}}, "nav": "997", "fill_count": 3}},
+        {"operation_id": "reverse-sell-3-at-90", "source_event_id": "linear-fill-4", "timestamp_ns": 400, "sequence": 1, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "-3", "price": "90", "fee_asset": "USD", "fee_amount": "1", "expected": {"assets": {"USD": "996"}, "fees": {"USD": "4"}, "realized": {"USD": "0"}, "positions": {"LINEAR_X": {"quantity": "-1", "basis": "90", "upl": "0", "realized": "0"}}, "nav": "996", "fill_count": 4}},
+        {"operation_id": "mark-80", "timestamp_ns": 500, "sequence": 0, "kind": "mark", "instrument": "LINEAR_X", "price": "80", "expected": {"assets": {"USD": "996"}, "positions": {"LINEAR_X": {"quantity": "-1", "basis": "90", "upl": "100"}}, "nav": "1096", "fill_count": 4}},
+        {"operation_id": "cover-1-at-80", "source_event_id": "linear-fill-5", "timestamp_ns": 500, "sequence": 1, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "1", "price": "80", "fee_asset": "USD", "fee_amount": "1", "expected": {"assets": {"USD": "1095"}, "fees": {"USD": "5"}, "realized": {"USD": "100"}, "positions": {"LINEAR_X": {"quantity": "0", "basis": "0", "upl": "0", "realized": "100"}}, "nav": "1095", "pnl_ex_external": "95", "external_flow_reporting": "0", "fill_count": 5}}
+      ]
+    },
+    {
+      "case_id": "recorded_fill_fact_risk_audit_idempotency",
+      "reporting_asset": "USD",
+      "opening": {"assets": {"USD": "10"}},
+      "linear_instruments": {"LINEAR_X": {"multiplier": "10", "settlement_asset": "USD"}},
+      "marks": {"LINEAR_X": "100"},
+      "opening_expected": {"nav": "10", "audit_status": "COMPLETE", "fill_count": 0},
+      "hand_calculation": "A rejected proposal changes nothing. Recorded buy2@100 costs fee1 only: cash9, quantity2. Supplied funding payment3 leaves cash6. Mark90 gives 2*10*(90-100)=-200 UPL, NAV=-194; no clamp or fabricated liquidation. Audit failure preserves the fill and fee. Reconciliation duplicate source IDs reapply neither fill nor funding.",
+      "limitations": ["risk_discrepancy is a supplied diagnostic, not an oracle risk calculation.", "The final duplicate represents idempotent reconciliation after the committed checkpoint, not reuse of a poisoned live session.", "No source correction, premium product, venue funding entitlement or matching certificate is claimed."],
+      "events": [
+        {"operation_id": "rejected-proposal", "timestamp_ns": 100, "sequence": 0, "kind": "proposal_rejected", "candidate": {"quantity_contracts": "2", "price_usd_per_base": "100"}, "expected": {"status": "REJECTED", "assets": {"USD": "10"}, "nav": "10", "fill_count": 0}},
+        {"operation_id": "observed-fill", "source_event_id": "external-fill-1-revision-0", "timestamp_ns": 100, "sequence": 1, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "2", "price": "100", "fee_asset": "USD", "fee_amount": "1", "risk_discrepancy": "SUPPLIED_POST_COST_MARGIN_DISCREPANCY", "expected": {"status": "COMMITTED_WITH_RISK_DISCREPANCY", "assets": {"USD": "9"}, "fees": {"USD": "1"}, "positions": {"LINEAR_X": {"quantity": "2", "basis": "100", "upl": "0"}}, "nav": "9", "fill_count": 1, "risk_discrepancies": ["external-fill-1-revision-0"]}},
+        {"operation_id": "supplied-funding", "source_event_id": "funding-cash-1", "timestamp_ns": 100, "sequence": 2, "kind": "funding_cashflow", "asset": "USD", "amount": "-3", "expected": {"assets": {"USD": "6"}, "funding": {"USD": "-3"}, "nav": "6", "fill_count": 1}},
+        {"operation_id": "funding-retry", "source_event_id": "funding-cash-1", "timestamp_ns": 100, "sequence": 3, "kind": "funding_cashflow", "asset": "USD", "amount": "-3", "expected": {"status": "DUPLICATE_IGNORED", "assets": {"USD": "6"}, "funding": {"USD": "-3"}, "nav": "6", "fill_count": 1}},
+        {"operation_id": "adverse-mark", "timestamp_ns": 200, "sequence": 0, "kind": "mark", "instrument": "LINEAR_X", "price": "90", "expected": {"assets": {"USD": "6"}, "positions": {"LINEAR_X": {"quantity": "2", "basis": "100", "upl": "-200"}}, "nav": "-194", "pnl_ex_external": "-204", "fill_count": 1}},
+        {"operation_id": "durable-output-failure", "timestamp_ns": 200, "sequence": 1, "kind": "audit_failure", "committed_source_event_id": "external-fill-1-revision-0", "expected": {"status": "AUDIT_INCOMPLETE", "audit_status": "AUDIT_INCOMPLETE", "assets": {"USD": "6"}, "fees": {"USD": "1"}, "nav": "-194", "fill_count": 1}},
+        {"operation_id": "fill-reconciliation-retry", "source_event_id": "external-fill-1-revision-0", "timestamp_ns": 200, "sequence": 2, "kind": "linear_fill", "instrument": "LINEAR_X", "quantity": "2", "price": "100", "fee_asset": "USD", "fee_amount": "1", "risk_discrepancy": "SUPPLIED_POST_COST_MARGIN_DISCREPANCY", "expected": {"status": "DUPLICATE_IGNORED", "audit_status": "AUDIT_INCOMPLETE", "assets": {"USD": "6"}, "fees": {"USD": "1"}, "funding": {"USD": "-3"}, "positions": {"LINEAR_X": {"quantity": "2", "basis": "100", "upl": "-200"}}, "nav": "-194", "fill_count": 1, "risk_discrepancies": ["external-fill-1-revision-0"]}}
+      ]
+    }
+  ]
+}

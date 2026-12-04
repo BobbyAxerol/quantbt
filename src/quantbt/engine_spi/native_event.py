@@ -11,7 +11,7 @@ from ..core.event import (
     ORDER_STATUS_REJECTED,
     _engine_event_v2,
 )
-from ..core.event_contracts import get_event_clock_contract
+from ..core.event_contracts import require_active_event_clock_contract
 from ..planning import BackendKind, DetailLevel, ExecutionPlan, PathMask
 from ..preparation import PreparedRun
 from ..results import (
@@ -120,7 +120,7 @@ class _PythonNativeEventSession:
         tape = self.prepared.command_tape
         instruments = self.prepared.instruments
         account = self.prepared.account
-        clock = get_event_clock_contract(self.plan.contract_id)
+        clock = require_active_event_clock_contract(self.plan.contract_id)
         output = _engine_event_v2(
             n_bars=market.n_bars,
             n_syms=market.n_symbols,
@@ -326,6 +326,7 @@ class _RustNativeEventSession:
         self.prepared = prepared
         self._descriptor = descriptor
         self._closed = False
+        clock = require_active_event_clock_contract(plan.contract_id)
         self._module = importlib.import_module("_quantbt_native")
         market = prepared.market
         self._market_core = self._module.FullPreparedMarketCore(
@@ -350,7 +351,7 @@ class _RustNativeEventSession:
             account.maintenance_ratio,
             account.slippage_rate,
             account.use_funding,
-            event_contract_code=get_event_clock_contract(self.plan.contract_id).contract_code,
+            event_contract_code=clock.contract_code,
         )
         self._requests: dict[int, object] = {}
         self._runners: dict[int, object] = {}

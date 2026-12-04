@@ -1,5 +1,6 @@
 from hashlib import sha256
 from pathlib import Path
+import tomllib
 import zipfile
 
 import pytest
@@ -8,13 +9,18 @@ import yaml
 from tools.ci_native_identity import verify
 
 
+NATIVE_PROJECT = Path(__file__).resolve().parents[1] / "rust/native_event/pyproject.toml"
+NATIVE_VERSION = tomllib.loads(NATIVE_PROJECT.read_text())["project"]["version"]
+
+
 @pytest.fixture
 def wheel(tmp_path):
-    path = tmp_path / "quantbt_native-0.4.3-cp312-cp312-manylinux_2_17_x86_64.whl"
+    path = tmp_path / f"quantbt_native-{NATIVE_VERSION}-cp312-cp312-manylinux_2_17_x86_64.whl"
     payload = b"synthetic native fixture"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so", payload)
-        archive.writestr("quantbt_native-0.4.3.dist-info/METADATA", "Name: quantbt-native\nVersion: 0.4.3\n")
+        archive.writestr(f"quantbt_native-{NATIVE_VERSION}.dist-info/METADATA",
+                         f"Name: quantbt-native\nVersion: {NATIVE_VERSION}\n")
     prefix = tmp_path / "env"
     loaded = prefix / "lib/python3.12/site-packages/_quantbt_native/native.so"
     loaded.parent.mkdir(parents=True)
@@ -24,29 +30,31 @@ def wheel(tmp_path):
 
 def test_fresh_wheel_hash_not_a_tautology_of_loaded_extension(wheel):
     path, loaded, prefix, payload = wheel
-    result = verify(path, loaded_path=loaded, loaded_version="0.4.3", expected_version="0.4.3", prefix=prefix)
+    result = verify(path, loaded_path=loaded, loaded_version=NATIVE_VERSION, expected_version=NATIVE_VERSION,
+                    prefix=prefix)
     assert result["extension_sha256"] == sha256(payload).hexdigest()
     assert result["wheel_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert not result["publication"]
     loaded.write_bytes(b"stale same-version extension")
     with pytest.raises(ValueError, match="differs from workflow-built"):
-        verify(path, loaded_path=loaded, loaded_version="0.4.3", expected_version="0.4.3", prefix=prefix)
+        verify(path, loaded_path=loaded, loaded_version=NATIVE_VERSION, expected_version=NATIVE_VERSION, prefix=prefix)
 
 
 @pytest.mark.parametrize("mutation", ("version", "declaration", "prefix", "metadata", "extension_count"))
 def test_mismatched_or_unqualified_identity_fails_closed(wheel, mutation):
     path, loaded, prefix, _ = wheel
-    version, declared = "0.4.3", "0.4.3"
+    version, declared = NATIVE_VERSION, NATIVE_VERSION
     if mutation == "version":
-        version = "0.4.2"
+        version = "0.0.0"
     elif mutation == "declaration":
-        declared = "0.4.4"
+        declared = "0.0.0"
     elif mutation == "prefix":
         prefix = prefix / "different"
     else:
         with zipfile.ZipFile(path, "a") as archive:
             if mutation == "metadata":
-                archive.writestr("quantbt_native-0.4.3.dist-info/second.dist-info/METADATA", "Version: 0.4.3")
+                archive.writestr(f"quantbt_native-{NATIVE_VERSION}.dist-info/second.dist-info/METADATA",
+                                 f"Version: {NATIVE_VERSION}")
             else:
                 archive.writestr("_quantbt_native/_quantbt_native.extra.so", b"extra")
     with pytest.raises(ValueError):
@@ -64,6 +72,11 @@ def test_workflow_builds_default_native_before_core_tests_and_pins_its_bytes():
     assert "--locked" in steps[build]["with"]["args"]
     assert "--features" not in steps[build]["with"]["args"]
     assert "tools.ci_native_identity" in steps[pin]["run"]
+    assert "--export-u09" in steps[pin]["run"]
+    test = steps[names.index("Test")]
+    assert "if" not in test
+    assert "GITHUB_EVENT_NAME" not in test["run"]
+    assert "--v3-test-lane current --core-archive-current" in test["run"]
 
 
 @pytest.mark.parametrize("filename,job,test_name,build_name", [
@@ -82,10 +95,20 @@ def test_release_regression_keeps_fresh_native_and_host_custody_contract(filenam
     assert "--reinstall --no-deps" in steps[pin]["run"]
     assert "tools.ci_native_identity" in steps[pin]["run"]
     assert '--github-env "$GITHUB_ENV"' in steps[pin]["run"]
-    assert "--sudo-host-tests" in steps[names.index(test_name)]["run"]
-    assert "--keep-going" in steps[names.index(test_name)]["run"]
+    assert "--export-u09" in steps[pin]["run"]
+    test = steps[names.index(test_name)]
+    assert "--sudo-host-tests" in test["run"]
+    assert "--keep-going" in test["run"]
+    assert "--v3-test-lane current --core-archive-current" in test["run"]
+    assert test["env"]["JE_ARROW_MALLOC_CONF"] == "background_thread:false"
+    assert test["env"]["Q121_CHRONOLOGY_CAPTURE_DIR"].endswith("/owner")
+    assert test["env"]["Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR"].endswith("/public")
+    assert any("--group apf-parquet-tests" in step.get("run", "") for step in steps)
     if filename == "native-release.yml":
-        assert steps[pin]["if"] == steps[names.index(test_name)]["if"]
+        assert steps[pin]["if"] == test["if"]
+        assert "--profile release " in test["run"]
+    else:
+        assert "--profile ci-core " in test["run"]
 
 
 def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypatch):
@@ -97,7 +120,7 @@ def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypa
     env, output = tmp_path / "github-env", tmp_path / "identity.json"
     monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(__file__=str(loaded)))
     monkeypatch.setattr(sys, "prefix", str(prefix))
-    monkeypatch.setattr(tool.metadata, "version", lambda name: "0.4.3")
+    monkeypatch.setattr(tool.metadata, "version", lambda name: NATIVE_VERSION)
     monkeypatch.setattr(sys, "argv", ["ci_native_identity", "--wheel-dir", str(path.parent),
         "--github-env", str(env), "--output", str(output)])
     tool.main()
@@ -106,3 +129,41 @@ def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypa
     assert json.loads(output.read_text())["extension_sha256"] == sha256(payload).hexdigest()
     with pytest.raises(FileExistsError):
         tool.main()
+
+
+@pytest.mark.parametrize("stale_wrapper", [False, True])
+def test_identity_cli_exports_u09_only_for_exact_loaded_package(wheel, tmp_path, monkeypatch, stale_wrapper):
+    import json
+    import sys
+    from types import SimpleNamespace
+    from tools import ci_native_identity as tool
+
+    path, loaded, prefix, payload = wheel
+    wrapper = loaded.with_name("__init__.py")
+    source_bytes = b"from ._quantbt_native import *\n"
+    with zipfile.ZipFile(path, "a") as archive:
+        archive.writestr("_quantbt_native/__init__.py", source_bytes)
+    wrapper.write_bytes(b"stale package" if stale_wrapper else source_bytes)
+    env, output = tmp_path / "u09-env", tmp_path / "u09-identity.json"
+    monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(__file__=str(wrapper)))
+    monkeypatch.setitem(sys.modules, "_quantbt_native._quantbt_native", SimpleNamespace(__file__=str(loaded)))
+    monkeypatch.setattr(sys, "prefix", str(prefix))
+    monkeypatch.setattr(tool.metadata, "version", lambda name: NATIVE_VERSION)
+    monkeypatch.setattr(sys, "argv", ["ci_native_identity", "--wheel-dir", str(path.parent),
+        "--github-env", str(env), "--output", str(output), "--export-u09"])
+
+    if stale_wrapper:
+        with pytest.raises(ValueError, match="wrapper differs from workflow-built wheel"):
+            tool.main()
+        assert not env.exists() and not output.exists()
+        return
+
+    tool.main()
+    extension_sha256 = sha256(payload).hexdigest()
+    assert dict(line.split("=", 1) for line in env.read_text().splitlines()) == {
+        "QUANTBT_REPAIR_NATIVE_SHA256": extension_sha256,
+        "QUANTBT_U09_NATIVE_PACKAGE_ORIGIN": str(wrapper),
+        "QUANTBT_U09_NATIVE_EXTENSION_ORIGIN": str(loaded),
+        "QUANTBT_U09_NATIVE_EXTENSION_SHA256": extension_sha256,
+    }
+    assert json.loads(output.read_text())["package_sha256"] == sha256(source_bytes).hexdigest()

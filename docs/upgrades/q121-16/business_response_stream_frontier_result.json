@@ -1,0 +1,580 @@
+{
+  "architecture": "PASS",
+  "base_commit": "a85dfe040a0f2481ff52554eab58925e77985329",
+  "baseline": {
+    "exact_core": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9",
+    "exact_elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+    "rows": {
+      "False": {
+        "12": "order bundle: business response outside financial horizon",
+        "14": "order bundle: business response outside financial horizon",
+        "uninterrupted": {
+          "cash": [
+            [
+              0,
+              1,
+              125,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "client_positions": {
+            "14": [
+              4,
+              -1
+            ],
+            "16": [
+              3,
+              -1
+            ]
+          },
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              13,
+              -1,
+              "49"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              3,
+              -51
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ]
+        }
+      },
+      "True": {
+        "12": "order bundle: business response outside financial horizon",
+        "14": "order bundle: business response outside financial horizon",
+        "uninterrupted": {
+          "cash": [
+            [
+              0,
+              1,
+              125,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "client_positions": {
+            "14": [
+              4,
+              -1
+            ],
+            "16": [
+              3,
+              -1
+            ]
+          },
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              13,
+              -1,
+              "49"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              3,
+              -51
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "ba27b07c0ca90572a5ae5f836d56db3160695b347db92f71665d83eff9d51acf",
+      "passed": 413
+    },
+    "focused-final": {
+      "junit_sha256": "83f08bd1c11540fd0031acca2a2d79809659d9a70160c0bb9c60ed0e30ae10ba",
+      "passed": 183
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "c6c7a3c142e355d06093bc442b8f707bace7f4a6fec58acddd617404c6fcc86c",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+      "native_elf_sha256": "43bd42edd109801a806a1e6599ce249bf74eeda9e81261f6bfb3e897904442be",
+      "pid": 8,
+      "rows": {
+        "isolated-before-acceptance-checkpoint.bin.gz": {
+          "archive": "8eab233bfb14ab48bbe4caa32a0e9f59f092c6b1f757fb73631aea2c14857d9a",
+          "content": "c9e4baa0da71f31802b0e38073fbb3377c0b839a1a70c51890c1263d12806934"
+        },
+        "isolated-before-acceptance-inputs.bin.gz": {
+          "archive": "9fe72a84faf22fa2b10ba3dabb3bdef820c3b24324abea01d0fe6308823fe796",
+          "content": "f8d4b79895c1e82372a1bb79e5b729157ff159128bbc17633d7cc0f21bd55caa"
+        },
+        "pooled-after-cancel-refusal-before-receipt-checkpoint.bin.gz": {
+          "archive": "5c6baaf5e5376963285e19239a70fd9efc90a9ce6c601c4ebfe9a496dc820516",
+          "content": "6bb29916233d9a1fb07b3590b6f2e7821c93ebc7b0c23f046c32372965b7ddc1"
+        },
+        "pooled-after-cancel-refusal-before-receipt-inputs.bin.gz": {
+          "archive": "2dbce2cac1c623a3fe504485b427c42afeeb3a323d52760b88d578c109818f07",
+          "content": "3d30246cf7d47ee6ea4639941af2d5119090fe0b0b4ddf41e15364741005020d"
+        },
+        "pooled-after-fill-before-receipt-checkpoint.bin.gz": {
+          "archive": "0532ec8f706db34d357f20ae3ae6db29eaf1ad38eb7c9cc0167cfb0f6bca8f42",
+          "content": "732ecee4be5cafcb0f3cc20067987ca93509cc7ff3733099437c0f8feba7e9c2"
+        },
+        "pooled-after-fill-before-receipt-inputs.bin.gz": {
+          "archive": "31bdc4ad4a5f72abfdd0b6465c439eda88ae802b2d8facac7f44d64447e58d51",
+          "content": "422dd99ef3abd93abb7799e288bfc44f292548168a60e1d990add42676d87cd0"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+      "native_elf_sha256": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "pid": 16,
+      "rows": {
+        "predecessor": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+      "native_elf_sha256": "43bd42edd109801a806a1e6599ce249bf74eeda9e81261f6bfb3e897904442be",
+      "pid": 12,
+      "rows": {
+        "isolated-before-acceptance": {
+          "cash": [
+            [
+              0,
+              1,
+              125,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 12,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              13,
+              -1,
+              "49"
+            ]
+          ],
+          "generation": 0,
+          "positions": [
+            [
+              0,
+              3,
+              -51
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 1,
+          "timely_reports": [
+            [
+              16,
+              103,
+              "Accepted"
+            ],
+            [
+              16,
+              103,
+              "Filled"
+            ]
+          ]
+        },
+        "pooled-after-cancel-refusal-before-receipt": {
+          "cash": [
+            [
+              0,
+              1,
+              74,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 17,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              103,
+              0,
+              17,
+              -1,
+              "49"
+            ]
+          ],
+          "generation": 1,
+          "positions": [
+            [
+              0,
+              2,
+              -101
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 0,
+          "timely_reports": [
+            [
+              19,
+              103,
+              "Rejected"
+            ],
+            [
+              20,
+              103,
+              "Filled"
+            ]
+          ]
+        },
+        "pooled-after-fill-before-receipt": {
+          "cash": [
+            [
+              0,
+              1,
+              125,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              56,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 14,
+          "fees": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              4,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              13,
+              -1,
+              "49"
+            ]
+          ],
+          "generation": 1,
+          "positions": [
+            [
+              0,
+              3,
+              -51
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "suffix_fills": 0,
+          "timely_reports": [
+            [
+              16,
+              103,
+              "Accepted"
+            ],
+            [
+              16,
+              103,
+              "Filled"
+            ]
+          ]
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "a7930a79ea0a2b1f3deabd54e08b0c8a29c602f4a76c1f290bf52cf00f700d00",
+            "content": "c64b3abf4cf26e4b020fe61af376b6880af518d706b4978f0807a80978f755fd"
+          },
+          "inputs": {
+            "archive": "e9603e7e5327f67fc9139dc65525723930842e90fd8d5b990d2d87c2bc8912f0",
+            "content": "c661c3d4022b617ebf92bf40bc182468eb7db3cd07e5f9cf0944c04afded353b"
+          },
+          "net": -2.0
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "b34a97581c3cba88bb184ce233cb1542c6c7e608b9fb51acb513d7c162645726",
+      "sdist-wheel": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+      "wheel": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47"
+    },
+    "build_manifest_sha256": "dfb4eddd94b9d7abaa07212403a4d8378db5cafc12c589dae16ee0e86ddd5688"
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "7d5a8d8010b2941ce93599843a051b02686eeed66eff223fc9856bb3a54fa19a",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.647222097963095
+  },
+  "native": {
+    "build_receipt_sha256": "ceaca6cf6d199d413cb044abc4111cb9eeb91ce27983b61c4c99ed443a386118",
+    "elf_sha256": "43bd42edd109801a806a1e6599ce249bf74eeda9e81261f6bfb3e897904442be",
+    "wheel_sha256": "994a72f1cf51a4b47dea25715f88cc4383c10497555fafba9795a875e7c8314b"
+  },
+  "native_ffi_built_and_tested": true,
+  "rust_engine_reused": {
+    "fresh_engine_run": false,
+    "from_commit": "a85dfe040a0f2481ff52554eab58925e77985329",
+    "ignored": 12,
+    "log_sha256": "9532ad716f0cd747822c4e2180f581b819aed7697853bd1b30b7de5800272e40",
+    "passed": 1095,
+    "rust_files_verified": 441
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_BUSINESS_RESPONSE_STREAM_FRONTIER_PASS",
+  "whole_requested_program_complete": false
+}

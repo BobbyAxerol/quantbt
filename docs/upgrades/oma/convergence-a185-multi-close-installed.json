@@ -1,0 +1,192 @@
+{
+  "attempt": "A185",
+  "budget": {
+    "build_retained_bytes": 12582912,
+    "build_scratch_bytes": 201326592,
+    "build_seconds": 120,
+    "installed": {
+      "free_bytes": 5368709120,
+      "free_inodes": 10000,
+      "pytest_role_seconds": 65,
+      "retained_bytes": 1048576,
+      "role_seconds": 90,
+      "rss_kib": 1048576,
+      "scratch_bytes": 134217728,
+      "seconds": 180
+    }
+  },
+  "core_artifacts": {
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "ebc5c562d1f9f4f4028f558627e45dcd442dcec0c094be459f00ca86ea0d63d6",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-core/quantbt_engine-1.2.1.tar.gz": "3f0d23aa297ffc45faec325ef7a5ed7dea20c2d742fde66fb6bd401ad53a4f63",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "ebc5c562d1f9f4f4028f558627e45dcd442dcec0c094be459f00ca86ea0d63d6"
+  },
+  "core_members": 846,
+  "detached_test_overlay_sha256": "288b39bfbd12fdabe5f34faad649f99834abc310db40ef432cf41ec99a394143",
+  "direct_rebuilt_byte_identical": true,
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-185-build/ADMISSION.md": "925f4e7e6b156005c79a20bd5eeb2b2483e57273a08e30a417ff179f8a689a9b",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "ebc5c562d1f9f4f4028f558627e45dcd442dcec0c094be459f00ca86ea0d63d6",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-core/quantbt_engine-1.2.1.tar.gz": "3f0d23aa297ffc45faec325ef7a5ed7dea20c2d742fde66fb6bd401ad53a4f63",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "ebc5c562d1f9f4f4028f558627e45dcd442dcec0c094be459f00ca86ea0d63d6",
+    ".maturin/convergence-acceptance/attempt-185-build/artifacts-sdist-wheel/quantbt_engine-1.2.1.tar.gz": "bbde942526f9c15e0c4ec1fcd6e464b61b780858dfc97f73f6eec9de5dac5aef",
+    ".maturin/convergence-acceptance/attempt-185-build/build.limits.json": "22bb4da046b3565bc12c1857572e11332e4c03ade4afb6ed502dd3de1df71e91",
+    ".maturin/convergence-acceptance/attempt-185-build/build.log": "d79be0b75992c4f59fcd4de6cd7b0071ffba5b074560dc69545336b0aa7b3bee",
+    ".maturin/convergence-acceptance/attempt-185-build/build.time": "b5f773d2706579b5d067e28c09cea191c5171b008f96ab0e4c7335d77e128e6d",
+    ".maturin/convergence-acceptance/attempt-185-build/cleanup.json": "141a988b0977423826ead090e11fc4aa67b4158ea5d471cd87931df2daaefc69",
+    ".maturin/convergence-acceptance/attempt-185-build/core-artifacts.json": "1f962052a35f1c2cabb35946b2540247582b30cc704311e1e8d24bc80bc45f83",
+    ".maturin/convergence-acceptance/attempt-185-build/package.py": "d0cdb65a99b8afc0a7e1a721b8f41c935b69fafd0d295afd1ddf90a61d7ca3e1",
+    ".maturin/convergence-acceptance/attempt-185-build/source.json": "5323cfe5970df3a11ff9b3601fbfac2bc2718af05f06e0f3c5dc48d3cc6442ae",
+    ".maturin/convergence-acceptance/attempt-185-build/supervise.py": "1738b34bbe82c2f74168cd2120cb36c2d064d3541a96f703d7fcb6f10d5ca0ed",
+    ".maturin/convergence-acceptance/attempt-185/ADMISSION.md": "d1934e3b304b1159cbfc1e5e936bb732d817b6f97cd2850e76a3bd8690c602be",
+    ".maturin/convergence-acceptance/attempt-185/direct-cleanup.json": "077e2c5b51577cff1f3c9acc991d764df347033bd1662a9a566680e262d8bf58",
+    ".maturin/convergence-acceptance/attempt-185/direct-install.process.json": "28ab0c46cd6960100b7ae7ae1cf4b2ceb245225991578a83fb27b5f98101400b",
+    ".maturin/convergence-acceptance/attempt-185/direct-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/direct-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/direct-install.time": "3152b6bff7f320d1ec8694b2089b908fac44b9c12b275c06200540797b7aa69e",
+    ".maturin/convergence-acceptance/attempt-185/direct-origins.json": "ce0637acd956a481f24b6a0fc286744d7927257eaf1b9bd3e0be3dfbdcccf31e",
+    ".maturin/convergence-acceptance/attempt-185/direct.process.json": "a054cfe73e1a9a6d5ee1df36a66cffc45f3708e4fa88d1982f62dd399c612e7d",
+    ".maturin/convergence-acceptance/attempt-185/direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/direct.stdout": "2b6bfbf90e1dd131e48dd2956633a706e2491df733a550358da0ab35dad55eca",
+    ".maturin/convergence-acceptance/attempt-185/direct.time": "3ba20ff7a22f00652e89ddadeba723efc10ec483b923e2e9947268138f32961f",
+    ".maturin/convergence-acceptance/attempt-185/direct.xml": "88113a7d79a44464139a8d878fac64086673dd36378af334bde091ee6cbf10ec",
+    ".maturin/convergence-acceptance/attempt-185/entry.json": "66b33dfa7f03144352aa8cc89cca52f25b7bd1511cb2cd3b47dbef6f60e28b01",
+    ".maturin/convergence-acceptance/attempt-185/execution.json": "288f41d26c46a4558cf597a70a133fcd051ed630cd314644dbf7aeae450b1a77",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-cleanup.json": "528731195137f03a546cf795e58906fcabbe2629d4a3e990cd1b132e00bdb736",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-install.process.json": "7ff5a3c0c8c13eac6043bfdc717b3d6b67b15c9ae54c7cf1b5b44b52269715bd",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-install.time": "8f433f81fe317976191382bc343bdd1309eee58f7a2bbc19b3b7cb7ec83090f9",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt-origins.json": "f089b61473bf6b8a14a2995ddc21fabed0c55ca6f2811a40c504d98a6f16165c",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt.process.json": "ce98677d247983bc4af2e125c6e5007fdc43485282e5906615d4eba8d35cc635",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt.stdout": "f769aa6cd026a271b000631c0fc531d6718d41e58de3235fec50c4cd2e3dd9fc",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt.time": "97f4e28748a57033e63577bd78ed0cb587fa43f8743af862ce4fcc197c3f8e8a",
+    ".maturin/convergence-acceptance/attempt-185/rebuilt.xml": "9afb256002e6d40c2389862cff97176c768ef2c33f955f4f749ec9c33009b777",
+    ".maturin/convergence-acceptance/attempt-185/run.py": "7e69de49d8f603a0e38bb7c7bf1ac74a2b137f25050156c71ef1381359f8104b",
+    ".maturin/convergence-acceptance/attempt-185/selectors.json": "d897307949dc13427ece60690e11308e9c822fd8cf45734b8e35be8c38ad90d4",
+    ".maturin/convergence-acceptance/attempt-185/worker.py": "31dbdc4eb4beb3b6d41c54b0b1430e1d3bda57d7c5b9efe9efc9abf8207c1e5f"
+  },
+  "installed": {
+    "direct": {
+      "c12_detached_restores": [
+        "test_multi_close_checkpoint_restores_before_publication_in_a_separate_process[SEALED_BATCH_FEEDBACK]",
+        "test_multi_close_checkpoint_restores_before_publication_in_a_separate_process[SEQUENTIAL_FEEDBACK]"
+      ],
+      "cleanup": {
+        "freed_role_allocated_bytes": 43712512,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43712512,
+        "observed_freed_inodes": 917,
+        "retained_files_rehashed": 15,
+        "reviewed_processes": 172,
+        "status": "PASS_CUSTODY"
+      },
+      "core_members": 846,
+      "installed_record": {
+        "quantbt_engine-1.2.1.dist-info": {
+          "rows": 855,
+          "sha256": "34005d4dd5c2cec41d8fd86b392f79139d9f1b017b9f8c7ac1d753a96a1454be"
+        },
+        "quantbt_native-0.4.4.dist-info": {
+          "rows": 10,
+          "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+        }
+      },
+      "limits": {
+        "exit": 0,
+        "free_last": {
+          "free": 5749391360,
+          "inodes": 5476094
+        },
+        "interruption": null,
+        "rss_kib": 405940,
+        "scratch_bytes": 43716608,
+        "seconds": 23.219
+      },
+      "passed": 294
+    },
+    "rebuilt": {
+      "c12_detached_restores": [
+        "test_multi_close_checkpoint_restores_before_publication_in_a_separate_process[SEALED_BATCH_FEEDBACK]",
+        "test_multi_close_checkpoint_restores_before_publication_in_a_separate_process[SEQUENTIAL_FEEDBACK]"
+      ],
+      "cleanup": {
+        "freed_role_allocated_bytes": 43712512,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43712512,
+        "observed_freed_inodes": 917,
+        "retained_files_rehashed": 26,
+        "reviewed_processes": 176,
+        "status": "PASS_CUSTODY"
+      },
+      "core_members": 846,
+      "installed_record": {
+        "quantbt_engine-1.2.1.dist-info": {
+          "rows": 855,
+          "sha256": "ec68c971866ef6cf6c6dab6c16b938a36d0b77811c4e7dc7a43522968ae47f4d"
+        },
+        "quantbt_native-0.4.4.dist-info": {
+          "rows": 10,
+          "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+        }
+      },
+      "limits": {
+        "exit": 0,
+        "free_last": {
+          "free": 5749026816,
+          "inodes": 5476069
+        },
+        "interruption": null,
+        "rss_kib": 406612,
+        "scratch_bytes": 43716608,
+        "seconds": 22.994
+      },
+      "passed": 294
+    }
+  },
+  "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "observed": {
+    "build": {
+      "peak_scratch_bytes": 62308352,
+      "rss_kib": 59912,
+      "status": "PASS"
+    },
+    "cleanup_free_bytes": 138129408,
+    "cleanup_free_inodes": 5920,
+    "installed_seconds": 50.648
+  },
+  "remaining": [
+    "Intraminute modeled path, ambiguity, venue/resource profiles and additional route gates.",
+    "Hosted CI requires separate approval."
+  ],
+  "runtime": {
+    "checkout": "f7ab4d363d4ab053180cf3bb0219c23f3cf08ed7",
+    "checkout_tree": "b57cad491ac9b534698c3f6e6930e96e5d4e29e4",
+    "runtime": "f7ab4d363d4ab053180cf3bb0219c23f3cf08ed7",
+    "runtime_tree": "b57cad491ac9b534698c3f6e6930e96e5d4e29e4"
+  },
+  "scope": "One modeled cash-spot instrument with consecutive trade-close execution minutes.",
+  "status": "PASS_LOCAL_C1_2_INSTALLED",
+  "verified": [
+    "both feedback policies",
+    "independent direct and rebuilt installs",
+    "separate-process restore at C3+19 preserving one inherited and two suffix fills",
+    "cash 19192, reserve 101, base 7, debt zero, NAV 19993",
+    "known balance publication only at C3+20 and C4+20"
+  ]
+}

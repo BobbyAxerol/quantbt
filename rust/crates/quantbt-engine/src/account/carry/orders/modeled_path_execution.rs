@@ -1,0 +1,667 @@
+//! Native matching for a completed modeled minute using the existing spot ledger.
+
+use super::{
+    bar_path::{BarPath, BarPathBoundary, BarPathCondition, BarPathCrossing},
+    depth_definition::DepthPriceRules,
+    depth_fills::{DepthDebit, DepthFillPolicy},
+};
+use crate::session::ModeledPathV1;
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, liquidity_v1::*},
+};
+use quantbt_domain::ids::InstrumentId;
+
+const SCOPE: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_SCOPE");
+const COMMAND: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_COMMAND");
+const COLLATERAL_ONLY: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_COLLATERAL_ONLY_MEMBER_CANNOT_TRADE");
+
+/// Audit evidence joined to an existing report and committed native operation.
+/// Segment and distance describe the assumed path and carry no wall-clock unit.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledBarPathFillV1 {
+    pub report_id: u64,
+    pub operation_id: u64,
+    pub source_event_id: u64,
+    pub source_id: u64,
+    pub source_sequence: u64,
+    pub bar_open_at: i64,
+    pub bar_close_at: i64,
+    pub path: ModeledPathV1,
+    pub segment: u8,
+    pub distance_ticks: u64,
+    pub price_ticks: i64,
+    pub modeled_arrival_at: Option<i64>,
+    pub protection: Option<ModeledProtectionFillV1>,
+    pub maintenance: Option<ModeledMaintenanceFillV1>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledMaintenanceFillV1 {
+    pub mandate_event_id: u64,
+    pub quote_event_id: u64,
+    pub quote_source_id: u64,
+    pub quote_source_sequence: u64,
+    pub quote_available_at: i64,
+    pub quote_received_at: i64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ModeledProtectionFillV1 {
+    pub authorization_report_id: u64,
+    pub command_event_id: u64,
+    pub revision_id: u64,
+    pub trigger: Option<(u64, ModeledBarCursorV1, i64)>,
+}
+
+fn limit_touch(path: &BarPath, place: &OrderPlaceV1) -> FinancialResult<Option<BarPathCrossing>> {
+    limit_touch_from(
+        path,
+        place,
+        BarPathBoundary {
+            start: BarPath::open(),
+            include_start: true,
+        },
+    )
+}
+
+pub(super) fn limit_touch_from(
+    path: &BarPath,
+    place: &OrderPlaceV1,
+    boundary: BarPathBoundary,
+) -> FinancialResult<Option<BarPathCrossing>> {
+    let OrderStyleV1::Limit { price_ticks } = place.style else {
+        return Err(COMMAND);
+    };
+    let condition = if place.side == 1 {
+        BarPathCondition::AtOrBelow(price_ticks)
+    } else {
+        BarPathCondition::AtOrAbove(price_ticks)
+    };
+    Ok(path.first_crossing(boundary, condition))
+}
+
+fn stable_limit(command: &OrderCommandV1) -> bool {
+    matches!(
+        &command.kind,
+        OrderCommandKindV1::Place(OrderPlaceV1 {
+            style: OrderStyleV1::Limit { .. },
+            tif: OrderTimeInForceV1::Gtc,
+            demand: OrderDemandV1::Lots(_),
+            post_only: false,
+            reduce_only: false,
+            ..
+        })
+    )
+}
+
+fn modeled_command(command: &OrderCommandV1, lifecycle: bool) -> bool {
+    stable_limit(command)
+        || lifecycle
+            && matches!(
+                command.kind,
+                OrderCommandKindV1::Cancel { .. }
+                    | OrderCommandKindV1::Amend {
+                        total: OrderDemandV1::Lots(_),
+                        ..
+                    }
+            )
+}
+
+pub(in crate::account::carry) fn validate_modeled_path_ingress(
+    request: &FinancialReplayRequestV1,
+    bundle: &CarryBundleV1,
+) -> FinancialResult<()> {
+    let Some(fidelity) = bundle.events.iter().find_map(|event| match &event.action {
+        CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+            if spec.fidelity.is_modeled_path() =>
+        {
+            Some(spec.fidelity)
+        }
+        _ => None,
+    }) else {
+        return Ok(());
+    };
+    let suffix = fidelity.modeled_suffix_bounds();
+    let lifecycle = fidelity.has_modeled_order_lifecycle();
+    let active_maintenance = fidelity.has_modeled_maintenance();
+    let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
+    let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
+    const MINUTE: i128 = 60_000_000_000;
+    let mut suffix_closes = std::collections::BTreeSet::new();
+    if let Some((open, end)) = suffix {
+        let span = i128::from(end) - i128::from(open);
+        if span <= 0 || span % MINUTE != 0 {
+            return Err(SCOPE);
+        }
+    }
+    let instruments_allowed = if active_maintenance {
+        matches!(request.plan.instruments.as_slice(), [instrument]
+            if instrument.product == FinancialProductV1::Linear && instrument.accepts_price(1.0)
+                && !instrument.accepts_price(0.0))
+    } else {
+        request.plan.instruments.is_empty()
+    };
+    if request.admission != FinancialAdmissionV1::ModelProposal
+        || request.retention != FinancialRetentionV1::Audit
+        || (!shared_pool && request.plan.accounts.len() != 1)
+        || request.plan.currencies.len() != 2
+        || request
+            .plan
+            .currencies
+            .iter()
+            .any(|currency| currency.principal_limit != 0)
+        || !instruments_allowed
+        || !request.opening.positions.is_empty()
+        || !request.operations.is_empty()
+        || !request.opening.reservations.is_empty()
+        || !request.opening.transfer_claims.is_empty()
+        || shared_pool
+            && request
+                .opening
+                .balances
+                .keys()
+                .any(|(_, currency)| *currency != request.plan.instruments[0].settlement)
+        || request.opening.balances.values().any(|balance| {
+            balance.available < 0
+                || *balance
+                    != (NativeBalanceV1 {
+                        available: balance.available,
+                        ..NativeBalanceV1::default()
+                    })
+        })
+    {
+        return Err(SCOPE);
+    }
+    if let Some((open, end)) = suffix
+        && active_maintenance
+    {
+        super::modeled_path_funding::validate_modeled_funding_ingress(request, bundle, open, end)?;
+    }
+    let binding = bundle
+        .events
+        .iter()
+        .find_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::Configure { instruments, .. }) => {
+                match instruments.as_slice() {
+                    [binding] => Some(binding),
+                    _ => None,
+                }
+            }
+            _ => None,
+        })
+        .ok_or(SCOPE)?;
+    let grid = DepthPriceRules::new(binding, 1);
+    for event in &bundle.events {
+        if !event.fees.is_empty() {
+            return Err(SCOPE);
+        }
+        match &event.action {
+            CarryActionV1::Order(OrderActionV1::Configure {
+                profile,
+                instruments,
+                risk: None,
+            }) if !active_maintenance
+                && profile.feedback_latency_ns > 0
+                && matches!(
+                    instruments.as_slice(),
+                    [OrderInstrumentBindingV1 {
+                        kind: OrderInstrumentKindV1::Spot { .. },
+                        ..
+                    }]
+                ) => {}
+            CarryActionV1::Order(OrderActionV1::Configure {
+                profile,
+                instruments,
+                risk: Some(risk),
+            }) if active_maintenance
+                && profile.feedback_latency_ns > 0
+                && profile.submit_latency_ns == 0
+                && matches!(
+                    instruments.as_slice(),
+                    [OrderInstrumentBindingV1 {
+                        kind: OrderInstrumentKindV1::Position {
+                            instrument: InstrumentId(0)
+                        },
+                        ..
+                    }]
+                )
+                && modeled_maintenance_margin(request, risk) => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
+                if active_maintenance => {}
+            CarryActionV1::MarkObservation {
+                instrument: InstrumentId(0),
+                ..
+            }
+            | CarryActionV1::FxObservation { .. }
+                if active_maintenance && in_execution(event.available_at) => {}
+            CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
+                if active_maintenance && !shared_pool && in_execution(event.available_at) => {}
+            CarryActionV1::Order(OrderActionV1::Opportunity(quote))
+                if active_maintenance
+                    && in_execution(event.available_at)
+                    && quote.symbol == binding.symbol => {}
+            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                if active_maintenance && in_execution(event.available_at) => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                if spec.fidelity == fidelity => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
+                if suffix.is_some_and(|(_, end)| {
+                    matches!(specs.as_slice(), [spec] if
+                        super::modeled_path_protection::valid_modeled_protection(
+                            spec, binding.symbol, request.plan.accounts[0], end))
+                }) => {}
+            CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(command)) if shared_pool => {
+                validate_modeled_pool_command(request.plan.accounts[0], command)?;
+                if !modeled_command(command, lifecycle) {
+                    return Err(COMMAND);
+                }
+            }
+            CarryActionV1::Order(OrderActionV1::Submit(command))
+                if modeled_command(command, lifecycle) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
+            CarryActionV1::Order(OrderActionV1::Liquidity(row))
+                if row.symbol == binding.symbol && event.received_at > event.available_at =>
+            {
+                let LiquidityEventKindV1::ModeledBarPathV1 {
+                    path,
+                    open_ticks,
+                    high_ticks,
+                    low_ticks,
+                    close_ticks,
+                    open_at,
+                    volume_lots,
+                } = row.kind
+                else {
+                    return Err(SCOPE);
+                };
+                if open_at >= event.economic_at
+                    || volume_lots < 0
+                    || !row.levels.is_empty()
+                    || BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks).is_none()
+                {
+                    return Err(SCOPE);
+                }
+                grid.validate_source(row)?;
+                if let Some((first, end)) = suffix {
+                    let close = i128::from(event.economic_at);
+                    let start = i128::from(open_at);
+                    if open_at < first
+                        || event.economic_at > end
+                        || close - start != MINUTE
+                        || (start - i128::from(first)) % MINUTE != 0
+                    {
+                        return Err(SCOPE);
+                    }
+                    suffix_closes.insert(event.economic_at);
+                }
+            }
+            _ => return Err(SCOPE),
+        }
+    }
+    if let Some((open, end)) = suffix {
+        let through = request.valuation.as_of.min(end);
+        let n = (i128::from(through) - i128::from(open)).max(0) / MINUTE;
+        if suffix_closes.range(..=through).count() as i128 != n {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_PATH_SUFFIX_MISSING_MINUTE",
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn modeled_maintenance_margin(
+    request: &FinancialReplayRequestV1,
+    risk: &crate::account::risk::RiskRequestV1,
+) -> bool {
+    use crate::account::risk::RiskMethodV1::{CrossGross, Gross};
+
+    match (request.plan.accounts.as_slice(), risk.profiles.as_slice()) {
+        ([trader], [profile]) => profile.account == *trader && profile.method == Gross,
+        ([trader, collateral], [active, member]) => {
+            *trader != *collateral
+                && active.account == *trader
+                && member.account == *collateral
+                && matches!((&active.method, &member.method), (CrossGross(a), CrossGross(b)) if a == b)
+                && risk.scenarios.is_empty()
+                && risk.obligations.is_empty()
+                && risk.horizons.is_empty()
+                && risk.commitments.is_empty()
+                && risk.planner.is_none()
+                && risk.factor_bands.is_empty()
+        }
+        _ => false,
+    }
+}
+
+fn validate_modeled_pool_command(
+    trader: quantbt_domain::ids::AccountId,
+    command: &OrderCommandV1,
+) -> FinancialResult<()> {
+    if matches!(&command.kind, OrderCommandKindV1::Place(place) if place.account != trader) {
+        return Err(COLLATERAL_ONLY);
+    }
+    Ok(())
+}
+
+impl CarrySessionV1 {
+    pub(super) fn modeled_bar_path_enabled(&self) -> bool {
+        self.order_execution
+            .as_ref()
+            .and_then(|state| state.liquidity.as_ref())
+            .is_some_and(|book| book.spec().fidelity.is_modeled_path())
+    }
+
+    pub(super) fn guard_modeled_path_commands(
+        &self,
+        commands: &[OrderCommandV1],
+    ) -> FinancialResult<()> {
+        let lifecycle = self.modeled_path_lifecycle_enabled();
+        if self.modeled_bar_path_enabled()
+            && !commands.iter().all(|row| modeled_command(row, lifecycle))
+        {
+            return Err(COMMAND);
+        }
+        if self.modeled_maintenance_enabled()
+            && let [trader, _] = self.account.plan.accounts.as_slice()
+        {
+            for command in commands {
+                validate_modeled_pool_command(*trader, command)?;
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn match_modeled_bar_path(
+        &mut self,
+        event: &CarryEventV1,
+        symbol: u32,
+    ) -> FinancialResult<()> {
+        let [source_id] = event.causes.as_slice() else {
+            return Err(SCOPE);
+        };
+        let Some(CarryEventV1 {
+            action: CarryActionV1::Order(OrderActionV1::Liquidity(row)),
+            ..
+        }) = self.economic.get(source_id)
+        else {
+            return Err(SCOPE);
+        };
+        let LiquidityEventKindV1::ModeledBarPathV1 {
+            path,
+            open_ticks,
+            high_ticks,
+            low_ticks,
+            close_ticks,
+            open_at,
+            ..
+        } = row.kind
+        else {
+            return Err(SCOPE);
+        };
+        if row.symbol != symbol {
+            return Err(SCOPE);
+        }
+        let (epoch, sequence) = (row.epoch, row.sequence);
+        let geometry =
+            BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks).ok_or(SCOPE)?;
+        let state = self.order_execution.as_ref().expect("order owner");
+        let mut candidates = Vec::new();
+        for (rank, handle) in state.indexes.active_priority_iter().enumerate() {
+            let Some(order) = state.orders.get(handle) else {
+                continue;
+            };
+            if order.place.symbol != symbol
+                || !order
+                    .lifecycle
+                    .current_revision()
+                    .is_some_and(|revision| revision.effective_at.0 < open_at)
+            {
+                continue;
+            }
+            if let Some(touch) = limit_touch(&geometry, &order.place)? {
+                candidates.push((touch, rank, handle));
+            }
+        }
+        candidates.sort_unstable_by_key(|(touch, rank, _)| (touch.cursor, *rank));
+
+        for (touch, _, handle) in candidates {
+            let state = self.order_execution.as_ref().expect("order owner");
+            let book = state.liquidity.as_ref().expect("liquidity");
+            let remaining =
+                book.modeled_bar_path_available(symbol, epoch, sequence, event.available_at)?;
+            if remaining == 0 {
+                break;
+            }
+            let Some(order) = state.orders.get(handle).cloned() else {
+                continue;
+            };
+            if self.would_self_trade(&order)? {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
+            let level = BookLevelV1 {
+                side: -order.place.side,
+                price_ticks: touch.price_ticks,
+                lots: remaining,
+            };
+            self.fill_depth_order_with_remainder(
+                event,
+                handle,
+                order,
+                &[level],
+                OrderLiquidityRoleV1::Taker,
+                DepthFillPolicy {
+                    debit: DepthDebit::ModeledBarPath {
+                        symbol,
+                        epoch,
+                        sequence,
+                    },
+                    cancel_remainder: None,
+                },
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Read-only post-run projection. This joins retained facts and checks
+    /// geometry against the committed tick; it never dispatches a fill.
+    pub fn modeled_bar_path_fills_v1(&self) -> FinancialResult<Option<Vec<ModeledBarPathFillV1>>> {
+        if !self.modeled_bar_path_enabled() {
+            return Ok(None);
+        }
+        let state = self.order_execution.as_ref().expect("order owner");
+        let invalid = || FinancialErrorV1::CommittedOutputIncomplete;
+        let mut rows = Vec::new();
+        for pending in state.reports.values().filter(|entry| {
+            entry.report.kind == OrderReportKindV1::Filled && entry.report.fill_delta_lots > 0
+        }) {
+            let report = &pending.report;
+            let cause = self.economic.get(&pending.cause).ok_or_else(invalid)?;
+            let source_owner = match &cause.action {
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    agenda,
+                    action: ModeledBarProtectionActionV1::MaintenanceMatch { .. },
+                    ..
+                }) => self.economic.get(agenda).ok_or_else(invalid)?,
+                _ => cause,
+            };
+            let [source_id] = source_owner.causes.as_slice() else {
+                return Err(invalid());
+            };
+            let source = self.economic.get(source_id).ok_or_else(invalid)?;
+            let CarryActionV1::Order(OrderActionV1::Liquidity(bar)) = &source.action else {
+                return Err(invalid());
+            };
+            let LiquidityEventKindV1::ModeledBarPathV1 {
+                path,
+                open_ticks,
+                high_ticks,
+                low_ticks,
+                close_ticks,
+                open_at,
+                ..
+            } = bar.kind
+            else {
+                return Err(invalid());
+            };
+            let (_, order) = self.order_snapshot(report.order_id)?;
+            let revision = order
+                .lifecycle
+                .revision_history()
+                .iter()
+                .find(|row| row.id.0 == report.revision_id)
+                .ok_or_else(invalid)?;
+            let mut protection = None;
+            let mut maintenance = None;
+            let (segment, distance_ticks, price_ticks, modeled_arrival_at) = match &cause.action {
+                CarryActionV1::Order(
+                    OrderActionV1::ModeledBarPathSuffixStepV1 { symbol, step, .. }
+                    | OrderActionV1::ModeledBarProtectionVisitV1 {
+                        symbol,
+                        action: ModeledBarProtectionActionV1::Plain(step),
+                        ..
+                    },
+                ) => match step {
+                    ModeledBarPathSuffixStepV1::RevisionTouch {
+                        revision_id,
+                        segment,
+                        distance_ticks,
+                        price_ticks,
+                        ..
+                    } => {
+                        if *revision_id != report.revision_id {
+                            return Err(invalid());
+                        }
+                        let at = self.verify_lifecycle_touch(cause, *symbol, &order, step)?;
+                        (*segment, *distance_ticks, *price_ticks, at)
+                    }
+                    ModeledBarPathSuffixStepV1::Touch {
+                        segment,
+                        distance_ticks,
+                        price_ticks,
+                        ..
+                    } => {
+                        let at = self.verify_modeled_suffix_touch(cause, *symbol, &order, step)?;
+                        (*segment, *distance_ticks, *price_ticks, at)
+                    }
+                    _ => return Err(invalid()),
+                },
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    symbol,
+                    cursor,
+                    action:
+                        action @ ModeledBarProtectionActionV1::MaintenanceMatch {
+                            source_event,
+                            order_id,
+                        },
+                    ..
+                }) => {
+                    let bar_source = self.modeled_suffix_source(source_owner, *symbol)?;
+                    self.validate_modeled_maintenance_action(&bar_source, action)?;
+                    let (quote_event, quote) = self
+                        .modeled_maintenance_quote(&bar_source, *source_event)?
+                        .ok_or_else(invalid)?;
+                    if *order_id != report.order_id
+                        || quote.side != order.place.side
+                        || report.fill_delta_lots > quote.lots
+                        || report.revision_id != 0
+                    {
+                        return Err(invalid());
+                    }
+                    maintenance = Some(ModeledMaintenanceFillV1 {
+                        mandate_event_id: *source_event,
+                        quote_event_id: quote_event.event_id,
+                        quote_source_id: quote_event.source_id,
+                        quote_source_sequence: quote_event.source_sequence,
+                        quote_available_at: quote_event.available_at,
+                        quote_received_at: quote_event.received_at,
+                    });
+                    (
+                        cursor.segment,
+                        cursor.distance_ticks,
+                        quote.price_ticks,
+                        None,
+                    )
+                }
+                CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                    action: ModeledBarProtectionActionV1::ChildTouch { .. },
+                    ..
+                }) => {
+                    let (hit, _) = self.verify_modeled_protection_touch(cause, &order)?;
+                    protection = Some(self.modeled_protection_fill_lineage(cause, &order)?);
+                    (
+                        hit.cursor.segment,
+                        hit.cursor.distance_ticks,
+                        hit.price_ticks,
+                        None,
+                    )
+                }
+                CarryActionV1::Order(
+                    OrderActionV1::LiquidityMatch { symbol }
+                    | OrderActionV1::ModeledBarPathFailedV1 { symbol },
+                ) if *symbol == bar.symbol && revision.effective_at.0 < open_at => {
+                    let shape = BarPath::new(path, open_ticks, high_ticks, low_ticks, close_ticks)
+                        .ok_or_else(invalid)?;
+                    let touch = limit_touch(&shape, &order.place)?.ok_or_else(invalid)?;
+                    (
+                        touch.cursor.segment,
+                        touch.cursor.distance_ticks,
+                        touch.price_ticks,
+                        None,
+                    )
+                }
+                _ => return Err(invalid()),
+            };
+            let &(operation_id, last) = state
+                .execution_operations
+                .get(&(report.order_id, report.report_id))
+                .and_then(Option::as_ref)
+                .ok_or_else(invalid)?;
+            let operation = self
+                .account
+                .applied
+                .get(&operation_id)
+                .ok_or_else(invalid)?;
+            if operation_id != last
+                || operation.causation_id != Some(cause.event_id)
+                || operation.correlation_id != report.order_id
+                || operation.economic_at != source.available_at
+                || !(matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
+                    || self.modeled_maintenance_enabled()
+                        && matches!(
+                            operation.kind,
+                            FinancialOperationKindV1::PositionFill { .. }
+                        ))
+                || report.symbol != Some(bar.symbol)
+                || report.economic_at != source.available_at
+                || report.revision_id != revision.id.0
+                || report.fill_price_ticks != Some(price_ticks)
+            {
+                return Err(invalid());
+            }
+            rows.push(ModeledBarPathFillV1 {
+                report_id: report.report_id,
+                operation_id,
+                source_event_id: source.event_id,
+                source_id: source.source_id,
+                source_sequence: source.source_sequence,
+                bar_open_at: open_at,
+                bar_close_at: source.available_at,
+                path,
+                segment,
+                distance_ticks,
+                price_ticks,
+                modeled_arrival_at,
+                protection,
+                maintenance,
+            });
+        }
+        Ok(Some(rows))
+    }
+}

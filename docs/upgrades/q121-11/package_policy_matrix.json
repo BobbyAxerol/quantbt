@@ -1,0 +1,46 @@
+{
+  "gates": {
+    "architecture-certified": ".maturin/q121-11/attempt-001/architecture-certified/receipt.json",
+    "candidate-extract-certified": ".maturin/q121-11/attempt-001/candidate-extract-certified/receipt.json",
+    "legacy-baseline-check": ".maturin/q121-11/attempt-001/legacy-baseline-check/receipt.json",
+    "native-build-certified": ".maturin/q121-11/attempt-001/native-build-certified/receipt.json",
+    "package-cost-certified": ".maturin/q121-11/attempt-001/package-cost-certified/receipt.json",
+    "public-certified": ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+    "public-evidence-certified": ".maturin/q121-11/attempt-001/public-evidence-certified/receipt.json",
+    "regression-certified": ".maturin/q121-11/attempt-001/regression-certified/receipt.json",
+    "rust-domain-certified": ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json"
+  },
+  "policies": [
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "sequential",
+      "status": "PASS_WITHIN_SCOPE"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "concurrent_best_effort",
+      "status": "PASS_WITHIN_SCOPE"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "hedge_after_primary",
+      "status": "PASS_WITHIN_SCOPE"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "sim_account_atomic",
+      "status": "PASS_WITHIN_SCOPE"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "modeled_native_spread",
+      "status": "PASS_WITHIN_SCOPE"
+    },
+    {
+      "authority": "CarrySessionV1/FinancialAccountV1",
+      "policy": "modeled_rfq",
+      "status": "PASS_WITHIN_SCOPE"
+    }
+  ],
+  "schema": "quantbt.q12111.policy_matrix.v1"
+}

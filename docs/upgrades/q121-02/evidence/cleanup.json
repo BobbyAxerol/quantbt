@@ -1,0 +1,45 @@
+{
+  "captured_utc": "2026-11-05T16:37:29.288073+00:00",
+  "free_bytes_after": 16317521920,
+  "free_bytes_before": 16242245632,
+  "free_inodes_after": 6227750,
+  "host_check_sha256": "5a89c3175124df94bb6fc022e4189357426d57ba57f555c801d9a5742e1bc360",
+  "not_removed": [
+    "primary_environment",
+    "offline_dependency_cache",
+    "source_and_git",
+    "public_synthetic_fixtures",
+    "guide_and_historical_receipts",
+    "all_passing_failed_receipts",
+    "unrelated_services"
+  ],
+  "observed_free_bytes_delta": 75276288,
+  "phase": "Q121-02",
+  "protected_count": 560,
+  "protected_hashes_unchanged": true,
+  "removed": [
+    {
+      "ignored": true,
+      "inactive": true,
+      "logical_file_bytes": 7199704,
+      "path": ".maturin/q121-02/attempt-001/scratch/pytest"
+    },
+    {
+      "ignored": true,
+      "inactive": true,
+      "logical_file_bytes": 70829881,
+      "path": ".maturin/q121-02/attempt-001/scratch/cargo-domain"
+    },
+    {
+      "ignored": true,
+      "inactive": true,
+      "logical_file_bytes": 4427514,
+      "path": ".maturin/q121-02/attempt-001/scratch/numba"
+    }
+  ],
+  "reserve_bytes": 5368709120,
+  "retained_lane_bytes_before_receipt": 886115,
+  "retained_limit_bytes": 33554432,
+  "schema": "quantbt.q12102.cleanup.v1",
+  "status": "PASS"
+}

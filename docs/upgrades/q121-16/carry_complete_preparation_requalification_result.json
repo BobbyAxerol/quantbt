@@ -1,0 +1,301 @@
+{
+  "cleanup": {
+    "reference": {
+      "bytes": 1381,
+      "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/cleanup/receipt.json",
+      "sha256": "24ec12b290e7709fb1b841592f2d884be7633d2de503e78a60697505b87708ad"
+    },
+    "result": {
+      "after": {
+        "free_bytes": 12319887360,
+        "free_inodes": 6107383,
+        "global_retained_bytes": 1137012736,
+        "ram_available_bytes": 7011258368,
+        "retained_bytes": 10665984,
+        "scratch_bytes": 4096
+      },
+      "before": {
+        "free_bytes": 12305666048,
+        "free_inodes": 6104068,
+        "global_retained_bytes": 1137008640,
+        "ram_available_bytes": 7118958592,
+        "retained_bytes": 10661888,
+        "scratch_bytes": 14266368
+      },
+      "host_pids_checked": 171,
+      "observed_free_delta_bytes": 14221312,
+      "protected_files": 16540,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 7909376,
+          "files": 1768,
+          "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/scratch/pytest",
+          "symlinks": {
+            "pure-controller-v1/23cb8552324d4f2fd5385566/src/provider.py": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-complete-requalification-01/scratch/pytest/pure-controller-v1/23cb8552324d4f2fd5385566/.deps/numeric.py",
+            "pure-controller-v1/complete114-basecurrent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-complete-requalification-01/scratch/pytest/pure-controller-v1/complete114-base0"
+          }
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 25.97866394999437
+    }
+  },
+  "cold": {
+    "bytes": 863415,
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/cold/result.json",
+    "sha256": "bee386d3079bab66ae2dfd85c386b0fcbec917649c65872b3ff6ba25e22ad1ab"
+  },
+  "commands": {
+    "architecture": {
+      "controller_seconds": 39.68621539697051,
+      "custody": {
+        "bytes": 1138,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/architecture/custody.json",
+        "sha256": "2e2da153ac097386baa29255b04aecd85bf4f98275bc9f96d719fb4a9b653bf9"
+      },
+      "log": {
+        "bytes": 44,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/architecture/command.log",
+        "sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344"
+      },
+      "peak_rss_bytes": 63578112,
+      "peak_scratch_bytes": 14266368,
+      "receipt": {
+        "bytes": 588,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/architecture/receipt.json",
+        "sha256": "82b7152824fbf202e9a6e01ce1d5ba398109d5d2dd74bb21da8df02d923fd8c5"
+      },
+      "wall_seconds": 52.11066052992828
+    },
+    "check": {
+      "controller_seconds": 37.420001899823546,
+      "custody": {
+        "bytes": 1446,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/check/custody.json",
+        "sha256": "ef8cfb0a721385bafba27b9338b9cd2828d4f8146b0603df7604f8647668ebbd"
+      },
+      "log": {
+        "bytes": 0,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/check/command.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_rss_bytes": 63778816,
+      "peak_scratch_bytes": 14266368,
+      "receipt": {
+        "bytes": 640,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/check/receipt.json",
+        "sha256": "cab17d3c0cb40084b87aad980c73d5d0860ff1f42e08c2b5d7556bd825c071ca"
+      },
+      "wall_seconds": 48.99356699292548
+    },
+    "cold": {
+      "controller_seconds": 45.95540000591427,
+      "custody": {
+        "bytes": 1440,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/cold/custody.json",
+        "sha256": "17f576c4af3c97583acb67a3ff27b5be364bd33a5582e741a38a1f16f5ca4411"
+      },
+      "log": {
+        "bytes": 0,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/cold/command.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_rss_bytes": 166019072,
+      "peak_scratch_bytes": 14266368,
+      "receipt": {
+        "bytes": 639,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/cold/receipt.json",
+        "sha256": "9b67e1cb91945b79c0232a4114fa830237ae2dfd40d5cd6d411ba0f68e174db9"
+      },
+      "wall_seconds": 58.31495215697214
+    },
+    "publish": {
+      "controller_seconds": 36.59732826706022,
+      "custody": {
+        "bytes": 1467,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/publish/custody.json",
+        "sha256": "4d2aceb01308ca0e4eabaeb79ae4a08310e810b6374a442fe9d08ae8976a668d"
+      },
+      "log": {
+        "bytes": 0,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/publish/command.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_rss_bytes": 63868928,
+      "peak_scratch_bytes": 14266368,
+      "receipt": {
+        "bytes": 641,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/publish/receipt.json",
+        "sha256": "5439facfa2324a8f34432e236bb89e7281d659e8967a3cc5aca8cd25128380b4"
+      },
+      "wall_seconds": 48.88393483287655
+    },
+    "pure": {
+      "controller_seconds": 86.2261292510666,
+      "custody": {
+        "bytes": 130542,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/pure/custody.json",
+        "sha256": "f4c659094fb6cf2669c380ffa6ae677b3686f1ab686809adbf1a80bddfe52a52"
+      },
+      "log": {
+        "bytes": 341,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/pure/command.log",
+        "sha256": "8aaf97b569c7ee7e91afd52a62af1c4d6bf626b05ac0ec4f0f19529157c5eee4"
+      },
+      "peak_rss_bytes": 235483136,
+      "peak_scratch_bytes": 14266368,
+      "receipt": {
+        "bytes": 683,
+        "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/pure/receipt.json",
+        "sha256": "9abeb092e548d7650752913918d6374dc2beb833e5239128704bb14db3ceac1c"
+      },
+      "wall_seconds": 98.20532653201371
+    }
+  },
+  "counts": {
+    "financial_invocations": 0,
+    "is_equal_pairs": 28,
+    "new_preparations": 0,
+    "optimizer_proposals": 0,
+    "original_lineage": {
+      "current": 4,
+      "preparation_02": 17,
+      "preparation_03": 93
+    },
+    "preparations": 114,
+    "raw_request_decodes": 0,
+    "unique_request_objects": 86
+  },
+  "current_receipt_reference": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/commands/publish/requalification.json",
+    "publisher_custody_sha256": "4d2aceb01308ca0e4eabaeb79ae4a08310e810b6374a442fe9d08ae8976a668d",
+    "publisher_receipt_sha256": "5439facfa2324a8f34432e236bb89e7281d659e8967a3cc5aca8cd25128380b4",
+    "sha256": "905b0abcec477b6c211ec88d27bdff4cb04e362389fbc2d3d031e52d2b1faf84"
+  },
+  "custody_measurements": {
+    "all_objects": 146,
+    "encoded_bytes_read": 20669638,
+    "encoded_bytes_verified": 20569930,
+    "metadata_decompressed_bytes": 1404843,
+    "metadata_file_bytes": 3992447,
+    "raw_body_decodes": 0
+  },
+  "decode_authority": "AUTHENTICATED_PRIOR_COMPLETE_DECODE_WITH_IDENTICAL_ENCODED_BYTES",
+  "dependency_measurements": {
+    "current_qualification_tools": [
+      "tools/q121_runtime/carry167_complete_preparation.py",
+      "tools/q121_runtime/carry167_preparation_dependencies.py",
+      "tools/q121_runtime/carry167_requalification_lane.py",
+      "tools/q121_runtime/carry167_requalification_receipt.py",
+      "tools/q121_runtime/carry167_requalification_worker.py"
+    ],
+    "dependency_file_bytes_read": 757850120,
+    "exceptions": [
+      {
+        "current_sha256": "84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "4049b31e25c7e82a242c6d5a7e6288f9b9c76826fe02167a8c8ae24e3284b6b4",
+        "path": "src/quantbt/endpoint.py"
+      },
+      {
+        "current_sha256": "7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "3034aa6f39a5fb7c4a117bd3b2fe3e58e130838720545f5cb923c542c7eba99c",
+        "path": "src/quantbt/optimization/wfo_work_lineage.py"
+      },
+      {
+        "current_sha256": "8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "cc19e216a96f3efd99b2a6a7d809dd02c5f0c6bf58c59a625f5a8681ebc91e54",
+        "path": "src/quantbt/optimization/work_capture.py"
+      },
+      {
+        "current_sha256": "d03d2e82095bdde6aca3a95f068356613f37ec09e1583fd5fbe56ecc33f91c62",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "8d8a29f8eb85aba98a78b62c53b5fcd90b570ba8c1a4d31db4b9676374806348",
+        "path": "src/quantbt/optimization/work_lineage.py"
+      },
+      {
+        "current_sha256": "d8b26755f81c1392b96ef16b61a1631d7499663320fce6f6b8e5c152a828b8c4",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "e53c0ebf98f8635de1d89edf2547e771351b0002b2f2a248afda742d4813c52d",
+        "path": "tests/q12116/test_carry167_coordinator.py"
+      },
+      {
+        "current_sha256": "acf9fc2dc317220497d376b857fe0b2f106ea085909b11f96cba2fb87b0ab0ce",
+        "disposition": "AUTHORED_GRANT_FIXTURE_INTEGRATION_ONLY",
+        "historical_sha256": "20362d142a96353aea6bde72d3f986611318cd2785de0daec12bfd705b6c6918",
+        "path": "tests/q12116/test_carry167_full_lane.py"
+      },
+      {
+        "current_sha256": "2fe34f60fa30dab3aa81b4f854b3ee5bbbf72eef06db986122036122242bd561",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "c0495290b5454495efffd151a07b1eb34a42bac69e0bc971421d47105b0563b9",
+        "path": "tools/q121_runtime/carry167_capacity_lane.py"
+      },
+      {
+        "current_sha256": "4831b549db9cc2a0d08dbbe0fc06d28f8ea7eb14dad77e38d5a592faf8712952",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "8f06083fb3829ced7cd496a6c83a47d2d5b738c62c24f417996a83deca9faee8",
+        "path": "tools/q121_runtime/carry167_coordinator.py"
+      },
+      {
+        "current_sha256": "039b50199929953a1a059766f256e91bdc3227645aa6aeac4148045492544c1e",
+        "disposition": "RUNTIME_RECEIPT_INTEGRATION_ONLY",
+        "historical_sha256": "dd9c3e69dabd59b03a4a6611c48692fa9323e948997ea67442915e4888d00fd3",
+        "path": "tools/q121_runtime/carry167_full_lane.py"
+      },
+      {
+        "current_sha256": "31ff55057700de8eb753e68d0534b22f65f78bb255026fa54258af17e6c5b502",
+        "disposition": "EXACT_AUDITED_PREPARATION_EXCEPTION",
+        "historical_sha256": "2d58b8095abbcc66a20e49867926d32bab3a8c70247e664b3e92909f6a876788",
+        "path": "tools/q121_runtime/controller_native/run.py"
+      }
+    ],
+    "historical_pins": 15721,
+    "historical_source_files": 2056,
+    "reviewed_additions": [
+      "src/quantbt/optimization/legacy_work_ledger.py",
+      "src/quantbt/optimization/source_work_plan.py",
+      "tools/q121_runtime/carry167_authority_source.py",
+      "tools/q121_runtime/carry167_capacity_recovery.py",
+      "tools/q121_runtime/carry167_dedup_approved.py",
+      "tools/q121_runtime/carry167_immutable_dedup.py",
+      "tools/q121_runtime/carry167_metadata_cold.py",
+      "tools/q121_runtime/legacy167_whole_source.py"
+    ],
+    "seconds": 4.7243377768900245
+  },
+  "lane": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01",
+  "recorded_cleanup_seconds": 25.97866394999437,
+  "recorded_command_seconds": 306.50844104471616,
+  "schema": "quantbt.q121167.complete_preparation_requalification_result.v1",
+  "scope": {
+    "accounting_changed": false,
+    "ci_or_release": false,
+    "current_preparation_reuse_qualified": true,
+    "full_runtime_admitted": false,
+    "full_study_executed": false,
+    "native_built": false,
+    "new_raw_roundtrip": false,
+    "optimizer_or_model_changed": false,
+    "whole_metadata_qualified": false
+  },
+  "seal": {
+    "bytes": 2956681,
+    "path": ".maturin/q121-16-7/attempt-001/carry-complete-requalification-01/seal.json",
+    "sha256": "cb87c1cf6cccd167be6b6c509ad12531f5b8c602a8b93dbeaf3ad196ce4f8582"
+  },
+  "source_test_counts": {
+    "tests/q12116/test_carry167_complete_preparation.py": 102,
+    "tests/q12116/test_carry167_full_lane.py": 74,
+    "tests/q12116/test_carry167_preparation_dependencies.py": 20,
+    "tests/q12116/test_carry167_requalification_receipt.py": 32,
+    "tests/q12116/test_controller_source_timeout.py": 23
+  },
+  "source_tests": 251,
+  "status": "PASS_CURRENT_114_PREPARATION_REUSE_NOT_FULL_STUDY"
+}

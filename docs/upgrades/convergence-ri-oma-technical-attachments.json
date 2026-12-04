@@ -1,0 +1,149 @@
+{
+  "schema": "quantbt.convergence.ri-oma-technical-attachments.v1",
+  "status": "SCOPED_LOCAL_COMPONENTS_JOINED_AUTHORITY_OPEN",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "existing_receipts": {
+    "A053_index": {
+      "path": "docs/upgrades/convergence-bar-publication-receipt.json",
+      "sha256": "230c61875077bf593f007497ab2b551b1f5d5942074fc2b5a1e1565cc7f48125",
+      "bytes": 9990
+    },
+    "A113": {
+      "path": "docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json",
+      "sha256": "d4ac5748ee56831761d2e8e7e0b8c5ec536f1d9fe16a4c959209544c2c127007",
+      "bytes": 5946
+    },
+    "A115": {
+      "path": "docs/upgrades/oma/convergence-ex1-sdk09-w6-current-receipt.json",
+      "sha256": "a726f802ae9387f6f671d493388c03b0187a7c6917e566afd78486f6eb000da9",
+      "bytes": 7875
+    },
+    "RI_coverage": {
+      "path": "docs/upgrades/ri/ri_coverage_matrix.json",
+      "sha256": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4",
+      "bytes": 818410
+    },
+    "RI_signoff_attachment_inventory": {
+      "path": "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+      "sha256": "c265ea5627e55e4d03ea3bba6c9967a7119e05a556c942728c66fe79987ad446",
+      "bytes": 43954
+    },
+    "OMA_authority_attachment_inventory": {
+      "path": "docs/upgrades/oma/convergence-current-owner-component-bindings.json",
+      "sha256": "9c39c57f6b51cb322be86856acbfbfb5f55165107bc1008a820b0b2c5fe2923a",
+      "bytes": 10972
+    }
+  },
+  "RI:ALC-05": {
+    "guide_line": 1779,
+    "technical_slot_component": {
+      "role_junit": {
+        "direct": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/direct.xml",
+          "sha256": "0b852b72c41ab5033f2fe655b5b88d48a480e57e87f7409d12db260b18af6c21"
+        },
+        "rebuilt": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/rebuilt.xml",
+          "sha256": "639aa75dcdda3536c081af3d4bdfd20c431593bb13c4e4577503eabb6b0e8599"
+        }
+      },
+      "exact_ids_per_role": [
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission"
+      ]
+    },
+    "historical_same_capital_pair": {
+      "roles": {
+        "direct": {
+          "qualification": {
+            "bytes": 6299,
+            "path": ".maturin/convergence-acceptance/attempt-053/run/direct/qualification.json",
+            "sha256": "c4e36a83d49b7618344e54496c3ed68a5eb6078b6d4c457fb53e4282c6d2f19e"
+          },
+          "runtime": "2826fcaf24db7a1d8ca750bcd1a9a5cde1c9e913",
+          "tree": "970a3959daed3891d46e2ebdbf6921efd5c6a015",
+          "elf": "0b12f002f3e6a081a5cf72d17e447bd45d8c94e6acaffd8443ac34d0f2ca9fbd"
+        },
+        "rebuilt": {
+          "qualification": {
+            "bytes": 6319,
+            "path": ".maturin/convergence-acceptance/attempt-053/run/rebuilt/qualification.json",
+            "sha256": "9946f4e16ced0a414a678dd62586a3d9887224da5949353116eb0fb82daac0a0"
+          },
+          "runtime": "2826fcaf24db7a1d8ca750bcd1a9a5cde1c9e913",
+          "tree": "970a3959daed3891d46e2ebdbf6921efd5c6a015",
+          "elf": "0b12f002f3e6a081a5cf72d17e447bd45d8c94e6acaffd8443ac34d0f2ca9fbd"
+        }
+      },
+      "cleanup": {
+        "bytes": 3684,
+        "path": ".maturin/convergence-acceptance/attempt-053/cleanup.json",
+        "sha256": "3d43ab326462371967dbabd40ca8dae4aee6d699aef4592cbfb33808768b95bc"
+      },
+      "native_expiry": 23,
+      "actor_cutoff": 25,
+      "scheduled_expiry_receipt": 26,
+      "suffix_fills": 0
+    },
+    "remaining": "Admit the registered same-capital Original and current-candidate matched pair and resource feedback under RI-10 ownership."
+  },
+  "RI:INT-09": {
+    "guide_line": 1797,
+    "authority_scope": "PROFILE_GATED",
+    "synthetic_conditional_suffix": {
+      "role_junit": {
+        "direct": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/direct.xml",
+          "sha256": "0b852b72c41ab5033f2fe655b5b88d48a480e57e87f7409d12db260b18af6c21"
+        },
+        "rebuilt": {
+          "bytes": 4319,
+          "path": ".maturin/convergence-acceptance/attempt-115/run/rebuilt.xml",
+          "sha256": "639aa75dcdda3536c081af3d4bdfd20c431593bb13c4e4577503eabb6b0e8599"
+        }
+      },
+      "exact_ids_per_role": [
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+        "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]"
+      ]
+    },
+    "remaining": "An authorized supported producer, source roles and exact public route are needed for each wider order, portfolio, arbitrage or option tuple."
+  },
+  "OMA:owner-group-10": {
+    "related_RI_requirement": "RI:V11-16",
+    "observed_margin_role_receipts": {
+      "direct": {
+        "bytes": 4686,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/direct/five-cutoff.json",
+        "sha256": "3b0789a895da4bab865d84bb9ca598bc101c00faaf0766ff0e2def99dd757e3f"
+      },
+      "rebuilt": {
+        "bytes": 4692,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/five-cutoff.json",
+        "sha256": "79e92156b3c9a606c14bf35ad240e00716f5df85498c33de65e16ec5fbfe4139"
+      }
+    },
+    "technical_scope": "Five registered synthetic cutoffs link order, campaign, native fill and ledger postings. Three cutoffs qualify for observed native IM/MM; continuous extrema are UNAVAILABLE.",
+    "retirement_guard_source_adopted": "f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d",
+    "retirement_guard_qualification": {
+      "attachment": "docs/upgrades/oma/convergence-current-owner-component-bindings.json",
+      "pointer": "/attachments/10/current_guard_roles",
+      "passed_per_role": 12
+    },
+    "remaining": "Dated native currency postings, signed registered membership and cutoff, and scoped independent owner review."
+  },
+  "authority": {
+    "RI_signoffs_open": 29,
+    "OMA_rows_open": 23,
+    "OMA_groups_open": 10
+  },
+  "new_runtime_executions": 0,
+  "new_original_reads": 0,
+  "ri_f_looks": 0,
+  "ci_dispatches": 0
+}

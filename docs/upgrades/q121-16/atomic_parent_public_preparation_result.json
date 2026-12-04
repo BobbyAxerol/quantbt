@@ -1,0 +1,25 @@
+{
+  "accounts": 0,
+  "builds": 0,
+  "ci_release": false,
+  "lane": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-public-prep-01",
+  "native_imports": 0,
+  "optimizer_proposals": 0,
+  "passed_subtests": 197,
+  "proofs": {
+    "delegates-closed.json": "cd083954db21e59daff700f87bd496f19c397aed838b5bca7ad2364df416b52d",
+    "entry.json": "d35af40e8b32b89a67e44a73184d7b82dc4e8d24e3c4886c1562ae4ff69f889e",
+    "pure-junit.xml": "4722c37004cb3d98db0ac73f14ebda5a66bd4c5664424407d87d70dbd6eb3857",
+    "pure-result.json": "5689146b249791b22183c0138d466c7948e4b47f71c4fb6eb614332071dc75b5",
+    "request-manifest.json": "0aa5d64f8660921824fffead73d6e73e7019e62a6713476dd2fcb15d2cbdbd50",
+    "source-gates.json": "45bd942b4339c7c4dc076cfe12bc81cd0e9695747b5a11d256b54b8c3ee649c8"
+  },
+  "proposed_financial_cases": 18,
+  "report_sha256": "6b7273ed1abd1313e3451f87cd36398af0ff35be69bf1737160e920d6321d48a",
+  "required_final_validation": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-public-prep-01/final-validation.json",
+  "required_terminal_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-parent-public-prep-01/final-custody.json",
+  "schema": "quantbt.q121168.public_parent_source_preparation_result.v1",
+  "status": "PASS_SOURCE_ONLY_SUBJECT_TO_TERMINAL_CUSTODY",
+  "unique_pass_nodes": 88,
+  "whole_phase_complete": false
+}

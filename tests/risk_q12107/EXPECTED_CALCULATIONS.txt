@@ -1,0 +1,170 @@
+Q121-07 Independent Public Conformance Controls
+==============================================
+
+AUTHORED ONLY. Tests, collection, builds and commits were not run by this owner.
+There is no PASS receipt. Main owns native wiring and the single execution lane.
+All additions are confined to tests/risk_q12107/. No external data, network,
+optimizer, strategy, alpha workload or private fixture is used.
+
+Authority: frozen docs/adr/ADR-Q121-007-risk-liquidity-and-planning.md; public
+FinancialReplayRequest/RiskRequest/ProductFactor input contracts. Tests call
+QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1",
+report_level="audit").simulate(financial_request=req). They inspect
+result.summary()['risk'], not a replacement ledger or private risk function.
+Missing native risk capability/report/band wiring is a failure needing runtime
+work, never a skip, synthetic result, gross fallback or qualification receipt.
+
+Counts use exact cent quantum. Analytics use abs 1e-8 + rel 1e-12 in the stated
+risk currency, implemented as a sum, not a widened post-outcome tolerance.
+IDs, masks, times, counts, statuses and validity are compared exactly.
+goldens.py uses Fraction/Decimal and imports no production risk calculations.
+All scenarios below are supplied synthetic model inputs, not historical paths.
+
+Tier Boundaries
+---------------
+Native-currency bands: [0,100] factor1; (100,200] factor1/2; remainder factor1/4.
+For whole-balance mode, the band containing the balance weights its full amount.
+FX=2 is applied AFTER selecting native-currency bands.
+
+Native amount    Marginal collateral in risk CCY    Whole-balance collateral
+0                0                                  0
+99.99            199.98                             199.98
+100              200                                200
+100.01           200.01                             100.01
+199.99           299.99                             199.99
+200              300                                200
+200.01           300.005                            100.005
+
+Available60 + reserved60 is one owned120: marginal110, whole-balance60 at FX1.
+Two physical accounts with60 each instead retain collateral60 EACH, not pooled110.
+
+Custody, Debt And Liquidity
+--------------------------
+Available100 + reserved20 + locked30 - principal80 - interest5 + receivable20
+- payable10 = economic NAV75. At positive-asset factor1/2, collateral is
+(100+20)/2 -80-5-10 = -35, or -20 if locked30 is explicitly eligible at factor1/2.
+Receivable20 never enters collateral before payment. At factor0, each isolated
+liability7 still gives collateral-7, not0. Negative available-10 and principal20
+give NAV/collateral-30, not-25.
+
+Two parents reserving30 each: available40, reserved60, NAV/collateral100.
+Due50 gives liquidity40-50=-10 and shortfall10; never subtract reserved60 again.
+Payable6 with available10: NAV/collateral4, due6, liquidity4. An explicit payable
+source tag still gives due6, not12. Future-known obligations do not enter even
+when the displayed horizon exceeds their availability time.
+
+Currency exposures [10,15,.75] at FX[1,2,100] give NAV10+30+75=115.
+Excluding receivable3 in currency1 gives collateral10+12*2+.75*100=109.
+Native exposures stay separate; they are not summed into a dimensionless total.
+
+Carry expense: principal100 * .01 * elapsed10/period10 = interest1 exactly.
+Recall due=100+1=101, once, with or without an explicit recall source tag.
+Available150: NAV49, liquidity49, BorrowRecallPending.
+Available50 plus foreign-currency wallet100: NAV49, due-currency shortfall51,
+SolventButCurrencyShortfall. Available50 without that wallet: NAV-51,
+BankruptOrUnresolvedDeficit. Recall/shortfall flags survive status priority.
+Yield claim10 on wallet100 gives NAV110 but collateral/liquidity100. Due105
+leaves shortfall5. Actual claim payment gives cash/collateral110, liquidity5,
+and no second income.
+
+Gross And Joint Scenario Margin
+-------------------------------
+Gross = sum(abs(q*multiplier*mark*settlement_FX)); inverse uses
+abs(q*face/mark*settlement_FX). IM/MM=max(floor,rate*gross+addon)+live charges.
+q=-4*.5, multiplier3, mark20, FX2 -> linear/premium gross240.
+q=-4*.5, face100, mark20, FX2 -> inverse gross20.
+With IM(rate.2,floor7,addon2), MM(rate.1,floor3,addon1): 50/25 and 7/3.
+
+Same-account +1/-1 at basis100: common marks80/80 lose0 jointly; independent
+basis shock80/100 loses20. IM=max(5,20*1.5+2)=32;
+MM=max(2,20*1+1)=21. Opposites across accounts cannot net those accounts' margin.
+
+Wallet100 currency1 at FX2, positive collateral factor.8, and long1 basis100:
+base NAV200/collateral160. Joint mark90, FX1.5, collateral shock multiplier.5:
+NAV=(100-10)*1.5=135; collateral=100*.8*.5*1.5-10*1.5=45.
+NAV loss65, collateral loss115, final loss115; IM1.2*115=138, MM115.
+Wallet100 with only collateral shock.25: NAV100, collateral25, loss75.
+
+Short premium2, supplied mark5 -> 15: NAV/collateral90 -> 70, loss20.
+At IM scale1/MM scale.5, requirements20/10. Cash stays100; no premium is
+re-exchanged by marking. Closing one side of an offset hedge leaves loss20:
+cash5, floor10 -> initial maintenance deficit5; after close MM20, deficit15.
+That nominal reduction is rejected as worsening risk.
+
+Actual, Completion Paths And Bands
+---------------------------------
+Actual+2 / pending-1 at mark100: actual gross200 and fixed-actual delta2;
+all-completed gross100/delta1. Mark80 losses are40/20 respectively. With live
+IM/MM charges3/1 and scales1/.5, actual requirements43/21, projected20/10.
+Target0/tolerance.1: actual2 and projected1 both above band. Target1/tolerance.1:
+actual above band, projected within band. Pending cannot overwrite actual.
+Unavailable factors have delta=None, gamma=None, above_band=None, not0/False.
+Factor statuses/units reuse Q121-06: valid0, missing1, future2, stale3;
+price unit0 and FX unit3.
+
+Each account evaluates the same price factor independently: positions+2/-1
+yield delta2/-1, never aggregate1 in each report.
+Scoped debt/claim/derivative FX fixture:
+E0=(10-3-1+2-1)+2*(100-90)=27 native currency1.
+E1=(4-10-2+1-3)-1*(100-80)=-30 native currency1.
+With independent currency0 cash100 and FX2: NAV154/40, collateral150/38.
+Pure FX delta27/-30, gamma0. Joint FX'=.25, FX''=.02, mark'=1, mark''=0:
+delta=q*2+E*.25 -> 10.75/-9.5;
+gamma=2*q*.25+E*.02 -> 1.54/-1.1.
+
+Two independent60-cash-debit spot packets against100: masks0/1/2 are funded,
+mask3 is rejected (snapshot=None), not fictional cash-20. Actual cash remains100.
+Two opposite-contract opening packets with cash5: actual/all-completed loss0;
+either single completed packet has loss20, IM gap15 and MM gap5. Adverse
+componentwise maxima therefore retain15/5 even though all-completed gaps are0.
+Eight one-cent fee packets produce256 subsets. Mask m gives NAV
+(10000-popcount(m))/100; all-completed/adverse minimum99.92, actual100.
+64 one-cent operations in one packet give projected99.36, actual100.
+
+Planning, Fees And Fact Safety
+-----------------------------
+Cash10, long2 at100, IM.2/MM.1: requirements40/20 and gaps30/10.
+Closing1 with fee f gives collateral10-f, MM10, deficit f, improvement10-f.
+Fees1/2/1 give improvements9/8/9; equal-fee stable IDs11/13 precede12.
+Closing2 gives deficit0 for both fee1/fee2, so equal improvement10 is broken by
+actual fee cost. Explicit action priority takes precedence over these scores.
+Buying10 due currency with5 foreign units at FX2 and fee1 foreign unit costs2
+risk units; it repairs shortfall10. A fee-free buy5 repairs only5 and ranks lower
+at equal priority and maintenance improvement. Preview equals separately
+accounted public replay, including each actual fee currency.
+
+An action repairing partition0 deficit30 but creating partition1 deficit10 is
+rejected despite aggregate improvement20. Spending fee currency1 when its2 units
+are all due introduces shortfall1 and is rejected. An empty fee-currency wallet
+fails financial apply even when other currencies have value.
+Borrow10 requires qualified credit capacity at least1000 counts and native
+principal capacity at least1000. It adds asset10 and principal10 together,
+leaves NAV/collateral100 unchanged, and can repair due-currency shortfall10.
+No credit acceptance, conversion, cancellation or plan is itself actual money.
+
+Cash1000 + actual income7 + realized close10 - fee1 = committed cash/NAV1016.
+Malformed risk parameters after those operations must expose that exact
+quantbt_financial_partial, including positions/fees/posting traces. A recorded
+new +/-2 fill with cash5 and adverse loss40 remains actual +/-2, cash/NAV5,
+and margin gap35; risk assessment cannot delete it. A recorded close from100
+to70 with cash10 leaves cash/NAV-20 and zero position, never clipped or financed.
+
+Public Safety And Identity
+--------------------------
+Native risk_unit_keys: uint32. Values float64 and valid bool are width8 per unit:
+NAV, collateral, gross, IM, MM, IMgap, MMgap, currency gap. Zero storage is absent
+only where valid=False; a valid zero remains valid. Assignment and setflags on
+original/reshaped arrays must fail. Mutable copies and returned nested reports
+cannot change native buffers, result.summary(), full_report(), or risk_summary().
+Only the old-wheel capability test uses a fake module; it asserts the fake
+native executor is NEVER called for absent/0/2 risk capability.
+
+Same-owner mutations are compared with fresh complete public recomputation:
+profile revision/content, mark, true FX, interest, reservations, due items,
+commitments, scenario content at the same ID, and planner retry budget.
+Display-only numeraire change: wallets100/50 at risk FX1/2 keep risk NAV200;
+display currency1 NAV is100. A true currency1 FX move2 -> 3 makes risk NAV250.
+
+Bounds include accepted/rejected 8/9 commitments, 256/257 scenarios, 64/65
+actions and 64/65 packet operations. Retry budgets0/1/2 attempt exactly that
+many of two supplied candidates, without executing or recursively retrying them.

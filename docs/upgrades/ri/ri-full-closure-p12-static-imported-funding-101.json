@@ -1,0 +1,70 @@
+{
+  "added": [
+    "src/quantbt/core/financial_action_funding_clock.py"
+  ],
+  "after": {
+    "bytes": 5449805824,
+    "inodes": 5640635
+  },
+  "before": {
+    "bytes": 5438738432,
+    "inodes": 5639765
+  },
+  "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+  "changed": {
+    "src/quantbt/core/financial_action_partition.py": [
+      "a05b5d7248e4a7898621cb320de9c00c52c852fccaac2ac1b22003d547d83e7f",
+      "d8a808e1aac75d9508b03386edd4be07596991f4f75afdb6cfc25f41b2c638cb"
+    ],
+    "src/quantbt/core/financial_action_receipts.py": [
+      "33c98fc19d3b1f5185c177418c2af033990357bf97d6937894a808f48e86ad03",
+      "2248586c5dd34afa8f952050b8e2e7997e479f11589606a3af8955b31c7d2371"
+    ],
+    "src/quantbt/mode5/dossier/evidence.py": [
+      "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+      "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b"
+    ]
+  },
+  "host_count": 174,
+  "links": {
+    "local_links": 5650,
+    "markdown_anchors": 1866
+  },
+  "overlap": [
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "02cfd89c94fba19bdd913055a90025b094b6ee103156f098258a0428479f7b2b",
+  "parents": [
+    "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+    "faf5c3b8b8c9476dd16a6992c5066f30e60aeb1c"
+  ],
+  "peak_rss_bytes": 19492864,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/admission.json": "fe9e83c65e0cc9e0dda1feafebb37602809b32aa53bd7427b285c066be60a054",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/admission.md": "e2a0b122cf58d71656a6d72a4b9e3e406a1f4e0ecc2e427c8c262dc150069f7c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/journal.jsonl": "3e54cc9c4cc2eb3459740c034dd50fb8bc078e6d1a6d13193ed5f92ffe516b2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/logs/links.log": "28a9e018154de1bab998182ba4de6936e3472a0fa6d83c25fac2451456218c29",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/logs/pack.log": "424c4ea159c0ebcbaedba9d1e156f4825a98e31fda0cda340a326ed4079f6c43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/logs/sync.log": "d0d4e16b3fe17105c974537597a380a9046e4943e2c8dd6f83defd4d15a555f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/candidate-parent-relative.pack": "02cfd89c94fba19bdd913055a90025b094b6ee103156f098258a0428479f7b2b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/candidate_pack.json": "2bfbe95185aeea151de258f69bc2a24a6ad002de7dc913016fe479621b512001",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/composed-links.json": "46ce8e1216dde56d5ee3d46c188a500803b347ce7ef9234ec2210aff354a565d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/package-source.json": "4d658160fcfe0a355fd6613885ba9cda1703daf60d7a8b0c885f37d7c7f6213d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/retire-composition.json": "b48a7f996e2bfbf643d7a1e81a38502902f2fd59a4d8d7e53b92be70fe679892",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retained-control/synchronization.json": "4d658160fcfe0a355fd6613885ba9cda1703daf60d7a8b0c885f37d7c7f6213d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/static-exit.py": "56be1f98dfd0c92f7fda68beb78ed55194c0417f39ada0bf65a9c13f46a5b47c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-044-static-imported-funding-101/static.sh": "c12b39e7690dbc0bc1b37f444687a536449e8ed7bc23333f93b2c713fcb83052"
+  },
+  "q121_at_exit": "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+  "runtime_checks": "PENDING_SEPARATE_APPROVAL",
+  "scratch_empty": true,
+  "source_files": 826,
+  "staged_files": 829,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "99a9d009b76fac4534979268fce829044cf7cb75"
+}

@@ -1,0 +1,307 @@
+{
+  "schema": "quantbt.convergence.q121-a124-leg07.v1",
+  "status": "PASS_SCOPED_A090_LEG07_REGISTERED_REDEMPTION_AND_CURRENCY_GUARD",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "test_checkout": "cd698e2b20a9d5d7fb266889ba87e9503eb14bd0",
+  "archive": {
+    "path": ".maturin/convergence-acceptance/attempt-124/raw-evidence.tar.xz",
+    "sha256": "eb41fd3abff5fc6532ed351f4e48d788bd0434049e8e9b65790727d2d9c72a48",
+    "bytes": 67744
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-124/cleanup.json",
+    "sha256": "5ce47d927f930b34be0efa234c7cf5b978c3d1ddb12191b8ee5c2af4d80cb49c",
+    "bytes": 470
+  },
+  "terminal": {
+    "elapsed_s": 8.538994743023068,
+    "entry_sha256": "8cf1fef1cf22e7a130de0d37a85bcfe810d296a2fe0fdb601fac8b47073f56cb",
+    "error": null,
+    "roles": {
+      "direct": {
+        "cases": {
+          "PAID_NOT_RECEIVED": {
+            "base_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": false,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": false,
+              "stopped": false,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              200000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "requested": 0,
+            "trade_attempts": 0
+          },
+          "PRE_SETTLE": {
+            "base_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": false,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": false,
+              "stopped": false,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              200000,
+              0
+            ],
+            "requested": 0,
+            "trade_attempts": 0
+          },
+          "SETTLED_FILL": {
+            "base_buckets": [
+              100000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [
+              40
+            ],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": true,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": true,
+              "stopped": true,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "requested": 200000,
+            "trade_attempts": 1
+          },
+          "TARGET_CURRENCY_MISMATCH": {
+            "commands": 0,
+            "explicit_mismatch": true,
+            "fill_count": 0,
+            "lifecycle_status": "CARRY_INCOMPLETE",
+            "nav": null,
+            "only_mutation": [
+              "plans[0].nodes[3].resource.currency",
+              0,
+              1
+            ],
+            "paid_quote_balance": 200000,
+            "status": "INCOMPLETE"
+          }
+        },
+        "log_sha256": "431cb061de1fa71b7ce592f4fa28c5c87bcde4298bdb341a6bc851abee24af1d",
+        "public_simulations": 4,
+        "result_sha256": "11053a623125737faf77ca664de1d6a29759735ea6dc72f26263a26beca08af6"
+      },
+      "rebuilt": {
+        "cases": {
+          "PAID_NOT_RECEIVED": {
+            "base_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": false,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": false,
+              "stopped": false,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              200000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "requested": 0,
+            "trade_attempts": 0
+          },
+          "PRE_SETTLE": {
+            "base_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": false,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": false,
+              "stopped": false,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              200000,
+              0
+            ],
+            "requested": 0,
+            "trade_attempts": 0
+          },
+          "SETTLED_FILL": {
+            "base_buckets": [
+              100000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill_times": [
+              40
+            ],
+            "flags": {
+              "actor_at_valid": true,
+              "failed": false,
+              "lifecycle_complete": true,
+              "pending_atomic": false,
+              "physical_observed_at_valid": false,
+              "quantity_complete": true,
+              "stopped": true,
+              "sweep_complete": false,
+              "sweep_specified": false
+            },
+            "quote_buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "requested": 200000,
+            "trade_attempts": 1
+          },
+          "TARGET_CURRENCY_MISMATCH": {
+            "commands": 0,
+            "explicit_mismatch": true,
+            "fill_count": 0,
+            "lifecycle_status": "CARRY_INCOMPLETE",
+            "nav": null,
+            "only_mutation": [
+              "plans[0].nodes[3].resource.currency",
+              0,
+              1
+            ],
+            "paid_quote_balance": 200000,
+            "status": "INCOMPLETE"
+          }
+        },
+        "log_sha256": "37d69509f1d9980186c79d5fcb85f9b769a641ba73ba9343c40ff663d467ba3d",
+        "public_simulations": 4,
+        "result_sha256": "f0c5067b1f124616b5176f6c57b78875e86e75cd16fb05c26eb63f6819da7b9a"
+      }
+    },
+    "scope": "Synthetic reported four-leg paid-claim scope; no broad arb-family/venue promotion",
+    "status": "PASS_SCOPED_A090_LEG07_REGISTERED_REDEMPTION_AND_CURRENCY_GUARD"
+  },
+  "mismatch_errors": {
+    "direct": {
+      "failed_operation": 144115188075855890,
+      "message": "InvalidInput(\"resource trade requires matching spot input currency/units\"); failed_operation=Some(144115188075855890)",
+      "type": "ValueError",
+      "uncertain_operation": null
+    },
+    "rebuilt": {
+      "failed_operation": 144115188075855890,
+      "message": "InvalidInput(\"resource trade requires matching spot input currency/units\"); failed_operation=Some(144115188075855890)",
+      "type": "ValueError",
+      "uncertain_operation": null
+    }
+  },
+  "peak_tree_rss_bytes": 204070912,
+  "observed_cleanup": {
+    "archive_sha256": "eb41fd3abff5fc6532ed351f4e48d788bd0434049e8e9b65790727d2d9c72a48",
+    "execution_status": "PASS_SCOPED_A090_LEG07_REGISTERED_REDEMPTION_AND_CURRENCY_GUARD",
+    "free_byte_delta": 536576,
+    "free_inode_delta": 107,
+    "host_processes_checked": 173,
+    "raw_files_verified": 91,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-124/scratch",
+    "status": "PASS_CUSTODY"
+  },
+  "whole_retained_after_cleanup_bytes": 542380032,
+  "scope": "Original synthetic four-leg redemption request at pre-pay, paid-but-unreceived and completed cutoffs, plus same-graph currency mismatch. Both installed roles.",
+  "remaining": "Other package, transfer, venue and observed account scopes retain their own gates.",
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

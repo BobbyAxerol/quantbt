@@ -1,0 +1,535 @@
+# Choosing an OHLCV execution model
+
+Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
+V4/V5 validate new remaining quantities at the actual target symbol before
+changing any field. Invalid requests reject4and keep the working order. Native
+support requires the exact new descriptor; use the qualified core/native pair.
+
+Current requested-lot repair: see [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md).
+Explicit V4/V5 and chronological bracket profiles use bounded_ulp_lot_floor_v2;
+new requests materially below a lot cannot create entry/TP fills. Static/callback
+quantities and actual target sizing share the rule. Source and native artifacts
+must match; stale request cores refuse. Legacy reproduction remains distinct.
+
+**Continuing capacity closeout / current:** [report](upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md)
+and [result](upgrades/q121-16/capacity_closeout_result.json) qualify734core/e6e9d634 with
+native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static
+Python/Rust V4/V5linear-perpetual partial mandatory reductions keep inventory,
+funding and debt until actual flat settlement.2488pure/source/per target;
+990+166Rust/47product/6recorded/12safety PASS.40calls/48physical accounts/120known
+fills;39returns/47accounts/117fills. One native completed capture FAIL has
+4typed steps/3fills and cold-verified money; its missing return/native outcome
+header is not a closed-outcome PASS. Each reader checks the39returns, separate
+failed-capture witness and52+6+6+12old action/history/FXviews;1443raw paths.
+Require capacity-closeout-24/exit-custody.json. All missing/unknown/FAILs retained,
+0financial replay. General outcome/restore/native async/FX/hedge and whole
+completion remain required. NoCI/release/default promotion.
+
+**Historical checkpoint — Observed action FX basis:** [report](upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md)
+qualifies an explicit original-request-bound analytical FX lens using actual
+native dispatch. Default guards and native cash/matching stay intact. Static
+journal exception is explicit; general execution/outcome/restore remain required.
+NoCI/release/default promotion.
+
+**Historical checkpoint — Foreign action authority:** [report](upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md)
+fixes zero-net foreign activity bypassing action/cost conversion-basis guards.
+Native cash/net and valid internal transfers remain unchanged. Historical FX
+fixings are required where absent; no zero scalar or closure is inferred from
+netting alone. General execution/outcome/restore remain work; noCI/release.
+
+**Historical checkpoint — Funded order history:** [report](upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md)
+qualifies complete imported native linear lifetimes with observed funding,
+terminal orders and committed corrections through `with_outcome_history` V2.
+No price PnL or financial replay; pending obligations and incomplete history
+remain unavailable. Whole program/native general execution remain work.
+
+**Historical checkpoint — Native action funding costs:** [report](upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+adds actual native action funding allocation without changing net PnL, support,
+winrate or execution. Missing imported history and unproven foreign-cost scalar
+conversion stay unavailable. No financial replay/CI/release/default promotion.
+
+**Historical checkpoint — Actual financial clock:** [report](upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+qualifies actual dispatch attribution for corrected paid funding and fixes bust
+zero-slot reporting. Original failed report remains; corrected cold/installed
+trade/action denominators and costs reconcile. Broader outcome/native execution
+and general restore remain required. No CI/release/default promotion.
+
+**Historical checkpoint — Modeled settlement/fill repricing:** [report](upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md)
+qualifies opt-in V3 dependent model claims in the shared native journal, including
+paid cash, supplied-right precedence, native costs and received/restore authority.
+Original missing raw capture stays a failure; current source variant/installed
+proof is explicit. General outcome/native execution remain required. NoCI/release.
+
+**Historical checkpoint — Supplied claim total revision:** [report](upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md)
+documents versioned supplied claim TOTAL remeasurement, actual paid cash and
+currency-safe PnL/received/restore tests. Existing endpoints/shared native journal
+are reused. Automatic fill-dependent settled claim revision and general outcome/
+execution remain required; this is not whole endpoint acceptance. NoCI/release.
+
+**Historical checkpoint — Product fill revision:** [report](upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md)
+documents the fixed raw-order correction bypass, versioned native admission,
+pre-settlement product revisions, fee-only settled revisions and actual installed
+accounting/restore controls. Settled quantity/price claim remeasurement and
+general execution/outcome families remain required; whole completion false.
+
+**Historical checkpoint — Imported action lifetime:** [report](upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md)
+adds explicit `with_action_history` for complete prior physical-owner cash/cost
+history, without financial replay or equity-based trade inference. Current708core
+and unchanged native07b qualify2100pure per target and6actual public requests/
+12fills; both installed targets read originals cold. General product/correction/
+package/shared-owner/FX-capital/append/native margin/hedge remains required.
+
+**Historical checkpoint — Financial owner restore:** [API](native_session_checkpoint.md) and
+[report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) add explicit financial
+owner continuation with pending received callbacks and qualified-print queue
+state. Stale liquidity authority after restore is fixed.963+166Rust/12safety;
+19accepted controls/28fills, both installed targets checked cold. General outcome,
+product correction/settlement, append restore and native margin/FX/hedge remain
+required; this is a scoped immutable-request contract. NoCI/release.
+
+**Historical checkpoint — Durable committed history:** [native checkpoint API](native_session_checkpoint.md)
+and [acceptance](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) fix lost
+restored outcome/owner history and incompatible restore configurations. The
+707core is unchanged; current native06 and both installed targets qualify
+13two-process cases/29actual fills plus953+166Rust and12session safety tests.
+Read the named terminal custody receipt. This is explicit FullSession/driver
+continuation; broader financial CarrySession/product/action/FX/hedge restore
+remains required. Retained credit is separate from closed-trade PnL. Ordinary
+matcher/cost/funding bodies retain their previous behavior.
+
+**Historical checkpoint — Native actual closeout:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
+perpetual closeout through static, callback and conditional-portfolio owners.
+Current707corec2b6a780/sdist52938650/native05b9ae55f9a:2071pure per source/
+installed target,941+166Rust,49complete endpoint returns/75accepted accounts,
+409inherited originals plus current packets cold. Exact ingress authority fixes
+V5funding liquidation before new input admission. Older native wheels refuse
+that missing descriptor before account creation. Named host custody is required.
+General outcome/restore/partial/async/FX/hedge remains required; Nautilus's
+separate owned-stop profile and conventional close-target allocation retain
+their declared models. No CI/release or changed default.
+
+See [conditional input and portfolio contracts](conditional_execution.md) for
+unsupported-input refusals, legacy V1 clock rejection, static DCA reopening,
+portfolio close/range assumptions and warning policies. V4 orders price events;
+it does not invent a strategy's missing cancellation/protection policy.
+
+Use the chronological constructors for a new ordered-bar experiment. They
+select the existing account owners with explicit path assumptions and audit
+retention. They do not infer ticks or order-book liquidity from candles.
+
+## Limit entry and a TP in the same candle
+
+V2 and historical V3 results can reuse a candle's extrema from before a limit
+entry. Parent activation/OCO alone does not resolve that ordering. For example,
+buy limit100/TP103/SL98 on O102/H103.5/L99.5/C100.5 remains open on OHLC:
+the high happened before entry. It closes at TP on OLHC. Historical V3 slot
+matching can return entry100 then TP103 for both possible histories.
+
+Historical V3 also evaluates full-bar maintenance before processing a market
+exit priced at the open. A later wick can therefore prevent that exit. If two
+OCO legs are eligible somewhere in the same bar, legacy matching order can
+choose the winner.
+
+V3 execution and planning requests raise `EVENT_V3_RETIRED`. For supported
+next-open execution, explicitly select V4 with `ChronologicalOHLCV1`, verified
+`opening_ns` and an explicit OHLC or OLHC path. V4 processes the opening exit
+at its modeled time and resolves OCO at the first eligible fill along the path.
+Compare both paths when both legs are touched and the actual order is unknown.
+A maintenance failure already present at the V4 open still takes precedence over
+a scheduled market exit.
+
+Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
+execution. To refuse this model in a research process:
+
+```python
+import warnings
+from quantbt import UnorderedOHLCVWarning
+
+warnings.simplefilter("error", UnorderedOHLCVWarning)
+```
+
+Select V4 below and supply actual opening clocks and close-labeled data. Its
+OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
+resolve ordering only where their coverage and remaining ambiguity permit it.
+Missing finer data is not permission to call a chart-level slot outcome an
+observed fill. A per-fill ambiguity code of NONE does not certify the joint
+entry/exit sequence.
+
+The default full report adds `ohlcv_execution_assumptions_v1`, and the default
+text formatter displays it. Explicit `legacy_v1` text reproduction is retained.
+See the [current TP/limit audit](upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md).
+
+### Own the TP and SL when migrating a callback
+
+A limit entry and independent reduce-only orders have separate lifecycles.
+A marketable reduce-only order can be canceled while the account is flat.
+For a fixed-size bracket, link both protective commands to the actual entry
+and give them the same OCO group. The full-fill activation policy starts
+protection at the committed entry, including during the same candle.
+
+```python
+from quantbt.core.orders import OrderCommand
+from quantbt.core.schema import OrderSide, OrderType
+
+
+def place_short_bracket(context, qty, entry_price, tp_price, sl_price):
+    # Call once for the signal. Use unique IDs for each bracket.
+    timestamp = context.timestamp
+    parent = "ict-entry-1"
+    bracket = {
+        "reduce_only": True,
+        "parent_order_id": parent,
+        "activation_policy": "on_parent_full_fill",
+        "oco_group_id": "ict-exit-1",
+    }
+    return [
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.SELL, order_type=OrderType.LIMIT,
+                     qty=qty, price=entry_price, order_id=parent),
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.BUY, order_type=OrderType.LIMIT,
+                     qty=qty, price=tp_price, order_id="ict-tp-1", **bracket),
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.BUY, order_type=OrderType.STOP_MARKET,
+                     qty=qty, trigger_price=sl_price, order_id="ict-sl-1", **bracket),
+    ]
+```
+
+Emit these from `on_bar_close` with the explicit V4 chronological strategy
+endpoint and real bar opening/closing clocks. Full-fill activation assumes the
+parent reaches the requested quantity. Partial fills and protection that must
+start on the first fill need their own declared quantity/activation policy.
+The BTCUSDT acceptance exercises this migration on Python and Rust.
+[Market replay](upgrades/q121-16/ICT_V13_MARKET_REPLAY_REPORT.md).
+
+## Explicit chronological selection
+
+```python
+from quantbt import QuantBTEndpoint, ChronologicalOHLCV1
+
+# The data index labels bar closes. Supply actual UTC openings independently;
+# never infer a constant interval across gaps without a declared data contract.
+chronology = ChronologicalOHLCV1(opening_ns=tuple(opening_ns), path="OLHC")
+event = QuantBTEndpoint.event_driven_chronological(
+    chronology=chronology, input_mode="orders", backend="python",
+    initial_capital=20_000,
+)
+result = event.simulate(data=bars, order_commands=commands, symbols=["SYNTH"])
+
+bracket = QuantBTEndpoint.intrabar_bracket_chronological(
+    path="OLHC", backend="rust", initial_capital=20_000,
+)
+result = bracket.backtest(data=bars, signal_col="entry_signal", symbols=["SYNTH"])
+```
+
+`OHLC` and `OLHC` are alternative modeled paths, not observations. They can
+produce different stop/TP and liquidation outcomes. Compare declared scenarios
+when sequence uncertainty matters. Event chronology currently uses last-price
+risk, gross-cross/net inventory and full eligible quantity, not venue mark tiers
+or an available-volume/queue model. Funding remains at its declared boundary.
+
+The bracket constructor uses post-entry-fee initial-margin admission and checks
+maintenance/protection in path order. It does not force a terminal exit by
+default; request `close_on_last_bar=True` only when that is your experiment.
+Reference/Numba/Rust remain separate explicitly selected backends. Multi-TP and
+net-outcome reporting require the selected backend's actual capabilities.
+The bracket family enters at its eligible open; it cannot represent the
+strategy's limit entry by replacing a signal or supplying a TP level. Use the
+event route for explicit limit, stop-limit and parent/OCO orders. In V4 a buy
+limit fill is capped at its limit price and a sell fill is floored there,
+including the declared adverse-slippage model; gap improvement stays explicit.
+The event constructor defaults to Python; Rust is an explicit capability-gated
+choice, not a speed promise. Existing legacy constructors/contract IDs retain
+their historical financial conventions.
+
+Audit retention now supplies automatic closed-position net reporting on the
+qualified Python event, reference/Numba bracket and Rust routes. For example:
+
+```python
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
+
+event = QuantBTEndpoint.event_driven_chronological(
+    chronology=ChronologicalOHLCV1(opening_ns=opening_times, path="OLHC"),
+    input_mode="orders", backend="rust", initial_capital=20_000,
+)
+bracket = QuantBTEndpoint.intrabar_bracket_chronological(
+    path="OLHC", backend="rust", initial_capital=20_000,
+)
+```
+
+`opening_times` is the immutable tuple of actual UTC nanosecond bar opens;
+event data timestamps are closes. Choose the scenario rather than assuming
+OLHC was the observed market path. Python chronological event and reference/Numba
+bracket sources bind actual committed fill/fee/funding facts to every retained
+account mark. Missing, truncated or unsupported facts remain unavailable.
+The [accounting guide](outcome_accounting.md) describes scope, carry-in,
+correction and explicit asynchronous action authority.
+
+`closed_outcomes_v1` reports profitable completed **net position episodes**,
+not profitable bars, fill count or TP count. Partial exits with a runner remain
+open. Synchronous campaign metrics require the recorded action roster; pending
+settlement/repayment is not completion. Missing source/cost/scope authority is
+unavailable; zero closed support means undefined win rate. A path alone cannot
+supply this authority: audit facts and successful reconciliation are required.
+
+See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
+[execution clocks](contracts/v1_1_execution_clock.md),
+[intrabar assumptions](fast_intrabar.md) and
+[candidate migration](upgrades/q121-16/migration.md).
+
+## When to use BAR1M
+
+**Opt in to BAR1M when a higher-timeframe strategy depends on execution within
+that interval.** Typical cases include resting GTC limits, amend/cancel timing,
+partial fills and a supported actual-fill TP/SL bracket. One-minute data narrows
+the sequence of possible touches and lets the selected model apply minute-level
+volume limits. This can expose fill and PnL differences hidden in a 15-minute
+or hourly candle and help design a paper execution comparison.
+
+Keep the signal at its original timeframe. For a signal received at the UTC
+10:15 close of a 15-minute bar, the first execution minute in the close route
+is 10:15–10:16. A new order from that signal cannot use a price touch in
+10:14–10:15. The native ledger records eligible execution at the modeled close
+and the actor sees each report at its configured receipt frontier. Supply the
+complete minute coverage, use the declared participation cap and inspect the
+result's order/fill clocks and source fingerprints.
+
+| Workload | Route to select |
+| --- | --- |
+| Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
+| Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
+| Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), including same-minute delayed action and scheduled funding. |
+| One linear market and one trading campaign with a collateral-only account | Same endpoint with an explicit [gross collateral pool](#modeled-bar1m-cross-gross-pool). |
+| Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
+| Finer risk inputs on a static native order tape | [Independent mark and FX point inputs](#independently-timed-marks-and-fx-for-native-orders) with executable opportunities on the tape. |
+
+Trade OHLCV gives an interval and volume. It leaves queue priority, venue
+latencies and the path inside each minute unobserved. Keep the two modeled path
+results separately where a limit, TP and SL can compete. Use qualified
+independent mark/FX for derivatives risk and an eligible executable quote for
+liquidation. For venue calibration, compare the modeled fill, fee, receipt and
+state to a trace from the corresponding venue and account profile.
+
+The example below uses the existing strategy endpoint. BAR1M is selected by
+passing the typed `market_inputs`. Default strategy, WFO, and RI/APF calls keep
+their existing market preparation. The [runnable cash-spot fixture](../tests/q12116/test_oma_bar1m_public_close.py)
+checks that the actor sees the signal at the parent close, the order uses the
+execution minute, and the fill remains hidden until its receipt clock.
+
+## Modeled BAR1M cash-spot close
+
+`Bar1MCloseInputsV1` from `quantbt.contracts.bar1m` selects the modeled
+cash-spot close route. It accepts the qualified parent signal, the minute
+coverage of that parent and a separate trade-minute source. By default the
+trade source supplies the minute immediately after the parent closes.
+Set `execution_interval=DataIntervalV1(start_ns, end_ns)` to opt in to
+consecutive execution minutes. Start at the UTC parent close and provide
+each whole minute in that interval. Declare the UTC clock origin, asset
+basis, participation and receipt assumptions. The audited financial request
+supplies the spot account, integer tick/lot grid, order policy and clock horizon.
+
+```python
+endpoint = QuantBTEndpoint.event_driven(
+    input_mode="strategy", backend="rust", profile="audit",
+    accounting_backend="native_currency_v1",
+)
+result = endpoint.simulate(
+    financial_request=spot_request,
+    market_inputs=qualified_close_inputs,
+    strategy=actor,
+    feedback_policy="SEALED_BATCH_FEEDBACK",
+)
+```
+
+In `on_order_event`, `context.parent_bar_close(instrument_id)` returns the
+parent selection when visible at the received clock. The trade minute is
+used by the native matcher at its own close. Participation caps using integer
+lots, order arrival and client feedback use the existing native owner. The
+result retains the execution plan and the separate source fingerprints.
+
+For continuation, `quantbt.planning.bar1m.prepare_bar1m_close` prepares the
+same plan for `Bar1MCloseStreamV1` in `quantbt.backends.bar1m_stream_adapter`.
+Use an audited request with an explicit empty `CarryBundle`, admit cumulative
+horizons through the stream, and persist `checkpoint.manifest()` alongside
+`checkpoint.packet` and its expected seal. Restore checks the plan, native
+progress and caller bytes before the next callback.
+
+For this one-instrument route, orders share each minute's participation
+capacity. GTC orders retain unfilled size across consecutive minutes. The
+interval models execution at trade closes. Leaving `market_inputs` unset
+skips minute preparation. See the
+[C1.1 installed result](upgrades/oma/convergence-a182c-close-stream-installed.json)
+and the [C1.2 installed result](upgrades/oma/convergence-a185-multi-close-installed.json).
+
+The explicit `modeled_path="OHLC"` or `modeled_path="OLHC"` option
+selects the completed-minute path for one funded cash-spot account. Its
+initial scope supports plain lot-sized GTC limits with a stable revision
+accepted before the minute opens. A later order waits for an eligible
+minute. The account and both sides of the path share one volume cap per
+minute. The modeled ledger commits at close and the client sees eligible
+reports at the later of market receipt and the configured feedback clock.
+
+The audit getter `result.native.modeled_bar_path_fills_v1()` links a
+fill to the native operation, source interval, path segment and distance
+in ticks. Segment and distance describe the assumed path. A pending
+terminal execution error is published at the same frontier and leaves
+committed facts available in the partial audit. This path scope has
+local qualification on both core roles with the dedicated native build.
+The full BAR1M capability remains opt-in and its coverage is tracked
+in the OMA guide. [C1.3 installed result](upgrades/oma/convergence-a189-a190-modeled-path-installed.json)
+
+With `modeled_arrival_policy="equal_thirds_v1"`, the specified minute
+interval also accepts plain GTC limit arrivals during execution. The
+policy assigns each of the three OHLC or OLHC segments one third of
+the minute. An arriving order can first use the next distinct modeled
+tick. At the close the native ledger applies admission and funds checks in
+modeled order, and the usual feedback frontier governs publication.
+The audit exposes `modeled_arrival_at` for a fill from an order admitted
+in that minute. Source checks cover this route and checkpoint cuts.
+Installed qualification and native protection are tracked in the guide.
+[C1.4 source receipt](upgrades/oma/convergence-a192-modeled-suffix-source.json)
+
+`modeled_lifecycle_policy="native_limit_lifecycle_v1"` adds ordinary
+cash-spot GTC limit amendment and cancellation to that explicit
+equal-thirds path. The request uses the existing per-command latency
+and needs a typed native capability with sequential or sealed feedback.
+A touch already eligible at the effective tick executes first. Valid
+amendments use the remaining path and native priority rules. The audit
+retains the accepted revision of earlier fills. Commands, ledger effects
+and client receipts keep their existing close/publication boundaries.
+The qualified scope and artifact evidence are recorded with the option.
+[A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
+[A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)
+
+The equal-thirds lifecycle path can also carry one native
+`ActualFillBracket` on the same cash-spot account. Ordinary GTC orders can
+amend or cancel. The bracket owns its parent and reserved child IDs. Both
+share the minute's participation limit and the native balance. An
+amendment can reserve proceeds from a protective fill once that fill is
+committed at its path cursor. Publication to the strategy still follows
+the receipt frontier. The combined request requires the native
+`modeled_bar_path_lifecycle_protection_v1` capability. This cash-spot
+route rejects active derivatives maintenance before starting the owner.
+
+## Independently timed marks and FX for native orders
+
+`PointRiskMarketInputsV1` is an opt-in for the same static Rust
+native-currency orders endpoint in audit mode. Use it with an audited
+synthetic isolated linear account and an explicit V2 risk policy and
+report request. Bind a qualified `financial_assessment` point mark to
+the instrument and, when supplied, bind a separate point FX source to
+the settlement currency. Declare a UTC origin, a whole-minute risk
+interval and stable native source, event and revision IDs. The mark has
+one point per declared minute. FX has its own point schedule.
+
+The planner admits updates at their source availability time and
+preserves their economic, knowledge and received clocks in provenance.
+Funding and maintenance events still enter through the financial request.
+The native risk report uses committed point prices with their age limits
+and reports unavailable inputs when their eligible observations expire.
+Liquidation execution uses the explicit executable opportunities on the
+native order tape. A trade bar cannot supply mark, FX or executable
+liquidation authority on this route. Read the plan fingerprint and
+projected point records in `result.metadata`. Existing default orders
+keep the existing risk path without this optional input.
+
+For continuation, pass qualified inputs with cumulative audited horizons
+to `quantbt.planning.point_risk.prepare_point_risk` and pass each lowered
+request to the existing `NativeFinancialStreamSessionV2`. Keep the source
+identity and ID ranges stable across horizons. The native checkpoint
+preserves committed risk state and pending receipts.
+
+[Installed A200 scope and artifact evidence](upgrades/oma/convergence-a200-point-risk-composition-installed.json)
+
+## Modeled BAR1M active maintenance
+
+Set `Bar1MCloseInputsV1.active_maintenance` with a
+`Bar1MActiveMaintenanceInputsV1` sidecar to simulate an isolated linear
+position using the same Rust strategy endpoint. The sidecar supplies
+qualified mark and settlement FX points, an in-minute native
+`maintenance_check` mandate, and independent `Bar1MExecutableQuoteV1`
+records with synthetic price, depth and source clocks. A mandate
+without a quote declares zero executable depth. Use the equal-thirds
+path and lifecycle policy with one native `ActualFillBracket`. The
+profile starts flat with settlement cash, uses a fixed grid and submits
+the mandate without additional order latency.
+
+The native agenda applies already eligible touches before point updates
+at the same modeled cursor, then evaluates the declared maintenance
+mandate. On breach it cancels accepted protection before the IOC.
+Outstanding unrelated or pending exposure fails closed at the feedback
+frontier. The IOC can use only the declared quote depth. Any unfilled
+position and liabilities stay in the native account. The modeled
+ledger posts at bar close and delivers the ordered receipts at the
+configured publication frontier. Source observations retain their own
+economic, availability and receipt clocks. The native fill audit
+identifies the mandate and the independent quote for each maintenance fill.
+
+Maintenance reduces the current one-way position. An open long needs a
+sell IOC backed by bid depth. An open short needs a buy IOC backed by
+ask depth. A quote on the opposite side supplies zero executable depth.
+The `ActualFillBracket` used by this profile still has a long entry
+template. Ordinary GTC orders may establish a net short while that
+template is unfilled.
+
+To re-check maintenance at later cursors, pass `additional_checks`
+with distinct order, task and command IDs. The first and additional
+mandates form a strictly increasing sequence of at most eight checks.
+Each mandate cites the current mark and FX for its minute and may cite
+one independent quote. Each quote belongs to one mandate. A fresh
+check uses the current residual lots and cash after earlier postings.
+If the account has recovered, the check creates no order. The
+`bar1m_repeated_maintenance_v1` capability is required for this plan.
+`declared_maintenance_event_ids` lists the plan's mandate roster.
+
+Use the same `Bar1MCloseStreamV1` for cumulative admission and checkpoint
+restore. The source plan is fixed, and partial results expose eligible
+source records through the receipt cutoff. This profile covers one
+synthetic isolated linear position.
+
+For delayed action within a modeled minute, supply two native maintenance
+checks. The detection check uses its eligible mark, FX and any payment
+due at that cursor. The later arrival check cites the detection event ID
+and its own current inputs. Bind a quote observed after detection and
+eligible at arrival, or declare zero executable depth. A detection records
+whether the account breached. At arrival the native engine checks the
+current ledger again. Recovered headroom produces no IOC. The request
+requires `bar1m_delayed_maintenance_v1`. Arrival across a minute close
+has a separate acceptance gate.
+
+For a single authored funding pair, set `active_maintenance.funding`
+to `Bar1MFundingInputsV1`. It binds an entitlement and its payment
+within one execution minute. Entitlement snapshots actual lots at its
+modeled cursor. A later or same-cursor maintenance check cites the
+payment in its causes and reads the cash after booking. The native ledger
+books at the sealed close and retains the funding source IDs. Client
+funding and dependent fill/order feedback use the later of the source
+receipt and the bar publication frontier. The request requires
+`bar1m_intraminute_funding_v1`.
+
+Use `additional_funding` to append later pairs in chronological order,
+with one complete pair per execution minute. Each entitlement uses
+actual lots at its own cursor, including any earlier partial reductions.
+A pending funding receipt also holds dependent feedback from a later
+modeled close, including a minute with no funding pair. The extended
+schedule or cross-close receipt requires `bar1m_multi_minute_funding_v1`.
+The native cash and carry audit cover these payments. Multi-currency
+funded episode attribution remains unavailable.
+
+[Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
+[Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
+[Installed A204 funding](upgrades/oma/convergence-a204-bar1m-funding-installed.json) ·
+[Installed A206](upgrades/oma/convergence-a206-bar1m-composed-risk.json)
+
+## Modeled BAR1M cross gross pool
+
+Set `Bar1MCloseInputsV1.cross_margin_pool_id` on the active maintenance
+route to bind two declared gross accounts to one modeled collateral
+pool. The first account in the roster holds the linear trading campaign
+and its orders. The second contributes eligible settlement cash and
+cannot trade on this route. The native risk engine assesses the pool
+before an immediate maintenance IOC and books actual fills, fees and
+positions to the trading account. Audit output preserves both accounts.
+
+The qualified shape is one linear market, one campaign and one immediate
+maintenance check. Multi-market cross, physical hedge sides, and pooled
+funding or delayed maintenance have separate acceptance gates.
+[Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)

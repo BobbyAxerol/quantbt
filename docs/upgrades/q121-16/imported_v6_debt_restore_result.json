@@ -1,0 +1,44 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "cbc7b58f17f352530c5efe9ded346d53781d69fc2cfeaed53f6c0404a36e83de",
+  "cold": {
+    "distinct_process_runs": 18,
+    "durable_terminal_receipts": [
+      36
+    ],
+    "original_native_books": 4,
+    "physical_replays": 0,
+    "status": "PASS",
+    "terminal_restored_books": 6
+  },
+  "exact_artifacts": {
+    "native-wheel": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "sdist": "6583230d42283b27a539b1883ec828ee140cab77db5f0011c81d53e73189ba21",
+    "sdist-wheel": "dd5c474ad6703349a0e6ea44c7c1dd060355bd63893dd11adadcd8f1927c0ede",
+    "wheel": "dd5c474ad6703349a0e6ea44c7c1dd060355bd63893dd11adadcd8f1927c0ede"
+  },
+  "final_validation_parent_sha256": "9542f98400c3e55f9037ec11471e9b46cdee06759a178eb221614cc6122c5658",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 152,
+  "rust_ignored": 12,
+  "rust_reused_passed": 1035,
+  "scope": "audited native recorded V6 imported reporting-currency debt, exact principal and interest cash, actual FX, margin and paid receipt",
+  "software_gate_receipts": {
+    "build-core-imported-debt-01": "3ef81285a25a6c3ecb5b79bfa38488af237a84b679075dec299a0808291038d5",
+    "maintained-sdist-wheel-01": "c6c571c8b679724e3c15da53bff5ba1f68c890d6a7619e4bf59c04b1f4bd45d4",
+    "maintained-source-01": "da7d50c77c8f7dae64aec28b0cd7c7536a0ccbfc05bc693a40b23f31579cf2ff",
+    "maintained-wheel-01": "3bfd1e77890c7fd6bfa4c0b0e702dae0033cb7f29e60b174e413e89a770e4651",
+    "public-fresh-imported-debt-sdist-wheel-01": "4a4f63e83fdc15d4fe5459ab81ad52a9c063aeaa542bed1eb7bf381fda7663a8",
+    "public-fresh-imported-debt-source-01": "ce82ee3d26dcf6cb48577fc4858ad3dab62af55f48a85ac98d7bc43977d5b2a7",
+    "public-fresh-imported-debt-wheel-01": "763d34aa83a82176a6148490091cca121b8eaf16c85084347d49a4933172a555",
+    "public-imported-debt-cross-02": "8f94e216a6b9ba99c21fbaffbe466185b23b59cce7fb79b3aa204a0f7a7b1a35",
+    "public-imported-debt-isolated-02": "da898eec22a5618de5ac52fcc3c7c04ca7336e133016d4a2146297121f506ded",
+    "public-imported-debt-smoke-01": "977856b687c9bcc224c45fd700358f73917b1f4a59567cc28c25bea395e44cad",
+    "strict-recorded-integrity-sdist-wheel-01": "b5e31d96a33ca6dccc6d00d27a5176e91b55e370cae899b8241cbe4c31f3d699",
+    "strict-recorded-integrity-source-01": "150583ff81ac387a2ab4267659dd256b861017ae400af8541ea1c9335aa34cfd",
+    "strict-recorded-integrity-wheel-01": "d8d07dbd6d79650568538a4aec17b30c60378d685714f10007125e9d86d8de38"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_DEBT_RESTORE_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

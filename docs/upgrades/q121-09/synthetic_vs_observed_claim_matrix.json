@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12109.claim_matrix.v1",
+  "axes": {
+    "CONTRACT_CONFORMANCE": "LOCAL_SCOPED_PASS_ON_EXACT_PRIVATE_SOURCE_NATIVE_PAIR",
+    "OBSERVED_DATA_INTEGRATION": "PASS_BINANCE_SPOT_ETHUSDT_ONE_BOUNDED_PUBLIC_TAKER_SLICE",
+    "EMPIRICAL_MODEL_CALIBRATION": "NOT_CERTIFIED_NO_ELIGIBLE_EXECUTION_OR_QUEUE_COHORT"
+  },
+  "synthetic": {"proven": ["shared budgets", "replenishment", "modeled FIFO", "FOK/limit", "cancellation/amend/expiry ordering", "bar-close rights", "causal received views", "retention/accounting"], "not_proven": ["venue order priority", "live latency", "market impact"]},
+  "observed": {"proven": ["actual source/checksum", "snapshot/delta bridge", "exact tick/lot conversion", "ten-level band", "five bounded taker/financial scenarios"], "not_proven": ["passive causal cross-stream join", "account venue access", "historical fee/filter regime", "outside-band liquidity", "impact/queue parameter calibration", "all sizes/market regimes"]},
+  "additional_impact": "OFF; no spread/depth double-charge or invented fitted coefficient",
+  "promotion": "No automatic default, new parent/package route, installed/remote certification or release"
+}

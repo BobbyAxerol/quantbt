@@ -1,0 +1,367 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 3,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T01:53:10.948704+00:00",
+  "baseline": {
+    "ri": "c9730d6c9f57f008464f01587fc03b15b8ef9c15",
+    "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "source": "fb88cfea5216cbc606c965f8a8d2efdeb90499e7",
+    "tree": "fe47c3388cb6746b2e156e19cd4d8f9b5c4a3b52"
+  },
+  "steps": [
+    {
+      "step": 11,
+      "status": "SCOPED_PASS",
+      "evidence": "Quick opening microsteps, incomplete bars, trade/valuation admission, stale delivery, funding vintages, authorized past prefix. Outside tested sources stay profile-gated."
+    },
+    {
+      "step": 12,
+      "status": "SCOPED_PASS",
+      "evidence": "Exact one-shot/chunk/checkpoint for consecutive confirmation, sparse/UNKNOWN, corrected vintage, age and episode support, and distinct two-axis tape."
+    },
+    {
+      "step": 13,
+      "status": "DISABLED_ADAPTER",
+      "evidence": "Public registry returns explicit HMM disable. Full-sample/smoothed emissions and future-fit registration refused. Optional HMM scientific scope remains unestablished."
+    },
+    {
+      "step": 14,
+      "status": "SCOPED_PASS",
+      "evidence": "Same frozen observable support for forecast and persistence. Exact 4 origins, 3 paired; pending/late/missing cases and maturity mutation preserved."
+    },
+    {
+      "step": 15,
+      "status": "SCOPED_PASS",
+      "evidence": "Public Research review and capability registry on exact source and wheel, current source role/cutoff, warm rights and cache invalidation tests."
+    }
+  ],
+  "attempts": {
+    "q121_69": {
+      "ri": "c9730d6c9f57f008464f01587fc03b15b8ef9c15",
+      "q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+      "candidate": "657e8e475c5c0bb5d28647dd865c9c25f878fa5f",
+      "tree": "32ae52df572c9e5205a1680d20c1fc8fc3d1e151",
+      "source_pack": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/retained-control/candidate-parent-relative.pack",
+        "sha256": "d2d7bf2e51ea79b8b89d30164297d745fccb052fc72834da425dcb76680a235d",
+        "bytes": 1445284
+      },
+      "exact_parents": [
+        "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+        "c9730d6c9f57f008464f01587fc03b15b8ef9c15"
+      ],
+      "direct": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "2d42077b99f213541b3332ffe31db30750873cfc8fd190f48efca47bebc7f855",
+        "bytes": 2541576
+      },
+      "sdist": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "4d891ac90ce515ba0ffaca79565f2f8ab6c9b95a02b33c6d6310b30c86846f8d",
+        "bytes": 2140134
+      },
+      "matched_package_members": 816,
+      "tests_per_target": 85,
+      "test_ledger": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/retained-control/paired-test-roster.json",
+        "sha256": "a3d3369d6b8c1152c24b7d13f4c201b1eb4e93eed565671aad05ad0bcae21fdd",
+        "bytes": 13782
+      },
+      "command_resources": {
+        "stage-sync": {
+          "seconds": 6.01,
+          "peak_rss_kib": 36144,
+          "sha256": "5a3650030b6f177e9dc1eda4f653ce8842e914b94e49cfeaa60acd7e0062aaf0"
+        },
+        "test-inputs": {
+          "seconds": 0.07,
+          "peak_rss_kib": 16620,
+          "sha256": "252e1fd32948aeb7e2f0d8518ae57d54728d1783095cc8a262857bc6d760efbc"
+        },
+        "build-direct": {
+          "seconds": 4.37,
+          "peak_rss_kib": 34952,
+          "sha256": "c51f7ab81a9ab00b69c09c76c2d44f1ff7fb2dfbf77046d2dc65af58b770a12e"
+        },
+        "retain-source": {
+          "seconds": 0.63,
+          "peak_rss_kib": 16448,
+          "sha256": "a3bb53da6b4da4189b5368fbd7b6785fea45ad6fd3f5a36a7f57c2d8d2037cc8"
+        },
+        "exact-installed-content": {
+          "seconds": 0.2,
+          "peak_rss_kib": 15672,
+          "sha256": "2a2d44b62ebadc83aab94365ec69a3e20189d1a63aadc15245d1c8531878f470"
+        },
+        "tests-source": {
+          "seconds": 6.18,
+          "peak_rss_kib": 187280,
+          "sha256": "c8fbec32b3ff9ad4c07a45106d944f8389c75a62054c9362129987b0760d2199"
+        },
+        "stage-overlay": {
+          "seconds": 0.19,
+          "peak_rss_kib": 16600,
+          "sha256": "1b942dd25bbf36770c30d31a949875de97696bd7443ceb1a0cf7fc36d3d2efa8"
+        },
+        "install-wheel": {
+          "seconds": 0.37,
+          "peak_rss_kib": 33472,
+          "sha256": "013555f61fd03357f785dafcce7b635fe5fb8798a535e93d88211641dad21f6d"
+        },
+        "tests-wheel": {
+          "seconds": 6.29,
+          "peak_rss_kib": 187652,
+          "sha256": "9d24c16c7bf8702c18d06109b80b1e408160598e3a94a4490f12ffda47d18aca"
+        }
+      },
+      "custody": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/custody.json",
+        "sha256": "0ac07c8d2597a5cfac66087c5b802192838cd9529276c0d4580aefbf65084533",
+        "bytes": 257515
+      },
+      "cleanup": {
+        "protected_paths": 81,
+        "allocated_scratch_bytes": 42897408,
+        "observed_free_bytes": 42901504,
+        "remaining_scratch_bytes": 0,
+        "reviewed_process_entries": 174
+      },
+      "admission": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/admission.json",
+        "sha256": "ca7409d17b61ea9b812dc9c695ca7b1e4a2387d270241b6ff7b7c9f3ddee34b7",
+        "bytes": 6875
+      },
+      "admission_plan_patch": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/retained-control/plan-admission.patch",
+        "sha256": "6ec87a0063bda32ec44db772254703552a48c7694e3faddbc79b766af8693ddf",
+        "bytes": 2256
+      }
+    },
+    "q121_70": {
+      "ri": "c9730d6c9f57f008464f01587fc03b15b8ef9c15",
+      "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+      "candidate": "fb88cfea5216cbc606c965f8a8d2efdeb90499e7",
+      "tree": "fe47c3388cb6746b2e156e19cd4d8f9b5c4a3b52",
+      "source_pack": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/retained-control/candidate-parent-relative.pack",
+        "sha256": "537bea8ceb66a267a96cec564525a07d96f88ef7b007de80d3003b6fd1f41175",
+        "bytes": 1445416
+      },
+      "exact_parents": [
+        "55e0595d7a20745abbfa4a466412e1121d2553b0",
+        "c9730d6c9f57f008464f01587fc03b15b8ef9c15"
+      ],
+      "direct": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "98d728b72f569f43c727b00c96c943d91452d91603e605538d8fa9583996e98e",
+        "bytes": 2541728
+      },
+      "sdist": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "777d5899a645444017ef938ed8689e10a1d96cfe915a405e66bafb161dcd9959",
+        "bytes": 2140308
+      },
+      "matched_package_members": 816,
+      "tests_per_target": 85,
+      "test_ledger": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/retained-control/paired-test-roster.json",
+        "sha256": "93ae19ed687bbbc258e71ffbee13012ff06df20b26f519ccf694fd075fcd324b",
+        "bytes": 13974
+      },
+      "command_resources": {
+        "stage-sync": {
+          "seconds": 6.4,
+          "peak_rss_kib": 35896,
+          "sha256": "1265ba600b8165840166bf9effd6b779b89172564ae299270efef9b795938b46"
+        },
+        "test-inputs": {
+          "seconds": 0.08,
+          "peak_rss_kib": 16620,
+          "sha256": "03ecf2c91273ecb55bd81302196fb3849351dc2c1e94995ef42e5979276edca7"
+        },
+        "build-direct": {
+          "seconds": 4.29,
+          "peak_rss_kib": 34920,
+          "sha256": "7ce8587d37e624a1b2f37b0e322a0a6c45c2647e0180ab67c09b8adae5782af7"
+        },
+        "retain-source": {
+          "seconds": 0.58,
+          "peak_rss_kib": 16396,
+          "sha256": "28db5e3a477b9b85426ac5806ecb865cd8db8833ab1eca394f06b3dde973bc92"
+        },
+        "exact-installed-content": {
+          "seconds": 0.2,
+          "peak_rss_kib": 15640,
+          "sha256": "dcf7553d83fab3c6ba97d2975923a39d43cf825d55d6f54e97f7bb8f4c8e39c6"
+        },
+        "tests-source": {
+          "seconds": 6.37,
+          "peak_rss_kib": 187768,
+          "sha256": "6aa9f3e1136d673481c0d13b13fb17ac6bdd5d86b15263c39ba0f3778849eb1f"
+        },
+        "stage-overlay": {
+          "seconds": 0.18,
+          "peak_rss_kib": 16608,
+          "sha256": "b59a97958e41b7e8d4bab696b26a4b2082f151f763a8caa4904675d12b6e8882"
+        },
+        "owner-readback": {
+          "seconds": 0.62,
+          "peak_rss_kib": 77720,
+          "sha256": "dd37b18d904caeafdafe95b71986f4d6d740d043208b389c7514996ae568896a"
+        },
+        "install-wheel": {
+          "seconds": 0.24,
+          "peak_rss_kib": 33208,
+          "sha256": "f3ead1821dc10277326580ea90e1dcf379868b39a47e4678e4b8663adbe5f6c9"
+        },
+        "tests-wheel": {
+          "seconds": 6.39,
+          "peak_rss_kib": 187736,
+          "sha256": "d56d2e2a396467061fb066d64dc626ec159cbd64c362dd45d97590a4b01aef53"
+        }
+      },
+      "custody": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/custody.json",
+        "sha256": "6641c544102f979cf8c64b3447b7b41ae5b661b43b22de86c3c1b6793c0d62b3",
+        "bytes": 297897
+      },
+      "cleanup": {
+        "protected_paths": 283,
+        "allocated_scratch_bytes": 42901504,
+        "observed_free_bytes": 42905600,
+        "remaining_scratch_bytes": 0,
+        "reviewed_process_entries": 167
+      },
+      "admission": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/admission.json",
+        "sha256": "a6b7fe3f9a4e7ca22c24dae34ce8e40f6a9c41506410771dad83d1a9d9a3ff6f",
+        "bytes": 9398
+      },
+      "admission_plan_patch": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/retained-control/plan-admission.patch",
+        "sha256": "666faa6bdd94ecc4e0ef748ddb8006a8088551dbe984cb17af06126ad8d42855",
+        "bytes": 2884
+      }
+    }
+  },
+  "verification": {
+    "tests_each": 85,
+    "matched_targets": 4,
+    "same_test_ids": true,
+    "new_forecast_tests": 11,
+    "approved_profile": "retained observable development labels and fixed past issue; one or two qualified transparent axes",
+    "owner_receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-002/retained-control/owner-readback.json",
+      "sha256": "6f094d9be14be2dbffb032cffb72ff9e49085ff98e41cb0fcac8f99923c6af4f",
+      "bytes": 5815
+    },
+    "owner_archive_members": 184,
+    "financial_executions": 0,
+    "optimizer_executions": 0,
+    "holdout_looks": 0,
+    "scope": "RI source and direct offline core wheel. Owner native binaries authenticated cold. Phase 12 owns final native/Rust and sdist-rebuilt consumer verification."
+  },
+  "oracle": {
+    "registered": 4,
+    "paired": 3,
+    "brier": {
+      "forecast": 0.735,
+      "persistence": 1.3333333333333333
+    },
+    "log_loss_formula": {
+      "forecast": "-(log(.8)+log(.75)+log(.01))/3",
+      "persistence": "-2*log(.01)/3"
+    },
+    "log_floor": 0.01,
+    "log_clipped": {
+      "forecast": 1,
+      "persistence": 2
+    },
+    "held_back_prefix_paired": 1,
+    "held_back_prefix_status": "INSUFFICIENT_PAIRED_SUPPORT"
+  },
+  "coverage": {
+    "before": {
+      "SCOPED": 206,
+      "NOT_ESTABLISHED": 10
+    },
+    "after": {
+      "SCOPED": 207,
+      "NOT_ESTABLISHED": 9
+    },
+    "tag_08": "DISABLED_OPTIONAL_GUARD",
+    "tag_10": "SCOPED_OBSERVABLE_DEVELOPMENT"
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-03",
+        "provider/data owners"
+      ],
+      "scope": "Additional producer market, PIT universe and quote/option feeds under their own as-known clocks."
+    },
+    {
+      "owner": [
+        "RI-07",
+        "shared catalog",
+        "RI-12"
+      ],
+      "scope": "Legacy response availability status revision and aggregate pre-parse resource cap. Current forecast review protects its own historical semantic prefix."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "provider/target producers",
+        "RI-07"
+      ],
+      "scope": "Authorized real observable forecast population and any requested HMM/latent likelihood study. The optional HMM provider is disabled."
+    },
+    {
+      "owner": [
+        "Q121",
+        "RI-12"
+      ],
+      "scope": "Final release-source binding including both installed formats and affected native gates."
+    }
+  ],
+  "stops": [
+    {
+      "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/logs/admission-toolchain-probe.log",
+      "sha256": "781e0c4d3fb636d86d2430743058afa7eb906d5af70eeb6e10564fd4a18eae46",
+      "bytes": 154
+    },
+    {
+      "path": "upgrade/private/ri/RI-12/full-closure-p03/attempt-001/logs/stage-remaining-budget-probe.log",
+      "sha256": "d374af0bf8a755b58169f89c4cee3477ddb4453e48688270b5f8884d7b7e3021",
+      "bytes": 226
+    }
+  ],
+  "parallel": {
+    "q121_terminal": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "initial_q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+    "order": "Q121 producer first, RI diagnostic overlay second",
+    "shared_files": [
+      "upgrade/implement.md"
+    ],
+    "common_contract": "recorded-order price/reduce-only source capability is owned by Q121",
+    "q121_worktree_status": [
+      "M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ]
+  },
+  "approval": {
+    "phase3_local_exit": "ready",
+    "next_phase": 4,
+    "further_for_next_phase": false,
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

@@ -6,13 +6,70 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyType};
 use std::sync::Arc;
 
+mod bar_controller_output;
+mod bar_controller_request;
+mod cancel_creator_scope;
+mod capacity_closeout;
+mod carry_request;
+mod chronological_output;
+mod chronological_public_score;
+mod chronological_request;
+mod command_ingress;
+mod event_outcomes;
+mod execution_runner_work;
+mod execution_work_capture;
+mod feedback_financial;
 mod feedback_session;
+mod financial_audit;
+mod financial_audit_account;
+#[cfg(test)]
+mod financial_audit_account_test_fixture;
+mod financial_audit_carry;
+mod financial_audit_operations;
+mod financial_audit_request;
+mod financial_clock;
+mod financial_controller_work;
+mod financial_observations;
+mod financial_output;
+mod financial_replay;
+mod financial_request;
+mod financial_stream;
+mod financial_transport;
+mod financial_work;
+mod forced_closeout;
+mod intrabar_multi_tp;
+mod intrabar_outcomes;
+mod modeled_restatement;
+mod order_ambiguity;
+mod order_financial_revision;
+mod order_output;
+mod order_request;
+mod owned_execution;
+mod package_scenario_work;
+mod pending_claim_revision;
 mod prepared_evaluation;
+mod product_fill_revision;
+mod product_output;
+mod product_request;
 #[cfg(feature = "qms-numeric-candidate")]
 mod qms_numeric;
 mod reactive_hot_loop;
 mod reactive_numeric;
 mod reactive_score;
+#[cfg(test)]
+mod reactive_window_tests;
+mod requested_quantity;
+mod risk_output;
+mod risk_request;
+mod session_bar_input;
+mod session_checkpoint;
+mod session_chronology;
+mod session_physical_work;
+mod session_runtime;
+mod signal_wfo_work;
+#[cfg(test)]
+mod signal_wfo_work_tests;
+mod target_wfo_work;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,
@@ -67,6 +124,37 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     for capability in generated_product_contracts::NATIVE_EXTENSION_CAPABILITIES {
         values.set_item(*capability, true)?;
     }
+    values.set_item("native_wfo_signal_actual_work_v1", true)?;
+    values.set_item("financial_revised_audit_v1", true)?;
+    values.set_item("financial_product_fill_revision_v1", true)?;
+    values.set_item("financial_product_claim_revision_v2", true)?;
+    values.set_item("financial_product_model_restatement_v3", true)?;
+    values.set_item("financial_actual_clock_v2", true)?;
+    values.set_item("order_raw_correction_authority_v1", true)?;
+    values.set_item("financial_bar_controller_actual_work_v1", true)?;
+    values.set_item("native_event_chronological_step_v1", true)?;
+    values.set_item("native_event_owned_execution_v1", true)?;
+    values.set_item("native_event_forced_closeout_v1", true)?;
+    values.set_item("native_event_capacity_closeout_v2", true)?;
+    values.set_item("native_event_close_ingress_v1", true)?;
+    values.set_item("native_event_session_checkpoint_v1", true)?;
+    values.set_item("native_event_bar_input_v1", true)?;
+    values.set_item("financial_owner_checkpoint_v1", true)?;
+    values.set_item("native_event_cancel_creator_scope_v1", true)?;
+    values.set_item("native_event_chronological_order_views_v1", true)?;
+    values.set_item("native_event_chronological_order_journal_v1", true)?;
+    values.set_item("native_event_executed_outcomes_v1", true)?;
+    values.set_item("native_event_order_ambiguity_history_v1", true)?;
+    values.set_item("native_event_typed_order_ambiguity_v1", true)?;
+    values.set_item("native_event_order_ambiguity_window_v1", true)?;
+    values.set_item("native_event_chronological_batch_v1", true)?;
+    values.set_item("native_event_chronological_request_v2", true)?;
+    values.set_item("native_event_public_scalar_score_v1", true)?;
+    values.set_item("native_event_callback_window_v1", true)?;
+    values.set_item("native_intrabar_multi_tp_v1", true)?;
+    values.set_item("native_intrabar_executed_outcomes_v1", true)?;
+    values.set_item("native_intrabar_action_membership_v1", true)?;
+    values.set_item("native_intrabar_ordered_risk_v1", true)?;
     Ok(values)
 }
 
@@ -2051,6 +2139,7 @@ struct SparseTapeOutput {
 }
 
 #[pyclass(frozen, skip_from_py_object)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 struct FullStepResultCore {
     #[pyo3(get)]
     equity: f64,
@@ -2266,6 +2355,24 @@ struct NativeIntrabarRequestCore {
 
 #[pymethods]
 impl NativeIntrabarRequestCore {
+    fn requested_quantity_rule_v2(&self) -> Option<&'static str> {
+        self.inner.requested_quantity_rule_v2()
+    }
+    #[staticmethod]
+    fn multi_tp_schema_version() -> u8 {
+        1
+    }
+
+    #[staticmethod]
+    fn entry_margin_policy_schema_version() -> u8 {
+        1
+    }
+
+    #[staticmethod]
+    fn risk_order_policy_schema_version() -> u8 {
+        1
+    }
+
     #[classmethod]
     #[pyo3(signature = (
         prepared,
@@ -2307,7 +2414,11 @@ impl NativeIntrabarRequestCore {
         max_long_entries_per_session=-1,
         max_short_entries_per_session=-1,
         cancel_pending_on_session_change=true,
-        suppress_entry_on_force_flat_bar=true
+        suppress_entry_on_force_flat_bar=true,
+        entry_margin_policy=1,
+        *,
+        multi_tp_targets=None,
+        risk_order_policy=1
     ))]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared(
@@ -2353,8 +2464,22 @@ impl NativeIntrabarRequestCore {
         max_short_entries_per_session: i64,
         cancel_pending_on_session_change: bool,
         suppress_entry_on_force_flat_bar: bool,
+        entry_margin_policy: u8,
+        multi_tp_targets: Option<PyReadonlyArray3<'_, i64>>,
+        risk_order_policy: u8,
     ) -> PyResult<Self> {
+        let entry_margin_policy =
+            execution::intrabar::IntrabarEntryMarginPolicyV1::try_from(entry_margin_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let risk_order_policy =
+            execution::intrabar::IntrabarRiskOrderPolicyV1::try_from(risk_order_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?;
         let market = prepared.borrow(py).inner.clone();
+        let multi_tp_plan = multi_tp_targets
+            .map(|targets| {
+                intrabar_multi_tp::decode_targets(targets, market.n_bars, entry_margin_policy)
+            })
+            .transpose()?;
         let intent = execution::intrabar::IntrabarIntentV1::new(
             entry_side.as_slice()?.to_vec(),
             entry_size.as_slice()?.to_vec(),
@@ -2426,6 +2551,24 @@ impl NativeIntrabarRequestCore {
             audit_detail_limit,
         )
         .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let inner = if entry_margin_policy
+            == execution::intrabar::IntrabarEntryMarginPolicyV1::LegacyPreFeeV1
+        {
+            inner
+        } else {
+            inner
+                .with_entry_margin_policy(entry_margin_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        };
+        let inner = match multi_tp_plan {
+            Some(plan) => inner
+                .with_multi_tp(plan)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?,
+            None => inner,
+        };
+        let inner = inner
+            .with_risk_order_policy(risk_order_policy)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(Self {
             inner: Arc::new(inner),
         })
@@ -2456,11 +2599,38 @@ impl NativeIntrabarRequestCore {
         self.inner.session_enabled()
     }
 
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[getter]
+    fn entry_margin_policy_id(&self) -> &'static str {
+        self.inner.entry_margin_policy().name()
+    }
+
+    #[getter]
+    fn risk_order_policy_id(&self) -> &'static str {
+        self.inner.risk_order_policy().name()
+    }
+
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let bars = request.bar_count();
-        let result = py.detach(move || request.execute());
-        intrabar_result_payload(py, result, bars)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::Intrabar,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute_checked(),
+            },
+            |result| intrabar_result_payload(py, result, request.bar_count()),
+        )
     }
 }
 
@@ -2491,6 +2661,12 @@ fn intrabar_result_payload(
     payload.set_item("canceled_count", metric_fields.canceled_count)?;
     payload.set_item("liquidated", result.liquidated)?;
     payload.set_item("liquidation_bar", result.liquidation_bar)?;
+    if result.entry_margin_policy_id != "legacy_pre_fee_v1" {
+        payload.set_item("entry_margin_policy", result.entry_margin_policy_id)?;
+    }
+    if result.risk_order_policy_id != "legacy_protection_first_v1" {
+        payload.set_item("risk_order_policy", result.risk_order_policy_id)?;
+    }
     payload.set_item("execution_model_id", result.execution_model_id)?;
     payload.set_item("request_fingerprint", &request_fingerprint)?;
     payload.set_item("terminal_fingerprint", &terminal_fingerprint)?;
@@ -2519,6 +2695,15 @@ fn intrabar_result_payload(
     payload.set_item("audit_detail_retained_rows", result.audit.retained_rows)?;
     payload.set_item("audit_detail_dropped_rows", result.audit.dropped_rows)?;
     payload.set_item("audit_detail_truncated", result.audit.dropped_rows > 0)?;
+    intrabar_multi_tp::append_payload(
+        py,
+        &payload,
+        result.multi_tp_policy_id,
+        result.multi_tp_terminal.as_ref(),
+        result.multi_tp_liquidation.as_ref(),
+        &result.audit.fills,
+    )?;
+    intrabar_outcomes::append_payload(py, &payload, &result)?;
 
     if let Some(paths) = result.paths {
         payload.set_item("equity", PyArray1::from_vec(py, paths.equity))?;
@@ -5201,6 +5386,24 @@ impl NativeExecutionRequestCore {
         self.inner.audit_detail_row_limit()
     }
 
+    fn with_order_ambiguity_capture_v1(&self, limit: &Bound<'_, PyAny>) -> PyResult<Self> {
+        let limit = order_ambiguity::capture_limit(limit)?;
+        let inner = self
+            .inner
+            .as_ref()
+            .clone()
+            .with_order_ambiguity_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        Ok(Self {
+            inner: Arc::new(inner),
+        })
+    }
+
+    #[getter]
+    fn order_ambiguity_capture_limit(&self) -> Option<usize> {
+        self.inner.order_ambiguity_capture_limit()
+    }
+
     #[getter]
     fn command_count(&self) -> usize {
         self.inner.command_count()
@@ -5225,23 +5428,55 @@ impl NativeExecutionRequestCore {
     /// Rust-only pass produces a score, compact, or audit object according to
     /// the request profile; no Python dictionary, DataFrame, or replay is
     /// required for the execution itself.
-    fn execute_typed(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        native_request_typed_output(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::GenericExecution,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| native_request_typed_output(py, result),
+        )
     }
 
     /// API-0.5 compatibility adapter. The authoritative Rust result is first
     /// produced once, then moved into the historical dictionary shape for
     /// callers that have not migrated to `execute_typed()`.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        native_request_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::GenericExecution,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| native_request_output_payload(py, result),
+        )
     }
 
     /// Open a reusable Rust-owned runner for repeated independent scenarios.
@@ -5459,110 +5694,21 @@ impl NativePackageScenarioBatchCore {
         self.inner.scenario_count()
     }
 
+    #[getter]
+    fn request_fingerprints(&self) -> Vec<String> {
+        self.inner.request_fingerprints()
+    }
+
     /// Execute independent score-only scenarios under one PyO3 entry. The
     /// returned columns are flat numeric arrays; detailed package provenance
     /// remains an explicit selected-scenario audit rerun.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
-        let batch = self.inner.clone();
-        let output = py
-            .detach(move || batch.score())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        let payload = PyDict::new(py);
-        let rows = output.rows;
-        payload.set_item(
-            "scenario_id",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.scenario_id).collect()),
-        )?;
-        payload.set_item(
-            "final_equity",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.final_equity).collect()),
-        )?;
-        payload.set_item(
-            "total_fee",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_fee).collect()),
-        )?;
-        payload.set_item(
-            "total_funding",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_funding).collect()),
-        )?;
-        payload.set_item(
-            "total_turnover",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_turnover).collect()),
-        )?;
-        payload.set_item(
-            "fill_count",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.fill_count).collect()),
-        )?;
-        payload.set_item(
-            "rejected_count",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.rejected_count).collect()),
-        )?;
-        payload.set_item(
-            "liquidated",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.liquidated).collect()),
-        )?;
-        payload.set_item(
-            "package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter().map(|row| row.package_count as u64).collect(),
-            ),
-        )?;
-        payload.set_item(
-            "accepted_package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.accepted_package_count as u64)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "residual_package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.residual_package_count as u64)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "residual_gross_notional_total",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.residual_gross_notional_total)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "outstanding_residual_gross_notional_total",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.outstanding_residual_gross_notional_total)
-                    .collect(),
-            ),
-        )?;
-        let mut terminal_fingerprint = Vec::with_capacity(rows.len() * 32);
-        let mut request_fingerprint = Vec::with_capacity(rows.len() * 32);
-        for row in &rows {
-            terminal_fingerprint.extend_from_slice(&row.terminal_fingerprint);
-            request_fingerprint.extend_from_slice(&row.request_fingerprint);
-        }
-        payload.set_item(
-            "terminal_fingerprint_bytes",
-            PyArray1::from_vec(py, terminal_fingerprint),
-        )?;
-        payload.set_item(
-            "request_fingerprint_bytes",
-            PyArray1::from_vec(py, request_fingerprint),
-        )?;
-        payload.set_item("fingerprint_width", 32_usize)?;
-        payload.set_item("worker_count", output.worker_count)?;
-        payload.set_item("native_entry_calls", output.native_entry_calls)?;
-        payload.set_item("market_copy_bytes", output.market_copy_bytes)?;
-        Ok(payload.unbind())
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
+        package_scenario_work::execute(py, &self.inner, work_capture.as_deref())
     }
 }
 
@@ -5779,22 +5925,54 @@ impl NativeTargetExecutionRequestCore {
 
     /// One detached Rust pass with no generic command tape, per-bar Python
     /// callback, or Python-side accounting replay.
-    fn execute_typed(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        direct_target_typed_output(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+                )
+            },
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| direct_target_typed_output(py, result),
+        )
     }
 
     /// Explicit cold-path dictionary adaptation after the authoritative direct
     /// target pass. The adapter never reconstructs fills or reruns execution.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        direct_target_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+                )
+            },
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| direct_target_output_payload(py, result),
+        )
     }
 }
 
@@ -5981,12 +6159,28 @@ impl NativeSharedPortfolioTargetRequestCore {
 
     /// One detached Rust pass over a shared account.  The dictionary is a
     /// cold-path SoA adapter; it never replays target execution in Python.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        shared_portfolio_target_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::SharedPortfolioTarget,
+                )
+            },
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| shared_portfolio_target_output_payload(py, result),
+        )
     }
 }
 
@@ -6037,18 +6231,51 @@ impl NativeExecutionRunnerCore {
 
 #[pymethods]
 impl NativeExecutionRunnerCore {
+    fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        if self.closed {
+            return Err(pyo3::exceptions::PyRuntimeError::new_err(
+                "native execution runner is closed",
+            ));
+        }
+        let runner = self.runner.as_ref().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
+        })?;
+        runner
+            .order_ambiguity_snapshot()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?
+            .map(|snapshot| order_ambiguity::emit(py, &snapshot))
+            .transpose()
+    }
+
     /// Execute once and return profile-specific typed SoA output. The Python
     /// boundary is one detached call; no callback or result replay occurs.
-    fn execute_typed(&mut self, py: Python<'_>) -> PyResult<Py<PyAny>> {
-        let result = self.execute_result(py)?;
-        native_request_typed_output(py, result)
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &mut self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
+        execution_runner_work::execute(self, py, work_capture.as_deref(), |result| {
+            native_request_typed_output(py, result)
+        })
     }
 
     /// Explicit legacy cold-path adaptation for clients still expecting the
     /// historical dictionary surface.
-    fn execute(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
-        let result = self.execute_result(py)?;
-        native_request_output_payload(py, result)
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &mut self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
+        execution_runner_work::execute(self, py, work_capture.as_deref(), |result| {
+            native_request_output_payload(py, result)
+        })
+    }
+
+    #[getter]
+    fn fingerprint(&self) -> String {
+        self.request.fingerprint_hex()
     }
 
     /// Reset scope is explicit. `account_only` is intentionally unsupported:
@@ -6189,6 +6416,22 @@ impl NativeExecutionRunnerCore {
                 runner.active_external_alias_count(),
             )?;
             payload.set_item(
+                "parent_outcome_record_count",
+                runner.parent_outcome_record_count(),
+            )?;
+            payload.set_item(
+                "parent_outcome_alias_count",
+                runner.parent_outcome_alias_count(),
+            )?;
+            payload.set_item(
+                "parent_outcome_record_capacity",
+                runner.parent_outcome_record_capacity(),
+            )?;
+            payload.set_item(
+                "parent_outcome_alias_capacity",
+                runner.parent_outcome_alias_capacity(),
+            )?;
+            payload.set_item(
                 "order_arena_retired_slots",
                 runner.order_arena_retired_slots(),
             )?;
@@ -6224,6 +6467,13 @@ struct NativeWfoPreparedSignalBatchCore {
 
 #[pymethods]
 impl NativeWfoPreparedSignalBatchCore {
+    #[getter]
+    fn work_candidate_ids(&self) -> Vec<u64> {
+        (0..self.inner.rows())
+            .map(|index| self.inner.candidate_id(index))
+            .collect()
+    }
+
     #[getter]
     fn rows(&self) -> usize {
         self.inner.rows()
@@ -6323,6 +6573,22 @@ impl NativeWfoMetricMatrixCore {
 
 #[pymethods]
 impl NativeWfoMetricMatrixCore {
+    fn actual_work_v1(&self) -> Option<target_wfo_work::NativeTargetWfoWorkSnapshotCore> {
+        self.inner.target_actual_work.as_ref().map(|snapshot| {
+            target_wfo_work::NativeTargetWfoWorkSnapshotCore {
+                inner: Arc::clone(snapshot),
+            }
+        })
+    }
+
+    fn actual_signal_work_v1(&self) -> Option<signal_wfo_work::NativeSignalWfoWorkSnapshotCore> {
+        self.inner.signal_actual_work.as_ref().map(|snapshot| {
+            signal_wfo_work::NativeSignalWfoWorkSnapshotCore {
+                inner: Arc::clone(snapshot),
+            }
+        })
+    }
+
     #[getter]
     fn candidate_id(&self, py: Python<'_>) -> Py<PyArray1<u64>> {
         self.candidate_ids(py)
@@ -6641,10 +6907,14 @@ impl NativeWfoRuntimeCore {
         &self,
         py: Python<'_>,
         batch: Arc<batch::PreparedWfoSignalBatchV2>,
+        work_capture: Option<&signal_wfo_work::NativeSignalWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
-            .detach(move || runtime.score(batch))
+            .detach(move || match work_capture {
+                Some(capture) => runtime.score_observed(batch, &capture.inner),
+                None => runtime.score(batch),
+            })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
     }
@@ -6655,11 +6925,18 @@ impl NativeWfoRuntimeCore {
         batch: Arc<batch::PreparedWfoSignalBatchV2>,
         candidate_ids: Vec<u64>,
         expected_intent_fingerprint: [u8; 32],
+        work_capture: Option<&signal_wfo_work::NativeSignalWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
-            .detach(move || {
-                runtime.audit_selected(batch, &candidate_ids, expected_intent_fingerprint)
+            .detach(move || match work_capture {
+                Some(capture) => runtime.audit_selected_observed(
+                    batch,
+                    &candidate_ids,
+                    expected_intent_fingerprint,
+                    &capture.inner,
+                ),
+                None => runtime.audit_selected(batch, &candidate_ids, expected_intent_fingerprint),
             })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
@@ -6768,16 +7045,17 @@ impl NativeWfoRuntimeCore {
         })
     }
 
-    #[pyo3(signature = (candidate_ids, signals, parameters=None))]
+    #[pyo3(signature = (candidate_ids, signals, parameters=None, *, work_capture=None))]
     fn score_shared(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         signals: PyReadonlyArray2<'_, f64>,
         parameters: Option<PyReadonlyArray2<'_, f64>>,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, signals, parameters)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     #[pyo3(signature = (candidate_ids, signals, parameters=None))]
@@ -6792,16 +7070,17 @@ impl NativeWfoRuntimeCore {
         })
     }
 
-    #[pyo3(signature = (candidate_ids, signals, parameters=None))]
+    #[pyo3(signature = (candidate_ids, signals, parameters=None, *, work_capture=None))]
     fn score_per_fold(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         signals: PyReadonlyArray3<'_, f64>,
         parameters: Option<PyReadonlyArray2<'_, f64>>,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, signals, parameters)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     #[pyo3(signature = (candidate_ids, signals, parameters=None))]
@@ -6816,15 +7095,17 @@ impl NativeWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (batch, *, work_capture=None))]
     fn score_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedSignalBatchCore>,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
-        self.execute_score(py, batch.inner.clone())
+        self.execute_score(py, batch.inner.clone(), work_capture.as_deref())
     }
 
-    #[pyo3(signature = (candidate_ids, signals, selected_candidate_ids, expected_intent_fingerprint, parameters=None))]
+    #[pyo3(signature = (candidate_ids, signals, selected_candidate_ids, expected_intent_fingerprint, parameters=None, *, work_capture=None))]
     #[allow(clippy::too_many_arguments)]
     fn audit_shared(
         &self,
@@ -6834,6 +7115,7 @@ impl NativeWfoRuntimeCore {
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
         parameters: Option<PyReadonlyArray2<'_, f64>>,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, signals, parameters)?;
         self.execute_audit(
@@ -6841,10 +7123,11 @@ impl NativeWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
-    #[pyo3(signature = (candidate_ids, signals, selected_candidate_ids, expected_intent_fingerprint, parameters=None))]
+    #[pyo3(signature = (candidate_ids, signals, selected_candidate_ids, expected_intent_fingerprint, parameters=None, *, work_capture=None))]
     #[allow(clippy::too_many_arguments)]
     fn audit_per_fold(
         &self,
@@ -6854,6 +7137,7 @@ impl NativeWfoRuntimeCore {
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
         parameters: Option<PyReadonlyArray2<'_, f64>>,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, signals, parameters)?;
         self.execute_audit(
@@ -6861,23 +7145,38 @@ impl NativeWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
-    #[pyo3(signature = (batch, selected_candidate_ids, expected_intent_fingerprint))]
+    #[pyo3(signature = (batch, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedSignalBatchCore>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, signal_wfo_work::NativeSignalWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         self.execute_audit(
             py,
             batch.inner.clone(),
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
+    }
+
+    #[getter]
+    fn work_runtime_id(&self) -> PyResult<u64> {
+        self.inner
+            .work_runtime_id()
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[getter]
+    fn generation(&self) -> u64 {
+        self.inner.generation()
     }
 
     fn cancel(&self) {
@@ -6972,6 +7271,11 @@ struct NativeWfoPreparedTargetBatchCore {
 
 #[pymethods]
 impl NativeWfoPreparedTargetBatchCore {
+    #[getter]
+    fn work_candidate_ids(&self) -> Vec<u64> {
+        self.inner.candidate_ids().to_vec()
+    }
+
     #[getter]
     fn rows(&self) -> usize {
         self.inner.rows()
@@ -7116,10 +7420,14 @@ impl NativeTargetWfoRuntimeCore {
         &self,
         py: Python<'_>,
         batch: Arc<batch::target_wfo::PreparedWfoTargetBatchV1>,
+        work_capture: Option<&target_wfo_work::NativeTargetWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
-            .detach(move || runtime.score(batch))
+            .detach(move || match work_capture {
+                Some(capture) => runtime.score_observed(batch, &capture.inner),
+                None => runtime.score(batch),
+            })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
     }
@@ -7130,11 +7438,17 @@ impl NativeTargetWfoRuntimeCore {
         batch: Arc<batch::target_wfo::PreparedWfoTargetBatchV1>,
         candidate_ids: Vec<u64>,
         expected_intent_fingerprint: [u8; 32],
+        work_capture: Option<&target_wfo_work::NativeTargetWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
             .detach(move || {
-                runtime.audit_selected(batch, &candidate_ids, expected_intent_fingerprint)
+                runtime.audit_selected_observed(
+                    batch,
+                    &candidate_ids,
+                    expected_intent_fingerprint,
+                    work_capture.map(|capture| &capture.inner),
+                )
             })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
@@ -7270,14 +7584,16 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (candidate_ids, targets, *, work_capture=None))]
     fn score_shared(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         targets: PyReadonlyArray3<'_, f64>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, targets)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     fn prepare_shared(
@@ -7290,14 +7606,16 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (candidate_ids, targets, *, work_capture=None))]
     fn score_per_fold(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         targets: PyReadonlyArray4<'_, f64>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, targets)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     fn prepare_per_fold(
@@ -7310,14 +7628,17 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (batch, *, work_capture=None))]
     fn score_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedTargetBatchCore>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
-        self.execute_score(py, batch.inner.clone())
+        self.execute_score(py, batch.inner.clone(), work_capture.as_deref())
     }
 
+    #[pyo3(signature = (candidate_ids, targets, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_shared(
         &self,
         py: Python<'_>,
@@ -7325,6 +7646,7 @@ impl NativeTargetWfoRuntimeCore {
         targets: PyReadonlyArray3<'_, f64>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, targets)?;
         self.execute_audit(
@@ -7332,9 +7654,11 @@ impl NativeTargetWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
+    #[pyo3(signature = (candidate_ids, targets, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_per_fold(
         &self,
         py: Python<'_>,
@@ -7342,6 +7666,7 @@ impl NativeTargetWfoRuntimeCore {
         targets: PyReadonlyArray4<'_, f64>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, targets)?;
         self.execute_audit(
@@ -7349,22 +7674,38 @@ impl NativeTargetWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
+    #[pyo3(signature = (batch, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedTargetBatchCore>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         self.execute_audit(
             py,
             batch.inner.clone(),
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
+    }
+
+    #[getter]
+    fn work_runtime_id(&self) -> PyResult<u64> {
+        self.inner
+            .work_runtime_id()
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[getter]
+    fn generation(&self) -> u64 {
+        self.inner.generation()
     }
 
     fn reset(&self) -> PyResult<()> {
@@ -7573,6 +7914,7 @@ impl NativeStrategyProgramCore {
 #[pyclass]
 struct FullReactiveSessionCore {
     inner: FullSession,
+    bar_input: Option<full::session::input_stream::BarInputStreamV1>,
     total_fee: f64,
     total_turnover: f64,
     total_funding: f64,
@@ -7583,6 +7925,16 @@ struct FullReactiveSessionCore {
     order_delta_cursor: u64,
     position_delta_cursor: u64,
     last_positions: Vec<f64>,
+    chronology_buffers: full::StepBuffers,
+    chronology_work_buffers: full::StepBuffers,
+    chronology_last_records: Vec<quantbt_engine::session::chronology::ChronologyRecordV1>,
+    chronology_last_base: Option<FullStepResultCore>,
+    chronology_semantic_cursor: u64,
+    chronology_last_step: Option<session_chronology::SnapshotIdentity>,
+    chronology_last_order_views: Option<session_chronology::OrderViewsSnapshot>,
+    chronology_order_views_enabled: bool,
+    chronology_last_order_journal: Option<session_chronology::OrderJournalSnapshot>,
+    chronology_last_batch: Option<session_chronology::NativeChronologyBatch>,
 }
 
 impl FullReactiveSessionCore {
@@ -7590,6 +7942,7 @@ impl FullReactiveSessionCore {
         let last_positions = vec![0.0; inner.market.n_symbols];
         Self {
             inner,
+            bar_input: None,
             total_fee: 0.0,
             total_turnover: 0.0,
             total_funding: 0.0,
@@ -7600,7 +7953,56 @@ impl FullReactiveSessionCore {
             order_delta_cursor: 0,
             position_delta_cursor: 0,
             last_positions,
+            chronology_buffers: full::StepBuffers::default(),
+            chronology_work_buffers: full::StepBuffers::default(),
+            chronology_last_records: Vec::new(),
+            chronology_last_base: None,
+            chronology_semantic_cursor: 0,
+            chronology_last_step: None,
+            chronology_last_order_views: None,
+            chronology_order_views_enabled: false,
+            chronology_last_order_journal: None,
+            chronology_last_batch: None,
         }
+    }
+
+    fn project_completed_step(
+        &mut self,
+        result: full::FullStepResult,
+        mask: u8,
+    ) -> FullStepResultCore {
+        let changed_positions = self
+            .inner
+            .positions
+            .iter()
+            .zip(self.last_positions.iter())
+            .filter(|(current, previous)| (*current - *previous).abs() > 1e-15)
+            .count() as u64;
+        self.last_positions.clone_from(&self.inner.positions);
+        self.total_fee += result.fee;
+        self.total_turnover += result.turnover;
+        self.total_funding += result.funding;
+        self.total_rejected += result.rejected_count;
+        self.total_canceled += result.canceled_count;
+        let projected = FullStepResultCore::from_result(
+            result,
+            mask,
+            self.total_fee,
+            self.total_turnover,
+            self.total_funding,
+            self.total_rejected,
+            self.total_canceled,
+            self.fill_cursor,
+            self.event_cursor,
+            self.order_delta_cursor,
+            self.position_delta_cursor,
+            changed_positions,
+        );
+        self.fill_cursor = projected.fill_end;
+        self.event_cursor = projected.event_end;
+        self.order_delta_cursor = projected.order_delta_end;
+        self.position_delta_cursor = projected.position_delta_end;
+        projected
     }
 }
 
@@ -7679,14 +8081,382 @@ impl FullReactiveSessionCore {
     }
 
     fn set_event_contract(&mut self, contract_code: i64) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
         self.inner
             .set_event_contract(contract_code)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[classmethod]
+    #[allow(clippy::too_many_arguments)]
+    fn from_prepared_window_v1(
+        _cls: &Bound<'_, PyType>,
+        py: Python<'_>,
+        prepared: Py<FullPreparedMarketCore>,
+        start: &Bound<'_, PyAny>,
+        end: &Bound<'_, PyAny>,
+        contract_sizes: PyReadonlyArray1<'_, f64>,
+        leverages: PyReadonlyArray1<'_, f64>,
+        fee_rates: PyReadonlyArray1<'_, f64>,
+        initial_capital: f64,
+        maintenance_ratio: f64,
+        slippage_rate: f64,
+        use_funding: bool,
+    ) -> PyResult<Self> {
+        let start = order_ambiguity::window_bar(start)?;
+        let end = order_ambiguity::window_bar(end)?;
+        let inner = FullSession::new_window(
+            prepared.borrow(py).inner.clone(),
+            start,
+            end,
+            contract_sizes.as_slice()?.to_vec(),
+            leverages.as_slice()?.to_vec(),
+            fee_rates.as_slice()?.to_vec(),
+            initial_capital,
+            maintenance_ratio,
+            slippage_rate,
+            use_funding,
+        )
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        Ok(Self::wrap(inner))
+    }
+
+    fn begin_bar_inputs_v1(
+        &mut self,
+        maximum_bars: &Bound<'_, PyAny>,
+        maximum_market_cells: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        session_bar_input::begin(
+            self,
+            order_ambiguity::window_bar(maximum_bars)?,
+            order_ambiguity::window_bar(maximum_market_cells)?,
+        )
+    }
+    fn bar_input_status_v1<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        session_bar_input::status(self, py)
+    }
+    fn bar_input_columns_v1<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        session_bar_input::columns(self, py)
+    }
+    #[pyo3(signature=(prepared,opening_ns,path,minimum_notionals,bundle_fingerprint,end,capacity,expected_generation))]
+    #[allow(clippy::too_many_arguments)]
+    fn append_bar_inputs_v1(
+        &mut self,
+        py: Python<'_>,
+        prepared: Py<FullPreparedMarketCore>,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+        end: &Bound<'_, PyAny>,
+        capacity: Option<PyReadonlyArray1<'_, f64>>,
+        expected_generation: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        let end = order_ambiguity::window_bar(end)?;
+        let expected_generation = u64::try_from(order_ambiguity::window_bar(expected_generation)?)
+            .map_err(|_| {
+                pyo3::exceptions::PyValueError::new_err("bar input generation exceeds u64")
+            })?;
+        session_bar_input::append(
+            self,
+            py,
+            prepared,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+            end,
+            capacity,
+            expected_generation,
+        )
+    }
+    fn finalize_bar_inputs_v1(&mut self) -> PyResult<()> {
+        session_bar_input::finalize(self)
+    }
+    fn bar_input_checkpoint_v1<'py>(
+        &self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_bar_input::export(self, py, caller_schema, caller_state)
+    }
+    fn restore_bar_input_checkpoint_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        expected_sha256: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_bar_input::restore(self, py, checkpoint, expected_sha256, caller_schema)
+    }
+
+    /// Seek only a pristine/reset account, preserving absolute market coordinates.
+    fn begin_fresh_at(&mut self, bar: usize) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .begin_fresh_at(bar)
             .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     #[getter]
     fn event_contract_code(&self) -> i64 {
         self.inner.event_contract_code
+    }
+
+    fn set_chronological_ohlc(
+        &mut self,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+    ) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        session_chronology::configure(
+            self,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+        )
+    }
+
+    fn set_close_ingress_ohlc_v1(
+        &mut self,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+    ) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        session_chronology::configure_close(
+            self,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+        )
+    }
+
+    fn set_forced_closeout_v1(&mut self, additional_fee_rate: f64) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .set_forced_closeout_v1(additional_fee_rate)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn forced_closeout_witness_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        forced_closeout::witness(self, py)
+    }
+
+    fn set_capacity_closeout_v2(&mut self, additional_fee_rate: f64) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .set_capacity_closeout_v2(additional_fee_rate)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn capacity_closeout_witness_v2(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        capacity_closeout::witness(self, py)
+    }
+
+    fn command_ingress_witness_v1(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        command_ingress::snapshot(self, py)
+    }
+
+    fn durable_checkpoint_v1<'py>(
+        &self,
+        py: Python<'py>,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_checkpoint::export(self, py, caller_schema, caller_state)
+    }
+
+    fn restore_durable_checkpoint_v1<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: &[u8],
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+        session_checkpoint::restore(self, py, checkpoint, caller_schema)
+    }
+
+    #[pyo3(signature=(steps,minima,capacity,retain,limit,fingerprint))]
+    #[allow(clippy::too_many_arguments)]
+    fn set_owned_execution_v1(
+        &mut self,
+        steps: PyReadonlyArray1<'_, f64>,
+        minima: PyReadonlyArray1<'_, f64>,
+        capacity: Option<PyReadonlyArray1<'_, f64>>,
+        retain: bool,
+        limit: usize,
+        fingerprint: &str,
+    ) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        owned_execution::configure(self, steps, minima, capacity, retain, limit, fingerprint)
+    }
+
+    fn register_owned_commands_v1(
+        &mut self,
+        owners: usize,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        fingerprint: &str,
+    ) -> PyResult<()> {
+        owned_execution::register(self, owners, codes, values, fingerprint)
+    }
+
+    #[pyo3(signature=(details=false))]
+    fn owned_execution_snapshot_v1(&self, py: Python<'_>, details: bool) -> PyResult<Py<PyDict>> {
+        owned_execution::snapshot(self, py, details)
+    }
+
+    fn owned_execution_binding_v1<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        owned_execution::binding(self, py)
+    }
+
+    #[pyo3(signature=(bar,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn step_chronological_v1(
+        &mut self,
+        py: Python<'_>,
+        bar: usize,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        expiry: PyReadonlyArray1<'_, i64>,
+        cancel_scope_command_indices: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_offsets: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_creator_indices: Option<PyReadonlyArray1<'_, i64>>,
+    ) -> PyResult<Py<PyDict>> {
+        let scopes = cancel_creator_scope::decode(
+            cancel_scope_command_indices,
+            cancel_scope_offsets,
+            cancel_scope_creator_indices,
+        )?;
+        if let Some(scopes) = &scopes {
+            session_chronology::step_with_cancel_scopes(
+                self,
+                py,
+                bar,
+                codes,
+                values,
+                expiry,
+                Some(scopes),
+            )
+        } else {
+            session_chronology::step(self, py, bar, codes, values, expiry)
+        }
+    }
+
+    fn chronological_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        session_chronology::snapshot(self, py)
+    }
+
+    fn set_chronological_order_views(&mut self, capture_commands: bool) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        session_chronology::configure_order_views(self, capture_commands)
+    }
+
+    fn set_chronological_order_journal(&mut self, retain: bool) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        session_chronology::configure_order_journal(self, retain)
+    }
+
+    fn chronological_order_journal_v1(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        session_chronology::order_journal(self, py)
+    }
+
+    fn set_executed_outcome_capture_v1(&mut self, limit: usize) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .set_executed_outcome_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn executed_outcome_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        event_outcomes::snapshot(self, py)
+    }
+
+    fn set_order_ambiguity_capture_v1(&mut self, limit: usize) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .set_order_ambiguity_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn set_order_ambiguity_capture_window_v1(
+        &mut self,
+        limit: &Bound<'_, PyAny>,
+        start: &Bound<'_, PyAny>,
+        end: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        self.inner
+            .set_order_ambiguity_capture_window(
+                order_ambiguity::capture_limit(limit)?,
+                order_ambiguity::window_bar(start)?,
+                order_ambiguity::window_bar(end)?,
+            )
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        order_ambiguity::snapshot(self, py)
+    }
+
+    fn executed_outcome_scope_identity_v1(&self) -> PyResult<String> {
+        event_outcomes::binding(self)
+            .map(|value| value.0)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[pyo3(signature=(first_bar,command_ptr,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn advance_chronological_v1(
+        &mut self,
+        py: Python<'_>,
+        first_bar: usize,
+        command_ptr: PyReadonlyArray1<'_, i64>,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        expiry: PyReadonlyArray1<'_, i64>,
+        cancel_scope_command_indices: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_offsets: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_creator_indices: Option<PyReadonlyArray1<'_, i64>>,
+    ) -> PyResult<Py<PyDict>> {
+        let scopes = cancel_creator_scope::decode(
+            cancel_scope_command_indices,
+            cancel_scope_offsets,
+            cancel_scope_creator_indices,
+        )?;
+        if scopes.is_some() {
+            session_chronology::advance_with_cancel_scopes(
+                self,
+                py,
+                first_bar,
+                command_ptr,
+                codes,
+                values,
+                expiry,
+                scopes,
+            )
+        } else {
+            session_chronology::advance(self, py, first_bar, command_ptr, codes, values, expiry)
+        }
+    }
+
+    fn chronological_batch_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        session_chronology::batch_snapshot(self, py)
+    }
+
+    #[pyo3(signature = (retain_active=true))]
+    fn chronological_order_views_v1(
+        &self,
+        py: Python<'_>,
+        retain_active: bool,
+    ) -> PyResult<Py<PyDict>> {
+        session_chronology::order_views(self, py, retain_active)
     }
 
     fn step(
@@ -7697,6 +8467,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let codes_shape = command_codes.shape();
         let values_shape = command_values.shape();
         if codes_shape.len() != 2 || codes_shape[1] != full::CODE_WIDTH {
@@ -7727,7 +8498,7 @@ impl FullReactiveSessionCore {
                 codes_shape[0],
                 self.inner.output_mask,
             )
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+            .map_err(|message| session_runtime::step_error(py, &self.inner, message))?;
         full_step_payload(py, result)
     }
 
@@ -7742,6 +8513,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<FullStepResultCore>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let codes_shape = command_codes.shape();
         let values_shape = command_values.shape();
         if codes_shape.len() != 2 || codes_shape[1] != full::CODE_WIDTH {
@@ -7773,38 +8545,8 @@ impl FullReactiveSessionCore {
                 codes_shape[0],
                 mask,
             )
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        let changed_positions = self
-            .inner
-            .positions
-            .iter()
-            .zip(self.last_positions.iter())
-            .filter(|(current, previous)| (*current - *previous).abs() > 1e-15)
-            .count() as u64;
-        self.last_positions.clone_from(&self.inner.positions);
-        self.total_fee += result.fee;
-        self.total_turnover += result.turnover;
-        self.total_funding += result.funding;
-        self.total_rejected += result.rejected_count;
-        self.total_canceled += result.canceled_count;
-        let projected = FullStepResultCore::from_result(
-            result,
-            mask,
-            self.total_fee,
-            self.total_turnover,
-            self.total_funding,
-            self.total_rejected,
-            self.total_canceled,
-            self.fill_cursor,
-            self.event_cursor,
-            self.order_delta_cursor,
-            self.position_delta_cursor,
-            changed_positions,
-        );
-        self.fill_cursor = projected.fill_end;
-        self.event_cursor = projected.event_end;
-        self.order_delta_cursor = projected.order_delta_end;
-        self.position_delta_cursor = projected.position_delta_end;
+            .map_err(|message| session_runtime::step_error(py, &self.inner, message))?;
+        let projected = self.project_completed_step(result, mask);
         Py::new(py, projected)
     }
 
@@ -7812,6 +8554,7 @@ impl FullReactiveSessionCore {
     /// constructor ABI.  Unknown bits are rejected instead of silently
     /// falling back to a wider allocation profile.
     fn set_output_mask(&mut self, output_mask: u8) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
         if output_mask & !full::OUTPUT_ALL != 0 {
             return Err(pyo3::exceptions::PyValueError::new_err(
                 "full output mask contains unsupported bits",
@@ -7822,12 +8565,14 @@ impl FullReactiveSessionCore {
     }
 
     /// Return terminal active orders without advancing the market clock.
-    fn terminal_active_orders(&self) -> Vec<Vec<f64>> {
-        self.inner.terminal_active_order_rows()
+    fn terminal_active_orders(&self) -> PyResult<Vec<Vec<f64>>> {
+        session_chronology::require_legacy_route(&self.inner)?;
+        Ok(self.inner.terminal_active_order_rows())
     }
 
     fn reset(&mut self) {
         self.inner.reset();
+        self.bar_input = None;
         self.total_fee = 0.0;
         self.total_turnover = 0.0;
         self.total_funding = 0.0;
@@ -7838,6 +8583,15 @@ impl FullReactiveSessionCore {
         self.order_delta_cursor = 0;
         self.position_delta_cursor = 0;
         self.last_positions.fill(0.0);
+        self.chronology_buffers.clear();
+        self.chronology_last_base = None;
+        self.chronology_work_buffers.clear();
+        self.chronology_last_records.clear();
+        self.chronology_semantic_cursor = 0;
+        self.chronology_last_step = None;
+        self.chronology_last_order_views = None;
+        self.chronology_last_order_journal = None;
+        self.chronology_last_batch = None;
     }
 
     fn order_arena_counters(&self) -> (usize, usize, u64, u64) {
@@ -7851,6 +8605,10 @@ impl FullReactiveSessionCore {
 
     fn release_step_buffer_capacity(&mut self, max_capacity: usize) {
         self.inner.release_resettable_scratch_capacity(max_capacity);
+        self.chronology_buffers
+            .release_excess_capacity(max_capacity);
+        self.chronology_work_buffers
+            .release_excess_capacity(max_capacity);
     }
 
     fn step_buffer_capacities(&self) -> (usize, usize, usize) {
@@ -7863,6 +8621,38 @@ impl FullReactiveSessionCore {
 
     fn engine_scan_counters(&self) -> (u64, u64, u64) {
         self.inner.engine_scan_counters()
+    }
+
+    /// Inspect committed/uncertain execution state without advancing the session.
+    fn runtime_status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        session_runtime::status_payload(py, &self.inner)
+    }
+
+    fn begin_physical_work_capture(&mut self, request_fingerprint: &str) -> PyResult<()> {
+        session_bar_input::require_unarmed(self)?;
+        let fingerprint = session_physical_work::fingerprint(request_fingerprint)?;
+        self.inner
+            .start_interactive_execution_work(fingerprint)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.inner
+            .interactive_execution_work_snapshot()
+            .map(|value| session_physical_work::payload(py, &value))
+            .transpose()
+    }
+
+    fn finish_physical_work_capture<'py>(
+        &mut self,
+        py: Python<'py>,
+        succeeded: bool,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let value = self
+            .inner
+            .finish_interactive_execution_work(succeeded)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        session_physical_work::payload(py, &value)
     }
 
     /// Cold-path reset/derived-account observability for reusable reactive
@@ -7902,6 +8692,22 @@ impl FullReactiveSessionCore {
             self.inner.active_external_alias_count(),
         )?;
         payload.set_item(
+            "parent_outcome_record_count",
+            self.inner.parent_outcome_record_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_count",
+            self.inner.parent_outcome_alias_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_record_capacity",
+            self.inner.parent_outcome_record_capacity(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_capacity",
+            self.inner.parent_outcome_alias_capacity(),
+        )?;
+        payload.set_item(
             "order_arena_retired_slots",
             self.inner.order_arena_retired_slots(),
         )?;
@@ -7916,6 +8722,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -7966,6 +8773,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -8020,6 +8828,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -8091,6 +8900,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -8130,6 +8940,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -8169,6 +8980,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -9766,6 +10578,39 @@ fn run_full_tape_profile(
 #[pymodule]
 fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add(
+        "FINANCIAL_CARRY_SCHEMA_VERSION",
+        quantbt_engine::account::carry::CARRY_SCHEMA_V1,
+    )?;
+    module.add(
+        "FINANCIAL_FX_INVALIDATION_SCHEMA_VERSION",
+        quantbt_engine::account::carry::FINANCIAL_FX_INVALIDATION_SCHEMA_V1,
+    )?;
+    module.add(
+        "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION",
+        quantbt_engine::account::carry::FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1,
+    )?;
+    module.add(
+        "FINANCIAL_RISK_SCHEMA_VERSION",
+        quantbt_engine::account::risk::RISK_SCHEMA_V1,
+    )?;
+    module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
+    module.add(
+        "ORDER_EXECUTION_SCHEMA_VERSION",
+        quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1,
+    )?;
+    module.add("ORDER_RECORDED_REPORT_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_RISK_OBSERVATION_V2_SCHEMA_VERSION", 2u32)?;
+    module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_ALGORITHMS_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_PROTECTIVE_HANDOFF_SCHEMA_VERSION", 2u32)?;
+    module.add("PACKAGE_EXECUTION_SCHEMA_VERSION", 1u32)?;
+    module.add(
+        "PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION",
+        package_scenario_work::SCHEMA_VERSION,
+    )?;
+    module.add("ORDER_EFFECTIVE_RULES_SCHEMA_VERSION", 1u32)?;
+    module.add(
         "PCT_EQUITY_ACCEPTED_QTY_ACTIVITY_V1",
         "accepted_qty_position_states_v1",
     )?;
@@ -9783,7 +10628,112 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(capabilities, module)?)?;
     module.add_function(wrap_pyfunction!(semantic_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(product_descriptor, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        session_chronology::event_chronology_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_chronology::event_close_ingress_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        owned_execution::owned_execution_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        forced_closeout::event_forced_closeout_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        capacity_closeout::event_capacity_closeout_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        requested_quantity::event_requested_quantity_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        requested_quantity::event_quantity_amendment_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        command_ingress::event_command_ingress_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_checkpoint::event_session_checkpoint_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_bar_input::event_bar_input_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        session_bar_input::inspect_bar_input_checkpoint_v1,
+        module
+    )?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_replay::run_financial_account_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_transport::q121_boundary_descriptor,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        product_fill_revision::financial_product_fill_revision_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        pending_claim_revision::financial_product_claim_revision_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        modeled_restatement::financial_product_model_restatement_descriptor_v3,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_clock::financial_actual_clock_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_clock::financial_action_receipt_descriptor_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_stream::financial_input_stream_descriptor_v2,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        order_financial_revision::order_financial_correction_authority_descriptor_v1,
+        module
+    )?)?;
+    module.add_class::<financial_output::FinancialReplayOutputCore>()?;
+    module.add_class::<financial_work::FinancialActualWorkCore>()?;
+    module.add_class::<financial_controller_work::FinancialBarControllerWorkCoreV1>()?;
+    module.add("FINANCIAL_BAR_CONTROLLER_WORK_SCHEMA_VERSION", 1_u32)?;
+    execution_work_capture::register(module)?;
+    execution_runner_work::register(module)?;
+    session_physical_work::register(module)?;
+    module.add(
+        "REACTIVE_PHYSICAL_WORK_SCHEMA_V1",
+        reactive_numeric::REACTIVE_PHYSICAL_WORK_SCHEMA_V1,
+    )?;
+    module.add(
+        "REACTIVE_REDUCER_WORK_SCHEMA_V1",
+        reactive_numeric::REACTIVE_REDUCER_WORK_SCHEMA_V1,
+    )?;
+    module.add(
+        "REACTIVE_SCORING_CALENDAR_SCHEMA_V1",
+        reactive_numeric::REACTIVE_SCORING_CALENDAR_SCHEMA_V1,
+    )?;
+    target_wfo_work::register(module)?;
+    signal_wfo_work::register(module)?;
+    module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
+    module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
+    module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;
+    module.add("FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION", 2_u32)?;
     module.add_function(wrap_pyfunction!(native_portfolio_target_preflight, module)?)?;
     module.add_function(wrap_pyfunction!(
         native_package_transaction_preflight,
@@ -9808,8 +10758,23 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<prepared_evaluation::NativePreparedEvaluationRuntimeCore>()?;
     module.add_class::<prepared_evaluation::NativePreparedEvaluationMatrixCore>()?;
     module.add_class::<NativeExecutionTemplateCore>()?;
+    module.add_class::<chronological_request::NativeChronologicalTemplateCoreV2>()?;
+    module.add_class::<chronological_request::NativeChronologicalRequestCoreV2>()?;
+    module.add_class::<chronological_request::NativeChronologicalRunnerCoreV2>()?;
+    module.add_class::<chronological_output::NativeChronologicalOutputCore>()?;
+    module.add_function(wrap_pyfunction!(
+        chronological_request::chronological_request_descriptor_v2,
+        module
+    )?)?;
     module.add_class::<feedback_session::NativeFeedbackSessionCore>()?;
+    module.add_class::<feedback_session::NativeSessionCheckpointCore>()?;
     module.add_class::<feedback_session::FeedbackStepCore>()?;
+    module.add_class::<order_output::OrderExecutionOutputCore>()?;
+    module.add_class::<order_output::OrderReportFrontierCore>()?;
+    module.add_class::<order_output::AlgorithmExecutionCore>()?;
+    module.add_class::<order_output::PackageExecutionCore>()?;
+    module.add_class::<order_output::PackageParentControlCore>()?;
+    module.add_class::<order_output::OrderDecisionCore>()?;
     module.add_class::<NativeExecutionRequestCore>()?;
     module.add_class::<NativePackageScenarioBatchCore>()?;
     module.add_class::<NativeTargetExecutionRequestCore>()?;

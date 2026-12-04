@@ -33,8 +33,73 @@ def assert_accounting_projection(result, contract_sizes=1.0):
     after = build_native_accounting_audit(result, contract_sizes=contract_sizes)
     for field in ("ledger", "symbol_ledger", "liquidation_report"):
         pd.testing.assert_frame_equal(getattr(after, field), getattr(before, field), check_exact=True)
-    assert after.invariants == before.invariants
+    assert after.invariants == {**before.invariants, "fills_after_liquidation_count": 0}
     assert after.policy.to_metadata() == before.policy.to_metadata()
+
+
+def assert_terminal_accounting_projection(result, contract_sizes, late_fill_count):
+    # The frozen audit derives the per-fill paths and terminal allocation cost.
+    # Read its mark-to-entry PnL before liquidation clears the expected inventory.
+    frozen = ACCOUNT_ORACLE.build_native_accounting_audit(result, contract_sizes=contract_sizes)
+    unliquidated = SimpleNamespace(**(vars(result) | {"liquidated": False, "liquidation_bar": -1}))
+    marked = ACCOUNT_ORACLE.build_native_accounting_audit(unliquidated, contract_sizes=contract_sizes)
+    timestamp = result.equity.index[result.liquidation_bar]
+    terminal_pnl = marked.symbol_ledger.loc[marked.symbol_ledger.timestamp == timestamp,
+                                           ["symbol", "unrealized_pnl"]].set_index("symbol")["unrealized_pnl"]
+    total_pnl = terminal_pnl.to_numpy().sum()
+
+    ledger = frozen.ledger.copy()
+    post = ledger.index >= timestamp
+    ledger.loc[post, ["long_notional", "short_notional", "gross_notional", "net_notional"]] = 0.0
+    ledger["terminal_position_pnl"] = np.where(ledger.index == timestamp, total_pnl, 0.0)
+    ledger["cumulative_terminal_position_pnl"] = np.where(post, total_pnl, 0.0)
+    # Expected equity is zero at the terminal allocation. Later changes come
+    # only from additional realized PnL or costs present in this supplied tape.
+    net = ledger["realized_pnl"] - ledger["cumulative_fees"] - ledger["cumulative_funding"]
+    ledger.loc[post, "equity_expected"] = net.loc[post] - net.loc[timestamp]
+    ledger["equity_residual"] = ledger["equity_actual"] - ledger["equity_expected"]
+
+    symbol_ledger = frozen.symbol_ledger.copy()
+    symbol_post = symbol_ledger.timestamp >= timestamp
+    symbol_ledger.loc[symbol_post, "position_qty"] = 0.0
+    pnl = symbol_ledger.symbol.map(terminal_pnl)
+    symbol_ledger["terminal_position_pnl"] = pnl.where(symbol_ledger.timestamp == timestamp, 0.0)
+    symbol_ledger["cumulative_terminal_position_pnl"] = pnl.where(symbol_post, 0.0)
+    report = frozen.liquidation_report.assign(
+        terminal_position_pnl=total_pnl,
+        allocation_is_exchange_fee=False,
+        allocation_contract="non_trade_terminal_allocation_v2",
+    )
+    audit = build_native_accounting_audit(result, contract_sizes=contract_sizes)
+    equity_fields = ["equity_expected", "equity_residual"]
+    pd.testing.assert_frame_equal(audit.ledger.drop(columns=equity_fields),
+                                  ledger.drop(columns=equity_fields), check_exact=True)
+    pd.testing.assert_frame_equal(audit.ledger.loc[~post, equity_fields],
+                                  ledger.loc[~post, equity_fields], check_exact=True)
+    pd.testing.assert_frame_equal(audit.ledger.loc[post, equity_fields],
+                                  ledger.loc[post, equity_fields], check_exact=False, rtol=0, atol=1e-12)
+    pd.testing.assert_frame_equal(audit.symbol_ledger, symbol_ledger, check_exact=True)
+    pd.testing.assert_frame_equal(audit.liquidation_report, report, check_exact=True)
+
+    positions = symbol_ledger.pivot(index="timestamp", columns="symbol", values="position_qty")
+    max_position_residual = (result.positions - positions).abs().to_numpy().max()
+    max_equity_residual = ledger["equity_residual"].abs().max()
+    max_exposure_residual = max(
+        (ledger["gross_notional"] - (ledger["long_notional"] + ledger["short_notional"])).abs().max(),
+        (ledger["net_notional"] - (ledger["long_notional"] - ledger["short_notional"])).abs().max(),
+    )
+    # This deliberately inconsistent actual tape still fails reconciliation.
+    assert audit.invariants == frozen.invariants | dict(
+        status="fail",
+        passed=False,
+        equity_identity_every_bar=False,
+        position_fill_identity_every_bar=False,
+        max_abs_equity_residual=pytest.approx(max_equity_residual, rel=0, abs=1e-12),
+        max_abs_position_residual=max_position_residual,
+        max_abs_exposure_residual=max_exposure_residual,
+        fills_after_liquidation_count=late_fill_count,
+    )
+    assert audit.policy.to_metadata() == frozen.policy.to_metadata()
 
 
 def assert_projection(result):
@@ -168,4 +233,9 @@ def test_ledger_segment_broadcast_matches_each_bar_oracle(fill_bars, liquidated)
     result.margin = result.metadata["accounting_ledger_v1"][["initial_margin", "maintenance_margin"]]
     result.liquidated = liquidated
     result.liquidation_bar = 12 if liquidated else -1
-    assert_accounting_projection(result, contract_sizes={"A": 0.01, "B": 10})
+    contract_sizes = {"A": 0.01, "B": 10}
+    if liquidated:
+        late_fill_count = sum(bar > result.liquidation_bar for bar in fill_bars)
+        assert_terminal_accounting_projection(result, contract_sizes, late_fill_count)
+    else:
+        assert_accounting_projection(result, contract_sizes)

@@ -50,6 +50,15 @@ def _assert_report_equal(left: dict, right: dict) -> None:
             np.testing.assert_allclose(float(left[key]), float(right[key]), rtol=0.0, atol=1e-12)
 
 
+def _check_completed_outcome_annotation(report):
+    outcomes = report.pop("closed_outcomes_v1")
+    assert outcomes["version"] == "quantbt.closed-outcomes-report.v1"
+    assert outcomes["population"] == "closed_position_episode"
+    assert outcomes["status"] == "unavailable"
+    assert outcomes["reason"] == "typed executed-outcome source authority unavailable"
+    assert outcomes["metrics"] == [] and outcomes["source_identity"] is None
+
+
 @pytest.mark.parametrize("defect", ["numeric", "population", "missing"])
 def test_report_comparison_keeps_exact_numeric_and_population_controls(defect):
     left = dict(sharpe=1., metric_population=dict(sharpe=dict(sample_count=180, population="daily")))
@@ -97,7 +106,15 @@ def test_native_vectorized_scalar_score_is_exact_public_report_without_pandas_pa
     public = backend.run_signals(**kwargs)
     scalar = backend.score_signals(trading_days=365, **kwargs)
 
-    _assert_report_equal(scalar.full_report(), public.full_report(scope="full"))
+    report = public.full_report(scope="full")
+    _check_completed_outcome_annotation(report)
+    assumptions = report.pop("ohlcv_execution_assumptions_v1")
+    assert assumptions["schema"] == "quantbt.ohlcv.execution-assumptions.v1"
+    assert assumptions["contract_id"] == "close_target_v2"
+    assert assumptions["sequence_basis"] == "CLOSE_TARGET_SIMULTANEOUS_ADVERSE_EXTREMES_RISK"
+    assert assumptions["target_admission"] == "sequential_symbol_order"
+    assert assumptions["observed_intrabar_order"] is False
+    _assert_report_equal(scalar.full_report(), report)
     assert scalar.final_equity == public.equity.iloc[-1]
     np.testing.assert_allclose(scalar.final_positions, public.positions.iloc[-1].to_numpy(), rtol=0.0, atol=0.0)
     assert scalar.metadata["score_pandas_materialized"] is False
@@ -142,7 +159,9 @@ def test_native_portfolio_scalar_score_is_exact_public_report_without_audit_repo
     public = backend.run_signals(**kwargs)
     scalar = backend.score_signals(trading_days=365, **kwargs)
 
-    _assert_report_equal(scalar.full_report(), public.full_report(scope="full"))
+    report = public.full_report(scope="full")
+    _check_completed_outcome_annotation(report)
+    _assert_report_equal(scalar.full_report(), report)
     assert scalar.final_equity == public.equity.iloc[-1]
     np.testing.assert_allclose(scalar.final_positions, public.positions.iloc[-1].to_numpy(), rtol=0.0, atol=0.0)
     assert scalar.metadata["score_pandas_materialized"] is False

@@ -12,6 +12,7 @@ from .native_result_v2 import NativeResultHeaderV2, NativeResultV2Adapter
 from .execution_contract import (
     EXECUTION_CONTRACT_REGISTRY,
     AmbiguityPolicy,
+    EntryMarginPolicy,
     ExecutionContract,
     FillPhase,
     FundingPhase,
@@ -369,6 +370,7 @@ __all__ = [
     "DcaGridSpec",
     "EXECUTION_CONTRACT_REGISTRY",
     "ExecutionConfig",
+    "EntryMarginPolicy",
     "ExecutionContract",
     "FeeModel",
     "Fill",

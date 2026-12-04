@@ -1,0 +1,115 @@
+{
+  "a096_retained_inputs": 36,
+  "budget": {
+    "minimum_free_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "new_retained_mib": 2,
+    "observed_timed_seconds": 2.25,
+    "peak_rss_kib": 89172,
+    "rss_mib": 512,
+    "scratch_paths": 0,
+    "seconds": 90,
+    "workers": 1
+  },
+  "cleanup": {
+    "deleted_paths": [],
+    "free_after_readback": {
+      "available_bytes": 6240153600,
+      "available_inodes": 5479057
+    },
+    "free_before_readback": {
+      "available_bytes": 6240161792,
+      "available_inodes": 5479057
+    },
+    "protected_files_verified_twice": 160,
+    "scratch_inventory": [],
+    "source_status_unchanged": true
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-154/ADMISSION.md",
+      "sha256": "803014566a14fe8f1cb9582223558d4feaa120516bfb5ec1bafe45c483d13a38"
+    },
+    "readback-final.log": {
+      "path": ".maturin/convergence-acceptance/attempt-154/readback-final.log",
+      "sha256": "17ec74f0af0903842427970cc0e4185bcd674e59e6187c04ca1bb650eda0d3fa"
+    },
+    "readback-final.time": {
+      "path": ".maturin/convergence-acceptance/attempt-154/readback-final.time",
+      "sha256": "3030d34df16e8af77172e7f8773558d843c2f2f470742815f21477bef7024013"
+    },
+    "readback.json": {
+      "path": ".maturin/convergence-acceptance/attempt-154/readback.json",
+      "sha256": "b0384fa1c4c473d25702cfee05642b4b6157e759bda4a4caf46bcc35be37c85d"
+    },
+    "readback.log": {
+      "path": ".maturin/convergence-acceptance/attempt-154/readback.log",
+      "sha256": "f6e38b231bfdbfe7c821fed520e65ebd39fe64a0fc11401534aa28193d38ad8d"
+    },
+    "readback.time": {
+      "path": ".maturin/convergence-acceptance/attempt-154/readback.time",
+      "sha256": "0854ce90cdf76290906b28a40b89e2e2ec7327c85245e2104e47e96c08816921"
+    },
+    "verify_owner_evidence.initial.py": {
+      "path": ".maturin/convergence-acceptance/attempt-154/verify_owner_evidence.initial.py",
+      "sha256": "6d4d3d03ea375965961dc0e27d2eb86bc381d521753739059784eab3ecc7126a"
+    },
+    "verify_owner_evidence.py": {
+      "path": ".maturin/convergence-acceptance/attempt-154/verify_owner_evidence.py",
+      "sha256": "b849bf40175a3a27362d88f104a1b90886b23525b3271f5a18436210063ecf11"
+    }
+  },
+  "guides": {
+    "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "inventory_requirement_counts": {
+    "oma": 188,
+    "q121": 310,
+    "ri": 216
+  },
+  "oma_authority_groups": 10,
+  "oma_authority_rows": 23,
+  "operations": {
+    "benchmark_runs": 0,
+    "financial_executions": 0,
+    "hosted_ci": 0,
+    "original_reads": 0,
+    "ri_f_looks": 0
+  },
+  "retained_failure": "First verifier used len() on the integer OMA authority count. Corrected that field access, then verified all inputs twice.",
+  "ri_final_signoffs": {
+    "OPEN": 29
+  },
+  "ri_receipt_e_rows_when_applicable": [
+    "01",
+    "11",
+    "12",
+    "19",
+    "27",
+    "28",
+    "29"
+  ],
+  "runtime": {
+    "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "schema": "quantbt.convergence.a154-owner-evidence-readback.v1",
+  "scope_limit": "Readback verifies pinned byte custody and register coverage. It supplies neither production authority nor final owner dispositions.",
+  "status": "PASS_TECHNICAL_READBACK_OWNER_GATES_OPEN",
+  "tested_checkout": {
+    "commit": "754156f2ede9a4ed4d46634d6151320b49069422",
+    "tree": "106f1c39176a08ad1bb510a540621092b9be1410"
+  },
+  "verified_registry": {
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb"
+  },
+  "worktree_refs": {
+    "oma_handoff": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+    "q121_handoff": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+    "ri_handoff": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4"
+  }
+}

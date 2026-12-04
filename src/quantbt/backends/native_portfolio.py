@@ -43,6 +43,7 @@ from ..core.schema import AccountConfig
 from ..core.schema import ExecutionConfig, InstrumentSpec
 from ..sizing.fast import scale_signal_notional_matrix
 from . import portfolio_reports as _portfolio_reports
+from .numba_portfolio_observation import observe_numba_portfolio_backend, activate_numba_portfolio
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,7 @@ class NativePortfolioBackend:
     def __init__(self, config: NativePortfolioConfig):
         self.config = config
 
+    @observe_numba_portfolio_backend
     def run_signals(
         self,
         positions: Optional[Dict[str, pd.Series]],
@@ -102,6 +104,7 @@ class NativePortfolioBackend:
         report_level: Optional[str] = None,
         _scalar_score_trading_days: Optional[int] = None,
     ) -> Union[BacktestResultV2, BacktestScalarScoreResult]:
+        portfolio_work = activate_numba_portfolio()
         idx = validate_datetime(datetime_index)
         if positions is None and raw_signal_matrix is None:
             raise ValueError("positions or raw_signal_matrix is required")
@@ -183,8 +186,16 @@ class NativePortfolioBackend:
         funding_paid = np.zeros(len(idx), dtype=np.float64) if _scalar_score_trading_days is None else None
         attribution = (np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
                        if _scalar_score_trading_days is None and level in {"full", "standard"} else None)
+        if portfolio_work is not None:
+            portfolio_work.configure(timestamps_ns=idx.as_unit('ns').asi8, symbols=tuple(symbol_list),
+                output_kind='full_result' if _scalar_score_trading_days is None else 'scalar_score',
+                trading_days=_scalar_score_trading_days, base_currency=self.config.account.base_currency,
+                report_level=level, asset_type=asset_type, sizing_mode=sizing_mode,
+                portfolio_mode=portfolio_mode, caller_contract='native_portfolio_v1')
 
         if equity_aware:
+            kernel = (_engine_portfolio_equity_sizing if portfolio_work is None else
+                      portfolio_work.kernel(_engine_portfolio_equity_sizing, kind='equity'))
             (
                 equity_arr,
                 target_units,
@@ -195,7 +206,7 @@ class NativePortfolioBackend:
                 turnover_arr,
                 liq_flag,
                 liq_idx,
-            ) = _engine_portfolio_equity_sizing(
+            ) = kernel(
                 n_bars=len(idx),
                 n_syms=len(symbol_list),
                 highs=market.highs,
@@ -243,6 +254,8 @@ class NativePortfolioBackend:
                 risk_vol=risk_vol,
             )
             target_units = quantize_target_units_matrix(target_units, market.closes, cs_arr, constraints, check_minima=False)
+            kernel = (_engine_portfolio if portfolio_work is None else
+                      portfolio_work.kernel(_engine_portfolio, kind='fixed'))
 
             (
                 equity_arr,
@@ -253,7 +266,7 @@ class NativePortfolioBackend:
                 turnover_arr,
                 liq_flag,
                 liq_idx,
-            ) = _engine_portfolio(
+            ) = kernel(
                 n_bars=len(idx),
                 n_syms=len(symbol_list),
                 highs=market.highs,
@@ -317,6 +330,7 @@ class NativePortfolioBackend:
                     "score_scalar": True,
                     "score_pandas_materialized": False,
                     "trading_days": int(_scalar_score_trading_days),
+                    **({'allocation_contract':'beta_neutral_two_sided_v2'} if portfolio_mode=='beta_neutral' else {}),
                 },
             )
 
@@ -517,13 +531,17 @@ class NativePortfolioBackend:
             long_beta = np.where(beta_notional > 0.0, beta_notional, 0.0).sum(axis=1)
             short_beta = np.where(beta_notional < 0.0, -beta_notional, 0.0).sum(axis=1)
             target = (long_beta + short_beta) / 2.0
-            long_scale = np.divide(target, long_beta, out=np.zeros_like(target), where=long_beta != 0.0)
-            short_scale = np.divide(target, short_beta, out=np.zeros_like(target), where=short_beta != 0.0)
+            valid = (long_beta > 0.0) & (short_beta > 0.0)
+            long_scale = np.divide(target, long_beta, out=np.zeros_like(target), where=valid)
+            short_scale = np.divide(target, short_beta, out=np.zeros_like(target), where=valid)
             out = np.where(
                 beta_notional > 0.0,
                 out * long_scale.reshape(-1, 1),
-                np.where(beta_notional < 0.0, out * short_scale.reshape(-1, 1), 0.0),
+                np.where(beta_notional < 0.0, out * short_scale.reshape(-1, 1), out),
             )
+            # Match the equity-sizing kernel's existing two-pole rule. A
+            # zero-beta leg is retained only when that rebalance is feasible.
+            out = np.where(valid.reshape(-1,1),out,0.0)
 
         return np.ascontiguousarray(out, dtype=np.float64)
 
@@ -622,6 +640,7 @@ class NativePortfolioBackend:
             "target_units_report": target_units_report,
             "accepted_units_report": accepted_units_report,
             "beta": {s: float(betas[j]) for j, s in enumerate(symbol_list)},
+            **({'allocation_contract':'beta_neutral_two_sided_v2'} if mode=='beta_neutral' else {}),
             "fee_series": fees,
             "turnover_series": turnover,
             "slippage_series": slippage,

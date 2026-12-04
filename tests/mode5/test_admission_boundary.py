@@ -27,6 +27,7 @@ def test_zero_fill_path_is_not_an_execution_certificate():
 
 def test_existing_callback_observes_fill_after_bar_not_inside_matching():
     from quantbt import OrderCommand, OrderSide, OrderType, QuantBTEndpoint
+    from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     from tests.mode5.test_admission_ledger import market
     data = market()
     seen = []
@@ -44,8 +45,8 @@ def test_existing_callback_observes_fill_after_bar_not_inside_matching():
             return ()
 
     result = QuantBTEndpoint.event_driven(backend="python", profile="audit", symbols=["X"],
-        execution_contract="event_lifecycle_v3_next_open", initial_capital=20000.,
+        execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, initial_capital=20000.,
         leverage=1., fee_rate=.0004, slippage_bps=0., use_funding=False).backtest(data=data, strategy=Strategy())
     assert len(result.fills) == 1
     assert seen[1] == (1, (100.,), 100.)
-    assert result.metadata["execution_contract_id"] == "event_lifecycle_v3_next_open"
+    assert result.metadata["execution_contract_id"] == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE

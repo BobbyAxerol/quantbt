@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12106.operational_deviation.v1",
+  "status": "DEVIATION_RETAINED_OWNER_REVIEW",
+  "registered_concurrent_owners": 1,
+  "observed_concurrent_owners": 2,
+  "rust_start_utc": "2026-11-06T01:13:15.124832+00:00",
+  "rust_elapsed_seconds": 53.007273758994415,
+  "regression_start_utc": "2026-11-06T01:13:52.276074+00:00",
+  "overlap_seconds_approximately": 15.856,
+  "cause": "Regression launched before final cargo session was confirmed terminal",
+  "financial_impact": "Independent immutable test inputs/account states; source pins unchanged. Functional PASS is separate from the violated serial-execution plan.",
+  "subsequent_actions": "Benchmark, traces, architecture/API checks and host cleanup executed serially; no concurrent timing used for a speedup claim",
+  "waiver": "NOT_ASSUMED; original resource execution is not relabelled fully conformant"
+}

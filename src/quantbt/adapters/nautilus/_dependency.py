@@ -9,14 +9,16 @@ from types import SimpleNamespace
 
 def require_nautilus():
     try:
+        from nautilus_trader import __version__
         from nautilus_trader.adapters.binance import BINANCE_VENUE
         from nautilus_trader.backtest.engine import BacktestEngine, BacktestEngineConfig
         from nautilus_trader.backtest.models import MakerTakerFeeModel
         from nautilus_trader.config import LoggingConfig, RiskEngineConfig
         from nautilus_trader.model.currencies import USDT
-        from nautilus_trader.model.data import Bar, BarType
-        from nautilus_trader.model.enums import AccountType, OmsType, OrderSide, PositionSide, PriceType, TimeInForce
-        from nautilus_trader.model.identifiers import InstrumentId, TraderId
+        from nautilus_trader.model.data import Bar, BarType, QuoteTick, OrderBookDepth10, BookOrder
+        from nautilus_trader.model.enums import AccountType, OmsType, OrderSide, PositionSide, PriceType, TimeInForce, TriggerType, BookType
+        from nautilus_trader.model.identifiers import InstrumentId, TraderId, ClientOrderId
+        from nautilus_trader.model.events import OrderCanceled
         from nautilus_trader.model.objects import Money
         from nautilus_trader.persistence.wranglers import BarDataWrangler
         from nautilus_trader.test_kit.providers import TestInstrumentProvider
@@ -28,12 +30,19 @@ def require_nautilus():
         ) from exc
 
     return SimpleNamespace(
+        version=__version__,
         AccountType=AccountType,
         BacktestEngine=BacktestEngine,
         BacktestEngineConfig=BacktestEngineConfig,
         Bar=Bar,
         BarDataWrangler=BarDataWrangler,
         BarType=BarType,
+        QuoteTick=QuoteTick,
+        OrderBookDepth10=OrderBookDepth10,
+        BookOrder=BookOrder,
+        BookType=BookType,
+        ClientOrderId=ClientOrderId,
+        OrderCanceled=OrderCanceled,
         BINANCE_VENUE=BINANCE_VENUE,
         InstrumentId=InstrumentId,
         LoggingConfig=LoggingConfig,
@@ -48,6 +57,7 @@ def require_nautilus():
         StrategyConfig=StrategyConfig,
         TestInstrumentProvider=TestInstrumentProvider,
         TimeInForce=TimeInForce,
+        TriggerType=TriggerType,
         TraderId=TraderId,
         USDT=USDT,
     )

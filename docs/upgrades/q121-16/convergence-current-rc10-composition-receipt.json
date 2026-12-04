@@ -1,0 +1,220 @@
+{
+  "cleanup": {
+    "bytes_reclaimed": 30040064,
+    "inodes_reclaimed": 2,
+    "pins": 835,
+    "receipt": {
+      "bytes": 170990,
+      "path": ".maturin/convergence-acceptance/attempt-103/run/cleanup-receipt.json",
+      "sha256": "08d7472ffd2859ee64cebdc5a61063253817da825106573a2843796351e0617c"
+    },
+    "status": "PASS_CUSTODY"
+  },
+  "evidence": {
+    "binary_recipe": {
+      "bytes": 1337,
+      "path": ".maturin/convergence-acceptance/attempt-103/run/compiled-binary.json",
+      "sha256": "1bdc15609816e6e0d620cea37e113f8d0a35ba798d05308d25465598b434af25"
+    },
+    "cargo_manifest": {
+      "bytes": 13855,
+      "path": ".maturin/convergence-acceptance/attempt-099/run/commands/cargo/command.log",
+      "sha256": "b313e6076f8a57bc44ab1da2d284eae87287de0ab8649907281e20d07b8ad567"
+    },
+    "entry": {
+      "bytes": 162485,
+      "path": ".maturin/convergence-acceptance/attempt-103/entry.json",
+      "sha256": "c02a8915a287d6ad765e7298ae4d2fe9e125eeb4052c5cbb51785348e1eba552"
+    },
+    "execution": {
+      "bytes": 19248,
+      "path": ".maturin/convergence-acceptance/attempt-103/run/execution-receipt.json",
+      "sha256": "82578ffefe39221e99be46c9955216e0fd35d773f13a73d350be6d0ead3d7a52"
+    },
+    "libraries": {
+      "bytes": 4111,
+      "path": ".maturin/convergence-acceptance/attempt-103/run/libraries.json",
+      "sha256": "ace3a0e019468f881bf1adbe765e360fa59099613de8fc093389249a852762cf"
+    },
+    "listing": {
+      "bytes": 16402,
+      "path": ".maturin/convergence-acceptance/attempt-103/run/listing.json",
+      "sha256": "275db2944dd4a3ee1e57610978285fc732d0655ea4b25e6a60a82270d8e96bbc"
+    }
+  },
+  "prior_attempt": {
+    "cargo_exit": 0,
+    "cleanup": {
+      "bytes": 150848,
+      "path": ".maturin/convergence-acceptance/attempt-099/run/cleanup-receipt.json",
+      "sha256": "119353e69d63ddbf3bebafb0f2f0f7bc52275fe705ce011004e6bbebf9174707"
+    },
+    "execution": {
+      "bytes": 3841,
+      "path": ".maturin/convergence-acceptance/attempt-099/run/execution-receipt.json",
+      "sha256": "ea68e48d9f8916a51741795fb4b99e8396d65a730477cb4f8f5a2fe5fb3487e7"
+    },
+    "retained_bytes_at_guard": 117284864,
+    "retained_bytes_cap": 100663296,
+    "selected_tests_started": 0,
+    "status": "FAIL_RETAINED"
+  },
+  "resources": {
+    "additional_copies_of_rlibs_in_bytes": 0,
+    "new_cargo_executions": 0,
+    "peak_sampled_agg_rss_bytes": 331022336,
+    "peak_timed_rss_bytes": 272203776,
+    "wall_seconds": 10.193483936134726
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.q121_rc10_current_composition.v1",
+  "scope": {
+    "compiled": 78,
+    "compiled_only": 68,
+    "current_caller_flush_and_funding_magic": "QBTSC003",
+    "cuts": [
+      "before funding",
+      "primary fill before hedge feedback",
+      "pending cancel",
+      "interest accrual before payment",
+      "official fixing before payment",
+      "caller report flush"
+    ],
+    "executed": 10,
+    "whole_R07_or_public_wheel_qualification": false
+  },
+  "scoped_cases": [
+    {
+      "log": {
+        "bytes": 215,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-01/command.log",
+        "sha256": "43da3af341528e89df491055193e451cd8ba6f4e9cbe58518118f463bbc2ca3d"
+      },
+      "name": "full_session::fresh_resume_preserves_inventory_funding_and_driver_bytes_at_every_boundary",
+      "receipt": {
+        "bytes": 328,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-01/qualification.json",
+        "sha256": "2507634b17563f0d837f6064c31f7ddcda9bfc6a0974ed2b475fab9ee7266fc5"
+      }
+    },
+    {
+      "log": {
+        "bytes": 194,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-02/command.log",
+        "sha256": "6085e761f16001175710cb7bb8b7c03db2f97951120ad19fe40cb060e9f59407"
+      },
+      "name": "full_session::failed_output_keeps_committed_fill_and_disallows_retry",
+      "receipt": {
+        "bytes": 307,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-02/qualification.json",
+        "sha256": "df4fe23211501890636b635f476c581d52b30f35dec9045ec9abcc516ed4671f"
+      }
+    },
+    {
+      "log": {
+        "bytes": 207,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-03/command.log",
+        "sha256": "f5e468fbaf0616ecb0001d7ca74eab7812b4aa671551aa848a35c5d9b7e3fd37"
+      },
+      "name": "full_session::restore_refuses_wrong_market_codec_economics_and_nonpristine_target",
+      "receipt": {
+        "bytes": 320,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-03/qualification.json",
+        "sha256": "e12f1db57a564f0f0fd0ffff7e1e038f94f6ad2c31568eb7abedbda56a0229cd"
+      }
+    },
+    {
+      "log": {
+        "bytes": 191,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-04/command.log",
+        "sha256": "147960c4603ea2120fd0fbd0ad975198650a453ae9abe1a3c4bf6c9be23ea501"
+      },
+      "name": "full_session::tentative_step_is_not_durable_until_explicit_commit",
+      "receipt": {
+        "bytes": 304,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-04/qualification.json",
+        "sha256": "1d2f2ea89a94a46578117d2e0de2c18f65264c72a82f7595db8582ec5e182714"
+      }
+    },
+    {
+      "log": {
+        "bytes": 221,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-05/command.log",
+        "sha256": "f421b51e2921c31a1d9fa99411030f0768d47a4afe0e5aac97f0529594bdf151"
+      },
+      "name": "full_session::same_owner_checkpoint_retains_pending_events_and_transaction_retry_restores_clock",
+      "receipt": {
+        "bytes": 334,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-05/qualification.json",
+        "sha256": "cbb2c45d8964a851f4ea62bbf6f8cf7b9b4644a2ddf21785b8d31dd3f917955f"
+      }
+    },
+    {
+      "log": {
+        "bytes": 221,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-06/command.log",
+        "sha256": "ce22f280da4cb355aa9a6a4742974398baa08a2f17e4c2eed6bfa6cae528e7c0"
+      },
+      "name": "carry_lifecycle::checkpoints_before_accrual_after_accrual_and_pending_redemption_match_one_shot",
+      "receipt": {
+        "bytes": 334,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-06/qualification.json",
+        "sha256": "5605a72475cb6b7e84d32796fae645326b8758c655c96f26c779ed6995d4ec02"
+      }
+    },
+    {
+      "log": {
+        "bytes": 228,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-07/command.log",
+        "sha256": "f766c0dfac4f44953bc68f521f23276ef5ff50ba512193525b2691c516e28539"
+      },
+      "name": "product_lifecycle::future_fixing_mutation_prefix_duplicates_retention_and_pending_checkpoint_are_equal",
+      "receipt": {
+        "bytes": 341,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-07/qualification.json",
+        "sha256": "7ad8265b6288d440df6904bbdfb12662ad1d81c52ed8699c685981fe364831a1"
+      }
+    },
+    {
+      "log": {
+        "bytes": 40402,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-08/command.log",
+        "sha256": "99106421ef1ba96dcc85e33f5b0c11c7bf69c419269d7414a82d47bb1cfd815c"
+      },
+      "name": "packages::rc10_primary_fill_before_feedback_checkpoint",
+      "receipt": {
+        "bytes": 293,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-08/qualification.json",
+        "sha256": "09268f34f49e36c4876bdf1ce2f804bbc8057615e19da1da4f1253561fa0b178"
+      }
+    },
+    {
+      "log": {
+        "bytes": 41432,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-09/command.log",
+        "sha256": "cde99fa9bbb66bec6f0e7fa085f4694f39a3a80cc6c0d229c3102c93b938f14b"
+      },
+      "name": "packages::rc10_pending_cancel_checkpoint",
+      "receipt": {
+        "bytes": 279,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-09/qualification.json",
+        "sha256": "e2d242870d87682cfe1772bdc75262cffee67344cafac983f9896b1a2bf604d9"
+      }
+    },
+    {
+      "log": {
+        "bytes": 4738,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-10/command.log",
+        "sha256": "a6de78f71918cc89e26abb2db6af553e18494eea80e529024384b4e6b813b4b7"
+      },
+      "name": "full_session::rc10_report_flush_checkpoint_is_exactly_once",
+      "receipt": {
+        "bytes": 297,
+        "path": ".maturin/convergence-acceptance/attempt-103/run/commands/case-10/qualification.json",
+        "sha256": "23220bbe68578e1434419525e30021bfa401fd555847e9bcc8f4319aa8281f13"
+      }
+    }
+  ],
+  "status": "PASS_EXACT_RUNTIME_RC10_TEN_STANDALONE_SIX_CUTS_A103"
+}

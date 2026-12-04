@@ -1,0 +1,137 @@
+{
+  "actual": {
+    "atomic_commits": [
+      {
+        "actual_units": 2,
+        "available_at": 10,
+        "economic_at": 10,
+        "package_id": 1,
+        "quote_id": 77,
+        "source_event_id": 144115188075855873
+      }
+    ],
+    "balance_scope": "CANONICAL_ACCOUNT_SNAPSHOT_REPEATED_BY_PACKAGE_NOT_ADDITIVE_WALLETS",
+    "balances": [
+      {
+        "account": 0,
+        "available": 1000008,
+        "currency": 0,
+        "interest": 0,
+        "locked": 0,
+        "package_id": 1,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0
+      },
+      {
+        "account": 0,
+        "available": 4,
+        "currency": 1,
+        "interest": 0,
+        "locked": 0,
+        "package_id": 1,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0
+      },
+      {
+        "account": 0,
+        "available": 94,
+        "currency": 2,
+        "interest": 0,
+        "locked": 0,
+        "package_id": 1,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0
+      }
+    ],
+    "completion_scope": "QUANTITY_AND_LIFECYCLE_SEPARATE_NOT_NATIVE_SETTLEMENT_FINALITY",
+    "detail_status": "AVAILABLE",
+    "full_pending_residual_envelope": "AUDIT_ONLY_CANONICAL_FULL_FILL_SUBSETS_AT_FROZEN_RESERVE_PRICES_EXPLICIT_UNAVAILABLE_FOR_AMBIGUOUS_PACKETS",
+    "legs": [
+      {
+        "actor_known_disposition": "FILLED",
+        "actual_fill_lots": 4,
+        "actual_filled_count": 4,
+        "allocated_resource_count": 0,
+        "attempts": 1,
+        "demand_unit": "lots",
+        "node_id": 1,
+        "package_id": 1,
+        "pending_count": 0,
+        "requested_count": 4,
+        "terminal_count": 0,
+        "working_count": 0
+      },
+      {
+        "actor_known_disposition": "FILLED",
+        "actual_fill_lots": 6,
+        "actual_filled_count": 6,
+        "allocated_resource_count": 0,
+        "attempts": 1,
+        "demand_unit": "lots",
+        "node_id": 2,
+        "package_id": 1,
+        "pending_count": 0,
+        "requested_count": 6,
+        "terminal_count": 0,
+        "working_count": 0
+      }
+    ],
+    "packages": [
+      {
+        "account": 0,
+        "actor_at": 11,
+        "actor_at_valid": true,
+        "actual_matched_units": 2,
+        "adverse_completion_paths": 0,
+        "adverse_status": "NOT_CONFIGURED",
+        "as_of": 40,
+        "deadline_at": 90,
+        "failed": false,
+        "hedge_mandate": null,
+        "known_matched_units": 2,
+        "lifecycle_complete": false,
+        "locus": "native_modeled",
+        "package_id": 1,
+        "pending_atomic": false,
+        "physical_observed_at": null,
+        "physical_observed_at_valid": false,
+        "policy": "modeled_rfq",
+        "profile_revision": 1,
+        "quantity_complete": false,
+        "reason": "NO_ELIGIBLE_FIRM_QUOTE",
+        "rejected_completion_paths": 0,
+        "risk": {
+          "absolute_residual_seconds": null,
+          "actor_known_residual": null,
+          "actual_residual": null,
+          "adverse_residual_max": null,
+          "adverse_residual_min": null,
+          "peak_residual": null,
+          "projected_residual": null,
+          "unknown_seconds": null
+        },
+        "starts_at": 10,
+        "steps": 2,
+        "stopped": false,
+        "sweep_complete": false,
+        "sweep_specified": false,
+        "target_units": 5,
+        "trace_dropped": 0
+      }
+    ],
+    "profile_scope": "GENERIC_MODELED_NOT_VENUE_NATIVE_OR_OBSERVED_RFQ",
+    "projection_scope": "ACTUAL_STATE_PLUS_ELIGIBLE_HEDGE_COMMITMENTS_NOT_ALL_PRIMARY_COMPLETIONS",
+    "risk_scope": "DECLARED_FACTOR_AND_NUMERAIRE_NOT_FITTED_BETA",
+    "schema_version": 1
+  },
+  "public_print_liquidity": "NOT_ACCEPTED_AS_FIRM_QUOTE",
+  "schema": "quantbt.q12111.quote_scope.v1",
+  "status": "PASS_GENERIC_MODELED",
+  "venue_native_or_observed": "NOT_CERTIFIED"
+}

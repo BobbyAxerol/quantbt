@@ -1,0 +1,35 @@
+# Q121 R05 · Đối chứng Mode 1 có đo actual work
+
+**Status `PLAN_BOUND / INCONCLUSIVE_BENCHMARK`.** Giữ B0/ENTRY theo kết
+quả lịch sử vì hai arm thiếu bộ đếm thực đo. So sánh mới có identity và
+phạm vi riêng. Criteria theo [guide V1.4 §31.7](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-31)
+và [admission đã khóa](MODE1_FINAL_MATCHED_ADMISSION.md).
+
+| Input | Pin và phạm vi |
+| --- | --- |
+| Fixture | `tools/q121_runtime/public15_cases.py::make_case("wfo_mode1")`, SHA-256 `212075a1eca08ad59da4c89c483b7d075238c8e9c97bcc57e414feee40c4b287`. Tape `5b38cf86ee866e726c39ae670ba6bd7d1c449994d53afd1da73e9d520b57600b`. 4.096 daily bars tổng hợp, bốn fold 365 ngày, global Mode 1, 16 TPE attempts, seed 731, full trial ledger, compact finance, tắt prepared/reuse. |
+| Đối chứng | Native wheel có WorkCapture `796637c2b25773981833f2a0fdb51d05e03e83397c5eea525b94dc0ab128c393`, ELF `b2e51d79c7f8188837f15a6d07190a1e2b6dc40a92b770529faf9f8e765ae852`. Receipt `current-public-wfo-work-01/candidate.json` SHA `6ccc83e127f724b83ff83e671da9d70db116d9dc38771b8d921996ce2f7fcefe`. |
+| Ứng viên | Core A149 `076a486ceb9a392d14d58ed1a37341e285b2fcfd` và ELF ghi trong biên nhận A149. Ghim lại nếu ứng viên cuối đổi. Cùng SDK với hai ELF chỉ cấp claim so sánh thành phần native. Claim cả package cần core comparator đã ghim hoặc quyết định scope của owner. |
+| Adapter | Dùng worker đã kiểm `current-public-wfo-work-01/worker.py` SHA `ce02be9455f9b8e41e6a959cf574977cb8b54efd7a3313542e296c3a29521e84` và `bindings.py` SHA `88eb87a69ff98d9dc449f3cfd82f701702f0c5e203f7412cfa9cd0105f291b5f`. Đối chiếu origin và capability của mỗi arm trước khi tạo account. Dùng public factory và `capture_actual_work(..., lineage=True, legacy=True)`. |
+
+**Exit đủ điều kiện so sánh.** Một lượt public mỗi arm, tối đa 16 proposals
+và 129 invocation slots mỗi arm. So 15 trường financial, 14 tọa độ
+lineage và toàn bộ actual counters theo unit/schema, gồm native
+starts/result/error, scored steps, strategy dispatch, command, fill và
+FFI. Giữ work dở và lỗi. Xác minh oracle độc lập rồi mới đánh giá
+latency. Lượt cũ giữ 14.450.688 byte và đã đo 61 starts, 23.076 steps,
+1.543 fills, 61 FFI, callback `NOT_APPLICABLE`. Đây là đối chiếu custody,
+chưa phải số đo mới. Envelope tham chiếu mỗi lượt 120 giây, 2 GiB RSS,
+64 MiB scratch, 96 MiB retained, chạy một worker và giữ 5 GiB dự phòng.
+Kho cũ 528 MiB còn xấp xỉ 1 MiB trước A149, nên cần phong bì mới giữ raw
+đúng phạm vi trước khi thực thi. [Work receipt cũ](CURRENT_PUBLIC_WFO_WORK_REPORT.md)
+
+**Exit hiệu năng.** Giữ roster khóa 3 warmup + 20 lần đo warm ghép
+cặp + 5 cold mỗi arm, giữ thứ tự xen kẽ và báo cold riêng. Hai arm là
+56 lượt và 896 proposals, với cùng retention, work và economics. Giữ
+ba arm khi scope gốc yêu cầu. Áp dụng CI thống kê 95% đã khóa, block 4,
+16.384 draws PCG64 seed 731, tỷ số p50 ≤1,05, p95 ≤1,10, RSS ≤1,10.
+Thử eligibility trước. Q121 performance owner chốt scope arm, envelope
+đo và custody trước khi chạy timing. Chưa chạy benchmark cho hồ sơ này.
+[Comparator lịch sử](convergence-r05-comparator-admission.json) ·
+[Build A149](../oma/convergence-a149-a134-installed-reader.json)

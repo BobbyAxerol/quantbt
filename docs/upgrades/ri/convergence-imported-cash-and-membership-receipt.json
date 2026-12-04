@@ -1,0 +1,232 @@
+{
+  "admission": {
+    "bytes": 13931,
+    "path": ".maturin/convergence-acceptance/attempt-101/admission.json",
+    "sha256": "47cae9d55cd60777ddba44c57900e9b94dfe38ad204d9e7224580e6fdc84895e"
+  },
+  "cleanup": {
+    "observed_free_bytes_delta": 77824,
+    "observed_free_inodes_delta": 19,
+    "receipt": {
+      "bytes": 2240,
+      "path": ".maturin/convergence-acceptance/attempt-101/cleanup.json",
+      "sha256": "9c0a5248611fab121a50ebe19849da1321a64010cb3cbf84ec22accbefeceea3"
+    },
+    "retained_current_installs": [
+      "direct",
+      "rebuilt"
+    ],
+    "retained_pins": 13,
+    "status": "PASS"
+  },
+  "dupes_against_A088_A089": {
+    "a088": 0,
+    "a089": 0
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "qualification": {
+    "bytes": 4427,
+    "path": ".maturin/convergence-acceptance/attempt-101/qualification.json",
+    "sha256": "696b4596c33f49c47815aac980f72e1e0a9341a5721a83c717193d2a8204c47c"
+  },
+  "roles": {
+    "direct": {
+      "elapsed_test_seconds": 99.003,
+      "ids": 32,
+      "peak_rss_kib": 224608,
+      "raw": {
+        "json": {
+          "bytes": 1322,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.json",
+          "sha256": "7b1429ab7f92ba9f7fac5c7b66295193b9517327dc4e30282989a506fee7165f"
+        },
+        "log": {
+          "bytes": 556,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.log",
+          "sha256": "1a2a7f682474eaa6f253ee14e5057b97e9c9522394ba5ae4e921b2c58d647be9"
+        },
+        "time": {
+          "bytes": 959,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.time",
+          "sha256": "af26ad55ec0c116bf10fc4dc7f6dbc755d28017c5432de06be317c7706a5ce5e"
+        },
+        "xml": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.xml",
+          "sha256": "74ac230497c135b717687ed6bc7dd2a1b708c7c2d75077892bd1e980b57bcae1"
+        }
+      }
+    },
+    "rebuilt": {
+      "elapsed_test_seconds": 98.375,
+      "ids": 32,
+      "peak_rss_kib": 224840,
+      "raw": {
+        "json": {
+          "bytes": 1328,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.json",
+          "sha256": "ae09aa82cdf8b9a6ccffb5773b83b5bec88ccf6d2492c79692f945195de9a2ab"
+        },
+        "log": {
+          "bytes": 559,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.log",
+          "sha256": "bee97c7708425074d13ad5a2110d635c8cabe991dc66f4ef4f77351c1dde3391"
+        },
+        "time": {
+          "bytes": 955,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.time",
+          "sha256": "cdcd8405607834d22b7eb6cc001adbf8d3069432c8112bcccfdeac5ea8983b5f"
+        },
+        "xml": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.xml",
+          "sha256": "245324ff36bc00d07942f8c2b52e805526f539e9eaf6c33d0c8070e7ec724648"
+        }
+      }
+    }
+  },
+  "roster": [
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_foreign_receipt_and_payment_netting_to_zero_does_not_prove_zero_report_currency_cost"
+    ],
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_funding_vector_requires_the_original_typed_native_pages"
+    ],
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_identity_and_scope_cannot_be_repaired_or_silently_expanded"
+    ],
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_native_currency_vectors_partition_owners_without_assumed_fx"
+    ],
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_paid_funding_before_import_remains_a_lifetime_cost_after_owner_change"
+    ],
+    [
+      "tests.q12116.test_financial_action_funding",
+      "test_superseded_foreign_funding_zero_vintage_keeps_fx_activity_unavailable"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_client_may_lag_committed_fill_and_future_receipt_metadata"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_foreign_reporting_currency_requires_conversion_authority"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeInvalid0]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeInvalid1]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeInvalid2]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeInvalid3]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeUnavailable0]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_link_roots_nullable_values_and_unique_membership[<lambda>-OutcomeUnavailable1]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_multiple_accounts_or_currencies_require_broader_authority[account.plan_accounts]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_multiple_accounts_or_currencies_require_broader_authority[account.plan_currencies]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_package_membership_is_not_action_completion_or_an_admitted_profile"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_per_operation_conservation_cannot_be_replaced_by_global_net"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_receipt_before_availability_contradicts_native_admission"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_valid_or_future_receipt_metadata_is_not_current_client_knowledge[20]"
+    ],
+    [
+      "tests.q12116.test_financial_order_outcome_projection",
+      "test_valid_or_future_receipt_metadata_is_not_current_client_knowledge[999]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_mixed_receipts_restore_and_preserve_both_transfer_participants[isolated]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_mixed_receipts_restore_and_preserve_both_transfer_participants[pooled-cross]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[clock]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[owners]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_shared_transfer_receipt_blocks_both_actions_across_multiple_handoffs"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[correction]"
+    ],
+    [
+      "tests.q12116.test_imported_cash_receipts",
+      "test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[payment]"
+    ]
+  ],
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.ri_imported_cash_and_membership.v1",
+  "scope": {
+    "data": "Existing A078 modeled imported-cash, funding and ownership fixtures",
+    "original_or_signed_actual_cash": "OPEN_OWNER_AUTHORITY",
+    "ri_f": "NO_ACCESS"
+  },
+  "status": "PASS_SCOPED",
+  "tests_by_module": {
+    "test_financial_action_funding": 6,
+    "test_financial_order_outcome_projection": 15,
+    "test_imported_cash_receipts": 11
+  }
+}

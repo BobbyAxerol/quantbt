@@ -1,0 +1,67 @@
+{
+  "adjacent_public_installed": 133,
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "329dcd2ccc67b215a3d267caae1c8bdf0da28ade0557b415c6f4a03cb3db66a8",
+  "cold": {
+    "financial_replays": 0,
+    "original_modeled": 3,
+    "original_recorded": 3,
+    "original_restored": 3,
+    "prior_terminal_inventory": {
+      "borrowed-only": {
+        "checkpoint": "277a8ab5c834a3e24d4770adb139c565be850f91ee9c8f4af87923c52926a3cb",
+        "settled_liquid_base": -2
+      },
+      "covered": {
+        "checkpoint": "2fe308413cee55645099188ef277614055ba93b2c4f852a4d69bbccdc9a40f5f",
+        "settled_liquid_base": 0
+      },
+      "interest-overlap": {
+        "checkpoint": "033b994cbe70677a6a614e44ccff84ceb878f4cb55c44b12ed7eeab6a6258ce9",
+        "settled_liquid_base": -1
+      }
+    },
+    "refused_invalid_checkpoints": 6,
+    "restored_valid_checkpoints": 3,
+    "status": "PASS"
+  },
+  "exact_artifacts": {
+    "native-wheel": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "sdist": "8ad09477b4a529a4334ab3b5118854a7a600932d9aee476eac23e8e39f6d8dfd",
+    "sdist-wheel": "f1e8eb8373b5a197386f7d8d8b484f86725691364cf0437bdca3665acac6f58d",
+    "wheel": "f1e8eb8373b5a197386f7d8d8b484f86725691364cf0437bdca3665acac6f58d"
+  },
+  "final_validation_parent_sha256": "0616f6e1ee69402565518e31b14bcdae8a71be885fe323d0476cfdb5f7d5e6b9",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 141,
+  "rust_ignored": 12,
+  "rust_passed": 1035,
+  "scope": "native spot reduce-only with base debt and positive fees across recorded, modeled opportunity, depth, correction and audited QBTFC002 restore",
+  "software_gate_receipts": {
+    "build-core-integrity-02": "79ed985d88f3f80ff9844621a54aecbdda119955c7cff81b185bfb389f228b10",
+    "build-native-spot-debt-01": "46e5677b900c3cd509ebfec83dc0481df003f0a863c2f40a24a58a8309c050fc",
+    "current-spot-debt-checkpoints-sdist-wheel-02": "eb4069e558facf2830919bfb8064469a3143254daf4eda0eb2ae22020083e508",
+    "current-spot-debt-checkpoints-source-02": "793345fe6dd236d92e6b44538c87a9ab11eb9116765d1a82a348f26a95baca4f",
+    "current-spot-debt-checkpoints-wheel-02": "e4ff12b2b0350067c25f213d372ceaa095cb45195189708800ab82bb739c3366",
+    "maintained-sdist-wheel-02": "a9e77453e66479bd37d011090b2e1d70257b920289f632909634459f16b94253",
+    "maintained-source-02": "f59d4d470d66d67500cd7ad8c82bca855fd99d5fdfdd32283d3e068cc640d01c",
+    "maintained-wheel-02": "bdb9fb170d3fcc0ce403a41dc1e97028a4387947a51987d05893210f200bf7f9",
+    "native-spot-debt-regression-01": "fc44e61567bb0beb21e046b1177233fbe8b08e3c2dc0637438d450aaaf487264",
+    "public-adjacent-native-01": "11054234e3024dfdfea45abb8e58b0b33c081ddbe238c05d3fddc3027effcf0e",
+    "public-borrowed-spot-borrowed-only-01": "fe91b73e791d12cd3f675bf2ec2fa06b0ef171eef96313cc040e8a7ea8ff349d",
+    "public-borrowed-spot-checkpoint-and-modeled-01": "ecbad1700301daf3a27cea9d6c201f1cd4278d3a8b24610027331b0c7a923c65",
+    "public-borrowed-spot-covered-01": "752a41baae445980d29eeba2ef6b3269738d7288cb59a55c01715a66bcb434f4",
+    "public-borrowed-spot-interest-overlap-01": "16996ca1b1bea46656d4a8244734c1314550d4cca6022f212a6114b4e4527672",
+    "public-current-window-sdist-wheel-01": "278e68458a93ff8dad140b677e85837f1d26702976d3ff720b90e8b61bf79b7a",
+    "public-current-window-source-01": "189ee35f66e64b66bf77643c82b214e1e1b3f0c5260218a01ea8b38401ddd858",
+    "public-current-window-wheel-01": "343d813cb39573cc38a07b0fd0349ac7a90328a14fc629cd38b7089d5e012f7a",
+    "spot-debt-smoke-02": "33be54dff40522d44ae385dfb3b8f8184ec106b5209dfe39d77a5461cbbce2f0",
+    "strict-recorded-integrity-sdist-wheel-02": "d8553dd24261071fbdf6c4337c2237393c5b006892241afee7f4f9b62cd1571f",
+    "strict-recorded-integrity-source-02": "80298876245055c1e688540d88bb8671550001815374e389acf6424505afa230",
+    "strict-recorded-integrity-wheel-02": "9ef560aab694d3b6b95f9da32c02d6d0a57e1485dfb34f9acb81e273eaf745a4"
+  },
+  "source_window_controls_per_target": 4,
+  "status": "SCOPED_NATIVE_SPOT_LIQUID_OWNED_REDUCTION_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

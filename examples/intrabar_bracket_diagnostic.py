@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from quantbt import ExecutionContract, IntrabarIntentTape, QuantBTEndpoint
+from quantbt import ChronologicalOHLCV1, ExecutionContract, IntrabarIntentTape, QuantBTEndpoint
 from quantbt.core.orders import OrderCommand
 from quantbt.core.schema import OrderSide, OrderType
 
@@ -66,10 +66,16 @@ def event(symbol, frame, side, *, backend="python", callback=True):
     changed = side != np.r_[0, side[:-1]]
     target = pd.Series(np.where(changed, side*NOTIONAL/frame.close, np.nan),
         index=frame.index).ffill().fillna(0.)
-    endpoint = QuantBTEndpoint.event_driven(input_mode="strategy" if callback else "orders",
+    # The synthetic fixture defines one-hour candles with close-labeled timestamps.
+    opening_times = frame.index - pd.Timedelta(hours=1)
+    chronology = ChronologicalOHLCV1(
+        opening_ns=tuple(int(t.value) for t in opening_times), path="OLHC",
+    )
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=chronology, input_mode="strategy" if callback else "orders",
         backend=backend, profile="audit", initial_capital=20000., leverage=3.,
         fee_rate=.00045, slippage_bps=2., use_funding=False,
-        execution_contract="event_lifecycle_v3_next_open")
+    )
     if callback:
         result = endpoint.backtest(data=frame, symbols=[symbol], strategy=TargetCallback(target, symbol))
     else:

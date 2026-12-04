@@ -1,0 +1,142 @@
+{
+  "survey-compression.json": {
+    "path": "upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/survey-compression.json",
+    "receipt": {
+      "after": {
+        "bytes": 5371908096,
+        "inodes": 5641152
+      },
+      "before": {
+        "bytes": 5368573952,
+        "inodes": 5641152
+      },
+      "checked_host_processes": 187,
+      "compressed_sha256": "6737ca4cb49043800bf4d09a997cddda7e528b45c8803e2fe6e8d590d196081f",
+      "custody_index_entries": 539456,
+      "encoded_bytes": 135448,
+      "metadata_pins": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/docker.log": "617a847724a7c95b393716c757a259bf9256290015010cf4853a0f3fc1352ba8",
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/inventory.json": "2ba1ef5180074ee85718df2b739466a7cf4a85b98924d869c2a30838e06a6d4d",
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/journal.jsonl": "eb9454e4480abcafb9c6b78e311a22d300cea4d0b798c815905b9c8e347c4af8",
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/receipt.json": "aec8662c1f8d20b29e5cb2fba7f512c6b02617d606f1e05b7cb2ccfc9473a053",
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/survey-groups.json": "04ba9941daa50a78f43fce39aa6084810b43e3f4b02f64fa9667189d21c4b6e1",
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/survey.py": "850e3d2c7a03c30bafc542ea93c06ba8769045045303a3156b6903254b1c4664"
+      },
+      "operation": "LOSSLESS_COMPRESSION_OF_UNSEALED_GENERATED_SURVEY_OUTPUT",
+      "original_bytes": 3470000,
+      "original_sha256": "48783ce6791d39be913ee7cffa220416bdcbfae3affb90d62650b0d65778d721",
+      "recovered_bytes": 3334144
+    },
+    "sha256": "e011393b496e542f0d46a4462ef6cdebf26e728b40df1febaf8cc15c01f74b44"
+  },
+  "wheel_deduplication": {
+    "path": "upgrade/private/ri/RI-12/disk-wheel-content-dedup-99/verified.json",
+    "receipt": {
+      "after": {
+        "bytes": 5376454656,
+        "inodes": 5641096
+      },
+      "before": {
+        "bytes": 5361045504,
+        "inodes": 5641090
+      },
+      "checked_host_processes": 171,
+      "custody_excluded": 539456,
+      "observed_recovery_bytes": 15409152,
+      "pairs": [
+        {
+          "bytes": 2567139,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/direct-3/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1857131,
+            1857110
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/rebuilt-1/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/wheel-direct.json": "0045c75127249c0a40f689221ca8a5a51537cff3c28e187343a917895eaac7c5",
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/wheel-rebuilt.json": "b985a98d379f545135a878c58c18d8388524131c52fc96964c0e4ccd19e92f47"
+          },
+          "released_st_blocks": 5016,
+          "sha256": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8",
+          "shared_inode": 1857131
+        },
+        {
+          "bytes": 2564554,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-038-installed-direct-growth-97/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1862051,
+            1863822
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-038-installed-direct-growth-97/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-038-installed-direct-growth-97/retained-control/producer.json": "2680e40679249315ab1aae91c20c9c132b90d39e43645673535421d96666a9a8"
+          },
+          "released_st_blocks": 5024,
+          "sha256": "3799db9831b16b28af509d8bfbd183c1e11a47182d4cd1afba546bb8971bb995",
+          "shared_inode": 1862051
+        },
+        {
+          "bytes": 2562031,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-037-installed-percentile-96/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1861697,
+            1863470
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-037-installed-percentile-96/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-037-installed-percentile-96/retained-control/producer.json": "03b360c40232bd7630f99715510ab9de9a48d00ba4fba613667743af13243686"
+          },
+          "released_st_blocks": 5016,
+          "sha256": "974facc716de06940fa85c42eb7d142cb35c8e5a6891428e1f8b7127a29279e1",
+          "shared_inode": 1861697
+        },
+        {
+          "bytes": 2561484,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1861294,
+            1863276
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/producer.json": "2df91957ee8c05fa1fa97a87862cb8ad1340a37491bd7f7c5e6ee68f1159aaea"
+          },
+          "released_st_blocks": 5016,
+          "sha256": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519",
+          "shared_inode": 1861294
+        },
+        {
+          "bytes": 2561313,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1860673,
+            1860656
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/producer.json": "e6c46ed1044e42cb094a40e0d66b3b21372298674683a6aea5c16d0d6d2b1aa8"
+          },
+          "released_st_blocks": 5016,
+          "sha256": "c6f9fa48d8858476425a0f5477e5a44088060b2b427d4555aae03452e9d945e4",
+          "shared_inode": 1860673
+        },
+        {
+          "bytes": 2561266,
+          "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-033-installed-depth-fok-residual-94/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "original_inodes": [
+            1859966,
+            1861080
+          ],
+          "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-033-installed-depth-fok-residual-94/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "receipts": {
+            "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-033-installed-depth-fok-residual-94/retained-control/producer.json": "933a6516246584c2846bd3b65d68605ca3698682542c1cc82f6aee14bdcfa9cb"
+          },
+          "released_st_blocks": 5008,
+          "sha256": "3ad00e693aed0b4598a59c7dfea8776cfcae0829be8f1678b9be9033d09a35e8",
+          "shared_inode": 1859966
+        }
+      ]
+    },
+    "sha256": "06d468937e035d27df50522c7c729ae752e0ce1ae61f7811a359775728abb357"
+  }
+}

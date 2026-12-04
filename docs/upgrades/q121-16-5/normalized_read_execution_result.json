@@ -1,0 +1,560 @@
+{
+  "audit_sha256": "f1aae19e13ec5804074d3d626f7fc6ba88fbdefa9356350a0e811a0328218c62",
+  "cases": [
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/blobs",
+      "blocked_slots": [],
+      "case_id": "K01",
+      "commands_prepared": 2,
+      "execution_readiness": "AWAITING_NATIVE_ADMISSION",
+      "final_source_status": "SYNTHETIC_CONTROL",
+      "fx_events": 0,
+      "liquidity_events": 3,
+      "native_execution": "NOT_RUN",
+      "refs": {
+        "lowering": {
+          "encoded_bytes": 611,
+          "encoded_sha256": "57ce8ddb4113d3112a9d308907bcd0433e525d92618dd5d59a820f527039e1cc",
+          "encoding": "gzip",
+          "raw_bytes": 2213,
+          "raw_sha256": "1fb4aab7252ed5236b670dde2e59510c6866d601fb50b8e7657eb9c8bb1a95e6"
+        },
+        "request": {
+          "encoded_bytes": 1298,
+          "encoded_sha256": "4463c0c1a4e9ca31e38905fb39af16236345eeb6e0ab950fa3acece4e9c72dcf",
+          "encoding": "gzip",
+          "raw_bytes": 4398,
+          "raw_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694"
+        }
+      },
+      "request_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694",
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_envelope_v1",
+        "liquidity_execution_v1",
+        "order_execution_v1"
+      ],
+      "reused_manifest_sha256": "fa14ed4448536707e03b13bc90157ff98afdd53a2e7302fe9c1258bb34c63048",
+      "reused_request_manifest": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/K01.json",
+      "terminal_valuation": null,
+      "valuation_invalidation_hold_count": 0
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/blobs",
+      "blocked_slots": [],
+      "case_id": "K02",
+      "commands_prepared": 3,
+      "execution_readiness": "AWAITING_NATIVE_ADMISSION",
+      "final_source_status": "SYNTHETIC_CONTROL",
+      "fx_events": 0,
+      "liquidity_events": 3,
+      "native_execution": "NOT_RUN",
+      "refs": {
+        "lowering": {
+          "encoded_bytes": 666,
+          "encoded_sha256": "d6290b896dcf052837ba1ba65f577733571de2f5f8f4183c9e6ceea6f4366654",
+          "encoding": "gzip",
+          "raw_bytes": 2487,
+          "raw_sha256": "9c3f421c83ef1470310215ef5b61cd1c83cd4868587af3fc5bb8f50c20911b46"
+        },
+        "request": {
+          "encoded_bytes": 1345,
+          "encoded_sha256": "fa8abf442f06655c457410e42d668751c25056ea63da32f8bf8e1065580d35f7",
+          "encoding": "gzip",
+          "raw_bytes": 4769,
+          "raw_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02"
+        }
+      },
+      "request_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02",
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_envelope_v1",
+        "liquidity_execution_v1",
+        "order_execution_v1"
+      ],
+      "reused_manifest_sha256": "779c910acf4559e9776ba02c28393a54bd30c7178de7dd998121f3c2384cd838",
+      "reused_request_manifest": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare/K02.json",
+      "terminal_valuation": null,
+      "valuation_invalidation_hold_count": 0
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W0-BASE",
+      "final_source_status": "PREFIX_VALID_WITH_MODELED_CLOCKS",
+      "lowering_ref": {
+        "encoded_bytes": 834282,
+        "encoded_sha256": "c48626b491c4a7f6a98138f994b6ef18ac4b2fcd4965f169d2804575f72c841d",
+        "encoding": "gzip",
+        "raw_bytes": 15079985,
+        "raw_sha256": "629a285934f601e0ce617929b252e19a5d6fcc4647027d8141b8c202bd2ec3b2"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 3,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 109
+    },
+    {
+      "blocked_slots": [],
+      "case_id": "W0-COMPETE",
+      "final_source_status": "PREFIX_VALID_WITH_MODELED_CLOCKS",
+      "lowering_ref": {
+        "encoded_bytes": 834221,
+        "encoded_sha256": "3cf215e830fe1156a42a45ddbc4a8a6ffb19bbe8bda89c81f3c7167e0786d51b",
+        "encoding": "gzip",
+        "raw_bytes": 15080221,
+        "raw_sha256": "b5e91d2bacb47e17434d294bd6a58637f216b0b1d830f5f4fa6874cccdc6bbc4"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 4,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 109
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W0-GAP",
+      "final_source_status": "LABELED_GAP_QUARANTINE",
+      "lowering_ref": {
+        "encoded_bytes": 77030,
+        "encoded_sha256": "33b34b951602ab0d37f2f1262f19b007f467b3788154525e6407f30a7b620299",
+        "encoding": "gzip",
+        "raw_bytes": 3134992,
+        "raw_sha256": "89e7e2b4e2d8e0383acac45ae98d81c121c70d55c0b5453faacc780c18e6b91e"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 0,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 21
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-BASE",
+      "final_source_status": "PREFIX_VALID_WITH_MODELED_CLOCKS",
+      "lowering_ref": {
+        "encoded_bytes": 900961,
+        "encoded_sha256": "3b397035d926cccbf4c3591fc2fbd53d17ba321dae34f9955e85e655a84b1baa",
+        "encoding": "gzip",
+        "raw_bytes": 16427926,
+        "raw_sha256": "440231ddfd8eba0872fc87058ee643059310d2fe79f61c7350f4f94d48f57ee9"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 2,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 191
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 1
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W1-COMPETE",
+      "final_source_status": "PREFIX_VALID_WITH_MODELED_CLOCKS",
+      "lowering_ref": {
+        "encoded_bytes": 900923,
+        "encoded_sha256": "e4425eee8399f1ae5d91db21fa855be3157985bc584892c189ada200775c5625",
+        "encoding": "gzip",
+        "raw_bytes": 16428007,
+        "raw_sha256": "cbf419103738fecac4c17051fb091679d2b7fec80a4ab19d624f7cb3854e9662"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 2,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 191
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-GAP",
+      "final_source_status": "LABELED_GAP_QUARANTINE",
+      "lowering_ref": {
+        "encoded_bytes": 87540,
+        "encoded_sha256": "2e07d351a4dad674af3cb2d37a7e552f46e826ff10c96731b09da7175dd44736",
+        "encoding": "gzip",
+        "raw_bytes": 3456364,
+        "raw_sha256": "e860330884b0258436a8488b428fcf635708bdc54e745acca67642e7ef81f76c"
+      },
+      "native_execution": "NOT_RUN",
+      "prepared_slots": 0,
+      "registered_slots": 4,
+      "status": "HELD_FX_INVALIDATION_UNREPRESENTABLE",
+      "valuation_invalidation_hold_count": 24
+    }
+  ],
+  "checkpoint_gzip_decodes_during_audit": 0,
+  "cleanup": {
+    "after_free_bytes": 12502159360,
+    "audit_sha256": "f1aae19e13ec5804074d3d626f7fc6ba88fbdefa9356350a0e811a0328218c62",
+    "before_free_bytes": 12502155264,
+    "busy_owners": [],
+    "host_pids_checked": 166,
+    "mismatches": [],
+    "native_calls": 0,
+    "new_source_decodes": 0,
+    "observed_free_delta_bytes": 4096,
+    "protected_files": 5168,
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05"
+    ],
+    "resources": {
+      "combined_retained_bytes": 16498688,
+      "free_bytes": 12502159360,
+      "free_inodes": 6204276,
+      "phase_nonraw_bytes": 28758016,
+      "ram_available_bytes": 6967218176,
+      "raw_bytes": 192135168,
+      "scratch_bytes": 0
+    },
+    "schema": "quantbt.q121165.normalized_read_cleanup.v1",
+    "status": "PASS"
+  },
+  "command_receipt": {
+    "elapsed_seconds": 35.8871941389516,
+    "failure": null,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "normalize",
+    "native_calls": 0,
+    "peak_sampled_owned_rss_bytes": 362303488,
+    "real_normalized_reads": null,
+    "returncode": 0,
+    "status": "PASS"
+  },
+  "cumulative_charged_command_seconds": 556.9901464398718,
+  "current_resources": {
+    "combined_retained_bytes": 16502784,
+    "free_bytes": 12501872640,
+    "free_inodes": 6204251,
+    "phase_nonraw_bytes": 28762112,
+    "ram_available_bytes": 6977400832,
+    "raw_bytes": 192135168,
+    "scratch_bytes": 0
+  },
+  "delta_pins": {
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/K01.json": "1a5ddb6f56662c50fc697943145c1e0a18d40890d4f3b7dc742e4649f1c60368",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/K02.json": "84d10de30df9b6926454b2920d9cb5cfa3a13ff7b4c85f4655b91d6b49a26d74",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W0-BASE.json": "fd1d98248e0dc2cdf6948bf9f5d3c5076bce8f3a1081590e3d32a5b3a351614c",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W0-COMPETE.json": "3bab794064e34d7120e869788e61646bd219718c032a94aee4bac71a7a239ce2",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W0-GAP.json": "04f132cfdae6195181dba5e3cd986ef282175c66739389adc7f8bd649bddad9e",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W1-BASE.json": "f04de2e0920f112537132ea3f7c4aedad362d44e83678ea1b326bed806db3212",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W1-COMPETE.json": "ef7cff2bab6d0d0f94ad7300d83aaaa654d50a9211566dc8a6d2c3d61a9da001",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/W1-GAP.json": "667098d1950b5de157217af800da84bd254aa5d878320494b4e4a220ed3d1034",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/2e07d351a4dad674af3cb2d37a7e552f46e826ff10c96731b09da7175dd44736.blob": "2e07d351a4dad674af3cb2d37a7e552f46e826ff10c96731b09da7175dd44736",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/33b34b951602ab0d37f2f1262f19b007f467b3788154525e6407f30a7b620299.blob": "33b34b951602ab0d37f2f1262f19b007f467b3788154525e6407f30a7b620299",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/3b397035d926cccbf4c3591fc2fbd53d17ba321dae34f9955e85e655a84b1baa.blob": "3b397035d926cccbf4c3591fc2fbd53d17ba321dae34f9955e85e655a84b1baa",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/3cf215e830fe1156a42a45ddbc4a8a6ffb19bbe8bda89c81f3c7167e0786d51b.blob": "3cf215e830fe1156a42a45ddbc4a8a6ffb19bbe8bda89c81f3c7167e0786d51b",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/c48626b491c4a7f6a98138f994b6ef18ac4b2fcd4965f169d2804575f72c841d.blob": "c48626b491c4a7f6a98138f994b6ef18ac4b2fcd4965f169d2804575f72c841d",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/blobs/e4425eee8399f1ae5d91db21fa855be3157985bc584892c189ada200775c5625.blob": "e4425eee8399f1ae5d91db21fa855be3157985bc584892c189ada200775c5625",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/intent.json": "da0205fdded76bd230c6bacf52ee4de3f84a3d4ee35a917e732777eb7b61e9ab",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/05dcf2d0ab06b91de8c213d39b2d2977e3a2315aad37b898620a2b5c05b4411e.blob": "05dcf2d0ab06b91de8c213d39b2d2977e3a2315aad37b898620a2b5c05b4411e",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/07b3cbd968d99ad8d3a41f598f0fa34a683cd660be6b0837d810b677bb70f169.blob": "07b3cbd968d99ad8d3a41f598f0fa34a683cd660be6b0837d810b677bb70f169",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/0be99230004ee866fc25b3c9121513797d0ab853d6092047cfbe8c679ab6a075.blob": "0be99230004ee866fc25b3c9121513797d0ab853d6092047cfbe8c679ab6a075",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/304c1195725bee398f72818bf7f15b429202d11d276914ffbf1d735f21ab5f1e.blob": "304c1195725bee398f72818bf7f15b429202d11d276914ffbf1d735f21ab5f1e",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/3d10b46acb20edd94d04e224262db803123aa8f1ab449dda77c4cf26d82a35ff.blob": "3d10b46acb20edd94d04e224262db803123aa8f1ab449dda77c4cf26d82a35ff",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/421b3525033c88a180bbc91d09781bc06f818e49b973ddc7045def3375a068af.blob": "421b3525033c88a180bbc91d09781bc06f818e49b973ddc7045def3375a068af",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/46127b27ca13e2d5e1cd360cd7e2f62616e884feda8403c916296452855e1810.blob": "46127b27ca13e2d5e1cd360cd7e2f62616e884feda8403c916296452855e1810",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/4f93864d93673b54afe36efd3d88055b36fb3a788c4353148bea07d004ca8035.blob": "4f93864d93673b54afe36efd3d88055b36fb3a788c4353148bea07d004ca8035",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/53e7ba7a9bb67a725dd1fd9d8357eaa06c329264b26b130a88089b975a996bc5.blob": "53e7ba7a9bb67a725dd1fd9d8357eaa06c329264b26b130a88089b975a996bc5",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/6b8f8f75ac563931db64f39d5ec206adafa2401ca082974a2015af46326bae94.blob": "6b8f8f75ac563931db64f39d5ec206adafa2401ca082974a2015af46326bae94",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/7079b88ffd15b6d808c035db50bf34e5708d5f53fd9b138fc20604b1cb3076f5.blob": "7079b88ffd15b6d808c035db50bf34e5708d5f53fd9b138fc20604b1cb3076f5",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/73ce0b1627338bd612db5f70985d79d37a2c4d54fe3388d25ccb4a4d6c5704b1.blob": "73ce0b1627338bd612db5f70985d79d37a2c4d54fe3388d25ccb4a4d6c5704b1",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/86810e4adb5fc77d6bc1970b9849165630546d60d1440cd69feae733673f2ea6.blob": "86810e4adb5fc77d6bc1970b9849165630546d60d1440cd69feae733673f2ea6",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/87a84a16d4b9a3da1d61fd898144fe6c2957d0c986565b3e69af1299b3ff64fe.blob": "87a84a16d4b9a3da1d61fd898144fe6c2957d0c986565b3e69af1299b3ff64fe",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/910d21fdf9237e7eca221dc5bdd3e0399ca396cc0d93a1258c80dd47829d2d59.blob": "910d21fdf9237e7eca221dc5bdd3e0399ca396cc0d93a1258c80dd47829d2d59",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/ad01a41d37d706093fac4d9a70cb8c7be110c3bbbcb7d8193fa4b4b942e143c2.blob": "ad01a41d37d706093fac4d9a70cb8c7be110c3bbbcb7d8193fa4b4b942e143c2",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/b109b5a783bea148dfbb5e118d9198ffae6e81d0ab74164bd1f82d6124023f15.blob": "b109b5a783bea148dfbb5e118d9198ffae6e81d0ab74164bd1f82d6124023f15",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/cbc0fc33a78465206b58b26a0171ac5ebf9d3b25baa31e36d76b00a677e1697b.blob": "cbc0fc33a78465206b58b26a0171ac5ebf9d3b25baa31e36d76b00a677e1697b",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/d5ce396e47280cb9974d0f13af97e81aa97fe6448a644799431f95a1be208b4d.blob": "d5ce396e47280cb9974d0f13af97e81aa97fe6448a644799431f95a1be208b4d",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/blobs/f5de7b125ce92cb3bfda728992199b2bd17c25003105eb1100754fba483552dc.blob": "f5de7b125ce92cb3bfda728992199b2bd17c25003105eb1100754fba483552dc",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0000.json": "575cf419428ac7c3437368a87dbb572a5e5cd514adc5e13bfbb80f500b6f84bc",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0001.json": "3dd7bfc74543c916d60ec235afc1e8a43ef6cd2f4194fccbe397d1c330e08b13",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0002.json": "097d951cc85ee54d7bb24b29670c0aba0b89ed59526f8348e7ab9942e6edc036",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0003.json": "1d03b23714a238adc230d61d2c5d15a81ff942b65443bfd3a6e884eb9f09d264",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0004.json": "3bb436f7c30ca7c87e72ca6de71e6b0752daa1f3dcfd4efb54deed3f97602897",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0005.json": "ec0102c3a82c326bad0a5317022a48bde2920404929ac6eac46f93ecce1bd793",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0006.json": "fe63d6a137a3944a82f39f8390c093e88be5e45dc3728d1267d7ecf1e1ed8bcb",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0007.json": "482c1792d5c8b95d0403cb2658f6714c1b520944d031858a222670560d816572",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0008.json": "b58e06df5245e35e007f354c5a52f3f1df19b5db727bbebbfd82b363f452a767",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0009.json": "1e4fdb596e15f8fcfe95ae8401b82313687f00a424c2f6bd85474858d94cb515",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0010.json": "13e46ba3ea78ba918bf038801c135002b10054626ca78002871d3e396f388ff7",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0011.json": "4ae8ba9000d3632e45101bbfbfe7ce55059cc4bfa1d7a23d2a2edf6782038b68",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0012.json": "a3c5a41075019d615134f8c5afdb5ff9c6663504f577dc63e298874974776368",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0013.json": "794849d1a0e6e72f252f3c5f133e2e38579fe641703db4c0ce3dcb72663c8166",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0014.json": "0a697b02e2c810855f9ebfe8a0acd91b959d7e8742796aa979f81f747081189f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0015.json": "df1c108a7277ddc54a3e1e53ad4d532e37a911cfa8f976b069c905fa1daedb3a",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0016.json": "12457f3616fd3bcbde28608dd2adb3a721988a4b9bb26e07bf01e4de6be344d9",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0017.json": "f9d4b421c0a568863688332dc723dcab0800528da16a45d00d9a4882d200e4d5",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0018.json": "5f3de14e78c191479f0ccdcaad255729d753c04e0dadc5b76ee638d952cc1f65",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0019.json": "3eda560c4a84fa4178fe06d6ed8dd57e48583489d4ccf30fe4092b25bb166159",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0020.json": "a6bbe0d508a451a59e226431fd98e630a25f39584ff51ef6f762f3307684793c",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0021.json": "9239617264a41edefe22f25425e92e578191820930faf2524ddf6a476809ff90",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0022.json": "e981e5e9e5ede7e4efc18875417bb10e4e0b808e96dfae7a35377bbb863f4607",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0023.json": "273434a573258e16ed3a7e4fb4eced96166ccd73712d99e98fa7e28bd938f3b0",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0024.json": "6c85af7baaf9af543f204c08a55ff2ea052b8d7557e6387248d747dc0b47ed83",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0025.json": "4caee3bf087acc9a1c36c27395ba87efe9fb7cb1f3c998f96a236a2c2ae2b64f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0026.json": "eefaf53886d7797530088b5ce670c0f3fb12fcb52446b7d10e7b0167cd9908af",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0027.json": "993c10e1cdc3a13f65b43d89244770b97682a7c3555155d5c9c741cfd13bdc36",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0028.json": "44c16697854d17f991fa4a98ede0d4657a0994ff23a2c37856de3c3a4a79e155",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0029.json": "ee7e51f556e8d9625b970655c9b5ddc338c9e3d4ae402c7e880c149fd915eedd",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0030.json": "cf42bf63d5cf05f11d20405444ef142da5aedecec12e18e209d342767cb15b22",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0031.json": "d9e9fecb73765a782c2817c84ce3c476f7ca39b1fc8e4d1a90205a9baf6acb9f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0032.json": "1d1a9ecca67e69aa6149765a1ae54bf609528ba3a5f7114c6688eb6eb18a08fc",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0033.json": "ba902008b30d30b803c9b2db47500f41bb9509ff488cdac0385ae1f2a169f1d6",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0034.json": "614911357db526a4fed712831a5d5c73ddba2a9becaffb5dc1939faad3b4e8de",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0035.json": "106ceac01aeae53eb45588c884d284c0f4e1e86d30631b087c90f93d208d4a04",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0036.json": "73e425429aa9725f788f03ebd57a820f9ef2d5dbd382eda0192cf087a07df20b",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0037.json": "bfe010b052d419e11b484cdde6e2cef519e9f3e29e8930a61e095dafd3fd2ec0",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0038.json": "624cb1bd2ae4421c2eafdeb928f7f6831f485787b4fff35268c72b022e08b361",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/event-0039.json": "b13b08956fd94c61000af1e591df9dea7686228e83c02e64d341cac70db5564d",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/progress.json": "0332ecf2a484d555e44295afca451984faafb08cf7fce36117a1fe1390b35258",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/receipt.json": "f7572bdf3ea625333c8ea279aa33e78627d4145b608a7c6db98e87bccbe6fd7a",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/request-manifest.json": "acb452e3cf1d0845913ab3f29f09f547fc876d9629efbc4506ca953b4af4e4c2",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/result.json": "2189268dae1f330cd5850c52062de1c2ca46125054706d84343fd96a2548789f",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalized-read-approval.json": "69a7a32d56626cc20a45e3079e4c1fee2a523ae7abc5129d9fcdbfb35f82a487",
+    ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalized-read-registration.json": "8ed7e73588640b1d0342388d74e4b031512b445f0356939e0d6ce565560eecda",
+    "docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_ADMISSION.md": "6fa1a49c412aad6aaed8dc78201c2c315935a331f80c8566c0d36d0e59c93bf7",
+    "tools/q121_runtime/normalized165_exit.py": "3013fffc41f5c05a3e2a1f8805fe62e4be1033d47200f9685cfe78791c06000f"
+  },
+  "financial_economics": "NOT_EVALUATED",
+  "native_calls": 0,
+  "native_execution": "NOT_RUN_NOT_AUTHORIZED",
+  "new_source_decodes_during_audit": 0,
+  "notes": [
+    "Original registration/terminal remain historical, activation is append-only.",
+    "Source gzip expansion differs from controller compressed-byte custody hashing.",
+    "Partial historical timeout is not a matched runtime or a retroactive PASS."
+  ],
+  "phase_status": "OPEN_NOT_16_6",
+  "predecessor_terminal_sha256": "f923038ac47a15befe7e563a7a88b2be651ff426d8c742e5d139799007ad225d",
+  "prior_synthetic_result_unchanged_sha256": "f57a3fd8c1b870a49f7dbe028c493b22432de17ac47e830fa9515d1c51490e5f",
+  "progress": {
+    "completed_reads": 2,
+    "cumulative_decompression_upper_debit": 1806944841,
+    "historical_decompression_upper_debit": 1798934685,
+    "journal_head_sha256": "fea4385c810222d0f2ef7a707f3be001876f4f595d9873df89315936bc7a99a6",
+    "normalized_expanded_bytes": 8010156,
+    "normalized_reserved_bytes": 0,
+    "read_intents": 2
+  },
+  "registration_sha256": "8ed7e73588640b1d0342388d74e4b031512b445f0356939e0d6ce565560eecda",
+  "resources": {
+    "combined_retained_bytes": 16465920,
+    "free_bytes": 12502536192,
+    "free_inodes": 6204252,
+    "phase_nonraw_bytes": 28725248,
+    "ram_available_bytes": 6960893952,
+    "raw_bytes": 192135168,
+    "scratch_bytes": 0
+  },
+  "schema": "quantbt.q121165.normalized_read_execution_result.v1",
+  "source_reads_from_worker": 2,
+  "stage_timings": [
+    {
+      "elapsed_seconds": 0.172649475,
+      "phase": "control.K01",
+      "source_data": null,
+      "window_id": null
+    },
+    {
+      "elapsed_seconds": 0.017239714,
+      "phase": "control.K02",
+      "source_data": null,
+      "window_id": null
+    },
+    {
+      "elapsed_seconds": 2.917392742,
+      "phase": "source",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 2.90384243,
+      "phase": "normalized-read",
+      "source_data": {
+        "count_validated": true,
+        "crc_validated": true,
+        "cumulative_decompression_upper_debit": 1802746787,
+        "expanded_bytes": 3812102,
+        "row_count": 10629,
+        "rows_ref": {
+          "encoded_bytes": 399111,
+          "encoded_sha256": "4f93864d93673b54afe36efd3d88055b36fb3a788c4353148bea07d004ca8035",
+          "encoding": "gzip",
+          "raw_bytes": 5875250,
+          "raw_sha256": "2b3ff7b5a76c1b7c6f2c1dd7a7627c919891d988e3d5a41d14442b42d764790d"
+        }
+      },
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 0.003113159,
+      "phase": "bootstrap",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 2.388282653,
+      "phase": "lower.BASE",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 0.024357618,
+      "phase": "seal.BASE",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 2.243527095,
+      "phase": "lower.COMPETE",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 0.005521114,
+      "phase": "seal.COMPETE",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 0.342298548,
+      "phase": "lower.GAP",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 0.006577575,
+      "phase": "seal.GAP",
+      "source_data": null,
+      "window_id": "W0"
+    },
+    {
+      "elapsed_seconds": 2.862754218,
+      "phase": "source",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 2.847958034,
+      "phase": "normalized-read",
+      "source_data": {
+        "count_validated": true,
+        "crc_validated": true,
+        "cumulative_decompression_upper_debit": 1806944841,
+        "expanded_bytes": 4198054,
+        "row_count": 11387,
+        "rows_ref": {
+          "encoded_bytes": 434062,
+          "encoded_sha256": "73ce0b1627338bd612db5f70985d79d37a2c4d54fe3388d25ccb4a4d6c5704b1",
+          "encoding": "gzip",
+          "raw_bytes": 6492658,
+          "raw_sha256": "a9e0d1ff278929c519ff3ce8b60b3dc73ad2fa186186a03a12ae44c1c238ff9f"
+        }
+      },
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 0.01777836,
+      "phase": "bootstrap",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 2.461699237,
+      "phase": "lower.BASE",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 0.011709965,
+      "phase": "seal.BASE",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 2.634506258,
+      "phase": "lower.COMPETE",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 0.008264367,
+      "phase": "seal.COMPETE",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 0.404514407,
+      "phase": "lower.GAP",
+      "source_data": null,
+      "window_id": "W1"
+    },
+    {
+      "elapsed_seconds": 0.005455255,
+      "phase": "seal.GAP",
+      "source_data": null,
+      "window_id": "W1"
+    }
+  ],
+  "status": "NORMALIZED_READ_PASS_SOURCE_REQUESTS_HELD"
+}

@@ -1,0 +1,45 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "28c835165fec2f873083f1ecc8f1bde3b8111201277056d59080e92c0ff2793c",
+  "cold": {
+    "accounting_replays": 0,
+    "candidate_native_books": 24,
+    "historical_native_books": 6,
+    "imported_refusals": 6,
+    "qualified_distinct_histories": 6,
+    "status": "PASS"
+  },
+  "current_unchanged_rust_ignored": 12,
+  "current_unchanged_rust_passed": 1035,
+  "exact_artifacts": {
+    "native-wheel": "48afc8e59bff422e76fbfd220a1035274e303696d38d430e7c9634b5340ebb01",
+    "sdist": "08721f00fa7f4c63b660833fca98c763359e59a5bd0751ccddc341c50bdcc11e",
+    "sdist-wheel": "36ee3d72458b4fe67731cab63ddeac0363d2ae613c0f167ccce983a4726fac2a",
+    "wheel": "36ee3d72458b4fe67731cab63ddeac0363d2ae613c0f167ccce983a4726fac2a"
+  },
+  "final_validation_parent_sha256": "f3cdd5bd631aee6513aed7fdb4c437774c80c348dc4c04a212ef6ab5a3f5fd23",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 115,
+  "scope": "V6 native imported linear product profile and closed inventory across independent audited owners",
+  "software_gate_receipts": {
+    "build-core-integrity-01": "abaaffe95d8eae6b1414cafac15ef89605683177f798b282fb665a634c030be1",
+    "maintained-sdist-wheel-01": "99506bd20f1a759d73349b175f64474bb643c1f2cbd7138ab7fff08b131791f7",
+    "maintained-source-01": "f70b112bc0aa4b81a3a73113ab98583c01dc4c9cd8bd1dbdb2945bc190e820a2",
+    "maintained-wheel-01": "5b41a34216282401c70c930b90c389b91014e6ec0f5cf9a7cb8aef91e9f0d4c7",
+    "public-product-import-cross-04": "ff3a3dcc5c3f20c2dc85aebc4078cfee1451651921ac3d967db1795dd37c3105",
+    "public-product-import-isolated-04": "df73aa94a345b06ff9f4319893be8290d380926ef2ce2e17ae496336911056aa",
+    "public-product-import-sdist-wheel-cross-01": "693badd468cee1e4d8a1886cb618ac93604c32e0683b2ba0c610c73291682fc8",
+    "public-product-import-sdist-wheel-isolated-01": "502197c9ced6a4fc36f4419bdfcda6aefc7df229c60e581c469097d089ac15c6",
+    "public-product-import-smoke-01": "ac7f6b60e179ae7736272183e767ab232629fe464cc08e626013e98f98440060",
+    "public-product-import-source-cross-01": "e6ac212c0545785842df22a9ce8e00e21b7b7ba5d7f3fb754e17a6cbb7b67369",
+    "public-product-import-source-isolated-01": "4c2021a976a37fd080123fe0b9f94842ecc78e474b77b90e68b3b90a97a57a7e",
+    "public-product-import-wheel-cross-01": "874ba7c5ac32c846be242266903d5154cb4f38491962356b9c374ed1bdc07c19",
+    "public-product-import-wheel-isolated-01": "5325602f31d51d9251160d7beddeed77ad8ed95368ea661e33c22fffe1058270",
+    "strict-recorded-integrity-sdist-wheel-01": "ca7d9d9d972856804435e74c70849eb0f731e045fc69e1187aa54ce6cc6ca915",
+    "strict-recorded-integrity-source-01": "a1e27e489380f9b89e8f0633db2b2320f064bbfea516788e028cdf4995bf8b10",
+    "strict-recorded-integrity-wheel-01": "aa35e03c648fa801a21a9a23cc7a4165db7061159a60dbf2e779e1553d582bc2"
+  },
+  "status": "SCOPED_V6_IMPORTED_PRODUCT_TRADING_BOUNDARY_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

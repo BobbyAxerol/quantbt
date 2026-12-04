@@ -1,0 +1,429 @@
+{
+  "artifact": {
+    "core": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "590baa7f76b5892416a5931f2c74607b627b51c853773c6fb75a73634fd4083e",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "50067f986631a6307ba579ae46ea300a556c4bb2b4efdf8e1ea7a06975e48d0d",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "590baa7f76b5892416a5931f2c74607b627b51c853773c6fb75a73634fd4083e"
+    },
+    "installed": {
+      "direct": {
+        "sha256": "7280b93ae5add749a249062ad5c2f11fdb82ebcc13ee204f41d172a105f80184"
+      },
+      "rebuilt": {
+        "sha256": "525b7a60f2ca23c1c7e8e33d2641e6249c489edf713410f499bb2669eccc4b55"
+      }
+    },
+    "linux_elf_linkage": {
+      "path": ".maturin/convergence-acceptance/attempt-002/native-elf-linkage.log",
+      "sha256": "ea1af53b39115b8d1d5481f92b78d8d6ab5fec09bba0afab8012e216f342ccd1"
+    },
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "86c16a4a0a1fa79d5f016e15217c4756a2530d0f5ef1eca021de2998f388f05f",
+      "sha256": "3c775daee5b2489064e524c1282c943a5bfefe03db4ed1b56c15f56eea30a04b",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "cleanup": {
+    "observed_free_bytes_delta_total": 1387855872,
+    "observed_free_inodes_delta_total": 11498,
+    "receipts": [
+      {
+        "host_processes": 179,
+        "observed_free_bytes_delta": 813076480,
+        "observed_free_inodes_delta": 1993,
+        "path": ".maturin/convergence-acceptance/attempt-001/cleanup-receipt.json",
+        "reinstall_required": false,
+        "retained_allocated_bytes_before": 6815744,
+        "sha256": "d253c23e1783bce4677ade8cea9a4a73db75ff386a32e0c76f26972d38aebca3"
+      },
+      {
+        "host_processes": 177,
+        "observed_free_bytes_delta": 574705664,
+        "observed_free_inodes_delta": 9458,
+        "path": ".maturin/convergence-acceptance/attempt-002/cleanup-receipt.json",
+        "reinstall_required": true,
+        "retained_allocated_bytes_before": 20992000,
+        "sha256": "c95f8cd6b81bc91bb6ace32ced77f5003e871713ab0981a620b2bc90539976d1"
+      },
+      {
+        "host_processes": 177,
+        "observed_free_bytes_delta": 65536,
+        "observed_free_inodes_delta": 45,
+        "path": ".maturin/convergence-acceptance/attempt-003/cleanup-receipt.json",
+        "reinstall_required": false,
+        "retained_allocated_bytes_before": 6389760,
+        "sha256": "d2e4f9655f50571c78b4592942712055cfddb781c29c8915116bedd0f187d4b4"
+      },
+      {
+        "host_processes": 177,
+        "observed_free_bytes_delta": 8192,
+        "observed_free_inodes_delta": 2,
+        "path": ".maturin/convergence-acceptance/attempt-004/cleanup-receipt.json",
+        "reinstall_required": false,
+        "retained_allocated_bytes_before": 311296,
+        "sha256": "4814ebe781d839f0c9968ed1f847e7b87c75e94228c206966e22047b91336216"
+      }
+    ]
+  },
+  "execution": {
+    "abi": {
+      "direct": {
+        "final_exit": 0,
+        "first_probe_exit": 1,
+        "sha256": "de307928defe649fbf50b5251968f59fdbd55ac689a566ddf6094c0c21ecc777"
+      },
+      "rebuilt": {
+        "final_exit": 0,
+        "first_probe_exit": 1,
+        "sha256": "12c648a2ac990553db7076db6d29d552d22c62e87ee37f85c431cd3ab984d389"
+      }
+    },
+    "details": {
+      "path": ".maturin/convergence-acceptance/attempt-002/execution-summary-002.json",
+      "sha256": "7b07f915a628fd40354fb8caa0497f4b5096499d533a4dbbd9cca801aeb11b29"
+    },
+    "fixed_chronology": {
+      "direct": {
+        "first_failure": 5,
+        "first_pass": 158,
+        "first_setup_error": 182,
+        "jni_public_first": "fdd71b2ebc37b74c7a606e663dec605963cb6177e943d120ab4ba7c05acd1bfe",
+        "jni_public_retry": "976964e0b2a2dfbf7b6a6753fb21165b2ab9ecc3c8856996cfe0d880144b2b1c",
+        "jni_raw": "35f4ee53487d94ed9ce15700093b04340666355a388918e0be5bb3772fbfa13d",
+        "normalized_public": 92,
+        "normalized_source": 95,
+        "raw_total": 345
+      },
+      "rebuilt": {
+        "first_failure": 5,
+        "first_pass": 158,
+        "first_setup_error": 182,
+        "jni_public_first": "f2c8f64e060fa085cb2467269ddf8cfe3e7cce215b68e19a389a42326d9ffae5",
+        "jni_public_retry": "4f85c6b9abf311a546a5c72b721306b41996e7b8542b674257b59ae2c39304f5",
+        "jni_raw": "0ca77a9b6ced59526dd67781c39382f3e1c1ab6081664946f37f6d96e07e81a6",
+        "normalized_public": 92,
+        "normalized_source": 95,
+        "raw_total": 345
+      }
+    },
+    "historical_restore_normalization": {
+      "path": ".maturin/convergence-acceptance/attempt-002/restore-stage-normalization.json",
+      "sha256": "d31f1bc03b3737e5101de0a7859feb501c32201dfd25f52d636e1837aff7019b"
+    },
+    "initial_roster_counts": {
+      "direct": {
+        "error": 182,
+        "failure": 5,
+        "passed": 1312
+      },
+      "rebuilt": {
+        "error": 182,
+        "failure": 5,
+        "passed": 1312
+      },
+      "source": {
+        "passed": 186
+      }
+    },
+    "literal_q121_oracles": {
+      "both_role_cases": [
+        "CALL_KINK",
+        "INV_POST",
+        "INV_PRE",
+        "PUT_KINK",
+        "input_fee_lots",
+        "minimum_lot_refusal",
+        "minimum_notional_refusal",
+        "output_fee",
+        "quote_fee_inclusive",
+        "third_currency_fee",
+        "zero_after_rounding"
+      ],
+      "role_evidence": {
+        "direct": "cdb47ccf31dedd501432ba4f799961ec75768279a010fa86fb290457be5820da",
+        "rebuilt": "8c35fb41b256e1617a141ac369a05da26c08f831fb70590a0ddf0ef785e9cb60"
+      }
+    },
+    "normalized_review": {
+      "path": ".maturin/convergence-acceptance/attempt-004/local-review-normalization.json",
+      "sha256": "94d13cf782e68ec6134c78ed9479f7ff96946f5fccbbc87c861c22fff3668acc"
+    },
+    "raw_stage_exits": {
+      "direct": 1,
+      "owner-final": 0,
+      "owner-oracles": 0,
+      "rebuilt": 1,
+      "restore": 1,
+      "source": 0
+    },
+    "rust": {
+      "failed": 0,
+      "ignored": 12,
+      "passed": 1853,
+      "sha256": "f9e9cb1f4ad6bb1c6a5949d332afe46f29021f8cd94a67a403a48df7a38ab486"
+    },
+    "source_fixtures": {
+      "cases": 210,
+      "sha256": "49b85356f2ea1fcb25ce5e29287688c5faec402d43d58c15582beefa051b17cc"
+    },
+    "source_gate": {
+      "path": ".maturin/convergence-acceptance/attempt-004/final-source-preflight.log",
+      "sha256": "cdad29134265edd9e729beab97a319c5a1b06359bee10e555c85f83f16ef6a7d"
+    },
+    "source_inventory": {
+      "path": ".maturin/convergence-acceptance/attempt-003/ci-inventory.json",
+      "sha256": "7905844524f2855b5f6f3266f726bf8288c85957e358c8a6b104f9b50f336cfc"
+    },
+    "source_owner": {
+      "cases": 62,
+      "sha256": "c9d9bff5d62637c95ebb0bc770454b3190f3403b4bc7afb2a98a6a2f0089b535"
+    },
+    "witnesses": {
+      "expiry-direct": {
+        "exit": 0,
+        "sha256": "e0c3ad1200c5fcdd72807bd531fdcd9ea00545daf0b851ac065d1951bdfe1d13",
+        "status": "PASS_READBACK"
+      },
+      "expiry-rebuilt": {
+        "exit": 0,
+        "sha256": "b60c2a001b56f497f70cfd808eb923ca98171fce8e0ad7c74fe2f2e2ef34e11a",
+        "status": "PASS_READBACK"
+      },
+      "funding-restore-direct": {
+        "exit": 0,
+        "sha256": "f98190c985a7f2e4eb6286279343c936c230357de2f337f4d543b1ac76eb4bc7",
+        "status": "PASS"
+      },
+      "funding-restore-rebuilt": {
+        "exit": 0,
+        "sha256": "89d12f17a32678cc8638ee846b99b3766bed3881861b42e7399b4259dfa79514",
+        "status": "PASS"
+      },
+      "joint-direct": {
+        "exit": 0,
+        "sha256": "2abd1b1e85bd95361c62e3d7e56cbbd22278b9deb259e287db56f7f5fd73be49",
+        "status": "PASS"
+      },
+      "joint-rebuilt": {
+        "exit": 0,
+        "sha256": "100ef1109ca1426e61c3b4c255d181fe077ceef47c1d5008c94d6c4b87e6d885",
+        "status": "PASS"
+      },
+      "leg09-direct": {
+        "exit": 0,
+        "sha256": "2d6c2ad5c12474fb31d048c273b3e74d27629c3be30791290be19ba861136779",
+        "status": "PASS_SCOPED"
+      },
+      "leg09-rebuilt": {
+        "exit": 0,
+        "sha256": "e38e251be42784f4310f13840d9ee3392e63268723b58339e4cfeb145cda5b95",
+        "status": "PASS_SCOPED"
+      },
+      "oma-cold-direct": {
+        "exit": 0,
+        "sha256": "38f897ee4b1537791f1e48f25a665511022e2a0800765686fb9526b4ffe259ef",
+        "status": "PASS"
+      },
+      "oma-cold-rebuilt": {
+        "exit": 0,
+        "sha256": "38140d6b924ffcb1fec049bdadc719ab139630bc4ceb89f6ed58e932f66d2cf6",
+        "status": "PASS"
+      },
+      "oma-slot-checkpoint-boundary": {
+        "exit": 0,
+        "sha256": "7219bf47a45fa9714946c2acfd0615ea7395a76baaf161d6dc76d9e50a92c54c",
+        "status": "PASS_NEW_SLOT_PACKET_AND_OLD_ROOT_REFUSAL"
+      },
+      "oma-slot-checkpoint-boundary-rebuilt": {
+        "exit": 0,
+        "sha256": "7219bf47a45fa9714946c2acfd0615ea7395a76baaf161d6dc76d9e50a92c54c",
+        "status": "PASS_NEW_SLOT_PACKET_AND_OLD_ROOT_REFUSAL"
+      },
+      "oma-slot-legacy-capture": {
+        "exit": 0,
+        "sha256": "5233059e9d1563ec1584ea9e2ad2786124e1d8d09d22e8e02c5b5adbe03e4467",
+        "status": "PASS_OMA122_BASELINE"
+      },
+      "paid-cold-direct": {
+        "exit": 0,
+        "sha256": "30e57431510e60d5ab76f6495ffe14ce053dab6a9e02177c59c3412d2ddce02c",
+        "status": "PASS"
+      },
+      "paid-cold-rebuilt": {
+        "exit": 0,
+        "sha256": "ed404ad5707e48ddca008d7e15b8724cfc555952cc035537c11ff250ff44a167",
+        "status": "PASS"
+      },
+      "prior-owner-restore-direct": {
+        "exit": 0,
+        "sha256": "2862e44c988a9b82b316b1d813c8571893a74a1eb6388ab4575c4bf32de39016",
+        "status": "PASS"
+      },
+      "prior-owner-restore-rebuilt": {
+        "exit": 0,
+        "sha256": "536f004c12499d9660399ce164f90195469fcb6b86c3cfc8ca86f1f42ad1a558",
+        "status": "PASS"
+      },
+      "q121-cold-direct": {
+        "exit": 0,
+        "sha256": "11cd60ffc3b08bfcc06500c7f724100a166d3df6abb66b03c0732c02f1899872",
+        "status": "PASS"
+      },
+      "q121-cold-rebuilt": {
+        "exit": 0,
+        "sha256": "929ec19b265d153426e1b3f27792b48d85740dbc3616f3c1e32f9924b8bfdbd9",
+        "status": "PASS"
+      },
+      "receipt-inverse-oracles-direct": {
+        "exit": 0,
+        "sha256": "f7b45724837a5f41ea304eb9af8fd6aa94aaf5eab9dfa4e0611c42ccf4e32281",
+        "status": "PASS_SCOPED"
+      },
+      "receipt-inverse-oracles-rebuilt": {
+        "exit": 0,
+        "sha256": "904fedd19c8e2541c3b8462ab9b6dcbb1d2f4e99abf7c4cf056f56646fb9cf53",
+        "status": "PASS_SCOPED"
+      },
+      "recent-restore-direct": {
+        "exit": 0,
+        "sha256": "7d5a74c252b46cb489bfcbea23f8d684ccbb92b3aa3580dd4d0e73349645bdc5",
+        "status": "PASS"
+      },
+      "recent-restore-rebuilt": {
+        "exit": 0,
+        "sha256": "c39052554ca67e84650cd85be58434428f95951fa87aba183eb2deb021c23542",
+        "status": "PASS"
+      },
+      "rollback-147": {
+        "exit": 0,
+        "sha256": "80b87928906d36f30ed520988f4b0305e0e5491c49250054db05f721267c5624",
+        "status": "PASS"
+      }
+    }
+  },
+  "integration": {
+    "candidate": "75f1fba3c26241e45dbee4f2b6ffb66825fac58e",
+    "integrated_handoffs": {
+      "OMA": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "Q121": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "RI": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4"
+    },
+    "merge_conflicts_unresolved": 0,
+    "status": "PASS",
+    "tree": "d85d3a0e92c6a928bd72bbdea75cd3db119194e9"
+  },
+  "owner_dispositions": {
+    "OMA": {
+      "authority_open": 23,
+      "owner_groups": 10,
+      "q121_adoption": "PASS_SCOPED",
+      "requirements": 188,
+      "signed_ri_apf_cash_membership_cutoff": "OPEN",
+      "tracks": 12
+    },
+    "Q121": {
+      "cases_required": 310,
+      "clause_fields": 734,
+      "phase_16_7_to_16_8": "OPEN",
+      "phases": 16,
+      "r05": "INCONCLUSIVE with conditional local disposition",
+      "remaining": [
+        "clause-to-manifest joins and ACC-01/09/12",
+        "broader family/profile cases",
+        "A121-21 authoritative native membership and allocation",
+        "representative matched WFO and work-counter evidence"
+      ]
+    },
+    "RI": {
+      "archive_changed": 3,
+      "archive_paths_missing": 15988,
+      "exact_rosters": {
+        "direct": {
+          "current_count": 501,
+          "current_passed": 501,
+          "new_only": [],
+          "old_only": [],
+          "previous_count": 501,
+          "same_ids": true
+        },
+        "rebuilt": {
+          "current_count": 501,
+          "current_passed": 501,
+          "new_only": [],
+          "old_only": [],
+          "previous_count": 501,
+          "same_ids": true
+        },
+        "source": {
+          "current_count": 130,
+          "current_passed": 130,
+          "new_only": [],
+          "old_only": [],
+          "previous_count": 130,
+          "same_ids": true
+        }
+      },
+      "exact_technical_test_ids": 631,
+      "requirements": 216,
+      "ri10_production": "PLAN_ONLY",
+      "ri_f": {
+        "looks": 0,
+        "outcomes_read": 0,
+        "protocol": {
+          "path": "docs/upgrades/ri/ri-confirmation-protocol.json",
+          "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774"
+        },
+        "unbound_fields": 10
+      },
+      "signed_release_open": 29,
+      "signoff_technical_phases_after_ci_as_applicable": [
+        1,
+        11,
+        12,
+        19,
+        27,
+        28,
+        29
+      ],
+      "tracks": 12
+    }
+  },
+  "remote": {
+    "branch": "integration/q121-ri-oma-convergence",
+    "ci_status": "AWAITING_OWNER_DISPOSITIONS_THEN_EXPLICIT_APPROVAL",
+    "cpython": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "draft_pr": false,
+    "push": false,
+    "release": "separate_gate",
+    "workflows": [
+      "CI",
+      "Native Event API 0.4 Gate"
+    ]
+  },
+  "runtime_artifact_source": {
+    "sha": "75f1fba3c26241e45dbee4f2b6ffb66825fac58e",
+    "tree": "d85d3a0e92c6a928bd72bbdea75cd3db119194e9"
+  },
+  "schema": "quantbt.convergence.candidate-qualification.v1",
+  "status": "PASS_SCOPED_LOCAL_TECHNICAL_OWNER_GATES_OPEN",
+  "technical_candidate": {
+    "runtime_inputs_equal_to_artifact_source": [
+      "src",
+      "rust",
+      "uv.lock",
+      "rust-toolchain.toml",
+      "pyproject.toml",
+      "MANIFEST.in",
+      "README.md",
+      "LICENSE",
+      "CHANGELOG.md"
+    ],
+    "sha": "409cb22e1c6288b42e6d12a07590b0671c4750db",
+    "tree": "d7e948dc3719e231d61db7f7d1a7d6525cd4e1c4"
+  }
+}

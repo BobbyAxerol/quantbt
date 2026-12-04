@@ -1,0 +1,26 @@
+{
+  "schema": "quantbt.q12115.ecosystem_route_conformance.v1",
+  "status": "SOURCE_SCOPED_PUBLIC_INTEGRATION",
+  "publication": "NOT_AUTHORIZED",
+  "source_manifest": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+  "route_contract_map": "docs/upgrades/q121-15/public_capability_resolution.json",
+  "actual_renderer_proof": ".maturin/q121-15/attempt-001/public-final-source-v5/receipt.json",
+  "actual_renderer_routes": ["pct_equity", "shared portfolio", "intrabar bracket", "options", "native funding carry", "native calendar/roll", "native receipt/debt", "generic callback", "command tape", "numeric reactive", "WFO Mode1", "WFO Mode4", "WFO Mode5", "APF analysis", "diagnostics-first Mode5 decision"],
+  "financial_native_proof": {"receipt": "native-regression-final", "passed": 1197, "historical_placeholder_skips": 2, "scope": "native_event, families_q12112 and packages_q12111"},
+  "additional_financial_boundary_proof": {"receipt": "current-financial-boundaries", "passed": 198, "scope": "independent financial reconciliation, risk mutation/full recomputation, liquidity sequence/gap/reset, parent order retention/cancellation/latency and clock/thread telemetry"},
+  "comparison_axes": {
+    "financial": "matched timing/cost/quantity/account contract only",
+    "execution": "requires matched matching, liquidity and latency conventions",
+    "policy": "requires matched actor-known inputs, feedback, policy/state and RNG",
+    "observed_venue": "NOT_ESTABLISHED_BY_SYNTHETIC_CONTROLS",
+    "installed_release": "Q12116_NOT_RUN_NOT_AUTHORIZED"
+  },
+  "required_boundaries": [
+    "The public backend-helper timings for target units, shared portfolio and bounded package are labeled separately from facade/policy certification.",
+    "Requested/resolved backend and native ownership remain visible; arbitrary Python strategy code is not claimed to be Rust-compiled.",
+    "Unsupported native-currency WFO is rejected before optimizer or strategy execution.",
+    "Canonical rendering does not execute finance, fit models, rerank candidates or infer absent audit/NAV/return facts.",
+    "Actual lot/currency/cost units and source revision are not replaced by requested signals, assumed FX or mixed-unit sums.",
+    "Final installed-wheel, platform, data-provider and release claims require their own later qualification."
+  ]
+}

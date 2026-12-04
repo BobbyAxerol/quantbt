@@ -32,9 +32,12 @@ instruments = QuantBTEndpoint.prepare_instruments(
 plan = QuantBTEndpoint.prepare_execution_plan(
     market=market,
     instruments=instruments,
-    timing_contract="event_lifecycle_v3_next_open",
+    timing_contract="event_lifecycle_v2_next_bar_close",
 )
 ```
+
+This plan uses V2 next-bar-close timing. Plans requesting the retired V3
+timing contract raise `EVENT_V3_RETIRED`.
 
 The execution plan fails before a run if market and registry symbol layouts or
 fingerprints are incompatible. The current static event and promoted Rust

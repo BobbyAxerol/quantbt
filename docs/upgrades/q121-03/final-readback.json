@@ -1,0 +1,31 @@
+{
+  "schema": "quantbt.q12103.final_readback.v1",
+  "checkpoint_date": "2026-11-06",
+  "timezone": "Asia/Saigon",
+  "scope": "LOCAL_STATIC_AND_CUSTODY_READBACK_NOT_A_RELEASE_GATE",
+  "checks": {
+    "module_ownership_import_boundary": "PASS",
+    "generated_public_api_inventory": "PASS",
+    "scoped_markdown_links_and_anchors": "PASS",
+    "git_diff_whitespace": "PASS",
+    "tracked_secret_scan": "PASS",
+    "phase_json_parse": "PASS",
+    "qualification_tool_syntax": "PASS",
+    "protected_file_hashes": {"checked": 797, "mismatches": 0},
+    "registered_scratch_absent": true,
+    "private_alpha_tracked_files": 0,
+    "private_alphas_and_native_artifacts_ignored": true
+  },
+  "protected_contract_sha256": {
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+    "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+    "AGENTS.md": "bbfe9a1a0446e0e3e4d6549079fef74fab67a82519345409fe2d05eee460c0bf",
+    "pyproject.toml": "9874eaa94b46776ef818c5c6ae1f71b39db1805dfaa354cedb90e1401f85b18f",
+    "uv.lock": "4435a4e0af207039a4335e92073e57050de4a863d60c5bc7656bead5355bb586",
+    "rust/Cargo.lock": "7486accbda79ef28dce12f853ba461a9c7900c1ae34cb794e9825b287b01f5ba"
+  },
+  "whole_phase_disposition": "CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED",
+  "open_review": "Q12103-COST-01",
+  "remote_ci": "NOT_RUN",
+  "publication": "NOT_AUTHORIZED_NOT_RUN"
+}

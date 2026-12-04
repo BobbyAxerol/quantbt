@@ -1,0 +1,953 @@
+{
+  "schema": "quantbt.ri.follow_on_differential_qualification.v1",
+  "phase": 10,
+  "status": "LOCAL_ENGINEERING_QUALIFIED_ORIGINAL_AND_PROMOTION_GATES_OPEN",
+  "source": {
+    "ri": "542d4c8e4b3fab90e5216d52930718e77fda7cd4",
+    "q121": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+    "candidate_commit": "d0ad0ac7cdf3bf9f9f918c982894afeb3ca0aa02",
+    "candidate_tree": "09d02b93997b90cd8f04ece521cb1c488ba0dc0a",
+    "source_pack": {
+      "sha256": "bb3fa5a46203fa9fde9785dd289012f6cd7bd6c8a0deb87498c85afed5410a67",
+      "bytes": 1399845,
+      "candidate_commit": "d0ad0ac7cdf3bf9f9f918c982894afeb3ca0aa02",
+      "candidate_tree": "09d02b93997b90cd8f04ece521cb1c488ba0dc0a",
+      "exact_parents": [
+        "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+        "542d4c8e4b3fab90e5216d52930718e77fda7cd4"
+      ]
+    }
+  },
+  "package_members": 809,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+      "bytes": 2513006
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "eacc003290180ff8583aac36d5a57a08587ee04274ebd5dd012b59bcd486df48",
+      "bytes": 2116005
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+      "bytes": 2513006
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 192,
+      "wall_seconds": 38.1,
+      "max_rss_kib": 269004,
+      "log_sha256": "e5fa481b024356a93ab579107c8e3c4cb101c19782182f10bb8750893ef56922",
+      "cold": {
+        "recovery": {
+          "log_sha256": "66a01411ddc6d41e6855498b785cd7f862a1bb9dcc5ce779b357680bfa813262",
+          "outputs": {
+            "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+            "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+            "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+            "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+            "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+            "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+            "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+          }
+        },
+        "runtime": {
+          "log_sha256": "0da1799dfa680ce0146bf6550a9f51e6116ff144fc0ab4bf88bd4ed38299506e",
+          "outputs": {
+            "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+            "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+            "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+            "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+            "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+          }
+        }
+      }
+    },
+    "wheel": {
+      "tests": 192,
+      "wall_seconds": 40.37,
+      "max_rss_kib": 268540,
+      "log_sha256": "941b05a6914b9c2f3becda69773f8172f9038ee48c03a7c52ff5ffc2f29c93f1",
+      "cold": {
+        "recovery": {
+          "log_sha256": "43b0553a95cebac5932b1ca5fcbb9c3bcdea7eaffda3e3733e69ba77e34a3e50",
+          "outputs": {
+            "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+            "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+            "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+            "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+            "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+            "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+            "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+          }
+        },
+        "runtime": {
+          "log_sha256": "536e684650a05108b53a23ef84d903ce2be7504364db68338b720e84cea553d9",
+          "outputs": {
+            "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+            "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+            "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+            "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+            "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+          }
+        }
+      }
+    },
+    "sdist-wheel": {
+      "tests": 192,
+      "wall_seconds": 37.82,
+      "max_rss_kib": 268388,
+      "log_sha256": "e815de72393460de470fd044f7fff84b137a31d786f495f98e6c33b5e23f40c8",
+      "cold": {
+        "recovery": {
+          "log_sha256": "3bd6f5dbb0e43f6f799b92308eb25fe8fe352e8f0b4cda6918ad5b2cebd352f8",
+          "outputs": {
+            "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+            "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+            "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+            "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+            "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+            "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+            "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+          }
+        },
+        "runtime": {
+          "log_sha256": "f023ed6885fd5654f11eab636b99b092db13382cb5731354a773f81b27699186",
+          "outputs": {
+            "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+            "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+            "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+            "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+            "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+          }
+        }
+      }
+    }
+  },
+  "differential": {
+    "total": 216,
+    "guide_sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "matrix_sha256": "e6077bf0aad18dc23943395a797174a5a85617b103cceca0f9f4231f6504b873",
+    "previous_ri": "01e175f",
+    "prior_counts": {
+      "SCOPED": 132,
+      "NOT_ESTABLISHED": 84
+    },
+    "current_counts": {
+      "SCOPED": 172,
+      "NOT_ESTABLISHED": 44
+    },
+    "qualified_receipt_count": 57,
+    "exact_pointer_count": 85,
+    "changed_rows": [
+      {
+        "id": "TAG-01",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-provider-vintages"
+        ]
+      },
+      {
+        "id": "TAG-04",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-provider-vintages"
+        ]
+      },
+      {
+        "id": "TAG-07",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-provider-vintages"
+        ]
+      },
+      {
+        "id": "TAG-09",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-provider-vintages"
+        ]
+      },
+      {
+        "id": "MET-06",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "MET-07",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "MET-08",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "MET-09",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "MEC-03",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "MEC-05",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "PAR-04",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-06",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-07",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-08",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-09",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-10",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "PAR-11",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "FWD-02",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "APX-02",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "APX-03",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "APX-05",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "APX-06",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "INT-10",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication"
+        ]
+      },
+      {
+        "id": "ACC-04",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication"
+        ]
+      },
+      {
+        "id": "ACC-05",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-frozen-mode5-runtime"
+        ]
+      },
+      {
+        "id": "V11-03",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V11-04",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V11-05",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V11-06",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V11-07",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V11-08",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V11-09",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V11-10",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V11-11",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V11-21",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "V11-22",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "V11-23",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "V11-32",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V11-33",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V11-34",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V11-35",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V11-38",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication"
+        ]
+      },
+      {
+        "id": "V12-02",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-population-report"
+        ]
+      },
+      {
+        "id": "V12-04",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-population-report"
+        ]
+      },
+      {
+        "id": "V12-05",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-population-report"
+        ]
+      },
+      {
+        "id": "V12-07",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication",
+          "follow-on-population-report"
+        ]
+      },
+      {
+        "id": "V12-14",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-15",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-16",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-20",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-21",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-22",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-23",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-29",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-provider-vintages"
+        ]
+      },
+      {
+        "id": "V12-42",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-response-representation"
+        ]
+      },
+      {
+        "id": "V12-44",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V12-45",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-apf-cohort-audit"
+        ]
+      },
+      {
+        "id": "V12-51",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication"
+        ]
+      },
+      {
+        "id": "V12-52",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V12-53",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-conditional-risk"
+        ]
+      },
+      {
+        "id": "V12-54",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication",
+          "follow-on-geometry-robustness"
+        ]
+      },
+      {
+        "id": "V12-55",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-exposure-reference"
+        ]
+      },
+      {
+        "id": "V12-56",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-frozen-mode5-runtime"
+        ]
+      },
+      {
+        "id": "V12-57",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-frozen-mode5-runtime"
+        ]
+      },
+      {
+        "id": "V12-58",
+        "prior": "NOT_ESTABLISHED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-frozen-mode5-runtime"
+        ]
+      },
+      {
+        "id": "V12-59",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-frozen-mode5-runtime"
+        ]
+      },
+      {
+        "id": "V12-64",
+        "prior": "SCOPED",
+        "current": "SCOPED",
+        "added_evidence": [
+          "follow-on-dossier-publication"
+        ]
+      }
+    ],
+    "scoped_phase_receipts": {
+      "ri-follow-on-p01-populations": {
+        "path": "docs/upgrades/ri/ri-follow-on-p01-populations.json",
+        "sha256": "dd0e4e791084f8d7b51c124dd75acbc878f17d10f8674e633b09386dcf05b332",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 1
+      },
+      "ri-follow-on-p02-provider-vintages": {
+        "path": "docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json",
+        "sha256": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 2
+      },
+      "ri-follow-on-p03-conditional-risk": {
+        "path": "docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json",
+        "sha256": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 3
+      },
+      "ri-follow-on-p04-exposure-reference": {
+        "path": "docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json",
+        "sha256": "3f24a78abab77723a419a7272d8355181a634cebfd5a29eec1a3616dc843998a",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 4
+      },
+      "ri-follow-on-p05-geometry-robustness": {
+        "path": "docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+        "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 5
+      },
+      "ri-follow-on-p06-representation": {
+        "path": "docs/upgrades/ri/ri-follow-on-p06-representation.json",
+        "sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 6
+      },
+      "ri-follow-on-p07-apf-missingness": {
+        "path": "docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json",
+        "sha256": "1fa073e5916b7022a6810d3a23980de513a9e03faa38120d2fb677f8efb2b8bd",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 7
+      },
+      "ri-follow-on-p08-dossier-publication": {
+        "path": "docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json",
+        "sha256": "5087c8f0e1dc4537865b18bfc438a8712e336bac86cac665e8695d93536df179",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 8
+      },
+      "ri-follow-on-p09-frozen-runtime": {
+        "path": "docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json",
+        "sha256": "a8ece94c2bfcd79534f3775cb3967c4ee3a2f65f155675bd8a942702e193e9b3",
+        "reported_status": "REVIEW_READY_LOCAL_SCOPE",
+        "phase": 9
+      }
+    },
+    "cumulative_changed_paths": [
+      "docs/diagnostics/FOLD_DECISION_REPORTS.md",
+      "docs/diagnostics/RI_APF_DOSSIER.md",
+      "docs/diagnostics/RI_DOSSIER_PUBLICATION.md",
+      "docs/diagnostics/RI_QUICK_DOSSIER.md",
+      "docs/diagnostics/RI_QUICK_EFFICIENCY_TAPE.md",
+      "docs/diagnostics/RI_QUICK_METRICS.md",
+      "docs/diagnostics/RI_QUICK_PREFLIGHT.md",
+      "docs/diagnostics/RI_RESEARCH_DOSSIER.md",
+      "docs/diagnostics/SHARED_ALPHA_DIAGNOSTICS.md",
+      "src/quantbt/diagnostics/__init__.py",
+      "src/quantbt/diagnostics/apf/__main__.py",
+      "src/quantbt/diagnostics/apf/dossier_publication.py",
+      "src/quantbt/diagnostics/apf/dossier_review.py",
+      "src/quantbt/diagnostics/apf/exports.py",
+      "src/quantbt/diagnostics/apf/regime_cli.py",
+      "src/quantbt/diagnostics/apf/regime_cohort.py",
+      "src/quantbt/diagnostics/apf/regime_comparison.py",
+      "src/quantbt/diagnostics/apf/regime_dossier.py",
+      "src/quantbt/diagnostics/apf/research_dossier.py",
+      "src/quantbt/diagnostics/apf/service.py",
+      "src/quantbt/diagnostics/decisions/report.py",
+      "src/quantbt/diagnostics/decisions/response_estimators.py",
+      "src/quantbt/diagnostics/decisions/response_study.py",
+      "src/quantbt/diagnostics/geometry/regime.py",
+      "src/quantbt/diagnostics/geometry/regime_robustness.py",
+      "src/quantbt/diagnostics/quick_analysis.py",
+      "src/quantbt/diagnostics/quick_cli.py",
+      "src/quantbt/diagnostics/quick_dossier.py",
+      "src/quantbt/diagnostics/quick_populations.py",
+      "src/quantbt/diagnostics/quick_preflight.py",
+      "src/quantbt/diagnostics/regime_conditional_risk.py",
+      "src/quantbt/diagnostics/regime_exposure.py",
+      "src/quantbt/diagnostics/regime_feature_bins.py",
+      "src/quantbt/diagnostics/regime_funding_vintage.py",
+      "src/quantbt/diagnostics/regime_mode5_continuous.py",
+      "src/quantbt/diagnostics/regime_mode5_reduction.py",
+      "src/quantbt/diagnostics/regime_percentile.py",
+      "src/quantbt/diagnostics/regime_trial_evidence.py",
+      "src/quantbt/diagnostics/regime_vintages.py",
+      "src/quantbt/metrics/reporting/account.py",
+      "src/quantbt/metrics/reporting/ledger.py",
+      "tests/apf_q12114/test_regime_cohort_audit.py",
+      "tests/diagnostics/test_dossier_publication.py",
+      "tests/diagnostics/test_frozen_mode5_reduction.py",
+      "tests/diagnostics/test_quick_populations.py",
+      "tests/diagnostics/test_regime_conditional_risk.py",
+      "tests/diagnostics/test_regime_exposure_reference.py",
+      "tests/diagnostics/test_regime_geometry_robustness.py",
+      "tests/diagnostics/test_regime_percentile.py",
+      "tests/diagnostics/test_regime_provider_vintages.py",
+      "tests/diagnostics/test_regime_response_estimators.py",
+      "tests/diagnostics/test_regime_response_study.py"
+    ],
+    "differential_invalidations": [
+      {
+        "change": "Analysis versions, state clocks, eligibility masks and exact plan options",
+        "requires": "Re-export for claims on changed inputs; prior defaults keep original bytes only where reverified."
+      },
+      {
+        "change": "Opt-in research response, cohort audit, dossier generation and frozen checkpoint",
+        "requires": "Current installed consumer and phase-specific exact plan, evidence and access bindings."
+      },
+      {
+        "change": "Financial native provider and inherited custody",
+        "requires": "Upstream scoped terminal receipt; historical native proofs do not extend authority to the new runtime."
+      }
+    ],
+    "historical_policy": "Prior artifacts remain exact only in their recorded source/profile/clock/role/retention scopes."
+  },
+  "rollback": {
+    "order": [
+      "prior",
+      "candidate",
+      "rollback"
+    ],
+    "checked": {
+      "prior": {
+        "module_count": 794,
+        "wheel_sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+        "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+      },
+      "candidate": {
+        "module_count": 809,
+        "wheel_sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+        "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+      },
+      "rollback": {
+        "module_count": 794,
+        "wheel_sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+        "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+      }
+    },
+    "default_outputs": {
+      "defaults": {
+        "meta_selection": null,
+        "optimization_mode": "none"
+      },
+      "financial_replays": 0,
+      "original_dossiers": {
+        "apf": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "quick": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "research": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511"
+      }
+    },
+    "install_scope": "ISOLATED_LOCAL_WHEEL_CONSUMERS"
+  },
+  "q121": {
+    "terminal_sha256": "90a4cd53c06a09ad994bd9b6cf37129b35d87ead82b59acecb5d38ad583c7a0b",
+    "missing": 15988,
+    "changed": 3,
+    "terminal_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "native_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "native_wheel_sha256": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "elf_sha256": "707dfe1bad5363a8ab8779a0c39fa95654090675d61463302176fb9067fb994d"
+  },
+  "coverage": [
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        46
+      ],
+      "scope": "Stable parent, wheels, changed profile and exact 216-row evidence audit"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        47,
+        48
+      ],
+      "scope": "All affected environments and owner/permission/watermark/checkpoint failures"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        49,
+        50
+      ],
+      "scope": "Exact local wheel rollback and original dossier compatibility with open gate ownership"
+    }
+  ],
+  "open_gates": {
+    "data_owner": "Independent C0/C1 confirmation, untouched corpus, rights, UTC cutoff and independent review.",
+    "Q121": "Native financial approval, physical APF/slots, original custody and current receipt profile.",
+    "Mode5_QMS": "Actual chronological cross-fit outcomes, original observers and portable runtime state.",
+    "RI": "Unestablished guide requirements and evidence gaps stay attached to their profiles and owners."
+  },
+  "authorization": {
+    "local": "RECORDED",
+    "next": "START_APPROVED_RI_NEXT_LOCAL_GOAL_FROM_PHASE_01",
+    "holdout": "SEPARATE",
+    "new_replay": "SEPARATE",
+    "ci": "SEPARATE",
+    "merge": "SEPARATE",
+    "release": "SEPARATE"
+  },
+  "retained_failures": {},
+  "scientific": {
+    "independent_outcomes": 0,
+    "independent_looks": 0,
+    "financial_replays": 0,
+    "optimizer_asks": 0
+  },
+  "prior_57": {
+    "q121": "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+    "candidate": "2cfa395914f7d38c89673d3e768953270f291598",
+    "verification_sha256": "8c802a97f03c6510fa236f489132137798116ed49af194aea1b15577fbe6bf2b",
+    "cleanup_sha256": "49d10b8bbafb75844beb1e6b60865e55ed1fe921b0d750bebbf2663c76efc09b",
+    "tests": {
+      "source": 192,
+      "wheel": 192,
+      "sdist-wheel": 192
+    },
+    "outputs_preserved": true
+  },
+  "cleanup": {
+    "q121_57": {
+      "before": {
+        "bytes": 5594161152,
+        "inodes": 5554228
+      },
+      "after": {
+        "bytes": 5747466240,
+        "inodes": 5567438
+      },
+      "observed_free_bytes": 153305088,
+      "allocated_scratch_bytes": 153300992,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 179,
+      "retained_bytes": 9633157,
+      "reviewed_process_entries": 170,
+      "sha256": "49d10b8bbafb75844beb1e6b60865e55ed1fe921b0d750bebbf2663c76efc09b"
+    },
+    "q121_58": {
+      "before": {
+        "bytes": 5502631936,
+        "inodes": 5548583
+      },
+      "after": {
+        "bytes": 5656031232,
+        "inodes": 5561800
+      },
+      "observed_free_bytes": 153399296,
+      "allocated_scratch_bytes": 153395200,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 191,
+      "retained_bytes": 9649315,
+      "reviewed_process_entries": 177,
+      "sha256": "3970b91a1ef300b648c5e890c2c41a15fe1d44f156bc119f755f4fdc4e300974"
+    }
+  }
+}

@@ -64,7 +64,7 @@ def test_phase31a_native_vectorized_declares_close_target_contract_metadata():
 
 def test_phase31a_funding_dict_missing_symbol_is_explicit_error():
     idx = pd.date_range("2024-01-01", periods=3, freq="1h", tz="UTC")
-    with pytest.raises(KeyError, match="missing symbol 'ETH'"):
+    with pytest.raises(KeyError, match=r"missing symbol\(s\) \['ETH'\]"):
         prepare_funding({"BTC": 0.0}, ["BTC", "ETH"], idx)
 
 

@@ -1,0 +1,369 @@
+{
+  "admission_and_execution": {
+    "ADMISSION.md": {
+      "bytes": 1107,
+      "path": ".maturin/convergence-acceptance/attempt-169b/ADMISSION.md",
+      "sha256": "1616cbafe0848490dcce9c065c4ea02f8ba043a3f36e9b1a1f209827d4c222fc"
+    },
+    "audit.py": {
+      "bytes": 14187,
+      "path": ".maturin/convergence-acceptance/attempt-169b/audit.py",
+      "sha256": "5ba43e7c0d5733abcc87687accaf47da2a0f7bfe89b6b7662a1d01105de1c941"
+    },
+    "audit.stderr": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-169b/audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit.stdout": {
+      "bytes": 49,
+      "path": ".maturin/convergence-acceptance/attempt-169b/audit.stdout",
+      "sha256": "b8e608f90f97d85db77ef3a7d9b408519cbbe4fb73b97d605acf179f1587d1f9"
+    },
+    "audit.time": {
+      "bytes": 39,
+      "path": ".maturin/convergence-acceptance/attempt-169b/audit.time",
+      "sha256": "805b9dcd3b690d05040f877bfc01c8bc3edbb91898e5315a33d32f5f432d06f7"
+    },
+    "readback.json": {
+      "bytes": 111987,
+      "path": ".maturin/convergence-acceptance/attempt-169b/readback.json",
+      "sha256": "3243d85d1f46c1310758848f50b1a4c291936c01c9c81885e70b4f9b3469405b"
+    },
+    "seal.py": {
+      "bytes": 6176,
+      "path": ".maturin/convergence-acceptance/attempt-169b/seal.py",
+      "sha256": "f95b86026cf93146f6fa25a9fa9e9608010ff41f47d6ab973c7de08f5c7ab300"
+    }
+  },
+  "artifacts": {
+    "core_artifacts": {
+      ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+      ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1.tar.gz": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+      ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+    },
+    "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "native_wheel_path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "package_sources_verified_in_checkout_and_each_archive": 843
+  },
+  "b6_receipts_hashed": {
+    "docs/upgrades/oma/convergence-a162-fixed-fact-rollback.json": {
+      "reported_status": "PASS_SCOPED_A151_TO_A090_FIXED_FACT_ROLLBACK",
+      "sha256": "f007f23e457ede2b6735ea5eabbd7daf9ba781b15f994e6ca3a2cc4e75f870de"
+    },
+    "docs/upgrades/oma/convergence-a164-modeled-policy-coarse-sdk.json": {
+      "reported_status": "PASS_SCOPED_A151_BOTH_ROLES_MODELED_POLICY_AND_SDK05",
+      "sha256": "b9b50c1da502c92c060a5535545eb26a291358add7eb698837c8bc7b32d299c4"
+    },
+    "docs/upgrades/oma/convergence-a167-legacy-sdk-a151.json": {
+      "reported_status": "PASS_SCOPED_A151_BOTH_ROLES_LEGACY_SDK",
+      "sha256": "5d471586991001d23719ff6090e289c2063d9247754c3ff88bd6f89836a79778"
+    },
+    "docs/upgrades/q121-16/convergence-a163-p1-quick-installed.json": {
+      "reported_status": "PASS_SCOPED_BOTH_A151_ROLES_P1_AND_QUICK",
+      "sha256": "dfdf4aba85c43fad03ea8252feca4632f9d5221486834d3302c07fe732a0f4e7"
+    },
+    "docs/upgrades/q121-16/convergence-a165-foreign-debt-a151.json": {
+      "reported_status": "PASS_SCOPED_A151_ADOPTED_RECORDED_V6_AUDIT",
+      "sha256": "6fb0918a28bbd61b57009a232ff0bd32a644c9a4547ee71e5f59fdc10db867f1"
+    },
+    "docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json": {
+      "reported_status": "PASS_SCOPED_A151_W04_W03_P3_AND_APF_RI",
+      "sha256": "aaab74df8eefddf77b4d3155eb4bcc8aa63dc3461f9745afabe5342fbf3f695f"
+    }
+  },
+  "checked_candidate": {
+    "commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+    "tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a"
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 5544951808,
+      "free_inodes": 5478479
+    },
+    "before": {
+      "free_bytes": 5544951808,
+      "free_inodes": 5478479
+    },
+    "deleted": [],
+    "inventory": [],
+    "protected_hashes_reverified": 875,
+    "status": "PASS_NO_DISPOSABLE_PATHS"
+  },
+  "cross_scope_a113": {
+    "a113-dependency-readback.json": {
+      "bytes": 5906,
+      "path": ".maturin/convergence-acceptance/attempt-169b/a113-dependency-readback.json",
+      "sha256": "663003c9d380c173ab0d8c90397679f5a79cee582fae34a75b4689dc50529051"
+    },
+    "review_a113.py": {
+      "bytes": 4488,
+      "path": ".maturin/convergence-acceptance/attempt-169b/review_a113.py",
+      "sha256": "dadde23ca9198ff8bb2782786d000efa6a4f3c21f79b311a0608ddf5bf4830fb"
+    },
+    "scope": "Rehash historical role records and compare the registered five-cutoff direct financial stream source dependencies, without opening Original."
+  },
+  "cross_scope_a149b": {
+    "classification": "PREDECESSOR_EXECUTED_AND_NAMED_DIRECT_DEPENDENCIES_MATCH",
+    "exact_A151_rerun": false,
+    "execution": {
+      "bytes": 11999,
+      "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/execution-receipt.json",
+      "sha256": "4156bd3e421c4c4c4d0ce8fd2d4f0f5ddf447709c452791498dd163ff77eef3e"
+    },
+    "limits": "The audited direct stream route does not exercise Endpoint or the public BAR producer. Retain A149B runtime and the original late-feedback receipt scope.",
+    "predecessor": "076a486ceb9a392d14d58ed1a37341e285b2fcfd",
+    "protected_files_rehashed": 26,
+    "raw_role_valuations": [
+      {
+        "bytes": 11699,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/positive-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "0aedcdcfeb0a252bd9d4b265ac0c6f91cafd63923622a0667c82548bd71b9d20"
+      },
+      {
+        "bytes": 11699,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/rebuilt/positive-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "0aedcdcfeb0a252bd9d4b265ac0c6f91cafd63923622a0667c82548bd71b9d20"
+      },
+      {
+        "bytes": 11699,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/positive-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "72460d825312b8d35a6d456efbebb1144807d082ff50ad9470612884911117e8"
+      },
+      {
+        "bytes": 11699,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/rebuilt/positive-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "72460d825312b8d35a6d456efbebb1144807d082ff50ad9470612884911117e8"
+      },
+      {
+        "bytes": 10141,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/zero-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "4c976ae19e081e7f0bf788f1c0c22bf99f49fbff76967f9fed01dc4ec9436e7c"
+      },
+      {
+        "bytes": 10141,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/rebuilt/zero-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "4c976ae19e081e7f0bf788f1c0c22bf99f49fbff76967f9fed01dc4ec9436e7c"
+      },
+      {
+        "bytes": 10141,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/zero-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "297155d47f731b2da40ef5e3b125c86b54259467970d671aed735d423ee2239a"
+      },
+      {
+        "bytes": 10141,
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/rebuilt/zero-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "297155d47f731b2da40ef5e3b125c86b54259467970d671aed735d423ee2239a"
+      }
+    ],
+    "receipt": {
+      "bytes": 7636,
+      "path": "docs/upgrades/oma/convergence-a149-a134-installed-reader.json",
+      "sha256": "78f6e93512ac37a8793c14c90f0882d9b971fd7e636fb833565643a0dda8d13a"
+    },
+    "restores": 8,
+    "runtime_for_source_comparison": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "same_git_blobs": {
+      "src/quantbt/backends/financial_order_adapter.py": "f0017f1d0f0d1d81e4475e2a8685c2c98f98d07d",
+      "src/quantbt/backends/financial_replay_adapter.py": "5d3160372c8d44a5c592c02ac80b37a5fb760f31",
+      "src/quantbt/backends/financial_stream_adapter.py": "5ad3fe73673e700e00f1a316c81a09d9242aa0cd",
+      "src/quantbt/core/carry.py": "3245871070419ebc1d34b3793ab19ac0151d8d64",
+      "src/quantbt/core/financial_observations.py": "d5b4581cd6077e6c9f0894667c5efab46803dc90",
+      "src/quantbt/core/financial_transport.py": "b72a35826780cbd3d54024bf9385a529da3f8b97",
+      "src/quantbt/metrics/_financial_wfo_evidence.py": "3989015fe4d0e2459ba44200e4dab55820a04068",
+      "src/quantbt/metrics/reporting/flow_units.py": "afd40b9a2982aac250917e2ac08c5c046e32da9b",
+      "tests/accounting_q12104/test_oma_fixed_valuation.py": "c9c59cbba88dd03aca3adfd024365376e4d709e6",
+      "tests/algorithms_q12110/test_q12110_public.py": "49c0de0244c71c9498b34e0a65ea6e54ba70d696",
+      "tests/liquidity_q12109/test_public_depth.py": "54ec101724cc4fbb3704f032e22809b251b87fbd"
+    },
+    "same_rust_tree": true
+  },
+  "cross_scope_a167": {
+    "a167-independent-readback.json": {
+      "bytes": 640,
+      "path": ".maturin/convergence-acceptance/attempt-169b/a167-independent-readback.json",
+      "sha256": "834e30ed2ba0673add9a8f2f28ce986ca22acc66b8cfa8e5909f76b2da317fa1"
+    },
+    "review_a167.py": {
+      "bytes": 3763,
+      "path": ".maturin/convergence-acceptance/attempt-169b/review_a167.py",
+      "sha256": "5f18ce454736a387de9cff371cd479140e217c01063751af7daaffb2d75fb11f"
+    },
+    "scope": "A separate observer revalidated the named installed legacy slice without using its SDK worker."
+  },
+  "first_predecessor_readback_stop": {
+    "reason": "The readback expected one unchanged NAV sample at C3 in zero-volume cases. Both recorded protocol rows at that clock have NAV 20,000. The comparison verifies both exact rows.",
+    "status": "FAIL_RETAINED",
+    "verifier": {
+      "bytes": 5851,
+      "path": ".maturin/convergence-acceptance/attempt-169b/seal-first.py",
+      "sha256": "1c2d2a0166ce071db947770fd0bae3d8a4dbd7f56a1ad2c99116b5dcd81e1072"
+    }
+  },
+  "first_verifier_stop": {
+    "evidence": {
+      "ADMISSION.md": {
+        "bytes": 784,
+        "path": ".maturin/convergence-acceptance/attempt-169/ADMISSION.md",
+        "sha256": "dd763cd4fc6fc2cae7e55bfab409e751a4c0f5e01381c726dbfe55954a47f479"
+      },
+      "audit.py": {
+        "bytes": 13998,
+        "path": ".maturin/convergence-acceptance/attempt-169/audit.py",
+        "sha256": "ad8a3626c6d5c6f778df223aed7945431792b1d197df54f72b07cad97dd18119"
+      },
+      "audit.stderr": {
+        "bytes": 1080,
+        "path": ".maturin/convergence-acceptance/attempt-169/audit.stderr",
+        "sha256": "ef0d9cf006b4ec261257a16474874ce4d72b174bf1630c6d05d34ff155ce59f2"
+      },
+      "audit.time": {
+        "bytes": 77,
+        "path": ".maturin/convergence-acceptance/attempt-169/audit.time",
+        "sha256": "c45d336a814856973820f28b6abccfa9e51e0a9282d0ded2d8c7fbf0b937bfac"
+      }
+    },
+    "reason": "The first tar source count included 38 directory entries. A169B verified all 843 regular files against the manifest.",
+    "status": "FAIL_RETAINED"
+  },
+  "handoff_refs": {
+    "feat/oma-institutional-simulation-v1.2": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+    "feat/regime-intelligence-v1.2": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+    "feat/v1.2.1-economics-apf": "95d467914721b0887dee7b7c2bc7e8ccb8298007"
+  },
+  "offline_ci": {
+    "cases": [
+      {
+        "case": "matching exact commit, event and tree",
+        "event_sha": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "exit": 0,
+        "expected_commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "expected_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+        "stderr": ""
+      },
+      {
+        "case": "short approved commit",
+        "event_sha": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "exit": 1,
+        "expected_commit": "5d9f4b0",
+        "expected_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+        "stderr": "Certification requires full lowercase commit and tree SHAs.\n"
+      },
+      {
+        "case": "wrong approved commit",
+        "event_sha": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "exit": 1,
+        "expected_commit": "0000000000000000000000000000000000000000",
+        "expected_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+        "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n"
+      },
+      {
+        "case": "wrong event SHA",
+        "event_sha": "0000000000000000000000000000000000000000",
+        "exit": 1,
+        "expected_commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "expected_tree": "2e82b627eb75671dccdbf91f248c9bbd095deb5a",
+        "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n"
+      },
+      {
+        "case": "wrong approved tree",
+        "event_sha": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "exit": 1,
+        "expected_commit": "5d9f4b0346e8b3a81377608ffbd9f4f7a10873a4",
+        "expected_tree": "0000000000000000000000000000000000000000",
+        "stderr": "The checked-out tree differs from the approved tree.\n"
+      }
+    ],
+    "ci_approval": "PENDING_A_TO_D_EXIT",
+    "matrix_with_identical_workflow_hashes": {
+      "CI": {
+        "current_test_command": ".venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current",
+        "matrix": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "workflow": ".github/workflows/ci.yml"
+      },
+      "Native Event API 0.4 Gate": {
+        "current_test_command": ".venv/bin/python -m pytest -q -p tools.v3_test_roster --v3-test-lane=current tests/native_event",
+        "matrix": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "workflow": ".github/workflows/native.yml"
+      }
+    },
+    "status": "PASS_LOCAL_CHECKOUT_GUARD"
+  },
+  "original_intake": {
+    "accepted": 0,
+    "holdout_looks": 0,
+    "intake_status": "PENDING_AUTHORITY",
+    "payload_reads": 0,
+    "required": 4,
+    "scope": "registered custody metadata only"
+  },
+  "register_membership": {
+    "counts": {
+      "oma": 188,
+      "q121": 310,
+      "q121_fields": 734,
+      "requirements": 714,
+      "ri": 216
+    },
+    "intake_dispositions_as_recorded": {
+      "oma": {
+        "AUTHORITY_OPEN": 23,
+        "SCOPED_RUNTIME_WITNESS": 161,
+        "STATIC_COMPATIBILITY_WITNESS": 4
+      },
+      "q121": {
+        "CURRENT_MANIFEST_REPORT_INTEGRATED_NOT_FULL_CLAUSE_ACCEPTANCE": 2,
+        "OPEN_PER_CLAUSE_ROUTE_ORACLE_MUTATION_JOIN": 1,
+        "QUALIFIED_AFFECTED_APF_ATTACHMENT_NOT_WHOLE_PROCEDURE": 4,
+        "QUALIFIED_NAMED_PARENT_ROSTER_NOT_ALL_PROFILES": 1,
+        "RETAINED_NAMED_SCOPE_WITH_EXPLICIT_DEPENDENCY_REVIEW": 302
+      },
+      "ri": {
+        "OPEN_NO_QUALIFIED_RECEIPT": 9,
+        "SCOPED_EVIDENCE_FULL_GATE_OPEN": 205,
+        "UPSTREAM_OR_BASELINE_ONLY": 2
+      }
+    },
+    "namespaced_ids_sha256": "1536752e0c2e130e5720032aae928dae6fcbbccfd955895579d05b04a7d8bf8a",
+    "q121_clause_ids_sha256": "d1d288a3dbd1e19d6ab9d2dea1b33edff04e3a96b0927996f05cda544349742e",
+    "status": "PASS_REGISTER_MEMBERS_AND_SOURCE_POINTERS"
+  },
+  "runtime": {
+    "commit": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "schema": "quantbt.convergence.a169-scope-and-artifact-audit.v1",
+  "scope": "Guide membership and registered evidence binding. Per-claim behavioral status remains with its subject-matter gate.",
+  "status": "PASS_REGISTER_AND_ARTIFACT_AUDIT_PRE_CI_OPEN",
+  "technical_paths_unchanged_from": {
+    "commit": "7971248f9b51259b64c7194e426b317d212a4781",
+    "paths": [
+      "AGENTS.md",
+      ".github",
+      "src",
+      "rust",
+      "tools",
+      "tests",
+      "examples",
+      "contracts",
+      "pyproject.toml",
+      "MANIFEST.in",
+      "README.md",
+      "LICENSE",
+      "CHANGELOG.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "uv.lock",
+      "rust-toolchain.toml"
+    ]
+  }
+}

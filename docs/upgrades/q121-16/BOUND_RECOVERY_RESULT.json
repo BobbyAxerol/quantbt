@@ -1,0 +1,56 @@
+{
+  "schema": "quantbt.runtime_bound_recovery.v1",
+  "status": "SOURCE_GATES_PASS_INSTALLED_WFO_HOLD_RUNTIME_NOT_RUN",
+  "started_utc": "2026-11-13T16:29:37Z",
+  "deadline_utc": "2026-11-13T16:49:37Z",
+  "original_deadlines_reset": false,
+  "original_failure_retained": true,
+  "old_source_snapshot": {
+    "path": ".maturin/q121-16-8/attempt-001/runtime-bounds-source-01/original-runtime-pexec.py",
+    "sha256": "e1bf883092c7770de5d6c9a44e7c0a09648a071d62e6effd0059d2ef82b924b3"
+  },
+  "old_test_snapshot": {
+    "path": ".maturin/q121-16-8/attempt-001/runtime-bounds-source-01/original-runtime-pexec-test.py",
+    "sha256": "eec082eea88ec783cda13e0633845d6f3446eec89290f47694a9cd6aad91d79e"
+  },
+  "tests": {"new_passed": 53, "failed": 0, "reused_prior_pass": 17, "current_node_dispositions": 70},
+  "architecture": "PASS",
+  "source_pins_final": 911,
+  "header_upper_bytes": {"old": 299187, "new": 216819, "cap": 262144},
+  "trace_sequence_count_upper": {"old": 203, "new": 27},
+  "changed_fields": ["native.order_execution.algorithms.trace_kinds", "native.order_execution.algorithms.trace_descriptions"],
+  "arrays_and_masks_changed": false,
+  "request_oracle_and_economics_changed": false,
+  "caps_changed": false,
+  "wire_domain": "DECLARED_WIRE_DOMAIN_FITS",
+  "actual_native_certification": "NOT_RUN",
+  "installed_wfo_bound": "HOLD_UNPROVEN_COMPLETE_OUTPUT_BOUND",
+  "snapshot_dtype_capture": "SOURCE_REVIEW_GAP_NOT_NATIVE_REPRODUCED",
+  "new_native_imports": 0,
+  "new_financial_invocations": 0,
+  "new_optimizer_proposals": 0,
+  "staging_build_network_ci_release": "NOT_RUN",
+  "commands": {
+    "diagnose": {"receipt_sha256": "cfe7ce429123dc5b87c17f652557bdbbbecd3696e8bbda58f635c83d6a5643e4", "seconds": 0.9911279510706663},
+    "refined": {"receipt_sha256": "11c7ef55874733bec71fd6eca6ab1b95aedcc1b49cf6b8d4bbf291b5539253cf", "seconds": 0.6909425070043653},
+    "collect": {"receipt_sha256": "b1b047ec812f34508878de15093c799b5b7b6693ad500db09ed83ecf7f12772f", "seconds": 1.4060216549551114},
+    "pure": {"receipt_sha256": "e797af83081e0578a890578651cb6add931703debeb1b0119154926fe9cb3dc8", "seconds": 3.500227196025662},
+    "architecture": {"receipt_sha256": "8a0583c9212a7f8e84a4813f0bf43857900fc705089da202c6a466975d4a8946", "seconds": 0.5188965320121497}
+  },
+  "command_seconds": 7.107215841067955,
+  "conservative_command_cleanup_metadata_upper_seconds": 39.311427,
+  "peak_owned_rss_bytes": 114401280,
+  "cleanup": {
+    "path": ".maturin/q121-16-8/attempt-001/runtime-bounds-source-01/cleanup.json",
+    "sha256": "eade22b927f97ed6da6c3b01edf0d6cb96c46aef8efce183e4a5b73743658bd9",
+    "host_pids_checked": 176,
+    "protected_files": 22,
+    "busy": [],
+    "removed_allocated_bytes": 655360,
+    "observed_free_delta_bytes": 655360,
+    "scratch_remaining_bytes": 0,
+    "seconds": 0.20421074703335762
+  },
+  "whole_guide_pass": false,
+  "goal_complete": false
+}

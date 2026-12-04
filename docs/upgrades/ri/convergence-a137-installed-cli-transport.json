@@ -1,0 +1,211 @@
+{
+  "schema": "quantbt.convergence.ri-a137-actual-cli-transport.v1",
+  "status": "PASS_SCOPED_A090_RI_PUBLICATION_RESEARCH_CLI_BOTH_ROLES",
+  "checkout": "0e28f88b7330a28b2f4f7d3033282edf6d004142",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-137/entry.json",
+    "sha256": "50ac41ea3e6b3e39845f1d8c57f9f995505ecbecc3c41bb0342eba07ad52eae1",
+    "bytes": 118885
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-137/run/execution-receipt.json",
+    "sha256": "d7599a3ab12cf97bdb2fb52de3929349c3775000f4c48f361fbfbcba395d38be",
+    "bytes": 10719
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-137/run/cleanup-receipt.json",
+    "sha256": "5404b1496a477aa7e2d013f72ba3269b6045e2c4927268ea55c53d657445e432",
+    "bytes": 456
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 1404928,
+    "actual_free_inodes_delta": 259,
+    "execution_status": "PASS_SCOPED_A090_RI_PUBLICATION_RESEARCH_CLI_BOTH_ROLES",
+    "global_retained_bytes": 548794368,
+    "processes_reviewed": 174,
+    "protected_hash_count": 656,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-137/scratch",
+    "retained_bytes": 516096,
+    "status": "PASS_CUSTODY"
+  },
+  "roles": {
+    "direct": {
+      "cases": [
+        "tests.diagnostics.test_dossier_publication::test_chunk_failure_short_write_retry_and_snapshot_reader",
+        "tests.apf_q12114.test_research_dossier::test_public_example_and_cli_export_are_byte_identical"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/direct/pytest.xml",
+        "sha256": "5a28ebc075d5e8c4fbce3584f98b451fa1f71734f0b14c4755b1bfdda5ae039a",
+        "bytes": 523
+      },
+      "measurement": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/commands/direct/receipt.json",
+        "sha256": "634ca0742efb0779e5ecc18bedce294bcb2e34f5754edc67e0436a0a9c590a58",
+        "bytes": 500
+      },
+      "children": {
+        "publication": {
+          "argv": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/publication-argv.json",
+            "sha256": "2cae54bd19c6dd292c3eac01ece19d4592d60d6fbaba5fd63f9b54233b5b70cf",
+            "bytes": 1022
+          },
+          "installed_child": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/publication-child.json",
+            "sha256": "2406a02085a2ca68eb28dc2f3555294cfcfb7d551a09677af7c9df7ee03a1ce8",
+            "bytes": 1159
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/publication.stdout",
+            "sha256": "fd06247fcfe463e8db00d8a44da7fdf1aa5efbe5a1f2018279747e6213c18563",
+            "bytes": 5529
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/publication.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "research": {
+          "argv": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/research-argv.json",
+            "sha256": "729b6491f511964efd2959443a57d78884c01196eb24f5b02ffc5213db849d21",
+            "bytes": 1013
+          },
+          "installed_child": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/research-child.json",
+            "sha256": "5e273ab06f18aa13805c5f86abc002ec980f46833088d3895522bca71e515f63",
+            "bytes": 1158
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/research.stdout",
+            "sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8",
+            "bytes": 43415
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/direct/research.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "archive": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/direct/archive.zip",
+        "sha256": "4755ba3f4ff946f69e0647c0c1ba75d4f247c7b57f7563365697bb325f75d9c5",
+        "bytes": 32996
+      },
+      "archive_manifest": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/direct/archive-manifest.json",
+        "sha256": "5b9b24a23b7f9f4b6e4ee98e1a09c3d71fbcfda22f92fe2410046dbb1837701a",
+        "bytes": 21336
+      },
+      "snapshot_file_counts": {
+        "publication/cli-return": 34,
+        "publication/pytest-terminal": 34,
+        "research/cli-return": 16,
+        "research/pytest-terminal": 16
+      }
+    },
+    "rebuilt": {
+      "cases": [
+        "tests.diagnostics.test_dossier_publication::test_chunk_failure_short_write_retry_and_snapshot_reader",
+        "tests.apf_q12114.test_research_dossier::test_public_example_and_cli_export_are_byte_identical"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/pytest.xml",
+        "sha256": "53e6a550210e0be6941cd82017e30256a3ab72383ddc1a5ba7c0dc3a8f9ccdc3",
+        "bytes": 523
+      },
+      "measurement": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/commands/rebuilt/receipt.json",
+        "sha256": "6d85856fa06bb9a2ff5cc68d771f71dcf015c9b3fdf9d4cd23a0dafa26080f59",
+        "bytes": 501
+      },
+      "children": {
+        "publication": {
+          "argv": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/publication-argv.json",
+            "sha256": "7d170d7d1aabf267f7ab6d0c20d3dc7fc8f0f2dfed2c0ba9796da8e37fd10e27",
+            "bytes": 1025
+          },
+          "installed_child": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/publication-child.json",
+            "sha256": "30e24eb7f5f1e8893896cc78721979810b81d5f2a79b2f01b041278441a1765c",
+            "bytes": 1164
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/publication.stdout",
+            "sha256": "fd06247fcfe463e8db00d8a44da7fdf1aa5efbe5a1f2018279747e6213c18563",
+            "bytes": 5529
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/publication.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "research": {
+          "argv": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/research-argv.json",
+            "sha256": "c60364998581a3d97cbfaf6f2b09e234089ba9ad4d6ccc7db1e47cae951b79f2",
+            "bytes": 1016
+          },
+          "installed_child": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/research-child.json",
+            "sha256": "d2278cc3c14e8ef5c3246b7fb3daa4482251bd2e7294b72e9481bf54decae498",
+            "bytes": 1163
+          },
+          "stdout": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/research.stdout",
+            "sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8",
+            "bytes": 43415
+          },
+          "stderr": {
+            "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/research.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "archive": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/archive.zip",
+        "sha256": "e93359b5ae4f2b428d32c1d873d5dfceba9298a24c8679f2d6ac27766a5fc5cf",
+        "bytes": 32996
+      },
+      "archive_manifest": {
+        "path": ".maturin/convergence-acceptance/attempt-137/run/rebuilt/archive-manifest.json",
+        "sha256": "4b718cb367bc8365d7ba94ac7600292f7e8d6a850dab27b601b73af17da269bd",
+        "bytes": 21336
+      },
+      "snapshot_file_counts": {
+        "publication/cli-return": 34,
+        "publication/pytest-terminal": 34,
+        "research/cli-return": 16,
+        "research/pytest-terminal": 16
+      }
+    }
+  },
+  "workers": 1,
+  "cli_children": 4,
+  "max_cli_children_concurrent": 1,
+  "elapsed_seconds": 35.007412751205266,
+  "peak_observed_tree_rss_bytes": 370290688,
+  "cross_role_archive_parity": "same file names and payload hashes; ZIP container hashes recorded independently",
+  "scope": {
+    "signoffs": [
+      20,
+      28
+    ],
+    "kind": "synthetic Quick publication recovery and Research/Forward dossier byte parity",
+    "remaining": [
+      "production custody/grant and dossier workload",
+      "signed Original and actual scope",
+      "RI owner signoffs",
+      "RI-F zero looks"
+    ]
+  }
+}

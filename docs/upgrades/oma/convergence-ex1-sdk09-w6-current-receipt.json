@@ -1,0 +1,153 @@
+{
+  "assessment": {
+    "current_repo_gate": "OMA-11/full-bar1m-route",
+    "full_qualified_lower_bar_public_producer": "OPEN",
+    "owner_authority_rows_open": 23,
+    "scope": "Existing synthetic modeled route, unsupported-profile refusal and explicit imported facts.",
+    "sdk_adr_required_for_public_typed_producer": true
+  },
+  "case_count_per_role": 24,
+  "case_counts_by_registered_scope": {
+    "EX1-01": 2,
+    "EX1-02": 2,
+    "EX1-04": 4,
+    "EX1-05": 2,
+    "EX1-06": 3,
+    "EX1-07": 5,
+    "EX1-08": 2,
+    "OMA-07/W6": 3,
+    "SDK-09": 1
+  },
+  "cleanup": {
+    "actual_free_bytes_delta": 12288,
+    "actual_free_inodes_delta": 3,
+    "global_retained_bytes": 536752128,
+    "protected_hash_count": 57,
+    "retained_bytes": 126976
+  },
+  "elapsed_s": 69.14095785282552,
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 13442,
+      "path": ".maturin/convergence-acceptance/attempt-115/entry.json",
+      "sha256": "ad27361879b918f768b3b746864bd3032e714d4c259768e9c4e0aaf92b66531e"
+    },
+    "cleanup": {
+      "bytes": 433,
+      "path": ".maturin/convergence-acceptance/attempt-115/run/cleanup-receipt.json",
+      "sha256": "4ae103e710c304377cd48577f6ae5ead3de0b58d51e9c5e6ceed7fe9e1982e6d"
+    },
+    "execution": {
+      "bytes": 4380,
+      "path": ".maturin/convergence-acceptance/attempt-115/run/execution-receipt.json",
+      "sha256": "44125a8b38bccb33d0506661c1c668e352d4c2064c97dc381e722220c163b966"
+    }
+  },
+  "exact_selectors_per_role": [
+    "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective",
+    "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-isolated]",
+    "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-pooled-cross]",
+    "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[during-cancel-isolated]",
+    "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[during-cancel-pooled-cross]",
+    "tests/q12116/test_ohlcv_entrypoints.py::test_bracket_rejects_contract_override_and_unsupported_backend",
+    "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+    "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+    "tests/q12116/test_oma_client_conditional.py::test_activation_rechecks_cash_and_price_band_at_child_arrival[None]",
+    "tests/q12116/test_oma_client_conditional.py::test_activation_rechecks_cash_and_price_band_at_child_arrival[band]",
+    "tests/q12116/test_oma_client_conditional.py::test_activation_rechecks_cash_and_price_band_at_child_arrival[cash]",
+    "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+    "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2005]",
+    "tests/q12116/test_oma_client_conditional.py::test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005[False]",
+    "tests/q12116/test_oma_client_conditional.py::test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005[True]",
+    "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills",
+    "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+    "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]",
+    "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]",
+    "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]",
+    "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]",
+    "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity",
+    "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[fok-False-FOK_INSUFFICIENT_ELIGIBLE_QUANTITY]",
+    "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[gtc-True-POST_ONLY_WOULD_TAKE]"
+  ],
+  "execution_checkout": "3dcc85853fb3ed74f3d61c6361411ce8bf3c9215",
+  "external_data_reads": 0,
+  "fixtures": [
+    {
+      "bytes": 7619,
+      "path": "tests/packages_q12111/test_package_cash_budget.py",
+      "sha256": "4efec2cdb1cc2211723c0e9c5effd867c0e7e27591e839d1cdcefbde4f48107c"
+    },
+    {
+      "bytes": 9673,
+      "path": "tests/q12116/test_imported_working_order_handoff.py",
+      "sha256": "884724aa01b17672b9f92921c1a7060bdcefb9f600021452b8080b05b25393ef"
+    },
+    {
+      "bytes": 3632,
+      "path": "tests/q12116/test_ohlcv_entrypoints.py",
+      "sha256": "1d101b1d00fe0f88748bf1165e83b3454a38f903e8f80ce7fc2a958a878f7709"
+    },
+    {
+      "bytes": 9847,
+      "path": "tests/q12116/test_oma_campaign_entry_slots.py",
+      "sha256": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12"
+    },
+    {
+      "bytes": 14538,
+      "path": "tests/q12116/test_oma_client_conditional.py",
+      "sha256": "3fd7d5d83f5b36e083e8947c73d346e9c8d4ef863102876c9c61d82136e21a0e"
+    },
+    {
+      "bytes": 15949,
+      "path": "tests/q12116/test_oma_matching_constraints.py",
+      "sha256": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec"
+    }
+  ],
+  "hosted_ci_dispatched": false,
+  "roles": {
+    "direct": {
+      "junit": {
+        "bytes": 4319,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/direct.xml",
+        "sha256": "0b852b72c41ab5033f2fe655b5b88d48a480e57e87f7409d12db260b18af6c21"
+      },
+      "log": {
+        "bytes": 531,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/commands/direct/command.log",
+        "sha256": "e224c6a8735fb34b465bad65afedb9bb1081ac86ef7aab8e0a307594d1733502"
+      },
+      "peak_rss_bytes": 222179328,
+      "process": {
+        "bytes": 496,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/commands/direct/receipt.json",
+        "sha256": "dcabb2c819d284620db978feaddd0d60170f37f613431d770393a4a9fc45eeff"
+      },
+      "wall_seconds": 33.39928288990632
+    },
+    "rebuilt": {
+      "junit": {
+        "bytes": 4319,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/rebuilt.xml",
+        "sha256": "639aa75dcdda3536c081af3d4bdfd20c431593bb13c4e4577503eabb6b0e8599"
+      },
+      "log": {
+        "bytes": 533,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/commands/rebuilt/command.log",
+        "sha256": "f4b6e6f1f8ce6ef509348ceff6da1c61cc8e4a5de00662ee3ffb26f9679b71f8"
+      },
+      "peak_rss_bytes": 222236672,
+      "process": {
+        "bytes": 497,
+        "path": ".maturin/convergence-acceptance/attempt-115/run/commands/rebuilt/receipt.json",
+        "sha256": "4240b3dbe9e86e5e00e15a13aa605b376b6b1188b2dd276625b812e0efa60077"
+      },
+      "wall_seconds": 32.626906941179186
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_builds": 0,
+  "schema": "quantbt.convergence.oma_current_ex1_scope.v1",
+  "status": "PASS_SCOPED_A090_OMA_EX1_SDK09_AND_W6",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912"
+}

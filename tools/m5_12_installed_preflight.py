@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from tools.m5_12_consumer_artifacts import artifact_manifest
+from tools.m5_12_consumer_artifacts import artifact_manifest, current_release_source
 from tools.m5_12_consumer_matrix import (
     FEATURES, FIXTURES, REQUIRED_FIXTURE_MODULES, REQUIRED_MODULES, execution_bytes,
     validate_execution, validate_outcomes,
@@ -39,7 +39,12 @@ def verifier_manifest():
              "tools/public_inventory_source_amendment.py")}
 
 
-def source_manifest():
+def source_manifest(proof=None, artifacts=None):
+    release_source = current_release_source(proof, artifacts) if proof is not None else None
+    if release_source is not None:
+        return dict(current_commit=release_source["source_commit"], artifacts_qualified=False,
+                    provenance=release_source)
+
     from tools.m5_12_source_guard import verify_current_source
     provenance = verify_current_source()
     if (not isinstance(provenance, dict) or provenance.get("financial_source_changed") is not True
@@ -129,11 +134,11 @@ def qualify(lane, *, kind=None, attempt=1):
     records = lane / basename
     if destination.exists() or records.exists():
         raise ValueError("prior proof or failed scratch exists; use a fresh lane, never reuse PASS")
-    source_state = source_manifest()
     proof_path = lane / "proof.json"
     proof_hash = digest(proof_path)
     proof = json.loads(proof_path.read_text())
     artifacts = artifact_manifest(proof, lane)
+    source_state = source_manifest(proof, artifacts)
     fixture_hashes = fixture_manifest()
     verifier_hashes = verifier_manifest()
     records.mkdir()
@@ -200,7 +205,7 @@ def qualify(lane, *, kind=None, attempt=1):
         print(f"{kind}: installed synthetic roster complete for this artifact kind only", flush=True)
     if (digest(proof_path) != proof_hash or fixture_manifest() != fixture_hashes
             or verifier_manifest() != verifier_hashes
-            or source_manifest() != source_state
+            or source_manifest(proof, artifacts) != source_state
             or artifact_manifest(proof, lane) != artifacts):
         raise ValueError("source, artifacts, fixtures or package proof changed during execution")
     if json.loads(request.read_text()) != manifest:

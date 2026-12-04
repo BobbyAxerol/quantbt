@@ -1,0 +1,25 @@
+{
+  "combined_seconds": 16.703835459891707,
+  "current_distinct_nodes": 717,
+  "evidence": {
+    "cleanup/receipt.json": "5a61d1a84b222b1a820c706d30a133a96f0f6e4b46b06ccac41ccd409c504795",
+    "commands/architecture/receipt.json": "f84fd8a968035e6c72a7d891c0d65bf3f79cbdd87449e542d4bc14c18a34b379",
+    "commands/pure/command.log": "14e4f5e11ab2b3591eb0fc6a9bb92deecb6dcb81273c001f68ffa4ec2f32a542",
+    "commands/pure/receipt.json": "94e4e28ec418a1ab9ccdd7035b4a422103b69a43cdd0a9fa386c897142ab39da",
+    "result.json": "4f57f43c3f1c200b97200111057c9f36d5507d9b70b2a46554d65cbf056d2660",
+    "reuse.json": "29450bb193591e3e4ba0f91f7b2667b56a251cdc0340ba0401ab39c960a6776d",
+    "seal.json": "fdd16ddaeb0bf0b2139d589630f1b42fe6e4df9b0a08ed68a3be293f600d5f40"
+  },
+  "fresh_nodes": 141,
+  "resources": {
+    "free_bytes": 9757458432,
+    "free_inodes": 6153399,
+    "ram_available_bytes": 7551774720,
+    "retained_bytes": 13139968,
+    "scratch_bytes": 8192
+  },
+  "reused_nodes": 576,
+  "root": ".maturin/q121-16-7/attempt-001/financial-work-bridge-02",
+  "schema": "quantbt.q121167.financial_work_bridge_index.v1",
+  "status": "PASS_SOURCE_COLD_NOT_EXACT_WHEEL_OR_PUBLIC_ACCOUNT"
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-EUROPEAN-CASH-OPTIONS-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "guide_sections": ["6", "10.6", "16.1", "16.3", "16.6", "30.3", "Q121-06.W02", "Q121-06.W03"], "source": "Hand-chosen exact prices/premiums instantiate the guide's cash/payoff laws; guide does not specify these option premiums. No private alpha, venue source or fitted surface."},
+  "convention": {
+    "exercise": "EUROPEAN",
+    "delivery": "CASH_ONLY_NO_UNDERLYING_TRANSFER",
+    "underlying_factor": "SYNTH-BASE-QUOTE-INDEX",
+    "quote_currency": "QUOTE",
+    "premium_currency": "QUOTE",
+    "settlement_currency": "QUOTE",
+    "call_payoff": "q*m*max(Sfix-K,0) QUOTE",
+    "put_payoff": "q*m*max(K-Sfix,0) QUOTE",
+    "premium_paid": "Entry cash=-q*m*p0; open asset/liability=q*m*mark; final claim=q*m*payoff. Cost is already in cash, not subtracted again from final gross claim.",
+    "futures_style": "No entry premium cash or full option asset. Open value=q*m*(mark-basis); interim variation pays mark-basis and resets basis. Final variation=q*m*(payoff-last_basis), NOT another full gross payoff.",
+    "position_value": "Full marked option asset/liability for PREMIUM_PAID; only unsettled variation UPL for FUTURES_STYLE.",
+    "settlement_basis": "FUTURES_STYLE only. null for PREMIUM_PAID does not erase its entry premium/cost attribution.",
+    "quantity": "Signed contract count; positive long, negative short. 2 contracts *0.5 BASE/contract =1 BASE exposure scale.",
+    "mark_roles": "Supplied synthetic valuation marks, not executable prices, future calibration or a native pricing claim. No theta/gamma/vega cash postings."
+  },
+  "numeric_contract": {"encoding": "Exact strings; expected objects are field witnesses, arrays are ordered. Numeric strings compare as exact rationals, not by spelling.", "rounding": "IDEAL_EXACT_NO_QUANTIZATION", "units": {"contracts": "CONTRACT", "base_per_contract": "BASE/CONTRACT", "strike": "QUOTE/BASE", "entry_premium": "QUOTE/BASE", "pre_expiry_mark": "QUOTE/BASE", "fixing": "QUOTE/BASE", "wallet": "QUOTE", "position_value": "QUOTE", "signed_gross_payoff": "QUOTE", "recognized_settlement": "QUOTE", "nav": "QUOTE"}},
+  "clock_contract": {
+    "instrument_ids": "Each case_id names a distinct actual synthetic dated contract, not a continuous series.",
+    "last_trading_second": 18,
+    "fixing_window_start_second": 19,
+    "expiry_and_fixing_window_end_second": 20,
+    "fixing_publication_second": 21,
+    "stage_times": {
+      "entry": {"economic_second": 0, "known_second": 0, "paid_second": 0, "note": "FUTURES_STYLE cashflow is exactly0; no premium transfer occurs."},
+      "before_expiry": {"economic_second": 10, "known_second": 10, "paid_second": null},
+      "interim_variation_paid": {"economic_second": 11, "known_second": 11, "paid_second": 11},
+      "expired_fixing_not_known": {"economic_second": 20, "known_second": 20, "paid_second": null, "status": "EXPIRED_AWAITING_OFFICIAL_FIXING; active contracts0 but unknown retained entitlement, NOT a flat/zero-value certificate"},
+      "expiry_recognized": {"economic_second": 20, "known_second": 21, "paid_second": null},
+      "expiry_paid": {"economic_second": 25, "known_second": 25, "paid_second": 25}
+    },
+    "payoff_grid": "Final entitlement economics20, known21, paid25. These are independent final-outcome alternatives, not facts available at entry."
+  },
+  "limitations": ["No exercise choice, physical delivery, quanto, coin conversion, American assignment or venue-exact futures-style convention is inferred.", "Unknown final fixing keeps final valuation null; a last close is not an official fixing.", "Fees/carry are0 in this pack and remain separate from the gross option payoff. No automatic hedge close or roll."],
+  "cases": [
+    {
+      "case_id": "SYNTH-CALL-20300131-PREMIUM-LONG",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "PREMIUM_PAID", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "12", "fixing": "125"},
+      "hand_calculation": "Pay6:994+6=1000. Mark12:994+12=1006. Expiry gross25:994+25=1019, final PnL19; payment only transfers claim25 into cash.",
+      "expected": {"unit_payoff": "25", "signed_gross_payoff": "25", "premium_cashflow": "-6", "rows": [
+        {"stage": "entry", "wallet": "994", "position_value": "6", "settlement_basis": null, "cash_delta": "-6", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "994", "position_value": "12", "nav": "1006"},
+        {"stage": "expired_fixing_not_known", "wallet": "994", "contracts": "0", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "994", "contracts": "0", "position_value": "0", "signed_claim": "25", "receivable": "25", "payable": "0", "cash_delta": "0", "nav": "1019"},
+        {"stage": "expiry_paid", "wallet": "1019", "signed_claim": "0", "cash_delta": "25", "nav": "1019", "pnl_since_open": "19"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-PUT-20300131-PREMIUM-LONG",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "PREMIUM_PAID", "right": "PUT", "strike": "100", "entry_premium": "7", "pre_expiry_mark": "9", "fixing": "80"},
+      "hand_calculation": "Pay7:993+7=1000. Mark9:1002. Expiry gross20:993+20=1013, final PnL13.",
+      "expected": {"unit_payoff": "20", "signed_gross_payoff": "20", "premium_cashflow": "-7", "rows": [
+        {"stage": "entry", "wallet": "993", "position_value": "7", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "993", "position_value": "9", "nav": "1002"},
+        {"stage": "expired_fixing_not_known", "wallet": "993", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "993", "signed_claim": "20", "nav": "1013"},
+        {"stage": "expiry_paid", "wallet": "1013", "signed_claim": "0", "cash_delta": "20", "nav": "1013", "pnl_since_open": "13"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-CALL-20300131-PREMIUM-SHORT",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "-2", "base_per_contract": "0.5", "financial_model": "PREMIUM_PAID", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "12", "fixing": "125"},
+      "hand_calculation": "Receive6 with liability-6 gives1000. Liability-12 leaves994. Signed payoff-25 becomes payable25:1006-25=981; negative PnL-19 is retained.",
+      "expected": {"unit_payoff": "25", "signed_gross_payoff": "-25", "premium_cashflow": "6", "rows": [
+        {"stage": "entry", "wallet": "1006", "position_value": "-6", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1006", "position_value": "-12", "nav": "994"},
+        {"stage": "expired_fixing_not_known", "wallet": "1006", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "1006", "signed_claim": "-25", "receivable": "0", "payable": "25", "nav": "981"},
+        {"stage": "expiry_paid", "wallet": "981", "signed_claim": "0", "cash_delta": "-25", "nav": "981", "pnl_since_open": "-19"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-PUT-20300131-PREMIUM-SHORT",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "-2", "base_per_contract": "0.5", "financial_model": "PREMIUM_PAID", "right": "PUT", "strike": "100", "entry_premium": "7", "pre_expiry_mark": "9", "fixing": "80"},
+      "expected": {"unit_payoff": "20", "signed_gross_payoff": "-20", "premium_cashflow": "7", "rows": [
+        {"stage": "entry", "wallet": "1007", "position_value": "-7", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1007", "position_value": "-9", "nav": "998"},
+        {"stage": "expired_fixing_not_known", "wallet": "1007", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "1007", "signed_claim": "-20", "payable": "20", "nav": "987"},
+        {"stage": "expiry_paid", "wallet": "987", "cash_delta": "-20", "nav": "987", "pnl_since_open": "-13"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-CALL-20300131-FUTURES-LONG",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "FUTURES_STYLE", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "12", "fixing": "125"},
+      "hand_calculation": "No upfront6 debit or +6 asset. Mark12 gives UPL6; pay6 resets basis12. Expiry variation25-12=13, not25:1000+6+13=1019.",
+      "expected": {"unit_payoff": "25", "signed_gross_payoff": "25", "premium_cashflow": "0", "rows": [
+        {"stage": "entry", "wallet": "1000", "settlement_basis": "6", "position_value": "0", "cash_delta": "0", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1000", "position_value": "6", "nav": "1006"},
+        {"stage": "interim_variation_paid", "wallet": "1006", "settlement_basis": "12", "position_value": "0", "cash_delta": "6", "recognized_settlement": "6", "nav": "1006"},
+        {"stage": "expired_fixing_not_known", "wallet": "1006", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "1006", "signed_claim": "13", "recognized_settlement": "13", "nav": "1019"},
+        {"stage": "expiry_paid", "wallet": "1019", "cash_delta": "13", "nav": "1019", "pnl_since_open": "19"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-PUT-20300131-FUTURES-LONG",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "FUTURES_STYLE", "right": "PUT", "strike": "100", "entry_premium": "7", "pre_expiry_mark": "9", "fixing": "80"},
+      "hand_calculation": "Mark variation9-7=2, expiry variation20-9=11. Final1013 matches premium-paid on the same marks with zero fees/rates, not the intermediate cash balances.",
+      "expected": {"unit_payoff": "20", "premium_cashflow": "0", "rows": [
+        {"stage": "entry", "wallet": "1000", "settlement_basis": "7", "position_value": "0", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1000", "position_value": "2", "nav": "1002"},
+        {"stage": "interim_variation_paid", "wallet": "1002", "settlement_basis": "9", "position_value": "0", "cash_delta": "2", "nav": "1002"},
+        {"stage": "expired_fixing_not_known", "wallet": "1002", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "1002", "signed_claim": "11", "nav": "1013"},
+        {"stage": "expiry_paid", "wallet": "1013", "cash_delta": "11", "nav": "1013", "pnl_since_open": "13"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-CALL-20300131-FUTURES-SHORT",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "-2", "base_per_contract": "0.5", "financial_model": "FUTURES_STYLE", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "12", "fixing": "125"},
+      "expected": {"unit_payoff": "25", "signed_gross_payoff": "-25", "premium_cashflow": "0", "rows": [
+        {"stage": "entry", "wallet": "1000", "position_value": "0", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1000", "position_value": "-6", "nav": "994"},
+        {"stage": "interim_variation_paid", "wallet": "994", "settlement_basis": "12", "cash_delta": "-6", "nav": "994"},
+        {"stage": "expired_fixing_not_known", "wallet": "994", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "994", "signed_claim": "-13", "payable": "13", "nav": "981"},
+        {"stage": "expiry_paid", "wallet": "981", "cash_delta": "-13", "nav": "981", "pnl_since_open": "-19"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-PUT-20300131-FUTURES-SHORT",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "-2", "base_per_contract": "0.5", "financial_model": "FUTURES_STYLE", "right": "PUT", "strike": "100", "entry_premium": "7", "pre_expiry_mark": "9", "fixing": "80"},
+      "expected": {"unit_payoff": "20", "signed_gross_payoff": "-20", "premium_cashflow": "0", "rows": [
+        {"stage": "entry", "wallet": "1000", "position_value": "0", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1000", "position_value": "-2", "nav": "998"},
+        {"stage": "interim_variation_paid", "wallet": "998", "settlement_basis": "9", "cash_delta": "-2", "nav": "998"},
+        {"stage": "expired_fixing_not_known", "wallet": "998", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "998", "signed_claim": "-11", "payable": "11", "nav": "987"},
+        {"stage": "expiry_paid", "wallet": "987", "cash_delta": "-11", "nav": "987", "pnl_since_open": "-13"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-CALL-20300131-PREMIUM-ZERO-PAYOFF",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "PREMIUM_PAID", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "0", "fixing": "80"},
+      "hand_calculation": "Explicit mark0 and payoff0 are valid observations, not missing. Premium6 is lost once:994+0=994. Zero final cashflow is retained as an event, not invented income or returned premium.",
+      "expected": {"unit_payoff": "0", "signed_gross_payoff": "0", "premium_cashflow": "-6", "rows": [
+        {"stage": "entry", "wallet": "994", "position_value": "6", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "994", "position_value": "0", "nav": "994"},
+        {"stage": "expired_fixing_not_known", "wallet": "994", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "994", "signed_claim": "0", "recognized_settlement": "0", "nav": "994"},
+        {"stage": "expiry_paid", "wallet": "994", "cash_delta": "0", "nav": "994", "pnl_since_open": "-6"}
+      ]}
+    },
+    {
+      "case_id": "SYNTH-CALL-20300131-FUTURES-ZERO-PAYOFF",
+      "kind": "option",
+      "inputs": {"wallet": "1000", "contracts": "2", "base_per_contract": "0.5", "financial_model": "FUTURES_STYLE", "right": "CALL", "strike": "100", "entry_premium": "6", "pre_expiry_mark": "0", "fixing": "80"},
+      "hand_calculation": "Mark0 generates variation0-6=-6 and resets basis0. Cash994. Final payoff0 minus basis0 produces exactly0 further variation; total loss6, not12.",
+      "expected": {"unit_payoff": "0", "signed_gross_payoff": "0", "premium_cashflow": "0", "rows": [
+        {"stage": "entry", "wallet": "1000", "position_value": "0", "settlement_basis": "6", "nav": "1000"},
+        {"stage": "before_expiry", "wallet": "1000", "position_value": "-6", "nav": "994"},
+        {"stage": "interim_variation_paid", "wallet": "994", "settlement_basis": "0", "cash_delta": "-6", "nav": "994"},
+        {"stage": "expired_fixing_not_known", "wallet": "994", "position_value": null, "signed_claim": null, "nav": null},
+        {"stage": "expiry_recognized", "wallet": "994", "signed_claim": "0", "recognized_settlement": "0", "nav": "994"},
+        {"stage": "expiry_paid", "wallet": "994", "cash_delta": "0", "nav": "994", "pnl_since_open": "-6"}
+      ]}
+    },
+    {"case_id": "call_long_zero_at80_and_strike100", "kind": "payoff_grid", "inputs": {"right": "CALL", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "prices": ["80", "100", "125"]}, "expected": {"rows": [{"price": "80", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "100", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "125", "unit_payoff": "25", "signed_payoff": "25"}]}},
+    {"case_id": "call_short_negative_not_clipped", "kind": "payoff_grid", "inputs": {"right": "CALL", "strike": "100", "contracts": "-2", "base_per_contract": "0.5", "prices": ["80", "100", "125"]}, "expected": {"rows": [{"price": "80", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "100", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "125", "unit_payoff": "25", "signed_payoff": "-25"}]}},
+    {"case_id": "put_long_zero_at_strike100_and125", "kind": "payoff_grid", "inputs": {"right": "PUT", "strike": "100", "contracts": "2", "base_per_contract": "0.5", "prices": ["80", "100", "125"]}, "expected": {"rows": [{"price": "80", "unit_payoff": "20", "signed_payoff": "20"}, {"price": "100", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "125", "unit_payoff": "0", "signed_payoff": "0"}]}},
+    {"case_id": "put_short_negative_not_clipped", "kind": "payoff_grid", "inputs": {"right": "PUT", "strike": "100", "contracts": "-2", "base_per_contract": "0.5", "prices": ["80", "100", "125"]}, "expected": {"rows": [{"price": "80", "unit_payoff": "20", "signed_payoff": "-20"}, {"price": "100", "unit_payoff": "0", "signed_payoff": "0"}, {"price": "125", "unit_payoff": "0", "signed_payoff": "0"}]}}
+  ]
+}

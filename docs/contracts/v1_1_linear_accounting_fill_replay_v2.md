@@ -41,6 +41,13 @@ route.
 
 ## Transaction And Rejection Semantics
 
+This is a **legacy modeled linear reconstruction** contract: admission and
+synthetic liquidation can reject supplied rows. It must not be presented as
+authoritative observed-fill replay that preserves all venue facts despite a
+model discrepancy. Q121's explicit native-currency contract separates recorded
+facts from model proposals; its [foundation contract](../upgrades/q121-04/financial_operation_spec.md)
+does not silently change this endpoint or its historical evidence.
+
 The Rust account exposes an internal `preview -> reserve -> commit -> release`
 protocol. Preview is side-effect free. A post-cost margin rejection, stale
 preview, invalid fill, duplicate funding event, unknown reservation, or

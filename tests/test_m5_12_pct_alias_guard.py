@@ -6,6 +6,8 @@ import json
 
 import pytest
 
+from support.portfolio_qualification import verify_historical_portfolio_source
+
 from tools import m5_12_pct_alias_amendment as current
 from tools import m5_12_pct_source_amendment as previous
 from tools import portfolio_repair_source_guard as guard
@@ -40,8 +42,8 @@ def test_manifest_follows_sealed_activity_repair_without_reissuing_claims(sealed
         assert sealed_data[key] is False
 
 
-def test_current_source_qualification_uses_alias_commit_without_historical_claims(sealed_data):
-    result = guard.verify_current_source()
+def test_current_source_qualification_uses_alias_commit_without_historical_claims(sealed_data, tmp_path, monkeypatch):
+    result = verify_historical_portfolio_source(tmp_path, monkeypatch)
     assert result["m5_12_pct_alias_source_commit"] == sealed_data["source_commit"]
     assert result["current_source_qualified"]
     assert result["qualified_source_count"] == current.SOURCE_COUNT == 466

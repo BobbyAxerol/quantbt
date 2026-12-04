@@ -1,0 +1,199 @@
+{
+  "baseline": "9e5a500",
+  "blocked_slots": 13,
+  "bound_arithmetic": {
+    "array_count": 256,
+    "generic_depth_bytes": 4325376,
+    "header_bytes": 262144,
+    "packet_bytes": 4194304,
+    "reserve_bytes": 9175040
+  },
+  "cases": [
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W0-BASE",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 109,
+      "historical_prepared_slots": 3,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    },
+    {
+      "blocked_slots": [],
+      "case_id": "W0-COMPETE",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 109,
+      "historical_prepared_slots": 4,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W0-GAP",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 21,
+      "historical_prepared_slots": 0,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-BASE",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 191,
+      "historical_prepared_slots": 2,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 1
+        },
+        {
+          "reason": "PER_PRICE_STALE_OR_UNCONFIRMED",
+          "slot": 2
+        }
+      ],
+      "case_id": "W1-COMPETE",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 191,
+      "historical_prepared_slots": 2,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    },
+    {
+      "blocked_slots": [
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 1
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 2
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 3
+        },
+        {
+          "reason": "LABELED_GAP_QUARANTINE",
+          "slot": 4
+        }
+      ],
+      "case_id": "W1-GAP",
+      "current_admission": "HELD_BRIDGE_OUTPUT_AND_SOURCE_PROOF",
+      "historical_holds": 24,
+      "historical_prepared_slots": 0,
+      "native_execution": "NOT_RUN",
+      "output_bound_bytes": null,
+      "registered_slots": 4
+    }
+  ],
+  "checkpoints": [
+    {
+      "encoded_bytes": 399111,
+      "encoded_sha256": "4f93864d93673b54afe36efd3d88055b36fb3a788c4353148bea07d004ca8035",
+      "encoding": "gzip",
+      "raw_bytes": 5875250,
+      "raw_sha256": "2b3ff7b5a76c1b7c6f2c1dd7a7627c919891d988e3d5a41d14442b42d764790d"
+    },
+    {
+      "encoded_bytes": 434062,
+      "encoded_sha256": "73ce0b1627338bd612db5f70985d79d37a2c4d54fe3388d25ccb4a4d6c5704b1",
+      "encoding": "gzip",
+      "raw_bytes": 6492658,
+      "raw_sha256": "a9e0d1ff278929c519ff3ce8b60b3dc73ad2fa186186a03a12ae44c1c238ff9f"
+    }
+  ],
+  "cleanup": {
+    "host_wide_inactivity_claimed": false,
+    "reclaimed_bytes_claimed": 0,
+    "removed_paths": [],
+    "scratch_inventory": [],
+    "status": "METADATA_ONLY_NO_SCRATCH_OR_DELETION"
+  },
+  "current_budget": {
+    "bounded_control_attempts": 45,
+    "old_decompression_upper_debit": 1806944841,
+    "old_native_qualification_seconds": 622.4191604533698,
+    "old_read_charged_seconds": 556.9901464398718
+  },
+  "descriptor_seals_verified": 6,
+  "exact_wheel": "REUSED_METADATA_NOT_OPENED",
+  "financial_tests": "NOT_RUN",
+  "full_output_bound": "UNKNOWN_HOLD",
+  "historical_payload_integrity": "NOT_REHASHED_OR_DECODED",
+  "historical_stat_identities": 868,
+  "links_checked": 18,
+  "metadata_seconds": 0.9319225499639288,
+  "native_calls": 0,
+  "payload_decodes": 0,
+  "peak_self_rss_bytes": 35602432,
+  "phase": "Q121-16.5_OPEN",
+  "pins_sha256": "362c1efd280a43b0316ae45b9b9536b29ed04358ae34f8e5b595979ba9dfa556",
+  "prepared_slots": 11,
+  "prior_source_pins_verified": 1378,
+  "proposed_read_complete_debit": 1819312749,
+  "proposed_read_reserved_upper_debit": 1823722057,
+  "registered_slots": 24,
+  "resources_after": {
+    "free_bytes": 12287995904,
+    "free_inodes": 6203348,
+    "new_metadata_bytes": 49152,
+    "phase_nonraw_bytes": 45588480,
+    "ram_available_bytes": 7758516224
+  },
+  "resources_before": {
+    "free_bytes": 12288008192,
+    "free_inodes": 6203351,
+    "new_metadata_bytes": 40960,
+    "phase_nonraw_bytes": 45580288,
+    "ram_available_bytes": 7768780800
+  },
+  "reviewer": {
+    "id": "01a1cf6b-2b80-7a50-b992-49ea1c9b2f0e",
+    "state": "COMPLETED_AND_CLOSED_READ_ONLY"
+  },
+  "runtime_source_changed": false,
+  "schema": "quantbt.q121165.actual_output_review.v1",
+  "source_payload_opens": 0,
+  "status": "PREPARATION_COMPLETE_EXECUTION_HELD"
+}

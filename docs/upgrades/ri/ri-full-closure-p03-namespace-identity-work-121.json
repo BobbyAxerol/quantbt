@@ -1,0 +1,147 @@
+{
+  "capacity": {
+    "current-128": {
+      "baseline_rss_kib": 178124,
+      "dependency_count": 258,
+      "financial_executions": 0,
+      "grant_sha256": "3315154c23e74cc9078fb9aa49cdd4691bb7cd1f6c6a11db177d1ae97491f5b7",
+      "holdout_reads": 0,
+      "mapping_hashes": 2,
+      "output_bytes": 89948,
+      "output_sha256": "fd16a6a1b799b4ee18a040223a450de18c87ff9a9479244d7f3ec8313060983e",
+      "peak_rss_kib": 178124,
+      "provider_fits": 0,
+      "review_wall_seconds": 0.014888385776430368,
+      "role": "current",
+      "rows": 128,
+      "source_sha256": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8",
+      "tape_seals": 2
+    },
+    "current-512": {
+      "baseline_rss_kib": 179472,
+      "dependency_count": 1026,
+      "financial_executions": 0,
+      "grant_sha256": "416354474fc2a25335b63cfdd1ae8fc145ac238173eed63e92db238e04d12124",
+      "holdout_reads": 0,
+      "mapping_hashes": 2,
+      "output_bytes": 359900,
+      "output_sha256": "e0d61c45b2e26a21e15469d13102e053fbcc620d505896519ef5d43d4d43fe41",
+      "peak_rss_kib": 180324,
+      "provider_fits": 0,
+      "review_wall_seconds": 0.05270796129480004,
+      "role": "current",
+      "rows": 512,
+      "source_sha256": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8",
+      "tape_seals": 2
+    },
+    "prior-128": {
+      "baseline_rss_kib": 178168,
+      "dependency_count": 258,
+      "financial_executions": 0,
+      "grant_sha256": "3315154c23e74cc9078fb9aa49cdd4691bb7cd1f6c6a11db177d1ae97491f5b7",
+      "holdout_reads": 0,
+      "mapping_hashes": 130,
+      "output_bytes": 89948,
+      "output_sha256": "fd16a6a1b799b4ee18a040223a450de18c87ff9a9479244d7f3ec8313060983e",
+      "peak_rss_kib": 178168,
+      "provider_fits": 0,
+      "review_wall_seconds": 0.2111295759677887,
+      "role": "prior",
+      "rows": 128,
+      "source_sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69",
+      "tape_seals": 130
+    },
+    "prior-512": {
+      "baseline_rss_kib": 177852,
+      "dependency_count": 1026,
+      "financial_executions": 0,
+      "grant_sha256": "416354474fc2a25335b63cfdd1ae8fc145ac238173eed63e92db238e04d12124",
+      "holdout_reads": 0,
+      "mapping_hashes": 514,
+      "output_bytes": 359900,
+      "output_sha256": "e0d61c45b2e26a21e15469d13102e053fbcc620d505896519ef5d43d4d43fe41",
+      "peak_rss_kib": 178704,
+      "provider_fits": 0,
+      "review_wall_seconds": 3.1045386916957796,
+      "role": "prior",
+      "rows": 512,
+      "source_sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69",
+      "tape_seals": 514
+    }
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 14693875712,
+      "inodes": 5640072
+    },
+    "before": {
+      "bytes": 14693117952,
+      "inodes": 5639923
+    },
+    "host_processes": 171,
+    "inventory": {
+      "directories": 51,
+      "files": 83,
+      "internal_links": 13
+    },
+    "observed_free_delta_bytes": 757760,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/scratch/green"
+    ],
+    "scratch_remaining": 0
+  },
+  "regression": {
+    "accepted": {
+      "bytes": 14340,
+      "report_schema": "quantbt.ri.namespace_comparison.v1",
+      "revisions": [
+        "00b2380633b384df2cada3c1336cca3bdb890e6e606cca057454ea3dec0aa141",
+        "339869274dc05d81416666c278af298ce6d6f66cd2747f21bccdf48e0a735bc6"
+      ],
+      "rows": 20,
+      "sha256": "d0bc98dd6529feb33dd1f487e508b4c9cd9bca5c05ce2deebf222ffbf398f50a"
+    },
+    "financial_executions": 0,
+    "green": {
+      "passed": 48
+    },
+    "green_peak_rss_bytes": 198447104,
+    "holdout_reads": 0,
+    "mapping_hashes_per_recording": 1,
+    "provider_fits": 0,
+    "red": {
+      "failure": 1
+    },
+    "setup_error": {
+      "error": 18,
+      "passed": 30
+    },
+    "tape_seals_per_recording": 1
+  },
+  "sha256": {
+    "src/quantbt/diagnostics/regime_vintages.py": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8",
+    "tests/diagnostics/test_regime_provider_vintages.py": "f8ba060b395201006bb1bcc5be5c3b51f8dd1b9a2590e8650076ea6bc4f6ead7",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/admission.md": "59f94da01b567006f8b2fba59024872ddda3a03446568d0477eee206eaa7742e",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/baseline-small.json": "6cc98c9d3b9de2a42636ec903b67beb5b1581683b95f399079e1a20a1a96c3d1",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/cleanup.py": "eb49ed7b2484baed6f2017e4d9316d14e1374eaeef139c3066e2dba694738938",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/current-128.json": "44c265b54eab6b439d4e0eb922d9ff9534ebdf40a7f0c43ea9ac29e769286ff8",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/current-512.json": "9f96b736c15e2e933f1b04814da29ef4f372be0a040c3a1833060b2e29fc3b40",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.log": "86bc513db0d7d6a59004f2711825d2c836ff45e3e11c4a4f521e448ca87ddbf2",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.peak-kib": "d5a512d0f680bd76b4b3d97eeff440062c32cea2ac5871ec9634c68a55bce7d4",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.xml": "60d5998281f165d3d014cbd8b825e4b7865536413cc009d1662f023e49a04502",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.log": "73197c770a08edd95c1cad39266aa4fc13a37357a10fc2fbfc721dffc0653831",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.peak-kib": "d3c4d54f5eb23166b9a33eb65a974987275dbf48e753fae28b8f41709b74e1d3",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.xml": "81c854a875593949a2a80037519bcf5fb37a34c0196cb4883e73a9e3b20cde8c",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/measure.py": "79ba604b31d7546ba7abb53b3ef07646d2699a96cc3ab7d10de95afc3eace098",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/prior-128.json": "7c874a5a8a97310266727ac2b4b405451b2aea09a53cd863d5b891bb2a30e421",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/prior-512.json": "05873c149172118c8e5797274ba3e2ad42bc239d8db92ee9727edc7bc1d6a51b",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.log": "055da3b06764a4a13c737170fe384168d80359d66fb7325b651c1c1c29b5895d",
+    "upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.xml": "f36a8b0c8056e7d21851615edda3d56a9089209fee43bfadc6889f199dc3ccb5"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "edd0b508e99c841b231658347b6f639f44ec2470",
+    "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "ri": "21e2e837f2c96081971ea5a6312c71a9d72b83d8"
+  }
+}

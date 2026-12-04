@@ -1,0 +1,177 @@
+{
+  "acceptance": [
+    {
+      "ids": [
+        "OMA:LIQ-01"
+      ],
+      "scope": "Two effective releases \u2212100\u2192\u221220\u219210 and two delayed receipt clocks.",
+      "status": "PASS_LOCAL",
+      "tests": [
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[8-expected1]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[9-expected2]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[13-expected3]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[14-expected4]",
+        "tests/q12116/test_oma_risk_recovery.py::test_native_admission_restricts_new_risk_until_both_cancels_effective[6-False]",
+        "tests/q12116/test_oma_risk_recovery.py::test_native_admission_restricts_new_risk_until_both_cancels_effective[8-False]",
+        "tests/q12116/test_oma_risk_recovery.py::test_native_admission_restricts_new_risk_until_both_cancels_effective[13-True]",
+        "tests/q12116/test_oma_risk_recovery.py::test_cancel_recovery_restore_preserves_economic_and_receipt_clocks"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-02",
+        "OMA:R1M-08"
+      ],
+      "scope": "Due funding and observed marks independently change health on the committed ledger.",
+      "status": "PASS_LOCAL",
+      "tests": [
+        "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+        "tests/q12116/test_oma_risk_actions.py::test_funding_reduces_equity_below_the_unchanged_native_requirement"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-03",
+        "OMA:INT-08"
+      ],
+      "scope": "Paired declared collateral policies with constant initial economic facts and actual risk-action outcomes.",
+      "status": "PASS_PAIRED_PROFILE_MODEL_EXACT_EVENT_OPEN",
+      "tests": [
+        "tests/q12116/test_oma_risk_recovery.py::test_haircut_changes_eligible_collateral_without_nav_or_debt_restatement",
+        "tests/q12116/test_oma_risk_recovery.py::test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-04",
+        "OMA:R1M-06"
+      ],
+      "scope": "Threshold 8000/99 and mark 81/80, with sampled headroom and no inferred fill.",
+      "status": "PASS_LOCAL_MARK_CONDITIONAL",
+      "tests": [
+        "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[81-10-8.1-0]",
+        "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[80-0-8.0-8.0]",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_risk_marks_produce_signed_headroom_without_changing_held_facts[81.0-1.9]",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_risk_marks_produce_signed_headroom_without_changing_held_facts[80.8080808080808-0.0]",
+        "tests/risk_q12107/test_oma_portfolio_risk.py::test_declared_risk_marks_produce_signed_headroom_without_changing_held_facts[80.0--8.0]"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-05",
+        "OMA:R1M-07"
+      ],
+      "scope": "Mark 75 is distinct from the executable quote at 76. Actual four lots and residual six.",
+      "status": "PASS_QUOTE_IOC",
+      "tests": [
+        "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+        "tests/q12116/test_oma_risk_actions.py::test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[before-arrival]",
+        "tests/q12116/test_oma_risk_actions.py::test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[after-partial-before-receipt]"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-06"
+      ],
+      "scope": "Repayment attempt and actual principal in native currency. Unaccepted credit or pending conversion retains its separate status.",
+      "status": "PASS_NATIVE_RECALL_EXACT_CONVERSION_OPEN",
+      "tests": [
+        "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]",
+        "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[after-repayment]",
+        "tests/risk_q12107/test_liquidity_and_carry.py::test_unaccepted_credit_and_pending_conversion_are_not_actual_payment_funds"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-07"
+      ],
+      "scope": "Hedge-removal risk and scoped native planner rank according to declared exposures and actual fees.",
+      "status": "PASS_SCENARIO_PLANNER_EXACT_POLICY_OPEN",
+      "tests": [
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_closing_an_offset_hedge_can_increase_risk_despite_reduce_label",
+        "tests/risk_q12107/test_planner.py::test_rank_maintenance_reduction_then_actual_fee_cost_then_stable_id"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:LIQ-08"
+      ],
+      "scope": "No-depth, unfunded slice, audited negative equity and missing risk-input dispositions.",
+      "status": "PASS_MODELED_STALL_AND_DEFICIT",
+      "tests": [
+        "tests/q12116/test_oma_risk_actions.py::test_missing_depth_cannot_erase_the_deficit_or_open_position",
+        "tests/q12116/test_oma_risk_actions.py::test_unfunded_actual_close_preserves_cash_position_and_fees",
+        "tests/risk_q12107/test_planner.py::test_recorded_loss_and_negative_nav_survive_empty_planner_unchanged"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:INT-04"
+      ],
+      "scope": "Actual split protection and late entry use remaining eligible lots. Exact venue activation/reduction keeps its separate producer gate.",
+      "status": "MODELED_COMPONENTS_PASS_EXACT_RACE_OPEN",
+      "tests": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:COR-07"
+      ],
+      "scope": "Effective cancel-only, modeled partial and quote/solvency stall paths retain actual cash and risk.",
+      "status": "PASS_LOCAL_EXACT_TAKEOVER_OPEN",
+      "tests": []
+    },
+    {
+      "ids": [
+        "OMA:COR-08"
+      ],
+      "scope": "Fee preview and actual fee posting are independently proven for the eligible native model. Venue clearance fee and insurance remain authority-gated.",
+      "status": "PASS_MODELED_FEE_EXACT_BILL_OPEN",
+      "tests": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill",
+        "tests/q12116/test_liquidation_closeout_audit.py::test_execution_fee_components_and_final_actual_equity_are_checked"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:COR-13"
+      ],
+      "scope": "Risk uses mark availability between coarse reporting samples, and due funding is effective before its delayed client receipt.",
+      "status": "PASS_LOCAL",
+      "tests": [
+        "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]",
+        "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[3-Accepted]",
+        "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once"
+      ]
+    },
+    {
+      "ids": [
+        "OMA:COR-14"
+      ],
+      "scope": "Atomic 100 debit/100 credit reported no intermediate adverse NAV. Fine 100/110/80/95/98 vs coarse 100/98 retains source identity and distinct sampled MDD.",
+      "status": "PASS_LOCAL",
+      "tests": []
+    }
+  ],
+  "external_gates": [
+    {
+      "closure": "Exercise exact channel and native funds, then reconcile fee revisions, outstanding debt, caps and cold restore.",
+      "group": 6,
+      "id": "OMA-10/exact-settlement-channel",
+      "needs": "Account-effective qualified takeover/settlement or repayment/FX source, capability and exact fee/settlement oracle.",
+      "owner": "Q121 producer and venue/account data authority"
+    },
+    {
+      "closure": "Revalidate actual residual risk, eligibility, route boundaries and applied policy under the proposed account profile.",
+      "group": 2,
+      "id": "OMA-01/venue-reference",
+      "needs": "Dated account-effective haircut and risk policy, exact concurrent protection and transition scope.",
+      "owner": "Q121, OMA and venue data owner"
+    }
+  ],
+  "parallel_contract_retest": "Recheck native order ingress, imported account facts and Python stream transport on the authorized integrated candidate.",
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "schema": "quantbt.oma.phase10.risk_action_disposition.v1"
+}

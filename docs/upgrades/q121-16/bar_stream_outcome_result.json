@@ -1,0 +1,62 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 9,
+    "native_books": 18,
+    "physical_original_fills": 18,
+    "retained_inherited_fills": 6
+  },
+  "advances": [
+    "R1B",
+    "R2",
+    "R2B",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "236f07822d379df1cff6aa96df3045117c0253fd32536c9acced353de0a27dc7",
+    "core_sdist_rebuilt_wheel": "6cd5923f5bbc1ed12c3831ebd8ecf261bb567f6c194f9c3726077b9a12ae7f81",
+    "core_wheel": "6cd5923f5bbc1ed12c3831ebd8ecf261bb567f6c194f9c3726077b9a12ae7f81",
+    "native_elf": "b5bb57a0ab36889e2ce3fce5c88652a02384cad3c175bd43f518655c7811e10d",
+    "native_wheel": "1ff3161f146cc98bfab0cb503a28d36232351aebfa39c08617b575e72b704f86"
+  },
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "focused_source_passed": 213,
+  "full_inherited_custody_passed": false,
+  "literal_closed_nets": {
+    "funded_v4": 44.6,
+    "owned_tp_v4": 8.0
+  },
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": -9670656,
+  "ohlc_paths": "declared",
+  "open_v5_closed_win_rate": null,
+  "original_rust_boundaries_missing": true,
+  "preexisting_capture_refusal_reproduced_without_financial_steps": true,
+  "readback_sha256": {
+    "sdist-wheel": "ee91d4b7b586ec30bcb2e4b33cbaf6a4bcec2dd787ab3f893896882f58596740",
+    "source": "ee91d4b7b586ec30bcb2e4b33cbaf6a4bcec2dd787ab3f893896882f58596740",
+    "wheel": "ee91d4b7b586ec30bcb2e4b33cbaf6a4bcec2dd787ab3f893896882f58596740"
+  },
+  "removed_scratch_logical_bytes": 37158012,
+  "retained_failed_commands": [
+    "source-bar-outcome-focus-01",
+    "source-bar-outcome-focus-02",
+    "source-bar-stream-pure-collect-01"
+  ],
+  "reused_native_engine_ignored": 12,
+  "reused_native_engine_passed": 1035,
+  "root_admission_and_actual_work_bound": true,
+  "route": "rust/chronological_callback/V4-V5/full_start_zero/memory_audit/finalized_input",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3311,
+  "terminal_custody_sha256": "09c0f4344e4bf772c40a09e7acc5ae140d74ce941f49fc6366d84011cfde62c3",
+  "whole_requested_program_complete": false
+}

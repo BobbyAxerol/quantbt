@@ -1,0 +1,70 @@
+{
+  "schema": "quantbt.q121163.local_phase_disposition.v1",
+  "phase": "Q121-16.3",
+  "status": "LOCAL_SCOPE_COMPLETE",
+  "source_members": 1656,
+  "source_manifest_sha256": "42e8cfc4cf2a839aed2a691331595a06f0aaffbc52a465a27feda5ab59e056e7",
+  "production_regression": {
+    "receipt": ".maturin/q121-16-3/attempt-001/undefined-oos-final-regression-01/receipt.json",
+    "passed": 1786,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "experimental_warnings": 15,
+    "source_members": 1653,
+    "source_manifest_sha256": "e7971f7b29316196cc16521cf9c3856d9988d7beb12df00cd83d90fb6df2337a"
+  },
+  "subsequent_delta": {
+    "scope": "SIX_EXACT_OPERATIONAL_FILES_AND_TESTS_NO_PRODUCTION_RUST_EXAMPLE_CHANGE",
+    "receipt": ".maturin/q121-16-3/attempt-001/undefined-oos-successor-regression-01/receipt.json",
+    "passed": 181,
+    "counts_not_added_as_unique": true
+  },
+  "native": {
+    "version": "0.4.4",
+    "local_python": "CPython 3.12",
+    "candidate": 5,
+    "wheel_sha256": "762c4078471c8280981f5918d3706057199bb5710108b8e48b8576f2d2b4a8f1",
+    "rust_source_manifest_sha256": "432149ed1020fb836bf5b0a261b32ca346ffef15a25f011da64f4fcb6ac84b64",
+    "rebuilt_in_final_readback": false
+  },
+  "studies": {
+    "ta_mode4": {"attempts": 3584, "complete": 1959, "pruned": 1625, "learned_paired_active_origins": 15, "span_days": 425},
+    "ta_mode5": {"attempts": 256, "complete": 77, "pruned": 179, "separate_post_search_rows": 9},
+    "carry_mode4": {"attempts": 3584, "complete": 2068, "pruned": 1516, "learned_origins": 14, "learned_paired_active_origins": 13, "span_days": 397, "missing_paired_fold_ids": [8, 20]},
+    "carry_mode5": {"attempts": 256, "complete": 94, "pruned": 162, "separate_post_search_rows": 11},
+    "successful_study_attempts": 7680,
+    "old_failed_logged_attempts_separate": 1153,
+    "total_long_study_attempt_work": 8833,
+    "old_ta_reoptimized": false,
+    "financial_wfo_checkpoint_recovery": "NOT_CERTIFIED"
+  },
+  "cold_readback": {
+    "receipt": ".maturin/q121-16-3/attempt-001/phase-final-readback-02/receipt.json",
+    "receipt_sha256": "76e076bb86f03c7d0e1dc997befaed0039e33bfa1b2c21a1513ce8eb8fc402e4",
+    "result_sha256": "42e0f2d270971fe4f46200b639b61a88c0011c166a9c3fdfcd8f014018da71f5",
+    "verified_final_archive_members": 199,
+    "new_financial_executions": 0,
+    "new_optimizer_attempts": 0,
+    "failed_first_harness_receipt_retained": true
+  },
+  "static_gates_receipt": ".maturin/q121-16-3/attempt-001/phase-final-static-01/receipt.json",
+  "cleanup": {
+    "receipt": ".maturin/q121-16-3/attempt-001/cleanup-phase-final-01.json",
+    "receipt_sha256": "a67f904d17a271255f13266c6f8e6dc132e5b1c6fd2226b509fbab3b9691fbe9",
+    "host_pids_checked": 148,
+    "protected_files": 5867,
+    "mismatches": 0,
+    "busy_owners": 0,
+    "observed_free_bytes_delta": -770048,
+    "retained_bytes_at_readback": 113242112,
+    "environments_removed": 0,
+    "services_stopped": 0,
+    "native_staging_restoration_required": true
+  },
+  "economic_scope": "DESCRIPTIVE_HISTORICAL_COUNTERFACTUAL_HYBRID_NOT_VENUE_CALIBRATION",
+  "uncertainty": "NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL",
+  "excluded_capabilities": ["financial_mode2", "financial_nested_mode1_meta", "diagnostics_first_financial_mode5", "w3_continuous_carry", "durable_whole_financial_wfo_restore"],
+  "next_phase": "Q121-16.4_BOUNDED_DISCOVERY_THEN_RECIPE_DATA_ADMISSION",
+  "remote_ci_push_merge_tag_publication": "NOT_AUTHORIZED"
+}

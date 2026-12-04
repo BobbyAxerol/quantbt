@@ -39,7 +39,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --locked --extra optimization --extra reports --extra viz --dev
+        run: uv sync --locked --extra optimization --extra reports --extra viz --dev --group apf-parquet-tests
 
       - name: Verify PyPI release-channel provenance
         env:
@@ -68,10 +68,14 @@ jobs:
       - name: Install and pin workflow-built native for release regression
         run: |
           uv pip install --python .venv/bin/python --reinstall --no-deps native-smoke/quantbt_native-*.whl
-          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/publish-native-identity.json
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/publish-native-identity.json --export-u09
 
       - name: Test
-        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests
+        env:
+          JE_ARROW_MALLOC_CONF: background_thread:false
+          Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
+          Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
+        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
 
       - name: P3 source, registry, and public API gates
         if: matrix.python-version == '3.12'

@@ -1,0 +1,163 @@
+{
+  "added": [],
+  "archive_stream": true,
+  "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+  "changed": {},
+  "cleanup": {
+    "after": {
+      "bytes": 6442450944,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 6435819520,
+      "inodes": 1273979
+    },
+    "checked_host_processes": 170,
+    "mount_inactive": true,
+    "observed_tmpfs_reclaimed": 6631424,
+    "phase": "composition",
+    "remaining_paths": [],
+    "removed": [
+      "git-index",
+      "git-objects",
+      "verify-candidate"
+    ],
+    "verification_log_sha256": "e552ae479d136459a85399172bac1bcb8a5836ca28a14c1e2e9cd17df240bd05",
+    "verified_hashes": 38
+  },
+  "cleanup_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/admission.json": "fecafccb6a4772d29f8a8d1535d6f4ea972e5a12b3af7dc774445f6a58d8fda2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/admission.md": "25ece6b881521cc2665fcdf2e530cb1da496be5c72d38a2e28ed2a1de1dfd457",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/check-core-reuse.py": "f6e0dc1d885a09a275dc94b5fc98901510fc1e3d928c252fc3358cb2c1d5146b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/journal.jsonl": "888811ba82e0bad9cd888b68e75519920e1e81be7679c2863e9e128b5be94d0d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/logs/links.log": "790a7b779ea8370c11bd66dca8f6f39aeffd652d768f366ece781e3cdb1624db",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/logs/pack.log": "b11ef1f1673d61a8a5e2940e0ab02c47054d1ba577d31891edfebb7d402950e6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/logs/reuse.log": "d1450dea929fd42016ce9125a9ff44555ace43c12d4251d15c4159c3a9f64888",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/logs/sync.log": "a17d88c992a581149ef2259cc11d9f6a0d84793a0bb9bf0f041de8903c35b6a2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/mount.sh": "31c9e5732f33ed91a8220e1f82308634115808cf33d273f8f1cec12c4ea6e235",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/candidate-parent-relative.pack": "d6e9c5671cdf57b849678bf10f8c56f4f818e7c1de5ef7a1b2043b2786afb691",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/candidate_pack.json": "eb7bf72207a1d6ba1d61b15aebc878a635b9f8e0ec859555adb28e9b8a739f40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/composed-links.json": "c130295b659fb67f090ec30b987029ea2ae561327aa0175e6ed0b235998c682f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/core-reuse.json": "78bcd1bdb721be965101d632a960e80972a4da49f8a86eb8a6d5337817eea5bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/mount.log": "dcae09ffe3ff1cfcdfb0aef793e516da6c1cf46d051939ffb975c1801198c045",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/package-source.json": "3e2af4b977dcf0d16c529f095c802caeded75555dd34a686aab26d8ba36e7a28",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/retire-composition.json": "3a09af809ce4ab0a14d4e288d002fa20406b9df955a14afac47cadd4519d9f4a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retained-control/synchronization.json": "3e2af4b977dcf0d16c529f095c802caeded75555dd34a686aab26d8ba36e7a28",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/stage_sync.py": "81b425f1ee053a70f9828cb7b8b81f28cde37e1b66670028e9e136c2c083bc55",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/static-exit.py": "05e064d70d5096bd79be45ee13b55362c583308774de1dd4f0c3a6814299a85d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-092-static-and-core-reuse-110/static.sh": "3b2af57d6bbb44c8f587fc58f78f09e661a58967f1360a79d2add9143bf8552f"
+  },
+  "core_reuse": {
+    "artifact_hashes_reverified": true,
+    "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+    "core_artifacts": {
+      "direct": {
+        "bytes": 2571500,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "rebuilt": {
+        "bytes": 2571500,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "sdist": {
+        "bytes": 2164141,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/artifacts/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "84561af0be9910c67df53fb938a6dfdf5359331183716e4687fa4c9c9640c3fb"
+      }
+    },
+    "fixture_entries": 35,
+    "fixture_sha256": {
+      "examples/regime_intelligence_apf.py": "3b58bf16e218ec818af397d43a31cdbde5e72d361726183be27d067709e2aa5d",
+      "examples/regime_intelligence_quick.py": "718b1a44f10b0b6b6d5db665da9ebc8fe76031949988b39119da8c47a1080362",
+      "examples/regime_intelligence_research.py": "b6967ca05eeb923d6b8cfe98276004eea831d170435c221132e8d7e16a9a4bf7",
+      "examples/ri_research_forward.py": "a4548660e813089f4b2302ccbedfe169315054915d50c91938f903dafb1b94c4",
+      "examples/ri_research_mechanism.py": "e78b7f7949296eb10bc91afe59da508f03def02b74a3604065ad9a86a9a744d0",
+      "examples/ri_research_panel.py": "21173b09d046368b7091cafbfd9f36cdb855ccccf3ffdc4497dce97ba4d6e2fa",
+      "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678",
+      "tests/apf_q12113/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+      "tests/apf_q12113/test_sources.py": "98136505924c79620039ea79c43f2419f0648149a5be08099f8b50d27ebd6d09",
+      "tests/apf_q12114/__init__.py": "5e975a75dd73ce7899e0ec7ebacf8153ca14ef8673afcc483e7642bc3eca9049",
+      "tests/apf_q12114/test_regime_dossier.py": "d1ae64fcfcce3605699f25b198ae7c559f119f1dadf5112165e19b239c5f4380",
+      "tests/apf_q12114/test_research_dossier.py": "bc4f938daa108db4531c3c0a54eefcf121394b15bea8d77792a3b2b5a4e9dca6",
+      "tests/conftest.py": "552f4e461d2135978f209fbd516feb343bce18044dead3bbec675e5bb8fb717c",
+      "tests/diagnostics/test_crossfit.py": "2e368b9140498d4d7f46b2a5e8774b40d823f3acb05ba044186c4f3f391de17c",
+      "tests/diagnostics/test_dossier_publication.py": "72b9e2886a6983045ef0cffd63044fb23b09d6802213f40f3c16e4af5a0b97da",
+      "tests/diagnostics/test_quick_dossier.py": "b0433530654d61996d458a782d772a576396212c928f7be26f781919fb061725",
+      "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+      "tests/diagnostics/test_regime_conditional_risk.py": "7189a385e63017e826d5f9396aebf42848486a9102c06b29b65004f642738952",
+      "tests/diagnostics/test_regime_forecast.py": "4db7efd4c251c1ca53aee1e2eb9c88655b737ca3a454f0aab6c2db57c46bf42f",
+      "tests/diagnostics/test_regime_geometry_robustness.py": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+      "tests/diagnostics/test_regime_opportunity.py": "20ce02ea40457ef680be43aaf9ba952d9128c927ea05ebcf9b424339ef0101e1",
+      "tests/diagnostics/test_regime_provider_vintages.py": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+      "tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+      "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+      "tests/metrics/test_acc01_ledger_overflow.py": "905a6b0313ee69a62b87c37c849bcac8d1324a918ce1f2e60ef4b031a157086b",
+      "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+      "tests/q12116/financial_funded_report_fixture.py": "57c68df84c3fcc09a1c5b0055f41d70e1e3df5e818c590b3f62f0d29c4446ff9",
+      "tests/q12116/financial_order_outcome_report_fixture.py": "a6ed6692b7a0e85d16587c2c758fd973695a2048db3db0750b4b135b41677e01",
+      "tests/q12116/financial_outcome_report_fixture.py": "ba32bc76dfb4c52d92a4cb6e3f92348629bfa51bec3e90567ebb3e9af1bce40b",
+      "tests/q12116/test_financial_funded_order_history.py": "4a35b0f00aa3f0de7a8b088e63debd8efd6bc23ba2f61433c3e20b10468917ea",
+      "tests/q12116/test_financial_funding_attribution.py": "5ea46c106f0d5779946fd0c814199fbd7c239fff319dbb030506dcda07452033",
+      "tests/q12116/test_financial_outcome_projection.py": "ad368a78d439869be8dd31bda00865848bd82b5443cf0e86caff5a3efedeafd3",
+      "tests/test_order_business_contract.py": "b05cc9ab20ee38874a97602ebd7262028604b4fcaba9bea58664ebc7a99d94be",
+      "tests/test_q121_recorded_contract.py": "748fd315cfba3a2563961b7e985cdb26e0f753ee7f066fa7253bd8a8ba7ed052"
+    },
+    "new_builds": 0,
+    "new_reader_runs": 0,
+    "original_artifact_candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+    "package_entries": 830,
+    "package_entry_tree_sha256": "c48ba7a0bde9bf4654faa44c30d056e6178d46506efaa733d060b7d2dfc09f8f",
+    "package_member_paths": [
+      "src",
+      "pyproject.toml",
+      "MANIFEST.in",
+      "README.md",
+      "CHANGELOG.md",
+      "LICENSE"
+    ],
+    "package_members": 825,
+    "unchanged_reader_roster_per_role": 156,
+    "wheel_record_rows": 830
+  },
+  "durable_available_bytes": 15578476544,
+  "links": {
+    "local_links": 5748,
+    "markdown_anchors": 1866
+  },
+  "materialized_source_trees": 0,
+  "native": {
+    "elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/atomic-financial-corrections-110/native46/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "79cbcb61a8c065def2768312ede6ddfcbb727c1bebfb3a7ec33471bbe3cd769e"
+  },
+  "overlap": [
+    "src/quantbt/metrics/reporting/ledger.py",
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "d6e9c5671cdf57b849678bf10f8c56f4f818e7c1de5ef7a1b2043b2786afb691",
+  "parents": [
+    "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+    "6c71d969008f91427aa22484140470e3047d22aa"
+  ],
+  "peak_rss_bytes": 17276928,
+  "q121_at_exit": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+  "required_capability": "order_recorded_cumulative_restatement_v2",
+  "runtime_checks": "GATES_OPEN",
+  "rust_changed": [
+    "rust/crates/quantbt-engine/src/account/native_currency/corrections.rs",
+    "rust/crates/quantbt-engine/src/account/native_currency/history_tests.rs",
+    "rust/crates/quantbt-engine/src/account/native_currency/operations.rs",
+    "rust/crates/quantbt-engine/src/account/native_currency/transaction.rs"
+  ],
+  "source_files": 827,
+  "staged_files": 830,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "b66409261ac598221927021d2a85b3d8e6fd9b68"
+}

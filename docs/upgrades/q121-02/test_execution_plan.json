@@ -1,0 +1,13 @@
+{
+  "benchmarks": "PREPARATION_COST_ONLY_NO_SPEEDUP_CLAIM",
+  "disk_reserve_bytes": 5368709120,
+  "native_build": "OFFLINE_DOMAIN_UNIT_ONLY_NO_EXTENSION",
+  "numeric_threads": 1,
+  "retained_bytes": 33554432,
+  "rss_bytes": 1073741824,
+  "runner": "tools.q121_contracts.qualify",
+  "schema": "quantbt.q12102.test_plan.v1",
+  "scratch_bytes": 402653184,
+  "suite_timeout_seconds": 600,
+  "test_workers": 1
+}

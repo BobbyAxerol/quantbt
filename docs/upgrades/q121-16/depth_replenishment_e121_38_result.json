@@ -1,0 +1,86 @@
+{
+  "account_calls": 3,
+  "ci_release": false,
+  "cold_packet_mutations_rejected": 5,
+  "current_counts_with_this_successor": {
+    "ACCEPTED_LIMIT_NOT_TEST_PASS": 3,
+    "OPEN_MAIN_LITERAL_ADOPTION": 125,
+    "QUALIFIED_SELECTED_LITERAL_PROFILE": 182
+  },
+  "engine_builds": 0,
+  "expected_field_sha256": [
+    "c257194f7718c13f59399fe7b4e0b7e12925bf7678535c2f272ced66cc00323e",
+    "d0a3c9d5ac99ce40216fe58158eb3ccca01d68d44d110f6ea636d4bf751a8ae7"
+  ],
+  "historical_status": "OPEN_MAIN_LITERAL_ADOPTION",
+  "host_processes_checked": 173,
+  "ledger": {
+    "balances": [
+      [
+        19085,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "fees": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "fills": [
+      [
+        10,
+        100,
+        3
+      ],
+      [
+        12,
+        100,
+        2
+      ],
+      [
+        13,
+        100,
+        1
+      ],
+      [
+        14,
+        100,
+        1
+      ],
+      [
+        16,
+        105,
+        2
+      ]
+    ],
+    "gaps": 1,
+    "lots_consumed": 9,
+    "resets": 1
+  },
+  "mode": "synthetic depth with explicit shared depletion",
+  "predecessor_register": {
+    "path": "docs/upgrades/q121-16/effective_requirement_register_apf_reporting.json",
+    "sha256": "c06212dc0c61f6ae2ada7d56eb7abd5ce00543d208a77c8a9802f52c8c0281ba"
+  },
+  "requirement": "E121-38",
+  "roles": [
+    "source",
+    "wheel",
+    "sdist-wheel"
+  ],
+  "saved_ledgers": {
+    "sdist-wheel": "edca45d5ca0ee1f6bb056d5d69eb421f1fbe9305f841452174ea493709220b3a",
+    "source": "708086344f26ec9fa830a155834d08ceed666c456858c0a9e4656631a9f612ed",
+    "wheel": "75413109ae9a7bb5ec77717ebc1cafe52e69113f83e5d7536536f4c7f8e2c2a8"
+  },
+  "scratch_absent_after_each_role": true,
+  "selected_status": "QUALIFIED_SELECTED_LITERAL_PROFILE",
+  "status": "PASS_E121_38_SELECTED_LITERAL_PROFILE",
+  "whole_phase_complete": false
+}

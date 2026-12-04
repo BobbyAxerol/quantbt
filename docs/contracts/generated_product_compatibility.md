@@ -4,13 +4,15 @@
 
 This table is the release-facing contract for the optional Rust companion. Automatic routing is controlled by the versioned promotion policy below, not merely by extension import success.
 
+The core SDK retires V3 for new execution with `EVENT_V3_RETIRED`. V3 entries below describe the retained native protocol and historical evidence. Use [V4 with explicit opening clocks and a modeled path](../ohlcv_execution.md) for supported next-open event runs.
+
 ## Registry
 
 - Product registry: `quantbt-native-event-product-v1` schema `1`
-- Product fingerprint: `13611bc1d511d011a3c08d3e9ff97896f8de26dd2324db55fd4c9c7fb52c6f37`
+- Product fingerprint: `c1f915bb7e54678ac8990060ca31809b8d09de69d945ae4a577efe27c58c86d0`
 - Lifecycle registry fingerprint: `601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d`
-- Core distribution: `quantbt-engine==1.2.0`
-- Native distribution: `quantbt-native==0.4.3` (published: `false`)
+- Core distribution: `quantbt-engine==1.2.1`
+- Native distribution: `quantbt-native==0.4.4` (published: `false`)
 
 ## Promotion Policy
 
@@ -51,6 +53,7 @@ The `Auto profiles` column is the exact profile shape eligible for generated `ba
 
 | Workload | Contracts | Strategy mode | Auto profiles | Maturity | Auto |
 |---|---|---|---|---|---|
+| `event_chronological_v4` | `event_lifecycle_v4_chronological` | `static_commands, python_callback_compat` | `score, minimal, standard, audit` | `experimental` | `false` |
 | `event_static_tape_v2_v3` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `static_commands` | `score, minimal, standard, audit` | `certified` | `false` |
 | `event_python_callback_v2_v3` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `python_callback_compat` | `score, minimal, standard, audit` | `experimental` | `false` |
 | `native_strategy_ir_v1` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `ir_v1` | `score` | `promoted` | `true` |
@@ -109,11 +112,11 @@ The `Auto profiles` column is the exact profile shape eligible for generated `ba
 
 | Core | Native | Protocol | Status | Fallback |
 |---|---|---|---|---|
-| `1.2.0` | `0.4.3` | `1..1` | `exact_staged_pair` | explicit_rust_fails_fast; auto_routes_certified_static_ir_or_python_with_reason |
+| `1.2.1` | `0.4.4` | `1..1` | `exact_staged_pair` | explicit_rust_fails_fast; auto_routes_certified_static_ir_or_python_with_reason |
 
 ## Deprecations
 
 | Feature | Replacement | Warning | Error | Target | Owner |
 |---|---|---|---|---|---|
-| event_lifecycle aliases | explicit event_lifecycle_v2_next_bar_close or event_lifecycle_v3_next_open | 1.0.8 | - | - | correctness |
+| event_lifecycle aliases | explicit V2 next-close or V4 with verified opening clocks and path | 1.0.8 | - | - | correctness |
 | Native StrategyContext legacy materialization | StrategyContextView plus CommandWriter | - | - | 2.0 | strategy-ir |

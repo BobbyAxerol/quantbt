@@ -1,0 +1,759 @@
+{
+  "baseline": "a2c183b",
+  "budget": {
+    "execution_cap_seconds": 2400,
+    "execution_carried_upper_seconds": 158.61909658811055,
+    "execution_new_measured_seconds": 137.61621518223546,
+    "execution_upper_seconds": 326.235311770346,
+    "source_carried_upper_seconds": 418.36862573992653,
+    "source_upper_seconds": 453.95143706897466
+  },
+  "cases": [
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "555eeda3e7018c48231e066434a3ca1509579c03c0cc4bdf11a641e392b18ad4",
+      "case_id": "K01",
+      "descriptor_sha256": "1fb4aab7252ed5236b670dde2e59510c6866d601fb50b8e7657eb9c8bb1a95e6",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 611,
+          "encoded_sha256": "57ce8ddb4113d3112a9d308907bcd0433e525d92618dd5d59a820f527039e1cc",
+          "encoding": "gzip",
+          "raw_bytes": 2213,
+          "raw_sha256": "1fb4aab7252ed5236b670dde2e59510c6866d601fb50b8e7657eb9c8bb1a95e6"
+        },
+        "request": {
+          "encoded_bytes": 1298,
+          "encoded_sha256": "4463c0c1a4e9ca31e38905fb39af16236345eeb6e0ab950fa3acece4e9c72dcf",
+          "encoding": "gzip",
+          "raw_bytes": 4398,
+          "raw_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694"
+        }
+      },
+      "request_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 50378,
+        "array_bytes": 4273,
+        "array_count": 123,
+        "encoded_bytes": 288760,
+        "expanded_npy_bytes": 20017,
+        "header_bytes": 238167,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "4eb4feca224906d0fdb6059a2762c60c685e0138005becd8fbda6d13b1d71b38",
+      "case_id": "K02",
+      "descriptor_sha256": "9c3f421c83ef1470310215ef5b61cd1c83cd4868587af3fc5bb8f50c20911b46",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 666,
+          "encoded_sha256": "d6290b896dcf052837ba1ba65f577733571de2f5f8f4183c9e6ceea6f4366654",
+          "encoding": "gzip",
+          "raw_bytes": 2487,
+          "raw_sha256": "9c3f421c83ef1470310215ef5b61cd1c83cd4868587af3fc5bb8f50c20911b46"
+        },
+        "request": {
+          "encoded_bytes": 1345,
+          "encoded_sha256": "fa8abf442f06655c457410e42d668751c25056ea63da32f8bf8e1065580d35f7",
+          "encoding": "gzip",
+          "raw_bytes": 4769,
+          "raw_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02"
+        }
+      },
+      "request_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 52101,
+        "array_bytes": 5995,
+        "array_count": 123,
+        "encoded_bytes": 299857,
+        "expanded_npy_bytes": 21739,
+        "header_bytes": 247538,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "5df880a88348f2c320d282d005f530f9c9f5ed845feb6edf9a9587aa76be1c4c",
+      "case_id": "W0-BASE",
+      "descriptor_sha256": "0b30e00adb77c7843d2d957be3270b9fc7622b66f3ce04a62d4e50a97d1f22df",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 1163929,
+          "encoded_sha256": "c4505c506c19e488cc9b35c7423b242eacc79d42cd2369fa3da291e0a9b6600a",
+          "encoding": "gzip",
+          "raw_bytes": 25166415,
+          "raw_sha256": "0b30e00adb77c7843d2d957be3270b9fc7622b66f3ce04a62d4e50a97d1f22df"
+        },
+        "request": {
+          "encoded_bytes": 723047,
+          "encoded_sha256": "dfd7d7445099d3e9d032de69203d5625bed0ab8f0dbaa86e45adeb14ddbab8b5",
+          "encoding": "gzip",
+          "raw_bytes": 9299011,
+          "raw_sha256": "1e82d116af9561f8d9ef660f1da413c6add75dc1da6c8b7c78e4d2dbc028c12f"
+        }
+      },
+      "request_sha256": "1e82d116af9561f8d9ef660f1da413c6add75dc1da6c8b7c78e4d2dbc028c12f",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 767011,
+        "array_bytes": 720688,
+        "array_count": 123,
+        "encoded_bytes": 1015784,
+        "expanded_npy_bytes": 736432,
+        "header_bytes": 248337,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "02f6727b319e08c9610760f809f6ef8c9c2ab5939cc24e31c2defbcdc9ba9cfe",
+      "case_id": "W0-COMPETE",
+      "descriptor_sha256": "4b77a1754694b4e24ca9a45d5bd469b3f9fffd79d9eb716e59f6ca6da55b4fbc",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 1163837,
+          "encoded_sha256": "5739ea01fd3982fefec26f95f2f9e635b61421b99101ae0322edf25a113e47fc",
+          "encoding": "gzip",
+          "raw_bytes": 25166651,
+          "raw_sha256": "4b77a1754694b4e24ca9a45d5bd469b3f9fffd79d9eb716e59f6ca6da55b4fbc"
+        },
+        "request": {
+          "encoded_bytes": 723036,
+          "encoded_sha256": "b15ad8d6ec501e8479e7ff3adbec3219b0d8e2e572a1a86ab38111cf962f8153",
+          "encoding": "gzip",
+          "raw_bytes": 9299467,
+          "raw_sha256": "ebb284eab7e92060bd61249d42ab9fd9c4a7322d38c6a999ec4a7b1379226e5e"
+        }
+      },
+      "request_sha256": "ebb284eab7e92060bd61249d42ab9fd9c4a7322d38c6a999ec4a7b1379226e5e",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 766632,
+        "array_bytes": 720309,
+        "array_count": 123,
+        "encoded_bytes": 1020782,
+        "expanded_npy_bytes": 736053,
+        "header_bytes": 253713,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "7aa2b48eedbf59a013bf9f30336f85c978259dcd69fe2dd141db686e090ce17f",
+      "case_id": "W0-GAP",
+      "descriptor_sha256": "f6de93ce57820e9f1f8c37c9887b657be649d8cac0f579bd62d2543993fd2914",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 313303,
+          "encoded_sha256": "a896467cb3d2e00921aa3187d2dbaa95f50112ed238b89f6a8f831a3f8048a68",
+          "encoding": "gzip",
+          "raw_bytes": 21509929,
+          "raw_sha256": "f6de93ce57820e9f1f8c37c9887b657be649d8cac0f579bd62d2543993fd2914"
+        },
+        "request": {
+          "encoded_bytes": 10364,
+          "encoded_sha256": "9909671ce2efc75d7144b44c24e7a0a01a8745dd0c1f3bdcf9ca2b285eb11271",
+          "encoding": "gzip",
+          "raw_bytes": 83225,
+          "raw_sha256": "0223aba76f2e51e2db11fb4dbb592135be79c32edc540e892db4eb5b10d0d5d0"
+        }
+      },
+      "request_sha256": "0223aba76f2e51e2db11fb4dbb592135be79c32edc540e892db4eb5b10d0d5d0",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 185251,
+        "array_bytes": 139105,
+        "array_count": 123,
+        "encoded_bytes": 404930,
+        "expanded_npy_bytes": 154849,
+        "header_bytes": 219429,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "a370920e1b4391a86fe52b851fa9639af33dc96d3f4a11be6f2a98e63df86952",
+      "case_id": "W1-BASE",
+      "descriptor_sha256": "5d1087f5558fbf1e6246a3e01cb01993a975044a8fab20fa4eb3e623b4d50852",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 1254491,
+          "encoded_sha256": "69afc20cd2b239dc0ee5f0588b753b5907908d33e069b035c5951b93f4d3642f",
+          "encoding": "gzip",
+          "raw_bytes": 27250995,
+          "raw_sha256": "5d1087f5558fbf1e6246a3e01cb01993a975044a8fab20fa4eb3e623b4d50852"
+        },
+        "request": {
+          "encoded_bytes": 783085,
+          "encoded_sha256": "e511d8f401443e05253ab35e99e9c4f9bbef588dccee467070aa28515d683e9a",
+          "encoding": "gzip",
+          "raw_bytes": 10141100,
+          "raw_sha256": "8812eaf9bea34d1b904256cecb068e6cc6689f1f7dcd01e7dde584de0c58385a"
+        }
+      },
+      "request_sha256": "8812eaf9bea34d1b904256cecb068e6cc6689f1f7dcd01e7dde584de0c58385a",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 848217,
+        "array_bytes": 801869,
+        "array_count": 123,
+        "encoded_bytes": 1085243,
+        "expanded_npy_bytes": 817613,
+        "header_bytes": 236569,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-execution-01/inputs/blobs",
+      "capture_plan_sha256": "a370920e1b4391a86fe52b851fa9639af33dc96d3f4a11be6f2a98e63df86952",
+      "case_id": "W1-COMPETE",
+      "descriptor_sha256": "fe7c281db7067a85641ada0e33f2418807bfc67db2fb7065e8cf596089da9650",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 1254452,
+          "encoded_sha256": "5c86c39604b72066d893878208e728f4a5a5b734e94b478014680199aa2dfa4f",
+          "encoding": "gzip",
+          "raw_bytes": 27251076,
+          "raw_sha256": "fe7c281db7067a85641ada0e33f2418807bfc67db2fb7065e8cf596089da9650"
+        },
+        "request": {
+          "encoded_bytes": 783062,
+          "encoded_sha256": "8fe9c7cb1a00035784142bbd4472ee51c9979489fb01a1cfc219585117f33fed",
+          "encoding": "gzip",
+          "raw_bytes": 10141101,
+          "raw_sha256": "0c8c8cb5b795110842b952bec1b7e656e2a63806bae5efb2d0f71f989e745b3a"
+        }
+      },
+      "request_sha256": "0c8c8cb5b795110842b952bec1b7e656e2a63806bae5efb2d0f71f989e745b3a",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 848217,
+        "array_bytes": 801869,
+        "array_count": 123,
+        "encoded_bytes": 1085243,
+        "expanded_npy_bytes": 817613,
+        "header_bytes": 236569,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    },
+    {
+      "blob_store": ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/blobs",
+      "capture_plan_sha256": "abaf9fe8504c7a852add7fa4a1f90356fe0d903e16f283125a4520a5877b5304",
+      "case_id": "W1-GAP",
+      "descriptor_sha256": "fd8aef30505a00a97cec71ee2c5624e22075188f50dacb43057ac07f7f899985",
+      "refs": {
+        "descriptor": {
+          "encoded_bytes": 339412,
+          "encoded_sha256": "68390f9ddb4a5e2ffcc68271896c60157b5612833e340e19643cbae42e2b422a",
+          "encoding": "gzip",
+          "raw_bytes": 23206418,
+          "raw_sha256": "fd8aef30505a00a97cec71ee2c5624e22075188f50dacb43057ac07f7f899985"
+        },
+        "request": {
+          "encoded_bytes": 15756,
+          "encoded_sha256": "447959780d6405ebc0644568e02bdd8421195dbf0641403f81adb7133c963815",
+          "encoding": "gzip",
+          "raw_bytes": 129818,
+          "raw_sha256": "a9e493c957d96d03361056ac75a34e2b6e22e805c66dd88a22081134097a1e34"
+        }
+      },
+      "request_sha256": "a9e493c957d96d03361056ac75a34e2b6e22e805c66dd88a22081134097a1e34",
+      "wire": {
+        "actual_source_certified": false,
+        "archive_bytes": 212398,
+        "array_bytes": 166243,
+        "array_count": 123,
+        "encoded_bytes": 432084,
+        "expanded_npy_bytes": 181987,
+        "header_bytes": 219429,
+        "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+        "status": "DECLARED_WIRE_DOMAIN_FITS"
+      }
+    }
+  ],
+  "cleanup": {
+    "busy": [],
+    "host_pids_checked": 154,
+    "observed_free_delta_bytes": 5857280,
+    "protected_files": 108,
+    "removed_allocated_bytes": 5844992,
+    "resources": {
+      "available_ram_bytes": 7092776960,
+      "combined_source_proof_bytes": 6176768,
+      "free_bytes": 12139311104,
+      "free_inodes": 6202655,
+      "limits_passed": true,
+      "phase_nonraw_bytes": 61718528,
+      "retained_bytes": 9744384,
+      "scratch_bytes": 0
+    },
+    "source_pins": 1246,
+    "status": "PASS"
+  },
+  "commands": {
+    "commands/K01/receipt.json": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 238186496,
+      "resources": {
+        "available_ram_bytes": 7105024000,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12135399424,
+        "free_inodes": 6202659,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61513728,
+        "retained_bytes": 9539584,
+        "scratch_bytes": 5844992
+      },
+      "returncode": 0,
+      "seconds": 3.355481857084669,
+      "status": "PASS"
+    },
+    "commands/K02/receipt.json": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 239878144,
+      "resources": {
+        "available_ram_bytes": 7105142784,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12134682624,
+        "free_inodes": 6202644,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61571072,
+        "retained_bytes": 9596928,
+        "scratch_bytes": 5844992
+      },
+      "returncode": 0,
+      "seconds": 3.6124322110554203,
+      "status": "PASS"
+    },
+    "commands/W0-BASE/receipt.json": {
+      "error": null,
+      "log_sha256": "6dda991c6eed5346633320fbcde5c95fa5aa9539552630d68131b79e9e0ad9c5",
+      "peak_owned_rss_bytes": 432218112,
+      "resources": {
+        "available_ram_bytes": 7096123392,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12133642240,
+        "free_inodes": 6202630,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61706240,
+        "retained_bytes": 9732096,
+        "scratch_bytes": 5844992
+      },
+      "returncode": 1,
+      "seconds": 44.222475338960066,
+      "status": "FAIL_RETAINED"
+    },
+    "commands/identity/receipt.json": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 235765760,
+      "resources": {
+        "available_ram_bytes": 7114108928,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12136136704,
+        "free_inodes": 6202675,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61456384,
+        "retained_bytes": 9482240,
+        "scratch_bytes": 5844992
+      },
+      "returncode": 0,
+      "seconds": 3.0174439890543,
+      "status": "PASS"
+    },
+    "commands/prepare/receipt.json": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 468398080,
+      "resources": {
+        "available_ram_bytes": 7096254464,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12143570944,
+        "free_inodes": 6202690,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61427712,
+        "retained_bytes": 9453568,
+        "scratch_bytes": 0
+      },
+      "returncode": 0,
+      "seconds": 76.30028908804525,
+      "status": "PASS"
+    },
+    "commands/stage/receipt.json": {
+      "error": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_owned_rss_bytes": 56430592,
+      "resources": {
+        "available_ram_bytes": 7104864256,
+        "combined_source_proof_bytes": 6176768,
+        "free_bytes": 12136820736,
+        "free_inodes": 6202680,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 61444096,
+        "retained_bytes": 9469952,
+        "scratch_bytes": 5844992
+      },
+      "returncode": 0,
+      "seconds": 1.5252813689876348,
+      "status": "PASS"
+    },
+    "pure/receipt.json": {
+      "error": null,
+      "log_sha256": "15af21c98ca930c814a2ce29178333d7780d9f22702f800594e42b1e41a62ddc",
+      "peak_owned_rss_bytes": 240058368,
+      "resources": {
+        "available_ram_bytes": 7100997632,
+        "combined_source_proof_bytes": 6172672,
+        "free_bytes": 12140818432,
+        "free_inodes": 6202752,
+        "limits_passed": true,
+        "phase_nonraw_bytes": 60841984,
+        "retained_bytes": 8867840,
+        "scratch_bytes": 0
+      },
+      "returncode": 0,
+      "seconds": 5.582811329048127,
+      "status": "PASS"
+    }
+  },
+  "controls": {
+    "K01": {
+      "accounting": {
+        "absent_zero_fee_reports": [
+          2,
+          4
+        ],
+        "acquired_base_counts": 5,
+        "actual_fee_rows": 0,
+        "fee_counts": 0,
+        "filled_lots": {
+          "1": 3,
+          "2": 2
+        },
+        "manifest_sha256": "62c46986a6a322862f5bedc43c1d51b3661885f72b7ad105c3a982b431f0102f",
+        "nav_status": "NOT_VALIDATED",
+        "principal_counts": 500,
+        "proof": "ACTUAL_NATIVE_OUTPUT_COLD_ACCOUNTING",
+        "source_and_liquidity_validation": "NOT_PERFORMED",
+        "status": "PASS",
+        "zero_base_policy": "native_absent_zero_v1"
+      },
+      "binding": {
+        "artifact_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+        "case_id": "K01",
+        "descriptor_sha256": "1fb4aab7252ed5236b670dde2e59510c6866d601fb50b8e7657eb9c8bb1a95e6",
+        "request_sha256": "5fcd27a450a4ced535ae49dba6d7852190cb31a27d798ffe85c37bc471e39694"
+      },
+      "financial_call_intent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01.financial-call-intent.json",
+      "financial_call_intent_sha256": "ca3e32f82d92ee05cbe9cf4498520460e27b7e3adfebb40b68ca089fd849706c",
+      "manifest_sha256": "62c46986a6a322862f5bedc43c1d51b3661885f72b7ad105c3a982b431f0102f",
+      "source": {
+        "filled_lots": {
+          "1": 3,
+          "2": 2
+        },
+        "fills": [
+          {
+            "eligible_before": 4,
+            "lots": 3,
+            "order_id": 1,
+            "price_ticks": 100,
+            "report_id": 2,
+            "source_at": 0,
+            "source_cursor": 0,
+            "source_prefix": 1,
+            "source_row": null
+          },
+          {
+            "eligible_before": 4,
+            "lots": 2,
+            "order_id": 2,
+            "price_ticks": 100,
+            "report_id": 4,
+            "source_at": 10000000,
+            "source_cursor": 2,
+            "source_prefix": 3,
+            "source_row": null
+          }
+        ],
+        "manifest_sha256": "62c46986a6a322862f5bedc43c1d51b3661885f72b7ad105c3a982b431f0102f",
+        "monetary_validation": "NOT_PERFORMED",
+        "native_qualification": "NOT_CLAIMED",
+        "proof": "ACTUAL_NATIVE_OUTPUT_COLD_SOURCE_AUDIT",
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "valuation": {
+        "nav": 1000.0,
+        "source": "DECLARED_AVAILABLE_FX_OR_ZERO_BASE",
+        "status": "PASS"
+      },
+      "zero_base_policy": "native_absent_zero_v1"
+    },
+    "K02": {
+      "accounting": {
+        "absent_zero_fee_reports": [
+          4,
+          6
+        ],
+        "acquired_base_counts": 4,
+        "actual_fee_rows": 0,
+        "fee_counts": 0,
+        "filled_lots": {
+          "1": 0,
+          "2": 3,
+          "3": 1
+        },
+        "manifest_sha256": "c23e556063615f40422a2e1404ca963e77a8454140183b82925c72a964e6cfe0",
+        "nav_status": "NOT_VALIDATED",
+        "principal_counts": 400,
+        "proof": "ACTUAL_NATIVE_OUTPUT_COLD_ACCOUNTING",
+        "source_and_liquidity_validation": "NOT_PERFORMED",
+        "status": "PASS",
+        "zero_base_policy": "native_absent_zero_v1"
+      },
+      "binding": {
+        "artifact_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+        "case_id": "K02",
+        "descriptor_sha256": "9c3f421c83ef1470310215ef5b61cd1c83cd4868587af3fc5bb8f50c20911b46",
+        "request_sha256": "5b2d924b0c62ea84aac3d41671934e2692ca3737ec59ec0957e9f48bc0309d02"
+      },
+      "financial_call_intent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02.financial-call-intent.json",
+      "financial_call_intent_sha256": "c8375910c443486254963dd5b3b07d1265d2e0fd3eeb9825d492ae2dc1bb71f5",
+      "manifest_sha256": "c23e556063615f40422a2e1404ca963e77a8454140183b82925c72a964e6cfe0",
+      "source": {
+        "filled_lots": {
+          "1": 0,
+          "2": 3,
+          "3": 1
+        },
+        "fills": [
+          {
+            "eligible_before": 4,
+            "lots": 3,
+            "order_id": 2,
+            "price_ticks": 100,
+            "report_id": 4,
+            "source_at": 3000000,
+            "source_cursor": 1,
+            "source_prefix": 2,
+            "source_row": null
+          },
+          {
+            "eligible_before": 1,
+            "lots": 1,
+            "order_id": 3,
+            "price_ticks": 100,
+            "report_id": 6,
+            "source_at": 10000000,
+            "source_cursor": 2,
+            "source_prefix": 3,
+            "source_row": null
+          }
+        ],
+        "manifest_sha256": "c23e556063615f40422a2e1404ca963e77a8454140183b82925c72a964e6cfe0",
+        "monetary_validation": "NOT_PERFORMED",
+        "native_qualification": "NOT_CLAIMED",
+        "proof": "ACTUAL_NATIVE_OUTPUT_COLD_SOURCE_AUDIT",
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "valuation": {
+        "nav": 1000.0,
+        "source": "DECLARED_AVAILABLE_FX_OR_ZERO_BASE",
+        "status": "PASS"
+      },
+      "zero_base_policy": "native_absent_zero_v1"
+    }
+  },
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/candidate.json": "86c1c2a6b0d54c2957661be7d558a13f8296e37bfb7100afce17aa8e067e537c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/cleanup.json": "6506f0d46e3abaef54eae64f75b287a6c7661780709f2fc37a76827e092c998c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/intent.json": "3970c70609f8b9e0e8d9b1f21183a5538c0ea5941645241522e89bd2ff18851d",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/packet-reservation.json": "0ea881dadf586796949362a32c3e71d17411a508444c43b7763083a0cc44979c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/receipt.json": "2fd3e78db916ddae5c24f49f8fb072f604609c580bade8eb1f84e2de5e874f37",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/result.json": "1a3473d38c0c51ab6c539853e139e88723a86880d082f09af145a68efa6617e0",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/intent.json": "c2a26cd1cb3c6da93c27dffe03c57f48939c230873f0ef8a2410ae702001cc3e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/packet-reservation.json": "6feaf27776322a7efd65c2b1d639365bdc126b48116da67027e9f71fc65d2da2",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/receipt.json": "74176774f6e6d87eca01910fc4258420f33031b4fc13b51c40da9bae0ef53c85",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/result.json": "98b4e573140d4e101257a7e3d282069d179529eef70ba03eec43c717839bb97f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/command.log": "6dda991c6eed5346633320fbcde5c95fa5aa9539552630d68131b79e9e0ad9c5",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/intent.json": "d8de07bf0862c993dbed16d3d695c69aff86ed237e14f447a3235edb8fee351c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/packet-reservation.json": "816182a4537367e8fc5c388b2495ca6fbb30dc43bab888fe3922eeb6714888be",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/receipt.json": "bc0bf9eabc33c949ba40bcd67d53cb56f2e31351956d6a21c7cbf1c735b4be0a",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/identity/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/identity/intent.json": "5a46fd137dfbc9763cd699c1f43529aaeeec1d35bd97fe0300576f0e8343de2c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/identity/receipt.json": "454c82f29c4ea561b864bd6ad2e74b713f5d083047e59bfedd8b6706fc587389",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/identity/result.json": "64914f8923648cccde16ccb000ac5f63ef918d422b0a53d0510e86eef0b62a12",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/prepare/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/prepare/intent.json": "787c20b78abe0691b6ca8e6d3356ebd5d2d3e5cc24d64b4d5ed6af89f889a988",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/prepare/receipt.json": "a3365ddc972cc9f145ee116433810cb44575f26ba282c1b608e29eb63ebb14e9",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/prepare/result.json": "b932e498fe242506e69c6f399bbd8f4032d3ef5e3b4352dadeac22fd6b02208f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/stage/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/stage/intent.json": "a040537c2d6e6574f5657d5efb9c6ff499d36088b150cb5dd94a57893d1bea4f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/stage/receipt.json": "3989128d524702ab182a0ad756baead1fdefaa7a272c2582f7a9cdc370ea18f9",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/stage/result.json": "d5892e959dba324f3e6a54cb3c0afe8965d3612dce7f22f9b5db1a0ba85806e4",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/diagnosis/intent.json": "4c2f398ed89641c4bb65f88bcdca3cba95457fe9b021ebace94d8ac8f8e71808",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/diagnosis/result.json": "d953dd5ed59ee5c44d358fe82a58efffbf0fe199f63fbd48db09da16686eaf3b",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/entry.json": "fac109e091cee5e5cf20ba18dfb499e6bd06f07c0d8056fb2beaf0261d946642",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/blobs/447959780d6405ebc0644568e02bdd8421195dbf0641403f81adb7133c963815.blob": "447959780d6405ebc0644568e02bdd8421195dbf0641403f81adb7133c963815",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/blobs/68390f9ddb4a5e2ffcc68271896c60157b5612833e340e19643cbae42e2b422a.blob": "68390f9ddb4a5e2ffcc68271896c60157b5612833e340e19643cbae42e2b422a",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/K01.json": "f282a902f026e2314f6642bfd33eb4781aa02419c9b6c38ff2ca68999f25c07f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/K02.json": "749dcece6323da4031f11ae5970c5d99fe07236201d6802a49bd301a6d74027c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W0-BASE.json": "42d2df0f995886bf17b1b51d7d313230ccc320b3e9f902c76c98db7c1ef65f19",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W0-COMPETE.json": "9dc1c8e3219b45e388ce47cc721c7f78dcfc7cf0842156d997dbf68e8b0f9884",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W0-GAP.json": "f18f7edf1cccb1762ba62b22e9e20a802128e1eec09e72edd8608b3051481a07",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W1-BASE.json": "46dcac2800590e7f184d0ddcb4969981f776713c9e55f756f195cd7d8e5f6c5b",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W1-COMPETE.json": "04ece49cb455a92e8de1514743023aa0af395ca24bc157c85c61dc6252ab113e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/cases/W1-GAP.json": "003c443b98476c7e4815b281c9746d3371976a38377270655c36d698ae93592c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/K01.json": "1b813e2e0cc3d3a514f526b9546f0b8d891107ca3efc97b342855aec17f0ac4b",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/K02.json": "18101b39592d6099aebc3cef46a29a24fe8b3cb8a5d00adb56ce6268cda1f0d9",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/W0-BASE.json": "4ccace1af67a5051646c86a32c203c55ce4491621b30e4f4934dbb7381ca8eb5",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/W0-COMPETE.json": "cc07ade86a4eecc02f6f49de0dca95549314d14c33f8b02838b9a83b967a2142",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/W0-GAP.json": "5bd4e381832c84381469fc8a74e6cb62e7fa7c96eaf21a3d5b685278952d56d5",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/W1-BASE.json": "d36ee486d6a06562c42393dd698fc4c74bf5cdba35d4fca96a5e5848d4c44c66",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/declarations/W1-COMPETE.json": "3b17868bef2781fcc9fc3caf42582d115ba32d6f2068dc001183ac98786c3f72",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/manifest.json": "eb144fa6dd70ad5100693fdd6eb0849843f2533f924ff873b7bb4a7d659c6ac2",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/missing-open-0.json": "4a28ba0fcfa84120c7c320a29560e51fee9df30713d6552b4ae44b9ce46b0a79",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/missing-open-1.json": "90cdc749210cb4fe4eecc7d1ebdd2503f8907c9cdcb57bafd0c929df5832417e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/missing-source-reservation.json": "60fd32601ff8b699420a23ab82ed1fd755a675da0b570c293a15434ec0088b23",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-00.json": "21eee69c9ba5ca17d65030b57ed999e178a8d757cb88410d36b16e3b5bb085a1",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-01.json": "984209733ab0edcbd1c7bdd120062c19545597432c0c675897467ba14edfd07a",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-02.json": "e006478b641e55c3588ee4fcb8dce92b9134cf8125ef8dfd511eaa83d5808bac",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-03.json": "a2d311ef204749f5fa5cd007513fa3b007051bc64ef6ef7a3ddf96ddbf16f4d1",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-04.json": "7ae7176362e71abb9f05c3550d9705315b9824abb8106bfa0fee77f68f52d0d9",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-05.json": "51cdb839a71abf809b6dd57d2d484ca2bf0e1ed985e7d5df44c2378c524b4335",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-06.json": "842f9391e825470eeb0b11bcea406dc09666fb17e32da80980b8d6b1023d246e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-07.json": "2165de710cee6441b61dc80dfeef605e1d6300ecda2a78c5c1bf2021b713c1a8",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-08.json": "1e85bd0a8bd5c0b4d3c8adf3a7f6aa7f69012f2c30b2af177aafd24d4f1023cd",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-09.json": "b120bc6ff23f6dc3e1f8004e5d7a764b817cf1fcd06f6523d7f0fdf6cff9d34e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-10.json": "4555eb226287eec01f0f205154d331f19e3dc2367e59d72b95a70e9eb7f35576",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-11.json": "ea365f3ceaf7609d32254ca2738b764bf8407806831e7d743a2077dc113c08e6",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-12.json": "8c45e0260b4c68a5500a747864e1335fe394a9c7313a7670356e32f5d9a1c2fc",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-complete-13.json": "2b8d836cd89d0b4761f132bff55565ca3e285226da86c050127ca1fa668f2cf8",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-00.json": "e8ff41692849263c4a9d741f90611cb87d3d3381b7587dcb4f6afdd277f2e2a9",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-01.json": "0524f3beea7e223b1fdce034032f8e4255cad6c551c7263ffb41a6e9c39b77ba",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-02.json": "1e160ba3cdcaced9e1fcdbd989e423a0605ba0c695b0f3cd05eefbbe4367663e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-03.json": "b1abf9bda45262f3b4c274f7f5dd7dbc3fbe79e7bb824e9761319759fa529752",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-04.json": "9e6f513475361d7d5dd0f14a081b10b58859b6a441a1cc16868d1db47650f296",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-05.json": "7023e89dda2410e67f65b53839fe93617980aa17c4c3c7c7d24d502a47ae6599",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-06.json": "d3ca77ce5905571c66f00ea25defa702173603479a16ef656b50084e53c03029",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-07.json": "8e7e5e6e6cc2c2d432f77c95a420e2d86367e9dac53c57900606ef6fcd6c6769",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-08.json": "1ca44b528f6352ff2c26b904c1f6e889ab13358a3265793821ff59702875c84d",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-09.json": "d2b0106723ed6a7d8ff797e06fcf40655bbcd8268f418993ee733bd0fe7966ad",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-10.json": "4907cb361a8066d6bfaf08347b64e959b120257c4af3418f77075d30342eb9b0",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-11.json": "ee1da01c3ec42144742be2c910107321f74a62cf25b96c2a7f475f6819588761",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-12.json": "bd75d4f24641210d6a1b0913a29f189c2aa9b0a2a0c226cb018a7d5e2a237868",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-open-13.json": "cd13e7cd4663f3dba235daab357badf7a98aee0039037aa3652b7ade191f0263",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-reservation.json": "10dfa0c3297d26676e46b6ce4c7b50ce30793fc0654efce2e42f2a34c5dd7cae",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/inputs/recovery-summary.json": "c22d33f19749ddb13aef25a55ce873fb177c7cd6b00d572a1069ea8131c88488",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01.financial-call-intent.json": "ca3e32f82d92ee05cbe9cf4498520460e27b7e3adfebb40b68ca089fd849706c",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/blobs/0e702b49c956481c82a10e804ca473724cd2bb4be6f51e24db73afed1f1aa3f7.blob": "0e702b49c956481c82a10e804ca473724cd2bb4be6f51e24db73afed1f1aa3f7",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/blobs/fbcdd133ff3a6e7a91a7d71d61bad1ff8e7671d20d4c19811c9ba8b5fb2bbd6d.blob": "fbcdd133ff3a6e7a91a7d71d61bad1ff8e7671d20d4c19811c9ba8b5fb2bbd6d",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/limited-output-commit.json": "e6c30eacab87fa8e76d2bf7a97b0ba517a90dc008f5dfc90b3290491e4c5d572",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/limited-output-intent.json": "edf9f46a75170d7b241fc7ce4940167758d42fdfabbef89e33ebaf2b61c46327",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K01/limited-output.json": "62c46986a6a322862f5bedc43c1d51b3661885f72b7ad105c3a982b431f0102f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02.financial-call-intent.json": "c8375910c443486254963dd5b3b07d1265d2e0fd3eeb9825d492ae2dc1bb71f5",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/blobs/86afe36c76e83b21905ad478590af8b99694724cd2b1d9941f4214012dfcc9db.blob": "86afe36c76e83b21905ad478590af8b99694724cd2b1d9941f4214012dfcc9db",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/blobs/926e98d10f235c74b118a0229eda737728eace323b1c0aeae9efbd7879ddcd2f.blob": "926e98d10f235c74b118a0229eda737728eace323b1c0aeae9efbd7879ddcd2f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/limited-output-commit.json": "3da9d3990476ce1d502185f982f4e6e5ac992758758cc4f0d5eb250d59e8260e",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/limited-output-intent.json": "edf9f46a75170d7b241fc7ce4940167758d42fdfabbef89e33ebaf2b61c46327",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/K02/limited-output.json": "c23e556063615f40422a2e1404ca963e77a8454140183b82925c72a964e6cfe0",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE.financial-call-intent.json": "5327ddeaa2d1fa3f4457914d90e183f54e644a80059ee15d4f8871e7ce608de8",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/blobs/.campaign164-store.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/blobs/68e6e830921a6b124ae493554589c49bc0702831a06e4bebb3c452fdd52e9eab.blob": "68e6e830921a6b124ae493554589c49bc0702831a06e4bebb3c452fdd52e9eab",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/blobs/cd05c55de4d05a7e7b32ee9caab2c0966a9843208065779538e4ac2b663707ac.blob": "cd05c55de4d05a7e7b32ee9caab2c0966a9843208065779538e4ac2b663707ac",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/limited-output-commit.json": "9d93837f1899e9ab471ad7d59936c37f82a14152a24f3b021062c96a5336e552",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/limited-output-intent.json": "edf9f46a75170d7b241fc7ce4940167758d42fdfabbef89e33ebaf2b61c46327",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/packets/W0-BASE/limited-output.json": "2b791061e6dcf9ade742a8fddaf54626cd5528a345d59ed0c12735b065adc9f6",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/pure/command.log": "15af21c98ca930c814a2ce29178333d7780d9f22702f800594e42b1e41a62ddc",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/pure/intent.json": "cce657db24612c370222f19d5598711042940a6acf5a1eb6b3255a34a7d0b655",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/pure/junit.xml": "30a39d004d82a48d1c15388d29979e7d9d42d439cfd46ddd44868ce0eb90da7b",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/pure/receipt.json": "10123967800a970b62c8f83b7b9a13acd1cf9503e08493dedc5da5a20076bf1f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/pure/result.json": "920c956a2491405d79615f735c0acbbb9673b3dde6e99a5b65563bec26400759"
+  },
+  "execution": {
+    "actual_accounts": 3,
+    "actual_accounts_cap": 8,
+    "old_bounded_fx_attempts": 45,
+    "old_bounded_fx_cap": 64,
+    "remaining_cases": [
+      "W0-COMPETE",
+      "W0-GAP",
+      "W1-BASE",
+      "W1-COMPETE",
+      "W1-GAP"
+    ]
+  },
+  "first_source_diagnosis": {
+    "capture_errors": [],
+    "carry_observations": 8035,
+    "carry_outstanding": [],
+    "carry_pending_events": 0,
+    "carry_visited": 39943,
+    "complete_output": true,
+    "exception": null,
+    "manifest_sha256": "2b791061e6dcf9ade742a8fddaf54626cd5528a345d59ed0c12735b065adc9f6",
+    "native_calls": 0,
+    "native_status": "UNPRICEABLE",
+    "nav": null,
+    "original_fill_count": 3,
+    "posting_count": 21,
+    "report_count": 6,
+    "risk_discrepancies": [],
+    "status": "READ_ONLY_DIAGNOSIS",
+    "valuation_issues": [
+      "MissingFx(CurrencyId(1))"
+    ]
+  },
+  "phase_id": "Q121-16.5",
+  "recovery": {
+    "blob_opens": 14,
+    "cases": [
+      "K01",
+      "K02",
+      "W0-BASE",
+      "W0-COMPETE",
+      "W0-GAP",
+      "W1-BASE",
+      "W1-COMPETE"
+    ],
+    "expanded_output_blob_bytes": 165322837,
+    "native_calls": 0,
+    "source_checkpoint_reads": 0,
+    "status": "PASS_COLD_INPUT_RECOVERY"
+  },
+  "schema": "quantbt.phase_report.v1_3",
+  "source_entry_sha256": "fac109e091cee5e5cf20ba18dfb499e6bd06f07c0d8056fb2beaf0261d946642",
+  "source_read": {
+    "bootstrap_opens": 1,
+    "checkpoint_opens": 1,
+    "cumulative_source_expanded_debit": 1842582623,
+    "source_expanded_charge": 6492658
+  },
+  "status": "INPUT_RECOVERY_PASS_FIRST_SOURCE_COLD_STATUS_FAIL_RETAINED",
+  "tests": {
+    "architecture_violations": [],
+    "failed": 0,
+    "passed": 11,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "schema": "quantbt.convergence.oma-a183-sealed-c11-public-source.v1",
+  "status": "PASS_SCOPED_C11_RELEASE_CANDIDATE_LOCAL",
+  "checkout": [
+    "90c09d3ef64d3444d4c15f0b885425382687ef0f",
+    "2381a3d045e9dc44248f52e3d934588f5cdf5f6d"
+  ],
+  "runtime_commit": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+  "runtime_tree": "5c1744620b608554d489b260b773e2395bad801b",
+  "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "outputs": {
+    "direct": {
+      "whole": 6,
+      "warm": 6,
+      "cold": 12,
+      "package_wheel_sha256": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae",
+      "result": {
+        "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-result.json",
+        "bytes": 4144,
+        "sha256": "ef4fd9a941e23a85e3e3d2251f0048f88f59918a6c0d6c07a379846e3ec5c7f6"
+      }
+    },
+    "rebuilt": {
+      "whole": 6,
+      "warm": 6,
+      "cold": 12,
+      "package_wheel_sha256": "8fef79ed36f43bb71b2c94dce903d2cefd3a7cefa10df7ce81895eaeacc15fae",
+      "result": {
+        "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-result.json",
+        "bytes": 4147,
+        "sha256": "cd0e8858c25c5de04355a78d7d60285f4c79b86d5f81620bc93f7f40bad301cc"
+      }
+    }
+  },
+  "raw_fixtures_rehashed": 12,
+  "policy_variants": 2,
+  "capacity_arms": 3,
+  "role_matching_packets": 12,
+  "oracle": "A047 parent 110 at C2, A125 trade 3 lots at 101 after C2+1 arrival; report C3+20. Low-floor and zero caps remain zero. Whole, warm and cold retain exact caller and ledger.",
+  "related": {
+    "installed tests": {
+      "path": "docs/upgrades/oma/convergence-a182c-close-stream-installed.json",
+      "bytes": 21202,
+      "sha256": "42f4c7ba60d50cdf68c613ca1748ff0b68a7dac7ab7a1553ad0b17deb9b23bf3"
+    },
+    "source detached PID tests": {
+      "path": "docs/upgrades/oma/convergence-a181-close-stream-source.json",
+      "bytes": 5470,
+      "sha256": "62a5dddc937e9d0e26af1dfa422e40d5553368600d4e244c0285219f2d7f658d"
+    }
+  },
+  "retained_allocated_bytes": 679936,
+  "cleanup": {
+    "direct": {
+      "status": "PASS_CUSTODY",
+      "removed": ".maturin/convergence-acceptance/attempt-183/scratch/direct",
+      "inventory": [
+        "cache",
+        "mpl",
+        "numba",
+        "site",
+        "tmp",
+        "uv"
+      ],
+      "pids_checked": 170,
+      "observed_recovered_bytes": 43712512,
+      "observed_recovered_inodes": 917
+    },
+    "rebuilt": {
+      "status": "PASS_CUSTODY",
+      "removed": ".maturin/convergence-acceptance/attempt-183/scratch/rebuilt",
+      "inventory": [
+        "cache",
+        "mpl",
+        "numba",
+        "site",
+        "tmp",
+        "uv"
+      ],
+      "pids_checked": 174,
+      "observed_recovered_bytes": 43675648,
+      "observed_recovered_inodes": 917
+    }
+  },
+  "evidence": [
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/ADMISSION.md",
+      "bytes": 825,
+      "sha256": "384adfd28edc55427a28cac17e0e415708ddb56299784d34530896a083e3fad5"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct-cleanup.json",
+      "bytes": 296,
+      "sha256": "e21ff1ad039c810dcab0afd72abbec5c2c927e00019e6608ec3860164d661903"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct-install.limits.json",
+      "bytes": 51,
+      "sha256": "fcf05513fb406686c564f9f9d76a8c1555182d7fd82090bad2651a73eeaccdd2"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct-install.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct-install.time",
+      "bytes": 1405,
+      "sha256": "42dbe4f604b4b74de7b92826fa4794b18a27ac24fa20c525fc367a927b3cb53a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct.limits.json",
+      "bytes": 52,
+      "sha256": "1d5c27531fe6a12d82a19fa58f303eac446f03728ff46fd48baf147a8910b68e"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct.log",
+      "bytes": 216,
+      "sha256": "8d343335544105f12ed4ac33828470f06e069fd7de7bb6dd061b3cf214501783"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/direct.time",
+      "bytes": 1051,
+      "sha256": "4a6bcf0c626f68567b447b504113001cd39ff8c1c7b281ba4801c9afa4628e23"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/entry.json",
+      "bytes": 1717,
+      "sha256": "528daff77f218be8da74b654bbb27ee3e01ab064a638e9bf9c189673d2807650"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/execution.json",
+      "bytes": 741,
+      "sha256": "c8fcd5fea3f6908cccfb30c02446deee95156e268e77d986c4a969fc383a0071"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt-cleanup.json",
+      "bytes": 297,
+      "sha256": "bdbec1cd16770c67449270cab28296be65b2044956a4a6ac8039b6b84b67de2b"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt-install.limits.json",
+      "bytes": 51,
+      "sha256": "418b2c37be0d735628ee42dbdd23e292e85af1de16801e9a7382fbffc1d2c996"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt-install.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt-install.time",
+      "bytes": 1414,
+      "sha256": "3d39cb844609a84140911afa9b1eb142f6407d92f234ffc4ba4674992b1b53b2"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt.limits.json",
+      "bytes": 52,
+      "sha256": "010eec7a6e6ece9f3ab98eb32408ef5afe7ec275e929dbf523e0206a2427a80b"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt.log",
+      "bytes": 222,
+      "sha256": "d01cbcb2e7fcb0866dcb3ba0edf27926503ce9d0a8916fb808ff7b429009d101"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/rebuilt.time",
+      "bytes": 1052,
+      "sha256": "3ab2399d99ea57a9e9aad57c6b556d5b230712de44a0af4b9aa6df1ffbf8506c"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183/run.py",
+      "bytes": 6320,
+      "sha256": "f5e0a0e84d20e651d09423790fa5105ea1c5e56bce1ba8d8507f486127ea08af"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "08805d51345b22d2e8f0dad37c30c41acf4795d7f141ebfd9c9fa7057de6c62c"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "66c690596563b97c7f8302ff6eec49da220f12b8372264ded1a385c80feec06e"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 11929,
+      "sha256": "9df3ce613240b2ad5acc2d4588fa8d26c4009fdf5c9b974aa7c1775de687cbde"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "e7f19b74cbad05a4160281b8e3117763fc71f6c500db754a6fdb269e509b5a8d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "a3b4674c59b8720f3b3c481d09b4ae4d0cbcb0c0e021724ab998b03eb2a7b2ca"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-low-floor-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 11919,
+      "sha256": "c5154a165d6a49174359814e93da12affb7d1d63ac441975172721c03a0912fb"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "b1c30849ca251cb2a4c016600040070a21fb7cd77ee37c9e248006e49d41d776"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 17471,
+      "sha256": "fd39b13db2c55780d87d5f2d994670c66e1a6c6b63490704dfd2ebcd9ba616f7"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 15432,
+      "sha256": "2c6d875e89104e851194d1f643d096e93869f8e70e36283d7a78821fc0d83ea4"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "5aa147b52e3cb6ec938ddba5060880fc90ab67f2455596d78c87bb5dd8292452"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 17471,
+      "sha256": "411610e4fd648846815fdbdb73f0e41356990e9ebef5287a1ffd59e83b1b2d62"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-positive-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 15422,
+      "sha256": "7effb4050618b33ef74c2ec26154ec482680445a367bdc5f2e204ac49699ab12"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-result.json",
+      "bytes": 4144,
+      "sha256": "ef4fd9a941e23a85e3e3d2251f0048f88f59918a6c0d6c07a379846e3ec5c7f6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "86bb6dedc427afc4e60c644371dd5d97534ab26123adb7e06ced81cf91fddc19"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "aa6231b88d9a539fcf596398826c1879e366f31c7c77bf1fbfb4a60a8099bda6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 11916,
+      "sha256": "7825f5423cfa68136364487295ba864f57f20164aed9ef68b59f1104df5a8612"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "f5c8a27465a923bad87871c3c1a2b3c4cd964eb44dc69db98d8bce8d057bd8bc"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "d4c145bcbce2612564dcac091edb7846f2091823027c568edc0022aa8514779d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/direct-zero-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 11906,
+      "sha256": "08bcc84f082a91622739076d278f54284e5bb3f41983e64e835a476fd6794f25"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "08805d51345b22d2e8f0dad37c30c41acf4795d7f141ebfd9c9fa7057de6c62c"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "66c690596563b97c7f8302ff6eec49da220f12b8372264ded1a385c80feec06e"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 11931,
+      "sha256": "97cb1e2c8b219c2fa0048a5e74e431260700bec05536cd49d2ee10cf376b6da6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "e7f19b74cbad05a4160281b8e3117763fc71f6c500db754a6fdb269e509b5a8d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "a3b4674c59b8720f3b3c481d09b4ae4d0cbcb0c0e021724ab998b03eb2a7b2ca"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-low-floor-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 11921,
+      "sha256": "34d068b8379b1b36347d420d39a04fd58a07f859a4bc5f446d354c118067e93a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "b1c30849ca251cb2a4c016600040070a21fb7cd77ee37c9e248006e49d41d776"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 17471,
+      "sha256": "fd39b13db2c55780d87d5f2d994670c66e1a6c6b63490704dfd2ebcd9ba616f7"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 15434,
+      "sha256": "5e0aeda3df88b5a4c61708f1bf09ece2ef45c3d6957a8810175fb632fd97a1a3"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "5aa147b52e3cb6ec938ddba5060880fc90ab67f2455596d78c87bb5dd8292452"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 17471,
+      "sha256": "411610e4fd648846815fdbdb73f0e41356990e9ebef5287a1ffd59e83b1b2d62"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-positive-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 15424,
+      "sha256": "6f84325e592ec9168e8239777616f2d38469b9230ead3c0a4186315f39244fe1"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-result.json",
+      "bytes": 4147,
+      "sha256": "cd0e8858c25c5de04355a78d7d60285f4c79b86d5f81620bc93f7f40bad301cc"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEALED_BATCH_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "86bb6dedc427afc4e60c644371dd5d97534ab26123adb7e06ced81cf91fddc19"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEALED_BATCH_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "aa6231b88d9a539fcf596398826c1879e366f31c7c77bf1fbfb4a60a8099bda6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEALED_BATCH_FEEDBACK.json",
+      "bytes": 11918,
+      "sha256": "eb9cdb7132f347eceb65f80ad816956d9079d29572adf54bfe30603af56394c6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEQUENTIAL_FEEDBACK-c2-post-ack.qbtfc002",
+      "bytes": 12429,
+      "sha256": "f5c8a27465a923bad87871c3c1a2b3c4cd964eb44dc69db98d8bce8d057bd8bc"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEQUENTIAL_FEEDBACK-c3-before-report.qbtfc002",
+      "bytes": 15867,
+      "sha256": "d4c145bcbce2612564dcac091edb7846f2091823027c568edc0022aa8514779d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/rebuilt-zero-SEQUENTIAL_FEEDBACK.json",
+      "bytes": 11908,
+      "sha256": "f95755577394774a15dfb5533462207904954026a8e8f71677188f9e51de3b8d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-183-fixtures/worker.py",
+      "bytes": 17566,
+      "sha256": "9d6af0363ca62cb4f644967731688cf7e119b72faa3846204a09ce35126bc62b"
+    }
+  ],
+  "full_bar1m_default": false,
+  "remaining_claims": [
+    "full BAR1M intraminute, risk and multi-profile matrix",
+    "23-ID OMA external and representative evidence"
+  ],
+  "hosted_ci": false
+}

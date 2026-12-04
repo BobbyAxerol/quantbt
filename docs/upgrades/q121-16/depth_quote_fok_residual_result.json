@@ -1,0 +1,71 @@
+{
+  "affected_native": {
+    "sdist-wheel": 105,
+    "source": 105,
+    "wheel": 105
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "35445a66738746f44bf9b0224574aa799db2cbdd4c97c22e72db737d1bcda8d8",
+  "core_artifact_manifest_sha256": "9cf11676032aaa1602e7738e25fa00860d43ba52dc9fff7646013ebbef14d6bd",
+  "corrected_shortage_balances": [
+    [
+      19900,
+      1
+    ],
+    [
+      19899,
+      1
+    ]
+  ],
+  "corrected_shortage_depth": 1,
+  "corrected_shortage_fills": [
+    [
+      11,
+      100,
+      1
+    ]
+  ],
+  "demand_units": [
+    "quote_notional",
+    "quote_fee_inclusive"
+  ],
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "lot_cap_rejects_affordable_residual": true,
+  "native_wheel_sha256": "9f265b181864e3d1013ccf8d4600fadc29d50c1a2330ae04ceac412b2972f684",
+  "old_shortage_fills": [
+    [
+      10,
+      100,
+      1
+    ]
+  ],
+  "original_packets_sha256": "5fc8b8116f0cbfbb30a9618f6fc551f43d82f8326035b19a3277af18f2e9d950",
+  "original_readback_sha256": "eeba1d8b70f2dfcb7b55bbd3c95f47e246a22fd64683fbe543df21cbcdefaa0c",
+  "predecessor_native_with_current_core": "REFUSED_BEFORE_OWNER",
+  "processed_valid_dust_suffix_fills": 0,
+  "refused_prior_bad_checkpoints_per_role": 2,
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "software_gate_receipts": {
+    "build-core-depth-fok-01": "6071638baf577f3d0d869dd547817a3339209a24cd3a671a1089dd2aed070f90",
+    "build-native-depth-fok-01": "ff13557296dbea5f24342424173d4e102b6a08acfd44a2312da3928d2712a0ae",
+    "focused-sdist-wheel-01": "3145d79a054ac139aff6a682280afe48745590ef5661f3d66499fb769def309c",
+    "focused-source-01": "bed316c204117096aae53ec5ea21aa0f021caf63f81f985631fbb0dfe887d991",
+    "focused-wheel-01": "4f355b2da7694274839baf809b1ee04db83579e5eb59f3e356bcee573e522fbe",
+    "native-depth-fok-rust-01": "bb6b0a4a401a4b4578af73f8c0fba856b59ce82cc4335001548f26c8943d7e0a",
+    "public-cold-sdist-wheel-01": "1cf575d63f925a187f950b334556bc7409c133b83d51c67f344133549d5b9996",
+    "public-cold-source-01": "d30665f294ce2aa613c8871ed3d021c13bd6088345a518aea038e8726ff14f95",
+    "public-cold-wheel-01": "39efcf61455f068da2b93b30f1046090a7fbae337e88c62512e3b308561ab0de",
+    "public-depth-fok-smoke-01": "6041d8014b76f18566d78437879ed1913dbd9793513ffb186a7b369ae6ffdb54",
+    "public-mixed-pair-01": "a853be4f29371e96c9af3df7aa8baca273cd70c8685649832a65f384fd3eaa71",
+    "strict-depth-fok-source-01": "c86ce79ce8954946ac2f09774c3303b091883dd80d6c5eb534ef2704eda701a4"
+  },
+  "status": "SCOPED_NATIVE_DEPTH_QUOTE_FOK_RESIDUAL_PASS",
+  "strict_pure_source": 3319,
+  "tested_predecessor_checkpoints_per_role": 8,
+  "whole_requested_program_complete": false
+}

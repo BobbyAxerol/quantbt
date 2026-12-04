@@ -1,0 +1,779 @@
+{
+  "route": "QuantBTEndpoint.fill_replay(native_currency_v1)",
+  "rows": [
+    {
+      "balances": [
+        [
+          100000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cutoff": 9,
+      "expected_nav": 1010,
+      "market_mark": 110,
+      "position_lots": [
+        1
+      ],
+      "settlement_basis": [
+        100.0
+      ],
+      "summary": {
+        "carry_events": 1,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 1010.0,
+        "financial_contract": "native_currency_v1",
+        "financial_status": "COMPLETE",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "1",
+            "1",
+            "linear",
+            "nonnegative"
+          ]
+        ],
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "nav": 1010.0,
+        "outstanding": [
+          "account0/instrument0: open lots=1"
+        ],
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_basis_keys": [
+          [
+            0,
+            0
+          ]
+        ],
+        "product_pending_claims": [],
+        "product_profile_metadata": [
+          [
+            0,
+            0,
+            0,
+            0,
+            19,
+            20,
+            20,
+            20,
+            25
+          ]
+        ],
+        "product_profile_strike": [
+          0.0
+        ],
+        "product_risk_as_of": null,
+        "product_risk_base_nav": null,
+        "product_risk_event_id": null,
+        "product_risk_metadata": [],
+        "product_risk_valid": [],
+        "product_risk_values": [],
+        "product_scenario_ids": [],
+        "product_scenario_nav": [],
+        "product_status": [
+          "instrument0:LinearFuture;expiry=20;halted=false"
+        ],
+        "product_trade_basis": [
+          100.0
+        ]
+      },
+      "trace_basis": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "trace_metadata": [
+        [
+          1000,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "balances": [
+        [
+          100000,
+          0,
+          0,
+          0,
+          0,
+          1000,
+          0
+        ]
+      ],
+      "cutoff": 10,
+      "expected_nav": 1010,
+      "market_mark": 110,
+      "position_lots": [
+        1
+      ],
+      "settlement_basis": [
+        110.0
+      ],
+      "summary": {
+        "carry_events": 3,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 1000.0,
+        "financial_contract": "native_currency_v1",
+        "financial_status": "COMPLETE",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "1",
+            "1",
+            "linear",
+            "nonnegative"
+          ]
+        ],
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "nav": 1010.0,
+        "outstanding": [
+          "account0/currency0: debt=0,interest=0,claim=1000,payable=0,locked=0,cash=100000",
+          "product settlement1002: unpaid=1000",
+          "account0/instrument0: open lots=1"
+        ],
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_basis_keys": [
+          [
+            0,
+            0
+          ]
+        ],
+        "product_pending_claims": [
+          [
+            1002,
+            0,
+            0,
+            0,
+            1000,
+            1000,
+            10,
+            0
+          ]
+        ],
+        "product_profile_metadata": [
+          [
+            0,
+            0,
+            0,
+            0,
+            19,
+            20,
+            20,
+            20,
+            25
+          ]
+        ],
+        "product_profile_strike": [
+          0.0
+        ],
+        "product_risk_as_of": null,
+        "product_risk_base_nav": null,
+        "product_risk_event_id": null,
+        "product_risk_metadata": [],
+        "product_risk_valid": [],
+        "product_risk_values": [],
+        "product_scenario_ids": [],
+        "product_scenario_nav": [],
+        "product_status": [
+          "instrument0:LinearFuture;expiry=20;halted=false"
+        ],
+        "product_trade_basis": [
+          100.0
+        ]
+      },
+      "trace_basis": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          110.0
+        ]
+      ],
+      "trace_metadata": [
+        [
+          1000,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1001,
+          -1,
+          0,
+          1,
+          1001,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1002,
+          0,
+          0,
+          2,
+          1001,
+          1,
+          1,
+          0,
+          1000,
+          1000
+        ]
+      ]
+    },
+    {
+      "balances": [
+        [
+          100400,
+          0,
+          0,
+          0,
+          0,
+          600,
+          0
+        ]
+      ],
+      "cutoff": 11,
+      "expected_nav": 1010,
+      "market_mark": 110,
+      "position_lots": [
+        1
+      ],
+      "settlement_basis": [
+        110.0
+      ],
+      "summary": {
+        "carry_events": 4,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 1004.0,
+        "financial_contract": "native_currency_v1",
+        "financial_status": "COMPLETE",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "1",
+            "1",
+            "linear",
+            "nonnegative"
+          ]
+        ],
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "nav": 1010.0,
+        "outstanding": [
+          "account0/currency0: debt=0,interest=0,claim=600,payable=0,locked=0,cash=100400",
+          "product settlement1002: unpaid=600",
+          "account0/instrument0: open lots=1"
+        ],
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_basis_keys": [
+          [
+            0,
+            0
+          ]
+        ],
+        "product_pending_claims": [
+          [
+            1002,
+            0,
+            0,
+            0,
+            1000,
+            600,
+            10,
+            0
+          ]
+        ],
+        "product_profile_metadata": [
+          [
+            0,
+            0,
+            0,
+            0,
+            19,
+            20,
+            20,
+            20,
+            25
+          ]
+        ],
+        "product_profile_strike": [
+          0.0
+        ],
+        "product_risk_as_of": null,
+        "product_risk_base_nav": null,
+        "product_risk_event_id": null,
+        "product_risk_metadata": [],
+        "product_risk_valid": [],
+        "product_risk_values": [],
+        "product_scenario_ids": [],
+        "product_scenario_nav": [],
+        "product_status": [
+          "instrument0:LinearFuture;expiry=20;halted=false"
+        ],
+        "product_trade_basis": [
+          100.0
+        ]
+      },
+      "trace_basis": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          110.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "trace_metadata": [
+        [
+          1000,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1001,
+          -1,
+          0,
+          1,
+          1001,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1002,
+          0,
+          0,
+          2,
+          1001,
+          1,
+          1,
+          0,
+          1000,
+          1000
+        ],
+        [
+          1003,
+          0,
+          0,
+          4,
+          1002,
+          0,
+          0,
+          0,
+          400,
+          600
+        ]
+      ]
+    },
+    {
+      "balances": [
+        [
+          101000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cutoff": 12,
+      "expected_nav": 1010,
+      "market_mark": 110,
+      "position_lots": [
+        1
+      ],
+      "settlement_basis": [
+        110.0
+      ],
+      "summary": {
+        "carry_events": 5,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 1010.0,
+        "financial_contract": "native_currency_v1",
+        "financial_status": "COMPLETE",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "1",
+            "1",
+            "linear",
+            "nonnegative"
+          ]
+        ],
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "nav": 1010.0,
+        "outstanding": [
+          "account0/instrument0: open lots=1"
+        ],
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_basis_keys": [
+          [
+            0,
+            0
+          ]
+        ],
+        "product_pending_claims": [
+          [
+            1002,
+            0,
+            0,
+            0,
+            1000,
+            0,
+            10,
+            0
+          ]
+        ],
+        "product_profile_metadata": [
+          [
+            0,
+            0,
+            0,
+            0,
+            19,
+            20,
+            20,
+            20,
+            25
+          ]
+        ],
+        "product_profile_strike": [
+          0.0
+        ],
+        "product_risk_as_of": null,
+        "product_risk_base_nav": null,
+        "product_risk_event_id": null,
+        "product_risk_metadata": [],
+        "product_risk_valid": [],
+        "product_risk_values": [],
+        "product_scenario_ids": [],
+        "product_scenario_nav": [],
+        "product_status": [
+          "instrument0:LinearFuture;expiry=20;halted=false"
+        ],
+        "product_trade_basis": [
+          100.0
+        ]
+      },
+      "trace_basis": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          110.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "trace_metadata": [
+        [
+          1000,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1001,
+          -1,
+          0,
+          1,
+          1001,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1002,
+          0,
+          0,
+          2,
+          1001,
+          1,
+          1,
+          0,
+          1000,
+          1000
+        ],
+        [
+          1003,
+          0,
+          0,
+          4,
+          1002,
+          0,
+          0,
+          0,
+          400,
+          600
+        ],
+        [
+          1004,
+          0,
+          0,
+          4,
+          1002,
+          0,
+          0,
+          0,
+          600,
+          0
+        ]
+      ]
+    },
+    {
+      "balances": [
+        [
+          101000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cutoff": 15,
+      "expected_nav": 1005,
+      "market_mark": 105,
+      "position_lots": [
+        1
+      ],
+      "settlement_basis": [
+        110.0
+      ],
+      "summary": {
+        "carry_events": 5,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 1005.0,
+        "financial_contract": "native_currency_v1",
+        "financial_status": "COMPLETE",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "1",
+            "1",
+            "linear",
+            "nonnegative"
+          ]
+        ],
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "nav": 1005.0,
+        "outstanding": [
+          "account0/instrument0: open lots=1"
+        ],
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_basis_keys": [
+          [
+            0,
+            0
+          ]
+        ],
+        "product_pending_claims": [
+          [
+            1002,
+            0,
+            0,
+            0,
+            1000,
+            0,
+            10,
+            0
+          ]
+        ],
+        "product_profile_metadata": [
+          [
+            0,
+            0,
+            0,
+            0,
+            19,
+            20,
+            20,
+            20,
+            25
+          ]
+        ],
+        "product_profile_strike": [
+          0.0
+        ],
+        "product_risk_as_of": null,
+        "product_risk_base_nav": null,
+        "product_risk_event_id": null,
+        "product_risk_metadata": [],
+        "product_risk_valid": [],
+        "product_risk_values": [],
+        "product_scenario_ids": [],
+        "product_scenario_nav": [],
+        "product_status": [
+          "instrument0:LinearFuture;expiry=20;halted=false"
+        ],
+        "product_trade_basis": [
+          100.0
+        ]
+      },
+      "trace_basis": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          110.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "trace_metadata": [
+        [
+          1000,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1001,
+          -1,
+          0,
+          1,
+          1001,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1002,
+          0,
+          0,
+          2,
+          1001,
+          1,
+          1,
+          0,
+          1000,
+          1000
+        ],
+        [
+          1003,
+          0,
+          0,
+          4,
+          1002,
+          0,
+          0,
+          0,
+          400,
+          600
+        ],
+        [
+          1004,
+          0,
+          0,
+          4,
+          1002,
+          0,
+          0,
+          0,
+          600,
+          0
+        ]
+      ]
+    }
+  ],
+  "schema": "quantbt.q12106.settlement_traces.v1",
+  "scope": "Actual same-account supplied replay; independent goldens; no historical strategy or matching claim",
+  "status": "PASS"
+}

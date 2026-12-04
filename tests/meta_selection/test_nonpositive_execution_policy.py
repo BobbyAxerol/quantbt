@@ -75,11 +75,12 @@ class Strategy:
         return WfoExecutionWindow('order_commands',test_index,commands=commands)
 
 
-def endpoint(strategy,policy=None,meta='off'):
+def endpoint(strategy,policy=None,meta='off',mode='mode_4_is_only_robust'):
     financial=QuantBTEndpoint.event_driven(input_mode='orders',backend='python',
         profile='audit',symbols=['X'],initial_capital=20000.,fee_rate=.0005,
-        leverage=2.,use_funding=False,execution_contract='event_lifecycle_v3_next_open')
-    cfg=dict(candidate_selection_metric='is_only_robust',flat_min_samples=1,
+        leverage=2.,use_funding=False,execution_contract='event_lifecycle_v2_next_bar_close')
+    mode5=mode=='mode_5_full_robust'
+    cfg=dict(candidate_selection_metric='full_robust' if mode5 else 'is_only_robust',flat_min_samples=1,
         flat_eps=1.,is_subperiods=1,use_scalar_trial_scoring=False,
         native_prepared_wfo='off',research_retention='full_trial_ledger')
     if policy is not None:
@@ -89,8 +90,8 @@ def endpoint(strategy,policy=None,meta='off'):
             native_batch_policy='reference',label_observer=False)
     return QuantBTEndpoint.walk_forward(strategy_class=strategy,execution_endpoint=financial,
         target_mode='order_commands',split_mode='2021-03-01',split_frequency='monthly',
-        window_mode='expanding',optimization_mode='mode_4_is_only_robust',
-        optimization_schedule='per_fold_causal',optuna_trials=6,optuna_early_stopping=None,
+        window_mode='expanding',optimization_mode=mode,
+        optimization_schedule='global' if mode5 else 'per_fold_causal',optuna_trials=6,optuna_early_stopping=None,
         random_seed=731,optimization_config=cfg)
 
 
@@ -110,29 +111,57 @@ def ordered_study(monkeypatch):
 RANGES={'x':dict(kind='integer',low=0,high=2)}
 
 
-def test_public_is_prune_records_failure_and_uses_only_valid_pool(ordered_study):
-    result=endpoint(Strategy(),POLICY).backtest(data=data(),param_ranges=RANGES)
+@pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
+def test_public_is_prune_records_failure_and_uses_only_valid_pool(ordered_study,mode):
+    result=endpoint(Strategy(),POLICY,mode=mode).backtest(data=data(),param_ranges=RANGES)
     wf=result.metadata['walk_forward_result']
     trial=wf.trial_table.loc[wf.trial_table.trial_id.eq(0)].iloc[0]
     assert trial.pruned and trial.selection_metadata['reason']=='NON_POSITIVE_EXECUTION_PRICE'
     assert trial.selection_metadata['invalid_execution_intent']['price']==-1.
-    assert wf.metadata['params_by_fold'][0]['x'] in (1,2)
+    if mode=='mode_5_full_robust':
+        assert wf.params['x'] in (1,2)
+        assert wf.metadata['params_semantics']=='single_global_parameter_set'
+    else:
+        assert wf.metadata['params_by_fold']
+        assert all(p['x'] in (1,2) for p in wf.metadata['params_by_fold'].values())
     assert wf.metadata['sampler_studies'][0]['attempts']==6
     assert result.metadata['walk_forward']['invalid_execution_intent_policy']==POLICY
 
 
-@pytest.mark.parametrize('kind,policy',[('is',None),('is','raise'),('unknown',POLICY),('forward',POLICY)])
-def test_default_unknown_and_forward_errors_remain_fatal(kind,policy,ordered_study):
+@pytest.mark.parametrize('kind,policy',[('is',None),('is','raise'),('unknown',POLICY)])
+@pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
+def test_default_unknown_and_forward_errors_remain_fatal(kind,policy,ordered_study,mode):
     with pytest.raises(RuntimeError):
-        endpoint(Strategy(kind),policy).backtest(data=data(),param_ranges=RANGES)
+        endpoint(Strategy(kind),policy,mode=mode).backtest(data=data(),param_ranges=RANGES)
 
 
-def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_study):
+def test_causal_forward_price_failure_is_never_pruned(ordered_study):
+    with pytest.raises(RuntimeError):
+        endpoint(Strategy('forward'),POLICY).backtest(data=data(),param_ranges=RANGES)
+
+
+@pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
+def test_first_price_prune_without_sampler_bridge_keeps_full_attempt_budget(ordered_study,mode):
+    result=endpoint(Strategy(),POLICY,mode=mode).backtest(data=data(),param_ranges={'x':(0,2)})
+    wf=result.metadata['walk_forward_result']
+    assert 'sampler_studies' not in wf.metadata
+    attempted=wf.trial_table.iloc[:6]
+    assert attempted.trial_id.tolist()==list(range(6))
+    assert attempted.iloc[0].pruned
+    assert attempted.iloc[0].selection_metadata['reason']=='NON_POSITIVE_EXECUTION_PRICE'
+    assert any(not row.pruned for row in attempted.itertuples())
+    assert wf.params['x'] in (1,2)
+
+
+@pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
+@pytest.mark.parametrize('legacy',[False,True])
+def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_study,mode,legacy):
+    ranges={'x':(0,2)} if legacy else RANGES
     random.seed(71)
     np.random.seed(72)
-    baseline=endpoint(Strategy('valid')).backtest(data=data(),param_ranges=RANGES)
+    baseline=endpoint(Strategy('valid'),mode=mode).backtest(data=data(),param_ranges=ranges)
     state=random.getstate(),np.random.get_state()
-    alternate=endpoint(Strategy('valid'),POLICY).backtest(data=data(),param_ranges=RANGES)
+    alternate=endpoint(Strategy('valid'),POLICY,mode=mode).backtest(data=data(),param_ranges=ranges)
     assert random.getstate()==state[0]
     np.testing.assert_equal(np.random.get_state(),state[1])
     a,b=(r.metadata['walk_forward_result'] for r in (baseline,alternate))
@@ -141,7 +170,10 @@ def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_
     assert a.metadata['config_hash']!=b.metadata['config_hash']
     np.testing.assert_array_equal(a.metadata['strategy_lifecycle_table']['seed'],
         b.metadata['strategy_lifecycle_table']['seed'])
-    assert a.metadata['sampler_studies'][0]['ask_tell_digest']==b.metadata['sampler_studies'][0]['ask_tell_digest']
+    if not legacy:
+        assert a.metadata['sampler_studies'][0]['ask_tell_digest']==b.metadata['sampler_studies'][0]['ask_tell_digest']
+    else:
+        assert 'sampler_studies' not in a.metadata and 'sampler_studies' not in b.metadata
     for key in ('equity','returns','positions','fees','funding','margin'):
         np.testing.assert_array_equal(getattr(baseline,key),getattr(alternate,key))
 
@@ -159,6 +191,16 @@ def test_nonexecution_route_cannot_silently_opt_in():
             optimization_schedule='per_fold_causal',optuna_trials=6,
             candidate_selection_metric='is_only_robust',target_mode='pct_equity',
             metadata={'invalid_execution_intent_policy':POLICY})
+
+
+@pytest.mark.parametrize('mode,schedule',[
+    ('mode_1_decay','global'),('mode_3_flat_minima','global'),
+    ('mode_4_is_only_robust','global'),('mode_5_full_robust','per_fold_causal'),
+])
+def test_other_mode_schedule_contracts_do_not_gain_price_pruning(mode,schedule):
+    config=endpoint(Strategy(),POLICY).config.walkforward_config
+    with pytest.raises((NotImplementedError,ValueError)):
+        replace(config,optimization_mode=mode,optimization_schedule=schedule)
 
 
 def test_meta_excludes_pruned_trial_and_versions_the_nondefault_family(ordered_study):

@@ -1,0 +1,25 @@
+{
+  "schema": "quantbt.q12108.order_combination_matrix.v1",
+  "phase_status": "LOCAL_SCOPED_SOURCE_QUALIFIED_NO_CAPABILITY_PROMOTED",
+  "current_receipt": "final-public-regression-008",
+  "guide": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08",
+  "rules": [
+    "A row qualifies only its declared units, clock, account and retention.",
+    "Independent order FOK is not atomic package execution.",
+    "No enum inventory, helper test or generated strategy tape is public callback proof.",
+    "NOT_RUN and explicit unsupported combinations are not PASS."
+  ],
+  "rows": [
+    {"route": "event_driven/financial_request/orders", "clock": "q121_actor_v1", "account": "native_currency_v1", "retention": ["score", "compact", "audit"], "status": "V1_COMPONENT_PASS", "receipt": "public-financial-orders-002", "scope": "Static actual partial fill; one native call; final reports omitted explicitly in score/compact."},
+    {"route": "event_driven/financial_request/strategy", "clock": "q121_actor_v1", "account": "native_currency_v1", "retention": ["audit"], "status": "V1_COMPONENT_PASS", "receipt": "public-financial-orders-002", "scope": "Actual receive-driven hedge and cancel race, future mutation, staged callback failure."},
+    {"route": "event_driven/legacy/orders_and_strategy", "clock": "event_lifecycle_v3_next_open", "account": "legacy_linear", "backends": ["python", "rust"], "status": "COMPONENT_PASS", "receipt": "public-legacy-acceptance-002", "scope": "Original FOK demand, partial parent FIRST/FULL, native cancellation cold projection and affected lifecycle suites; not new-profile full equivalence."},
+    {"route": "event_driven/financial_request/strategy", "feature": "non_order_account_receipts", "status": "V2_COMPONENT_PASS", "receipt": "public-account-receipts-002", "retention": ["score", "compact", "audit"], "scope": "Actual public carry/direct cash notifications, receive chronology, future mutation, typed provenance, high-u64 IDs, callback failure; native capacity/clock noncommit and retry separately qualified."},
+    {"route": "intrabar_intent_and_session", "status": "SCOPED_PUBLIC_OVERLAP_PASS", "receipt": "public-financial-overlap-regression-004", "scope": "Actual existing Rust intrabar intent/session same-contract differential/control suite; not automatic support for arbitrary financial_request/TIF combinations."},
+    {"route": "reactive_numeric", "status": "SCOPED_PUBLIC_OVERLAP_PASS", "receipt": "public-financial-overlap-regression-004", "scope": "Actual existing R1/sparse numeric contracts; generic received-fact Python callback is certified separately."},
+    {"feature": "effective_fee_tier_and_definition", "status": "V4_COMPONENT_PASS", "receipt": "public-financial-overlap-regression-004", "scope": "Actual maker/taker signed fees, committed-volume tiers, effective/available clocks, FOK noncommit, unfunded fee change cancellation, canonical tick multiple, cancel-all, stable rename and definition provenance. No venue or broader rebase/revalidate claim."},
+    {"feature": "replaced_liquidity_id_conflict", "status": "FIXED_AND_PUBLIC_QUALIFIED", "receipt": "final-public-regression-008", "historical_failure": "public-liquidity-identity-repro-001", "scope": "Immutable opportunity source identity rejects changed reuse; exact retries do not restore replaced budgets, including later microsteps. Historical failure retained, not rewritten."},
+    {"feature": "recorded_terminal_lots_latest_cumulative", "status": "NATIVE_COMPONENT_PASS", "receipt": "rust-recorded-order-002", "scope": "Bound financial executions and authorized terminal correction, not a Python venue-provider mapping."},
+    {"feature": "recorded_working_quote_or_nonlatest_cumulative_correction", "status": "EXPLICIT_UNSUPPORTED", "scope": "Requires additional resource and unit reconciliation; no silent fallback."},
+    {"feature": "depth_queue_parent_algorithm_atomic_package", "status": "DOWNSTREAM_NOT_CERTIFIED_HERE", "scope": "Q121-09/10/11/12 with their own model and integration gates."}
+  ]
+}

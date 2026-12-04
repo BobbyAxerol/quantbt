@@ -6,13 +6,15 @@ import json
 
 import pytest
 
+from support.portfolio_qualification import verify_historical_portfolio_source
+
 from tools import m5_12_release120_amendment as amendment
 from tools import portfolio_repair_source_guard as guard
 
 
-def test_current_release120_source_is_separate_from_historical_snapshots():
+def test_current_release120_source_is_separate_from_historical_snapshots(tmp_path, monkeypatch):
     value = amendment.manifest(guard)
-    result = guard.verify_current_source()
+    result = verify_historical_portfolio_source(tmp_path, monkeypatch)
     from tools.m5_12_ci_rust_amendment import SOURCE_COMMIT
     assert result["source_commit"] == SOURCE_COMMIT != amendment.SOURCE_COMMIT
     assert result["m5_12_release120_source_commit"] == value["source_commit"] == amendment.SOURCE_COMMIT

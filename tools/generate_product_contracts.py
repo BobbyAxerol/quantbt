@@ -40,6 +40,7 @@ except ModuleNotFoundError:  # pragma: no cover - import style depends on caller
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_REGISTRY = ROOT / "contracts" / "native_event_product_registry.json"
 LIFECYCLE_REGISTRY = ROOT / "contracts" / "native_event_contract_registry.json"
+CHRONOLOGY_REGISTRY = ROOT / "contracts" / "native_event_chronology_v1.json"
 PYTHON_OUTPUT = ROOT / "src" / "quantbt" / "core" / "generated_product_contracts.py"
 RUST_OUTPUT = ROOT / "rust" / "crates" / "quantbt-domain" / "src" / "generated_product_contracts.rs"
 DOC_OUTPUT = ROOT / "docs" / "contracts" / "generated_product_compatibility.md"
@@ -164,6 +165,19 @@ def load_and_validate() -> tuple[dict[str, Any], dict[str, Any], str, str]:
     workload_ids = [str(item.get("id", "")) for item in product["workloads"]]
     if not workload_ids or "" in workload_ids or len(set(workload_ids)) != len(workload_ids):
         raise ValueError("workload descriptors require unique non-empty ids")
+    chronology = _read_json(CHRONOLOGY_REGISTRY)
+    _require_keys(chronology, ("contract_id", "contract_code", "contract_version"), label="chronology sidecar")
+    chronology_id = chronology["contract_id"]
+    if (
+        chronology_id != "event_lifecycle_v4_chronological"
+        or type(chronology["contract_code"]) is not int
+        or chronology["contract_code"] != 4
+        or type(chronology["contract_version"]) is not int
+        or chronology["contract_version"] != 4
+    ):
+        raise ValueError("chronology sidecar must declare its exact V4 contract identity")
+    # The sidecar expands workload validation only, never the legacy descriptor.
+    workload_contract_ids = contract_ids | {chronology_id}
     for workload in product["workloads"]:
         _require_keys(
             workload,
@@ -174,8 +188,15 @@ def load_and_validate() -> tuple[dict[str, Any], dict[str, Any], str, str]:
             ),
             label=f"workload {workload.get('id', '<missing>')}",
         )
-        if sorted(set(workload["contracts"]) - contract_ids):
+        if sorted(set(workload["contracts"]) - workload_contract_ids):
             raise ValueError(f"workload {workload['id']} references an unknown lifecycle contract")
+        if chronology_id in workload["contracts"] and (
+            workload["id"] != "event_chronological_v4"
+            or workload["contracts"] != [chronology_id]
+            or workload["maturity"] != "experimental"
+            or workload["auto_promotion"] is not False
+        ):
+            raise ValueError("chronology V4 is an explicit-only experimental workload")
         if workload["maturity"] not in {"experimental", "certified", "promoted"}:
             raise ValueError(f"workload {workload['id']} has invalid maturity")
     reliability = product["reliability_contract"]
@@ -573,6 +594,11 @@ def render_docs(product: dict[str, Any], product_fingerprint: str, lifecycle_fin
         "This table is the release-facing contract for the optional Rust companion. "
         "Automatic routing is controlled by the versioned promotion policy below, not merely by extension import success.",
         "",
+        "The core SDK retires V3 for new execution with `EVENT_V3_RETIRED`. "
+        "V3 entries below describe the retained native protocol and historical evidence. "
+        "Use [V4 with explicit opening clocks and a modeled path](../ohlcv_execution.md) "
+        "for supported next-open event runs.",
+        "",
         "## Registry",
         "",
         f"- Product registry: `{product['registry_id']}` schema `{product['schema_version']}`",
@@ -690,8 +716,11 @@ def render_docs(product: dict[str, Any], product_fingerprint: str, lifecycle_fin
         )
     lines.extend(("", "## Deprecations", "", "| Feature | Replacement | Warning | Error | Target | Owner |", "|---|---|---|---|---|---|"))
     for item in product["deprecations"]:
+        replacement = item["replacement"]
+        if item["feature"] == "event_lifecycle aliases":
+            replacement = "explicit V2 next-close or V4 with verified opening clocks and path"
         lines.append(
-            f"| {item['feature']} | {item['replacement']} | {item['warning_from'] or '-'} | {item['error_from'] or '-'} | {item['removal_target'] or '-'} | {item['owner']} |"
+            f"| {item['feature']} | {replacement} | {item['warning_from'] or '-'} | {item['error_from'] or '-'} | {item['removal_target'] or '-'} | {item['owner']} |"
         )
     lines.append("")
     return "\n".join(lines)

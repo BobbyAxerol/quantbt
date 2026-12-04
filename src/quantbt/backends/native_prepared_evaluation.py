@@ -499,15 +499,15 @@ class NativePreparedEvaluationRuntimeV1:
             self._active_batches = 1
         started = perf_counter_ns()
         try:
-            matrix = self._native_runtime.execute_score([entry.native_binding for entry in entries])
-            payload = dict(matrix.as_dict())
-            return _adapt_native_matrix(
-                entries,
-                payload,
-                native_bytes=native_bytes,
-                execution_seconds=(perf_counter_ns() - started) / 1_000_000_000.0,
-                runtime=self,
-            )
+            from ..optimization.legacy_work_capture import prepared_score_invocation
+            with prepared_score_invocation(self._native_runtime, entries) as (_, payload):
+                return _adapt_native_matrix(
+                    entries,
+                    payload,
+                    native_bytes=native_bytes,
+                    execution_seconds=(perf_counter_ns() - started) / 1_000_000_000.0,
+                    runtime=self,
+                )
         finally:
             with self._lock:
                 self._active_batches = 0
@@ -549,28 +549,22 @@ class NativePreparedEvaluationRuntimeV1:
             self._active_batches = 1
         started = perf_counter_ns()
         try:
-            matrix = self._native_runtime.execute_score([entry.native_binding for entry in entries])
-            score_columns = getattr(matrix, "score_columns", None)
-            if score_columns is None:
-                raise RuntimeError(
-                    "installed quantbt-native extension lacks the scalar-columns prepared-score API; "
-                    "install a matching native wheel or use the explicit compatibility scorer"
+            from ..optimization.legacy_work_capture import prepared_score_invocation
+            with prepared_score_invocation(self._native_runtime, entries, columns=True) as (matrix, raw_columns):
+                support = None
+                if metric_support:
+                    from .native_metric_support import extract_prepared_metric_support_v1
+                    support = extract_prepared_metric_support_v1(matrix, len(entries))
+                errors = tuple(str(value) for value in matrix.errors())
+                return _adapt_native_score_columns(
+                    entries,
+                    raw_columns,
+                    errors=errors,
+                    native_bytes=native_bytes,
+                    execution_seconds=(perf_counter_ns() - started) / 1_000_000_000.0,
+                    runtime=self,
+                    metric_support=support,
                 )
-            raw_columns = score_columns()
-            support = None
-            if metric_support:
-                from .native_metric_support import extract_prepared_metric_support_v1
-                support = extract_prepared_metric_support_v1(matrix, len(entries))
-            errors = tuple(str(value) for value in matrix.errors())
-            return _adapt_native_score_columns(
-                entries,
-                raw_columns,
-                errors=errors,
-                native_bytes=native_bytes,
-                execution_seconds=(perf_counter_ns() - started) / 1_000_000_000.0,
-                runtime=self,
-                metric_support=support,
-            )
         finally:
             with self._lock:
                 self._active_batches = 0

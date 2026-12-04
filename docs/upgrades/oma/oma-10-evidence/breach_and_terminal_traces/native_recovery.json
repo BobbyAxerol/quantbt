@@ -1,0 +1,596 @@
+{
+  "fixed_valuation": {
+    "atomic_spot_observed_nav": [
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "atomic_spot_terminal_balances": [
+      {
+        "account": 0,
+        "available": 100,
+        "currency": 0,
+        "interest": 0,
+        "locked": 0,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0,
+        "row": 0
+      },
+      {
+        "account": 0,
+        "available": 100,
+        "currency": 1,
+        "interest": 0,
+        "locked": 0,
+        "payable": 0,
+        "principal": 0,
+        "receivable": 0,
+        "reserved": 0,
+        "row": 1
+      }
+    ],
+    "coarse_drawdown": 0.020000000000000018,
+    "coarse_nav": [
+      100.0,
+      98.0
+    ],
+    "fine_nav": [
+      100.0,
+      110.0,
+      80.0,
+      95.0,
+      98.0
+    ],
+    "full_drawdown": 0.2727272727272727,
+    "same_execution_identity": true
+  },
+  "haircut_debt": {
+    "actual_fills": [
+      [
+        300,
+        0,
+        7,
+        -4,
+        "76"
+      ]
+    ],
+    "carry_trace": [
+      [
+        120,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        100,
+        3,
+        3,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        121,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        600,
+        2
+      ],
+      [
+        122,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0,
+        600,
+        2
+      ]
+    ],
+    "reference_account": {
+      "fees": [],
+      "terminal_balances": [
+        {
+          "account": 0,
+          "available": 0,
+          "currency": 0,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 600,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 0
+        },
+        {
+          "account": 0,
+          "available": 200,
+          "currency": 1,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 0,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 1
+        },
+        {
+          "account": 0,
+          "available": 100,
+          "currency": 2,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 0,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 2
+        }
+      ],
+      "terminal_positions": [
+        {
+          "account": 0,
+          "average_entry": 100.0,
+          "instrument": 0,
+          "lots": 10,
+          "realized_native_count": 0,
+          "row": 0
+        }
+      ]
+    },
+    "reference_risk": [
+      350.0,
+      150.0,
+      7.5,
+      0.0
+    ],
+    "stressed_account": {
+      "fees": [
+        {
+          "count": 2,
+          "currency": 1,
+          "operation_row": 0,
+          "ordinal": 0,
+          "source_id": 0
+        }
+      ],
+      "terminal_balances": [
+        {
+          "account": 0,
+          "available": 0,
+          "currency": 0,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 600,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 0
+        },
+        {
+          "account": 0,
+          "available": 102,
+          "currency": 1,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 0,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 1
+        },
+        {
+          "account": 0,
+          "available": 100,
+          "currency": 2,
+          "interest": 0,
+          "locked": 0,
+          "payable": 0,
+          "principal": 0,
+          "receivable": 0,
+          "reserved": 0,
+          "row": 2
+        }
+      ],
+      "terminal_positions": [
+        {
+          "account": 0,
+          "average_entry": 100.0,
+          "instrument": 0,
+          "lots": 6,
+          "realized_native_count": -96,
+          "row": 0
+        }
+      ]
+    },
+    "stressed_risk": [
+      352.0,
+      -148.0,
+      4.5,
+      152.5
+    ]
+  },
+  "maintenance": {
+    "no_depth": {
+      "account": {
+        "fees": [],
+        "terminal_balances": [
+          {
+            "account": 0,
+            "available": 200,
+            "currency": 1,
+            "interest": 0,
+            "locked": 0,
+            "payable": 0,
+            "principal": 0,
+            "receivable": 0,
+            "reserved": 0,
+            "row": 0
+          }
+        ],
+        "terminal_positions": [
+          {
+            "account": 0,
+            "average_entry": 100.0,
+            "instrument": 0,
+            "lots": 10,
+            "realized_native_count": 0,
+            "row": 0
+          }
+        ]
+      },
+      "fills": [],
+      "reports": [
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 0,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 300,
+          "reason": null,
+          "received_at": 10,
+          "report_id": 1,
+          "report_kind": 1,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 0,
+          "working_count": 10
+        },
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 0,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 300,
+          "reason": "NO_IMMEDIATE_LIQUIDITY",
+          "received_at": 10,
+          "report_id": 2,
+          "report_kind": 7,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 10,
+          "working_count": 0
+        }
+      ],
+      "risk": [
+        -50.0,
+        7.5,
+        57.5
+      ]
+    },
+    "partial": {
+      "account": {
+        "fees": [
+          {
+            "count": 2,
+            "currency": 1,
+            "operation_row": 0,
+            "ordinal": 0,
+            "source_id": 0
+          }
+        ],
+        "terminal_balances": [
+          {
+            "account": 0,
+            "available": 102,
+            "currency": 1,
+            "interest": 0,
+            "locked": 0,
+            "payable": 0,
+            "principal": 0,
+            "receivable": 0,
+            "reserved": 0,
+            "row": 0
+          }
+        ],
+        "terminal_positions": [
+          {
+            "account": 0,
+            "average_entry": 100.0,
+            "instrument": 0,
+            "lots": 6,
+            "realized_native_count": -96,
+            "row": 0
+          }
+        ]
+      },
+      "fills": [
+        [
+          300,
+          0,
+          7,
+          -4,
+          "76"
+        ]
+      ],
+      "reports": [
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 0,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 300,
+          "reason": null,
+          "received_at": 10,
+          "report_id": 1,
+          "report_kind": 1,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 0,
+          "working_count": 10
+        },
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 4,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": 2,
+          "fill_delta_lots": 4,
+          "fill_price_ticks": 76,
+          "filled_count": 4,
+          "liquidity_role": 1,
+          "order_id": 300,
+          "reason": "IMMEDIATE_REMAINDER_CANCELED",
+          "received_at": 10,
+          "report_id": 2,
+          "report_kind": 3,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 6,
+          "working_count": 0
+        }
+      ],
+      "risk": [
+        -48.0,
+        4.5,
+        52.5
+      ]
+    },
+    "unfunded_actual_slice": {
+      "account": {
+        "fees": [],
+        "terminal_balances": [
+          {
+            "account": 0,
+            "available": 200,
+            "currency": 1,
+            "interest": 0,
+            "locked": 0,
+            "payable": 0,
+            "principal": 0,
+            "receivable": 0,
+            "reserved": 0,
+            "row": 0
+          }
+        ],
+        "terminal_positions": [
+          {
+            "account": 0,
+            "average_entry": 100.0,
+            "instrument": 0,
+            "lots": 10,
+            "realized_native_count": 0,
+            "row": 0
+          }
+        ]
+      },
+      "fills": [],
+      "reports": [
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 0,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 300,
+          "reason": null,
+          "received_at": 10,
+          "report_id": 1,
+          "report_kind": 1,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 0,
+          "working_count": 10
+        },
+        {
+          "accepted_count": 10,
+          "actual_fill_lots": 0,
+          "available_at": 7,
+          "command_id": 300,
+          "economic_at": 7,
+          "execution_detail_watermark": null,
+          "fill_delta_lots": 0,
+          "fill_price_ticks": null,
+          "filled_count": 0,
+          "liquidity_role": null,
+          "order_id": 300,
+          "reason": "INSUFFICIENT_NATIVE_CURRENCY",
+          "received_at": 10,
+          "report_id": 2,
+          "report_kind": 7,
+          "revision_id": 0,
+          "side": -1,
+          "task_id": 300,
+          "terminal_unfilled_count": 10,
+          "working_count": 0
+        }
+      ],
+      "risk": [
+        -50.0,
+        7.5,
+        57.5
+      ]
+    }
+  },
+  "recovery": {
+    "cancel_reports": [
+      {
+        "accepted_count": 8,
+        "actual_fill_lots": 0,
+        "available_at": 9,
+        "command_id": 30,
+        "economic_at": 9,
+        "execution_detail_watermark": null,
+        "fill_delta_lots": 0,
+        "fill_price_ticks": null,
+        "filled_count": 0,
+        "liquidity_role": null,
+        "order_id": 10,
+        "reason": null,
+        "received_at": 12,
+        "report_id": 3,
+        "report_kind": 7,
+        "revision_id": 1,
+        "side": 1,
+        "task_id": 10,
+        "terminal_unfilled_count": 8,
+        "working_count": 0
+      },
+      {
+        "accepted_count": 3,
+        "actual_fill_lots": 0,
+        "available_at": 14,
+        "command_id": 40,
+        "economic_at": 14,
+        "execution_detail_watermark": null,
+        "fill_delta_lots": 0,
+        "fill_price_ticks": null,
+        "filled_count": 0,
+        "liquidity_role": null,
+        "order_id": 20,
+        "reason": null,
+        "received_at": 17,
+        "report_id": 4,
+        "report_kind": 7,
+        "revision_id": 1,
+        "side": 1,
+        "task_id": 20,
+        "terminal_unfilled_count": 3,
+        "working_count": 0
+      }
+    ],
+    "timeline": [
+      {
+        "as_of": 5,
+        "snapshot": [
+          220.0,
+          [
+            8,
+            3
+          ],
+          10.0
+        ]
+      },
+      {
+        "as_of": 8,
+        "snapshot": [
+          110.0,
+          [
+            8,
+            3
+          ],
+          -100.0
+        ]
+      },
+      {
+        "as_of": 9,
+        "snapshot": [
+          110.0,
+          [
+            0,
+            3
+          ],
+          -20.0
+        ]
+      },
+      {
+        "as_of": 13,
+        "snapshot": [
+          110.0,
+          [
+            0,
+            3
+          ],
+          -20.0
+        ]
+      },
+      {
+        "as_of": 14,
+        "snapshot": [
+          110.0,
+          [
+            0,
+            0
+          ],
+          10.0
+        ]
+      }
+    ]
+  },
+  "schema": "quantbt.oma.phase10.native_recovery_traces.v1"
+}

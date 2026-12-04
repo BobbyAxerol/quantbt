@@ -1,0 +1,137 @@
+{
+  "adapter_prerequisites": [
+    "MODEL_LOCAL_NOT_EXCHANGE_CURSORS",
+    "EXPLICIT_MODELED_RECEIPT_SIDECAR",
+    "WHOLE_TIMESTAMP_GROUP_NO_COLLAPSE",
+    "NO_FRESHENING_UNKNOWN_BOOTSTRAP_LEVELS",
+    "PER_PRICE_AND_GLOBAL_FRESHNESS_INTERSECTION",
+    "NO_RESET_AFTER_GAP",
+    "LOSSLESS_OUTPUT_BEFORE_ASSERTIONS"
+  ],
+  "base_commit": "159bf25264da2335676e5117a99b5a39a21fc637",
+  "build_completed_output_seal_in_existing_receipt": {
+    ".maturin/q121-16-4/attempt-001/native-wheel-carry-price-fee/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+  },
+  "build_receipt": {
+    "bytes": 1311,
+    "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-build-01/receipt.json",
+    "sha256": "5fa16fe36071b49dcabd714aa3275ba361433d8dcfc93849421fb77239fa85b4"
+  },
+  "build_rust_pins": {
+    "bytes": 38359,
+    "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-build-01/rust-pins.json",
+    "sha256": "0491f258e38afee2647ee4d7ddb20ba37547f9edc2e712fc4d6ec711847cfd9b"
+  },
+  "core_abi": "0.5",
+  "core_version_proposed": "1.2.1",
+  "current_rust_members_match": 303,
+  "fresh_staging_and_zero_account_handshake": "REQUIRED_SEPARATE_APPROVAL",
+  "loaded_now": false,
+  "native_api": "0.4",
+  "native_extension_sha256_from_historical_receipt": "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626",
+  "native_qualification": {
+    "bytes": 8449,
+    "path": "docs/upgrades/q121-16-4/u04_carry_price_fee_native_result.json",
+    "sha256": "807b34a1699684e7db9a3a13f497a4a593c4902ec7033cd879ff95e353cb11f3"
+  },
+  "native_version": "0.4.4",
+  "observed_or_calibrated_profile_qualified": false,
+  "read_only_reviewer_closed": "01a1cbeb-3306-7332-8460-9ba7f2987bc9",
+  "schema": "quantbt.q121165.limited_pilot_bindings.v1",
+  "source_references": [
+    {
+      "bytes": 7795,
+      "end_line": 179,
+      "path": "src/quantbt/core/liquidity_execution.py",
+      "scope": "typed liquidity clocks, levels, native fidelity and bundle bounds",
+      "sha256": "397802b6f40335cab6880f14224542a8e2e134a3e39dec9f1fd72741b494ee6e",
+      "start_line": 49
+    },
+    {
+      "bytes": 22780,
+      "end_line": 181,
+      "path": "src/quantbt/core/order_execution.py",
+      "scope": "explicit clock ordering and native grids/fee fields",
+      "sha256": "f14127c871b3e971ed7a3c790b3740c052d7173ce9e6e7cec684ed3f68968ce2",
+      "start_line": 73
+    },
+    {
+      "bytes": 22780,
+      "end_line": 425,
+      "path": "src/quantbt/core/order_execution.py",
+      "scope": "source/order capacities and incompatible bundle guards",
+      "sha256": "f14127c871b3e971ed7a3c790b3740c052d7173ce9e6e7cec684ed3f68968ce2",
+      "start_line": 330
+    },
+    {
+      "bytes": 9520,
+      "end_line": 105,
+      "path": "src/quantbt/core/financial_replay.py",
+      "scope": "currency counts, valuation inputs and replay request",
+      "sha256": "ff9ae44776c9dec4728e4b4341207d99771a01ec3d13a52b317162be16a378d4",
+      "start_line": 20
+    },
+    {
+      "bytes": 1334,
+      "end_line": 41,
+      "path": "src/quantbt/core/carry.py",
+      "scope": "versioned carry/FX observation transport",
+      "sha256": "df21aa214d875675cd51b79df857894f7f8a3532cc68175e87ae2f4d498c556c",
+      "start_line": 1
+    },
+    {
+      "bytes": 15886,
+      "end_line": 380,
+      "path": "rust/crates/quantbt-engine/src/orders/liquidity_v1/events.rs",
+      "scope": "retry/sequence, snapshot and absolute consumption semantics",
+      "sha256": "3ced731bc4a2753f63bd9feef097b7bf41d557fa23e67fb3a0ff8bd8e8c001a0",
+      "start_line": 1
+    },
+    {
+      "bytes": 13587,
+      "end_line": 395,
+      "path": "rust/crates/quantbt-engine/src/orders/liquidity_v1/book.rs",
+      "scope": "per-price freshness and retained depth bounds",
+      "sha256": "fa67050967c010973b4eaacde9f765190afe394ac827e945ed49751ebe322e53",
+      "start_line": 244
+    },
+    {
+      "bytes": 9659,
+      "end_line": 140,
+      "path": "rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs",
+      "scope": "availability-driven book and received projection",
+      "sha256": "44821e8d547dfaec658644acb6b80025ea3a5b1b6898a56598f613fa9b337991",
+      "start_line": 28
+    },
+    {
+      "bytes": 14161,
+      "end_line": 115,
+      "path": "rust/native_event/src/order_request/mod.rs",
+      "scope": "setup and external clock guards",
+      "sha256": "1ac6d19fdfbf4b42a6d709008a7c46cfb0e3ac99e95adc8afb4e2a5cf634fa4c",
+      "start_line": 1
+    },
+    {
+      "bytes": 20413,
+      "end_line": 128,
+      "path": "tests/liquidity_q12109/test_public_depth.py",
+      "scope": "existing route and exact overlay examples, read not rerun",
+      "sha256": "47ad9dce1958d35fee62543cad1c43bc3632c80139e8a15bcfdca18e5d578350",
+      "start_line": 16
+    },
+    {
+      "bytes": 8308,
+      "end_line": 166,
+      "path": "tools/q121_runtime/rowprofile165/gate.py",
+      "scope": "source-only gate distinct from native admission",
+      "sha256": "7dc8e9dc6208c99f3491fa85db3c41a2de69391e7bb3a3cfb2d1eb471ee20630",
+      "start_line": 29
+    }
+  ],
+  "status": "STATIC_SOURCE_AND_ARTIFACT_RECONCILED_NOT_LOADED",
+  "wheel": {
+    "bytes": 2400429,
+    "path": ".maturin/q121-16-4/attempt-001/native-wheel-carry-price-fee/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+  }
+}

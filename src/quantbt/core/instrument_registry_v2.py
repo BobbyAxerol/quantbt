@@ -197,13 +197,50 @@ class InstrumentRegistryV2:
     rules: tuple[InstrumentRuleV2, ...]
     fingerprint: str
     schema: str = INSTRUMENT_REGISTRY_V2_SCHEMA
+    canonical_binding: object = None
+    canonical_catalog: object = None
 
     def __post_init__(self) -> None:
+        if self.schema != INSTRUMENT_REGISTRY_V2_SCHEMA:
+            from ..contracts._shared import ContractError
+
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "instrument_registry.schema", "unknown registry reader version")
         symbols = tuple(rule.symbol for rule in self.rules)
         if not symbols or symbols != tuple(sorted(symbols)):
             raise ValueError("InstrumentRegistryV2 rules must use nonempty lexicographic symbol order")
         if tuple(rule.symbol_id for rule in self.rules) != tuple(range(len(self.rules))):
             raise ValueError("InstrumentRegistryV2 symbol IDs must match normalized market columns")
+        if self.canonical_binding is not None:
+            from ..contracts.preparation import bind_legacy_rules
+            from ..contracts._shared import ContractError, content_digest
+
+            binding = self.canonical_binding
+            verified = bind_legacy_rules(self.rules, self.canonical_catalog,
+                effective_at=binding.effective_at_ns, known_at=binding.known_at_ns,
+                allow_counterfactual=binding.allow_counterfactual)
+            expected = content_digest({"legacy": _registry_fingerprint(self.rules), "binding": binding.fingerprint})
+            if binding != verified or self.fingerprint != expected:
+                raise ContractError("BINDING_MISMATCH", "canonical_binding", "rules, binding and fingerprint must be prepared together")
+        elif self.canonical_catalog is not None:
+            raise ValueError("canonical_catalog requires canonical_binding")
+
+    def __setstate__(self, state):
+        from ..contracts._shared import ContractError
+
+        if not isinstance(state, (list, tuple)) or len(state) not in (3, 5):
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "instrument_registry_pickle", "expected trusted legacy3 or current5 field state")
+        names = ("rules", "fingerprint", "schema", "canonical_binding", "canonical_catalog")
+        for name, value in zip(names, state):
+            object.__setattr__(self, name, value)
+        if len(state) == 3:
+            object.__setattr__(self, "canonical_binding", None)
+            object.__setattr__(self, "canonical_catalog", None)
+        self.__post_init__()
+
+    def __reduce_ex__(self, protocol):
+        if self.canonical_binding is not None:
+            return (_restore_canonical_registry_v1, (self.__getstate__(),))
+        return object.__reduce_ex__(self, protocol)
 
     @property
     def symbols(self) -> tuple[str, ...]:
@@ -230,10 +267,24 @@ class InstrumentRegistryV2:
     def prepared_table(self) -> PreparedInstrumentTable:
         return compile_instrument_table(self.symbols, _legacy_specs_from_rules(self.rules))
 
+    def validate_execution(self, market, *, use_funding: bool) -> None:
+        if self.canonical_binding is not None or market.capability_witness is not None:
+            from ..contracts.preparation import qualify_plan_boundary
+            from ..contracts._shared import ContractError
+
+            qualify_plan_boundary(market, self, account_contract="linear_gross_cross_v1", catalog=self.canonical_catalog)
+            if use_funding:
+                raise ContractError("UNSUPPORTED_PROFILE_LOWERING", "use_funding", "canonical legacy lowering currently requires disabled carry")
+            if market.capability_witness is not None and any(
+                    kind != "ohlcv" for _, kind, _ in market.capability_witness.matched_layers):
+                raise ContractError("DATA_RUNTIME_CAPABILITY_REQUIRED", "matched_layers",
+                                    "legacy projection cannot consume FX, debt, carry, fixings or book layers as financial events")
+
     def metadata(self) -> dict[str, object]:
         return {
             "schema": self.schema,
             "fingerprint": self.fingerprint,
+            **({"canonical_binding": self.canonical_binding.metadata()} if self.canonical_binding is not None else {}),
             "symbols": list(self.symbols),
             "constraints": {
                 rule.symbol: {
@@ -264,6 +315,10 @@ def prepare_instrument_registry_v2(
     qty_step: Optional[float | Mapping[str, float]] = None,
     min_qty: Optional[float | Mapping[str, float]] = None,
     min_notional: Optional[float | Mapping[str, float]] = None,
+    catalog=None,
+    effective_at=None,
+    known_at=None,
+    allow_counterfactual: bool = False,
 ) -> InstrumentRegistryV2:
     """Build V2 rules from existing public instrument fields without renaming them."""
     spec_map = _spec_map(specs)
@@ -276,6 +331,14 @@ def prepare_instrument_registry_v2(
     if not requested or len(set(requested)) != len(requested):
         raise ValueError("instrument symbols must be nonempty and unique")
     symbol_values = tuple(sorted(requested))
+    raw_binding = None
+    if catalog is not None:
+        from ..contracts.legacy_validation import validate_raw_catalog_inputs
+
+        raw_binding = validate_raw_catalog_inputs(spec_map, symbol_values, catalog,
+            effective_at=effective_at, known_at=known_at, allow_counterfactual=allow_counterfactual,
+            contract_size=contract_size, leverage=leverage, fee_rate=fee_rate,
+            qty_step=qty_step, min_qty=min_qty, min_notional=min_notional)
     rules = []
     for symbol_id, symbol in enumerate(symbol_values):
         legacy = spec_map.get(symbol)
@@ -309,7 +372,16 @@ def prepare_instrument_registry_v2(
         )
         rules.append(rule)
     fingerprint = _registry_fingerprint(tuple(rules))
-    return InstrumentRegistryV2(rules=tuple(rules), fingerprint=fingerprint)
+    binding = None
+    if catalog is not None:
+        from ..contracts._shared import content_digest
+
+        binding = raw_binding
+        fingerprint = content_digest({"legacy": fingerprint, "binding": binding.fingerprint})
+    elif effective_at is not None or known_at is not None or allow_counterfactual:
+        raise ValueError("profile cutoffs/counterfactual consent require an explicit catalog")
+    return InstrumentRegistryV2(rules=tuple(rules), fingerprint=fingerprint,
+                                canonical_binding=binding, canonical_catalog=catalog)
 
 
 def _price_purpose(value: PricePurposeV2 | str) -> PricePurposeV2:
@@ -347,9 +419,21 @@ def _quantity_purpose(value: QuantityPurposeV2 | str) -> QuantityPurposeV2:
 def _spec_map(specs) -> dict[str, InstrumentSpec]:
     if specs is None:
         return {}
-    if isinstance(specs, Mapping):
-        return {str(symbol): spec for symbol, spec in specs.items()}
-    return {str(spec.symbol): spec for spec in specs}
+    values = tuple(specs.items()) if isinstance(specs, Mapping) else tuple((spec.symbol, spec) for spec in specs)
+    result = {}
+    for symbol, spec in values:
+        if not isinstance(spec, InstrumentSpec) or str(symbol) != str(spec.symbol):
+            raise ValueError("instrument spec keys must match spec.symbol; aliases require explicit catalog binding")
+        if str(symbol) in result:
+            raise ValueError(f"duplicate instrument spec for {symbol!r}")
+        result[str(symbol)] = spec
+    return result
+
+
+def _restore_canonical_registry_v1(state):
+    registry = object.__new__(InstrumentRegistryV2)
+    registry.__setstate__(state)
+    return registry
 
 
 def _value_for(value, symbol: str, default: float) -> float:

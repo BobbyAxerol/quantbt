@@ -1,0 +1,96 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "b3e83da2508837f7114f2e0886913684b0e4e3dd",
+  "literal_oracles": {
+    "sequential": {
+      "client_fill_positions": [
+        [
+          10,
+          8,
+          10
+        ],
+        [
+          20,
+          13,
+          6
+        ],
+        [
+          30,
+          18,
+          0
+        ]
+      ],
+      "prefix_mutation_final_lots": 6
+    },
+    "trailing": {
+      "end_cash": 20020,
+      "exit": [
+        8,
+        104,
+        5
+      ],
+      "inherited": 1,
+      "suffix": 1
+    }
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-06",
+  "prior": {
+    "cleanup": {
+      "host_pids_checked": 175,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 42,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "failed": 1,
+    "passed": 274,
+    "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-3",
+    "peak_rss_bytes": 239960064,
+    "seals": {
+      "admission.json": "a4bf7efcb7b8fe9984227858fda3b532910cdd12760b9343d5b796df699df496",
+      "cleanup.json": "d58babeea46e27ab7ccb236be0ec09d9c495e95e74fc44325fc69caa75d9f733",
+      "journal.jsonl": "1160ccf5c95e0e3af39791421514aa007fa7dae2082e1550a36a9a50f46da7e9",
+      "nodes.json": "fd720158b892bb2612580db3a8d56032bb4452a82148964a94579e356abdd194",
+      "source.log": "99195c675403095bf25d43c5bc3653ce62bfc6b26bb4c152b6526f1587c39ee2",
+      "source.xml": "4008ed10cc526d191ce5260bee7ae6cbb1fef1b37778eab9561451fd5a272fe3"
+    },
+    "status": "FAIL_FIXTURE_AUDIT_INGRESS",
+    "wall_seconds": 38.62
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "RI": "68854bd22cd241eef0c85981ba42aee2f542a681"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 177,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 44,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "failed": 0,
+    "passed": 275,
+    "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-4",
+    "peak_rss_bytes": 236412928,
+    "seals": {
+      "admission.json": "52d6e970229dad7d710c0d1ec806e830b80d78dcb2bc1bd3353d1fec3afc2809",
+      "cleanup.json": "e74a9a5fa157cb32ce163ddbdb4338b5591d87b0914cfab0da894919281732e2",
+      "journal.jsonl": "0b6c8a6558109299a75c85fe3e44a9b3d051dc1d1f115c84677553bc92787ef0",
+      "nodes.json": "fd720158b892bb2612580db3a8d56032bb4452a82148964a94579e356abdd194",
+      "source.log": "67d356a8bbad6db0c09bed50581c9076c3a2210b2701e6c1160a8e3aacf18cb9",
+      "source.xml": "9a4051fe6fea1bdf78da91ba2403d240e175a2db9eb4dc2429c3b48a20c7c196"
+    },
+    "status": "PASS",
+    "wall_seconds": 38.19
+  },
+  "status": "SOURCE_PASS_TRAILING_RESUME_AND_SEQUENTIAL"
+}

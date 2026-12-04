@@ -209,3 +209,18 @@ and the sealed audit. Formal scoped economics follow the
 [approved finite-pilot findings](M5_11_ECONOMIC_REPORT.md) separately from
 independent validation. Remote
 matrix, final product qualification and any publication require later approval.
+
+## Optional RI Reset-Cohort Readback
+
+For a bounded reset-flat calibration, set
+`recipe["retention"]["ri_reset_clock"] = "observed_daily_utc_v1"`
+before sealing the existing plan. Mode 5 retains the observed UTC
+period endpoints, partial-period flags and terminal status alongside
+its original observations. The selected audit retains its own clock.
+The clock fields travel outside the inputs used by the selector.
+
+The RI readback uses the existing `AlphaDiagnostics.qualify_regime_panel`
+with a separately granted fixed-bank cohort. The qualified study uses
+`sequential_exact`, coordinate-only warm starts and full observed
+UTC day support. See the [RI reset readback contract](../diagnostics/SHARED_ALPHA_DIAGNOSTICS.md#mode-5-reset-calibration)
+and the [verified public study](../upgrades/ri/ri-mode5-reset-readback.md).

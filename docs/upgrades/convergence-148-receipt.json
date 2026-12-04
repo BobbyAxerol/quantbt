@@ -1,0 +1,383 @@
+{
+  "artifact_records": [
+    {
+      "path": ".maturin/convergence-148/attempt-001/core-artifacts.json",
+      "sha256": "5a4669f1ed17549c47bb47da08d57a2c5590b6161144ce1e0a3adf3fd60f1c78"
+    },
+    {
+      "path": ".maturin/convergence-148/attempt-001/native-artifact.json",
+      "sha256": "686c0e8b83fda800d1eb70c97ec8df33892f5ab9d5513e521bbf46fb20f90be3"
+    }
+  ],
+  "cleanup": {
+    "path": ".maturin/convergence-148/attempt-001/cleanup-receipt.json",
+    "sha256": "4cda01ebf18e7fecee4bb75f80a682a0fb8488090899eed64d6cd51c1800c836"
+  },
+  "core_and_sdist": {
+    "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "590baa7f76b5892416a5931f2c74607b627b51c853773c6fb75a73634fd4083e",
+    "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "a67f45c758ec36704b49d57c1e57f603ff3ee8a6e8354a1f69d8b2fe3c12b3d6",
+    "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "590baa7f76b5892416a5931f2c74607b627b51c853773c6fb75a73634fd4083e"
+  },
+  "full_certification": "OPEN",
+  "mandatory_owner_gates": {
+    "oma_requirements_awaiting_authority": 23,
+    "q121": [
+      "16.7",
+      "16.8"
+    ],
+    "ri_open_signoffs": 29
+  },
+  "native": {
+    "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "elf_sha256": "47ce72e792da6992cb20da5092cd1f75daae4c68292ac05ab998ea58149b48e0",
+    "sha256": "c5e4ba305b71e2db238a55bed1316ea203dec2fee7211a39d615e458da4ee54a",
+    "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+  },
+  "pre_ci_original": {
+    "benchmark-governance": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/benchmark-governance.log",
+        "sha256": "d95cde642ae11ceaa412885bc47ad2c105b3b25c05646082fe8434ed3d844b41"
+      }
+    },
+    "canonical-source": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/canonical-source.log",
+        "sha256": "d9675f24c5acface2b947c98853b2947675fa4b4c61b13e63a5990f968ede95c"
+      }
+    },
+    "ci-clippy": {
+      "exit": 101,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/ci-clippy.log",
+        "sha256": "2b2326b3567b7f6187dca73e45ce680a7ca8f8318ea270e990ea064417b9615b"
+      }
+    },
+    "ci-rustfmt": {
+      "exit": 1,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/ci-rustfmt.log",
+        "sha256": "49e670ff1b2a0da513352583f6dda3dd9ec92fec5919b778a3e606c809b44952"
+      }
+    },
+    "docs-links": {
+      "exit": 1,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/docs-links.log",
+        "sha256": "5f8576cc506317e42fb606ecb0cd2fcf07c727ea85f1cde981f11576cc5c507d"
+      }
+    },
+    "generated-native-contracts": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/generated-native-contracts.log",
+        "sha256": "19581d3600fefc9401aeb5a332371339e574c5b7e56d5952a9e9579fb765778f"
+      }
+    },
+    "generated-product-contracts": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/generated-product-contracts.log",
+        "sha256": "ea0a2af6b879b1d1bf049c9e54c526efae6f910def72c1bf181324a1a498af1a"
+      }
+    },
+    "generated-public-api": {
+      "exit": 1,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/generated-public-api.log",
+        "sha256": "343beed257a2e38634513bfbcec408a66dc36cc51fd40c4ece34529e218e490a"
+      }
+    },
+    "module-architecture": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/module-architecture.log",
+        "sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344"
+      }
+    },
+    "native-a5-review": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/native-a5-review.log",
+        "sha256": "1afc3da95f96b7db2425144c0b8c2dd34abaff8f08a011765191b6b3888e277b"
+      }
+    },
+    "phase78-promotion-inventory": {
+      "exit": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/phase78-promotion-inventory.log",
+        "sha256": "1f772b957404d4cc6dc73faf1d2ea6125100dbe69590ef274ea9e62624e2d892"
+      }
+    }
+  },
+  "remote_ci_runs": 0,
+  "retained_initial_nonpasses": [
+    {
+      "path": ".maturin/convergence-148/attempt-001/suite-direct-ri.xml",
+      "sha256": "54edae2ee777bb6f31a8142d7a23b648a0258e4d1a0505fd83cf0241c7fe4023"
+    },
+    {
+      "path": ".maturin/convergence-148/attempt-001/native-retention-recovery.json",
+      "sha256": "34a4961c0284919acfac916a0f8391d0341ac876bc851335e01e94c719263dc1"
+    }
+  ],
+  "ri_recovery": {
+    "installed_each": 501,
+    "roster_preserved": true,
+    "source_only": 130
+  },
+  "roles": {
+    "direct": {
+      "groups": {
+        "direct-oma-market": {
+          "counts": {
+            "pass": 9
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-oma-market.xml",
+            "sha256": "ed210fee8e025aff1a8806da7ece7c38942b248d1307953b68eebfde098b7006"
+          }
+        },
+        "direct-oma-public": {
+          "counts": {
+            "pass": 116
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-oma-public.xml",
+            "sha256": "6eb3257f41bd241c011807c404bdd83480a6a53941ac017dcc01ba5391bc8b04"
+          }
+        },
+        "direct-oma-resource": {
+          "counts": {
+            "pass": 122
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-oma-resource.xml",
+            "sha256": "6b15470cb91a36f8a59ca140d7f3bd46509964c9a7da8ff6d5ab41b66841d677"
+          }
+        },
+        "direct-producer": {
+          "counts": {
+            "pass": 179
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-producer.xml",
+            "sha256": "1518a1ea472a4cad211e146afb9fdb49dc3cae014d509f94b8acd779fc87732d"
+          }
+        },
+        "direct-response": {
+          "counts": {
+            "pass": 178
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-response.xml",
+            "sha256": "65de64a580be18a26bf18f3e7dec48ebb973300d7b5857220c7523516214733b"
+          }
+        },
+        "direct-ri-installed-retry": {
+          "counts": {
+            "pass": 501
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-direct-ri-installed-retry.xml",
+            "sha256": "8992904843ef94227c4e97ff1ffe62728f994a6bb577ebd7ba05a9a95cbfeb74"
+          }
+        }
+      },
+      "unique": {
+        "pass": 1105
+      }
+    },
+    "rebuilt": {
+      "groups": {
+        "rebuilt-ri-installed-retry": {
+          "counts": {
+            "pass": 501
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-rebuilt-ri-installed-retry.xml",
+            "sha256": "da715acdb46df1c07c3af597c7df8aaeca98ecd479c98009703d793125ece404"
+          }
+        },
+        "rebuilt-smoke": {
+          "counts": {
+            "pass": 44
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-rebuilt-smoke.xml",
+            "sha256": "a824ef25f482a673adc338a16ffaef92230d4e8f9763f6edd6891fcb96c7ec48"
+          }
+        }
+      },
+      "unique": {
+        "pass": 540
+      }
+    },
+    "source": {
+      "groups": {
+        "source": {
+          "counts": {
+            "pass": 49
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-source.xml",
+            "sha256": "2b1604753c37aa276bef35603a16d4d0a05717fa9ef7de3cc6db83797b2a996a"
+          }
+        },
+        "source-ri-archive-source": {
+          "counts": {
+            "pass": 130
+          },
+          "junit": {
+            "path": ".maturin/convergence-148/attempt-001/suite-source-ri-archive-source.xml",
+            "sha256": "7ddf3492913919506103f88d32407a9203dcd17d3dcc3e7592a49b2117380d8b"
+          }
+        }
+      },
+      "unique": {
+        "pass": 179
+      }
+    }
+  },
+  "runtime": {
+    "expiry-direct": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/expiry-direct.json",
+        "sha256": "64d91a3c94a98a5cdb0dd5e556cd0fb0ed8846dac2ba4a27f345dee63ff503d1"
+      }
+    },
+    "expiry-rebuilt": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/expiry-rebuilt.json",
+        "sha256": "b08064b7a185e1250d48cd55b2fcf421b7dbf7d3a118705696f63cb869f37c70"
+      }
+    },
+    "joint-direct": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/joint-direct.json",
+        "sha256": "469eac24a1aedfc8b7f4c385deff7c041ff5b224ff7f747aec344dc17aecb4ea"
+      }
+    },
+    "joint-rebuilt": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/joint-rebuilt.json",
+        "sha256": "7842192a9ec4743e0b98994754a2ff78ea6dc1200b21352df15403a471d24ea0"
+      }
+    },
+    "oma-cold-direct": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/oma-cold-direct.json",
+        "sha256": "e0c6a1913d984effce81129b7a7acff37ee903410de5b053ba7077d5fed0b75a"
+      }
+    },
+    "oma-cold-rebuilt": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/oma-cold-rebuilt.json",
+        "sha256": "8f270852a771a9ed8513db78ecce7ff3bc77b7afdc1417542fce25415a230988"
+      }
+    },
+    "oma-slot-checkpoint-boundary": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/oma-slot-checkpoint-boundary.json",
+        "sha256": "7219bf47a45fa9714946c2acfd0615ea7395a76baaf161d6dc76d9e50a92c54c"
+      }
+    },
+    "paid-cold-direct": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/paid-cold-direct.log",
+        "sha256": "1ad4ba4a8689b87c4596ecc97e2968157a2f9b8a968a38e7fcab3e5a627b1040"
+      }
+    },
+    "paid-cold-rebuilt": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/paid-cold-rebuilt.log",
+        "sha256": "d9e7fa83c671049166e4d3b96c4f8dbae8a327430d03ac33984d38ac5504362f"
+      }
+    },
+    "q121-147-rollback": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/q121-147-rollback.log",
+        "sha256": "55bfa9e23811dcfb4f55d1b0184495b3903c278322bfcf6e6aa359512968b60d"
+      }
+    },
+    "q121-cold-direct": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/q121-cold-direct.json",
+        "sha256": "e5fc712be9683befb36b74173660e738da22ea390c0dbb8ec3d02a6646ff0a9e"
+      }
+    },
+    "q121-cold-rebuilt": {
+      "exit": 0,
+      "output": {
+        "path": ".maturin/convergence-148/attempt-001/q121-cold-rebuilt.json",
+        "sha256": "57d4b454e5dc59846a7d25f742d7f34519924f2c89804e67f1cc9cf1ae2a9bec"
+      }
+    }
+  },
+  "rust": {
+    "engine": {
+      "failed": 0,
+      "ignored": 12,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/rust-engine.log",
+        "sha256": "73424122e948ec5ce290defcef37817b0216d63ef96180fc149df2f24a05556c"
+      },
+      "passed": 1041
+    },
+    "orders": {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/rust-orders.log",
+        "sha256": "3274eaef3cc1cdbbbd50bd867f05db61de951b50ff3179249dd0f15bffa7a87d"
+      },
+      "passed": 8
+    },
+    "product": {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "path": ".maturin/convergence-148/attempt-001/rust-product.log",
+        "sha256": "49b72299e27c6990db85755866f8f058977a21c52ce1145367915cf29a9c745b"
+      },
+      "passed": 47
+    }
+  },
+  "schema": "quantbt.three-track-convergence.local-acceptance.v1",
+  "source": {
+    "admission_archive_sources_scope": "Predecessor fixture and prior installed /147 controls.",
+    "admission_sha256": "58a1611481b2e2cb37868d67a814bcce95a180ea6dffc106e930e5e53b3eb106",
+    "candidate": "9550a02fc4fada6be89c16929c16e93c268072bd",
+    "inputs": {
+      "oma": {
+        "handoff": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+        "source": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "source_tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+      },
+      "q121": {
+        "handoff": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+        "source": "f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d",
+        "source_tree": "803ba268f1b45d382f57f86555cf51933b81e397"
+      },
+      "ri": {
+        "handoff": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+        "source": "a4d7722fd30a43cc68e7bd373487e5c7b3a36645",
+        "source_tree": "c4e7e11fe91fc0bb9601c465947f28b54bfebd24"
+      }
+    },
+    "tree": "133b0c0b8784c06c0651fc502168839dd338a02b"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "phase01_scope": "SOURCE_PROVENANCE_REPRODUCTION_AND_PLANNING_ONLY",
+  "rows": [
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "linear_targets",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "spot_debt_inverse",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "funding_basis_calendar",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "spot_perp_stat_arb_basket",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "nleg_triangle",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "prefunded_cross_venue",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "receipt_debt_hedge",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "orders_lifecycle",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "bbo_parent_algorithms",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "european_options_hedge",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "scenario_margin",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "historical_venue_pm_rfq",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "PROFILE_GATED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "american_physical_quanto",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "PROFILE_GATED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "amm_dex_chain",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "EXTENSION_GUARDED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "corporate_complex_deliverables",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "EXTENSION_GUARDED"
+    },
+    {
+      "baseline_evidence": "issue_repro_matrix.json",
+      "capability_id": "apf_contribution",
+      "contract_conformance": "NOT_RUN_FOR_Q121_TARGET",
+      "empirical_model_calibration": "NOT_RUN",
+      "observed_data_integration": "NOT_RUN",
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    }
+  ],
+  "schema": "quantbt.certification_scope_matrix.v1_4"
+}

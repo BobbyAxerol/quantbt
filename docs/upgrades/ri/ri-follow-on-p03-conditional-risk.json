@@ -1,0 +1,533 @@
+{
+  "schema": "quantbt.ri.follow_on_conditional_risk_report.v1",
+  "phase": 3,
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "phases": {
+    "53": {
+      "source": {
+        "ri": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+        "q121": "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+        "candidate_commit": "97076d64d92ac1740d921921d3829963fc1eedb9",
+        "candidate_tree": "0367e1db170204bb136c38a418b9a83c3889e0ea"
+      },
+      "source_pack": {
+        "sha256": "16b0a99d5854aa42ec2f29d96cf115ad4678cc207bcd5d072b52fd4bd9dae45e",
+        "bytes": 1431287,
+        "candidate_commit": "97076d64d92ac1740d921921d3829963fc1eedb9",
+        "candidate_tree": "0367e1db170204bb136c38a418b9a83c3889e0ea",
+        "exact_parents": [
+          "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+          "5c9612e0693767912e98fe54d29d9248ed3e45cc"
+        ]
+      },
+      "environments": {
+        "source": {
+          "tests": 195,
+          "test_log_sha256": "775f9a8fc149e71b863f467deafd62f1234eeea795cd3b9e440749417ceaee24",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "898dc39934db35ea12be2b37180c3e0621846bc2d68ae738e6c41d59d521ae78",
+          "campaign_log_sha256": "dad6aa104e06fc4c44d3e09b803f913e153290fcb306bacf9ef2bf1eafae61b7"
+        },
+        "wheel": {
+          "tests": 195,
+          "test_log_sha256": "429ad625d2d1aa49a2775d9b5272263952d8a925ac54352903369d662c404236",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "f3d723499b394e73b790456bc1f3c58cd23e6af792a5f845df06a27a835f778a",
+          "campaign_log_sha256": "d64d330be63fe56ca5a6afe7849fc0caf5b10a413ad7a48d8773da54626ff573"
+        },
+        "sdist-wheel": {
+          "tests": 195,
+          "test_log_sha256": "f12232fd5940927dcff8198d68d217629b7707e4027b064f95f710c69a548d41",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "bc0b812b32e98f212e2e5ca30b3b3ef0d516b13e24da52fa6e64f6a68b39ac00",
+          "campaign_log_sha256": "fb812f25f4bfb6049158de24a1e5d9661bcca87cfdaa4fe5f9e2ccc3981ee818"
+        }
+      },
+      "artifacts": {
+        "wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "5319c675a2b456fcedcaf5f57a085db11a451d4067e06e8899b4b59a0a8e6977",
+          "bytes": 2474097
+        },
+        "sdist": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "ca54f9d3789faf75ed23605bff4436b1ddedcc3d847fbfd518a58e04982a1254",
+          "bytes": 2084132
+        },
+        "sdist-wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "5319c675a2b456fcedcaf5f57a085db11a451d4067e06e8899b4b59a0a8e6977",
+          "bytes": 2474097
+        }
+      }
+    },
+    "54": {
+      "source": {
+        "ri": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+        "q121": "c8f46605213de56fb9f9853074d8ab7db3a9af0b",
+        "candidate_commit": "b186a418f1264e4d9a026df7e67609436b4b92bb",
+        "candidate_tree": "ec8167f0bd39fc2e988d5d019b83a2b568489ff8"
+      },
+      "source_pack": {
+        "sha256": "a00dc0457ebc2bd927de7eae36c84e4a63eba6624369836a653065c10ed6b4d3",
+        "bytes": 1431438,
+        "candidate_commit": "b186a418f1264e4d9a026df7e67609436b4b92bb",
+        "candidate_tree": "ec8167f0bd39fc2e988d5d019b83a2b568489ff8",
+        "exact_parents": [
+          "c8f46605213de56fb9f9853074d8ab7db3a9af0b",
+          "5c9612e0693767912e98fe54d29d9248ed3e45cc"
+        ]
+      },
+      "environments": {
+        "source": {
+          "tests": 195,
+          "test_log_sha256": "09f8088143242147495421f47ec65c242651af424faefc37ad95d77a38b60bac",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "d2d8607b8a86ddc61855f8e23d748512474f36ee2f0e5d66fc8b7b3a453ed7fb",
+          "campaign_log_sha256": "5ca547ba16dfbe292b03c58fb0fc9ae967a8b5abd88aa798a6ae8be96c0ff8de",
+          "supplementary_sha256": "b94e5d897096493e65ba6c1409cf64b76371099f7a3a753f6010d7665d7057c1"
+        },
+        "wheel": {
+          "tests": 195,
+          "test_log_sha256": "626bf45571963a7184386ddf8add48e7da29c602259a1d1b94aa69a1e495bcdb",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "56372f55e0873384a2a55dbadda27a59f7171d0df7f60d1012e65c2390ff0f51",
+          "campaign_log_sha256": "01c9fd5837017ba51c52d19bb5a16cdc1f7800e5bc8109e7875b3bb9a93c0f48",
+          "supplementary_sha256": "b94e5d897096493e65ba6c1409cf64b76371099f7a3a753f6010d7665d7057c1"
+        },
+        "sdist-wheel": {
+          "tests": 195,
+          "test_log_sha256": "fcd71fa42d03fa710c590b2ef713d665a8bcb8000684ca693d461668daebb148",
+          "c0_report_sha256": "3f5206d1db6373b025717cf1341bb8c99adc59a56fbbb7e4cb6bb8a7d53c963f",
+          "campaign_report_sha256": "1411f4f4f83b041faab95cd152d8b7cd167507e454f68458361e7c6fe49db248",
+          "c0_log_sha256": "7a05d6a44611210747593223bb4c84ca1532ca30ef3098cffd78141cc1cfaf33",
+          "campaign_log_sha256": "00e22c6f7ae866ac7fe2e81145ec8aec55d4193c389a9b3ee56449f23afa5a30",
+          "supplementary_sha256": "b94e5d897096493e65ba6c1409cf64b76371099f7a3a753f6010d7665d7057c1"
+        }
+      },
+      "artifacts": {
+        "wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "e982fc54950e39b33434a89f91511dadbb81630a473c578e18f04de6ae39f2fc",
+          "bytes": 2474105
+        },
+        "sdist": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "7be57eacd8193995b06f252948183e6ba9a9b08c0b2292ee95728b2ee015e083",
+          "bytes": 2084017
+        },
+        "sdist-wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-04/follow-on-conditional-risk-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "e982fc54950e39b33434a89f91511dadbb81630a473c578e18f04de6ae39f2fc",
+          "bytes": 2474105
+        }
+      }
+    }
+  },
+  "original_C0": {
+    "original": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C0/original-continuous-account.npz",
+    "original_sha256": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "owner_index": "docs/upgrades/ri/ri-mode4-native-integration.json",
+    "owner_index_sha256": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00",
+    "expected": {
+      "opening_capital": 20000.0,
+      "close_equity": 20001.99218640028,
+      "returns": 153,
+      "net_pnl": 1.9921864002790244,
+      "first_open_ns": 1651276800000000000,
+      "first_scored_close_ns": 1651363200000000000,
+      "last_scored_close_ns": 1664496000000000000
+    }
+  },
+  "state_support": {
+    "FIRST_WINDOW": 60,
+    "LATER_WINDOW": 88,
+    "UNKNOWN": 5
+  },
+  "cohort_id": "317af2131d69ce11683778f2c3f338c3270f2b48e2d0569565ead29c9491ea0d",
+  "full_period_ratio_parity": {
+    "omega": {
+      "contract_identity": "badcd5d9dddb57b23675678f1220f5eb0b544ab92951098185d7ef2fc09f675b",
+      "coverage": {
+        "dropped_rows": 0,
+        "ledger": "unsupported",
+        "producer": "APF canonical account panel",
+        "profile": "start_asof_conditional",
+        "reason": "canonical return periods and net PnL carry no campaign membership authority",
+        "result_identity": "05f6d2568146cc17b1b2746a7aaef6226dd4e07b8d443050ba6147bbfd7ba87a",
+        "retained_rows": 0
+      },
+      "metric_id": "reporting.period.omega",
+      "reason": null,
+      "sample_count": 153,
+      "status": "valid",
+      "unit": "ratio",
+      "value": 1.3024996418409216
+    },
+    "profit_factor": {
+      "contract_identity": "badcd5d9dddb57b23675678f1220f5eb0b544ab92951098185d7ef2fc09f675b",
+      "coverage": {
+        "dropped_rows": 0,
+        "ledger": "unsupported",
+        "producer": "APF canonical account panel",
+        "profile": "start_asof_conditional",
+        "reason": "canonical return periods and net PnL carry no campaign membership authority",
+        "result_identity": "05f6d2568146cc17b1b2746a7aaef6226dd4e07b8d443050ba6147bbfd7ba87a",
+        "retained_rows": 0
+      },
+      "metric_id": "reporting.period.profit_factor",
+      "reason": null,
+      "sample_count": 153,
+      "status": "valid",
+      "unit": "ratio",
+      "value": 1.3024996418409216
+    },
+    "sharpe": {
+      "contract_identity": "badcd5d9dddb57b23675678f1220f5eb0b544ab92951098185d7ef2fc09f675b",
+      "coverage": {
+        "dropped_rows": 0,
+        "ledger": "unsupported",
+        "producer": "APF canonical account panel",
+        "profile": "start_asof_conditional",
+        "reason": "canonical return periods and net PnL carry no campaign membership authority",
+        "result_identity": "05f6d2568146cc17b1b2746a7aaef6226dd4e07b8d443050ba6147bbfd7ba87a",
+        "retained_rows": 0
+      },
+      "metric_id": "reporting.period.sharpe",
+      "reason": null,
+      "sample_count": 153,
+      "status": "valid",
+      "unit": "ratio",
+      "value": 0.10117051442438464
+    },
+    "sortino": {
+      "contract_identity": "badcd5d9dddb57b23675678f1220f5eb0b544ab92951098185d7ef2fc09f675b",
+      "coverage": {
+        "dropped_rows": 0,
+        "ledger": "unsupported",
+        "producer": "APF canonical account panel",
+        "profile": "start_asof_conditional",
+        "reason": "canonical return periods and net PnL carry no campaign membership authority",
+        "result_identity": "05f6d2568146cc17b1b2746a7aaef6226dd4e07b8d443050ba6147bbfd7ba87a",
+        "retained_rows": 0
+      },
+      "metric_id": "reporting.period.sortino",
+      "reason": null,
+      "sample_count": 153,
+      "status": "valid",
+      "unit": "ratio",
+      "value": 0.174644712512435
+    }
+  },
+  "composition": {
+    "interpretation": "OCCUPANCY_REWEIGHT",
+    "observed": {
+      "between": 1.2956884183816183e-13,
+      "drawdown_reason": "ORDERED_PATH_REQUIRED",
+      "loss_es": {
+        "components": [
+          [
+            "alpha_mass",
+            0.050000000000000044
+          ],
+          [
+            "consumed_mass",
+            0.050000000000000044
+          ],
+          [
+            "positive_weight_observations",
+            153
+          ],
+          [
+            "tail_atoms",
+            8
+          ],
+          [
+            "largest_tail_mass_fraction",
+            0.1307189542483659
+          ],
+          [
+            "confidence",
+            0.95
+          ],
+          [
+            "definition",
+            "upper_daily_loss_probability_mass"
+          ]
+        ],
+        "metric_id": "mode5.upper_loss_mass_es_v1",
+        "reason": null,
+        "sample_count": 153,
+        "status": "VALID",
+        "unit": "decimal_return",
+        "value": 1.0546817249562671e-05
+      },
+      "max_drawdown": null,
+      "mean": 6.510298008386544e-07,
+      "population_variance": 4.140891212744929e-11,
+      "status": "VALID",
+      "weights": {
+        "FIRST_WINDOW": 0.39215686274509803,
+        "LATER_WINDOW": 0.5751633986928104,
+        "UNKNOWN": 0.032679738562091505
+      },
+      "within": 4.1279343285611126e-11
+    },
+    "occupancy": {
+      "FIRST_WINDOW": 0.39215686274509803,
+      "LATER_WINDOW": 0.5751633986928104,
+      "UNKNOWN": 0.032679738562091505
+    },
+    "scenario": {
+      "between": 1.5514317496213432e-13,
+      "delta_mean": -2.156996224903692e-08,
+      "drawdown_reason": "ORDERED_PATH_REQUIRED",
+      "loss_es": {
+        "components": [
+          [
+            "alpha_mass",
+            0.050000000000000044
+          ],
+          [
+            "consumed_mass",
+            0.05000000000000004
+          ],
+          [
+            "positive_weight_observations",
+            153
+          ],
+          [
+            "tail_atoms",
+            8
+          ],
+          [
+            "largest_tail_mass_fraction",
+            0.1333333333333332
+          ],
+          [
+            "confidence",
+            0.95
+          ],
+          [
+            "definition",
+            "upper_daily_loss_probability_mass"
+          ]
+        ],
+        "metric_id": "mode5.upper_loss_mass_es_v1",
+        "reason": null,
+        "sample_count": 153,
+        "status": "VALID",
+        "unit": "decimal_return",
+        "value": 1.0553656597635028e-05
+      },
+      "max_drawdown": null,
+      "mean": 6.294598385896175e-07,
+      "population_variance": 3.966597290902182e-11,
+      "status": "VALID",
+      "weights": {
+        "FIRST_WINDOW": 0.4,
+        "LATER_WINDOW": 0.5,
+        "UNKNOWN": 0.1
+      },
+      "within": 3.951082973405969e-11
+    },
+    "status": "DESCRIPTIVE_COMPOSITION"
+  },
+  "ordered_control": {
+    "counterfactual_order": {
+      "path_id": "7469802dcdd27589c7cd6ebddaadb84289e4b370205797fe90045555a45ee916",
+      "max_drawdown": 0.00032922843386518075
+    },
+    "observed_order": {
+      "path_id": "86ae1cd7244c7d71de842505eafb67162511fe85f2d6f6f462a8b7eff0b63567",
+      "max_drawdown": 0.00013374960727274843
+    }
+  },
+  "original_campaign": {
+    "financial_executions": 0,
+    "result": {
+      "contract_id": "fb01262d2b83e12068c4709df7c2fd85fda42d315cebcf8eaaefd9b8e3c4880c",
+      "currency": "USD",
+      "ledger_id": "24c27b6c3321ec24f2b7ef0b83f11839374599a3e10bcf411001c1e775d6229a",
+      "negative": {
+        "hhi": 1.0,
+        "mass": 60.776,
+        "peak_share": 1.0,
+        "reason": null,
+        "shares": {
+          "REVIEWED_ORIGINAL_ENTRY": 1.0
+        },
+        "status": "VALID"
+      },
+      "population": "COMPLETE_CLOSED_ACTIONS_BY_REVIEWED_ENTRY_STATE",
+      "positive": {
+        "hhi": null,
+        "mass": 0.0,
+        "reason": "NO_POSITIVE_CLOSED_CAMPAIGN_PNL",
+        "shares": null,
+        "status": "UNDEFINED"
+      },
+      "schema": "quantbt.ri.campaign_concentration.v1",
+      "states": [
+        {
+          "closed_count": 1,
+          "label": "REVIEWED_ORIGINAL_ENTRY",
+          "negative_campaign_mass": 60.776,
+          "positive_campaign_mass": 0.0,
+          "profit_factor": {
+            "count": 1,
+            "negative_mass": 60.776,
+            "positive_mass": 0.0,
+            "reason": null,
+            "status": "VALID",
+            "value": 0.0
+          },
+          "unfinished_count": 0
+        }
+      ],
+      "status": "AVAILABLE",
+      "unfinished_roster_available": true,
+      "usage_id": "c52b8f48835f50e6537415a11d9fc085ed45e4c93d3c259b8a26b9fd704b1bd6",
+      "witness_id": "7462215c3f83483ea99e4272f2456b65aec29e17f46868e3864f14bf0d9d03d9"
+    },
+    "source_sha256": "5dcccb405b810118a1ce7475ad918c0a903cfc018f586da336b7e45e1b8364bb"
+  },
+  "supplementary": {
+    "campaign_positive_b": 0.16666666666666666,
+    "fractional_zero_loss_weight": 0.05,
+    "net_positive_b": 0.6666666666666665,
+    "weighted_tail": {
+      "components": [
+        [
+          "alpha_mass",
+          0.30000000000000004
+        ],
+        [
+          "consumed_mass",
+          0.30000000000000004
+        ],
+        [
+          "positive_weight_observations",
+          10
+        ],
+        [
+          "tail_atoms",
+          3
+        ],
+        [
+          "largest_tail_mass_fraction",
+          0.41666666666666663
+        ],
+        [
+          "confidence",
+          0.7
+        ],
+        [
+          "definition",
+          "upper_daily_loss_probability_mass"
+        ]
+      ],
+      "metric_id": "mode5.upper_loss_mass_es_v1",
+      "reason": null,
+      "sample_count": 10,
+      "status": "VALID",
+      "unit": "decimal_return",
+      "value": 0.20833333333333331
+    }
+  },
+  "coverage": [
+    {
+      "id": "PERIOD_RATIOS",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "153 native canonical daily intervals",
+        "Reporting V1 four-ratio parity",
+        "short support",
+        "zero variance",
+        "zero downside denominator"
+      ]
+    },
+    {
+      "id": "TAIL_AND_POPULATIONS",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "weighted ES tied and partial atom",
+        "B net positive 2/3",
+        "B closed campaign positive 1/6",
+        "all-loss original and unfinished control"
+      ]
+    },
+    {
+      "id": "MIXTURE_AND_CHRONOLOGY",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "independent mixture moments",
+        "five UNKNOWN observations retained",
+        "same-values reordered path carries distinct drawdown and identity"
+      ]
+    }
+  ],
+  "cleanup": {
+    "53": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-28T18:53:58.723885+00:00",
+      "admitted_ri": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+      "workspace_head": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+      "before": {
+        "bytes": 5662814208,
+        "inodes": 5556728
+      },
+      "after": {
+        "bytes": 5765607424,
+        "inodes": 5563677
+      },
+      "observed_free_bytes": 102793216,
+      "allocated_scratch_bytes": 102789120,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 73,
+      "reviewed_process_entries": 173,
+      "retained_bytes": 9865676,
+      "sha256": "40d59c2c3266059fb0ac00c198aea636db19619469da5055a6a2e1f9ce7300e9"
+    },
+    "54": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-28T18:56:41.704845+00:00",
+      "admitted_ri": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+      "workspace_head": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+      "before": {
+        "bytes": 5650161664,
+        "inodes": 5556603
+      },
+      "after": {
+        "bytes": 5752950784,
+        "inodes": 5563551
+      },
+      "observed_free_bytes": 102789120,
+      "allocated_scratch_bytes": 102785024,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 96,
+      "reviewed_process_entries": 170,
+      "retained_bytes": 9866804,
+      "sha256": "f72ab72d70b5d3431e245bb9b883216e84b4924f1577fd39432499ffd3b2bc40"
+    }
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "failures": {
+    "ri-first-ratios": "7c719f8776f47642086d90f27d3e976aad3992d1077a62c54f5eb76e49604ba7",
+    "source-campaign": "bfdb88a43a921fc598ac8b6605dfe27967627f17eb4aadb2a03cf2c8dafc603e"
+  },
+  "gaps": [
+    "Additional actual continuous account/frequency profiles",
+    "Soft-membership returns and forecast inference",
+    "Native FX/history pending owner qualification for affected imported actions",
+    "Research/dossier presets with a different trial population"
+  ]
+}

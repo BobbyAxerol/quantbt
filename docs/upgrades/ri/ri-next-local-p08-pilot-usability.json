@@ -1,0 +1,572 @@
+{
+  "schema": "quantbt.ri.next_local_pilot_usability_receipt.v1",
+  "phase": "ri-next-local-p08-pilot-usability",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T23:08:21.668107+00:00",
+  "steps": [
+    {
+      "step": 36,
+      "status": "SCOPED_PASS",
+      "observed": "All six registered families bound or explicitly blocked."
+    },
+    {
+      "step": 37,
+      "status": "SCOPED_PASS",
+      "observed": "Two original P-TA slices pass Quick. Archive-native alternative or missing evidence per remaining family."
+    },
+    {
+      "step": 38,
+      "status": "SCOPED_PASS",
+      "observed": "Exact funding, debt and hedge controls with full joint context requirements open."
+    },
+    {
+      "step": 39,
+      "status": "SCOPED_PASS",
+      "observed": "Testable intervention or precise abstention per family."
+    },
+    {
+      "step": 40,
+      "status": "SCOPED_PASS",
+      "observed": "Publication includes applicability and unfilled original and independent reviewer gates."
+    }
+  ],
+  "approvals": {
+    "local": "APPROVED",
+    "new_local": false,
+    "phase_9": "ADVANCE_APPROVED",
+    "separate": [
+      "fresh finance replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "f6b4f6a937e58367653a95138b8ff8767d925072",
+    "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+    "source": "71752f9da68257f7d860fb50b73dce15f2cf6f39",
+    "tree": "0ca651dc752da79a3b9478bb3ca2e4adf380f242",
+    "source_pack": {
+      "sha256": "98a834aba18ae52792584c216d3629356ec2263a66c5473fc2a9ee6ea4d0079e",
+      "bytes": 1405754,
+      "candidate_commit": "71752f9da68257f7d860fb50b73dce15f2cf6f39",
+      "candidate_tree": "0ca651dc752da79a3b9478bb3ca2e4adf380f242",
+      "exact_parents": [
+        "04333d69a1866bab73e4eaa3765799fa541f2df6",
+        "f6b4f6a937e58367653a95138b8ff8767d925072"
+      ]
+    }
+  },
+  "parallel": {
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-fx-receipts-62/exit-custody.json",
+      "sha256": "5651012d418d6c0edb5097f9db5f46a5957f90d4b4442364bc582f421e30ee87"
+    },
+    "shared_path": "upgrade/implement.md",
+    "hunks": "DISJOINT",
+    "producer_owner": "Q121",
+    "diagnostic_owner": "RI",
+    "source_in_flight": "Risk/financial transport and native ownership contracts",
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/admission.json",
+    "sha256": "0986ce9eff07d54bce3aab4aa464b73ab10631aafc07a13d89c4e6b021c373a2"
+  },
+  "verification": {
+    "source_tests": 41,
+    "test_log": {
+      "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/logs/source-tests.log",
+      "sha256": "8d843335d44cab3817eb362faa30990e7cf7c5e46e6269e5e642bc0119b76be9"
+    },
+    "cold": {
+      "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/retained-control/source-pilot-usability.json",
+      "sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+    },
+    "initial_cold_failure": {
+      "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/logs/source-cold.log",
+      "sha256": "54ced611886f4bbb1a49685d20308e87a6e127cf48888e769f9a274b39f9a238"
+    },
+    "qualified_cold_log": {
+      "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/logs/source-cold-final.log",
+      "sha256": "8dcfb8ac5d53cce43072f30b4277b5a72a96f2bad809bcf4d9bc8de14270e647"
+    },
+    "tested_source_pins": 815,
+    "replay_calls": 0,
+    "optimizer_calls": 0,
+    "holdout_looks": 0
+  },
+  "pilot_rows": [
+    {
+      "disposition": "SCOPED_QUICK",
+      "family": "trend_following",
+      "id": "RI-PILOT-01",
+      "metric": {
+        "two_audit_slices": [
+          {
+            "archive_sha256": "67988809519b49f6c4a967937e2c4a843492be86df2284ed496a7fbebcd24852",
+            "arm": "applied:audit",
+            "closing": 19202.49612201657,
+            "end_ns": 1714521600000000000,
+            "net_pnl": -101.2677891097519,
+            "opening": 19303.763911126323,
+            "original_fills": 631,
+            "original_full_terminal": 19202.49612201657,
+            "report": "4e08ba7be09eaf7d37ea3483f2b2343952801c4794f283c1e7716fbea655f405",
+            "source_cutoff_ns": 1795907085479870000,
+            "start_ns": 1713916800000000000
+          },
+          {
+            "archive_sha256": "5f79c4d34722cc1c42ecf7ea12ce3d2c23ad51840ee77ebf57cae9fb56204bb7",
+            "arm": "same-pool-native:audit",
+            "closing": 18986.234578422354,
+            "end_ns": 1714521600000000000,
+            "net_pnl": -127.89403494642102,
+            "opening": 19114.128613368775,
+            "original_fills": 677,
+            "original_full_terminal": 18986.234578422354,
+            "report": "2e6f983d1ca28ea051a98a6b22d94d7c13281cc8f96555dec2e0aa32200e780b",
+            "source_cutoff_ns": 1795907085479870000,
+            "start_ns": 1713916800000000000
+          }
+        ]
+      },
+      "role": "HISTORICAL_DEVELOPMENT",
+      "route": "Rust intrabar, P-TA Mode 4",
+      "version": "q121-public-ta-lagged-channel-atr-v1",
+      "cohort": "Separate actual 168-hour accounts from the original public audit",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-3/attempt-001/public-study-ta-mode4-v2/archive.json",
+        "sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "Strategy and WFO archive owners",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "ABSTAIN",
+        "basis": "Exact opening exposure, matched cost-adjusted comparator and independently recorded context"
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    },
+    {
+      "disposition": "BLOCKED_DATA",
+      "family": "mean_reversion",
+      "id": "RI-PILOT-02",
+      "metric": {
+        "native_recovery_bound": [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        "treated_as": "TRANSITION_CONTROL_ONLY"
+      },
+      "role": "MODELED_CONTROL",
+      "route": "V5 modeled close ingress control",
+      "version": "event_lifecycle_v5_close_chronological",
+      "cohort": "One retained controlled account",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+        "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "Reversion strategy owner",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "ABSTAIN",
+        "basis": "Authorized original reversion family, campaign path and competing stop roster"
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    },
+    {
+      "disposition": "SCOPED_CONTROL_ONLY",
+      "family": "dynamic_grid_or_pyramiding",
+      "id": "RI-PILOT-03",
+      "metric": {
+        "ohlc": {
+          "assertions": 38,
+          "basis": {
+            "A": 0.0
+          },
+          "closed_episodes": 1,
+          "closed_groups": [
+            [
+              "A",
+              "DCA-GRID-001"
+            ]
+          ],
+          "fees": 0.0,
+          "fill_count": 2,
+          "final_equity": 10003.0,
+          "id": "dca-tp-long-OHLC-audit",
+          "marks": 4,
+          "realized_pnl": 3.0,
+          "retained_fills": 2,
+          "source_facts": 2,
+          "status": "PASS_LITERAL_FILLS_POSITIONS_CASH_AND_BASIS"
+        },
+        "olhc": {
+          "assertions": 47,
+          "basis": {
+            "A": 0.0
+          },
+          "closed_episodes": 1,
+          "closed_groups": [
+            [
+              "A",
+              "DCA-GRID-001"
+            ]
+          ],
+          "fees": 0.0,
+          "fill_count": 3,
+          "final_equity": 10007.0,
+          "id": "dca-tp-long-OLHC-audit",
+          "marks": 4,
+          "realized_pnl": 7.0,
+          "retained_fills": 3,
+          "source_facts": 3,
+          "status": "PASS_LITERAL_FILLS_POSITIONS_CASH_AND_BASIS"
+        }
+      },
+      "role": "MODELED_CONTROL",
+      "route": "Python chronological V4 DCA",
+      "version": "cancel_pending_on_exit_v1",
+      "cohort": "One registered synthetic OHLC/OLHC group",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/cold-source.json",
+        "sha256": "f8d8fccd7cf5c2b757852c3c3752708013006e87258b2a964b572a3c9e41fdbe"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "Q121 and dynamic grid strategy owner",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "HYPOTHESIS",
+        "basis": "Freeze safety-size and a fixed-size incumbent on both paths; a nonnegative paired change under both paths falsifies deterioration."
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    },
+    {
+      "disposition": "SCOPED_CONTROL_ONLY",
+      "family": "sparse_or_reactive",
+      "id": "RI-PILOT-04",
+      "metric": {
+        "committed_prefix_equity": 999.9,
+        "position": 1,
+        "terminal_report": false
+      },
+      "role": "MODELED_CONTROL",
+      "route": "Rust R1 reactive event callback",
+      "version": "reactive_actual_control_result.v1",
+      "cohort": "One negative callback prefix on the original 32-bar registration",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/reactive_actual_control_result.json",
+        "sha256": "8368ca0e9365dd4baae6e9577ec163133c131df56fb16200e5f76c45b5530652"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "Q121 and reactive strategy owner",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "ABSTAIN",
+        "basis": "Exact unique opportunities, no-order cases and terminal feedback for a registered sparse strategy"
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    },
+    {
+      "disposition": "SCOPED_NATIVE_ORACLE",
+      "family": "funding_or_basis_arb",
+      "id": "RI-PILOT-05",
+      "metric": {
+        "days": 851,
+        "fill_count": 8,
+        "funding_counts": 33332864063,
+        "nav": 20329.59911088,
+        "request": {
+          "carry_events": 29786,
+          "closing_at_ns": 1714521600000000000,
+          "daily_endpoints": 851,
+          "decision_times": 851,
+          "opening_at_ns": 1640995200000000000,
+          "opportunities": 3404,
+          "request_contract": "18a218ff494294516389b99ec29ab0822450412186bd9989f0619e629f7a33fb",
+          "retention": "audit"
+        }
+      },
+      "role": "HISTORICAL_DEVELOPMENT_WITH_MODELED_EXECUTION",
+      "route": "Native financial WFO carry",
+      "version": "public committed-risk-v3",
+      "cohort": "Continuous real-input historical account, 851 daily endpoints",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json",
+        "sha256": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "Public carry strategy and Q121 owners",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "HYPOTHESIS",
+        "basis": "Test financing-only attribution at fixed actual hedge/costs. Changed hedge exposure or unexplained residual falsifies the claim."
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    },
+    {
+      "disposition": "SCOPED_HISTORICAL_APF",
+      "family": "multi_alpha_portfolio",
+      "id": "RI-PILOT-06",
+      "metric": {
+        "contrasts": [
+          {
+            "deltas": {
+              "loss_es": 3.777499909615163e-05,
+              "max_drawdown": 0.00012734528847146986,
+              "mean_return": -9.167163348694423e-08
+            },
+            "intervals": {
+              "block_size": 8,
+              "drawdown_basis": "period_endpoints_v1",
+              "draws": 16384,
+              "expected_tail_draws": 45.51111111111115,
+              "family_confidence": 0.95,
+              "family_size": 9,
+              "independent_column_resampling": false,
+              "intervals": {
+                "loss_es": [
+                  1.2548247163222046e-05,
+                  6.84504219140566e-05
+                ],
+                "max_drawdown": [
+                  -3.75172857972968e-05,
+                  0.0004731161500449815
+                ],
+                "mean_return": [
+                  -6.9117339186602984e-06,
+                  7.4013254948068956e-06
+                ]
+              },
+              "method": "paired_nonwrapping_moving_blocks_bonferroni_linear_quantiles_v1",
+              "observations": 365,
+              "reason": null,
+              "scope": "FROZEN_OUTCOME_CONDITIONAL_ON_FIT_NOT_LEARNING_PROCEDURE_UNCERTAINTY",
+              "seed": 731,
+              "status": "VALID",
+              "temporal_blocks": 45
+            },
+            "verdict": {
+              "reason": "INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND",
+              "status": "NO_MATERIAL_GAIN_WITHIN_SCOPE"
+            }
+          },
+          {
+            "deltas": {
+              "loss_es": 0.00011461954766964245,
+              "max_drawdown": 0.00025643644561135215,
+              "mean_return": -2.1524349983343934e-07
+            },
+            "intervals": {
+              "block_size": 8,
+              "drawdown_basis": "period_endpoints_v1",
+              "draws": 16384,
+              "expected_tail_draws": 45.51111111111115,
+              "family_confidence": 0.95,
+              "family_size": 9,
+              "independent_column_resampling": false,
+              "intervals": {
+                "loss_es": [
+                  6.552308895443608e-05,
+                  0.00017760649607791626
+                ],
+                "max_drawdown": [
+                  -0.00010782804913344507,
+                  0.0014561300937129642
+                ],
+                "mean_return": [
+                  -1.3929027979993903e-05,
+                  1.484444626915502e-05
+                ]
+              },
+              "method": "paired_nonwrapping_moving_blocks_bonferroni_linear_quantiles_v1",
+              "observations": 365,
+              "reason": null,
+              "scope": "FROZEN_OUTCOME_CONDITIONAL_ON_FIT_NOT_LEARNING_PROCEDURE_UNCERTAINTY",
+              "seed": 731,
+              "status": "VALID",
+              "temporal_blocks": 45
+            },
+            "verdict": {
+              "reason": "INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND",
+              "status": "NO_MATERIAL_GAIN_WITHIN_SCOPE"
+            }
+          },
+          {
+            "deltas": {
+              "loss_es": 0.00014314258937372503,
+              "max_drawdown": 0.0007806126151401749,
+              "mean_return": -3.028511010130155e-06
+            },
+            "intervals": {
+              "block_size": 8,
+              "drawdown_basis": "period_endpoints_v1",
+              "draws": 16384,
+              "expected_tail_draws": 45.51111111111115,
+              "family_confidence": 0.95,
+              "family_size": 9,
+              "independent_column_resampling": false,
+              "intervals": {
+                "loss_es": [
+                  7.977526042433409e-05,
+                  0.00023181253467833424
+                ],
+                "max_drawdown": [
+                  0.0002813213225107793,
+                  0.0020458658375766604
+                ],
+                "mean_return": [
+                  -1.6678859006225457e-05,
+                  1.1939238626736549e-05
+                ]
+              },
+              "method": "paired_nonwrapping_moving_blocks_bonferroni_linear_quantiles_v1",
+              "observations": 365,
+              "reason": null,
+              "scope": "FROZEN_OUTCOME_CONDITIONAL_ON_FIT_NOT_LEARNING_PROCEDURE_UNCERTAINTY",
+              "seed": 731,
+              "status": "VALID",
+              "temporal_blocks": 45
+            },
+            "verdict": {
+              "reason": "INTERVAL_WITHIN_REGISTERED_EQUIVALENCE_BAND",
+              "status": "NO_MATERIAL_GAIN_WITHIN_SCOPE"
+            }
+          }
+        ],
+        "report": "e082af0470067b53d050089e65f720b6ae32e5fd439e8d0754f6c8f72cae641d"
+      },
+      "role": "HISTORICAL_MODELLED_SHARED_ACCOUNT",
+      "route": "QuantBTDiagnostics APF shared-account replay readback",
+      "version": "Q121-16.6 modeled shared P0/Pcash/Pnew",
+      "cohort": "365 matched retrospective 2023 intervals with the original risk and hurdle",
+      "source": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-6/attempt-001/joint-economics-02/public-summary.json",
+        "sha256": "ac1ecde0ae99da571c429e30b39d30554e33158b19d6d2ad78f500ae32a3be96"
+      },
+      "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+      "owner": "APF and portfolio owners",
+      "independent_reviewer": null,
+      "independent_review": "OPEN",
+      "decision": {
+        "status": "ABSTAIN",
+        "basis": "Registered common regime and same-account resource use before inferring displacement."
+      },
+      "budget": {
+        "new_accounts": 0,
+        "new_trials": 0,
+        "holdout_looks": 0
+      }
+    }
+  ],
+  "critical_interactions": {
+    "cancel_hedge_late_report": {
+      "late_regime_join": "UNAVAILABLE_NO_SHARED_REGISTERED_ACTOR_TIMELINE",
+      "native_fills": 3,
+      "order_reports": 6,
+      "position_lots": [
+        -25000
+      ],
+      "scope": "CANCEL_EFFECTIVE_HEDGE_CONTROL"
+    },
+    "funding_partial_transition": {
+      "fees": 4.3,
+      "funding_cost": 1.1,
+      "gross": 50,
+      "native_fills": 3,
+      "original": "Q121 /32 funded-partial",
+      "regime_transition": "UNAVAILABLE_NO_REGISTERED_CONTEXT_ON_EXACT_OWNER",
+      "terminal": 1044.6
+    },
+    "receipt_debt_margin": {
+      "carry_shortfalls": 1,
+      "nav": 1045.846,
+      "original": "47972e7c8a6ad6e9c4524991f6bac278237e263682421050240b06b7bfa4d9e6",
+      "regime_scope": "NO_SAME_ACCOUNT_PEG_OR_LIQUIDITY_TAPE",
+      "scope": "ORIGINAL_RECEIPT_DEBT_RISK_CONTROL"
+    }
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-11/next-local-pilot-usability-01/attempt-001/custody.json",
+      "sha256": "dce006168aeab92dd11d340cd405327495440503f4179a0f391393f3f683315d"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5420380160,
+      "inodes": 5558429
+    },
+    "observed_free_bytes": 38281216,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 75,
+    "retained_bytes": 1657979
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-05",
+        "RI-11"
+      ],
+      "status": "OPEN",
+      "item": "Exact same-account critical interaction and regime outcome binding."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "strategy producers",
+        "Q121",
+        "portfolio owner"
+      ],
+      "status": "OPEN",
+      "item": "Original family and common actor/context evidence per pilot."
+    },
+    {
+      "owner": [
+        "independent reviewer"
+      ],
+      "status": "OPEN",
+      "item": "Signed independent scientific usability admission and assessment."
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p09-crossfit-and-confirmation"
+}

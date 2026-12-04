@@ -25,7 +25,7 @@ def _request(**updates):
         "endpoint_mode": "orders",
         "input_mode": "orders",
         "requested_backend": "auto",
-        "execution_contract_id": "event_lifecycle_v3_next_open",
+        "execution_contract_id": "event_lifecycle_v2_next_bar_close",
         "strategy_mode": StrategyMode.STATIC_COMMANDS,
         "workload": WorkloadClass.STATIC_COMMAND_TAPE,
         "profile": RunProfile.AUDIT,
@@ -111,7 +111,7 @@ def test_output_projection_compiles_once_for_score_and_audit():
 def test_plan_fingerprint_changes_with_contract_backend_or_projection():
     base = resolve_execution_plan(_request())
     contract = resolve_execution_plan(
-        _request(execution_contract_id="event_lifecycle_v2_next_bar_close")
+        _request(execution_contract_id="event_lifecycle_v4_chronological")
     )
     score = resolve_execution_plan(
         _request(profile=RunProfile.SCORE, report_level="score", trace_requested=False)

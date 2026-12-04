@@ -1,0 +1,148 @@
+{
+  "cleanup": {
+    "collective_allocated_after_join_observed": 535638016,
+    "collective_retained_cap": 536870912,
+    "free_bytes_delta": 6582272,
+    "free_inodes_delta": 859,
+    "protected_files": 560,
+    "receipt": {
+      "bytes": 121630,
+      "path": ".maturin/convergence-acceptance/attempt-106/cleanup.json",
+      "sha256": "d20f6c7b4afb981bd733e60d3f3afa8e697c88dc7b34c65f286cc817c54b79dc"
+    },
+    "retained_fixture_files": 540,
+    "status": "PASS"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 185206,
+      "path": ".maturin/convergence-acceptance/attempt-106/admission.json",
+      "sha256": "8a153dd1b5ff5519217f406696d4d293540c8aeaa868957b47e989fe5469c0ac"
+    },
+    "qualification": {
+      "bytes": 5659,
+      "path": ".maturin/convergence-acceptance/attempt-106/qualification.json",
+      "sha256": "4f211ef38371b0ac034e5be0b6014a1a28047a76f915f4c42c91b4c8297f2ff0"
+    },
+    "selection_join": {
+      "bytes": 1729,
+      "path": ".maturin/convergence-acceptance/attempt-106/ri-installed-partition.json",
+      "sha256": "7d5c3fca0647d316420251da1d31c8f0b842b80a3fbdc43588de2b319f697d36"
+    }
+  },
+  "installed_partition_by_role": {
+    "direct": {
+      "a088": 6,
+      "a101": 32,
+      "a106": 463,
+      "installed_current": 501
+    },
+    "rebuilt": {
+      "a088": 6,
+      "a101": 32,
+      "a106": 463,
+      "installed_current": 501
+    }
+  },
+  "new_shards": {
+    "direct-native": {
+      "elapsed_seconds": 10.01,
+      "ids": 257,
+      "junit": {
+        "bytes": 43111,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+        "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0"
+      },
+      "log": {
+        "bytes": 8747,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-native.log",
+        "sha256": "4ba31a39ed9bc5219469d145cb438e063545c4abdefd0f09fce1e481ad257ba7"
+      },
+      "peak_rss_kib": 216160,
+      "timing": {
+        "bytes": 958,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-native.time",
+        "sha256": "4390128f7c0b112ccec068c5600f9cb05e246438769ec99b1aee19c019d2948a"
+      }
+    },
+    "direct-reader": {
+      "elapsed_seconds": 26.94,
+      "ids": 206,
+      "junit": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+        "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+      },
+      "log": {
+        "bytes": 8668,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.log",
+        "sha256": "86e0f7c08f7243a231fdf55be1f2266d842e8307aed303051bd222e20aa555de"
+      },
+      "peak_rss_kib": 285412,
+      "timing": {
+        "bytes": 966,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.time",
+        "sha256": "53b80f19c9bb30d0ff2234cb541049826fa86c2f8a0080c5e90cc3a2563ee129"
+      }
+    },
+    "rebuilt-native": {
+      "elapsed_seconds": 9.42,
+      "ids": 257,
+      "junit": {
+        "bytes": 43111,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+        "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b"
+      },
+      "log": {
+        "bytes": 8751,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.log",
+        "sha256": "1b27db4d44b96825024d047c156986c20d49db858a1c502b5bebaf121d7173e4"
+      },
+      "peak_rss_kib": 216244,
+      "timing": {
+        "bytes": 959,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.time",
+        "sha256": "e45386530e15a0c504fd7d767bd7db9831ebd4b15625ff7fc9f4563ff403c509"
+      }
+    },
+    "rebuilt-reader": {
+      "elapsed_seconds": 26.37,
+      "ids": 206,
+      "junit": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+        "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+      },
+      "log": {
+        "bytes": 8672,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.log",
+        "sha256": "744b91dc900a9a4c1e52df9f7a2f62e53040ad13fe657d2f7e993a102cc7207d"
+      },
+      "peak_rss_kib": 285516,
+      "timing": {
+        "bytes": 964,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.time",
+        "sha256": "f1f8d18147a27fb13eceaf9b9d0e8de5d67d18974df9c199826ff3c463d434fb"
+      }
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.ri_exact_installed_partition.v1",
+  "scope": {
+    "all_29_signoffs": "OPEN",
+    "original_and_signed_actual_data": "OPEN_SEPARATE_OWNER",
+    "ri_f_first_look": "NOT_PERFORMED"
+  },
+  "source_partition": {
+    "count": 130,
+    "receipt": {
+      "bytes": 2251,
+      "path": "docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json",
+      "sha256": "6e23101b8a883d593c977490cad5dbbe260ce4dbe5e1cafc47c20251c14c0a76"
+    },
+    "status": "PASS_SCOPED_INHERITED_UNCHANGED_SOURCE_130"
+  },
+  "status": "PASS_SCOPED_EXACT_RI_INSTALLED_AND_SEPARATE_SOURCE_PARTITION"
+}

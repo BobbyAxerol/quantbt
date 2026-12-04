@@ -1,0 +1,141 @@
+"""Read actual and bounded completion risk from one retained native owner."""
+
+from dataclasses import dataclass
+
+from ..contracts._shared import ContractError, content_digest
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioRiskPointV1:
+    status: str
+    available: bool
+    profile_id: int | None
+    profile_revision: int | None
+    method: str | None
+    margin_pool_id: int | None
+    economic_nav: float | None
+    eligible_collateral: float | None
+    initial_margin: float | None
+    maintenance_margin: float | None
+    initial_shortfall: float | None
+    maintenance_shortfall: float | None
+    position_lots: tuple[tuple[int, int], ...]
+    currency_exposures: tuple[tuple[int, float], ...]
+    scenario_losses: tuple[tuple[int, float | None], ...]
+    issues: tuple[str, ...]
+
+    @property
+    def liquidation_headroom(self) -> float | None:
+        """Signed headroom for a qualified physical-account numerator."""
+        if (not self.available or self.margin_pool_id is not None
+                or self.eligible_collateral is None or self.maintenance_margin is None):
+            return None
+        return self.eligible_collateral - self.maintenance_margin
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioCompletionV1:
+    mask: int
+    commitment_ids: tuple[int, ...]
+    values: FinancialPortfolioRiskPointV1 | None
+    rejection: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioAdverseComponentsV1:
+    """Native componentwise extrema over the declared completion family."""
+
+    status: str
+    minimum_nav: float | None
+    minimum_collateral: float | None
+    maximum_initial_shortfall: float | None
+    maximum_maintenance_shortfall: float | None
+    maximum_currency_shortfall: float | None
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioRiskSnapshotV1:
+    account: int
+    as_of_ns: int
+    valuation_as_of_ns: int | None
+    risk_currency: int
+    actual_price_basis: str
+    source_sha256: str
+    model_configuration_fingerprint: str | None
+    actual: FinancialPortfolioRiskPointV1
+    declared_all_completed: FinancialPortfolioCompletionV1
+    declared_completion_paths: tuple[FinancialPortfolioCompletionV1, ...]
+    adverse_components: FinancialPortfolioAdverseComponentsV1 | None
+    completion_coverage: str
+    venue_order_inclusive_status: str = "UNAVAILABLE_WITHOUT_QUALIFIED_VENUE_RULE"
+    target_projected_status: str = "UNAVAILABLE_WITHOUT_EXECUTABLE_TARGET_EVIDENCE"
+    schema: str = "quantbt.financial-portfolio-risk-snapshot.v1"
+
+    @property
+    def fingerprint(self):
+        return content_digest(self)
+
+
+def _point(snapshot, account):
+    row = next((unit for unit in snapshot["units"] if unit["account"] == account), None)
+    if row is None:
+        raise ContractError("PORTFOLIO_RISK_SCOPE_MISSING", "account", "account is absent from the retained risk owner")
+    return FinancialPortfolioRiskPointV1(status=row["status"], available=not row["flags"]["unavailable"],
+        profile_id=row["profile_id"], profile_revision=row["profile_revision"], method=row["method"],
+        margin_pool_id=row.get("margin_pool_id"), economic_nav=row["nav"], eligible_collateral=row["eligible_collateral"],
+        initial_margin=row["initial_margin"], maintenance_margin=row["maintenance_margin"],
+        initial_shortfall=row["initial_shortfall"], maintenance_shortfall=row["maintenance_shortfall"],
+        position_lots=tuple(tuple(pair) for pair in row["position_lots"]),
+        currency_exposures=tuple(tuple(pair) for pair in row["currency_exposures"]),
+        scenario_losses=tuple((scenario["scenario_id"], scenario["loss"]) for scenario in row["scenarios"]),
+        issues=tuple(row["issues"]))
+
+
+def _completion(path, account):
+    snapshot = path["snapshot"]
+    return FinancialPortfolioCompletionV1(path["completed_mask"], tuple(path["completed_commitments"]),
+        None if snapshot is None else _point(snapshot, account), path["rejection"])
+
+
+def _adverse(report, account):
+    row = next((entry for entry in report["adverse"] if entry["account"] == account), None)
+    if row is None:
+        return None
+    return FinancialPortfolioAdverseComponentsV1(row["status"], row["minimum_nav"], row["minimum_collateral"],
+        row["maximum_initial_shortfall"], row["maximum_maintenance_shortfall"],
+        row["maximum_currency_shortfall_risk_value"])
+
+
+def financial_portfolio_risk_snapshot(result, *, account, required_profile=None):
+    """Project the stored native report with exact account and risk frontier."""
+    if type(account) is not int or not 0 <= account < 2**32:
+        raise ValueError("account requires an exact native uint32 identifier")
+    if required_profile is not None and (type(required_profile) is not str or
+            required_profile not in ("gross", "scenario", "venue_pm")):
+        raise ValueError("required_profile must be gross, scenario, or venue_pm")
+    if required_profile == "venue_pm":
+        raise ContractError("PORTFOLIO_VENUE_PROFILE_REQUIRED", "required_profile",
+                            "exact venue portfolio margin requires a qualified dated account and risk profile")
+    report = result.native.risk_summary()
+    if report is None or report.get("schema_version") != 1:
+        raise ContractError("PORTFOLIO_RISK_REPORT_REQUIRED", "account", "request a supported native risk report")
+    actual = _point(report["actual"], account)
+    method = "gross" if actual.margin_pool_id is not None else {"Gross": "gross", "Scenario": "scenario"}.get(actual.method)
+    if required_profile is not None and required_profile != method:
+        raise ContractError("PORTFOLIO_RISK_PROFILE_MISMATCH", "required_profile",
+                            "retained account uses a different risk method")
+    paths = tuple(_completion(path, account) for path in report["completion_paths"])
+    if not actual.available or any(path.values is not None and not path.values.available for path in paths):
+        coverage = "UNAVAILABLE_OBSERVATIONS"
+    elif paths and all(path.values is not None or path.rejection is not None for path in paths):
+        coverage = "EXACT_DECLARED_COMPLETION_SUBSETS"
+    else:
+        coverage = "UNAVAILABLE_COMPLETION_PATHS"
+    model_configuration = result.metadata.get("risk_configuration_json")
+    return FinancialPortfolioRiskSnapshotV1(account=account, as_of_ns=report["as_of"],
+        valuation_as_of_ns=result.metadata.get("valuation_asof_ns"),
+        risk_currency=report["risk_currency"], actual_price_basis=report.get("actual_price_basis", "declared_risk_frame_v1"),
+        source_sha256=content_digest(report),
+        model_configuration_fingerprint=None if model_configuration is None else content_digest(model_configuration),
+        actual=actual, declared_all_completed=_completion(report["projected"], account),
+        declared_completion_paths=paths, adverse_components=_adverse(report, account), completion_coverage=coverage)

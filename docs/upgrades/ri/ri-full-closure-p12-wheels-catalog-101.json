@@ -1,0 +1,194 @@
+{
+  "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+  "remaining": [
+    "affected_financial_and_cold_runtime",
+    "Parquet",
+    "mandatory_originals",
+    "CI",
+    "merge",
+    "publication"
+  ],
+  "retained_witnesses": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/admission.json": "5b911b74743979dd7fbefe8d0df8d1f06d2cec33ee1feda7335b1b91e521baad",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/admission.md": "d6e17107c573a66a7417750d089b80da8c15d412f5b368f9a9d888b27fd8b674",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/candidate-sdist.py": "5ec6b4e29cf05cd6a98ef0da5ce695e6c2abaa262b1e81ed85943481fc451fd1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/journal.jsonl": "1e6beea01b19753dbcb8f010b7a0dd0edeb3f3906d770d9949014fecbb448b7f",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/logs/direct.log": "a97a689f6464557cc0357881440d0a2807534e41248034e85778c137988deddd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/logs/rebuilt.log": "fb193a4a750c2c860b4b971b6fc7dd8e54df9cdcc547ffb86ff0882baa22d320",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/logs/restore.log": "1cd13ccbeb399a790f3a9c13ad30d94a220ffef417726a7f81a5a9899bf51819",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retained-control/direct.json": "33231d436d56c97cf8f433c9bf8e09f54d1a0434a05c354bf7bd1fe8ef65fa87",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retained-control/rebuilt.json": "4332ead33982092afe4280296fae8753576a8e5007c838d03a8d3bb1b80e17cd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retained-control/restored.json": "6d596d798833e19e20b6514a3568fa588704a07047f3b726cced94b9dc7aae9e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retained-control/retire-direct.json": "14327bf9d6953ec85f8d1c7c55690a49dbbc723b26d4d8a51f14379097a0544b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retained-control/retire-rebuilt.json": "5f65e3ada28d8eeb29a35c52078f6f3c9ef77526a4b6128b678d89f761bce3c2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/wheel.py": "65809c2743f15e1567d3ceba03d798b6ba0afa03ffca79ec7a6df5b64b8e3704",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/admission.json": "56ef7c4831c58aa115b9ed038fbab19c137da4909369ccdf47cf2164cb3934ab",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/admission.md": "3ecae2ae935aacd324bbb2d58c3f6fbd391beacb9e153b549f16f427ea0ff33b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/execute.sh": "5f10a5ec511a4788de32822c57cc8462b03a2f61c9b22ac38b5931a905035d5e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/journal.jsonl": "3e26ee6c95b63a776393c7e0ec39ca50e1afe153837a98d8ab47716a2cff5fa0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/logs/catalog-direct.log": "745ca7cad4d7fc70cdee5a5a084dccbb4dcd9530bc2e47d5bebbf017f73c003d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/logs/catalog-rebuilt.log": "d1f5db0206d580201b5fb0405141e707024db2d6cb0f8df77aaa8cd3ca27ce4f",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/logs/direct.xml": "2835fd56ea3e1a9bfabf0317d7dd7a69ea29187d9c97e69aeab23b8a6c156e6d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/logs/rebuilt.xml": "42090c418e6c3a1d4e65740cb25900c693b6d8db5672b23958c8f2443516e3e3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/retained-control/direct.json": "0e312fe0eef2efbdd873aac798915fba2fc3572bc6170a7ee4b7071d05f20651",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/retained-control/rebuilt.json": "327f2884645d02efe765c39b91ebc48571537adc43059f31730e3cd3a316fd65",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/retained-control/retire-direct.json": "76476f92ab7eaf105a13dad02a0074d89d82f94c742e705e7ce7cd6af1e5c421",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/retained-control/retire-rebuilt.json": "0edb6ddaf7265b19168e121076623a9b4515c1d73790ef25bce26b03c4c4b112",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/retire.py": "e1de17cbfb474097d246a10951b7d82a6e398ed4fd5f582dbb9d85fb88c1cec0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/verify.py": "b398f4984a064918c9133d378838cd7eb7aaa76606acc6df72313df1bd6e7f0a"
+  },
+  "roles": {
+    "direct": {
+      "catalog": {
+        "artifact": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        },
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "catalog_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/scratch/site/quantbt/mode5/dossier/evidence.py",
+        "catalog_sha256": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+        "junit_sha256": "2835fd56ea3e1a9bfabf0317d7dd7a69ea29187d9c97e69aeab23b8a6c156e6d",
+        "package_members": 824,
+        "test_sha256": "cbad053aefe6d3350a27adf84b1fec351ff39c1cccc9a83f3a1fe3f84ea0955f",
+        "tests": 9
+      },
+      "catalog_rss_bytes": 193024000,
+      "cleanup": {
+        "consumer": {
+          "after": {
+            "bytes": 5435621376,
+            "inodes": 5640545
+          },
+          "before": {
+            "bytes": 5424349184,
+            "inodes": 5639639
+          },
+          "checked_host_processes": 172,
+          "phase": "direct",
+          "remaining_paths": [],
+          "removed": [
+            "site",
+            "pytest",
+            "numba-cache"
+          ],
+          "verified_hashes": 21
+        },
+        "packaging": {
+          "after": {
+            "bytes": 5438816256,
+            "inodes": 5640565
+          },
+          "before": {
+            "bytes": 5414752256,
+            "inodes": 5638797
+          },
+          "checked_host_processes": 172,
+          "phase": "direct",
+          "remaining_paths": [],
+          "removed": [
+            "git-objects",
+            "source",
+            "backend-tmp"
+          ],
+          "verified_hashes": 20
+        }
+      },
+      "wheel": {
+        "artifact": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        },
+        "backend_requirements": {
+          "setuptools": "82.0.1",
+          "wheel": "0.46.3"
+        },
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "members": 824,
+        "record_rows": 829,
+        "role": "direct",
+        "sdist_sha256": "a9203564f393d0f56ed2631219c38de9884193e27950d4798df7c69559036cc4",
+        "tree": "99a9d009b76fac4534979268fce829044cf7cb75"
+      }
+    },
+    "rebuilt": {
+      "catalog": {
+        "artifact": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        },
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "catalog_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-047-catalog-installed-101/scratch/site/quantbt/mode5/dossier/evidence.py",
+        "catalog_sha256": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+        "junit_sha256": "42090c418e6c3a1d4e65740cb25900c693b6d8db5672b23958c8f2443516e3e3",
+        "package_members": 824,
+        "test_sha256": "cbad053aefe6d3350a27adf84b1fec351ff39c1cccc9a83f3a1fe3f84ea0955f",
+        "tests": 9
+      },
+      "catalog_rss_bytes": 191938560,
+      "cleanup": {
+        "consumer": {
+          "after": {
+            "bytes": 5435367424,
+            "inodes": 5640532
+          },
+          "before": {
+            "bytes": 5424095232,
+            "inodes": 5639626
+          },
+          "checked_host_processes": 172,
+          "phase": "rebuilt",
+          "remaining_paths": [],
+          "removed": [
+            "site",
+            "pytest",
+            "numba-cache"
+          ],
+          "verified_hashes": 25
+        },
+        "packaging": {
+          "after": {
+            "bytes": 5435990016,
+            "inodes": 5640560
+          },
+          "before": {
+            "bytes": 5413740544,
+            "inodes": 5638814
+          },
+          "checked_host_processes": 172,
+          "phase": "rebuilt",
+          "remaining_paths": [],
+          "removed": [
+            "sdist",
+            "backend-tmp"
+          ],
+          "verified_hashes": 24
+        }
+      },
+      "wheel": {
+        "artifact": {
+          "bytes": 2569509,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+        },
+        "backend_requirements": {
+          "setuptools": "82.0.1",
+          "wheel": "0.46.3"
+        },
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "members": 824,
+        "record_rows": 829,
+        "role": "rebuilt",
+        "sdist_sha256": "a9203564f393d0f56ed2631219c38de9884193e27950d4798df7c69559036cc4",
+        "tree": "99a9d009b76fac4534979268fce829044cf7cb75"
+      }
+    }
+  },
+  "status": "SCOPED_OFFLINE_WHEELS_AND_INSTALLED_CATALOG_PASS"
+}

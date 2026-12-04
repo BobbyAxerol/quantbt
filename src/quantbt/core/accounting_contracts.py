@@ -135,24 +135,55 @@ def build_native_accounting_audit(
     borrow_carry = np.zeros(n_bars, dtype=np.float64)
     slippage_cost = np.zeros(n_bars, dtype=np.float64)
     liquidation_cost = np.zeros(n_bars, dtype=np.float64)
-    pre_liquidation_expected = (
-        float(result.initial_capital)
-        + realized_path.sum(axis=1)
-        + unrealized_path.sum(axis=1)
-        - cumulative_fees
-        - cumulative_funding
-    )
+    terminal_position_pnl = None
+    terminal_symbol_pnl = None
 
     liquidation_rows: list[dict[str, object]] = []
     liquidation_bar = int(getattr(result, "liquidation_bar", -1))
-    if bool(getattr(result, "liquidated", False)) and 0 <= liquidation_bar < n_bars:
-        # The legacy kernel intentionally writes zero equity/positions.  Audit
-        # that discontinuity as an explicit terminal cost instead of leaving
-        # an unexplained residual in the ledger.
-        liquidation_cost[liquidation_bar] = pre_liquidation_expected[liquidation_bar]
-        if liquidation_bar + 1 < n_bars:
-            liquidation_cost[liquidation_bar + 1 :] = 0.0
-        position_path[liquidation_bar:] = actual_positions[liquidation_bar:]
+    executed_closeout = (getattr(result, 'metadata', {}) or {}).get('liquidation_execution_v1') is not None
+    insolvency_writeoff = np.zeros(n_bars, dtype=np.float64)
+    capacity_closeout = (result.metadata.get('liquidation_execution_v1') or {}).get('schema') == 'quantbt.liquidation-closeout.v2'
+    if capacity_closeout:
+        from .liquidation_capacity_audit import audit_capacity_closeout
+        insolvency_writeoff, liquidation_rows = audit_capacity_closeout(result,
+            index=index, symbols=symbols, multipliers=contract_size, fills_by_bar=fills_by_bar,
+            positions=position_path, realized=realized_path, fees=cumulative_fees,
+            funding=cumulative_funding, tolerance=tolerance)
+    elif executed_closeout and bool(getattr(result, 'liquidated', False)) and 0 <= liquidation_bar < n_bars:
+        from .liquidation_closeout_audit import audit_closeout
+        point = result.metadata.get('chronological_liquidation_v1')
+        if point is None:
+            raise ValueError('executed liquidation point witness missing')
+        insolvency_writeoff[liquidation_bar], row = audit_closeout(result, point=point,
+            bar=liquidation_bar, index=index, symbols=symbols, multipliers=contract_size,
+            fills=fills_by_bar.get(liquidation_bar, ()), positions=position_path,
+            realized=realized_path, fees=cumulative_fees, funding=cumulative_funding, tolerance=tolerance)
+        liquidation_rows.append(row)
+    elif bool(getattr(result, "liquidated", False)) and 0 <= liquidation_bar < n_bars:
+        # This is a non-trade terminal allocation, never an invented exit fill.
+        # Preserve position PnL while independently projecting flat inventory.
+        point = (getattr(result, "metadata", {}) or {}).get("chronological_liquidation_v1")
+        prices = closes[liquidation_bar]
+        kind = "legacy_terminal_equity_allocation"
+        if point is not None:
+            prices = np.asarray(point["prices"], dtype=np.float64)
+            held = np.asarray(point["positions"], dtype=np.float64)
+            if (prices.shape != (n_symbols,) or held.shape != (n_symbols,)
+                or not np.isfinite(prices).all() or np.any(prices <= 0)
+                or not np.allclose(held, position_path[liquidation_bar], rtol=0, atol=tolerance)
+                or point["close_timestamp_ns"] != int(index[liquidation_bar].value)):
+                raise ValueError("chronological liquidation point does not match accounting inventory/calendar")
+            kind = "chronological_point_terminal_allocation"
+        terminal_symbol_pnl = position_path[liquidation_bar] * (prices - average_entry_path[liquidation_bar]) * contract_size
+        terminal_position_pnl = np.zeros(n_bars, dtype=np.float64)
+        terminal_position_pnl[liquidation_bar] = terminal_symbol_pnl.sum()
+        liquidation_cost[liquidation_bar] = (float(result.initial_capital)
+            + realized_path[liquidation_bar].sum() + terminal_symbol_pnl.sum()
+            - cumulative_fees[liquidation_bar] - cumulative_funding[liquidation_bar])
+        if point is not None and not np.isclose(liquidation_cost[liquidation_bar],
+                                              point["pre_liquidation_equity"], rtol=0, atol=tolerance):
+            raise ValueError("chronological pre-liquidation equity fails independent accounting")
+        position_path[liquidation_bar:] = 0.0
         average_entry_path[liquidation_bar:] = 0.0
         unrealized_path[liquidation_bar:] = 0.0
         liquidation_rows.append(
@@ -163,7 +194,10 @@ def build_native_accounting_audit(
                 "reason_code": int((getattr(result, "metadata", {}) or {}).get("liquidation_reason", -1)),
                 "liquidation_cost": float(liquidation_cost[liquidation_bar]),
                 "residual_equity": float(actual_equity[liquidation_bar]),
-                "attribution_kind": "legacy_terminal_equity_allocation",
+                "attribution_kind": kind,
+                "terminal_position_pnl": float(terminal_symbol_pnl.sum()),
+                "allocation_is_exchange_fee": False,
+                "allocation_contract": "non_trade_terminal_allocation_v2",
             }
         )
 
@@ -177,8 +211,10 @@ def build_native_accounting_audit(
         - np.cumsum(borrow_carry)
         - cumulative_liquidation
     )
-    if liquidation_bar >= 0 and liquidation_bar + 1 < n_bars:
-        expected_equity[liquidation_bar:] = actual_equity[liquidation_bar:]
+    if terminal_position_pnl is not None:
+        expected_equity += np.cumsum(terminal_position_pnl)
+    if executed_closeout:
+        expected_equity += np.cumsum(insolvency_writeoff)
 
     signed_notional = position_path * closes * contract_size.reshape(1, -1)
     long_notional = np.where(signed_notional > 0.0, signed_notional, 0.0).sum(axis=1)
@@ -215,6 +251,12 @@ def build_native_accounting_audit(
         index=index,
     )
     ledger.index.name = "timestamp"
+    if executed_closeout:
+        ledger['insolvency_writeoff'] = insolvency_writeoff
+        ledger['cumulative_insolvency_writeoff'] = np.cumsum(insolvency_writeoff)
+    if terminal_position_pnl is not None:
+        ledger["terminal_position_pnl"] = terminal_position_pnl
+        ledger["cumulative_terminal_position_pnl"] = np.cumsum(terminal_position_pnl)
 
     symbol_ledger = _symbol_ledger_frame(
         index=index,
@@ -226,6 +268,8 @@ def build_native_accounting_audit(
         average_entry=average_entry_path,
         realized=realized_path,
         unrealized=unrealized_path,
+        terminal_symbol_pnl=terminal_symbol_pnl,
+        liquidation_bar=liquidation_bar,
     )
     position_residual = actual_positions - position_path
     exposure_residual = np.maximum(
@@ -235,8 +279,11 @@ def build_native_accounting_audit(
     max_equity_residual = _max_abs(ledger["equity_residual"].to_numpy())
     max_position_residual = _max_abs(position_residual)
     max_exposure_residual = _max_abs(exposure_residual)
+    late_fill_count = sum(len(rows) for bar, rows in fills_by_bar.items()
+                          if bool(getattr(result, "liquidated", False)) and bar > liquidation_bar)
     passed = bool(
         not unknown_fills
+        and late_fill_count == 0
         and max_equity_residual <= tolerance
         and max_position_residual <= tolerance
         and max_exposure_residual <= tolerance
@@ -253,6 +300,7 @@ def build_native_accounting_audit(
         "max_abs_position_residual": max_position_residual,
         "max_abs_exposure_residual": max_exposure_residual,
         "unknown_fill_ids": unknown_fills,
+        "fills_after_liquidation_count": late_fill_count,
         "liquidation_attribution_explicit": bool(
             not getattr(result, "liquidated", False) or len(liquidation_rows) == 1
         ),
@@ -423,6 +471,10 @@ def _symbol_ledger_frame(**values) -> pd.DataFrame:
                 }
             )
         )
+        if values.get("terminal_symbol_pnl") is not None:
+            amount = float(values["terminal_symbol_pnl"][col])
+            frames[-1]["terminal_position_pnl"] = np.where(np.arange(len(index)) == values["liquidation_bar"], amount, 0.0)
+            frames[-1]["cumulative_terminal_position_pnl"] = np.where(np.arange(len(index)) >= values["liquidation_bar"], amount, 0.0)
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 

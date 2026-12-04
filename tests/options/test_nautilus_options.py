@@ -26,6 +26,7 @@ from quantbt.adapters.nautilus.options import (
     make_nautilus_option_instrument,
     validate_option_packages_with_nautilus,
 )
+from quantbt.options.capabilities import OptionCapabilityError
 
 
 TS0 = int(pd.Timestamp("2026-01-01 00:00:00", tz="UTC").value)
@@ -113,7 +114,7 @@ def test_nautilus_option_inverse_constructor_validation(option_phase3_chain, opt
     assert validation.native_result.metadata["fill_count"] == 1
 
 
-def test_nautilus_option_two_leg_spread_and_settlement(linear_option_chain_registry):
+def test_nautilus_option_spread_preserves_post_cost_margin_rejection(linear_option_chain_registry):
     chain, registry = linear_option_chain_registry
     package = vertical(TS0, "BTC-C100.TEST", "BTC-C110.TEST", package_id="call-vertical")
 
@@ -134,31 +135,56 @@ def test_nautilus_option_two_leg_spread_and_settlement(linear_option_chain_regis
     if validation.skipped:
         pytest.skip(validation.status)
 
-    components = set(validation.component_parity_report["component"])
-    assert {"quantity", "fill_price", "fee", "settlement", "realized_cashflow", "final_equity"} <= components
-    assert len(validation.native_result.packages_report) == 1
-    assert len(validation.native_result.settlements_report) == 1
+    result = validation.native_result
+    package_row = result.packages_report.iloc[0]
+    assert package_row["status"] == "rejected"
+    assert package_row["reject_reason"] == "POST_COST_MARGIN"
+    assert package_row["preflight_initial_margin"] == 32_000.0
+    assert package_row["preflight_equity"] == 19_970.0
+    assert result.fills_report.empty
+    assert list(result.equity) == [20_000.0] * len(result.equity)
+    assert result.settlements_report.iloc[0]["cashflow"] == 0.0
+    assert not {"quantity", "fill_price", "fee"} & set(validation.component_parity_report["component"])
 
 
-def test_nautilus_option_underlying_delta_hedge_is_labelled_future_work(linear_option_chain_registry):
+def test_nautilus_option_unregistered_underlying_is_rejected(linear_option_chain_registry):
     chain, registry = linear_option_chain_registry
     package = covered_call(TS0, "BTC-PERP.TEST", "BTC-C110.TEST", package_id="covered-call")
+    support = inspect_nautilus_option_support()
+    if not support["available"]:
+        pytest.skip(support["reason"])
+    with pytest.raises(OptionCapabilityError, match="OPTION_PACKAGE_UNKNOWN_INSTRUMENT"):
+        validate_option_packages_with_nautilus(chain=chain, instruments=registry, packages=[package],
+            native_config=NativeOptionConfig(account=AccountConfig(initial_capital=20_000.0),
+                initial_balances={"USD": 20_000.0}, reporting_currency="USD"))
 
-    validation = validate_option_packages_with_nautilus(
-        chain=chain,
-        instruments=registry,
-        packages=[package],
-        native_config=NativeOptionConfig(account=AccountConfig(initial_capital=20_000.0),
-            initial_balances={"USD": 20_000.0}, reporting_currency="USD"),
-    )
+
+def test_nautilus_option_funded_spread_has_literal_fills_and_settlement(linear_option_chain_registry):
+    chain, registry = linear_option_chain_registry
+    package = vertical(TS0, "BTC-C100.TEST", "BTC-C110.TEST", package_id="funded-vertical")
+    validation = validate_option_packages_with_nautilus(chain=chain, instruments=registry,
+        packages=[package], native_config=NativeOptionConfig(
+            account=AccountConfig(initial_capital=40_000.0),
+            initial_balances={"USD": 40_000.0}, reporting_currency="USD"),
+        settlement_events=[dict(symbol=symbol, timestamp_ns=EXPIRY, settlement_price=120_000.0)
+                           for symbol in ("BTC-C100.TEST", "BTC-C110.TEST")])
     if validation.skipped:
         pytest.skip(validation.status)
+    result = validation.native_result
+    assert validation.validation_level == "constructor_pinned_quote_surrogate"
+    assert list(result.fills_report["price"]) == [2020.0, 990.0]
+    assert len(result.fills_report) == 2
+    assert list(result.settlements_report["cashflow"]) == [20_000.0, -10_000.0]
+    assert result.equity.iloc[-1] == 48_970.0
+    assert {"quantity", "fill_price", "fee", "settlement", "realized_cashflow", "final_equity"} <= set(validation.component_parity_report["component"])
 
-    hedge_rows = validation.component_parity_report[
-        validation.component_parity_report["component"] == "underlying_delta_hedge"
-    ]
-    assert not hedge_rows.empty
-    assert set(hedge_rows["status"]) == {"future_work"}
+
+def test_mixed_package_future_work_label_is_metadata_not_executed_parity():
+    from quantbt.adapters.nautilus.options import _mixed_package_rows
+    package = covered_call(TS0, "BTC-PERP.TEST", "BTC-C110.TEST", package_id="description-only")
+    rows = _mixed_package_rows([package])
+    assert len(rows) == 1 and rows[0]["status"] == "future_work"
+    assert rows[0]["native_value"] == "not_executed_by_native_option_backend"
 
 
 def test_endpoint_options_support_matrix_mentions_nautilus_phase9():
