@@ -212,7 +212,6 @@ jobs:
           from tools.verify_public_native_consumer import declared_versions
 
           python, workspace, proof_dir = map(Path, sys.argv[1:])
-          proof_dir.mkdir()
           core, native = declared_versions()
           proof = qualify(
               [python], root=Path.cwd(), core=core, native=native,
